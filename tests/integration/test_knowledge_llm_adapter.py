@@ -57,9 +57,9 @@ def test_wp06_adapter_preserves_previous_vector_and_chunk(wp04, knowledge):
 
 def test_isolated_wp07_migration_roundtrip(db):
     config = Config("alembic.ini")
-    command.upgrade(config, "head")
+    command.upgrade(config, "0009_wp07_llm")
     command.downgrade(config, "-1")
-    command.upgrade(config, "head")
+    command.upgrade(config, "0009_wp07_llm")
     with db.connect() as conn:
         assert (
             conn.exec_driver_sql("SELECT version_num FROM alembic_version").scalar_one()

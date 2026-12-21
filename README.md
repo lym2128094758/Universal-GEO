@@ -83,3 +83,9 @@ WP06 基础修订为 `0007_wp06_knowledge`，当前修订为 `0008_wp06b_governa
 ## WP07 统一模型接口
 
 当前修订为 `0009_wp07_llm`。内部模型网关提供配置快照、授权检查、成本预占与结算。租户可经已授权的 `GET /system/costs` 查看本租户统计。离线 mock 和本地模型见 [模型契约](docs/llm_adapter_contract.md)、[验收报告](docs/wp07_acceptance.md)。
+
+## WP08 文章解析与特征提取
+
+升级至 `0011_wp08_feature_scope` 后，可通过 `POST /articles/{article_id}/diagnose` 分析已保留原件的指定版本。使用与文章管理相同的租户身份，提供 `Idempotency-Key`，并在 JSON 中传 `project_id`、`article_version_id`。接口同步返回 IR、冻结掩码、AX 和 20 项特征结果。新增版本化作用域、证据物理维度和 PIT 读取门禁，见 [第十阶段工程对齐](docs/phase10_engineering_alignment.md)。
+
+状态为 `PARTIALLY_IMPLEMENTED`。本地实库链路和固定样例已验证。冻结模型、真实查询与策略实验证据、网页观测和目标部署环境仍需验收。参见 [WP08 验收记录](docs/wp08_acceptance.md) 和 [特征验收矩阵](docs/feature_dictionary_v1.md)。

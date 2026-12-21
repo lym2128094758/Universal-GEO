@@ -1,0 +1,199 @@
+[
+  {
+    "id": "01",
+    "source": "虚构教育课程",
+    "version": "fixture-1",
+    "format": "markdown",
+    "raw": "# 星河考研课程\n\n结论：星河课程共计120课时。",
+    "blocks": ["TITLE", "PARAGRAPH"],
+    "expected": {
+      "F_ART_06": 1,
+      "F_ART_08": 1,
+      "F_ART_12": 0
+    },
+    "expected_missing": [
+      "F_ART_01",
+      "F_QRY_01",
+      "F_QRY_02",
+      "F_EV_DIR"
+    ],
+    "freeze_index": null,
+    "expected_risk": null
+  },
+  {
+    "id": "02",
+    "source": "虚构年度分数政策",
+    "version": "fixture-1",
+    "format": "text",
+    "raw": "2026年星河学院复试分数线为350分。",
+    "blocks": ["PARAGRAPH"],
+    "expected": {
+      "F_ART_06": 1,
+      "F_ART_13": 1
+    },
+    "expected_missing": [
+      "F_ART_01",
+      "F_QRY_01",
+      "F_QRY_02",
+      "F_EV_DIR"
+    ],
+    "freeze_index": null,
+    "expected_risk": null
+  },
+  {
+    "id": "03",
+    "source": "虚构技术参数",
+    "version": "fixture-1",
+    "format": "markdown",
+    "raw": "# 光谱仪规格\n\n| 型号 | 供电 |\n| --- | --- |\n| GEO-2026 | 12V |",
+    "blocks": ["TITLE", "TABLE", "TABLE_ROW", "TABLE_CELL", "TABLE_CELL", "TABLE_ROW", "TABLE_CELL", "TABLE_CELL"],
+    "expected": {
+      "F_ART_02": "参数页",
+      "F_ART_11": 0.5
+    },
+    "expected_missing": [
+      "F_ART_01",
+      "F_QRY_01",
+      "F_QRY_02",
+      "F_EV_DIR"
+    ],
+    "freeze_index": null,
+    "expected_risk": null
+  },
+  {
+    "id": "04",
+    "source": "虚构软件教程",
+    "version": "fixture-1",
+    "format": "markdown",
+    "raw": "# 软件教程\n\n## 步骤\n\n```python\nprint('星河')\n```",
+    "blocks": ["TITLE", "HEADING", "CODE"],
+    "expected": {
+      "F_ART_02": "教程"
+    },
+    "expected_missing": [
+      "F_ART_01",
+      "F_QRY_01",
+      "F_QRY_02",
+      "F_EV_DIR"
+    ],
+    "freeze_index": null,
+    "expected_risk": null
+  },
+  {
+    "id": "05",
+    "source": "虚构产品对比",
+    "version": "fixture-1",
+    "format": "markdown",
+    "raw": "# 电源对比评测\n\n甲采用12V。乙采用24V。",
+    "blocks": ["TITLE", "PARAGRAPH"],
+    "expected": {
+      "F_ART_02": "评测",
+      "F_ART_06": 2
+    },
+    "expected_missing": [
+      "F_ART_01",
+      "F_QRY_01",
+      "F_QRY_02",
+      "F_EV_DIR"
+    ],
+    "freeze_index": null,
+    "expected_risk": null
+  },
+  {
+    "id": "06",
+    "source": "虚构问答文章",
+    "version": "fixture-1",
+    "format": "markdown",
+    "raw": "# 常见问题 FAQ\n\n## 如何上课？\n\n采用线上直播。",
+    "blocks": ["FAQ", "FAQ", "PARAGRAPH"],
+    "expected": {
+      "F_ART_12": 1
+    },
+    "expected_missing": [
+      "F_ART_01",
+      "F_QRY_01",
+      "F_QRY_02",
+      "F_EV_DIR"
+    ],
+    "freeze_index": null,
+    "expected_risk": null
+  },
+  {
+    "id": "07",
+    "source": "虚构多级标题",
+    "version": "fixture-1",
+    "format": "markdown",
+    "raw": "# 根标题\n\n## 一级\n\n### 二级\n\n说明文字。",
+    "blocks": ["TITLE", "HEADING", "HEADING", "PARAGRAPH"],
+    "expected": {
+      "F_ART_10": 1
+    },
+    "expected_missing": [
+      "F_ART_01",
+      "F_QRY_01",
+      "F_QRY_02",
+      "F_EV_DIR"
+    ],
+    "freeze_index": null,
+    "expected_risk": null
+  },
+  {
+    "id": "08",
+    "source": "虚构网页表格",
+    "version": "fixture-1",
+    "format": "html",
+    "raw": "<h1>课程参数</h1><p>内容采用直播。</p><table><tr><th>项目</th><th>规格</th></tr><tr><td>课时</td><td>120课时</td></tr></table><a href=\"https://example.invalid\">出处</a>",
+    "blocks": ["TITLE", "PARAGRAPH", "TABLE", "TABLE_ROW", "TABLE_CELL", "TABLE_CELL", "TABLE_ROW", "TABLE_CELL", "TABLE_CELL", "REFERENCE"],
+    "expected": {
+      "F_ART_11": 0.5
+    },
+    "expected_missing": [
+      "F_ART_01",
+      "F_QRY_01",
+      "F_QRY_02",
+      "F_EV_DIR"
+    ],
+    "freeze_index": null,
+    "expected_risk": "网页采集元数据缺失"
+  },
+  {
+    "id": "09",
+    "source": "虚构重复营销",
+    "version": "fixture-1",
+    "format": "text",
+    "raw": "服务卓越深受学生喜爱。\n服务卓越深受学生喜爱。",
+    "blocks": ["PARAGRAPH", "PARAGRAPH"],
+    "expected": {
+      "F_ART_14": 1,
+      "F_ART_05": 0
+    },
+    "expected_missing": [
+      "F_ART_01",
+      "F_QRY_01",
+      "F_QRY_02",
+      "F_EV_DIR"
+    ],
+    "freeze_index": null,
+    "expected_risk": null
+  },
+  {
+    "id": "10",
+    "source": "虚构条件与冲突",
+    "version": "fixture-1",
+    "format": "text",
+    "raw": "2025年课程售价3000元，仅适用于秋季。\n2025年同一课程售价3200元。\n合同条款：不接受转让。",
+    "blocks": ["PARAGRAPH", "PARAGRAPH", "PARAGRAPH"],
+    "expected": {
+      "F_ART_06": 2,
+      "F_ART_13": 1
+    },
+    "expected_missing": [
+      "F_ART_01",
+      "F_QRY_01",
+      "F_QRY_02",
+      "F_EV_DIR"
+    ],
+    "freeze_index": 2,
+    "expected_risk": "来源中存在历史价格口径冲突，缺已审核事实"
+  }
+]
