@@ -1,0 +1,57 @@
+services:
+  db:
+    image: pgvector/pgvector:pg18
+    mem_limit: 2g
+    command: ["postgres", "-c", "shared_buffers=512MB"]
+    environment:
+      POSTGRES_DB: geo
+      POSTGRES_USER: geo
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql
+      - ./init.sql:/docker-entrypoint-initdb.d/01-extensions.sql:ro
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - >-
+          pg_isready -h 127.0.0.1 -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}" &&
+          PGPASSWORD="$${POSTGRES_PASSWORD}" psql -h 127.0.0.1 -U "$${POSTGRES_USER}"
+          -d "$${POSTGRES_DB}" -XAt -v ON_ERROR_STOP=1
+          -c "SELECT current_setting('server_version_num')::int / 10000 = 18 AND
+          (SELECT count(*) FROM pg_extension WHERE extname IN ('vector','btree_gist')) = 2"
+          | grep -qx t
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  migrate:
+    profiles: ["acceptance"]
+    image: ghcr.io/astral-sh/uv:python3.12-bookworm-slim
+    depends_on:
+      db:
+        condition: service_healthy
+    working_dir: /app
+    volumes:
+      - .:/app:ro
+    environment: &db_client_environment
+      UV_PROJECT_ENVIRONMENT: /tmp/geo-venv
+      PYTHONDONTWRITEBYTECODE: "1"
+      POSTGRES_HOST: db
+      POSTGRES_DB: geo
+      POSTGRES_USER: geo
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    command: ["uv", "run", "--locked", "python", "scripts/docker_database.py", "migrate"]
+  smoke:
+    profiles: ["test"]
+    image: ghcr.io/astral-sh/uv:python3.12-bookworm-slim
+    depends_on:
+      db:
+        condition: service_healthy
+    working_dir: /app
+    volumes:
+      - .:/app:ro
+    environment: *db_client_environment
+    command: ["uv", "run", "--locked", "python", "scripts/docker_database.py", "test"]
+volumes:
+  pgdata:

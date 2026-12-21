@@ -1,0 +1,13 @@
+repos:
+  - repo: local
+    hooks:
+      - id: ruff
+        name: Ruff
+        language: system
+        entry: uv run --locked ruff check
+        types: [python]
+      - id: detect-secrets
+        name: Detect secrets
+        language: system
+        entry: uv run --locked detect-secrets-hook
+        exclude: ^uv\.lock$

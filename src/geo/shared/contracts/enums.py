@@ -1,0 +1,79 @@
+"""Closed V1.0 wire vocabularies. Sources and changes are recorded in docs/enum_registry.md."""
+
+from enum import StrEnum
+
+ENUM_REGISTRY_VERSION = "1.0.1"
+
+
+class ActionType(StrEnum):
+    NO_OP = "NO_OP"
+    REJECT_UNRECOVERABLE = "REJECT_UNRECOVERABLE"
+    REQUEST_MISSING_FACTS = "REQUEST_MISSING_FACTS"
+    HOLD_PUBLISH = "HOLD_PUBLISH"
+    AX_FIX_ONLY = "AX_FIX_ONLY"
+    MICRO_EDIT = "MICRO_EDIT"
+    ADJUST_ORG = "ADJUST_ORG"
+    INJECT_FACTS = "INJECT_FACTS"
+    FULL_RESTRUCTURE = "FULL_RESTRUCTURE"
+    RETARGET_TOPIC = "RETARGET_TOPIC"
+    CHANGE_FORMAT = "CHANGE_FORMAT"
+    SPLIT_ARTICLES = "SPLIT_ARTICLES"
+    MERGE_AND_DERIVE = "MERGE_AND_DERIVE"
+
+
+class FunnelStage(StrEnum):
+    WEB_SEARCH_TRIGGERED = "WEB_SEARCH_TRIGGERED"
+    INDEXED = "INDEXED"
+    RETRIEVED = "RETRIEVED"
+    EXPLICITLY_CITED = "EXPLICITLY_CITED"
+    NON_EXPOSED = "NON_EXPOSED"
+    CENSORED_PENDING = "CENSORED_PENDING"
+    CENSORED_NOT_INDEXED = "CENSORED_NOT_INDEXED"
+
+
+class AttributionType(StrEnum):
+    VERIFIED = "verified"
+    INCONCLUSIVE = "inconclusive"
+    CONFOUNDED = "confounded"
+    ABORTED = "aborted"
+    UNATTRIBUTABLE = "unattributable"
+
+
+class EvidenceLevel(StrEnum):
+    E0 = "E0"
+    E1 = "E1"
+    E2 = "E2"
+    E3 = "E3"
+    E4 = "E4"
+
+
+class ExperimentStatus(StrEnum):
+    EXP_DRAFT = "EXP_DRAFT"
+    EXP_PREREGISTERED = "EXP_PREREGISTERED"
+    EXP_RUNNING = "EXP_RUNNING"
+    EXP_ABORTED_MODIFIED = "EXP_ABORTED_MODIFIED"
+    EXP_STOPPED_HARM = "EXP_STOPPED_HARM"
+    EXP_SETTLED = "EXP_SETTLED"
+    EXP_ARCHIVED = "EXP_ARCHIVED"
+
+
+class FailureType(StrEnum):
+    E01 = "E01"
+    E02 = "E02"
+    E03 = "E03"
+    E04 = "E04"
+    E05 = "E05"
+    E06 = "E06"
+    E07 = "E07"
+    E08 = "E08"
+    E09 = "E09"
+    E10 = "E10"
+
+
+class CollectionStatus(StrEnum):
+    OBS_SCHEDULED = "OBS_SCHEDULED"
+    OBS_PROBING = "OBS_PROBING"
+    OBS_RETRY_BACKOFF = "OBS_RETRY_BACKOFF"
+    OBS_RAW_SAVED = "OBS_RAW_SAVED"
+    OBS_CENSORED_PENDING = "OBS_CENSORED_PENDING"
+    OBS_PARSED_ATTRIBUTED = "OBS_PARSED_ATTRIBUTED"

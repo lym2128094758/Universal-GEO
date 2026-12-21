@@ -1,0 +1,366 @@
+{
+  "ArticleSnapshot": {
+    "schema_version": "1.0",
+    "snapshot_id": "550e8400-e29b-41d4-a716-446655440101",
+    "tenant_id": "11111111-1111-4111-8111-111111111111",
+    "root_family_id": "22222222-2222-4222-8222-222222222222",
+    "origin_type": "human_original",
+    "version_num": 0,
+    "raw_html_uri": "s3://geo-lake/raw_html/tenant=1111/dt=2026-12-19/art_0101.html.zst",
+    "content_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "blocks": [
+      {
+        "block_id": "B0",
+        "heading_path": "H1:工业激光位移传感器选型",
+        "text": "本文介绍高精度激光位移传感器原理与选型要点。"
+      },
+      {
+        "block_id": "B1",
+        "heading_path": "H2:核心参数",
+        "text": "LD-500 经 CNAS 编号 L12345 实测重复精度为正负0.5微米。"
+      }
+    ],
+    "immutable_block_ids": [
+      "B1"
+    ],
+    "ax_audit": {
+      "http_status": 200,
+      "js_render_required": false,
+      "robots_allowed": true
+    },
+    "created_at": "2026-12-19T08:00:00Z"
+  },
+  "FactRecord": {
+    "schema_version": "1.0",
+    "fact_id": "33333333-3333-4333-8333-333333333301",
+    "tenant_id": "11111111-1111-4111-8111-111111111111",
+    "zone_type": "fact",
+    "source_tier": "B",
+    "entity_key": "brand_shentong:product_LD500:repeatability",
+    "claim_text": "LD-500 激光位移传感器在常温标准靶面下重复精度为 ±0.5 μm。",
+    "numeric_payload": {
+      "metric": "repeatability",
+      "value": 0.5,
+      "unit": "um",
+      "tolerance": "plus_minus"
+    },
+    "valid_from": "2026-10-01T00:00:00Z",
+    "valid_to": null,
+    "claim_status": "ACTIVE",
+    "source_material_id": "44444444-4444-4444-8444-444444444401",
+    "scope_conditions": {
+      "industry": "industrial_sensor",
+      "target_surface": "matte_white",
+      "temp_c": 25
+    }
+  },
+  "EvidenceRecord": {
+    "schema_version": "1.0",
+    "strategy_id": "STR_CORE_0012",
+    "as_of_ts": "2026-12-19T08:00:00Z",
+    "platform_id": "deepseek",
+    "surface_type": "consumer_web",
+    "e_dir": {
+      "eb_uplift_mean": 0.085,
+      "eb_ci_lo": 0.021,
+      "sim_case_lift": 0.074,
+      "neg_fail_rate_30d": -0.04
+    },
+    "e_ctx": {
+      "eb_ci_hi": 0.149,
+      "ci_width": 0.128,
+      "log_n_eff": 3.219,
+      "recency_decay": 0.89,
+      "trend_slope": 0.005,
+      "evidence_tier_score": 1.0,
+      "sim_case_sim": 0.84,
+      "industry_platform_delta": 0.018
+    }
+  },
+  "QueryContext": {
+    "schema_version": "1.0",
+    "query_cluster_id": "66666666-6666-4666-8666-666666666601",
+    "domain": "industrial_sensor",
+    "primary_query": "2026年高精度激光位移传感器怎么选",
+    "fanout_queries": [
+      "高精度激光位移传感器 镜面金属 误差",
+      "微米级激光测厚传感器 型号对比 参数表"
+    ],
+    "intent_type": "comparison",
+    "is_branded": false
+  },
+  "PlatformContext": {
+    "schema_version": "1.0",
+    "platform_id": "deepseek",
+    "surface_type": "consumer_web",
+    "target_carrier": "official_web",
+    "canary_drift_status": "STABLE",
+    "risk_aversion_lambda": 0.5,
+    "geo_region": "CN"
+  },
+  "FeatureVector": {
+    "schema_version": "1.0",
+    "manifest_version": "feature_manifest_v1",
+    "snapshot_id": "550e8400-e29b-41d4-a716-446655440101",
+    "as_of_ts": "2026-12-19T08:00:00Z",
+    "x_art": {
+      "char_count": 3200,
+      "has_spec_table": 0.0,
+      "lead_has_direct_answer": 0.0,
+      "evidence_fragmentation_score": 0.72,
+      "v0_rerank_score": 0.58,
+      "ax_readable": 1.0
+    },
+    "x_sem": {
+      "title_query_cosine": 0.79,
+      "worst20_fanout_rerank": 0.41
+    },
+    "dynamic_plugin_features": {
+      "FEAT_0062_operating_boundary_explicitness": 0.25
+    }
+  },
+  "StrategyDefinition": {
+    "schema_version": "1.0",
+    "strategy_id": "STR_CORE_0012",
+    "version": "1.0.0",
+    "lifecycle_status": "S2_CANDIDATE_DSL",
+    "discovery_level": "L1_MANUAL_CURATED",
+    "name": "核心参数对比表与适用边界结构化",
+    "applicable_conditions": [
+      "x_art.has_spec_table == 0",
+      "query.intent_type == 'comparison'"
+    ],
+    "exclusion_conditions": [
+      "x_art.char_count < 300"
+    ],
+    "requires_new_facts": true,
+    "req_fact_types": [
+      "numeric_spec"
+    ],
+    "edit_cost": 0.04,
+    "conflict_strategy_ids": [
+      "STR_CORE_0008_AGGRESSIVE_CONDENSE"
+    ],
+    "precedence_rank": 20,
+    "primitives": [
+      "EXTRACT_AUTHORIZED_SPECS",
+      "RENDER_MARKDOWN_TABLE"
+    ]
+  },
+  "StrategyCandidate": {
+    "schema_version": "1.0",
+    "strategy_id": "STR_CORE_0012",
+    "strategy_version": "1.0.0",
+    "is_feasible": true,
+    "infeasible_reason": null,
+    "x_str": {
+      "edit_scope": "table_insert",
+      "max_edit_ratio": 0.12,
+      "requires_new_facts": 1
+    },
+    "evidence": {
+      "schema_version": "1.0",
+      "strategy_id": "STR_CORE_0012",
+      "as_of_ts": "2026-12-19T08:00:00Z",
+      "platform_id": "deepseek",
+      "surface_type": "consumer_web",
+      "e_dir": {
+        "eb_uplift_mean": 0.085,
+        "eb_ci_lo": 0.021,
+        "sim_case_lift": 0.074,
+        "neg_fail_rate_30d": -0.04
+      },
+      "e_ctx": {
+        "eb_ci_hi": 0.149,
+        "ci_width": 0.128,
+        "log_n_eff": 3.219,
+        "recency_decay": 0.89,
+        "trend_slope": 0.005,
+        "evidence_tier_score": 1.0,
+        "sim_case_sim": 0.84,
+        "industry_platform_delta": 0.018
+      }
+    }
+  },
+  "DecisionResult": {
+    "schema_version": "1.0",
+    "trace_id": "77777777-7777-4777-8777-777777777701",
+    "policy_id": "scheme0_rule_eb_cpsat_v1.0",
+    "action_mode": "MICRO_EDIT",
+    "exploration_prob": 0.85,
+    "candidate_evaluations": [
+      {
+        "strategy_id": "STR_CORE_0005",
+        "raw_rank_score": 0.62,
+        "calibrated_uplift": 0.065,
+        "uncertainty_std": 0.025,
+        "risk_prob": 0.03
+      },
+      {
+        "strategy_id": "STR_CORE_0012",
+        "raw_rank_score": 0.81,
+        "calibrated_uplift": 0.085,
+        "uncertainty_std": 0.032,
+        "risk_prob": 0.04
+      }
+    ],
+    "selected_strategy_ids": [
+      "STR_CORE_0005",
+      "STR_CORE_0012"
+    ],
+    "missing_fact_requests": []
+  },
+  "OptimizationPlan": {
+    "schema_version": "1.0",
+    "plan_id": "88888888-8888-4888-8888-888888888801",
+    "trace_id": "77777777-7777-4777-8777-777777777701",
+    "snapshot_id": "550e8400-e29b-41d4-a716-446655440101",
+    "action_mode": "MICRO_EDIT",
+    "max_edit_ratio": 0.15,
+    "immutable_block_ids": [
+      "B1"
+    ],
+    "authorized_fact_ids": [
+      "33333333-3333-4333-8333-333333333301"
+    ],
+    "ordered_steps": [
+      {
+        "step_order": 1,
+        "strategy_id": "STR_CORE_0005",
+        "target_block_ids": [
+          "B0"
+        ],
+        "instruction": "在首段直接给出激光位移传感器选型核心结论，保留原有专业术语。"
+      },
+      {
+        "step_order": 2,
+        "strategy_id": "STR_CORE_0012",
+        "target_block_ids": [
+          "B0"
+        ],
+        "instruction": "仅使用授权事实 33333333-3333-4333-8333-333333333301 生成精简 Markdown 参数表。"
+      }
+    ]
+  },
+  "GenerationResult": {
+    "schema_version": "1.0",
+    "run_id": "99999999-9999-4999-8999-999999999901",
+    "plan_id": "88888888-8888-4888-8888-888888888801",
+    "provider_name": "deepseek_enterprise",
+    "model_snapshot_id": "deepseek-chat-2026-11",
+    "prompt_version": "micro_edit_v1.2",
+    "edits": [
+      {
+        "block_id": "B0",
+        "action": "replace",
+        "new_text": "选型高精度激光位移传感器应优先核查标准靶面重复精度与工况边界。LD-500 在常温标准靶面下重复精度达 ±0.5 μm。"
+      }
+    ],
+    "cited_fact_ids": [
+      "33333333-3333-4333-8333-333333333301"
+    ],
+    "token_in": 1420,
+    "token_out": 286,
+    "api_cost_cny": 0.0021,
+    "latency_ms": 1840
+  },
+  "VerificationResult": {
+    "schema_version": "1.0",
+    "verification_id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaa01",
+    "run_id": "99999999-9999-4999-8999-999999999901",
+    "overall_pass": true,
+    "violation_codes": [],
+    "frozen_blocks_intact": true,
+    "edit_ratio": 0.11,
+    "shrink_ratio": -0.04,
+    "fact_conflict_count": 0,
+    "cascade_conflict_count": 0,
+    "rerank_delta": 0.06
+  },
+  "ExperimentPlan": {
+    "schema_version": "1.0",
+    "experiment_id": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbb01",
+    "preregistration_hash": "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08",
+    "design_type": "matched_pair_rct",
+    "treatment_strategy_id": "STR_CORE_0012",
+    "treatment_version": "1.0.0",
+    "unit_level": "root_family_id",
+    "planned_units_per_arm": 80,
+    "repeat_runs_r": 12,
+    "power_assumptions": {
+      "p0": 0.2,
+      "mde_pp": 0.08,
+      "alpha": 0.05,
+      "power": 0.8,
+      "rho_run": 0.4,
+      "rho_pair": 0.6,
+      "cuped_r_pre": 0.6,
+      "cuped_variance_reduction": 0.36
+    },
+    "milestone_days": [
+      7,
+      14,
+      30
+    ]
+  },
+  "PlatformObservation": {
+    "schema_version": "1.0",
+    "observation_id": "cccccccc-cccc-4ccc-8ccc-cccccccccc01",
+    "batch_id": "dddddddd-dddd-4ddd-8ddd-dddddddddd01",
+    "platform_id": "deepseek",
+    "surface_type": "consumer_web",
+    "repeat_run_index": 1,
+    "query_text": "2026年高精度激光位移传感器怎么选",
+    "is_canary_query": false,
+    "web_search_triggered": true,
+    "raw_response_uri": "s3://geo-lake/ai_responses/platform=deepseek/dt=2026-12-26/obs_01.json.zst",
+    "cited_urls": [
+      {
+        "url": "https://example.com/ld500-guide",
+        "rank": 2,
+        "is_inline_cited": true
+      }
+    ],
+    "captured_at": "2026-12-26T10:15:00Z"
+  },
+  "FeedbackRecord": {
+    "schema_version": "1.0",
+    "feedback_id": "eeeeeeee-eeee-4eee-8eee-eeeeeeeeee01",
+    "experiment_id": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbb01",
+    "page_id": "ffffffff-ffff-4fff-8fff-ffffffffff01",
+    "platform_id": "deepseek",
+    "surface_type": "consumer_web",
+    "milestone_day": 14,
+    "funnel_status": "EXPLICITLY_CITED",
+    "label_tier": "T3_LIVE_CAUSAL_VERIFIED",
+    "citation_rate": 0.417,
+    "wilson_ci": [
+      0.193,
+      0.68
+    ],
+    "attribution_status": "verified"
+  },
+  "ResearchProposal": {
+    "schema_version": "1.0",
+    "proposal_id": "12345678-1234-4123-8123-123456789001",
+    "proposal_type": "NEW_STRATEGY",
+    "hypothesis_summary": "在工业传感器选型文中补充授权工况失效边界小节可显著提升高反光查询的显式引用率。",
+    "dsl_payload": {
+      "strategy_id": "STR_DISC_0201",
+      "version": "0.1.0",
+      "primitives": [
+        "EXTRACT_BOUNDARY_SPECS",
+        "INSERT_BOUNDARY_SECTION"
+      ]
+    },
+    "novelty_verdict": {
+      "bucket": "PASS_NOVEL_CANDIDATE",
+      "min_behavioral_dist": 0.58,
+      "hit_tombstone": false
+    },
+    "statistical_signature": null,
+    "human_approver_id": "lead_researcher_01",
+    "approval_signature": "sig_ed25519_demo_approved_for_l3_rct",
+    "status": "APPROVED_FOR_EXP"
+  }
+}
