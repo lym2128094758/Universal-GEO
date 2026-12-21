@@ -1,0 +1,113 @@
+{
+  "definition": {
+    "schema_version": "geo_dsl_v1.1",
+    "strategy_id": "STR_CORE_0007",
+    "version": "1.0.0",
+    "name": "时效与年份锚定",
+    "mechanism_spec": {
+      "summary": "在每个含时效数据的独立切片内嵌入精确绝对时间锚点，对齐中文引擎的高时效敏感排序（半衰期 39/68 天）",
+      "target_defects": [
+        "gap_07"
+      ],
+      "expected_effect_axes": [
+        "`F_ART_13`（<0.6→≥0.9）、`F_FCT_C02`（有效期健康度清晰化）"
+      ],
+      "known_risks": [
+        "表格列头变长可能在窄屏设备折行"
+      ]
+    },
+    "conditions": {
+      "applicable_all": [
+        {
+          "field": "x_art.F_ART_13",
+          "op": "LT",
+          "value": 0.6
+        },
+        {
+          "field": "x_art.F_ART_06",
+          "op": "GT",
+          "value": 0
+        }
+      ],
+      "exclusion_any": []
+    },
+    "fact_requirements": {
+      "requires_new_facts": true,
+      "required_fact_types": [
+        "temporal_metadata"
+      ],
+      "min_source_tier": "B"
+    },
+    "graph_relations": {
+      "conflicts_with": [
+        "STR_CORE_0018"
+      ],
+      "requires_prior": [],
+      "precedence_rank": 28
+    },
+    "execution_program": {
+      "primitives": [
+        "INLINE_TEMPORAL_ANCHOR"
+      ],
+      "edit_scope": "table_and_lead",
+      "slot_instruction_template": "① 扫描含相对时间词或无年份标注的数值块/表格；② 查询 `factual_claims.valid_period` 确认真实口径；③ 内联绝对年份与范围（如“2025 年复试线”）；④ 校验无 `E05` 伪造新鲜度违规"
+    },
+    "hard_constraints": {
+      "respect_frozen_blocks": true,
+      "no_fact_mutation": true,
+      "max_edit_ratio": 0.08,
+      "max_shrink_ratio": 0.1
+    },
+    "model_attributes": {
+      "edit_cost": 0.02,
+      "action_layer": "structure",
+      "is_noop": false,
+      "is_technical_only": false
+    }
+  },
+  "metadata": {
+    "problem_id": "gap_07",
+    "operation_ids": [
+      "OP_07A",
+      "OP_07B",
+      "OP_07C"
+    ],
+    "historical_id": "STR_07",
+    "research_name": "时效与年份锚定",
+    "applicable_genres": "政策规则、考研/招生分数线、产品报价、行业统计报告、软件版本说明",
+    "query_intents": "时效敏感类全意图（如“2026/2027 年……”“最新……”）",
+    "platform_hypothesis": "豆包、DeepSeek、Kimi、元宝、通义、文心、ChatGPT、Gemini（中文引擎实证强敏感）",
+    "verification": "`F_ART_13 >= 0.85`、消除关键块相对时间词、`E05` 核验为 0",
+    "rollback": "出现时间口径与 `valid_period` 不一致（`E05`）",
+    "failure_handling": "将 2024 年旧分数线强行改标为“2026 年最新分数线”以博取时效加权，触发 `E05` 一票否决",
+    "edit_boundary": "将“今年/最新/近期”替换为真实绝对年份（如“2025 年一志愿全日制”），在表头/段首注明统计截止日期",
+    "prohibited_edits": "严禁更改数据采集年份以冒充新鲜度；严禁修改冻结合同/公告文本",
+    "operation_risk_levels": [
+      "中（严防 `E05`）"
+    ],
+    "recorded_inputs": [
+      "F_ART_06",
+      "F_ART_13",
+      "F_FCT_C02",
+      "F_HIST_C03"
+    ],
+    "status_category": "CONTENT",
+    "parameter_version": "phase10-wp09-draft-v1",
+    "max_added_chars": 150,
+    "parameter_source": "phase10 appendix C / chapter 5; uncalibrated",
+    "predicate_source": "phase9 9B-3 §3.2; phase10 chapter 5 / appendix F; WP09 typed projection",
+    "source_reference": "phase9 9B-3 §3.2; phase10 chapter 5 / card 07",
+    "related_problem_ids": [
+      "DEF_FACT_CONFLICT",
+      "DEF_TEMPORAL_DETACHED"
+    ]
+  },
+  "research_evidence": {
+    "kind": "RESEARCH_HYPOTHESIS",
+    "reported_grade": "E1",
+    "references": "Tao et al. (2026, `arXiv:2607.15771`) *What Do Chinese-Language Generative Search Engines Cite and Surface?*",
+    "scope_limitations": "仅证明“时效锚定与新鲜度是中文平台显著观测因子”，单改写年份锚点的净因果效应仍待配对实验验证",
+    "project_effect_verified": false,
+    "project_evidence_level": null
+  }
+}

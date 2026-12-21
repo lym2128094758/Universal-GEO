@@ -1,0 +1,112 @@
+{
+  "definition": {
+    "schema_version": "geo_dsl_v1.1",
+    "strategy_id": "STR_CORE_0018",
+    "version": "1.0.0",
+    "name": "保持原文不修改（NO_OP）",
+    "mechanism_spec": {
+      "summary": "作为 CP-SAT 组合优化的显式零收益锚点（客观价值 = 0），当且仅当候选改写策略扣除编辑成本与风险惩罚后严格超过 `NO_OP` 时才允许动笔；同时作为全部 RCT 对照实验的强制基线臂",
+      "target_defects": [
+        "gap_18"
+      ],
+      "expected_effect_axes": [
+        "保护既有 `M13 自然点击`、`M04 既有引用率` 并节约 100% LLM 改写与人工审校成本"
+      ],
+      "known_risks": [
+        "极少数情况下可能错失微小边际提升（可接受的稳健性代价）"
+      ]
+    },
+    "conditions": {
+      "applicable_all": [],
+      "exclusion_any": []
+    },
+    "fact_requirements": {
+      "requires_new_facts": false,
+      "required_fact_types": [],
+      "min_source_tier": "NONE"
+    },
+    "graph_relations": {
+      "conflicts_with": [
+        "STR_CORE_0001",
+        "STR_CORE_0002",
+        "STR_CORE_0003",
+        "STR_CORE_0004",
+        "STR_CORE_0005",
+        "STR_CORE_0006",
+        "STR_CORE_0007",
+        "STR_CORE_0008",
+        "STR_CORE_0009",
+        "STR_CORE_0010",
+        "STR_CORE_0011",
+        "STR_CORE_0012",
+        "STR_CORE_0013",
+        "STR_CORE_0014",
+        "STR_CORE_0015",
+        "STR_CORE_0017"
+      ],
+      "requires_prior": [],
+      "precedence_rank": 999
+    },
+    "execution_program": {
+      "primitives": [
+        "NO_OP"
+      ],
+      "edit_scope": "none",
+      "slot_instruction_template": "① 汇总诊断得分与可行策略评估结果；② 确认不触发事实冲突或补料熔断；③ 裁决 `action_mode = \"NO_OP\"`、`selected_strategy_ids = []`；④ 跳过 WP12 LLM 生成直接落盘 `generation_runs`"
+    },
+    "hard_constraints": {
+      "respect_frozen_blocks": true,
+      "no_fact_mutation": true,
+      "max_edit_ratio": 0.0,
+      "max_shrink_ratio": 0.0
+    },
+    "model_attributes": {
+      "edit_cost": 0.0,
+      "action_layer": "noop",
+      "is_noop": true,
+      "is_technical_only": false
+    }
+  },
+  "metadata": {
+    "problem_id": "gap_18",
+    "operation_ids": [
+      "OP_18A",
+      "OP_18B",
+      "OP_18C"
+    ],
+    "historical_id": "STR_18",
+    "research_name": "保持原文（NO_OP）",
+    "applicable_genres": "全文体（恒为合法可行基准）",
+    "query_intents": "全意图",
+    "platform_hypothesis": "跨 8 平台全局通用基准",
+    "verification": "输出版本 SHA-256 与原稿逐字节相等，且 `generation_runs` 完整记录未选策略淘汰原因",
+    "rollback": "无需回滚（零改动）；若后续哨兵监测发现页面引用率随平台漂移下滑，则重新触发诊断评估",
+    "failure_handling": "规则阈值设置过于保守导致 90% 的明显有缺陷稿件也被判 `NO_OP`，丧失主动 GEO 增益价值（需在 `9B3-001` 敏感性分析中校准）",
+    "edit_boundary": "0 字符改动；输出结构化体检摘要、不修改理由与哨兵监测建议",
+    "prohibited_edits": "禁止调用生成 LLM 润色任何正文字符",
+    "operation_risk_levels": [
+      "零"
+    ],
+    "recorded_inputs": [
+      "F_HIST_C01",
+      "F_HIST_C02"
+    ],
+    "status_category": "SYSTEM_PROTECTION",
+    "parameter_version": "phase10-wp09-draft-v1",
+    "max_added_chars": 0,
+    "parameter_source": "phase10 appendix C / chapter 5; uncalibrated",
+    "predicate_source": "phase9 9B-3 §3.2; phase10 chapter 5 / appendix F; WP09 typed projection",
+    "source_reference": "phase9 9B-3 §3.2; phase10 chapter 5 / card 18",
+    "related_problem_ids": [
+      "DEF_NO_ACTIONABLE_GAP"
+    ]
+  },
+  "research_evidence": {
+    "kind": "BASELINE_CONTROL",
+    "reported_grade": "E4_BASELINE",
+    "references": "SearchPilot (2026) 115 项线上 AI 分割测试；Puerto et al. (NeurIPS 2025) *C-SEO Bench*；Aggarwal et al. (KDD 2024) 表 2",
+    "scope_limitations": "全局最强实证基线，任何优化引擎必须证明其净收益显著跑赢 `NO_OP`",
+    "project_effect_verified": false,
+    "project_evidence_level": null
+  }
+}

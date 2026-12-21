@@ -1,0 +1,123 @@
+{
+  "definition": {
+    "schema_version": "geo_dsl_v1.1",
+    "strategy_id": "STR_CORE_0002",
+    "version": "1.0.0",
+    "name": "结构化摘要",
+    "mechanism_spec": {
+      "summary": "在文档顶部构造高密度、语义自包含的摘要切片，覆盖各核心 H2 要点并显式标明适用范围",
+      "target_defects": [
+        "gap_02"
+      ],
+      "expected_effect_axes": [
+        "`F_STR_C03`（0→≥0.8）、`F_ART_08`（间接改善）、`F_ART_04`（首屏实词密度）"
+      ],
+      "known_risks": [
+        "首屏篇幅拉长；在传统 SEO 页面可能分流页面深度点击"
+      ]
+    },
+    "conditions": {
+      "applicable_all": [
+        {
+          "field": "ctx.char_count",
+          "op": "GT",
+          "value": 2500
+        },
+        {
+          "field": "ctx.has_structured_summary",
+          "op": "EQ",
+          "value": false
+        }
+      ],
+      "exclusion_any": [
+        {
+          "field": "ctx.high_traffic",
+          "op": "EQ",
+          "value": true
+        },
+        {
+          "field": "ctx.protected_lead",
+          "op": "EQ",
+          "value": true
+        }
+      ]
+    },
+    "fact_requirements": {
+      "requires_new_facts": false,
+      "required_fact_types": [],
+      "min_source_tier": "NONE"
+    },
+    "graph_relations": {
+      "conflicts_with": [
+        "STR_CORE_0018"
+      ],
+      "requires_prior": [],
+      "precedence_rank": 55
+    },
+    "execution_program": {
+      "primitives": [
+        "INSERT_EXEC_SUMMARY"
+      ],
+      "edit_scope": "lead_paragraph",
+      "slot_instruction_template": "① 扫描正文已调整完毕的各 H2 小节（建议在结构/事实策略之后执行）；② 每节提炼 1 条含具体主体与结论的原子要点；③ 补充 1 句适用范围边界；④ 逐条核验与正文 100% 一致"
+    },
+    "hard_constraints": {
+      "respect_frozen_blocks": true,
+      "no_fact_mutation": true,
+      "max_edit_ratio": 0.1,
+      "max_shrink_ratio": 0.1
+    },
+    "model_attributes": {
+      "edit_cost": 0.03,
+      "action_layer": "structure",
+      "is_noop": false,
+      "is_technical_only": false
+    }
+  },
+  "metadata": {
+    "problem_id": "gap_02",
+    "operation_ids": [
+      "OP_02A",
+      "OP_02B",
+      "OP_02C",
+      "OP_02D"
+    ],
+    "historical_id": "STR_02",
+    "research_name": "结构化摘要",
+    "applicable_genres": "深度白皮书、长评测、行业研报、政策汇编（`char_count > 2500`）",
+    "query_intents": "`definition / comparison / review`（信息综览与对比类）",
+    "platform_hypothesis": "CNGEO 在文心/DeepSeek/通义/豆包固定 5 源模拟有效；海外高自然流量页存在点击下跌反例，须分场景谨慎使用",
+    "verification": "摘要长度 ≤ 200 字、覆盖 ≥ 70% 核心 H2 主题、独立可读、闭卷核验 0 幻觉",
+    "rollback": "摘要与正文出现数值/范围不一致，或官网观测窗口内自然点击 `M13` 显著下滑",
+    "failure_handling": "某高流量旅游/攻略站（如 SearchPilot 披露的 Omio 案例）在首屏添加 TL;DR 摘要框，导致传统搜索零点击上升、自然点击率下跌 6.5%",
+    "edit_boundary": "插入 3–5 条要点框（≤200 字），每条绑定具体主语、数据/结论与适用范围",
+    "prohibited_edits": "严禁改动正文冻结块；严禁写成无信息量的“本文将介绍三个方面”式目录废话",
+    "operation_risk_levels": [
+      "低"
+    ],
+    "recorded_inputs": [
+      "F_ART_04",
+      "F_ART_08",
+      "F_ART_16",
+      "F_HIST_C01",
+      "F_STR_C03"
+    ],
+    "status_category": "CONTENT",
+    "parameter_version": "phase10-wp09-draft-v1",
+    "max_added_chars": 260,
+    "parameter_source": "phase10 appendix C / chapter 5; uncalibrated",
+    "predicate_source": "phase9 9B-3 §3.2; phase10 chapter 5 / appendix F; WP09 typed projection",
+    "source_reference": "phase9 9B-3 §3.2; phase10 chapter 5 / card 02",
+    "related_problem_ids": [
+      "DEF_LONG_DOC_NO_SUMMARY"
+    ]
+  },
+  "research_evidence": {
+    "kind": "RESEARCH_HYPOTHESIS",
+    "reported_grade": "E1",
+    "references": "李彤等 (《软件学报》2026) *CNGEO*；SearchPilot (2026) 115 项线上 AI 分割测试；Chen & Koudas (2026)",
+    "scope_limitations": "仅适合长文低自然流量/新稿或第三方知识载体（知乎/公众号）；严禁无脑套用于官网高点击核心页",
+    "project_effect_verified": false,
+    "project_evidence_level": null
+  }
+}

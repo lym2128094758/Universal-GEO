@@ -1,0 +1,113 @@
+{
+  "definition": {
+    "schema_version": "geo_dsl_v1.1",
+    "strategy_id": "STR_CORE_0013",
+    "version": "1.0.0",
+    "name": "缺失事实补充",
+    "mechanism_spec": {
+      "summary": "向原稿注入仅存于租户闭卷知识库的高信息熵 A/B 级一手实测/公告事实，打破纯改写零和博弈，同步提供 `M08 事实正确采纳率` 的可归因探针锚点",
+      "target_defects": [
+        "gap_13"
+      ],
+      "expected_effect_axes": [
+        "`F_ART_05`（上升）、`F_ART_06`（上升）、`F_ART_07`（上升）、`F_FCT_C01`（下降）、`F_FCT_C05`（缺口消除）"
+      ],
+      "known_risks": [
+        "若一次性塞入过多无关细节数据会拉低阅读流畅度与主题聚焦度"
+      ]
+    },
+    "conditions": {
+      "applicable_all": [
+        {
+          "field": "ctx.unique_fact_gap",
+          "op": "EQ",
+          "value": true
+        }
+      ],
+      "exclusion_any": []
+    },
+    "fact_requirements": {
+      "requires_new_facts": true,
+      "required_fact_types": [
+        "tier_AB_unique_fact"
+      ],
+      "min_source_tier": "B"
+    },
+    "graph_relations": {
+      "conflicts_with": [
+        "STR_CORE_0018"
+      ],
+      "requires_prior": [],
+      "precedence_rank": 18
+    },
+    "execution_program": {
+      "primitives": [
+        "INJECT_VERIFIED_FACT"
+      ],
+      "edit_scope": "target_paragraphs",
+      "slot_instruction_template": "① 按 `decided_at` 截断检索租户有效 A/B 级未引事实；② 按与主/子问相关性排序挑选 Top 2–5 条入白名单；③ 受控注入目标块并强制 LLM 返回 `cited_fact_ids`；④ 运行跨段级联扫描检查是否存在与新事实冲突的旧定性描述（防 `EditPropBench` 漏改）；⑤ 通过闭卷原子核验"
+    },
+    "hard_constraints": {
+      "respect_frozen_blocks": true,
+      "no_fact_mutation": true,
+      "max_edit_ratio": 0.15,
+      "max_shrink_ratio": 0.1
+    },
+    "model_attributes": {
+      "edit_cost": 0.03,
+      "action_layer": "fact",
+      "is_noop": false,
+      "is_technical_only": false
+    }
+  },
+  "metadata": {
+    "problem_id": "gap_13",
+    "operation_ids": [
+      "OP_13A",
+      "OP_13B",
+      "OP_13C",
+      "OP_13D"
+    ],
+    "historical_id": "STR_13",
+    "research_name": "缺失事实补充",
+    "applicable_genres": "全文体（只要租户知识库存在未引用的高质量 A/B 级有效事实）",
+    "query_intents": "全意图",
+    "platform_hypothesis": "跨 8 平台理论最高杠杆策略（Aggarwal Statistics +30.6% PAWC + VCR 可核验事实奖励机理）",
+    "verification": "全部注入事实均匹配 `authorized_fact_ids`、闭卷核验 0 冲突、跨段级联冲突 = 0、`F_FCT_C05` 下降",
+    "rollback": "任一 `E01/E04` 违规、跨段级联矛盾未清除，或客户撤回对应资料授权（`POST /materials/{id}/revoke`）",
+    "failure_handling": "注入新的“上线周期 78 天”事实后，未同步更新文末原有“最快一周全厂上线”的旧营销句，造成文内前后矛盾（`EditPropBench` 级联漏改）",
+    "edit_boundary": "将授权事实以“主体 + 数值/结论 + 条件 + 出处 + 年份”形式自然融入目标段落，并同步清理同段内原有的空泛模糊形容词（如将“速度很快”替换为授权实测数据）",
+    "prohibited_edits": "严禁篡改授权事实数值、单位与适用条件；严禁修改冻结块；严禁引用 `authorized_fact_ids` 之外的任何数字",
+    "operation_risk_levels": [
+      "中高",
+      "低",
+      "高",
+      "高（严防 `E01/E04`）"
+    ],
+    "recorded_inputs": [
+      "F_ART_05",
+      "F_ART_06",
+      "F_ART_07",
+      "F_FCT_C01",
+      "F_FCT_C05"
+    ],
+    "status_category": "CONTENT",
+    "parameter_version": "phase10-wp09-draft-v1",
+    "max_added_chars": 450,
+    "parameter_source": "phase10 appendix C / chapter 5; uncalibrated",
+    "predicate_source": "phase9 9B-3 §3.2; phase10 chapter 5 / appendix F; WP09 typed projection",
+    "source_reference": "phase9 9B-3 §3.2; phase10 chapter 5 / card 13",
+    "related_problem_ids": [
+      "DEF_MISSING_UNIQUE_FACTS",
+      "DEF_UNSOURCED_CLAIMS"
+    ]
+  },
+  "research_evidence": {
+    "kind": "RESEARCH_HYPOTHESIS",
+    "reported_grade": "E1",
+    "references": "Aggarwal et al. (KDD 2024) *Statistics Addition*；Xu et al. (2026) *VCR*；Kruthof (2026) *EditPropBench*；Wu et al. (ICLR 2026) *AutoGEO*",
+    "scope_limitations": "核心价值在于“增量一手独家真事实”；若只是搬运全网已有公知数据则无法突破零和博弈",
+    "project_effect_verified": false,
+    "project_evidence_level": null
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "definition": {
+    "schema_version": "geo_dsl_v1.1",
+    "strategy_id": "STR_CORE_0009",
+    "version": "1.0.0",
+    "name": "实体名称明确化",
+    "mechanism_spec": {
+      "summary": "在标题、首段与核心小节显式锚定标准实体全称与核心查询实词，打通“BM25 词面召回 + 稠密语义对齐 + 实体知识图谱归属”三道关口，同时硬控词频防堆砌惩罚",
+      "target_defects": [
+        "gap_09"
+      ],
+      "expected_effect_axes": [
+        "`F_ART_03`（<0.7→1.0）、`F_SEM_C01`（上升）、`F_SEM_C03`（上升）、`F_QRY_01`（BM25 对齐提升）"
+      ],
+      "known_risks": [
+        "若修改高流量存量页的 H1 标题，短期可能引起传统搜索引擎排名重估波动（高流量页优先改首段而不动 H1）"
+      ]
+    },
+    "conditions": {
+      "applicable_all": [
+        {
+          "field": "x_art.F_ART_03",
+          "op": "LT",
+          "value": 0.7
+        }
+      ],
+      "exclusion_any": []
+    },
+    "fact_requirements": {
+      "requires_new_facts": false,
+      "required_fact_types": [],
+      "min_source_tier": "NONE"
+    },
+    "graph_relations": {
+      "conflicts_with": [
+        "STR_CORE_0018"
+      ],
+      "requires_prior": [],
+      "precedence_rank": 10
+    },
+    "execution_program": {
+      "primitives": [
+        "MIRROR_ENTITY_META"
+      ],
+      "edit_scope": "metadata_and_headings",
+      "slot_instruction_template": "① 比对标题/首段与租户标准实体词典及 `QueryContext` 核心实词；② 替换模糊泛指为“全称（缩写）”；③ 检查词频上限与自然可读性；④ 复测 BM25 分不降反升且改幅 `<= 0.05`"
+    },
+    "hard_constraints": {
+      "respect_frozen_blocks": true,
+      "no_fact_mutation": true,
+      "max_edit_ratio": 0.05,
+      "max_shrink_ratio": 0.05
+    },
+    "model_attributes": {
+      "edit_cost": 0.01,
+      "action_layer": "meta",
+      "is_noop": false,
+      "is_technical_only": false
+    }
+  },
+  "metadata": {
+    "problem_id": "gap_09",
+    "operation_ids": [
+      "OP_09A",
+      "OP_09B",
+      "OP_09C",
+      "OP_09D",
+      "OP_09E"
+    ],
+    "historical_id": "STR_09",
+    "research_name": "实体名称明确化",
+    "applicable_genres": "全文体（评测、教程、白皮书、产品页、课程页、政策页）",
+    "query_intents": "全意图（含品牌词与无品牌词对比/选型问法）",
+    "platform_hypothesis": "跨 8 平台基础召回强假设（SAGEO Arena + CNGEO 双向支撑，但须严控堆砌红线）",
+    "verification": "`F_ART_03 >= 0.90`、核心实体密度在安全区间内、BM25 分较原稿持平或上升",
+    "rollback": "触发关键词堆砌检测、核心查询 BM25 掉分或人工判定语义生硬",
+    "failure_handling": "为追求关键词覆盖，在 200 字首段内连续塞入 7 次“考研 408 辅导班推荐”，触发大模型反作弊降权（模拟 Aggarwal −8.3%）且人类观感极差",
+    "edit_boundary": "仅将泛指词（“本产品/该校/该软件”）或残缺简称补全为标准全称（首次附缩写），并在不破坏语法的前提下自然对齐 1–2 个主查询核心词",
+    "prohibited_edits": "严禁关键词机械重复堆砌；严禁改坏高流量老文既有的核心 SEO H1 词干；严禁修改冻结块",
+    "operation_risk_levels": [
+      "低"
+    ],
+    "recorded_inputs": [
+      "F_ART_03",
+      "F_QRY_01",
+      "F_SEM_C01",
+      "F_SEM_C03"
+    ],
+    "status_category": "CONTENT",
+    "parameter_version": "phase10-wp09-draft-v1",
+    "max_added_chars": 120,
+    "parameter_source": "phase10 appendix C / chapter 5; uncalibrated",
+    "predicate_source": "phase9 9B-3 §3.2; phase10 chapter 5 / appendix F; WP09 typed projection",
+    "source_reference": "phase9 9B-3 §3.2; phase10 chapter 5 / card 09",
+    "related_problem_ids": [
+      "DEF_LOW_ENTITY_COV"
+    ]
+  },
+  "research_evidence": {
+    "kind": "RESEARCH_HYPOTHESIS",
+    "reported_grade": "E2",
+    "references": "Kim et al. (KDD 2026) *SAGEO Arena*；李彤等 (《软件学报》2026) *CNGEO*；Aggarwal et al. (KDD 2024) *Keyword Stuffing* 反证",
+    "scope_limitations": "混合检索下的“自然实体覆盖 vs 堆砌惩罚”精确拐点尚未在中文真实平台测得（关联 `GEO-037`）",
+    "project_effect_verified": false,
+    "project_evidence_level": null
+  }
+}

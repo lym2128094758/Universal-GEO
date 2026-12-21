@@ -1,0 +1,274 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ugeo.internal/schemas/geo-strategy-dsl-v1.0.json",
+  "title": "GEO-Strategy-DSL v1.0",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "strategy_id",
+    "version",
+    "name",
+    "mechanism_spec",
+    "conditions",
+    "fact_requirements",
+    "graph_relations",
+    "execution_program",
+    "hard_constraints",
+    "model_attributes"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "geo_dsl_v1.0"
+    },
+    "strategy_id": {
+      "type": "string",
+      "pattern": "^STR_(CORE|DISC)_[0-9]{4}$"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 120
+    },
+    "mechanism_spec": {
+      "type": "object",
+      "required": [
+        "summary",
+        "target_defects",
+        "expected_effect_axes",
+        "known_risks"
+      ],
+      "properties": {
+        "summary": {
+          "type": "string",
+          "minLength": 10
+        },
+        "target_defects": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        },
+        "expected_effect_axes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        },
+        "known_risks": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "conditions": {
+      "type": "object",
+      "required": [
+        "applicable_all",
+        "exclusion_any"
+      ],
+      "properties": {
+        "applicable_all": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/predicate"
+          }
+        },
+        "exclusion_any": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/predicate"
+          }
+        }
+      }
+    },
+    "fact_requirements": {
+      "type": "object",
+      "required": [
+        "requires_new_facts",
+        "required_fact_types",
+        "min_source_tier"
+      ],
+      "properties": {
+        "requires_new_facts": {
+          "type": "boolean"
+        },
+        "required_fact_types": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "min_source_tier": {
+          "type": "string",
+          "enum": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "NONE"
+          ]
+        }
+      }
+    },
+    "graph_relations": {
+      "type": "object",
+      "required": [
+        "conflicts_with",
+        "requires_prior",
+        "precedence_rank"
+      ],
+      "properties": {
+        "conflicts_with": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "requires_prior": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "precedence_rank": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 999
+        }
+      }
+    },
+    "execution_program": {
+      "type": "object",
+      "required": [
+        "primitives",
+        "edit_scope",
+        "slot_instruction_template"
+      ],
+      "properties": {
+        "primitives": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        },
+        "edit_scope": {
+          "type": "string",
+          "enum": [
+            "none",
+            "metadata_and_headings",
+            "headings_only",
+            "lead_paragraph",
+            "target_paragraphs",
+            "table_insert",
+            "table_and_lead",
+            "section_insert",
+            "tail_section",
+            "global_lexical",
+            "technical_metadata"
+          ]
+        },
+        "slot_instruction_template": {
+          "type": "string",
+          "minLength": 5
+        }
+      }
+    },
+    "hard_constraints": {
+      "type": "object",
+      "required": [
+        "respect_frozen_blocks",
+        "no_fact_mutation",
+        "max_edit_ratio",
+        "max_shrink_ratio"
+      ],
+      "properties": {
+        "respect_frozen_blocks": {
+          "const": true
+        },
+        "no_fact_mutation": {
+          "const": true
+        },
+        "max_edit_ratio": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 0.5
+        },
+        "max_shrink_ratio": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 0.2
+        }
+      }
+    },
+    "model_attributes": {
+      "type": "object",
+      "required": [
+        "edit_cost",
+        "action_layer",
+        "is_noop",
+        "is_technical_only"
+      ],
+      "properties": {
+        "edit_cost": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0
+        },
+        "action_layer": {
+          "type": "string",
+          "enum": [
+            "meta",
+            "structure",
+            "fact",
+            "technical",
+            "noop"
+          ]
+        },
+        "is_noop": {
+          "type": "boolean"
+        },
+        "is_technical_only": {
+          "type": "boolean"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "predicate": {
+      "type": "object",
+      "required": [
+        "op",
+        "field",
+        "value"
+      ],
+      "properties": {
+        "op": {
+          "type": "string",
+          "enum": [
+            "EQ",
+            "NE",
+            "LT",
+            "LE",
+            "GT",
+            "GE",
+            "IN"
+          ]
+        },
+        "field": {
+          "type": "string"
+        },
+        "value": {}
+      }
+    }
+  }
+}

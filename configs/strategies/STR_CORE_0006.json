@@ -1,0 +1,111 @@
+{
+  "definition": {
+    "schema_version": "geo_dsl_v1.1",
+    "strategy_id": "STR_CORE_0006",
+    "version": "1.0.0",
+    "name": "数值与条件绑定",
+    "mechanism_spec": {
+      "summary": "在单句/单切片内形成完整“主体 + 数值 + 单位 + 工况/样本条件”自足证据单元，阻断切片语义断裂",
+      "target_defects": [
+        "gap_06"
+      ],
+      "expected_effect_axes": [
+        "`F_EXT_C04`（上升）、`F_ART_09`（下降）、`M08 事实正确采纳率`、`M09 引文支撑度`"
+      ],
+      "known_risks": [
+        "单个句子信息密度高、句式略长（需配合 `F_RSK_C02` 控制单句 ≤ 65 字）"
+      ]
+    },
+    "conditions": {
+      "applicable_all": [
+        {
+          "field": "x_art.F_ART_06",
+          "op": "GT",
+          "value": 0
+        },
+        {
+          "field": "x_art.F_ART_09",
+          "op": "GT",
+          "value": 0.5
+        }
+      ],
+      "exclusion_any": []
+    },
+    "fact_requirements": {
+      "requires_new_facts": true,
+      "required_fact_types": [
+        "condition_spec"
+      ],
+      "min_source_tier": "B"
+    },
+    "graph_relations": {
+      "conflicts_with": [
+        "STR_CORE_0018"
+      ],
+      "requires_prior": [],
+      "precedence_rank": 25
+    },
+    "execution_program": {
+      "primitives": [
+        "BIND_VALUE_CONDITION"
+      ],
+      "edit_scope": "target_paragraphs",
+      "slot_instruction_template": "① 定位裸数值句（缺单位或条件在 2 段以外）；② 从正文后段或 `scope_conditions` 提取合法条件；③ 在数值同句以括号或状语绑定（如“在 25℃ 标准白陶瓷靶面下，n=50 次实测”）；④ 核验不超改幅 `0.10` 且无事实变化"
+    },
+    "hard_constraints": {
+      "respect_frozen_blocks": true,
+      "no_fact_mutation": true,
+      "max_edit_ratio": 0.1,
+      "max_shrink_ratio": 0.05
+    },
+    "model_attributes": {
+      "edit_cost": 0.02,
+      "action_layer": "fact",
+      "is_noop": false,
+      "is_technical_only": false
+    }
+  },
+  "metadata": {
+    "problem_id": "gap_06",
+    "operation_ids": [
+      "OP_06A",
+      "OP_06B",
+      "OP_06C"
+    ],
+    "historical_id": "STR_06",
+    "research_name": "数值与条件绑定",
+    "applicable_genres": "评测文、技术白皮书、科研报告、课程通过率/上岸数据说明、政策标准",
+    "query_intents": "`comparison / review / troubleshooting`",
+    "platform_hypothesis": "跨 8 平台高可信度通用假设",
+    "verification": "`F_EXT_C04` 提升、`F_ART_09` 降低、闭卷核验全部条件-数值归属正确",
+    "rollback": "条件归属错配（`E04`）或长句比例飙升致可读性显著恶化",
+    "failure_handling": "误把另一款型号的测试温度条件张冠李戴绑定到当前型号数值上（`E04`）",
+    "edit_boundary": "仅在数值所在句补入单位、口径、样本量或测试环境，保持原数值不变",
+    "prohibited_edits": "严禁编造样本量或实验环境；严禁修改原始数字或将相对百分比改为百分点",
+    "operation_risk_levels": [
+      "中"
+    ],
+    "recorded_inputs": [
+      "F_ART_06",
+      "F_ART_09",
+      "F_EXT_C04"
+    ],
+    "status_category": "CONTENT",
+    "parameter_version": "phase10-wp09-draft-v1",
+    "max_added_chars": 200,
+    "parameter_source": "phase10 appendix C / chapter 5; uncalibrated",
+    "predicate_source": "phase9 9B-3 §3.2; phase10 chapter 5 / appendix F; WP09 typed projection",
+    "source_reference": "phase9 9B-3 §3.2; phase10 chapter 5 / card 06",
+    "related_problem_ids": [
+      "DEF_EVIDENCE_FRAG"
+    ]
+  },
+  "research_evidence": {
+    "kind": "RESEARCH_HYPOTHESIS",
+    "reported_grade": "E1",
+    "references": "Aloteibi (*Information* 2026) *Evidence Fragmentation*；Xu et al. (2026, `arXiv:2608.11390`) VCR；`LIVE-GEO` (2026) 数值忠实核查",
+    "scope_limitations": "仅限含客观量化数据的专业/评测/政策类文本；纯定性叙事不适用",
+    "project_effect_verified": false,
+    "project_evidence_level": null
+  }
+}

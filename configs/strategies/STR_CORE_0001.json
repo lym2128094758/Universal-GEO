@@ -1,0 +1,126 @@
+{
+  "definition": {
+    "schema_version": "geo_dsl_v1.1",
+    "strategy_id": "STR_CORE_0001",
+    "version": "1.0.0",
+    "name": "结论前置",
+    "mechanism_spec": {
+      "summary": "利用大模型长上下文首位注意力偏置（Primacy Bias）及搜索摘要首屏截断窗口，降低生成抽取成本",
+      "target_defects": [
+        "gap_01"
+      ],
+      "expected_effect_axes": [
+        "`F_ART_08`（0→1）、`F_ART_03`（首屏实体覆率上升）、`F_QRY_01`（首屏检索对齐）"
+      ],
+      "known_risks": [
+        "削弱品牌故事性或长文叙事过渡；部分信息型页面若首屏剧透全部答案可能降低用户继续向下阅读时长"
+      ]
+    },
+    "conditions": {
+      "applicable_all": [
+        {
+          "field": "x_art.F_ART_08",
+          "op": "EQ",
+          "value": 0
+        },
+        {
+          "field": "ctx.existing_conclusion",
+          "op": "EQ",
+          "value": true
+        }
+      ],
+      "exclusion_any": [
+        {
+          "field": "ctx.protected_lead",
+          "op": "EQ",
+          "value": true
+        },
+        {
+          "field": "ctx.protected_genre",
+          "op": "EQ",
+          "value": true
+        }
+      ]
+    },
+    "fact_requirements": {
+      "requires_new_facts": false,
+      "required_fact_types": [],
+      "min_source_tier": "NONE"
+    },
+    "graph_relations": {
+      "conflicts_with": [
+        "STR_CORE_0018"
+      ],
+      "requires_prior": [],
+      "precedence_rank": 50
+    },
+    "execution_program": {
+      "primitives": [
+        "LEAD_ANSWER_SYNTHESIS"
+      ],
+      "edit_scope": "lead_paragraph",
+      "slot_instruction_template": "① 从后文抽取已核验主结论句与适用条件；② 在首段前 250 字内按“主语实体 + 核心结论 + 适用前提”重组 2–3 句；③ 保留原文核心实体词与专业术语；④ 校验总改幅 `<= 0.10` 且无新增事实"
+    },
+    "hard_constraints": {
+      "respect_frozen_blocks": true,
+      "no_fact_mutation": true,
+      "max_edit_ratio": 0.1,
+      "max_shrink_ratio": 0.15
+    },
+    "model_attributes": {
+      "edit_cost": 0.02,
+      "action_layer": "structure",
+      "is_noop": false,
+      "is_technical_only": false
+    }
+  },
+  "metadata": {
+    "problem_id": "gap_01",
+    "operation_ids": [
+      "OP_01A",
+      "OP_01B",
+      "OP_01C"
+    ],
+    "historical_id": "STR_01",
+    "research_name": "结论前置",
+    "applicable_genres": "评测、选型指南、教程、白皮书、政策解读（`F_ART_02 ∈ {0,1,2,3,5}`）",
+    "query_intents": "全意图（`definition / comparison / howto / troubleshooting / review`）",
+    "platform_hypothesis": "跨 8 平台通用假设（待分平台实测验证）",
+    "verification": "修改后重新提取 `F_ART_08 == 1`、首段 ≤ 250 字含核心结论、核心实体未丢失、闭卷事实冲突 = 0",
+    "rollback": "触发 `E01/E04` 事实失真、本地重排分较原稿下降超阈值（如 >5%），或上线后自然点击显著下跌",
+    "failure_handling": "将后文“特定工况下达 ±0.5 μm”的限定前提省去，在首段简写为“精度高达 ±0.5 μm”，导致断章取义（`E04`）",
+    "edit_boundary": "仅允许在首段前 250 字内重写导语并提炼已有结论，原背景铺垫可后移至第 2 节",
+    "prohibited_edits": "严禁改动 `immutable_block_ids`、严禁删减核心品牌/型号词、严禁夸大结论语气或添加原稿无依据的新判断",
+    "operation_risk_levels": [
+      "中低",
+      "低"
+    ],
+    "recorded_inputs": [
+      "F_ART_02",
+      "F_ART_03",
+      "F_ART_08",
+      "F_ART_16",
+      "F_HIST_C01",
+      "F_QRY_01",
+      "F_RSK_C01",
+      "F_RSK_C03"
+    ],
+    "status_category": "CONTENT",
+    "parameter_version": "phase10-wp09-draft-v1",
+    "max_added_chars": 150,
+    "parameter_source": "phase10 appendix C / chapter 5; uncalibrated",
+    "predicate_source": "phase9 9B-3 §3.2; phase10 chapter 5 / appendix F; WP09 typed projection",
+    "source_reference": "phase9 9B-3 §3.2; phase10 chapter 5 / card 01",
+    "related_problem_ids": [
+      "DEF_MISSING_LEAD_ANSWER"
+    ]
+  },
+  "research_evidence": {
+    "kind": "RESEARCH_HYPOTHESIS",
+    "reported_grade": "E1",
+    "references": "Liu et al. (TACL 2024) *Lost in the Middle*；李彤等 (《软件学报》2026) *CNGEO*",
+    "scope_limitations": "属长上下文注意力与纯生成间接/模拟证据，尚未经本项目真实中文多平台独立单因素 RCT 证实",
+    "project_effect_verified": false,
+    "project_evidence_level": null
+  }
+}

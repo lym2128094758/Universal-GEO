@@ -1,0 +1,111 @@
+{
+  "definition": {
+    "schema_version": "geo_dsl_v1.1",
+    "strategy_id": "STR_CORE_0015",
+    "version": "1.0.0",
+    "name": "关键术语规范",
+    "mechanism_spec": {
+      "summary": "采取 **“增量并存而非覆盖替换（Additive Co-existence）”** 机制——保留用户高频搜索口语词以保 BM25 召回（化解 SAGEO −14% 风险），同时并列引入正式标准术语以获生成阶段权威加分（承接 CNGEO +13.48%）",
+      "target_defects": [
+        "gap_15"
+      ],
+      "expected_effect_axes": [
+        "`F_SEM_C02`（上升）、`F_SEM_C03`（上升）、`F_QRY_01`（不降反升）"
+      ],
+      "known_risks": [
+        "括号并列术语过多会使行文显得学术化/冗长（限每核心概念首次出现并列 1 次）"
+      ]
+    },
+    "conditions": {
+      "applicable_all": [
+        {
+          "field": "ctx.terminology_conflict",
+          "op": "EQ",
+          "value": true
+        }
+      ],
+      "exclusion_any": []
+    },
+    "fact_requirements": {
+      "requires_new_facts": true,
+      "required_fact_types": [
+        "terminology_glossary"
+      ],
+      "min_source_tier": "B"
+    },
+    "graph_relations": {
+      "conflicts_with": [
+        "STR_CORE_0018"
+      ],
+      "requires_prior": [
+        "STR_CORE_0009"
+      ],
+      "precedence_rank": 12
+    },
+    "execution_program": {
+      "primitives": [
+        "NORMALIZE_TERMINOLOGY"
+      ],
+      "edit_scope": "global_lexical",
+      "slot_instruction_template": "① 扫描正文术语别名冲突与可补充的行业标准术语；② 对照 `terminology_glossary` 生成并存替换表；③ 执行“口语词（标准术语）”增量改写并统一混乱别名；④ 本地复测 BM25 得分 ≥ 原稿且改幅 `<= 0.06`"
+    },
+    "hard_constraints": {
+      "respect_frozen_blocks": true,
+      "no_fact_mutation": true,
+      "max_edit_ratio": 0.06,
+      "max_shrink_ratio": 0.05
+    },
+    "model_attributes": {
+      "edit_cost": 0.015,
+      "action_layer": "meta",
+      "is_noop": false,
+      "is_technical_only": false
+    }
+  },
+  "metadata": {
+    "problem_id": "gap_15",
+    "operation_ids": [
+      "OP_15A",
+      "OP_15B",
+      "OP_15C",
+      "OP_15D",
+      "OP_15E"
+    ],
+    "historical_id": "STR_15",
+    "research_name": "关键术语规范",
+    "applicable_genres": "技术白皮书、B2B 方案、医疗/教育/金融/法律专业文章",
+    "query_intents": "全意图（尤以专业问答与对比评测为重）",
+    "platform_hypothesis": "跨 8 平台条件化候选（须通过混合检索守住 BM25 底线）",
+    "verification": "同实体混用别名清零、本地 BM25 分 ≥ 原稿、无过度“黑话化”人工打回",
+    "rollback": "本地 BM25 或重排分较原稿下降 > 3%，或误改注册商标/型号",
+    "failure_handling": "将面向考研新手文章里的“考研报录比”“国家线”全部替换成生僻统计学/行政公文词，导致考生口语查询 BM25 召回暴跌（复现 SAGEO −14% 负向）",
+    "edit_boundary": "首次出现通俗词时以括号补充正式术语（如“防爆证（Ex d IIC T6 隔爆认证）”）；统一后文混乱别名；修正明显错用术语",
+    "prohibited_edits": "严禁删除高频用户搜索词；严禁改写冻结块；严禁把普通概念强行“黑话化”",
+    "operation_risk_levels": [
+      "中",
+      "低"
+    ],
+    "recorded_inputs": [
+      "F_QRY_01",
+      "F_SEM_C02",
+      "F_SEM_C03"
+    ],
+    "status_category": "CONTENT",
+    "parameter_version": "phase10-wp09-draft-v1",
+    "max_added_chars": 180,
+    "parameter_source": "phase10 appendix C / chapter 5; uncalibrated",
+    "predicate_source": "phase9 9B-3 §3.2; phase10 chapter 5 / appendix F; WP09 typed projection",
+    "source_reference": "phase9 9B-3 §3.2; phase10 chapter 5 / card 15",
+    "related_problem_ids": [
+      "DEF_TERM_INCONSISTENT"
+    ]
+  },
+  "research_evidence": {
+    "kind": "RESEARCH_HYPOTHESIS",
+    "reported_grade": "E1",
+    "references": "李彤等 (《软件学报》2026) *CNGEO*；Kim et al. (KDD 2026) *SAGEO Arena*；Aggarwal et al. (KDD 2024) *Technical Terms*",
+    "scope_limitations": "正负结论直接冲突（关联 `GEO-037`），必须采用“增量并存不删口语词”设计并在中文混合检索下专项验证",
+    "project_effect_verified": false,
+    "project_evidence_level": null
+  }
+}

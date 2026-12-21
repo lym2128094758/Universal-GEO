@@ -1,0 +1,117 @@
+{
+  "definition": {
+    "schema_version": "geo_dsl_v1.1",
+    "strategy_id": "STR_CORE_0003",
+    "version": "1.0.0",
+    "name": "独立问答块",
+    "mechanism_spec": {
+      "summary": "围绕 `F_QRY_02` 最薄弱子问构造“真实问句 + 直接实证答案 + 边界/出处”的独立自足问答块",
+      "target_defects": [
+        "gap_03"
+      ],
+      "expected_effect_axes": [
+        "`F_QRY_02`（薄弱子问重排分）、`F_ART_12`（0→1，仅高密度有效）"
+      ],
+      "known_risks": [
+        "若页面退化为纯碎片化 Q&A 列表，在部分强调深度连贯综述的引擎上吸收率反降"
+      ]
+    },
+    "conditions": {
+      "applicable_all": [
+        {
+          "field": "x_art.F_ART_12",
+          "op": "EQ",
+          "value": 0
+        },
+        {
+          "field": "ctx.uncovered_subquery",
+          "op": "EQ",
+          "value": true
+        }
+      ],
+      "exclusion_any": []
+    },
+    "fact_requirements": {
+      "requires_new_facts": true,
+      "required_fact_types": [
+        "verified_qa_fact"
+      ],
+      "min_source_tier": "B"
+    },
+    "graph_relations": {
+      "conflicts_with": [
+        "STR_CORE_0018"
+      ],
+      "requires_prior": [
+        "STR_CORE_0013"
+      ],
+      "precedence_rank": 60
+    },
+    "execution_program": {
+      "primitives": [
+        "APPEND_GROUNDED_QA"
+      ],
+      "edit_scope": "tail_section",
+      "slot_instruction_template": "① 识别 `F_QRY_02` 得分最低的 2–3 条未覆盖子问；② 检索 `FactRepository` 匹配有效 `fact_id`（无匹配则跳过该问）；③ 生成直答型问答对并内联实体全称与出处；④ 校验改幅 `<= 0.12`"
+    },
+    "hard_constraints": {
+      "respect_frozen_blocks": true,
+      "no_fact_mutation": true,
+      "max_edit_ratio": 0.12,
+      "max_shrink_ratio": 0.05
+    },
+    "model_attributes": {
+      "edit_cost": 0.03,
+      "action_layer": "structure",
+      "is_noop": false,
+      "is_technical_only": false
+    }
+  },
+  "metadata": {
+    "problem_id": "gap_03",
+    "operation_ids": [
+      "OP_03A",
+      "OP_03B",
+      "OP_03C"
+    ],
+    "historical_id": "STR_03",
+    "research_name": "独立问答块",
+    "applicable_genres": "产品页、选型指南、课程介绍、政策问答页",
+    "query_intents": "`howto / troubleshooting / comparison`（问答与排异类）",
+    "platform_hypothesis": "跨平台有条件假设（**高度警惕空壳 FAQ 无效反证**）",
+    "verification": "新增每条问答均绑定 ≥1 个 `authorized_fact_id`，且薄弱子问本地重排分较原稿提升",
+    "rollback": "出现无源编造回答（`E01`）或冗余比 `F_ART_14` 超过 0.35",
+    "failure_handling": "批量给网页塞入“为什么选我们？因为我们专业靠谱”类空壳 FAQ，Chen & Koudas (2026) 实证此类表面 FAQ 几乎零增量，甚至拉低专业可信度",
+    "edit_boundary": "仅追加 2–4 组高事实密度问答，每组回答 60–150 字且显式绑定主体与口径",
+    "prohibited_edits": "严禁改动正文冻结块；严禁把已存在于正文首屏的常识原封复制成凑字数 FAQ",
+    "operation_risk_levels": [
+      "中",
+      "低"
+    ],
+    "recorded_inputs": [
+      "F_ART_12",
+      "F_ART_14",
+      "F_ART_16",
+      "F_FCT_C05",
+      "F_QRY_02"
+    ],
+    "status_category": "CONTENT",
+    "parameter_version": "phase10-wp09-draft-v1",
+    "max_added_chars": 400,
+    "parameter_source": "phase10 appendix C / chapter 5; uncalibrated",
+    "predicate_source": "phase9 9B-3 §3.2; phase10 chapter 5 / appendix F; WP09 typed projection",
+    "source_reference": "phase9 9B-3 §3.2; phase10 chapter 5 / card 03",
+    "related_problem_ids": [
+      "DEF_GENRE_MISMATCH",
+      "DEF_SUBQUERY_BLIND_SPOT"
+    ]
+  },
+  "research_evidence": {
+    "kind": "RESEARCH_HYPOTHESIS",
+    "reported_grade": "E1",
+    "references": "Chen & Koudas (2026, `arXiv:2610.15033`)；Terra & Cortiz (2026, `arXiv:2612.03698`) Query Fan-Out；CNGEO (2026)",
+    "scope_limitations": "**严格限定于“补齐未覆盖的高价值真实子问事实”**，严禁作为无事实时的装饰性策略",
+    "project_effect_verified": false,
+    "project_evidence_level": null
+  }
+}

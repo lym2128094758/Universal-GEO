@@ -283,7 +283,7 @@ def test_strategy_transition_outcome_is_audited(
             )
             assert row.detail_jsonb["experiments"]["L1"]["experiment_version"] == "1.0"
         assert run(
-            "SELECT lifecycle_status FROM geo_core.geo_strategies"
+            "SELECT lifecycle_status FROM geo_core.geo_strategies WHERE strategy_id='fixture'"
         ).scalar_one() == (target if result.applied else initial_status)
         with pytest.raises(IntegrityError), connection.begin_nested():
             run("DELETE FROM geo_core.audit_logs WHERE log_id=%s", (result.audit_id,))

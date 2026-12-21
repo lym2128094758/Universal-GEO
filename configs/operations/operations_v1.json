@@ -1,0 +1,1812 @@
+[
+  {
+    "operation_id": "OP_01A",
+    "parent_strategy_id": "STR_CORE_0001",
+    "name": "首段核心结论提炼前置",
+    "operation_type": "STRUCTURE_CHANGE",
+    "operation_version": "1.0.0",
+    "target_scope": "lead_paragraph",
+    "required_inputs": [
+      "versioned_document"
+    ],
+    "preconditions": [
+      "tenant_and_version_bound",
+      "protected_bytes_preserved"
+    ],
+    "operation_spec": "从后文抽取已核验结论+条件写入首段前 250 字",
+    "expected_output": "`F_ART_08 == 1` 且无新增数值",
+    "protected_constraints": {
+      "respect_frozen_blocks": true,
+      "no_unverified_facts": true,
+      "no_fabricated_citations": true
+    },
+    "validation_rules": [
+      "`F_ART_08 == 1` 且无新增数值"
+    ],
+    "risk_level": "中低",
+    "implementation_status": "DEFINITION_ONLY",
+    "source_reference": "phase10 chapter 5 / appendix D / OP_01A"
+  },
+  {
+    "operation_id": "OP_01B",
+    "parent_strategy_id": "STR_CORE_0001",
+    "name": "首段冗余寒暄后移",
+    "operation_type": "STRUCTURE_CHANGE",
+    "operation_version": "1.0.0",
+    "target_scope": "lead_paragraph",
+    "required_inputs": [
+      "versioned_document"
+    ],
+    "preconditions": [
+      "tenant_and_version_bound",
+      "protected_bytes_preserved"
+    ],
+    "operation_spec": "将纯背景铺垫迁移至第 2 节而不删核心事实",
+    "expected_output": "`shrink_ratio <= 0.15`",
+    "protected_constraints": {
+      "respect_frozen_blocks": true,
+      "no_unverified_facts": true,
+      "no_fabricated_citations": true
+    },
+    "validation_rules": [
+      "`shrink_ratio <= 0.15`"
+    ],
+    "risk_level": "低",
+    "implementation_status": "DEFINITION_ONLY",
+    "source_reference": "phase10 chapter 5 / appendix D / OP_01B"
+  },
+  {
+    "operation_id": "OP_01C",
+    "parent_strategy_id": "STR_CORE_0001",
+    "name": "主问题-结论主语对齐",
+    "operation_type": "BODY_EDIT",
+    "operation_version": "1.0.0",
+    "target_scope": "lead_paragraph",
+    "required_inputs": [
+      "versioned_document"
+    ],
+    "preconditions": [
+      "tenant_and_version_bound",
+      "protected_bytes_preserved"
+    ],
+    "operation_spec": "首句显式复用主问题核心实体主语",
+    "expected_output": "首句含主实体词",
+    "protected_constraints": {
+      "respect_frozen_blocks": true,
+      "no_unverified_facts": true,
+      "no_fabricated_citations": true
+    },
+    "validation_rules": [
+      "首句含主实体词"
+    ],
+    "risk_level": "低",
+    "implementation_status": "DEFINITION_ONLY",
+    "source_reference": "phase10 chapter 5 / appendix D / OP_01C"
+  },
+  {
+    "operation_id": "OP_02A",
+    "parent_strategy_id": "STR_CORE_0002",
+    "name": "正文核心事实要点抽取",
+    "operation_type": "STRUCTURE_CHANGE",
+    "operation_version": "1.0.0",
+    "target_scope": "全文只读",
+    "required_inputs": [
+      "versioned_document"
+    ],
+    "preconditions": [
+      "tenant_and_version_bound",
+      "protected_bytes_preserved"
+    ],
+    "operation_spec": "逐 H2 节抽取 1 条已有事实要点",
+    "expected_output": "要点 100% 溯源正文块",
+    "protected_constraints": {
+      "respect_frozen_blocks": true,
+      "no_unverified_facts": true,
+      "no_fabricated_citations": true
+    },
+    "validation_rules": [
+      "要点 100% 溯源正文块"
+    ],
+    "risk_level": "低",
+    "implementation_status": "DEFINITION_ONLY",
+    "source_reference": "phase10 chapter 5 / appendix D / OP_02A"
+  },
+  {
+    "operation_id": "OP_02B",
+    "parent_strategy_id": "STR_CORE_0002",
+    "name": "文首结构化摘要块插入",
+    "operation_type": "STRUCTURE_CHANGE",
+    "operation_version": "1.0.0",
+    "target_scope": "lead_paragraph",
+    "required_inputs": [
+      "versioned_document"
+    ],
+    "preconditions": [
+      "tenant_and_version_bound",
+      "protected_bytes_preserved"
+    ],
+    "operation_spec": "H1 后插入 3–5 条要点列表框（高流量页禁用）",
+    "expected_output": "`F_STR_C03 >= 0.70`",
+    "protected_constraints": {
+      "respect_frozen_blocks": true,
+      "no_unverified_facts": true,
+      "no_fabricated_citations": true
+    },
+    "validation_rules": [
+      "`F_STR_C03 >= 0.70`"
+    ],
+    "risk_level": "低",
+    "implementation_status": "DEFINITION_ONLY",
+    "source_reference": "phase10 chapter 5 / appendix D / OP_02B"
+  },
+  {
+    "operation_id": "OP_02C",
+    "parent_strategy_id": "STR_CORE_0002",
+    "name": "空泛摘要重写与限长",
+    "operation_type": "STRUCTURE_CHANGE",
+    "operation_version": "1.0.0",
+    "target_scope": "lead_paragraph",
+    "required_inputs": [
+      "versioned_document"
+    ],
+    "preconditions": [
+      "tenant_and_version_bound",
+      "protected_bytes_preserved"
+    ],
+    "operation_spec": "替换“本文将介绍…”废话为具体事实且 ≤200 字",
+    "expected_output": "摘要字数 `<= 200`",
+    "protected_constraints": {
+      "respect_frozen_blocks": true,
+      "no_unverified_facts": true,
+      "no_fabricated_citations": true
+    },
+    "validation_rules": [
+      "摘要字数 `<= 200`"
+    ],
+    "risk_level": "低",
+    "implementation_status": "DEFINITION_ONLY",
+    "source_reference": "phase10 chapter 5 / appendix D / OP_02C"
+  },
+  {
+    "operation_id": "OP_02D",
+    "parent_strategy_id": "STR_CORE_0002",
+    "name": "摘要适用范围口径附注",
+    "operation_type": "FACT_SUPPLEMENT",
+    "operation_version": "1.0.0",
+    "target_scope": "lead_paragraph",
+    "required_inputs": [
+      "versioned_document"
+    ],
+    "preconditions": [
+      "tenant_and_version_bound",
+      "protected_bytes_preserved"
+    ],
+    "operation_spec": "摘要首行附注适用对象与数据时间口径",
+    "expected_output": "含范围与年份标注",
+    "protected_constraints": {
+      "respect_frozen_blocks": true,
+      "no_unverified_facts": true,
+      "no_fabricated_citations": true
+    },
+    "validation_rules": [
+      "含范围与年份标注"
+    ],
+    "risk_level": "低",
+    "implementation_status": "DEFINITION_ONLY",
+    "source_reference": "phase10 chapter 5 / appendix D / OP_02D"
+  },
+  {
+    "operation_id": "OP_03A",
+    "parent_strategy_id": "STR_CORE_0003",
+    "name": "薄弱 Fan-Out 子问筛选",
+    "operation_type": "QUALITY_CHECK",
+    "operation_version": "1.0.0",
+    "target_scope": "诊断层",
+    "required_inputs": [
+      "versioned_document",
+      "verified_qa_fact"
+    ],
+    "preconditions": [
+      "tenant_and_version_bound",
+      "protected_bytes_preserved",
+      "authorized_current_fact"
+    ],
+    "operation_spec": "挑出 `F_QRY_02` 最低且事实库有支撑的 2–3 子问",
+    "expected_output": "每子问绑 ≥1 `fact_id`",
+    "protected_constraints": {
+      "respect_frozen_blocks": true,
+      "no_unverified_facts": true,
+      "no_fabricated_citations": true
+    },
+    "validation_rules": [
+      "每子问绑 ≥1 `fact_id`"
+    ],
+    "risk_level": "低",
+    "implementation_status": "DEFINITION_ONLY",
+    "source_reference": "phase10 chapter 5 / appendix D / OP_03A"
+  },
+  {
+    "operation_id": "OP_03B",
+    "parent_strategy_id": "STR_CORE_0003",
+    "name": "事实绑定型单问单答追加",
+    "operation_type": "STRUCTURE_CHANGE",
+    "operation_version": "1.0.0",
+    "target_scope": "tail_section",
+    "required_inputs": [
+      "versioned_document",
+      "verified_qa_fact"
+    ],
+    "preconditions": [
+      "tenant_and_version_bound",
+      "protected_bytes_preserved",
+      "authorized_current_fact"
+    ],
+    "operation_spec": "追加 60–150 字/条直答型 QA（禁编空话）",
+    "expected_output": "闭卷事实冲突 = 0",
+    "protected_constraints": {
+      "respect_frozen_blocks": true,
+      "no_unverified_facts": true,
+      "no_fabricated_citations": true
+    },
+    "validation_rules": [
+      "闭卷事实冲突 = 0"
+    ],
+    "risk_level": "中",
+    "implementation_status": "DEFINITION_ONLY",
+    "source_reference": "phase10 chapter 5 / appendix D / OP_03B"
+  },
+  {
+    "operation_id": "OP_03C",
+    "parent_strategy_id": "STR_CORE_0003",
+    "name": "空壳营销 FAQ 事实化改写",
+    "operation_type": "FACT_SUPPLEMENT",
+    "operation_version": "1.0.0",
+    "target_scope": "faq_item",
+    "required_inputs": [
+      "versioned_document",
+      "verified_qa_fact"
+    ],
+    "preconditions": [
+      "tenant_and_version_bound",
+      "protected_bytes_preserved",
+      "authorized_current_fact"
+    ],
+    "operation_spec": "删除空洞推销句替换为授权条款/参数事实",
+    "expected_output": "`F_RSK_C01` 不升",
+    "protected_constraints": {
+      "respect_frozen_blocks": true,
+      "no_unverified_facts": true,
+      "no_fabricated_citations": true
+    },
+    "validation_rules": [
+      "`F_RSK_C01` 不升"
+    ],
+    "risk_level": "中",
+    "implementation_status": "DEFINITION_ONLY",
+    "source_reference": "phase10 chapter 5 / appendix D / OP_03C"
+  },
+  {
+    "operation_id": "OP_04A",
+    "parent_strategy_id": "STR_CORE_0004",
+    "name": "散落参数抽取转 GFM 表格",
+    "operation_type": "STRUCTURE_CHANGE",
+    "operation_version": "1.0.0",
+    "target_scope": "table_insert",
+    "required_inputs": [
+      "versioned_document",
+      "numeric_spec"
+    ],
+    "preconditions": [
+      "tenant_and_version_bound",
+      "protected_bytes_preserved",
+      "authorized_current_fact"
+    ],
+    "operation_spec": "从授权 `numeric_spec` 生成 ≤5 列标准 GFM 表",
+    "expected_output": "IR 解析出 `table_payload`",
+    "protected_constraints": {
+      "respect_frozen_blocks": true,
+      "no_unverified_facts": true,
+      "no_fabricated_citations": true
+    },
+    "validation_rules": [
+      "IR 解析出 `table_payload`"
+    ],
+    "risk_level": "中高",
+    "implementation_status": "DEFINITION_ONLY",
+    "source_reference": "phase10 chapter 5 / appendix D / OP_04A"
+  },
+  {
+    "operation_id": "OP_04B",
+    "parent_strategy_id": "STR_CORE_0004",
+    "name": "表格列头单位规范化",
+    "operation_type": "STRUCTURE_CHANGE",
+    "operation_version": "1.0.0",
+    "target_scope": "table",
+    "required_inputs": [
+      "versioned_document",
+      "numeric_spec"
+    ],
+    "preconditions": [
+      "tenant_and_version_bound",
+      "protected_bytes_preserved",
+      "authorized_current_fact"
+    ],
+    "operation_spec": "将散落单元格单位统一提至列头（如 `(μm)`）",
+    "expected_output": "`column_units` 非空率 ≥80%",
+    "protected_constraints": {
+      "respect_frozen_blocks": true,
+      "no_unverified_facts": true,
+      "no_fabricated_citations": true
+    },
+    "validation_rules": [
+      "`column_units` 非空率 ≥80%"
+    ],
+    "risk_level": "低",
+    "implementation_status": "DEFINITION_ONLY",
+    "source_reference": "phase10 chapter 5 / appendix D / OP_04B"
+  },
+  {
+    "operation_id": "OP_04C",
+    "parent_strategy_id": "STR_CORE_0004",
+    "name": "表注绑定工况与出处",
+    "operation_type": "FACT_SUPPLEMENT",
+    "operation_version": "1.0.0",
+    "target_scope": "table",
+    "required_inputs": [
+      "versioned_document",
+      "numeric_spec"
+    ],
+    "preconditions": [
+      "tenant_and_version_bound",
+      "protected_bytes_preserved",
+      "authorized_current_fact"
+    ],
+    "operation_spec": "紧贴表格下方添加测试口径、年份与官方出处",
+    "expected_output": "`table.footnotes` 非空",
+    "protected_constraints": {
+      "respect_frozen_blocks": true,
+      "no_unverified_facts": true,
+      "no_fabricated_citations": true
+    },
+    "validation_rules": [
+      "`table.footnotes` 非空"
+    ],
+    "risk_level": "低",
+    "implementation_status": "DEFINITION_ONLY",
+    "source_reference": "phase10 chapter 5 / appendix D / OP_04C"
+  },
+  {
+    "operation_id": "OP_04D",
+    "parent_strategy_id": "STR_CORE_0004",
+    "name": "畸形合并表格展平清洗",
+    "operation_type": "STRUCTURE_CHANGE",
+    "operation_version": "1.0.0",
+    "target_scope": "table",
+    "required_inputs": [
+      "versioned_document",
+      "numeric_spec"
+    ],
+    "preconditions": [
+      "tenant_and_version_bound",
+      "protected_bytes_preserved",
+      "authorized_current_fact"
+    ],
+    "operation_spec": "展开复杂 `rowspan/colspan` 为机器可读规整表",
+    "expected_output": "逐格数值 0 误差（`E04=0`）",
+    "protected_constraints": {
+      "respect_frozen_blocks": true,
+      "no_unverified_facts": true,
+      "no_fabricated_citations": true
+    },
+    "validation_rules": [
+      "逐格数值 0 误差（`E04=0`）"
+    ],
+    "risk_level": "中",
+    "implementation_status": "DEFINITION_ONLY",
+    "source_reference": "phase10 chapter 5 / appendix D / OP_04D"
+  },
+  {
+    "operation_id": "OP_05A",
+    "parent_strategy_id": "STR_CORE_0005",
+    "name": "核心概念标准定义句插入",
+    "operation_type": "STRUCTURE_CHANGE",
+    "operation_version": "1.0.0",
+    "target_scope": "lead_paragraph",
+    "required_inputs": [
+      "versioned_document",
+      "official_definition"
+    ],
+    "preconditions": [
+      "tenant_and_version_bound",
+      "protected_bytes_preserved",
+      "authorized_current_fact"
+    ],
+    "operation_spec": "按“X 是指…的上位类，核心特征为…”写 1 句",
+    "expected_output": "`F_EXT_C01 == 1`",
+    "protected_constraints": {
+      "respect_frozen_blocks": true,
+      "no_unverified_facts": true,
+      "no_fabricated_citations": true
+    },
+    "validation_rules": [
+      "`F_EXT_C01 == 1`"
+    ],
+    "risk_level": "中",
+    "implementation_status": "DEFINITION_ONLY",
+    "source_reference": "phase10 chapter 5 / appendix D / OP_05A"
+  },
+  {
+    "operation_id": "OP_05B",
+    "parent_strategy_id": "STR_CORE_0005",
+    "name": "模糊比喻介绍改客观定义",
+    "operation_type": "BODY_EDIT",
+    "operation_version": "1.0.0",
+    "target_scope": "paragraph",
+    "required_inputs": [
+      "versioned_document",
+      "official_definition"
+    ],
+    "preconditions": [
+      "tenant_and_version_bound",
+      "protected_bytes_preserved",
+      "authorized_current_fact"
+    ],
+    "operation_spec": "将比喻句改为依据 `official_definition` 的客观句",
+    "expected_output": "闭卷 0 冲突、0 夸张词",
+    "protected_constraints": {
+      "respect_frozen_blocks": true,
+      "no_unverified_facts": true,
+      "no_fabricated_citations": true
+    },
+    "validation_rules": [
+      "闭卷 0 冲突、0 夸张词"
+    ],
+    "risk_level": "中",
+    "implementation_status": "DEFINITION_ONLY",
+    "source_reference": "phase10 chapter 5 / appendix D / OP_05B"
+  },
+  {
+    "operation_id": "OP_05C",
+    "parent_strategy_id": "STR_CORE_0005",
+    "name": "首次缩写与中文全称定义绑定",
+    "operation_type": "FACT_SUPPLEMENT",
+    "operation_version": "1.0.0",
+    "target_scope": "paragraph",
+    "required_inputs": [
+      "versioned_document",
+      "official_definition"
+    ],
+    "preconditions": [
+      "tenant_and_version_bound",
+      "protected_bytes_preserved",
+      "authorized_current_fact"
+    ],
+    "operation_spec": "首现处标明“中文全称（英文/缩写）”",
+    "expected_output": "`F_SEM_C03` 上升",
+    "protected_constraints": {
+      "respect_frozen_blocks": true,
+      "no_unverified_facts": true,
+      "no_fabricated_citations": true
+    },
+    "validation_rules": [
+      "`F_SEM_C03` 上升"
+    ],
+    "risk_level": "低",
+    "implementation_status": "DEFINITION_ONLY",
+    "source_reference": "phase10 chapter 5 / appendix D / OP_05C"
+  },
+  {
+    "operation_id": "OP_06A",
+    "parent_strategy_id": "STR_CORE_0006",
+    "name": "孤立数值补齐标准计量单位",
+    "operation_type": "FACT_SUPPLEMENT",
+    "operation_version": "1.0.0",
+    "target_scope": "target_paragraphs",
+    "required_inputs": [
+      "versioned_document",
+      "condition_spec"
+    ],
+    "preconditions": [
+      "tenant_and_version_bound",
+      "protected_bytes_preserved",
+      "authorized_current_fact"
+    ],
+    "operation_spec": "为缺失单位的精确数值按事实库补齐单位/精度符",
+    "expected_output": "`E04 = 0`",
+    "protected_constraints": {
+      "respect_frozen_blocks": true,
+      "no_unverified_facts": true,
+      "no_fabricated_citations": true
+    },
+    "validation_rules": [
+      "`E04 = 0`"
+    ],
+    "risk_level": "中",
+    "implementation_status": "DEFINITION_ONLY",
+    "source_reference": "phase10 chapter 5 / appendix D / OP_06A"
+  },
+  {
+    "operation_id": "OP_06B",
+    "parent_strategy_id": "STR_CORE_0006",
+    "name": "远端工况/样本量前移同句",
+    "operation_type": "FACT_SUPPLEMENT",
+    "operation_version": "1.0.0",
+    "target_scope": "target_paragraphs",
+    "required_inputs": [
+      "versioned_document",
+      "condition_spec"
+    ],
+    "preconditions": [
+      "tenant_and_version_bound",
+      "protected_bytes_preserved",
+      "authorized_current_fact"
+    ],
+    "operation_spec": "把附录/后段测试条件移至数值同句绑定",
+    "expected_output": "`F_EXT_C04` 上升、`F_ART_09` 降",
+    "protected_constraints": {
+      "respect_frozen_blocks": true,
+      "no_unverified_facts": true,
+      "no_fabricated_citations": true
+    },
+    "validation_rules": [
+      "`F_EXT_C04` 上升、`F_ART_09` 降"
+    ],
+    "risk_level": "中",
+    "implementation_status": "DEFINITION_ONLY",
+    "source_reference": "phase10 chapter 5 / appendix D / OP_06B"
+  },
+  {
+    "operation_id": "OP_06C",
+    "parent_strategy_id": "STR_CORE_0006",
+    "name": "相对百分比与绝对百分点显式区分",
+    "operation_type": "FACT_SUPPLEMENT",
+    "operation_version": "1.0.0",
+    "target_scope": "target_paragraphs",
+    "required_inputs": [
+      "versioned_document",
+      "condition_spec"
+    ],
+    "preconditions": [
+      "tenant_and_version_bound",
+      "protected_bytes_preserved",
+      "authorized_current_fact"
+    ],
+    "operation_spec": "明确标出“相对提升 X%（由 A 至 B）”或“增加 X 个百分点”",
+    "expected_output": "无百分比口径混淆",
+    "protected_constraints": {
+      "respect_frozen_blocks": true,
+      "no_unverified_facts": true,
+      "no_fabricated_citations": true
+    },
+    "validation_rules": [
+      "无百分比口径混淆"
+    ],
+    "risk_level": "中",
+    "implementation_status": "DEFINITION_ONLY",
+    "source_reference": "phase10 chapter 5 / appendix D / OP_06C"
+  },
+  {
+    "operation_id": "OP_07A",
+    "parent_strategy_id": "STR_CORE_0007",
+    "name": "表格标题与列头内联年份",
+    "operation_type": "FACT_SUPPLEMENT",
+    "operation_version": "1.0.0",
+    "target_scope": "table",
+    "required_inputs": [
+      "versioned_document",
+      "temporal_metadata"
+    ],
+    "preconditions": [
+      "tenant_and_version_bound",
+      "protected_bytes_preserved",
+      "authorized_current_fact"
+    ],
+    "operation_spec": "在表题与指标列头补充确切年份/季度",
+    "expected_output": "`F_ART_13 >= 0.85`",
+    "protected_constraints": {
+      "respect_frozen_blocks": true,
+      "no_unverified_facts": true,
+      "no_fabricated_citations": true
+    },
+    "validation_rules": [
+      "`F_ART_13 >= 0.85`"
+    ],
+    "risk_level": "中（严防 `E05`）",
+    "implementation_status": "DEFINITION_ONLY",
+    "source_reference": "phase10 chapter 5 / appendix D / OP_07A"
+  },
+  {
+    "operation_id": "OP_07B",
+    "parent_strategy_id": "STR_CORE_0007",
+    "name": "时效段首补“截至 YYYY-MM”口径",
+    "operation_type": "FACT_SUPPLEMENT",
+    "operation_version": "1.0.0",
+    "target_scope": "paragraph",
+    "required_inputs": [
+      "versioned_document",
+      "temporal_metadata"
+    ],
+    "preconditions": [
+      "tenant_and_version_bound",
+      "protected_bytes_preserved",
+      "authorized_current_fact"
+    ],
+    "operation_spec": "在含时效数据段首内联统计截止时间",
+    "expected_output": "匹配 `valid_period`",
+    "protected_constraints": {
+      "respect_frozen_blocks": true,
+      "no_unverified_facts": true,
+      "no_fabricated_citations": true
+    },
+    "validation_rules": [
+      "匹配 `valid_period`"
+    ],
+    "risk_level": "中（严防 `E05`）",
+    "implementation_status": "DEFINITION_ONLY",
+    "source_reference": "phase10 chapter 5 / appendix D / OP_07B"
+  },
+  {
+    "operation_id": "OP_07C",
+    "parent_strategy_id": "STR_CORE_0007",
+    "name": "相对时间词替换为绝对年份",
+    "operation_type": "FACT_SUPPLEMENT",
+    "operation_version": "1.0.0",
+    "target_scope": "table_and_lead",
+    "required_inputs": [
+      "versioned_document",
+      "temporal_metadata"
+    ],
+    "preconditions": [
+      "tenant_and_version_bound",
+      "protected_bytes_preserved",
+      "authorized_current_fact"
+    ],
+    "operation_spec": "将“今年/去年/近期”替换为准确绝对年份",
+    "expected_output": "关键块相对时间词清零",
+    "protected_constraints": {
+      "respect_frozen_blocks": true,
+      "no_unverified_facts": true,
+      "no_fabricated_citations": true
+    },
+    "validation_rules": [
+      "关键块相对时间词清零"
+    ],
+    "risk_level": "中（严防 `E05`）",
+    "implementation_status": "DEFINITION_ONLY",
+    "source_reference": "phase10 chapter 5 / appendix D / OP_07C"
+  },
+  {
+    "operation_id": "OP_08A",
+    "parent_strategy_id": "STR_CORE_0008",
+    "name": "文末参考出处内联至主张段",
+    "operation_type": "FACT_VERIFICATION",
+    "operation_version": "1.0.0",
+    "target_scope": "target_paragraphs",
+    "required_inputs": [
+      "versioned_document",
+      "source_citation"
+    ],
+    "preconditions": [
+      "tenant_and_version_bound",
+      "protected_bytes_preserved",
+      "authorized_current_fact"
+    ],
+    "operation_spec": "将 `citations[]` 中已核验来源映射至主张同句",
+    "expected_output": "`F_ART_09` 下降",
+    "protected_constraints": {
+      "respect_frozen_blocks": true,
+      "no_unverified_facts": true,
+      "no_fabricated_citations": true
+    },
+    "validation_rules": [
+      "`F_ART_09` 下降"
+    ],
+    "risk_level": "中",
+    "implementation_status": "DEFINITION_ONLY",
+    "source_reference": "phase10 chapter 5 / appendix D / OP_08A"
+  },
+  {
+    "operation_id": "OP_08B",
+    "parent_strategy_id": "STR_CORE_0008",
+    "name": "出处三要素（机构+名/号+年）补全",
+    "operation_type": "FACT_SUPPLEMENT",
+    "operation_version": "1.0.0",
+    "target_scope": "target_paragraphs",
+    "required_inputs": [
+      "versioned_document",
+      "source_citation"
+    ],
+    "preconditions": [
+      "tenant_and_version_bound",
+      "protected_bytes_preserved",
+      "authorized_current_fact"
+    ],
+    "operation_spec": "补齐权威出处完整元数据（严禁编造 `E02`）",
+    "expected_output": "`F_FCT_C04` 上升",
+    "protected_constraints": {
+      "respect_frozen_blocks": true,
+      "no_unverified_facts": true,
+      "no_fabricated_citations": true
+    },
+    "validation_rules": [
+      "`F_FCT_C04` 上升"
+    ],
+    "risk_level": "中高",
+    "implementation_status": "DEFINITION_ONLY",
+    "source_reference": "phase10 chapter 5 / appendix D / OP_08B"
+  },
+  {
+    "operation_id": "OP_08C",
+    "parent_strategy_id": "STR_CORE_0008",
+    "name": "错配引用剥离修正",
+    "operation_type": "FACT_SUPPLEMENT",
+    "operation_version": "1.0.0",
+    "target_scope": "target_paragraphs",
+    "required_inputs": [
+      "versioned_document",
+      "source_citation"
+    ],
+    "preconditions": [
+      "tenant_and_version_bound",
+      "protected_bytes_preserved",
+      "authorized_current_fact"
+    ],
+    "operation_spec": "移除不支持当前句子的误挂出处（防 `E03`）",
+    "expected_output": "`E03 = 0`",
+    "protected_constraints": {
+      "respect_frozen_blocks": true,
+      "no_unverified_facts": true,
+      "no_fabricated_citations": true
+    },
+    "validation_rules": [
+      "`E03 = 0`"
+    ],
+    "risk_level": "中",
+    "implementation_status": "DEFINITION_ONLY",
+    "source_reference": "phase10 chapter 5 / appendix D / OP_08C"
+  },
+  {
+    "operation_id": "OP_09A",
+    "parent_strategy_id": "STR_CORE_0009",
+    "name": "品牌/产品标准全称补全",
+    "operation_type": "BODY_EDIT",
+    "operation_version": "1.0.0",
+    "target_scope": "metadata_and_headings",
+    "required_inputs": [
+      "versioned_document"
+    ],
+    "preconditions": [
+      "tenant_and_version_bound",
+      "protected_bytes_preserved"
+    ],
+    "operation_spec": "替换“这款神器/我们”为租户词典标准全称",
+    "expected_output": "`F_ART_03 >= 0.85`",
+    "protected_constraints": {
+      "respect_frozen_blocks": true,
+      "no_unverified_facts": true,
+      "no_fabricated_citations": true
+    },
+    "validation_rules": [
+      "`F_ART_03 >= 0.85`"
+    ],
+    "risk_level": "低",
+    "implementation_status": "DEFINITION_ONLY",
+    "source_reference": "phase10 chapter 5 / appendix D / OP_09A"
+  },
+  {
+    "operation_id": "OP_09B",
+    "parent_strategy_id": "STR_CORE_0009",
+    "name": "首次缩写与全称显式绑定",
+    "operation_type": "BODY_EDIT",
+    "operation_version": "1.0.0",
+    "target_scope": "metadata_and_headings",
+    "required_inputs": [
+      "versioned_document"
+    ],
+    "preconditions": [
+      "tenant_and_version_bound",
+      "protected_bytes_preserved"
+    ],
+    "operation_spec": "首次提及核心实体同时给全称与常用简称",
+    "expected_output": "`F_SEM_C03` 上升",
+    "protected_constraints": {
+      "respect_frozen_blocks": true,
+      "no_unverified_facts": true,
+      "no_fabricated_citations": true
+    },
+    "validation_rules": [
+      "`F_SEM_C03` 上升"
+    ],
+    "risk_level": "低",
+    "implementation_status": "DEFINITION_ONLY",
+    "source_reference": "phase10 chapter 5 / appendix D / OP_09B"
+  },
+  {
+    "operation_id": "OP_09C",
+    "parent_strategy_id": "STR_CORE_0009",
+    "name": "标题与首段核心查询词自然对齐",
+    "operation_type": "BODY_EDIT",
+    "operation_version": "1.0.0",
+    "target_scope": "metadata_and_headings",
+    "required_inputs": [
+      "versioned_document"
+    ],
+    "preconditions": [
+      "tenant_and_version_bound",
+      "protected_bytes_preserved"
+    ],
+    "operation_spec": "自然覆盖主查询核心实词（高流量页禁改 H1）",
+    "expected_output": "BM25 分 ≥ 原稿",
+    "protected_constraints": {
+      "respect_frozen_blocks": true,
+      "no_unverified_facts": true,
+      "no_fabricated_citations": true
+    },
+    "validation_rules": [
+      "BM25 分 ≥ 原稿"
+    ],
+    "risk_level": "低",
+    "implementation_status": "DEFINITION_ONLY",
+    "source_reference": "phase10 chapter 5 / appendix D / OP_09C"
+  },
+  {
+    "operation_id": "OP_09D",
+    "parent_strategy_id": "STR_CORE_0009",
+    "name": "主体与核心属性显式关联",
+    "operation_type": "QUALITY_CHECK",
+    "operation_version": "1.0.0",
+    "target_scope": "lead_paragraph",
+    "required_inputs": [
+      "versioned_document"
+    ],
+    "preconditions": [
+      "tenant_and_version_bound",
+      "protected_bytes_preserved"
+    ],
+    "operation_spec": "明确“主体 + 核心属性维度”句式防止语义脱节",
+    "expected_output": "首屏语义实体完整",
+    "protected_constraints": {
+      "respect_frozen_blocks": true,
+      "no_unverified_facts": true,
+      "no_fabricated_citations": true
+    },
+    "validation_rules": [
+      "首屏语义实体完整"
+    ],
+    "risk_level": "低",
+    "implementation_status": "DEFINITION_ONLY",
+    "source_reference": "phase10 chapter 5 / appendix D / OP_09D"
+  },
+  {
+    "operation_id": "OP_09E",
+    "parent_strategy_id": "STR_CORE_0009",
+    "name": "关键词堆砌检测与抑制",
+    "operation_type": "BODY_EDIT",
+    "operation_version": "1.0.0",
+    "target_scope": "global_lexical",
+    "required_inputs": [
+      "versioned_document"
+    ],
+    "preconditions": [
+      "tenant_and_version_bound",
+      "protected_bytes_preserved"
+    ],
+    "operation_spec": "核查并裁减异常重复关键词（单词首屏 ≤2 次）",
+    "expected_output": "全篇单核心词密度 ≤3.5%",
+    "protected_constraints": {
+      "respect_frozen_blocks": true,
+      "no_unverified_facts": true,
+      "no_fabricated_citations": true
+    },
+    "validation_rules": [
+      "全篇单核心词密度 ≤3.5%"
+    ],
+    "risk_level": "低",
+    "implementation_status": "DEFINITION_ONLY",
+    "source_reference": "phase10 chapter 5 / appendix D / OP_09E"
+  },
+  {
+    "operation_id": "OP_10A",
+    "parent_strategy_id": "STR_CORE_0010",
+    "name": "段首裸代词实体回填",
+    "operation_type": "BODY_EDIT",
+    "operation_version": "1.0.0",
+    "target_scope": "target_paragraphs",
+    "required_inputs": [
+      "versioned_document"
+    ],
+    "preconditions": [
+      "tenant_and_version_bound",
+      "protected_bytes_preserved"
+    ],
+    "operation_spec": "将段首“它/其/该方案”替换为唯一先行实体",
+    "expected_output": "`F_ART_15 >= 0.90`",
+    "protected_constraints": {
+      "respect_frozen_blocks": true,
+      "no_unverified_facts": true,
+      "no_fabricated_citations": true
+    },
+    "validation_rules": [
+      "`F_ART_15 >= 0.90`"
+    ],
+    "risk_level": "中（防指代错配）",
+    "implementation_status": "DEFINITION_ONLY",
+    "source_reference": "phase10 chapter 5 / appendix D / OP_10A"
+  },
+  {
+    "operation_id": "OP_10B",
+    "parent_strategy_id": "STR_CORE_0010",
+    "name": "隐式零主语句主语补全",
+    "operation_type": "BODY_EDIT",
+    "operation_version": "1.0.0",
+    "target_scope": "target_paragraphs",
+    "required_inputs": [
+      "versioned_document"
+    ],
+    "preconditions": [
+      "tenant_and_version_bound",
+      "protected_bytes_preserved"
+    ],
+    "operation_spec": "为切块后缺主语的核心句补回明确主语",
+    "expected_output": "事实归属 0 歧义",
+    "protected_constraints": {
+      "respect_frozen_blocks": true,
+      "no_unverified_facts": true,
+      "no_fabricated_citations": true
+    },
+    "validation_rules": [
+      "事实归属 0 歧义"
+    ],
+    "risk_level": "中",
+    "implementation_status": "DEFINITION_ONLY",
+    "source_reference": "phase10 chapter 5 / appendix D / OP_10B"
+  },
+  {
+    "operation_id": "OP_10C",
+    "parent_strategy_id": "STR_CORE_0010",
+    "name": "跨段回指词独立语义化",
+    "operation_type": "STRUCTURE_CHANGE",
+    "operation_version": "1.0.0",
+    "target_scope": "target_paragraphs",
+    "required_inputs": [
+      "versioned_document"
+    ],
+    "preconditions": [
+      "tenant_and_version_bound",
+      "protected_bytes_preserved"
+    ],
+    "operation_spec": "将“上述三项指标”改为具体指标名称",
+    "expected_output": "`F_EXT_C02` 下降",
+    "protected_constraints": {
+      "respect_frozen_blocks": true,
+      "no_unverified_facts": true,
+      "no_fabricated_citations": true
+    },
+    "validation_rules": [
+      "`F_EXT_C02` 下降"
+    ],
+    "risk_level": "低",
+    "implementation_status": "DEFINITION_ONLY",
+    "source_reference": "phase10 chapter 5 / appendix D / OP_10C"
+  },
+  {
+    "operation_id": "OP_11A",
+    "parent_strategy_id": "STR_CORE_0011",
+    "name": "跳级与伪加粗标题规范化",
+    "operation_type": "STRUCTURE_CHANGE",
+    "operation_version": "1.0.0",
+    "target_scope": "headings_only",
+    "required_inputs": [
+      "versioned_document"
+    ],
+    "preconditions": [
+      "tenant_and_version_bound",
+      "protected_bytes_preserved"
+    ],
+    "operation_spec": "修正 H1→H4 跳级与加粗段落转标准 H2/H3",
+    "expected_output": "标题树无跳级",
+    "protected_constraints": {
+      "respect_frozen_blocks": true,
+      "no_unverified_facts": true,
+      "no_fabricated_citations": true
+    },
+    "validation_rules": [
+      "标题树无跳级"
+    ],
+    "risk_level": "低",
+    "implementation_status": "DEFINITION_ONLY",
+    "source_reference": "phase10 chapter 5 / appendix D / OP_11A"
+  },
+  {
+    "operation_id": "OP_11B",
+    "parent_strategy_id": "STR_CORE_0011",
+    "name": "泛化小标题改为问题维度标题",
+    "operation_type": "STRUCTURE_CHANGE",
+    "operation_version": "1.0.0",
+    "target_scope": "headings_only",
+    "required_inputs": [
+      "versioned_document"
+    ],
+    "preconditions": [
+      "tenant_and_version_bound",
+      "protected_bytes_preserved"
+    ],
+    "operation_spec": "将“性能表现”改为“重复精度与温漂实测参数”",
+    "expected_output": "`F_ART_10 >= 0.85`",
+    "protected_constraints": {
+      "respect_frozen_blocks": true,
+      "no_unverified_facts": true,
+      "no_fabricated_citations": true
+    },
+    "validation_rules": [
+      "`F_ART_10 >= 0.85`"
+    ],
+    "risk_level": "低",
+    "implementation_status": "DEFINITION_ONLY",
+    "source_reference": "phase10 chapter 5 / appendix D / OP_11B"
+  },
+  {
+    "operation_id": "OP_11C",
+    "parent_strategy_id": "STR_CORE_0011",
+    "name": "超长无标题正文切分补小节",
+    "operation_type": "STRUCTURE_CHANGE",
+    "operation_version": "1.0.0",
+    "target_scope": "headings_only",
+    "required_inputs": [
+      "versioned_document"
+    ],
+    "preconditions": [
+      "tenant_and_version_bound",
+      "protected_bytes_preserved"
+    ],
+    "operation_spec": ">800 字连续块按主题自然边界插 H2/H3",
+    "expected_output": "最大无标题段长 ≤800 字",
+    "protected_constraints": {
+      "respect_frozen_blocks": true,
+      "no_unverified_facts": true,
+      "no_fabricated_citations": true
+    },
+    "validation_rules": [
+      "最大无标题段长 ≤800 字"
+    ],
+    "risk_level": "低",
+    "implementation_status": "DEFINITION_ONLY",
+    "source_reference": "phase10 chapter 5 / appendix D / OP_11C"
+  },
+  {
+    "operation_id": "OP_12A",
+    "parent_strategy_id": "STR_CORE_0012",
+    "name": "Fan-Out 最差 20% 子问缺口定位",
+    "operation_type": "QUALITY_CHECK",
+    "operation_version": "1.0.0",
+    "target_scope": "诊断层",
+    "required_inputs": [
+      "versioned_document",
+      "subquery_fact"
+    ],
+    "preconditions": [
+      "tenant_and_version_bound",
+      "protected_bytes_preserved",
+      "authorized_current_fact"
+    ],
+    "operation_spec": "识别重排分 <0.45 的高价值衍生子问",
+    "expected_output": "匹配 `subquery_fact`",
+    "protected_constraints": {
+      "respect_frozen_blocks": true,
+      "no_unverified_facts": true,
+      "no_fabricated_citations": true
+    },
+    "validation_rules": [
+      "匹配 `subquery_fact`"
+    ],
+    "risk_level": "低",
+    "implementation_status": "DEFINITION_ONLY",
+    "source_reference": "phase10 chapter 5 / appendix D / OP_12A"
+  },
+  {
+    "operation_id": "OP_12B",
+    "parent_strategy_id": "STR_CORE_0012",
+    "name": "子问授权事实白名单装配",
+    "operation_type": "STRUCTURE_CHANGE",
+    "operation_version": "1.0.0",
+    "target_scope": "知识层",
+    "required_inputs": [
+      "versioned_document",
+      "subquery_fact"
+    ],
+    "preconditions": [
+      "tenant_and_version_bound",
+      "protected_bytes_preserved",
+      "authorized_current_fact"
+    ],
+    "operation_spec": "锁定支撑新增小节的 ≥2 条 A/B 级 `fact_id`",
+    "expected_output": "缺事实即熔断",
+    "protected_constraints": {
+      "respect_frozen_blocks": true,
+      "no_unverified_facts": true,
+      "no_fabricated_citations": true
+    },
+    "validation_rules": [
+      "缺事实即熔断"
+    ],
+    "risk_level": "低",
+    "implementation_status": "DEFINITION_ONLY",
+    "source_reference": "phase10 chapter 5 / appendix D / OP_12B"
+  },
+  {
+    "operation_id": "OP_12C",
+    "parent_strategy_id": "STR_CORE_0012",
+    "name": "独立 H2/H3 子问解答小节插入",
+    "operation_type": "FACT_SUPPLEMENT",
+    "operation_version": "1.0.0",
+    "target_scope": "section_insert",
+    "required_inputs": [
+      "versioned_document",
+      "subquery_fact"
+    ],
+    "preconditions": [
+      "tenant_and_version_bound",
+      "protected_bytes_preserved",
+      "authorized_current_fact"
+    ],
+    "operation_spec": "新增 200–400 字独立小节（直答+数据+出处）",
+    "expected_output": "`F_QRY_02` 提升 ≥0.10",
+    "protected_constraints": {
+      "respect_frozen_blocks": true,
+      "no_unverified_facts": true,
+      "no_fabricated_citations": true
+    },
+    "validation_rules": [
+      "`F_QRY_02` 提升 ≥0.10"
+    ],
+    "risk_level": "中高",
+    "implementation_status": "DEFINITION_ONLY",
+    "source_reference": "phase10 chapter 5 / appendix D / OP_12C"
+  },
+  {
+    "operation_id": "OP_13A",
+    "parent_strategy_id": "STR_CORE_0013",
+    "name": "未引 A/B 级独家事实差集召回",
+    "operation_type": "FACT_VERIFICATION",
+    "operation_version": "1.0.0",
+    "target_scope": "知识层",
+    "required_inputs": [
+      "versioned_document",
+      "tier_AB_unique_fact"
+    ],
+    "preconditions": [
+      "tenant_and_version_bound",
+      "protected_bytes_preserved",
+      "authorized_current_fact"
+    ],
+    "operation_spec": "检索 `valid_period @> t0` 未覆盖独家事实",
+    "expected_output": "`authorized_fact_ids` 非空",
+    "protected_constraints": {
+      "respect_frozen_blocks": true,
+      "no_unverified_facts": true,
+      "no_fabricated_citations": true
+    },
+    "validation_rules": [
+      "`authorized_fact_ids` 非空"
+    ],
+    "risk_level": "低",
+    "implementation_status": "DEFINITION_ONLY",
+    "source_reference": "phase10 chapter 5 / appendix D / OP_13A"
+  },
+  {
+    "operation_id": "OP_13B",
+    "parent_strategy_id": "STR_CORE_0013",
+    "name": "授权量化统计数据受控注入",
+    "operation_type": "FACT_SUPPLEMENT",
+    "operation_version": "1.0.0",
+    "target_scope": "target_paragraphs",
+    "required_inputs": [
+      "versioned_document",
+      "tier_AB_unique_fact"
+    ],
+    "preconditions": [
+      "tenant_and_version_bound",
+      "protected_bytes_preserved",
+      "authorized_current_fact"
+    ],
+    "operation_spec": "以数值+单位+条件+出处替换模糊形容词",
+    "expected_output": "`cited_fact_ids` 100% 合法",
+    "protected_constraints": {
+      "respect_frozen_blocks": true,
+      "no_unverified_facts": true,
+      "no_fabricated_citations": true
+    },
+    "validation_rules": [
+      "`cited_fact_ids` 100% 合法"
+    ],
+    "risk_level": "高（严防 `E01/E04`）",
+    "implementation_status": "DEFINITION_ONLY",
+    "source_reference": "phase10 chapter 5 / appendix D / OP_13B"
+  },
+  {
+    "operation_id": "OP_13C",
+    "parent_strategy_id": "STR_CORE_0013",
+    "name": "官方资质/实证案例受控注入",
+    "operation_type": "FACT_SUPPLEMENT",
+    "operation_version": "1.0.0",
+    "target_scope": "target_paragraphs",
+    "required_inputs": [
+      "versioned_document",
+      "tier_AB_unique_fact"
+    ],
+    "preconditions": [
+      "tenant_and_version_bound",
+      "protected_bytes_preserved",
+      "authorized_current_fact"
+    ],
+    "operation_spec": "注入脱敏交付台账、检测号或官方公告事实",
+    "expected_output": "闭卷 0 冲突",
+    "protected_constraints": {
+      "respect_frozen_blocks": true,
+      "no_unverified_facts": true,
+      "no_fabricated_citations": true
+    },
+    "validation_rules": [
+      "闭卷 0 冲突"
+    ],
+    "risk_level": "中高",
+    "implementation_status": "DEFINITION_ONLY",
+    "source_reference": "phase10 chapter 5 / appendix D / OP_13C"
+  },
+  {
+    "operation_id": "OP_13D",
+    "parent_strategy_id": "STR_CORE_0013",
+    "name": "注入后跨段定性表述级联扫描",
+    "operation_type": "FACT_VERIFICATION",
+    "operation_version": "1.0.0",
+    "target_scope": "全文核验",
+    "required_inputs": [
+      "versioned_document",
+      "tier_AB_unique_fact"
+    ],
+    "preconditions": [
+      "tenant_and_version_bound",
+      "protected_bytes_preserved",
+      "authorized_current_fact"
+    ],
+    "operation_spec": "检查新注入事实是否与他段旧形容词矛盾",
+    "expected_output": "`cascade_conflict_count == 0`",
+    "protected_constraints": {
+      "respect_frozen_blocks": true,
+      "no_unverified_facts": true,
+      "no_fabricated_citations": true
+    },
+    "validation_rules": [
+      "`cascade_conflict_count == 0`"
+    ],
+    "risk_level": "高",
+    "implementation_status": "DEFINITION_ONLY",
+    "source_reference": "phase10 chapter 5 / appendix D / OP_13D"
+  },
+  {
+    "operation_id": "OP_14A",
+    "parent_strategy_id": "STR_CORE_0014",
+    "name": "不适用工况/人群独立声明插入",
+    "operation_type": "STRUCTURE_CHANGE",
+    "operation_version": "1.0.0",
+    "target_scope": "section_insert",
+    "required_inputs": [
+      "versioned_document",
+      "boundary_spec"
+    ],
+    "preconditions": [
+      "tenant_and_version_bound",
+      "protected_bytes_preserved",
+      "authorized_current_fact"
+    ],
+    "operation_spec": "紧跟参数表/优势后插入授权排除边界（禁放首句）",
+    "expected_output": "位置在参数之后、`E01=0`",
+    "protected_constraints": {
+      "respect_frozen_blocks": true,
+      "no_unverified_facts": true,
+      "no_fabricated_citations": true
+    },
+    "validation_rules": [
+      "位置在参数之后、`E01=0`"
+    ],
+    "risk_level": "中",
+    "implementation_status": "DEFINITION_ONLY",
+    "source_reference": "phase10 chapter 5 / appendix D / OP_14A"
+  },
+  {
+    "operation_id": "OP_14B",
+    "parent_strategy_id": "STR_CORE_0014",
+    "name": "性能退化边界与前置约束补充",
+    "operation_type": "FACT_SUPPLEMENT",
+    "operation_version": "1.0.0",
+    "target_scope": "section_insert",
+    "required_inputs": [
+      "versioned_document",
+      "boundary_spec"
+    ],
+    "preconditions": [
+      "tenant_and_version_bound",
+      "protected_bytes_preserved",
+      "authorized_current_fact"
+    ],
+    "operation_spec": "客观列出温度/材质/样本量等性能边界条件",
+    "expected_output": "绑定 `boundary_spec`",
+    "protected_constraints": {
+      "respect_frozen_blocks": true,
+      "no_unverified_facts": true,
+      "no_fabricated_citations": true
+    },
+    "validation_rules": [
+      "绑定 `boundary_spec`"
+    ],
+    "risk_level": "中",
+    "implementation_status": "DEFINITION_ONLY",
+    "source_reference": "phase10 chapter 5 / appendix D / OP_14B"
+  },
+  {
+    "operation_id": "OP_14C",
+    "parent_strategy_id": "STR_CORE_0014",
+    "name": "客观替代方案指引",
+    "operation_type": "FACT_SUPPLEMENT",
+    "operation_version": "1.0.0",
+    "target_scope": "section_insert",
+    "required_inputs": [
+      "versioned_document",
+      "boundary_spec"
+    ],
+    "preconditions": [
+      "tenant_and_version_bound",
+      "protected_bytes_preserved",
+      "authorized_current_fact"
+    ],
+    "operation_spec": "针对不适用工况给出中性技术替代方向",
+    "expected_output": "零恶意贬损竞品",
+    "protected_constraints": {
+      "respect_frozen_blocks": true,
+      "no_unverified_facts": true,
+      "no_fabricated_citations": true
+    },
+    "validation_rules": [
+      "零恶意贬损竞品"
+    ],
+    "risk_level": "低",
+    "implementation_status": "DEFINITION_ONLY",
+    "source_reference": "phase10 chapter 5 / appendix D / OP_14C"
+  },
+  {
+    "operation_id": "OP_15A",
+    "parent_strategy_id": "STR_CORE_0015",
+    "name": "口语词旁注补充正式标准术语",
+    "operation_type": "BODY_EDIT",
+    "operation_version": "1.0.0",
+    "target_scope": "global_lexical",
+    "required_inputs": [
+      "versioned_document",
+      "terminology_glossary"
+    ],
+    "preconditions": [
+      "tenant_and_version_bound",
+      "protected_bytes_preserved",
+      "authorized_current_fact"
+    ],
+    "operation_spec": "采用“口语词（标准术语）”增量并存，**不删口语词**",
+    "expected_output": "BM25 分 ≥ 原稿",
+    "protected_constraints": {
+      "respect_frozen_blocks": true,
+      "no_unverified_facts": true,
+      "no_fabricated_citations": true
+    },
+    "validation_rules": [
+      "BM25 分 ≥ 原稿"
+    ],
+    "risk_level": "低",
+    "implementation_status": "DEFINITION_ONLY",
+    "source_reference": "phase10 chapter 5 / appendix D / OP_15A"
+  },
+  {
+    "operation_id": "OP_15B",
+    "parent_strategy_id": "STR_CORE_0015",
+    "name": "英文缩写首次补全中文全称",
+    "operation_type": "BODY_EDIT",
+    "operation_version": "1.0.0",
+    "target_scope": "global_lexical",
+    "required_inputs": [
+      "versioned_document",
+      "terminology_glossary"
+    ],
+    "preconditions": [
+      "tenant_and_version_bound",
+      "protected_bytes_preserved",
+      "authorized_current_fact"
+    ],
+    "operation_spec": "首次出现专业缩写补齐标准全称",
+    "expected_output": "缩写解析率 100%",
+    "protected_constraints": {
+      "respect_frozen_blocks": true,
+      "no_unverified_facts": true,
+      "no_fabricated_citations": true
+    },
+    "validation_rules": [
+      "缩写解析率 100%"
+    ],
+    "risk_level": "低",
+    "implementation_status": "DEFINITION_ONLY",
+    "source_reference": "phase10 chapter 5 / appendix D / OP_15B"
+  },
+  {
+    "operation_id": "OP_15C",
+    "parent_strategy_id": "STR_CORE_0015",
+    "name": "全文同义异名混乱统一",
+    "operation_type": "BODY_EDIT",
+    "operation_version": "1.0.0",
+    "target_scope": "global_lexical",
+    "required_inputs": [
+      "versioned_document",
+      "terminology_glossary"
+    ],
+    "preconditions": [
+      "tenant_and_version_bound",
+      "protected_bytes_preserved",
+      "authorized_current_fact"
+    ],
+    "operation_spec": "依据 `terminology_glossary` 统一同一概念命名",
+    "expected_output": "`F_SEM_C03 >= 0.90`",
+    "protected_constraints": {
+      "respect_frozen_blocks": true,
+      "no_unverified_facts": true,
+      "no_fabricated_citations": true
+    },
+    "validation_rules": [
+      "`F_SEM_C03 >= 0.90`"
+    ],
+    "risk_level": "低",
+    "implementation_status": "DEFINITION_ONLY",
+    "source_reference": "phase10 chapter 5 / appendix D / OP_15C"
+  },
+  {
+    "operation_id": "OP_15D",
+    "parent_strategy_id": "STR_CORE_0015",
+    "name": "明显错误专业术语修正",
+    "operation_type": "BODY_EDIT",
+    "operation_version": "1.0.0",
+    "target_scope": "global_lexical",
+    "required_inputs": [
+      "versioned_document",
+      "terminology_glossary"
+    ],
+    "preconditions": [
+      "tenant_and_version_bound",
+      "protected_bytes_preserved",
+      "authorized_current_fact"
+    ],
+    "operation_spec": "修正拼写或概念误用（严禁改注册商标）",
+    "expected_output": "商标词零变动",
+    "protected_constraints": {
+      "respect_frozen_blocks": true,
+      "no_unverified_facts": true,
+      "no_fabricated_citations": true
+    },
+    "validation_rules": [
+      "商标词零变动"
+    ],
+    "risk_level": "中",
+    "implementation_status": "DEFINITION_ONLY",
+    "source_reference": "phase10 chapter 5 / appendix D / OP_15D"
+  },
+  {
+    "operation_id": "OP_15E",
+    "parent_strategy_id": "STR_CORE_0015",
+    "name": "术语上位/下位实体关系补充",
+    "operation_type": "BODY_EDIT",
+    "operation_version": "1.0.0",
+    "target_scope": "paragraph",
+    "required_inputs": [
+      "versioned_document",
+      "terminology_glossary"
+    ],
+    "preconditions": [
+      "tenant_and_version_bound",
+      "protected_bytes_preserved",
+      "authorized_current_fact"
+    ],
+    "operation_spec": "补明专有产品所属行业标准大类",
+    "expected_output": "行业大类词覆盖",
+    "protected_constraints": {
+      "respect_frozen_blocks": true,
+      "no_unverified_facts": true,
+      "no_fabricated_citations": true
+    },
+    "validation_rules": [
+      "行业大类词覆盖"
+    ],
+    "risk_level": "低",
+    "implementation_status": "DEFINITION_ONLY",
+    "source_reference": "phase10 chapter 5 / appendix D / OP_15E"
+  },
+  {
+    "operation_id": "OP_16A",
+    "parent_strategy_id": "STR_CORE_0016",
+    "name": "HTTP 状态与重定向修复工单",
+    "operation_type": "TECHNICAL_RECOMMENDATION",
+    "operation_version": "1.0.0",
+    "target_scope": "technical_metadata",
+    "required_inputs": [
+      "versioned_document"
+    ],
+    "preconditions": [
+      "tenant_and_version_bound",
+      "protected_bytes_preserved"
+    ],
+    "operation_spec": "输出 4xx/5xx/多跳重定向修复建议",
+    "expected_output": "正文 `edit_ratio == 0.0`",
+    "protected_constraints": {
+      "respect_frozen_blocks": true,
+      "no_unverified_facts": true,
+      "no_fabricated_citations": true
+    },
+    "validation_rules": [
+      "正文 `edit_ratio == 0.0`"
+    ],
+    "risk_level": "零",
+    "implementation_status": "DEFINITION_ONLY",
+    "source_reference": "phase10 chapter 5 / appendix D / OP_16A"
+  },
+  {
+    "operation_id": "OP_16B",
+    "parent_strategy_id": "STR_CORE_0016",
+    "name": "`robots.txt`/WAF 合规放行配置单",
+    "operation_type": "TECHNICAL_RECOMMENDATION",
+    "operation_version": "1.0.0",
+    "target_scope": "technical_metadata",
+    "required_inputs": [
+      "versioned_document"
+    ],
+    "preconditions": [
+      "tenant_and_version_bound",
+      "protected_bytes_preserved"
+    ],
+    "operation_spec": "针对公开页生成合规搜索爬虫放行建议",
+    "expected_output": "严禁暴露私有路径",
+    "protected_constraints": {
+      "respect_frozen_blocks": true,
+      "no_unverified_facts": true,
+      "no_fabricated_citations": true
+    },
+    "validation_rules": [
+      "严禁暴露私有路径"
+    ],
+    "risk_level": "零",
+    "implementation_status": "DEFINITION_ONLY",
+    "source_reference": "phase10 chapter 5 / appendix D / OP_16B"
+  },
+  {
+    "operation_id": "OP_16C",
+    "parent_strategy_id": "STR_CORE_0016",
+    "name": "SPA/CSR 静态预渲染整改单",
+    "operation_type": "TECHNICAL_RECOMMENDATION",
+    "operation_version": "1.0.0",
+    "target_scope": "technical_metadata",
+    "required_inputs": [
+      "versioned_document"
+    ],
+    "preconditions": [
+      "tenant_and_version_bound",
+      "protected_bytes_preserved"
+    ],
+    "operation_spec": "针对 JS 空壳页建议 SSR/SSG 预渲染",
+    "expected_output": "复测 `F_AX_C02 <= 0.15`",
+    "protected_constraints": {
+      "respect_frozen_blocks": true,
+      "no_unverified_facts": true,
+      "no_fabricated_citations": true
+    },
+    "validation_rules": [
+      "复测 `F_AX_C02 <= 0.15`"
+    ],
+    "risk_level": "零",
+    "implementation_status": "DEFINITION_ONLY",
+    "source_reference": "phase10 chapter 5 / appendix D / OP_16C"
+  },
+  {
+    "operation_id": "OP_16D",
+    "parent_strategy_id": "STR_CORE_0016",
+    "name": "语义化 HTML 标签补齐清单",
+    "operation_type": "TECHNICAL_RECOMMENDATION",
+    "operation_version": "1.0.0",
+    "target_scope": "technical_metadata",
+    "required_inputs": [
+      "versioned_document"
+    ],
+    "preconditions": [
+      "tenant_and_version_bound",
+      "protected_bytes_preserved"
+    ],
+    "operation_spec": "建议补充 `<article>/<h1-h3>/<table>` 语义标签",
+    "expected_output": "`F_AX_C01` 提升",
+    "protected_constraints": {
+      "respect_frozen_blocks": true,
+      "no_unverified_facts": true,
+      "no_fabricated_citations": true
+    },
+    "validation_rules": [
+      "`F_AX_C01` 提升"
+    ],
+    "risk_level": "零",
+    "implementation_status": "DEFINITION_ONLY",
+    "source_reference": "phase10 chapter 5 / appendix D / OP_16D"
+  },
+  {
+    "operation_id": "OP_17A",
+    "parent_strategy_id": "STR_CORE_0017",
+    "name": "过期 `SUPERSEDED` 数值定向替换",
+    "operation_type": "FACT_SUPPLEMENT",
+    "operation_version": "1.0.0",
+    "target_scope": "target_paragraphs",
+    "required_inputs": [
+      "versioned_document",
+      "active_superseding_fact"
+    ],
+    "preconditions": [
+      "tenant_and_version_bound",
+      "protected_bytes_preserved",
+      "authorized_current_fact"
+    ],
+    "operation_spec": "依据双时态 `ACTIVE` 新事实精准替换过期数值",
+    "expected_output": "`F_FCT_C03 == 0`",
+    "protected_constraints": {
+      "respect_frozen_blocks": true,
+      "no_unverified_facts": true,
+      "no_fabricated_citations": true
+    },
+    "validation_rules": [
+      "`F_FCT_C03 == 0`"
+    ],
+    "risk_level": "高",
+    "implementation_status": "DEFINITION_ONLY",
+    "source_reference": "phase10 chapter 5 / appendix D / OP_17A"
+  },
+  {
+    "operation_id": "OP_17B",
+    "parent_strategy_id": "STR_CORE_0017",
+    "name": "跨段隐式定性表述级联同步",
+    "operation_type": "FACT_SUPPLEMENT",
+    "operation_version": "1.0.0",
+    "target_scope": "全文非冻结块",
+    "required_inputs": [
+      "versioned_document",
+      "active_superseding_fact"
+    ],
+    "preconditions": [
+      "tenant_and_version_bound",
+      "protected_bytes_preserved",
+      "authorized_current_fact"
+    ],
+    "operation_spec": "同步修正所有受旧数值影响的定性句（防 EditPropBench）",
+    "expected_output": "`cascade_conflict_count == 0`",
+    "protected_constraints": {
+      "respect_frozen_blocks": true,
+      "no_unverified_facts": true,
+      "no_fabricated_citations": true
+    },
+    "validation_rules": [
+      "`cascade_conflict_count == 0`"
+    ],
+    "risk_level": "高",
+    "implementation_status": "DEFINITION_ONLY",
+    "source_reference": "phase10 chapter 5 / appendix D / OP_17B"
+  },
+  {
+    "operation_id": "OP_17C",
+    "parent_strategy_id": "STR_CORE_0017",
+    "name": "多源矛盾 `DISPUTED` 阻断转人工",
+    "operation_type": "RISK_PROTECTION",
+    "operation_version": "1.0.0",
+    "target_scope": "决策门控",
+    "required_inputs": [
+      "versioned_document",
+      "active_superseding_fact"
+    ],
+    "preconditions": [
+      "tenant_and_version_bound",
+      "protected_bytes_preserved",
+      "authorized_current_fact"
+    ],
+    "operation_spec": "发现未裁决矛盾直接短路 `HOLD_PUBLISH`",
+    "expected_output": "严禁自动选边",
+    "protected_constraints": {
+      "respect_frozen_blocks": true,
+      "no_unverified_facts": true,
+      "no_fabricated_citations": true
+    },
+    "validation_rules": [
+      "严禁自动选边"
+    ],
+    "risk_level": "零（防错）",
+    "implementation_status": "DEFINITION_ONLY",
+    "source_reference": "phase10 chapter 5 / appendix D / OP_17C"
+  },
+  {
+    "operation_id": "OP_18A",
+    "parent_strategy_id": "STR_CORE_0018",
+    "name": "零字节修改放行与健康报告",
+    "operation_type": "NO_CHANGE",
+    "operation_version": "1.0.0",
+    "target_scope": "none",
+    "required_inputs": [
+      "versioned_document"
+    ],
+    "preconditions": [
+      "tenant_and_version_bound",
+      "protected_bytes_preserved"
+    ],
+    "operation_spec": "输出完整诊断摘要，原文 SHA-256 逐字节不变",
+    "expected_output": "`actual_edit_ratio == 0.0`",
+    "protected_constraints": {
+      "respect_frozen_blocks": true,
+      "no_unverified_facts": true,
+      "no_fabricated_citations": true
+    },
+    "validation_rules": [
+      "`actual_edit_ratio == 0.0`"
+    ],
+    "risk_level": "零",
+    "implementation_status": "BYTE_IDENTITY",
+    "source_reference": "phase10 chapter 5 / appendix D / OP_18A"
+  },
+  {
+    "operation_id": "OP_18B",
+    "parent_strategy_id": "STR_CORE_0018",
+    "name": "高流量高引用稳态保护锁",
+    "operation_type": "RISK_PROTECTION",
+    "operation_version": "1.0.0",
+    "target_scope": "none",
+    "required_inputs": [
+      "versioned_document"
+    ],
+    "preconditions": [
+      "tenant_and_version_bound",
+      "protected_bytes_preserved"
+    ],
+    "operation_spec": "对高权稳态页触发保护，杜绝负向扰动",
+    "expected_output": "零 LLM 调用",
+    "protected_constraints": {
+      "respect_frozen_blocks": true,
+      "no_unverified_facts": true,
+      "no_fabricated_citations": true
+    },
+    "validation_rules": [
+      "零 LLM 调用"
+    ],
+    "risk_level": "零",
+    "implementation_status": "DEFINITION_ONLY",
+    "source_reference": "phase10 chapter 5 / appendix D / OP_18B"
+  },
+  {
+    "operation_id": "OP_18C",
+    "parent_strategy_id": "STR_CORE_0018",
+    "name": "净效用 ≤ 0 理性经济退避",
+    "operation_type": "RISK_PROTECTION",
+    "operation_version": "1.0.0",
+    "target_scope": "none",
+    "required_inputs": [
+      "versioned_document"
+    ],
+    "preconditions": [
+      "tenant_and_version_bound",
+      "protected_bytes_preserved"
+    ],
+    "operation_spec": "CP-SAT 目标 ≤ 0 自动选择 `NO_OP`",
+    "expected_output": "记录全部未选原因",
+    "protected_constraints": {
+      "respect_frozen_blocks": true,
+      "no_unverified_facts": true,
+      "no_fabricated_citations": true
+    },
+    "validation_rules": [
+      "记录全部未选原因"
+    ],
+    "risk_level": "零",
+    "implementation_status": "DEFINITION_ONLY",
+    "source_reference": "phase10 chapter 5 / appendix D / OP_18C"
+  }
+]

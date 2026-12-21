@@ -1,0 +1,207 @@
+[
+  {
+    "source": "STR_CORE_0001",
+    "target": "STR_CORE_0002",
+    "kind": "SOFT_CONFLICT",
+    "weight": 0,
+    "condition": {
+      "field": "ctx.same_target_block",
+      "op": "EQ",
+      "value": true
+    }
+  },
+  {
+    "source": "STR_CORE_0001",
+    "target": "STR_CORE_0018",
+    "kind": "CONFLICTS_WITH",
+    "weight": 0
+  },
+  {
+    "source": "STR_CORE_0002",
+    "target": "STR_CORE_0018",
+    "kind": "CONFLICTS_WITH",
+    "weight": 0
+  },
+  {
+    "source": "STR_CORE_0003",
+    "target": "STR_CORE_0018",
+    "kind": "CONFLICTS_WITH",
+    "weight": 0
+  },
+  {
+    "source": "STR_CORE_0004",
+    "target": "STR_CORE_0007",
+    "kind": "SYNERGY",
+    "weight": 0
+  },
+  {
+    "source": "STR_CORE_0004",
+    "target": "STR_CORE_0014",
+    "kind": "REQUIRES",
+    "weight": 0,
+    "condition": {
+      "field": "query.intent_type",
+      "op": "IN",
+      "value": [
+        "comparison",
+        "review"
+      ]
+    }
+  },
+  {
+    "source": "STR_CORE_0004",
+    "target": "STR_CORE_0018",
+    "kind": "CONFLICTS_WITH",
+    "weight": 0
+  },
+  {
+    "source": "STR_CORE_0005",
+    "target": "STR_CORE_0015",
+    "kind": "SYNERGY",
+    "weight": 0
+  },
+  {
+    "source": "STR_CORE_0005",
+    "target": "STR_CORE_0018",
+    "kind": "CONFLICTS_WITH",
+    "weight": 0
+  },
+  {
+    "source": "STR_CORE_0006",
+    "target": "STR_CORE_0007",
+    "kind": "SYNERGY",
+    "weight": 0
+  },
+  {
+    "source": "STR_CORE_0006",
+    "target": "STR_CORE_0008",
+    "kind": "SYNERGY",
+    "weight": 0
+  },
+  {
+    "source": "STR_CORE_0006",
+    "target": "STR_CORE_0018",
+    "kind": "CONFLICTS_WITH",
+    "weight": 0
+  },
+  {
+    "source": "STR_CORE_0007",
+    "target": "STR_CORE_0018",
+    "kind": "CONFLICTS_WITH",
+    "weight": 0
+  },
+  {
+    "source": "STR_CORE_0008",
+    "target": "STR_CORE_0013",
+    "kind": "SYNERGY",
+    "weight": 0
+  },
+  {
+    "source": "STR_CORE_0008",
+    "target": "STR_CORE_0018",
+    "kind": "CONFLICTS_WITH",
+    "weight": 0
+  },
+  {
+    "source": "STR_CORE_0009",
+    "target": "STR_CORE_0010",
+    "kind": "REQUIRES",
+    "weight": 0
+  },
+  {
+    "source": "STR_CORE_0009",
+    "target": "STR_CORE_0011",
+    "kind": "REQUIRES",
+    "weight": 0
+  },
+  {
+    "source": "STR_CORE_0009",
+    "target": "STR_CORE_0015",
+    "kind": "REQUIRES",
+    "weight": 0
+  },
+  {
+    "source": "STR_CORE_0009",
+    "target": "STR_CORE_0018",
+    "kind": "CONFLICTS_WITH",
+    "weight": 0
+  },
+  {
+    "source": "STR_CORE_0010",
+    "target": "STR_CORE_0018",
+    "kind": "CONFLICTS_WITH",
+    "weight": 0
+  },
+  {
+    "source": "STR_CORE_0002",
+    "target": "STR_CORE_0011",
+    "kind": "SYNERGY",
+    "weight": 0
+  },
+  {
+    "source": "STR_CORE_0011",
+    "target": "STR_CORE_0018",
+    "kind": "CONFLICTS_WITH",
+    "weight": 0
+  },
+  {
+    "source": "STR_CORE_0012",
+    "target": "STR_CORE_0018",
+    "kind": "CONFLICTS_WITH",
+    "weight": 0
+  },
+  {
+    "source": "STR_CORE_0013",
+    "target": "STR_CORE_0003",
+    "kind": "REQUIRES",
+    "weight": 0
+  },
+  {
+    "source": "STR_CORE_0013",
+    "target": "STR_CORE_0004",
+    "kind": "REQUIRES",
+    "weight": 0
+  },
+  {
+    "source": "STR_CORE_0013",
+    "target": "STR_CORE_0012",
+    "kind": "REQUIRES",
+    "weight": 0
+  },
+  {
+    "source": "STR_CORE_0013",
+    "target": "STR_CORE_0018",
+    "kind": "CONFLICTS_WITH",
+    "weight": 0
+  },
+  {
+    "source": "STR_CORE_0014",
+    "target": "STR_CORE_0018",
+    "kind": "CONFLICTS_WITH",
+    "weight": 0
+  },
+  {
+    "source": "STR_CORE_0015",
+    "target": "STR_CORE_0018",
+    "kind": "CONFLICTS_WITH",
+    "weight": 0
+  },
+  {
+    "source": "STR_CORE_0007",
+    "target": "STR_CORE_0017",
+    "kind": "SYNERGY",
+    "weight": 0
+  },
+  {
+    "source": "STR_CORE_0017",
+    "target": "STR_CORE_0018",
+    "kind": "CONFLICTS_WITH",
+    "weight": 0
+  },
+  {
+    "source": "STR_CORE_0004",
+    "target": "STR_CORE_0014",
+    "kind": "PRECEDES",
+    "weight": 0
+  }
+]

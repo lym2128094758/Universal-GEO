@@ -1,0 +1,313 @@
+[
+  {
+    "problem_id": "DEF_AX_BLOCKED",
+    "description": "页面不可抓取或重度 JS 空壳",
+    "severity": "`S_BLOCKER`",
+    "research_condition": "`F_AX_01 == 0 OR F_AX_C02 > 0.30`",
+    "feature_ids": [
+      "F_AX_01"
+    ],
+    "experimental_dependencies": [
+      "F_AX_C02"
+    ],
+    "strategy_ids": [
+      "STR_CORE_0016"
+    ],
+    "handling": "短路 `AX_FIX_ONLY`",
+    "source": "phase10 appendix F"
+  },
+  {
+    "problem_id": "DEF_FACT_CONFLICT",
+    "description": "含过期 `SUPERSEDED` 或错误事实",
+    "severity": "`S_BLOCKER`",
+    "research_condition": "`F_FCT_C03 > 0 OR F_FCT_C02 < 1.0`",
+    "feature_ids": [],
+    "experimental_dependencies": [
+      "F_FCT_C02",
+      "F_FCT_C03"
+    ],
+    "strategy_ids": [
+      "STR_CORE_0007",
+      "STR_CORE_0017"
+    ],
+    "handling": "遇 `DISPUTED` 短路 `HOLD_PUBLISH`",
+    "source": "phase10 appendix F"
+  },
+  {
+    "problem_id": "DEF_TOPIC_MISMATCH",
+    "description": "文章与目标业务主题严重偏离",
+    "severity": "`S_HIGH`",
+    "research_condition": "`F_ART_01 < 0.25 AND F_QRY_01 < 0.20`",
+    "feature_ids": [
+      "F_ART_01",
+      "F_QRY_01"
+    ],
+    "experimental_dependencies": [],
+    "strategy_ids": [],
+    "handling": "短路 `RETARGET_TOPIC`",
+    "source": "phase10 appendix F"
+  },
+  {
+    "problem_id": "DEF_GENRE_MISMATCH",
+    "description": "文体表达与查询意图严重错配",
+    "severity": "`S_MEDIUM`",
+    "research_condition": "`F_SEM_C06 < 0.35 AND F_HIST_C01 == 0`",
+    "feature_ids": [],
+    "experimental_dependencies": [
+      "F_HIST_C01",
+      "F_SEM_C06"
+    ],
+    "strategy_ids": [
+      "STR_CORE_0003",
+      "STR_CORE_0004"
+    ],
+    "handling": "极端错配转 `CHANGE_FORMAT`",
+    "source": "phase10 appendix F"
+  },
+  {
+    "problem_id": "DEF_LOW_ENTITY_COV",
+    "description": "标题与首屏缺少标准实体/查询核心词",
+    "severity": "`S_HIGH`",
+    "research_condition": "`F_ART_03 < 0.70 OR F_SEM_C01 < 0.65`",
+    "feature_ids": [
+      "F_ART_03"
+    ],
+    "experimental_dependencies": [
+      "F_SEM_C01"
+    ],
+    "strategy_ids": [
+      "STR_CORE_0009"
+    ],
+    "handling": "无新增事实要求",
+    "source": "phase10 appendix F"
+  },
+  {
+    "problem_id": "DEF_MISSING_UNIQUE_FACTS",
+    "description": "缺租户已有 A/B 级一手独家量化事实",
+    "severity": "`S_HIGH`",
+    "research_condition": "`F_FCT_C05 >= 1 OR (F_ART_05 < 5 AND F_ART_06 < 3)`",
+    "feature_ids": [
+      "F_ART_05",
+      "F_ART_06"
+    ],
+    "experimental_dependencies": [
+      "F_FCT_C05"
+    ],
+    "strategy_ids": [
+      "STR_CORE_0013"
+    ],
+    "handling": "无有效 A/B 级事实时转 `REQUEST_MISSING_FACTS`",
+    "source": "phase10 appendix F"
+  },
+  {
+    "problem_id": "DEF_UNSOURCED_CLAIMS",
+    "description": "核心断言缺权威出处或引文不完整",
+    "severity": "`S_HIGH`",
+    "research_condition": "`F_ART_07 < 0.60 OR F_FCT_C01 > 0.35 OR F_FCT_C04 < 0.60`",
+    "feature_ids": [
+      "F_ART_07"
+    ],
+    "experimental_dependencies": [
+      "F_FCT_C01",
+      "F_FCT_C04"
+    ],
+    "strategy_ids": [
+      "STR_CORE_0008",
+      "STR_CORE_0013"
+    ],
+    "handling": "无真实出处时转 `REQUEST_MISSING_FACTS`",
+    "source": "phase10 appendix F"
+  },
+  {
+    "problem_id": "DEF_EVIDENCE_FRAG",
+    "description": "数值、工况条件与出处跨段分散",
+    "severity": "`S_HIGH`",
+    "research_condition": "`F_ART_09 > 0.50 OR F_EXT_C04 < 0.70`",
+    "feature_ids": [
+      "F_ART_09"
+    ],
+    "experimental_dependencies": [
+      "F_EXT_C04"
+    ],
+    "strategy_ids": [
+      "STR_CORE_0006",
+      "STR_CORE_0008"
+    ],
+    "handling": "无 `condition_spec` 则跳过",
+    "source": "phase10 appendix F"
+  },
+  {
+    "problem_id": "DEF_TEMPORAL_DETACHED",
+    "description": "时效敏感数值缺年份或用相对时间词",
+    "severity": "`S_HIGH`",
+    "research_condition": "`F_ART_13 < 0.60 AND F_ART_06 > 0`",
+    "feature_ids": [
+      "F_ART_06",
+      "F_ART_13"
+    ],
+    "experimental_dependencies": [],
+    "strategy_ids": [
+      "STR_CORE_0007"
+    ],
+    "handling": "缺确定年份严禁伪造（防 `E05`）",
+    "source": "phase10 appendix F"
+  },
+  {
+    "problem_id": "DEF_MISSING_SPEC_TABLE",
+    "description": "对比/评测意图缺少规整参数表",
+    "severity": "`S_HIGH`",
+    "research_condition": "`F_ART_11 < 0.50 AND intent IN (comparison, review)`",
+    "feature_ids": [
+      "F_ART_11"
+    ],
+    "experimental_dependencies": [],
+    "strategy_ids": [
+      "STR_CORE_0004"
+    ],
+    "handling": "缺 `numeric_spec` 转 `REQUEST_MISSING_FACTS`",
+    "source": "phase10 appendix F"
+  },
+  {
+    "problem_id": "DEF_SUBQUERY_BLIND_SPOT",
+    "description": "Fan-Out 最差 20% 衍生子问未覆盖",
+    "severity": "`S_HIGH`",
+    "research_condition": "`F_QRY_02 < 0.45`",
+    "feature_ids": [
+      "F_QRY_02"
+    ],
+    "experimental_dependencies": [],
+    "strategy_ids": [
+      "STR_CORE_0003",
+      "STR_CORE_0012"
+    ],
+    "handling": "缺 `subquery_fact` 转 `REQUEST_MISSING_FACTS`",
+    "source": "phase10 appendix F"
+  },
+  {
+    "problem_id": "DEF_MISSING_LEAD_ANSWER",
+    "description": "首段前 250 字未直出核心结论",
+    "severity": "`S_MEDIUM`",
+    "research_condition": "`F_ART_08 == 0 AND F_ART_02 NOT IN (legal, narrative)`",
+    "feature_ids": [
+      "F_ART_02",
+      "F_ART_08"
+    ],
+    "experimental_dependencies": [],
+    "strategy_ids": [
+      "STR_CORE_0001"
+    ],
+    "handling": "首段冻结则跳过",
+    "source": "phase10 appendix F"
+  },
+  {
+    "problem_id": "DEF_POOR_HEADINGS",
+    "description": "H1–H3 跳级或泛化无信息小标题",
+    "severity": "`S_MEDIUM`",
+    "research_condition": "`F_ART_10 < 0.60 AND char_count >= 600`",
+    "feature_ids": [
+      "F_ART_10"
+    ],
+    "experimental_dependencies": [],
+    "strategy_ids": [
+      "STR_CORE_0011"
+    ],
+    "handling": "高流量页锁定 H1 仅改 H2/H3",
+    "source": "phase10 appendix F"
+  },
+  {
+    "problem_id": "DEF_DANGLING_ANAPHORA",
+    "description": "段首裸代词/跨段回指致切片语义断裂",
+    "severity": "`S_MEDIUM`",
+    "research_condition": "`F_ART_15 < 0.75 OR F_EXT_C02 > 0.30`",
+    "feature_ids": [
+      "F_ART_15"
+    ],
+    "experimental_dependencies": [
+      "F_EXT_C02"
+    ],
+    "strategy_ids": [
+      "STR_CORE_0010"
+    ],
+    "handling": "先行词有歧义则跳过",
+    "source": "phase10 appendix F"
+  },
+  {
+    "problem_id": "DEF_MISSING_DEFINITION",
+    "description": "定义意图或新概念缺单句标准定义",
+    "severity": "`S_MEDIUM`",
+    "research_condition": "`F_EXT_C01 == 0 AND intent == definition`",
+    "feature_ids": [],
+    "experimental_dependencies": [
+      "F_EXT_C01"
+    ],
+    "strategy_ids": [
+      "STR_CORE_0005"
+    ],
+    "handling": "缺 `official_definition` 跳过",
+    "source": "phase10 appendix F"
+  },
+  {
+    "problem_id": "DEF_MISSING_BOUNDARY",
+    "description": "营销词偏高或选型文缺适用边界限制",
+    "severity": "`S_MEDIUM`",
+    "research_condition": "`F_RSK_C01 > 3.0 OR (intent IN (review, comparison) AND has_boundary_fact)`",
+    "feature_ids": [],
+    "experimental_dependencies": [
+      "F_RSK_C01"
+    ],
+    "strategy_ids": [
+      "STR_CORE_0014"
+    ],
+    "handling": "缺授权 `boundary_spec` 严禁自编",
+    "source": "phase10 appendix F"
+  },
+  {
+    "problem_id": "DEF_LONG_DOC_NO_SUMMARY",
+    "description": "非高流量超长文（>2500字）缺顶部要点",
+    "severity": "`S_LOW`",
+    "research_condition": "`char_count > 2500 AND F_STR_C03 < 0.50 AND F_HIST_C01 < 2`",
+    "feature_ids": [],
+    "experimental_dependencies": [
+      "F_HIST_C01",
+      "F_STR_C03"
+    ],
+    "strategy_ids": [
+      "STR_CORE_0002"
+    ],
+    "handling": "高流量页硬禁用",
+    "source": "phase10 appendix F"
+  },
+  {
+    "problem_id": "DEF_TERM_INCONSISTENT",
+    "description": "同实体多别名混用或缺行业标准术语",
+    "severity": "`S_LOW`",
+    "research_condition": "`F_SEM_C03 < 0.80 OR F_SEM_C02 < 3.0`",
+    "feature_ids": [],
+    "experimental_dependencies": [
+      "F_SEM_C02",
+      "F_SEM_C03"
+    ],
+    "strategy_ids": [
+      "STR_CORE_0015"
+    ],
+    "handling": "缺术语表跳过；严禁删口语词",
+    "source": "phase10 appendix F"
+  },
+  {
+    "problem_id": "DEF_NO_ACTIONABLE_GAP",
+    "description": "已达高稳态或所有改写扣除成本后 ≤ 0",
+    "severity": "`S_NONE`",
+    "research_condition": "`F_HIST_C01 == 2 AND F_HIST_C02 >= 0.60 AND F_FCT_C03 == 0` 或 CP-SAT $\\le 0$",
+    "feature_ids": [],
+    "experimental_dependencies": [
+      "F_FCT_C03",
+      "F_HIST_C01",
+      "F_HIST_C02"
+    ],
+    "strategy_ids": [
+      "STR_CORE_0018"
+    ],
+    "handling": "零字节修改放行保护",
+    "source": "phase10 appendix F"
+  }
+]

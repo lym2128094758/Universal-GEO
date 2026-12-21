@@ -1,0 +1,108 @@
+{
+  "definition": {
+    "schema_version": "geo_dsl_v1.1",
+    "strategy_id": "STR_CORE_0014",
+    "version": "1.0.0",
+    "name": "适用边界与限制条件",
+    "mechanism_spec": {
+      "summary": "以客观中立的边界披露建立高可信信源画像，直接命中“排异/避坑/选型边界”类高转化追问，符合 VCR 可核验信用奖励方向",
+      "target_defects": [
+        "gap_14"
+      ],
+      "expected_effect_axes": [
+        "`F_EXT_C04`（条件绑定上升）、`F_SEM_C06`（排异意图匹配上升）、`M09 引文支撑度`"
+      ],
+      "known_risks": [
+        "客户市场部门初期可能担忧暴露边界影响转化（须通过中性客观措辞 + 明确适用优势前置缓解）"
+      ]
+    },
+    "conditions": {
+      "applicable_all": [
+        {
+          "field": "ctx.requires_boundary",
+          "op": "EQ",
+          "value": true
+        }
+      ],
+      "exclusion_any": []
+    },
+    "fact_requirements": {
+      "requires_new_facts": true,
+      "required_fact_types": [
+        "boundary_spec"
+      ],
+      "min_source_tier": "B"
+    },
+    "graph_relations": {
+      "conflicts_with": [
+        "STR_CORE_0018"
+      ],
+      "requires_prior": [],
+      "precedence_rank": 45
+    },
+    "execution_program": {
+      "primitives": [
+        "INSERT_BOUNDARY_BLOCK"
+      ],
+      "edit_scope": "section_insert",
+      "slot_instruction_template": "① 校验 `boundary_spec` 授权事实存在；② 确定位于核心参数表或核心优势之后的插入锚点；③ 采用中性工程口吻撰写“适用前提 / 性能退化边界 / 替代路径”；④ 闭卷核验零臆造"
+    },
+    "hard_constraints": {
+      "respect_frozen_blocks": true,
+      "no_fact_mutation": true,
+      "max_edit_ratio": 0.12,
+      "max_shrink_ratio": 0.05
+    },
+    "model_attributes": {
+      "edit_cost": 0.03,
+      "action_layer": "fact",
+      "is_noop": false,
+      "is_technical_only": false
+    }
+  },
+  "metadata": {
+    "problem_id": "gap_14",
+    "operation_ids": [
+      "OP_14A",
+      "OP_14B",
+      "OP_14C"
+    ],
+    "historical_id": "STR_14",
+    "research_name": "适用边界与限制",
+    "applicable_genres": "B2B 工业设备、企业软件、医疗/健康合规科普、金融/保险说明、教育课程选型",
+    "query_intents": "`review / troubleshooting / comparison`（评测、排异、避坑选型）",
+    "platform_hypothesis": "跨 8 平台高可信度候选（尤适 DeepSeek/ChatGPT/Gemini 等重逻辑权衡模型）",
+    "verification": "边界块位于核心参数/优势之后、全部限制均绑定 `boundary_spec` `fact_id`、情感与事实核验通过",
+    "rollback": "出现未授权虚构缺陷（`E01`）或排异类以外查询中品牌情感极性 `M11` 显著转负",
+    "failure_handling": "误将“不适用于透明玻璃”放到全文第一句，导致搜索摘要直接截取“LD-500 不适用于……”产生负面印象（`M11` 情感反转）",
+    "edit_boundary": "新增 1 个 120–250 字《适用工况与选型边界》小节，客观列出“适用场景 + 不适用边界 + 替代建议”",
+    "prohibited_edits": "严禁置于首段第一句；严禁杜撰未经证实的故障或缺陷；严禁修改冻结合同免责条款",
+    "operation_risk_levels": [
+      "中",
+      "低"
+    ],
+    "recorded_inputs": [
+      "F_ART_11",
+      "F_EXT_C04",
+      "F_RSK_C01",
+      "F_SEM_C06"
+    ],
+    "status_category": "CONTENT",
+    "parameter_version": "phase10-wp09-draft-v1",
+    "max_added_chars": 300,
+    "parameter_source": "phase10 appendix C / chapter 5; uncalibrated",
+    "predicate_source": "phase9 9B-3 §3.2; phase10 chapter 5 / appendix F; WP09 typed projection",
+    "source_reference": "phase9 9B-3 §3.2; phase10 chapter 5 / card 14",
+    "related_problem_ids": [
+      "DEF_MISSING_BOUNDARY"
+    ]
+  },
+  "research_evidence": {
+    "kind": "RESEARCH_HYPOTHESIS",
+    "reported_grade": "E1",
+    "references": "Xu, Guo, & Xiong (2026, `arXiv:2608.11390`) *Mechanism Design for Generative Engines (VCR)*；`9B-3` §3.2",
+    "scope_limitations": "高度契合专业 B2B、教育选型与政策类内容；快消情绪广告类内容不适用",
+    "project_effect_verified": false,
+    "project_evidence_level": null
+  }
+}

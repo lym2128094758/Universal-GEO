@@ -1,0 +1,114 @@
+{
+  "definition": {
+    "schema_version": "geo_dsl_v1.1",
+    "strategy_id": "STR_CORE_0011",
+    "version": "1.0.0",
+    "name": "层级标题重构",
+    "mechanism_spec": {
+      "summary": "构建干净的 H1→H2→H3 语义树，使搜索引擎切块器自动继承高信息量标题面包屑，提升结构字段检索召回",
+      "target_defects": [
+        "gap_11"
+      ],
+      "expected_effect_axes": [
+        "`F_ART_10`（<0.6→≥0.9）、`F_QRY_01`、`F_EXT_C05`（切片面包屑完整度）"
+      ],
+      "known_risks": [
+        "标题过长（>28 字）在目录导航栏显得臃肿"
+      ]
+    },
+    "conditions": {
+      "applicable_all": [
+        {
+          "field": "x_art.F_ART_10",
+          "op": "LT",
+          "value": 0.6
+        }
+      ],
+      "exclusion_any": [
+        {
+          "field": "ctx.protected_heading",
+          "op": "EQ",
+          "value": true
+        }
+      ]
+    },
+    "fact_requirements": {
+      "requires_new_facts": false,
+      "required_fact_types": [],
+      "min_source_tier": "NONE"
+    },
+    "graph_relations": {
+      "conflicts_with": [
+        "STR_CORE_0018"
+      ],
+      "requires_prior": [
+        "STR_CORE_0009"
+      ],
+      "precedence_rank": 15
+    },
+    "execution_program": {
+      "primitives": [
+        "RESTRUCTURE_HEADINGS"
+      ],
+      "edit_scope": "headings_only",
+      "slot_instruction_template": "① 检查 Document IR 标题树跳级与超长无标题区间；② 若 `F_HIST_C01 == 2` 则锁定 H1 为只读；③ 按下属段落核心事实重写空泛 H2/H3（对齐 `QueryContext` 维度词）；④ 校验总改幅 `<= 0.08`"
+    },
+    "hard_constraints": {
+      "respect_frozen_blocks": true,
+      "no_fact_mutation": true,
+      "max_edit_ratio": 0.08,
+      "max_shrink_ratio": 0.05
+    },
+    "model_attributes": {
+      "edit_cost": 0.02,
+      "action_layer": "structure",
+      "is_noop": false,
+      "is_technical_only": false
+    }
+  },
+  "metadata": {
+    "problem_id": "gap_11",
+    "operation_ids": [
+      "OP_11A",
+      "OP_11B",
+      "OP_11C"
+    ],
+    "historical_id": "STR_11",
+    "research_name": "层级标题重构",
+    "applicable_genres": "杂乱长稿、PDF 转出稿、公众号长文、旧版技术文档",
+    "query_intents": "全意图",
+    "platform_hypothesis": "跨 8 平台结构基础假设（SAGEO Arena 结构字段效应支撑）",
+    "verification": "`F_ART_10 >= 0.85`、无 H1→H3/H4 跳级、高流量页 H1 哈希未变",
+    "rollback": "高流量页 H1 被误改、标题与下属段落内容不符（`E03`）或自然搜索展示下跌",
+    "failure_handling": "对官网核心自然流量页擅自重写 H1 主标题，导致传统 Google/百度核心大词排名下跌 15%",
+    "edit_boundary": "修正标题层级跳级（如 H1 直接跳 H4）、将泛化小标题改写为“实体 + 维度/问题”语义标题",
+    "prohibited_edits": "严禁改动高流量页 H1 与 URL slug；严禁篡改冻结条款编号标题（如“第三条 违约责任”）",
+    "operation_risk_levels": [
+      "低"
+    ],
+    "recorded_inputs": [
+      "F_ART_10",
+      "F_EXT_C05",
+      "F_HIST_C01",
+      "F_QRY_01",
+      "F_STR_C01"
+    ],
+    "status_category": "CONTENT",
+    "parameter_version": "phase10-wp09-draft-v1",
+    "max_added_chars": 150,
+    "parameter_source": "phase10 appendix C / chapter 5; uncalibrated",
+    "predicate_source": "phase9 9B-3 §3.2; phase10 chapter 5 / appendix F; WP09 typed projection",
+    "source_reference": "phase9 9B-3 §3.2; phase10 chapter 5 / card 11",
+    "related_problem_ids": [
+      "DEF_POOR_HEADINGS"
+    ]
+  },
+  "research_evidence": {
+    "kind": "RESEARCH_HYPOTHESIS",
+    "reported_grade": "E1",
+    "references": "Kim et al. (KDD 2026) *SAGEO Arena*；Chen & Koudas (2026)",
+    "scope_limitations": "对本身标题规范的成熟稿件边际增益极低，仅针对结构混乱稿件触发",
+    "project_effect_verified": false,
+    "project_evidence_level": null
+  }
+}

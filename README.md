@@ -89,3 +89,7 @@ WP06 基础修订为 `0007_wp06_knowledge`，当前修订为 `0008_wp06b_governa
 升级至 `0011_wp08_feature_scope` 后，可通过 `POST /articles/{article_id}/diagnose` 分析已保留原件的指定版本。使用与文章管理相同的租户身份，提供 `Idempotency-Key`，并在 JSON 中传 `project_id`、`article_version_id`。接口同步返回 IR、冻结掩码、AX 和 20 项特征结果。新增版本化作用域、证据物理维度和 PIT 读取门禁，见 [第十阶段工程对齐](docs/phase10_engineering_alignment.md)。
 
 状态为 `PARTIALLY_IMPLEMENTED`。本地实库链路和固定样例已验证。冻结模型、真实查询与策略实验证据、网页观测和目标部署环境仍需验收。参见 [WP08 验收记录](docs/wp08_acceptance.md) 和 [特征验收矩阵](docs/feature_dictionary_v1.md)。
+
+## WP09 策略目录
+
+升级至 `0012_wp09_registry` 后，通过租户认证访问 `GET /strategies` 和 `GET /strategies/{strategy_id}`。目录包含 18 条候选策略与 62 项操作定义。应用侧提供类型化 GEO-DSL、图检查、PIT 特征解释及复核门控。旧用法 `STR_01` 支持目录查询，返回规范 `STR_CORE_0001`。当前正式生产策略为 0。 [WP09 验收](docs/wp09_acceptance.md)

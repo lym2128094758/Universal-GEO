@@ -1,0 +1,115 @@
+{
+  "definition": {
+    "schema_version": "geo_dsl_v1.1",
+    "strategy_id": "STR_CORE_0005",
+    "version": "1.0.0",
+    "name": "事实定义句",
+    "mechanism_spec": {
+      "summary": "构造符合知识图谱三元组与百科抽取模式的单句定义（主体 + 类别 + 核心功能/边界），提升定义类问答直接引用概率",
+      "target_defects": [
+        "gap_05"
+      ],
+      "expected_effect_axes": [
+        "`F_EXT_C01`（0→1）、`F_SEM_C03`（实体消歧度）、`F_QRY_01`"
+      ],
+      "known_risks": [
+        "在轻松口语风格的公众号文章中，过于教科书化的定义句略显呆板"
+      ]
+    },
+    "conditions": {
+      "applicable_all": [
+        {
+          "field": "ctx.has_definition",
+          "op": "EQ",
+          "value": false
+        },
+        {
+          "field": "query.intent_type",
+          "op": "EQ",
+          "value": "definition"
+        }
+      ],
+      "exclusion_any": []
+    },
+    "fact_requirements": {
+      "requires_new_facts": true,
+      "required_fact_types": [
+        "official_definition"
+      ],
+      "min_source_tier": "B"
+    },
+    "graph_relations": {
+      "conflicts_with": [
+        "STR_CORE_0018"
+      ],
+      "requires_prior": [],
+      "precedence_rank": 20
+    },
+    "execution_program": {
+      "primitives": [
+        "INSERT_CANONICAL_DEF"
+      ],
+      "edit_scope": "lead_paragraph",
+      "slot_instruction_template": "① 定位目标核心概念/产品首现块；② 核查授权 `official_definition`；③ 按“【全称（英文/缩写）】是指用于【场景】的【上位类别】，其核心特征为【客观机制】”构造单句；④ 校验无夸张修饰词"
+    },
+    "hard_constraints": {
+      "respect_frozen_blocks": true,
+      "no_fact_mutation": true,
+      "max_edit_ratio": 0.08,
+      "max_shrink_ratio": 0.05
+    },
+    "model_attributes": {
+      "edit_cost": 0.02,
+      "action_layer": "meta",
+      "is_noop": false,
+      "is_technical_only": false
+    }
+  },
+  "metadata": {
+    "problem_id": "gap_05",
+    "operation_ids": [
+      "OP_05A",
+      "OP_05B",
+      "OP_05C"
+    ],
+    "historical_id": "STR_05",
+    "research_name": "事实定义句",
+    "applicable_genres": "百科词条、技术白皮书、科普文、新产品/新政策说明",
+    "query_intents": "`definition`（定义解释类，“什么是 X”“X 是干什么的”）",
+    "platform_hypothesis": "跨 8 平台通用假设（尤其适用于百科/技术概念问答）",
+    "verification": "`F_EXT_C01 == 1`、定义句主语为标准全称、闭卷事实零冲突",
+    "rollback": "定义与官方/国标口径不符，或被人工审校判定为营销伪定义",
+    "failure_handling": "对专有技术概念自行发挥定义，与国家标准术语偏差导致行业专家判错（`E01`）",
+    "edit_boundary": "插入或改写 1–2 句标准定义（40–90 字），不改变后文展开逻辑",
+    "prohibited_edits": "严禁篡改冻结标准定义；严禁把营销口号伪装成客观定义（如“X 是行业最领先的……”）",
+    "operation_risk_levels": [
+      "中",
+      "低"
+    ],
+    "recorded_inputs": [
+      "F_ART_03",
+      "F_ART_16",
+      "F_EXT_C01",
+      "F_QRY_01",
+      "F_RSK_C01",
+      "F_SEM_C03"
+    ],
+    "status_category": "CONTENT",
+    "parameter_version": "phase10-wp09-draft-v1",
+    "max_added_chars": 120,
+    "parameter_source": "phase10 appendix C / chapter 5; uncalibrated",
+    "predicate_source": "phase9 9B-3 §3.2; phase10 chapter 5 / appendix F; WP09 typed projection",
+    "source_reference": "phase9 9B-3 §3.2; phase10 chapter 5 / card 05",
+    "related_problem_ids": [
+      "DEF_MISSING_DEFINITION"
+    ]
+  },
+  "research_evidence": {
+    "kind": "RESEARCH_HYPOTHESIS",
+    "reported_grade": "E1",
+    "references": "`9B-3` §3.2；面向信息抽取的定义句识别研究",
+    "scope_limitations": "强依赖 `definition` 意图查询；对纯经验分享或情感类查询无显著价值",
+    "project_effect_verified": false,
+    "project_evidence_level": null
+  }
+}

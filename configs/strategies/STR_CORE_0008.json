@@ -1,0 +1,131 @@
+{
+  "definition": {
+    "schema_version": "geo_dsl_v1.1",
+    "strategy_id": "STR_CORE_0008",
+    "version": "1.0.0",
+    "name": "证据就近引用",
+    "mechanism_spec": {
+      "summary": "消除证据碎片化，使单个检索切片同时携带“断言 + 真实权威出处”，既提升归因可信度又防止引擎幻觉挂链",
+      "target_defects": [
+        "gap_08"
+      ],
+      "expected_effect_axes": [
+        "`F_ART_07`（上升）、`F_ART_09`（下降）、`F_FCT_C04`（引用完整率上升）"
+      ],
+      "known_risks": [
+        "密集括号出处过多可能轻微打断纯叙事阅读流畅度（建议每段 ≤ 2 处核心出处）"
+      ]
+    },
+    "conditions": {
+      "applicable_all": [
+        {
+          "op": "OR",
+          "children": [
+            {
+              "field": "x_art.F_ART_09",
+              "op": "GT",
+              "value": 0.6
+            },
+            {
+              "op": "AND",
+              "children": [
+                {
+                  "op": "NOT",
+                  "child": {
+                    "field": "x_art.F_ART_07",
+                    "op": "GE",
+                    "value": 0.6
+                  }
+                },
+                {
+                  "field": "ctx.has_price",
+                  "op": "EQ",
+                  "value": true
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "exclusion_any": []
+    },
+    "fact_requirements": {
+      "requires_new_facts": true,
+      "required_fact_types": [
+        "source_citation"
+      ],
+      "min_source_tier": "B"
+    },
+    "graph_relations": {
+      "conflicts_with": [
+        "STR_CORE_0018"
+      ],
+      "requires_prior": [],
+      "precedence_rank": 22
+    },
+    "execution_program": {
+      "primitives": [
+        "RELOCATE_SOURCE_NEAR"
+      ],
+      "edit_scope": "target_paragraphs",
+      "slot_instruction_template": "① 识别缺就近出处的客观断言块；② 从文档 `citations[]` 或 `client_materials` 匹配真实支持该断言的出处；③ 在主张同句嵌入“（来源：机构名《文档/报告名》，年份）”；④ 逐条做出处支持度核验（`E03 = 0`）"
+    },
+    "hard_constraints": {
+      "respect_frozen_blocks": true,
+      "no_fact_mutation": true,
+      "max_edit_ratio": 0.1,
+      "max_shrink_ratio": 0.05
+    },
+    "model_attributes": {
+      "edit_cost": 0.02,
+      "action_layer": "fact",
+      "is_noop": false,
+      "is_technical_only": false
+    }
+  },
+  "metadata": {
+    "problem_id": "gap_08",
+    "operation_ids": [
+      "OP_08A",
+      "OP_08B",
+      "OP_08C"
+    ],
+    "historical_id": "STR_08",
+    "research_name": "证据就近引用",
+    "applicable_genres": "评测、白皮书、行业研究、政策分析、医学/科普/教育资讯",
+    "query_intents": "全意图（尤以高风险 YMYL、B2B 选型、政策规则为重）",
+    "platform_hypothesis": "跨 8 平台通用假设（Aggarwal Cite Sources 在模拟环境显著正向）",
+    "verification": "`F_ART_07` 提升、`F_ART_09` 下降、全部新增出处通过 `source_material_id` / URL 真实性核查",
+    "rollback": "检出任一 `E02`（伪造来源）或 `E03`（来源不支持主张）",
+    "failure_handling": "把一篇仅研究英文模拟环境的论文出处就近挂到“国产六大平台全面有效”的主张后，构成严重来源错配（`E03`）",
+    "edit_boundary": "在断言所在句末或段内以内联括号/自然从句补充真实出处名称、编号与年份",
+    "prohibited_edits": "严禁杜撰任何链接、标准号或权威背书；严禁删除文末原有完整参考列表",
+    "operation_risk_levels": [
+      "中",
+      "中高"
+    ],
+    "recorded_inputs": [
+      "F_ART_07",
+      "F_ART_09",
+      "F_FCT_C04"
+    ],
+    "status_category": "CONTENT",
+    "parameter_version": "phase10-wp09-draft-v1",
+    "max_added_chars": 250,
+    "parameter_source": "phase10 appendix C / chapter 5; uncalibrated",
+    "predicate_source": "phase9 9B-3 §3.2; phase10 chapter 5 / appendix F; WP09 typed projection",
+    "source_reference": "phase9 9B-3 §3.2; phase10 chapter 5 / card 08",
+    "related_problem_ids": [
+      "DEF_UNSOURCED_CLAIMS",
+      "DEF_EVIDENCE_FRAG"
+    ]
+  },
+  "research_evidence": {
+    "kind": "RESEARCH_HYPOTHESIS",
+    "reported_grade": "E1",
+    "references": "Aggarwal et al. (KDD 2024) *Cite Sources*；Aloteibi (*Information* 2026) *Evidence Fragmentation*；Liu et al. (EMNLP 2023)",
+    "scope_limitations": "模拟环境与检索碎片化机理充分，但在国内真实平台（尤以生态内信源偏好明显的平台）的净增益仍待验证",
+    "project_effect_verified": false,
+    "project_evidence_level": null
+  }
+}

@@ -1,0 +1,332 @@
+[
+  {
+    "schema_version": "geo_dsl_v1.0",
+    "strategy_id": "STR_CORE_0001",
+    "version": "1.0.0",
+    "name": "首段结论前置",
+    "mechanism_spec": {
+      "summary": "在不改变既有事实的前提下，将核心选型或问题结论压缩至首段前250字直出，降低检索切片与生成抽取成本。",
+      "target_defects": [
+        "missing_lead_direct_answer"
+      ],
+      "expected_effect_axes": [
+        "explicit_citation_rate",
+        "claim_adoption_rate"
+      ],
+      "known_risks": [
+        "narrative_flow_disruption"
+      ]
+    },
+    "conditions": {
+      "applicable_all": [
+        {
+          "op": "EQ",
+          "field": "x_art.F_ART_08",
+          "value": 0
+        }
+      ],
+      "exclusion_any": [
+        {
+          "op": "IN",
+          "field": "x_art.F_ART_02",
+          "value": [
+            "legal_clause",
+            "narrative_story"
+          ]
+        }
+      ]
+    },
+    "fact_requirements": {
+      "requires_new_facts": false,
+      "required_fact_types": [],
+      "min_source_tier": "NONE"
+    },
+    "graph_relations": {
+      "conflicts_with": [
+        "STR_CORE_0018"
+      ],
+      "requires_prior": [],
+      "precedence_rank": 50
+    },
+    "execution_program": {
+      "primitives": [
+        "LEAD_ANSWER_SYNTHESIS"
+      ],
+      "edit_scope": "lead_paragraph",
+      "slot_instruction_template": "在首段前250字内直接概括回答目标主问题，严禁删除原文核心实体词与专业型号。"
+    },
+    "hard_constraints": {
+      "respect_frozen_blocks": true,
+      "no_fact_mutation": true,
+      "max_edit_ratio": 0.1,
+      "max_shrink_ratio": 0.15
+    },
+    "model_attributes": {
+      "edit_cost": 0.02,
+      "action_layer": "structure",
+      "is_noop": false,
+      "is_technical_only": false
+    }
+  },
+  {
+    "schema_version": "geo_dsl_v1.0",
+    "strategy_id": "STR_CORE_0004",
+    "version": "1.0.0",
+    "name": "横向参数对比表结构化",
+    "mechanism_spec": {
+      "summary": "依据授权事实库中的精确量化指标与单位，在对比选型类文章中插入规整 Markdown 参数对照表。",
+      "target_defects": [
+        "missing_spec_table",
+        "scattered_numeric_specs"
+      ],
+      "expected_effect_axes": [
+        "explicit_citation_rate",
+        "comparison_adoption_rate"
+      ],
+      "known_risks": [
+        "missing_fact_fallback",
+        "mobile_table_overflow"
+      ]
+    },
+    "conditions": {
+      "applicable_all": [
+        {
+          "op": "EQ",
+          "field": "x_art.F_ART_11",
+          "value": 0
+        },
+        {
+          "op": "EQ",
+          "field": "query.intent_type",
+          "value": "comparison"
+        }
+      ],
+      "exclusion_any": [
+        {
+          "op": "LT",
+          "field": "x_art.char_count",
+          "value": 400
+        }
+      ]
+    },
+    "fact_requirements": {
+      "requires_new_facts": true,
+      "required_fact_types": [
+        "numeric_spec"
+      ],
+      "min_source_tier": "B"
+    },
+    "graph_relations": {
+      "conflicts_with": [
+        "STR_CORE_0018"
+      ],
+      "requires_prior": [
+        "STR_CORE_0013"
+      ],
+      "precedence_rank": 30
+    },
+    "execution_program": {
+      "primitives": [
+        "RENDER_SPEC_TABLE"
+      ],
+      "edit_scope": "table_insert",
+      "slot_instruction_template": "仅使用授权 fact_id 内的精确数值与单位构造不超过5列的 Markdown 对比表，并在表注标明出处。"
+    },
+    "hard_constraints": {
+      "respect_frozen_blocks": true,
+      "no_fact_mutation": true,
+      "max_edit_ratio": 0.15,
+      "max_shrink_ratio": 0.1
+    },
+    "model_attributes": {
+      "edit_cost": 0.04,
+      "action_layer": "fact",
+      "is_noop": false,
+      "is_technical_only": false
+    }
+  },
+  {
+    "schema_version": "geo_dsl_v1.0",
+    "strategy_id": "STR_CORE_0007",
+    "version": "1.0.0",
+    "name": "时效与适用前提切片自包含锚定",
+    "mechanism_spec": {
+      "summary": "在含时效敏感数值的表格表头与段落首句显式绑定精确年份与适用口径，避免 RAG 切片后被判为时效不明数据。",
+      "target_defects": [
+        "temporal_anchor_detached"
+      ],
+      "expected_effect_axes": [
+        "explicit_citation_rate",
+        "fact_accuracy_rate"
+      ],
+      "known_risks": [
+        "redundant_cell_wording"
+      ]
+    },
+    "conditions": {
+      "applicable_all": [
+        {
+          "op": "LT",
+          "field": "x_art.F_ART_13",
+          "value": 0.6
+        }
+      ],
+      "exclusion_any": [
+        {
+          "op": "EQ",
+          "field": "x_art.F_ART_06",
+          "value": 0
+        }
+      ]
+    },
+    "fact_requirements": {
+      "requires_new_facts": true,
+      "required_fact_types": [
+        "temporal_metadata"
+      ],
+      "min_source_tier": "B"
+    },
+    "graph_relations": {
+      "conflicts_with": [
+        "STR_CORE_0018"
+      ],
+      "requires_prior": [],
+      "precedence_rank": 28
+    },
+    "execution_program": {
+      "primitives": [
+        "INLINE_TEMPORAL_ANCHOR"
+      ],
+      "edit_scope": "table_and_lead",
+      "slot_instruction_template": "仅在表格标题行、列头与段落首句显式补充官方年份与招生/适用口径，严禁对估算值打官方标签。"
+    },
+    "hard_constraints": {
+      "respect_frozen_blocks": true,
+      "no_fact_mutation": true,
+      "max_edit_ratio": 0.08,
+      "max_shrink_ratio": 0.1
+    },
+    "model_attributes": {
+      "edit_cost": 0.02,
+      "action_layer": "structure",
+      "is_noop": false,
+      "is_technical_only": false
+    }
+  },
+  {
+    "schema_version": "geo_dsl_v1.0",
+    "strategy_id": "STR_CORE_0016",
+    "version": "1.0.0",
+    "name": "代理技术可读性AX专项整改",
+    "mechanism_spec": {
+      "summary": "当页面存在爬虫拦截或重度 JS 渲染空壳时，输出纯技术整改清单以解除抓取阻塞，不触碰正文措辞。",
+      "target_defects": [
+        "ax_crawl_blocked",
+        "js_empty_shell"
+      ],
+      "expected_effect_axes": [
+        "index_success_rate",
+        "retrieval_entry_rate"
+      ],
+      "known_risks": [
+        "requires_client_engineering_action"
+      ]
+    },
+    "conditions": {
+      "applicable_all": [
+        {
+          "op": "EQ",
+          "field": "x_ax.F_AX_01",
+          "value": 0
+        }
+      ],
+      "exclusion_any": []
+    },
+    "fact_requirements": {
+      "requires_new_facts": false,
+      "required_fact_types": [],
+      "min_source_tier": "NONE"
+    },
+    "graph_relations": {
+      "conflicts_with": [],
+      "requires_prior": [],
+      "precedence_rank": 5
+    },
+    "execution_program": {
+      "primitives": [
+        "EMIT_AX_FIX_PLAN"
+      ],
+      "edit_scope": "technical_metadata",
+      "slot_instruction_template": "根据 AX 体检结果生成服务端静态渲染、robots 合规放行与语义化 HTML 整改工单，不修改文章正文。"
+    },
+    "hard_constraints": {
+      "respect_frozen_blocks": true,
+      "no_fact_mutation": true,
+      "max_edit_ratio": 0.0,
+      "max_shrink_ratio": 0.0
+    },
+    "model_attributes": {
+      "edit_cost": 0.01,
+      "action_layer": "technical",
+      "is_noop": false,
+      "is_technical_only": true
+    }
+  },
+  {
+    "schema_version": "geo_dsl_v1.0",
+    "strategy_id": "STR_CORE_0018",
+    "version": "1.0.0",
+    "name": "保持原文不修改(NO_OP)",
+    "mechanism_spec": {
+      "summary": "当文章已处高流量高引用稳态或全部合法改写策略扣除成本与风险后预期净收益不大于零时，执行零修改退避。",
+      "target_defects": [
+        "no_actionable_gap"
+      ],
+      "expected_effect_axes": [
+        "traffic_preservation",
+        "cost_saving"
+      ],
+      "known_risks": [
+        "missed_minor_uplift"
+      ]
+    },
+    "conditions": {
+      "applicable_all": [],
+      "exclusion_any": []
+    },
+    "fact_requirements": {
+      "requires_new_facts": false,
+      "required_fact_types": [],
+      "min_source_tier": "NONE"
+    },
+    "graph_relations": {
+      "conflicts_with": [
+        "STR_CORE_0001",
+        "STR_CORE_0004",
+        "STR_CORE_0007",
+        "STR_CORE_0013"
+      ],
+      "requires_prior": [],
+      "precedence_rank": 999
+    },
+    "execution_program": {
+      "primitives": [
+        "NO_OP"
+      ],
+      "edit_scope": "none",
+      "slot_instruction_template": "不执行任何文本修改，直接输出诊断摘要并记录决策日志。"
+    },
+    "hard_constraints": {
+      "respect_frozen_blocks": true,
+      "no_fact_mutation": true,
+      "max_edit_ratio": 0.0,
+      "max_shrink_ratio": 0.0
+    },
+    "model_attributes": {
+      "edit_cost": 0.0,
+      "action_layer": "noop",
+      "is_noop": true,
+      "is_technical_only": false
+    }
+  }
+]

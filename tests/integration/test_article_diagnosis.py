@@ -400,3 +400,67 @@ def test_wp08_migration_registry_round_trip(db):
             )
             for row in expected["features"]
         }
+
+
+def test_wp09_fact_gate_rechecks_revocation_at_historical_cutoff(
+    wp04, knowledge, reviews
+):
+    from datetime import UTC, datetime
+
+    from geo.application.strategy_candidates import (
+        CandidateContext,
+        FactGrant,
+        evaluate_catalog,
+    )
+    from geo.strategies.predicates import Signal
+
+    project = wp04.project()
+    pid = UUID(project["project_id"])
+    article = _import(wp04, project, "wp09-source", FEE, "text")
+    reference = _import(wp04, project, "wp09-ledger", STATEMENT, "text")
+    mid = _reviewed_material(wp04, reviews, project, reference)
+    confirmed = _confirm(
+        wp04,
+        reviews,
+        _draft(wp04, reviews, project, mid, STATEMENT, STATEMENT, "课时", 120),
+    )
+    trusted = {"ctx.unique_fact_gap": Signal(True)}
+    with knowledge() as service:
+        cutoff = decision_now(service.db)
+        grant = FactGrant(
+            wp04.tenants[0],
+            pid,
+            "tier_AB_unique_fact",
+            UUID(confirmed["claim_id"]),
+            "B",
+            cutoff,
+            datetime(2020, 1, 1, tzinfo=UTC),
+            approved=True,
+        )
+        context = CandidateContext(
+            wp04.tenants[0],
+            pid,
+            UUID(article["version_id"]),
+            "deepseek",
+            None,
+            cutoff,
+            research=True,
+            edits_safe=True,
+            facts=(grant,),
+        )
+        good = evaluate_catalog(service.db, context, (), trusted, ("STR_CORE_0013",))[0]
+        assert good["offline_candidate"] and good["missing_fact_types"] == []
+
+    revoked = wp04.client.post(
+        f"/materials/{mid}/revoke",
+        json={"reason": "虚构撤权"},
+        headers=reviews("wp09-revoke"),
+    )
+    assert revoked.status_code == 200, revoked.json()
+    with knowledge() as service:
+        decision = evaluate_catalog(
+            service.db, context, (), trusted, ("STR_CORE_0013",)
+        )[0]
+        assert not decision["offline_candidate"]
+        assert decision["missing_fact_types"] == ["tier_AB_unique_fact"]
+        assert decision["action_hint"] == "REQUEST_MISSING_FACTS"

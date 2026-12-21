@@ -1,0 +1,108 @@
+{
+  "definition": {
+    "schema_version": "geo_dsl_v1.1",
+    "strategy_id": "STR_CORE_0010",
+    "version": "1.0.0",
+    "name": "段落语义自包含",
+    "mechanism_spec": {
+      "summary": "恢复单段落的独立语义完整性（Chunk-Level Self-Containedness），降低切块后稠密编码失真与生成归属张冠李戴风险",
+      "target_defects": [
+        "gap_10"
+      ],
+      "expected_effect_axes": [
+        "`F_ART_15`（<0.75→≥0.95）、`F_EXT_C02`（下降）、`F_STR_C04`（上升）"
+      ],
+      "known_risks": [
+        "轻微增加实体重复次数（单段内仅改段首 1 处可有效避免读感机械）"
+      ]
+    },
+    "conditions": {
+      "applicable_all": [
+        {
+          "field": "x_art.F_ART_15",
+          "op": "LT",
+          "value": 0.75
+        }
+      ],
+      "exclusion_any": []
+    },
+    "fact_requirements": {
+      "requires_new_facts": false,
+      "required_fact_types": [],
+      "min_source_tier": "NONE"
+    },
+    "graph_relations": {
+      "conflicts_with": [
+        "STR_CORE_0018"
+      ],
+      "requires_prior": [
+        "STR_CORE_0009"
+      ],
+      "precedence_rank": 35
+    },
+    "execution_program": {
+      "primitives": [
+        "DISAMBIGUATE_PRONOUN"
+      ],
+      "edit_scope": "target_paragraphs",
+      "slot_instruction_template": "① 检出 `F_ART_15` 标记的指代断裂段；② 回溯上文确定唯一先行实体（若存在歧义则跳过并告警）；③ 仅在段首主句将“它/该方案/后者”替换为标准实体简称/全称；④ 校验改幅 `<= 0.08` 且原句事实 0 变化"
+    },
+    "hard_constraints": {
+      "respect_frozen_blocks": true,
+      "no_fact_mutation": true,
+      "max_edit_ratio": 0.08,
+      "max_shrink_ratio": 0.05
+    },
+    "model_attributes": {
+      "edit_cost": 0.015,
+      "action_layer": "structure",
+      "is_noop": false,
+      "is_technical_only": false
+    }
+  },
+  "metadata": {
+    "problem_id": "gap_10",
+    "operation_ids": [
+      "OP_10A",
+      "OP_10B",
+      "OP_10C"
+    ],
+    "historical_id": "STR_10",
+    "research_name": "段落语义自包含",
+    "applicable_genres": "多产品对比长文、深度评测、长篇教程、多条款政策解读",
+    "query_intents": "全意图",
+    "platform_hypothesis": "跨 8 平台 RAG 切片通用假设（尤利于 DeepSeek/Kimi 等长文切片抽取）",
+    "verification": "`F_ART_15 >= 0.90`、段首裸代词清零、闭卷实体归属核验 0 错误",
+    "rollback": "出现先行词指代错配（`E04`）或重复堆砌告警",
+    "failure_handling": "上文同时讨论 A/B 两款软件，LLM 在第 5 段把“它支持私有化部署”错误消解为不支持私有化的 B 软件，酿成严重事实错误（`E04`）",
+    "edit_boundary": "仅将段首及关键结论句中的裸代词替换为明确实体名，保持句内其余全部事实与数值原样",
+    "prohibited_edits": "严禁改变原句逻辑关系或事实含义；严禁把同一段内每一句都僵硬重复完整品牌全称",
+    "operation_risk_levels": [
+      "中",
+      "中（防指代错配）",
+      "低"
+    ],
+    "recorded_inputs": [
+      "F_ART_15",
+      "F_EXT_C02",
+      "F_STR_C04"
+    ],
+    "status_category": "CONTENT",
+    "parameter_version": "phase10-wp09-draft-v1",
+    "max_added_chars": 120,
+    "parameter_source": "phase10 appendix C / chapter 5; uncalibrated",
+    "predicate_source": "phase9 9B-3 §3.2; phase10 chapter 5 / appendix F; WP09 typed projection",
+    "source_reference": "phase9 9B-3 §3.2; phase10 chapter 5 / card 10",
+    "related_problem_ids": [
+      "DEF_DANGLING_ANAPHORA"
+    ]
+  },
+  "research_evidence": {
+    "kind": "RESEARCH_HYPOTHESIS",
+    "reported_grade": "E1",
+    "references": "Günther et al. (2024) *Late Chunking*；Aloteibi (2026) *Evidence Fragmentation*；CNGEO (2026)",
+    "scope_limitations": "在长篇多实体文章上机理价值最高；在仅含单一主体的短文上收益有限",
+    "project_effect_verified": false,
+    "project_evidence_level": null
+  }
+}

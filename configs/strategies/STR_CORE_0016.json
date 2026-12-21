@@ -1,0 +1,103 @@
+{
+  "definition": {
+    "schema_version": "geo_dsl_v1.1",
+    "strategy_id": "STR_CORE_0016",
+    "version": "1.0.0",
+    "name": "技术可读性改善（AX）",
+    "mechanism_spec": {
+      "summary": "解除信息检索漏斗最上游（M02 可观察收录）的硬工程阻塞；在不碰正文一个字的情况下让页面具备“被看见”的物理资格",
+      "target_defects": [
+        "gap_16"
+      ],
+      "expected_effect_axes": [
+        "`F_AX_01`（0→1）、`F_AX_C01`（上升）、`F_AX_C02`（→0）、漏斗 `M02 收录率`"
+      ],
+      "known_risks": [
+        "需客户侧前端/运维排期落地，非纯内容团队单方面可即时生效"
+      ]
+    },
+    "conditions": {
+      "applicable_all": [
+        {
+          "field": "x_ax.F_AX_01",
+          "op": "EQ",
+          "value": 0
+        }
+      ],
+      "exclusion_any": []
+    },
+    "fact_requirements": {
+      "requires_new_facts": false,
+      "required_fact_types": [],
+      "min_source_tier": "NONE"
+    },
+    "graph_relations": {
+      "conflicts_with": [],
+      "requires_prior": [],
+      "precedence_rank": 5
+    },
+    "execution_program": {
+      "primitives": [
+        "EMIT_AX_FIX_PLAN"
+      ],
+      "edit_scope": "technical_metadata",
+      "slot_instruction_template": "① 读取 `ax_audit`（HTTP 状态、robots 解析、静态正文完整度、空壳检测）；② 定位具体阻塞项；③ 生成带验证命令的标准化整改工单；④ 若正文结构健康，短路截断后续文本改写直出 `AX_FIX_ONLY`"
+    },
+    "hard_constraints": {
+      "respect_frozen_blocks": true,
+      "no_fact_mutation": true,
+      "max_edit_ratio": 0.0,
+      "max_shrink_ratio": 0.0
+    },
+    "model_attributes": {
+      "edit_cost": 0.01,
+      "action_layer": "technical",
+      "is_noop": false,
+      "is_technical_only": true
+    }
+  },
+  "metadata": {
+    "problem_id": "gap_16",
+    "operation_ids": [
+      "OP_16A",
+      "OP_16B",
+      "OP_16C",
+      "OP_16D"
+    ],
+    "historical_id": "STR_16",
+    "research_name": "技术可读性（AX）",
+    "applicable_genres": "所有自有官网与 Web 页面资产（不适用于第三方封闭 App 载体纯文本提交）",
+    "query_intents": "全意图",
+    "platform_hypothesis": "跨 8 平台确定性前置工程条件（官方爬虫文档直接支撑）",
+    "verification": "客户侧整改后复跑 WP08 `ax_audit` 确认 `F_AX_01 == 1`（HTTP 200 + 静态正文完整度 ≥ 0.70 + robots 合规）",
+    "rollback": "整改若引发页面前端样式错乱或误放行私有后台路由，立即按工单回退 `robots.txt` 与路由配置",
+    "failure_handling": "客户前端团队拒做 SSR 改造，GEO 团队却反复改写正文文案，导致页面始终无法被引擎抓取，全部文案努力归零",
+    "edit_boundary": "仅生成面向客户研发/运维的技术整改清单（SSR 路由、robots 规则、语义标签、Canonical 修正）",
+    "prohibited_edits": "**正文编辑幅度恒为 `0.00`**；严禁顺带修改正文措辞",
+    "operation_risk_levels": [
+      "零"
+    ],
+    "recorded_inputs": [
+      "F_AX_01",
+      "F_AX_C01",
+      "F_AX_C02"
+    ],
+    "status_category": "TECHNICAL_RECOMMENDATION",
+    "parameter_version": "phase10-wp09-draft-v1",
+    "max_added_chars": 0,
+    "parameter_source": "phase10 appendix C / chapter 5; uncalibrated",
+    "predicate_source": "phase9 9B-3 §3.2; phase10 chapter 5 / appendix F; WP09 typed projection",
+    "source_reference": "phase9 9B-3 §3.2; phase10 chapter 5 / card 16",
+    "related_problem_ids": [
+      "DEF_AX_BLOCKED"
+    ]
+  },
+  "research_evidence": {
+    "kind": "RESEARCH_HYPOTHESIS",
+    "reported_grade": "E1",
+    "references": "Google Search Central / OpenAI `OAI-SearchBot` / Bing / Kimi 官方爬虫文档；Kim et al. (KDD 2026) *SAGEO Arena*",
+    "scope_limitations": "属信息检索必要非充分前提（修好 AX 保证“能被抓”，不保证“必被引用”）",
+    "project_effect_verified": false,
+    "project_evidence_level": null
+  }
+}

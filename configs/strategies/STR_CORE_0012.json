@@ -1,0 +1,109 @@
+{
+  "definition": {
+    "schema_version": "geo_dsl_v1.1",
+    "strategy_id": "STR_CORE_0012",
+    "version": "1.0.0",
+    "name": "问题覆盖补充",
+    "mechanism_spec": {
+      "summary": "直接弥补文章相对目标问题簇的语义与信息盲区，显著抬升全簇最弱子问的重排分下界，打开进入生成上下文窗口的通道",
+      "target_defects": [
+        "gap_12"
+      ],
+      "expected_effect_axes": [
+        "`F_QRY_02`（<0.45→≥0.60）、`F_SEM_C06`（意图匹配度上升）"
+      ],
+      "known_risks": [
+        "篇幅增长可能稀释原有单点关键词密度（须经本地重排校验无悬崖掉分）"
+      ]
+    },
+    "conditions": {
+      "applicable_all": [
+        {
+          "field": "x_sem.F_QRY_02",
+          "op": "LT",
+          "value": 0.45
+        }
+      ],
+      "exclusion_any": []
+    },
+    "fact_requirements": {
+      "requires_new_facts": true,
+      "required_fact_types": [
+        "subquery_fact"
+      ],
+      "min_source_tier": "B"
+    },
+    "graph_relations": {
+      "conflicts_with": [
+        "STR_CORE_0018"
+      ],
+      "requires_prior": [
+        "STR_CORE_0013"
+      ],
+      "precedence_rank": 40
+    },
+    "execution_program": {
+      "primitives": [
+        "ADD_SUBQUERY_SECTION"
+      ],
+      "edit_scope": "section_insert",
+      "slot_instruction_template": "① 定位 `F_QRY_02` 最低的 1–2 个高商业价值子问；② 核验租户 `factual_claims` 有充分事实支撑（不足即跳过/报缺料）；③ 依据授权事实生成独立小节（首句直答+数据+条件+出处）；④ 复测 `F_QRY_02` 提升且总改幅 `<= 0.18`"
+    },
+    "hard_constraints": {
+      "respect_frozen_blocks": true,
+      "no_fact_mutation": true,
+      "max_edit_ratio": 0.18,
+      "max_shrink_ratio": 0.05
+    },
+    "model_attributes": {
+      "edit_cost": 0.05,
+      "action_layer": "fact",
+      "is_noop": false,
+      "is_technical_only": false
+    }
+  },
+  "metadata": {
+    "problem_id": "gap_12",
+    "operation_ids": [
+      "OP_12A",
+      "OP_12B",
+      "OP_12C"
+    ],
+    "historical_id": "STR_12",
+    "research_name": "问题覆盖补充",
+    "applicable_genres": "选型指南、教程、深度评测、课程/产品综合介绍页",
+    "query_intents": "`comparison / howto / troubleshooting / review`",
+    "platform_hypothesis": "跨 8 平台高杠杆核心候选（对齐 ChatGPT/Gemini/DeepSeek/Kimi 多跳/扇出检索机理）",
+    "verification": "新增小节全句溯源至 `authorized_fact_ids`、本地 `bge-reranker-v2-m3` 目标子问分提升 ≥ 0.10 且主问分不降",
+    "rollback": "触发 `E01/E04` 事实红线，或主问本地重排分下降 > 5%",
+    "failure_handling": "缺少真实资料却让 LLM 编造“该软件支持等保四级与国产全栈信创适配”小节，触发 `E01` 严重法律与事实事故",
+    "edit_boundary": "新增 1 个 200–400 字独立小节，标题直接对应子问核心维度，段内 100% 绑定授权事实",
+    "prohibited_edits": "严禁改动既有冻结块；严禁为了覆盖 10 个子问把单篇文章撑成万字大杂烩",
+    "operation_risk_levels": [
+      "中高",
+      "低"
+    ],
+    "recorded_inputs": [
+      "F_FCT_C05",
+      "F_QRY_02",
+      "F_SEM_C06"
+    ],
+    "status_category": "CONTENT",
+    "parameter_version": "phase10-wp09-draft-v1",
+    "max_added_chars": 500,
+    "parameter_source": "phase10 appendix C / chapter 5; uncalibrated",
+    "predicate_source": "phase9 9B-3 §3.2; phase10 chapter 5 / appendix F; WP09 typed projection",
+    "source_reference": "phase9 9B-3 §3.2; phase10 chapter 5 / card 12",
+    "related_problem_ids": [
+      "DEF_SUBQUERY_BLIND_SPOT"
+    ]
+  },
+  "research_evidence": {
+    "kind": "RESEARCH_HYPOTHESIS",
+    "reported_grade": "E1",
+    "references": "Terra & Cortiz (2026, `arXiv:2612.03698`) *External Auditing of Query Fan-Out*；Chen & Koudas (2026)；Tian et al. (NeurIPS 2026) *AgentGEO*",
+    "scope_limitations": "高度依赖代理 Fan-Out 子问是否准确贴合目标真实平台内部扇出逻辑",
+    "project_effect_verified": false,
+    "project_evidence_level": null
+  }
+}

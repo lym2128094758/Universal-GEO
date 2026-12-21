@@ -1,0 +1,119 @@
+{
+  "definition": {
+    "schema_version": "geo_dsl_v1.1",
+    "strategy_id": "STR_CORE_0004",
+    "version": "1.0.0",
+    "name": "横向参数对比",
+    "mechanism_spec": {
+      "summary": "原生 Markdown/HTML 表格在结构上显式锁死行列坐标，显著提升结构优先抽取与多实体对比问答的采纳准确率",
+      "target_defects": [
+        "gap_04"
+      ],
+      "expected_effect_axes": [
+        "`F_ART_11`（0→≥0.9）、`F_ART_09`（碎片化下降）、`F_EXT_C04`（单位条件绑定上升）"
+      ],
+      "known_risks": [
+        "列数过多（>6 列）在移动端网页溢出影响人类阅读体验"
+      ]
+    },
+    "conditions": {
+      "applicable_all": [
+        {
+          "field": "x_art.F_ART_11",
+          "op": "EQ",
+          "value": 0
+        },
+        {
+          "field": "query.intent_type",
+          "op": "EQ",
+          "value": "comparison"
+        }
+      ],
+      "exclusion_any": []
+    },
+    "fact_requirements": {
+      "requires_new_facts": true,
+      "required_fact_types": [
+        "numeric_spec"
+      ],
+      "min_source_tier": "B"
+    },
+    "graph_relations": {
+      "conflicts_with": [
+        "STR_CORE_0018"
+      ],
+      "requires_prior": [
+        "STR_CORE_0013"
+      ],
+      "precedence_rank": 30
+    },
+    "execution_program": {
+      "primitives": [
+        "RENDER_SPEC_TABLE"
+      ],
+      "edit_scope": "table_insert",
+      "slot_instruction_template": "① 汇总授权 `numeric_spec` 原子事实；② 统一各列单位写入列头（如 `重复精度(μm)`）；③ 渲染标准 GFM 表格（缺失值显式标“未公开”）；④ 紧贴表格下方添加表注（年份、工况、出处）；⑤ 逐格比对数值与 `factual_claims` 100% 吻合"
+    },
+    "hard_constraints": {
+      "respect_frozen_blocks": true,
+      "no_fact_mutation": true,
+      "max_edit_ratio": 0.15,
+      "max_shrink_ratio": 0.1
+    },
+    "model_attributes": {
+      "edit_cost": 0.04,
+      "action_layer": "fact",
+      "is_noop": false,
+      "is_technical_only": false
+    }
+  },
+  "metadata": {
+    "problem_id": "gap_04",
+    "operation_ids": [
+      "OP_04A",
+      "OP_04B",
+      "OP_04C",
+      "OP_04D"
+    ],
+    "historical_id": "STR_04",
+    "research_name": "横向参数对比",
+    "applicable_genres": "产品参数页、评测对比文、课程班型对比、软件版本对比、政策条件对照",
+    "query_intents": "`comparison / review`（对比决策与评测选型）",
+    "platform_hypothesis": "跨 8 平台高优先级候选（`LIVE-GEO` 实网结构优先策略表现最强）",
+    "verification": "Document IR 成功解析 `table_payload`、列头含单位、逐格数值闭卷核验 100% 通过",
+    "rollback": "任一单元格数值/归属错误（`E04`）或编造未公开参数（`E01`）",
+    "failure_handling": "为了凑齐 3 个竞品对比表，LLM 凭参数记忆填入了竞品早已过时的旧价格，引发虚假宣传与事实门控熔断（`E01/E05`）",
+    "edit_boundary": "构造 ≤ 5 列标准 Markdown 对比表 + 1 行表注（写明测试口径/年份/出处），保留原正文解读",
+    "prohibited_edits": "严禁改动任何原始数值精度与正负号；严禁篡改冻结数据块；严禁凭空补全缺失竞品参数",
+    "operation_risk_levels": [
+      "中",
+      "中高",
+      "低"
+    ],
+    "recorded_inputs": [
+      "F_ART_06",
+      "F_ART_09",
+      "F_ART_11",
+      "F_EXT_C04",
+      "F_FCT_C05"
+    ],
+    "status_category": "CONTENT",
+    "parameter_version": "phase10-wp09-draft-v1",
+    "max_added_chars": 450,
+    "parameter_source": "phase10 appendix C / chapter 5; uncalibrated",
+    "predicate_source": "phase9 9B-3 §3.2; phase10 chapter 5 / appendix F; WP09 typed projection",
+    "source_reference": "phase9 9B-3 §3.2; phase10 chapter 5 / card 04",
+    "related_problem_ids": [
+      "DEF_GENRE_MISMATCH",
+      "DEF_MISSING_SPEC_TABLE"
+    ]
+  },
+  "research_evidence": {
+    "kind": "RESEARCH_HYPOTHESIS",
+    "reported_grade": "E1",
+    "references": "Kong et al. (2026, `arXiv:2611.01126`) *LIVE-GEO*；Aggarwal et al. (KDD 2024) Statistics Addition",
+    "scope_limitations": "仅适用于存在真实可核验多维参数的对比/选型内容；中文六平台单因素净增量待测",
+    "project_effect_verified": false,
+    "project_evidence_level": null
+  }
+}

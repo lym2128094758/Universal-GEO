@@ -1,0 +1,118 @@
+{
+  "definition": {
+    "schema_version": "geo_dsl_v1.1",
+    "strategy_id": "STR_CORE_0017",
+    "version": "1.0.0",
+    "name": "事实冲突消解",
+    "mechanism_spec": {
+      "summary": "依据 PostgreSQL 18 双时态事实库精准定位 `SUPERSEDED` 旧事实，同步更新精确数字及其跨段定性推论，维持品牌全网事实口径零冲突",
+      "target_defects": [
+        "gap_17"
+      ],
+      "expected_effect_axes": [
+        "`F_ART_16`（→1.0）、`F_FCT_C02`（→1.0）、`F_FCT_C03`（→0）、`M12 事实准确性`"
+      ],
+      "known_risks": [
+        "涉及多处级联改动时可能接近 `max_edit_ratio = 0.10` 上限，需人工复核"
+      ]
+    },
+    "conditions": {
+      "applicable_all": [
+        {
+          "field": "x_art.F_ART_16",
+          "op": "LT",
+          "value": 1.0
+        },
+        {
+          "field": "ctx.superseded_conflict",
+          "op": "EQ",
+          "value": true
+        }
+      ],
+      "exclusion_any": [
+        {
+          "field": "ctx.disputed_facts",
+          "op": "EQ",
+          "value": true
+        }
+      ]
+    },
+    "fact_requirements": {
+      "requires_new_facts": true,
+      "required_fact_types": [
+        "active_superseding_fact"
+      ],
+      "min_source_tier": "B"
+    },
+    "graph_relations": {
+      "conflicts_with": [
+        "STR_CORE_0018"
+      ],
+      "requires_prior": [],
+      "precedence_rank": 8
+    },
+    "execution_program": {
+      "primitives": [
+        "RESOLVE_FACT_CONFLICT"
+      ],
+      "edit_scope": "target_paragraphs",
+      "slot_instruction_template": "① 通过双时态事实库定位原稿内 `SUPERSEDED` 过期声明；② 若存在 `DISPUTED` 未裁决冲突立即短路转 `HOLD_PUBLISH`；③ 用 `ACTIVE` 新事实替换旧数值并更新年份锚点；④ 强制运行**全篇跨段级联扫描**定位并同步修正所有依赖旧数值的定性句（回应 `EditPropBench`）；⑤ 通过闭卷双硬门控"
+    },
+    "hard_constraints": {
+      "respect_frozen_blocks": true,
+      "no_fact_mutation": true,
+      "max_edit_ratio": 0.1,
+      "max_shrink_ratio": 0.1
+    },
+    "model_attributes": {
+      "edit_cost": 0.02,
+      "action_layer": "fact",
+      "is_noop": false,
+      "is_technical_only": false
+    }
+  },
+  "metadata": {
+    "problem_id": "gap_17",
+    "operation_ids": [
+      "OP_17A",
+      "OP_17B",
+      "OP_17C"
+    ],
+    "historical_id": "STR_17",
+    "research_name": "事实冲突消解",
+    "applicable_genres": "全文体（尤以存量更新老文、年度政策/招生/产品版本说明为主）",
+    "query_intents": "全意图",
+    "platform_hypothesis": "跨 8 平台合规底线与跨源一致性基础（Tao et al. 2026 跨源一致性信号）",
+    "verification": "`F_FCT_C03 == 0`、`F_ART_16 == 1.0`、跨段级联扫描冲突数 = 0",
+    "rollback": "级联同步遗漏导致前后矛盾，或新引事实被上游撤权",
+    "failure_handling": "仅把首段“3,280 元”改为“3,980 元”，却漏改第 5 段“仅需三千出头”的定性描述，触发 `EditPropBench` 典型级联自相矛盾（漏改率在英文基准达 29.5%–85.2%）",
+    "edit_boundary": "仅修正冲突旧数值、对应时间口径及受该数值逻辑影响的跨段定性评价（如将“不足百人”同步更新为“超过 200 人”）",
+    "prohibited_edits": "严禁在存在 `DISPUTED` 冲突时自行选边站队；严禁趁机大幅改写无关段落",
+    "operation_risk_levels": [
+      "零（防错）",
+      "高"
+    ],
+    "recorded_inputs": [
+      "F_ART_16",
+      "F_FCT_C02",
+      "F_FCT_C03"
+    ],
+    "status_category": "CONTENT",
+    "parameter_version": "phase10-wp09-draft-v1",
+    "max_added_chars": 250,
+    "parameter_source": "phase10 appendix C / chapter 5; uncalibrated",
+    "predicate_source": "phase9 9B-3 §3.2; phase10 chapter 5 / appendix F; WP09 typed projection",
+    "source_reference": "phase9 9B-3 §3.2; phase10 chapter 5 / card 17",
+    "related_problem_ids": [
+      "DEF_FACT_CONFLICT"
+    ]
+  },
+  "research_evidence": {
+    "kind": "RESEARCH_HYPOTHESIS",
+    "reported_grade": "E2",
+    "references": "Kruthof (2026, `arXiv:2605.02083`) *EditPropBench*；`T/CAPT 026—2026`；Tao et al. (2026)",
+    "scope_limitations": "属合规与真值底线必做维护策略，不以单纯引用率涨幅为唯一存在前提",
+    "project_effect_verified": false,
+    "project_evidence_level": null
+  }
+}
