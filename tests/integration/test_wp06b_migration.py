@@ -4,7 +4,11 @@ from alembic.config import Config
 
 def test_disposable_governance_downgrade_roundtrip(db):
     config = Config("alembic.ini")
-    for revision, present in (("head", True), ("-1", False), ("head", True)):
+    for revision, present in (
+        ("0008_wp06b_governance", True),
+        ("-1", False),
+        ("0008_wp06b_governance", True),
+    ):
         if revision == "-1":
             command.downgrade(config, revision)
         else:

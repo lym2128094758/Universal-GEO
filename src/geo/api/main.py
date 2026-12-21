@@ -7,7 +7,7 @@ from sqlalchemy import text
 from sqlalchemy.exc import ArgumentError, SQLAlchemyError
 
 from geo.api.content_dependencies import install_content_errors
-from geo.api.routes import articles, materials, projects
+from geo.api.routes import articles, costs, materials, projects
 from geo.application.health import database_health
 from geo.infrastructure.db.session import create_db_engine, database_url
 
@@ -39,6 +39,7 @@ def create_app(probe: Callable[[], bool] = probe_database) -> FastAPI:
     app.include_router(projects.router)
     app.include_router(articles.router)
     app.include_router(materials.router)
+    app.include_router(costs.router)
 
     @app.get("/system/health")
     def health(response: Response) -> dict[str, str]:

@@ -79,3 +79,7 @@ WP05 修订为 `0006_wp05_retention`。文章导入保存未经改写的正文�
 WP06 基础修订为 `0007_wp06_knowledge`，当前修订为 `0008_wp06b_governance`。KnowledgeService 提供项目级知识库、P0 资料导入、切片及来源化检索。资料审核、双时态、撤权和生产混合检索见 [WP06-B 验收](docs/wp06b_acceptance.md)。
 
 开发审签配置使用 GEO_DEV_MATERIAL_REVIEWERS，JSON 对象按租户 UUID 配置 actor 和长度至少 32 的独立随机 token。审签接口同时要求 WP04 Bearer、X-GEO-Review-Token 和 Idempotency-Key，正式身份绑定待部署。
+
+## WP07 统一模型接口
+
+当前修订为 `0009_wp07_llm`。内部模型网关提供配置快照、授权检查、成本预占与结算。租户可经已授权的 `GET /system/costs` 查看本租户统计。离线 mock 和本地模型见 [模型契约](docs/llm_adapter_contract.md)、[验收报告](docs/wp07_acceptance.md)。
