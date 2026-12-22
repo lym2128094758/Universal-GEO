@@ -31,6 +31,9 @@ from geo.decision.solver_cpsat import (
     omission_reasons,
     optimize,
 )
+from geo.document_processing.audience_layout import POLICY as AUDIENCE_POLICY
+from geo.document_processing.audience_layout import STRATEGY as AUDIENCE_STRATEGY
+from geo.document_processing.audience_layout import structure_audience
 from geo.document_processing.ir import parse_document
 from geo.features.manifest import manifest
 from geo.infrastructure.db.repos.article_repo import get_version
@@ -711,6 +714,23 @@ def plan(
     tombstones, cases = history_at(
         db, tenant, request.platform_id, request.surface_type, industry, at
     )
+    original_bytes = original.encode()
+    source_profile = request.optimization_mode == "SOURCE_PRESERVING"
+    layout_targets = {}
+    if source_profile and not corrupt:
+        ir_snapshot = diagnosis["document_structure"]
+        if (
+            ir_snapshot["parser_version"] == "wp08-ir-3"
+            and ir_snapshot["input_format"] == "markdown"
+        ):
+            for block in blocks:
+                if block["type"] != "PARAGRAPH" or block["frozen"]:
+                    continue
+                start, end = block["byte_start"], block["byte_end"]
+                # Use verified UTF-8 offsets, never fuzzy text search.
+                text_slice = original_bytes[start:end].decode()
+                if layout := structure_audience(text_slice):
+                    layout_targets[block["block_id"]] = layout["inserted_chars"]
     reports, options = [], []
     for record in records:
         result, opt = _candidate(
@@ -729,6 +749,75 @@ def plan(
             history.get((record["strategy_id"], record["strategy_version"])),
             ranker,
         )
+        if source_profile and opt is not None:
+            result["frozen_profile_result"] = {
+                k: result[k]
+                for k in (
+                    "required",
+                    "excluded",
+                    "candidate_eligible",
+                    "planning_eligible",
+                    "rejection_reasons",
+                    "missing_fact_types",
+                    "target_block_ids",
+                )
+            }
+            eligible = False
+            if result["strategy_id"] == AUDIENCE_STRATEGY:
+                reasons = list(result["policy_reasons"])
+                if (
+                    result["lifecycle"] != "S2_CANDIDATE_DSL"
+                    or result["strategy_version"] != "1.0.0"
+                ):
+                    reasons.append("R3_ISOLATED_LIFECYCLE_GUARD")
+                if AUDIENCE_STRATEGY in tombstones:
+                    reasons.append("NEGATIVE_TOMBSTONE")
+                if len(layout_targets) != 1:
+                    reasons.append("R3_UNIQUE_SAFE_AUDIENCE_REQUIRED")
+                added = next(iter(layout_targets.values()), 0)
+                if (
+                    not 0 < added <= opt.added
+                    or added * 10000 > len(original) * opt.edit
+                ):
+                    reasons.append("R3_LAYOUT_BUDGET")
+                eligible = not reasons
+                score = ranker.score(
+                    ScoreInputs(
+                        1.0 if eligible else None,
+                        eligible,
+                        record["definition"]["model_attributes"]["edit_cost"],
+                        record["definition"]["hard_constraints"]["max_edit_ratio"],
+                        0.0,
+                        signals.get("ctx.high_traffic", Signal(None)).value is True,
+                    )
+                )
+                result.update(
+                    candidate_eligible=eligible,
+                    required=Truth.TRUE if eligible else Truth.UNKNOWN,
+                    excluded=Truth.FALSE if eligible else Truth.UNKNOWN,
+                    rejection_reasons=reasons,
+                    missing_fact_types=[],
+                    authorized_fact_ids=[],
+                    target_block_ids=list(layout_targets) if eligible else [],
+                    score=score,
+                    operation_profile=AUDIENCE_POLICY,
+                )
+                opt = Option(
+                    opt.strategy_id,
+                    score["raw_rank_score"],
+                    opt.rank,
+                    opt.edit,
+                    added,
+                    opt.cost,
+                    eligible,
+                )
+            else:
+                opt = Option(**(asdict(opt) | {"eligible": False}))
+                result["rejection_reasons"] = [
+                    *result["rejection_reasons"],
+                    "R3_PROFILE_OPERATION_UNAVAILABLE",
+                ]
+            result["planning_eligible"] = eligible
         reports.append(result)
         if opt is not None:
             options.append(opt)
@@ -796,8 +885,10 @@ def plan(
             if item["strategy_id"] in unknown:
                 item["planning_eligible"] = False
                 item["rejection_reasons"].append("RELATION_CONTEXT_UNKNOWN")
-    task_facts_missing = bool(missing) and not any(
-        option.eligible for option in options
+    task_facts_missing = (
+        not source_profile
+        and bool(missing)
+        and not any(option.eligible for option in options)
     )
     fact_stage.update(
         {
@@ -931,6 +1022,7 @@ def plan(
             "query.intent_type": {"value": query_intent, "source": query_source},
         },
         "mode": request.mode,
+        **({"operation_profile": AUDIENCE_POLICY} if source_profile else {}),
         "simulation_context": request.simulation_context.model_dump(exclude_none=True)
         if request.simulation_context
         else None,

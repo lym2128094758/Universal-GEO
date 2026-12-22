@@ -2,6 +2,7 @@
 
 from dataclasses import dataclass
 
+from geo.document_processing.audience_layout import OPERATION, OPERATION_VERSION, POLICY
 from geo.generation.patch_engine import fail
 
 
@@ -136,6 +137,28 @@ def inventory(registry_rows: list[dict]) -> list[ExecutorSpec]:
 
 
 def resolve(slot: dict) -> ExecutorSpec:
+    if (
+        slot["operation_id"] == OPERATION
+        and slot["parameter_values"].get("profile") == POLICY
+    ):
+        if slot["operation_version"] != OPERATION_VERSION or slot["allowed_fact_ids"]:
+            raise fail(
+                "ERR_GENERATION_OPERATION_UNAVAILABLE",
+                "Invalid isolated operation contract.",
+            )
+        return ExecutorSpec(
+            OPERATION,
+            OPERATION_VERSION,
+            POLICY,
+            "1.0.0",
+            "DETERMINISTIC_PROGRAM",
+            ("replace",),
+            ("PARAGRAPH",),
+            ("versioned_document",),
+            (),
+            False,
+            True,
+        )
     spec = IMPLEMENTED.get(slot["operation_id"])
     if (
         spec is None

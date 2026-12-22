@@ -145,7 +145,9 @@ class BoundSlot(StrictModel):
     step_order: Annotated[StrictInt, Field(gt=0)]
     strategy_id: StrategyID
     strategy_version: Annotated[str, Field(pattern=r"^\d+\.\d+\.\d+$")]
-    operation_id: Annotated[str, Field(pattern=r"^OP_(0[1-9]|1[0-8])[A-E]$")]
+    operation_id: Annotated[
+        str, Field(pattern=r"^(?:OP_(0[1-9]|1[0-8])[A-E]|ISO_AUDIENCE_LAYOUT_001)$")
+    ]
     operation_version: Annotated[str, Field(pattern=r"^\d+\.\d+\.\d+$")]
     operation_state: Literal["DEFINITION_ONLY", "BYTE_IDENTITY"]
     kind: Literal["lead_replace", "replace", "heading_replace", "insert_after"]

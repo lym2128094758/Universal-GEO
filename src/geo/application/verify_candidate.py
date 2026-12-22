@@ -8,6 +8,7 @@ from sqlalchemy import text
 from geo.application.content_errors import ContentError, forbidden
 from geo.application.generate_article import _evidence
 from geo.application.plan_review import current_source, load_archive
+from geo.document_processing.audience_layout import OPERATION
 from geo.generation.patch_engine import parse_source
 from geo.infrastructure.db.repos import generation_repo, plan_repo
 from geo.infrastructure.db.repos.retention_repo import raw_record, read_verified
@@ -105,6 +106,10 @@ def _check(db, store, tenant, report, receipt, mode):
                 root = patch["block_id"]
                 cited = patch["cited_fact_ids"]
                 citations.update(cited)
+                # The document gate independently reconstructed the only authorized
+                # insertion transform; clause boundaries are its intended change.
+                if patch["operation_id"] == OPERATION:
+                    continue
                 changes = compare(
                     patch["before"],
                     patch["after"],

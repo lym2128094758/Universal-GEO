@@ -9,11 +9,17 @@ from uuid import UUID
 from jsonschema import ValidationError as SchemaError
 from pydantic import ValidationError
 
+from geo.document_processing.audience_layout import (
+    OPERATION,
+    POLICY,
+    structure_audience,
+)
 from geo.generation.executor_registry import resolve
 from geo.generation.fact_guard import verify_change
 from geo.generation.generation_models import (
     RESPONSE_SCHEMA,
     RESPONSE_VALIDATOR,
+    EditProposal,
     FrozenGenerationResult,
     LLMControlledEditResponse,
 )
@@ -130,6 +136,35 @@ def execute(
                 "The bound source block exceeds the local context cap.",
             )
         evidence = {key: facts[key] for key in slot["allowed_fact_ids"]}
+        if spec.operation_id == OPERATION:
+            if (
+                archive.get("operation_profile") != POLICY
+                or len(local) != 1
+                or evidence
+            ):
+                raise fail(
+                    "ERR_GENERATION_OPERATION_UNAVAILABLE",
+                    "Invalid profile or evidence contract.",
+                )
+            key, before = next(iter(local.items()))
+            layout = structure_audience(before)
+            if layout is None:
+                raise fail(
+                    "ERR_GENERATION_TARGET_FORBIDDEN",
+                    "The approved source is no longer an audience list.",
+                )
+            book.stage(
+                EditProposal(
+                    block_id=key, action="replace", new_text=layout["display"]
+                ),
+                slot,
+                spec.executor_id,
+                spec.executor_version,
+                [],
+                sha(before.encode()),
+            )
+            check_budget(archive, book.patches)
+            continue
         if spec.executor_type == "DETERMINISTIC_PROGRAM":
             for key, before in local.items():
                 alias = None

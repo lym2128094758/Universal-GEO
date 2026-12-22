@@ -8,6 +8,8 @@ from pydantic import RootModel
 from sqlalchemy import text
 
 from geo.api.content_dependencies import Database, IdempotencyKey, Tenant
+from geo.api.routes.articles import object_store
+from geo.api.routes.plans import ReviewToken
 from geo.application.content_errors import ContentError, forbidden
 from geo.application.decision_worker import work_on_decision
 from geo.decision.models import DecisionRequest
@@ -27,7 +29,22 @@ def create_decision(
     db: Database,
     tenant_id: Tenant,
     request_key: IdempotencyKey,
+    token: ReviewToken = None,
 ) -> JSONResponse:
+    if payload.optimization_mode is not None:
+        from geo.api.routes.generation import _permit
+
+        _permit(request, tenant_id, payload.project_id, token, object_store(tenant_id))
+        if payload.optimization_mode != "SOURCE_PRESERVING":
+            raise ContentError(
+                409, "ERR_OPTIMIZATION_PROFILE_UNAVAILABLE", "Profile is reserved."
+            )
+        if payload.simulation_context is not None:
+            raise ContentError(
+                409,
+                "ERR_OPTIMIZATION_PROFILE_UNAVAILABLE",
+                "Profile uses retained evidence.",
+            )
     article = get_version(db, payload.article_version_id)
     if (article.tenant_id, article.project_id) != (tenant_id, payload.project_id):
         raise forbidden()

@@ -63,6 +63,9 @@ class DecisionRequest(BaseModel):
         ]
         | None
     ) = None
+    optimization_mode: (
+        Literal["SOURCE_PRESERVING", "SOURCE_SEMANTIC", "KNOWLEDGE_ENHANCED"] | None
+    ) = None
     mode: Mode = "OFFLINE_SIMULATION"
     experiment_id: UUID | None = None
     experiment_version: Annotated[str, Field(min_length=1, max_length=100)] | None = (
@@ -73,6 +76,8 @@ class DecisionRequest(BaseModel):
 
     @model_validator(mode="after")
     def mode_inputs(self) -> "DecisionRequest":
+        if self.optimization_mode is not None and self.mode != "OFFLINE_SIMULATION":
+            raise ValueError("Explicit optimization profiles are isolation-only.")
         experiment_fields = (self.experiment_id, self.experiment_version)
         if self.mode == "CONTROLLED_EXPERIMENT" and not all(experiment_fields):
             raise ValueError(

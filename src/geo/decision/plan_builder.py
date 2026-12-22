@@ -18,6 +18,14 @@ from geo.decision.models import DecisionRequest
 from geo.decision.plan_models import BoundSlot, WirePlan, digest, validate_wire
 from geo.decision.scheme_zero import _fact_context, _verified_document, authorize_replay
 from geo.decision.solver_cpsat import stable_order
+from geo.document_processing.audience_layout import INSTRUCTION as AUDIENCE_INSTRUCTION
+from geo.document_processing.audience_layout import OPERATION as AUDIENCE_OPERATION
+from geo.document_processing.audience_layout import (
+    OPERATION_VERSION as AUDIENCE_OPERATION_VERSION,
+)
+from geo.document_processing.audience_layout import POLICY as AUDIENCE_POLICY
+from geo.document_processing.audience_layout import STRATEGY as AUDIENCE_STRATEGY
+from geo.document_processing.audience_layout import structure_audience
 from geo.document_processing.ir import DocumentIR, parse_document
 from geo.infrastructure.db.repos.article_repo import get_article, get_version
 from geo.infrastructure.db.repos.decision_repo import experiment_grant, load_snapshot
@@ -413,9 +421,36 @@ def bind_source(
         )
         for block in ir.blocks
     }
+    mapped = block_map(ir, refs)
+    if (
+        report.get("operation_profile") == AUDIENCE_POLICY
+        and AUDIENCE_STRATEGY in report["selected_strategies"]
+    ):
+        _, disputed, expired = _fact_context(db, project, at, original)
+        if disputed or expired:
+            raise blocked("ERR_PLAN_FACT_UNAVAILABLE", "Current source facts are held.")
+        if ir.input_format != "markdown" or ir.parser_version != "wp08-ir-3":
+            raise blocked(
+                "ERR_PLAN_SNAPSHOT_CHANGED",
+                "The isolated layout requires paste Markdown.",
+            )
+        eligible = [
+            row
+            for row in mapped
+            if row["block_type"] == "PARAGRAPH"
+            and row["access"] != "FROZEN"
+            and row["byte_start"] is not None
+            and structure_audience(raw[row["byte_start"] : row["byte_end"]].decode())
+        ]
+        if len(eligible) != 1:
+            raise blocked(
+                "ERR_PLAN_SLOT_FORBIDDEN",
+                "A unique, approved audience span is required.",
+            )
+        eligible[0]["access"] = "EDITABLE"
     return PlanSource(
         report,
-        block_map(ir, refs),
+        mapped,
         facts,
         definitions,
         operations,
@@ -462,6 +497,52 @@ def validate_selection(report: dict) -> None:
 def _slot(
     source: PlanSource, strategy: str, candidate: dict, option: dict, order: int
 ) -> dict:
+    if source.report.get("operation_profile") == AUDIENCE_POLICY:
+        if strategy != AUDIENCE_STRATEGY:
+            raise blocked(
+                "ERR_PLAN_SLOT_FORBIDDEN", "Operation not covered by this profile."
+            )
+        targets = [
+            b["block_id"]
+            for b in source.blocks
+            if b["access"] == "EDITABLE"
+            and b["block_id"] in candidate["target_block_ids"]
+        ]
+        if len(targets) != 1 or option["added"] <= 0:
+            raise blocked(
+                "ERR_PLAN_SLOT_FORBIDDEN", "Audience slot is no longer bound."
+            )
+        return {
+            "step_order": order,
+            "strategy_id": strategy,
+            "strategy_version": candidate["strategy_version"],
+            "operation_id": AUDIENCE_OPERATION,
+            "operation_version": AUDIENCE_OPERATION_VERSION,
+            "operation_state": "DEFINITION_ONLY",
+            "kind": "replace",
+            "target_block_ids": targets,
+            "allowed_fact_ids": [],
+            "protected_entities": [],
+            "forbidden_changes": [
+                "NON_WHITESPACE_CHANGES",
+                "FROZEN_BYTES",
+                "OUTSIDE_TARGET",
+            ],
+            "parameter_values": {"profile": AUDIENCE_POLICY},
+            "preconditions": [
+                "tenant_and_version_bound",
+                "unique_original_audience_block",
+            ],
+            "verification_requirements": ["EXACT_INSERT_ONLY_AND_REVERSIBLE"],
+            "expected_output_type": "BLOCK_PATCH_PROPOSAL",
+            "blocked_reasons": [],
+            "budget": {
+                "edit_basis_points": option["edit"],
+                "max_changed_chars": option["added"],
+                "max_added_chars": option["added"],
+                "cost_cny_1e4": option["cost"],
+            },
+        }
     operation_id, kind, _ = RECIPES[strategy]
     operation = source.operations[operation_id]
     acceptable = {"TITLE", "HEADING"} if kind == "heading_replace" else {"PARAGRAPH"}
@@ -566,7 +647,10 @@ def build(source: PlanSource, plan_id: UUID, at: datetime) -> dict:
     slots, unbound = [], []
     if route == "BOUNDED_SLOTS":
         for strategy in picked:
-            if strategy not in RECIPES:
+            if strategy not in RECIPES and not (
+                strategy == AUDIENCE_STRATEGY
+                and report.get("operation_profile") == AUDIENCE_POLICY
+            ):
                 unbound.append(
                     {"strategy_id": strategy, "reason": "NO_APPROVED_SELECTION_RULE"}
                 )
@@ -588,6 +672,11 @@ def build(source: PlanSource, plan_id: UUID, at: datetime) -> dict:
     identity = source.operations.get("OP_18A") if action == ActionType.NO_OP else None
     archive = {
         "metadata_version": RULESET,
+        **(
+            {"operation_profile": AUDIENCE_POLICY, "parser_version": "wp08-ir-3"}
+            if report.get("operation_profile") == AUDIENCE_POLICY
+            else {}
+        ),
         "plan": {
             "schema_version": "1.0",
             "plan_id": str(plan_id),
@@ -680,6 +769,15 @@ def build(source: PlanSource, plan_id: UUID, at: datetime) -> dict:
     return finish_archive(archive, source)
 
 
+def _instruction(strategy: str, archive: dict) -> str:
+    if (
+        archive.get("operation_profile") == AUDIENCE_POLICY
+        and strategy == AUDIENCE_STRATEGY
+    ):
+        return AUDIENCE_INSTRUCTION
+    return RECIPES[strategy][2]
+
+
 def finish_archive(archive: dict, source: PlanSource) -> dict:
     plan, slots = archive["plan"], archive["slots"]
     plan["max_edit_ratio"] = archive["budget"]["edit"] / 10000
@@ -688,7 +786,7 @@ def finish_archive(archive: dict, source: PlanSource) -> dict:
             "step_order": s["step_order"],
             "strategy_id": s["strategy_id"],
             "target_block_ids": s["target_block_ids"],
-            "instruction": RECIPES[s["strategy_id"]][2]
+            "instruction": _instruction(s["strategy_id"], archive)
             + " 严格使用本步骤的目标、事实白名单与预算。",
         }
         for s in slots
@@ -758,6 +856,11 @@ def _validate_references(archive: dict, source: PlanSource, wire: WirePlan) -> N
         any(archive[k] != report[k] for k in fields)
         or any(archive["scope"][k] != report[k] for k in scope)
         or archive["metadata_version"] != RULESET
+        or archive.get("operation_profile") != report.get("operation_profile")
+        or (
+            archive.get("operation_profile") == AUDIENCE_POLICY
+            and archive.get("parser_version") != "wp08-ir-3"
+        )
         or archive["blocks"] != source.blocks
         or archive["source_content_sha256"] != source.content_sha256
         or str(wire.snapshot_id) != report["feature_snapshot_id"]
@@ -808,7 +911,10 @@ def _validate_authority(archive: dict, source: PlanSource, wire: WirePlan) -> No
     for step, slot in zip(wire.ordered_steps, slots, strict=True):
         strategy = slot["strategy_id"]
         recipe = RECIPES.get(strategy)
-        if recipe is None:
+        if recipe is None and not (
+            strategy == AUDIENCE_STRATEGY
+            and archive.get("operation_profile") == AUDIENCE_POLICY
+        ):
             raise blocked(
                 "ERR_PLAN_SLOT_FORBIDDEN", "Unknown operation selection rule."
             )
@@ -820,7 +926,8 @@ def _validate_authority(archive: dict, source: PlanSource, wire: WirePlan) -> No
             or step.target_block_ids != slot["target_block_ids"]
             or not set(slot["target_block_ids"]) <= set(base["target_block_ids"])
             or step.instruction
-            != recipe[2] + " 严格使用本步骤的目标、事实白名单与预算。"
+            != _instruction(strategy, archive)
+            + " 严格使用本步骤的目标、事实白名单与预算。"
             or any(
                 slot[key] != value
                 for key, value in base.items()

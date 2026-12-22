@@ -5,6 +5,11 @@ from hashlib import sha256
 from uuid import UUID
 
 from geo.application.content_errors import ContentError
+from geo.document_processing.audience_layout import (
+    OPERATION,
+    POLICY,
+    structure_audience,
+)
 from geo.document_processing.ir import DocumentIR, parse_document
 from geo.generation.patch_engine import PatchBook, reproduce
 
@@ -66,6 +71,7 @@ def verify_document(
     if candidate_ir is not None and candidate_ir != parsed:
         return Integrity(None, ("WP13_CANDIDATE_BLOCK_GRAPH_MISMATCH",), False)
     by_step = {s["step_order"]: s for s in archive["slots"]}
+    isolated_layout = None
     seen = set()
     last = 0
     for patch in patches:
@@ -82,7 +88,20 @@ def verify_document(
             return Integrity(parsed, ("WP13_UNAUTHORIZED_PATCH",), False)
         action = patch["action"]
         after = patch["after"]
-        if action == "replace" and (
+        if patch.get("operation_id") == OPERATION:
+            layout = structure_audience(patch["before"])
+            if (
+                archive.get("operation_profile") != POLICY
+                or slot["operation_id"] != OPERATION
+                or len(patches) != 1
+                or action != "replace"
+                or patch["cited_fact_ids"]
+                or layout is None
+                or layout["display"] != after
+            ):
+                return Integrity(parsed, ("WP13_UNAUTHORIZED_STRUCTURE",), False)
+            isolated_layout = patch
+        elif action == "replace" and (
             "\n" in after.rstrip("\r\n") or "\r" in after.rstrip("\r\n")
         ):
             return Integrity(parsed, ("WP13_UNAUTHORIZED_STRUCTURE",), False)
@@ -145,6 +164,28 @@ def verify_document(
         if len(located) != 1:
             return Integrity(parsed, ("WP13_INSERTED_BLOCK_UNRESOLVED",), True)
         ignored.add(located[0].block_id)
+    if isolated_layout:
+        start = isolated_layout["original_byte_start"]
+        end = start + len(isolated_layout["after"].encode())
+        split = [
+            block
+            for block in parsed.blocks
+            if block.source_byte_start is not None
+            and start <= block.source_byte_start < end
+        ]
+        layout = structure_audience(isolated_layout["before"])
+        if (
+            len(split) != 1 + len(layout["offsets"])
+            or split[0].source_byte_start != start
+            or split[-1].source_byte_end != end
+            or any(
+                b.block_type != "PARAGRAPH"
+                or b.parent_block_id != split[0].parent_block_id
+                for b in split
+            )
+        ):
+            return Integrity(parsed, ("WP13_STRUCTURE_CHANGED",), True)
+        ignored.update(b.block_id for b in split[1:])
     if _shape(source_ir, set()) != _shape(parsed, ignored):
         return Integrity(parsed, ("WP13_STRUCTURE_CHANGED",), True)
     return Integrity(parsed, (), True)
