@@ -26,6 +26,10 @@ class RoutingConfig(Contract):
 
 def reload_routes(router: Router, path: Path) -> None:
     config = RoutingConfig.model_validate_json(path.read_bytes())
+    router.replace(configured_routes(config))
+
+
+def configured_routes(config: RoutingConfig) -> dict[Task, tuple[Binding, ...]]:
     bindings = {}
     for key, entry in config.models.items():
         model = entry.model
@@ -43,9 +47,7 @@ def reload_routes(router: Router, path: Path) -> None:
         else:
             raise ValueError("Unknown generation provider type.")
         bindings[key] = Binding(model, adapter)
-    router.replace(
-        {
-            task: tuple(bindings[key] for key in keys)
-            for task, keys in config.routes.items()
-        }
-    )
+    return {
+        task: tuple(bindings[key] for key in keys)
+        for task, keys in config.routes.items()
+    }

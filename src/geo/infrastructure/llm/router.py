@@ -282,6 +282,10 @@ class ModelGateway:
                             "ERR_PROVIDER_RESPONSE", ambiguous=True
                         ) from None
                     self.ledger.settle(tenant, reservation, response, "completed")
+                    if model.external:
+                        response = response.model_copy(
+                            update={"ledger_call_id": reservation.call_id}
+                        )
                 finally:
                     limiter.leave()
             except ModelError as exc:

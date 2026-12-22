@@ -3,6 +3,7 @@
 from datetime import timedelta
 from uuid import UUID, uuid4, uuid5
 
+from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
 
 from geo.application.content_errors import ContentError, forbidden
@@ -60,8 +61,6 @@ def _evidence(db, store, archive: dict) -> dict[str, str]:
                 "ERR_GENERATION_FACT_UNAVAILABLE", "An evidence object is unavailable."
             )
         # Read only the approved evidence span from the trusted WP06 claim row.
-        from sqlalchemy import text
-
         row = db.execute(
             text("""
             SELECT c.payload->>'evidence_text', (c.payload->>'evidence_start')::int
@@ -80,7 +79,16 @@ def _evidence(db, store, archive: dict) -> dict[str, str]:
 
 
 def generate(
-    db, store, tenant, report, request, key: str, actor: str, provider_factory=None
+    db,
+    store,
+    tenant,
+    report,
+    request,
+    key: str,
+    actor: str,
+    provider_factory=None,
+    *,
+    external=None,
 ) -> dict:
     if report["mode"] != "OFFLINE_SIMULATION":
         raise forbidden()
@@ -94,7 +102,13 @@ def generate(
     )
     if previous:
         if (
-            previous["plan_id"] != request.plan_id
+            previous["receipt"].get("external_material_id")
+            != (
+                str(request.external_material_id)
+                if request.external_material_id
+                else None
+            )
+            or previous["plan_id"] != request.plan_id
             or previous["plan_hash"] != request.expected_plan_hash
         ):
             raise fail(
@@ -124,6 +138,8 @@ def generate(
         "publication_eligible": False,
         "training_eligible": False,
     }
+    if request.external_material_id:
+        result["external_material_id"] = str(request.external_material_id)
     candidate_key = ObjectKey(tenant, article.root_family_id, f"{candidate}-raw")
     wrote = False
     try:
@@ -141,18 +157,36 @@ def generate(
                 if any(slot["operation_id"] == "OP_09A" for slot in archive["slots"])
                 else None
             )
+            if external is not None and not db.scalar(
+                text("""
+                SELECT EXISTS (
+                    SELECT 1 FROM geo_core.active_materials
+                    WHERE tenant_id=:tenant AND project_id=:project AND material_id=:material
+                    AND article_version_id=:version AND corpus_zone<>'research'
+                )
+            """),
+                {
+                    "tenant": tenant,
+                    "project": request.project_id,
+                    "material": request.external_material_id,
+                    "version": article.version_id,
+                },
+            ):
+                raise forbidden()
             output, receipt = execute(
                 book,
                 _evidence(db, store, archive),
                 provider_factory,
                 brand_alias=brand_alias,
                 gateway_engine=db.engine,
+                external=external,
+                external_material_id=request.external_material_id,
             )
             result |= receipt | {
                 "status": "TECHNICAL_TICKET"
                 if "work_order" in receipt
                 else ("NO_OP" if output == raw else "SUCCEEDED"),
-                "labeling": metadata(receipt["is_mock"]),
+                "labeling": metadata(receipt["is_mock"], external=external is not None),
             }
             if result["status"] == "SUCCEEDED":
                 generation_repo.store_candidate(
@@ -184,6 +218,11 @@ def generate(
                 "article_version_id",
             )
         } | {
+            **(
+                {"external_material_id": str(request.external_material_id)}
+                if request.external_material_id
+                else {}
+            ),
             "status": "FAILED",
             "candidate_version_id": None,
             "publication_eligible": False,

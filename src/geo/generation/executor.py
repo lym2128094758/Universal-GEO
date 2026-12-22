@@ -8,6 +8,7 @@ from uuid import UUID
 
 from jsonschema import ValidationError as SchemaError
 from pydantic import ValidationError
+from sqlalchemy import text
 
 from geo.document_processing.audience_layout import (
     OPERATION,
@@ -15,6 +16,7 @@ from geo.document_processing.audience_layout import (
     structure_audience,
 )
 from geo.generation.executor_registry import resolve
+from geo.generation.external_dispatch import external_binding
 from geo.generation.fact_guard import verify_change
 from geo.generation.generation_models import (
     RESPONSE_SCHEMA,
@@ -26,11 +28,13 @@ from geo.generation.generation_models import (
 from geo.generation.patch_engine import PatchBook, check_budget, fail, sha
 from geo.generation.programs import append_evidence, expand_brand, technical_ticket
 from geo.generation.prompts import PROMPT_VERSION, make_request
+from geo.generation.quality import diagnose
 from geo.generation.semantic_templates import POLICY as SEMANTIC_POLICY
+from geo.generation.semantic_templates import PROFILES as SEMANTIC_PROFILES
 from geo.generation.semantic_templates import evidence_spans
 from geo.infrastructure.llm.adapter import Model, ModelError
 from geo.infrastructure.llm.authorization import Authorization, request_fingerprint
-from geo.infrastructure.llm.budget import BudgetLedger
+from geo.infrastructure.llm.budget import BudgetLedger, tenant_connection
 from geo.infrastructure.llm.mock import MockLLMProviderAdapter
 from geo.infrastructure.llm.router import Binding, ModelGateway, RetryPolicy, Router
 
@@ -105,10 +109,24 @@ def execute(
     *,
     brand_alias=None,
     gateway_engine=None,
+    external=None,
+    external_material_id=None,
 ) -> tuple[bytes, dict]:
     start = perf_counter()
     archive = book.archive
     models, calls, checks = [], [], []
+    approved_requests = []
+    policy = archive.get("operation_profile")
+    if external is not None and (
+        policy != SEMANTIC_POLICY
+        or external_material_id is None
+        or archive["disposition"] != "BOUNDED_SLOTS"
+        or len(archive["slots"]) != 1
+    ):
+        raise fail(
+            "ERR_GENERATION_PROVIDER_FORBIDDEN",
+            "External generation requires one approved slot.",
+        )
     if archive["disposition"] == "PRESERVE_ORIGINAL":
         output = book.finish()
         return output, _receipt(book, output, models, calls, checks, start)
@@ -203,63 +221,73 @@ def execute(
                 )
             check_budget(archive, book.patches)
             continue
-        semantic_mock = spec.executor_type == "SEMANTIC_MOCK_ONLY"
-        if semantic_mock and (
-            gateway_engine is None
-            or archive.get("operation_profile") != SEMANTIC_POLICY
-        ):
+        semantic = spec.executor_type == "SEMANTIC_CONTROLLED"
+        if semantic and (gateway_engine is None or policy not in SEMANTIC_PROFILES):
             raise fail(
                 "ERR_GENERATION_OPERATION_UNAVAILABLE",
-                "Semantic Mock requires WP07 dispatch.",
-            )
-        if (
-            spec.executor_type in {"MOCK_INTERFACE_ONLY", "SEMANTIC_MOCK_ONLY"}
-            and provider_factory is None
-        ):
-            raise fail(
-                "ERR_GENERATION_OPERATION_UNAVAILABLE",
-                "This mock interface requires an app-owned fixture.",
+                "Semantic preview requires WP07 dispatch.",
             )
         request = make_request(archive, slot, local, evidence)
-        provider = (
-            provider_factory(archive, slot, local)
-            if provider_factory
-            else _built_in_mock(archive, slot, local)
-        )
-        if (
-            type(provider) is not MockLLMProviderAdapter
-            or not provider.model.is_mock
-            or provider.model.external
-        ):
-            raise fail(
-                "ERR_GENERATION_PROVIDER_FORBIDDEN",
-                "Only the exact isolated mock adapter is admitted.",
+        if external is not None:
+            binding = external_binding(external, request)
+            request = request.model_copy(
+                update={
+                    "model": binding.model.name,
+                    "material_ids": (external_material_id,),
+                }
             )
-        if gateway_engine is None:
+            gateway, model_config = external, binding.model
+            approved_requests.append((request, model_config))
+        else:
+            if (
+                semantic or spec.executor_type == "MOCK_INTERFACE_ONLY"
+            ) and provider_factory is None:
+                raise fail(
+                    "ERR_GENERATION_OPERATION_UNAVAILABLE",
+                    "This interface requires an app-owned fixture.",
+                )
+            provider = (
+                provider_factory(archive, slot, local)
+                if provider_factory
+                else _built_in_mock(archive, slot, local)
+            )
+            if (
+                type(provider) is not MockLLMProviderAdapter
+                or not provider.model.is_mock
+                or provider.model.external
+            ):
+                raise fail(
+                    "ERR_GENERATION_PROVIDER_FORBIDDEN",
+                    "Only the exact isolated Mock adapter is admitted.",
+                )
+            model_config = provider.model
+            gateway = None
+            if gateway_engine is not None:
+                if provider.model.capabilities.max_context < 32768:
+                    provider.model = provider.model.model_copy(
+                        update={
+                            "capabilities": provider.model.capabilities.model_copy(
+                                update={"max_context": 32768}
+                            ),
+                        }
+                    )
+                model_config = provider.model
+                gateway = ModelGateway(
+                    Router({"generation": (Binding(model_config, provider),)}),
+                    Authorization(gateway_engine),
+                    BudgetLedger(gateway_engine),
+                    policies={
+                        "generation": RetryPolicy(
+                            timeout=5,
+                            total_timeout=12,
+                            network_attempts=3,
+                            total_attempts=3,
+                        )
+                    },
+                )
+        if gateway is None:
             proposal, model, attempts = _mock_response(provider, request)
         else:
-            # Fixture-only routing envelope; no provider capability claim is made.
-            if provider.model.capabilities.max_context < 32768:
-                provider.model = provider.model.model_copy(
-                    update={
-                        "capabilities": provider.model.capabilities.model_copy(
-                            update={"max_context": 32768}
-                        ),
-                    }
-                )
-            gateway = ModelGateway(
-                Router({"generation": (Binding(provider.model, provider),)}),
-                Authorization(gateway_engine),
-                BudgetLedger(gateway_engine),
-                policies={
-                    "generation": RetryPolicy(
-                        timeout=5,
-                        total_timeout=12,
-                        network_attempts=3,
-                        total_attempts=3,
-                    )
-                },
-            )
             try:
                 response, parsed = gateway.structured(
                     book.ir.tenant_id, request, LLMControlledEditResponse
@@ -274,27 +302,63 @@ def execute(
                         "ERR_MODEL_JSON_SCHEMA",
                     }
                     else exc.code,
-                    "WP07 mock dispatch could not produce an admissible response.",
+                    "WP07 dispatch could not produce an admissible response.",
                 ) from None
-            if not response.is_mock or not response.model_snapshot_id:
+            if response.is_mock != (external is None) or (
+                response.is_mock and not response.model_snapshot_id
+            ):
                 raise fail(
-                    "ERR_GENERATION_PROVIDER_FORBIDDEN",
-                    "An isolated mock response is required.",
+                    "ERR_GENERATION_PROVIDER_FORBIDDEN", "Provider provenance changed."
+                )
+            if not response.is_mock and (
+                response.ledger_call_id is None
+                or response.finish_reason != "stop"
+                or response.usage.prompt_tokens is None
+                or response.usage.completion_tokens is None
+            ):
+                raise fail(
+                    "ERR_GENERATION_RESPONSE_INVALID",
+                    "Missing complete provider receipt.",
                 )
             proposal = LLMControlledEditResponse.model_validate(parsed.model_dump())
-            model = response.model_snapshot_id
+            model = response.model_snapshot_id or "NOT_REPORTED"
             attempts = [
                 {
                     "status": "WP07_GATEWAY_COMPLETED",
-                    "fixture_usage": response.usage.model_dump(),
+                    "fixture_usage"
+                    if response.is_mock
+                    else "provider_usage": response.usage.model_dump(),
                     "request_sha256": request_fingerprint(
-                        request, provider.model, RESPONSE_SCHEMA
+                        request, model_config, RESPONSE_SCHEMA
                     ),
                     "response_sha256": sha(response.text.encode()),
                     "model_config_version": response.model_config_version,
                     "model_snapshot_id": response.model_snapshot_id,
+                    "provider": response.provider,
+                    "returned_model": response.model,
+                    "provider_request_id": response.provider_request_id,
                 }
             ]
+            if response.ledger_call_id:
+                # All attempts for the exact run trace retain individual cost rows.
+                # Use the settled success row for the DTO and keep the ledger authoritative.
+                with tenant_connection(gateway_engine, book.ir.tenant_id) as db:
+                    row = db.execute(
+                        text("""
+                        SELECT status, charged_cny FROM geo_core.cost_ledger
+                        WHERE call_id=:call AND trace_id=:trace
+                    """),
+                        {"call": response.ledger_call_id, "trace": request.trace_id},
+                    ).one()
+                if row.status != "settled" or row.charged_cny is None:
+                    raise fail(
+                        "ERR_GENERATION_COST_UNSETTLED",
+                        "Provider charge requires reconciliation.",
+                    )
+                attempts[0].update(
+                    ledger_call_id=str(response.ledger_call_id),
+                    charged_cny=str(row.charged_cny),
+                )
         models.append(model)
         calls.append(
             {
@@ -336,8 +400,16 @@ def execute(
                     "ERR_GENERATION_ACTION_FORBIDDEN",
                     "An edit cannot change document block syntax.",
                 )
-            if semantic_mock:
-                spans = evidence_spans(slot["strategy_id"], before, edit.new_text)
+            if semantic:
+                spans = evidence_spans(
+                    slot["strategy_id"], before, edit.new_text, policy
+                )
+                quality = diagnose(before, edit.new_text)
+                if policy == SEMANTIC_POLICY and quality["new_repeated"]:
+                    raise fail(
+                        "ERR_GENERATION_REPEAT",
+                        "The edit introduces repeated sentences.",
+                    )
                 if cited or not spans or not proposal.self_check_frozen_intact:
                     raise fail(
                         "ERR_GENERATION_SEMANTIC_PROOF",
@@ -348,6 +420,7 @@ def execute(
                         "status": "CLOSED_SOURCE_VARIANT_PASS",
                         "block_id": key,
                         "evidence_spans": spans,
+                        "quality": quality,
                         "semantic_entailment": "NOT_RUN",
                     }
                 )
@@ -370,6 +443,15 @@ def execute(
                 sha(before.encode()),
             )
         check_budget(archive, book.patches)
+    for outbound, model_config in approved_requests:
+        try:
+            external.auth.check(
+                book.ir.tenant_id, outbound, model_config, RESPONSE_SCHEMA
+            )
+        except ModelError as exc:
+            raise fail(
+                exc.code, "External authorization changed before candidate storage."
+            ) from None
     output = book.finish()
     return output, _receipt(book, output, models, calls, checks, start)
 
@@ -384,12 +466,17 @@ def _receipt(
 ) -> dict:
     unique_models = list(dict.fromkeys(models))
     prompt_versions = list(dict.fromkeys(call["prompt_version"] for call in calls))
-    semantic = book.archive.get("operation_profile") == SEMANTIC_POLICY
+    semantic = book.archive.get("operation_profile") in SEMANTIC_PROFILES
+    provider_calls = [
+        a for call in calls for a in call["attempts"] if "provider_usage" in a
+    ]
+    external = bool(provider_calls)
+    provider_name = provider_calls[0]["provider"] if external else "mock"
     contract = FrozenGenerationResult(
         schema_version="1.0",
         run_id=book.run,
         plan_id=book.archive["plan"]["plan_id"],
-        provider_name="mock"
+        provider_name=provider_name
         if models
         else "deterministic_program"
         if book.patches
@@ -407,9 +494,9 @@ def _receipt(
             for p in book.patches
         ],
         cited_fact_ids=sorted({f for p in book.patches for f in p.cited_fact_ids}),
-        token_in=0,
-        token_out=0,
-        api_cost_cny=0,
+        token_in=sum(a["provider_usage"]["prompt_tokens"] for a in provider_calls),
+        token_out=sum(a["provider_usage"]["completion_tokens"] for a in provider_calls),
+        api_cost_cny=sum(float(a["charged_cny"]) for a in provider_calls),
         latency_ms=round((perf_counter() - start) * 1000),
     )
     return {
@@ -422,7 +509,9 @@ def _receipt(
         "freeze": {"verified": True, "range_count": len(book.freezes)},
         "calls": calls,
         "execution_class": (
-            "ISOLATED_MOCK"
+            "ISOLATED_EXTERNAL"
+            if external
+            else "ISOLATED_MOCK"
             if models
             else "DETERMINISTIC_PROGRAM"
             if book.patches
@@ -430,7 +519,7 @@ def _receipt(
             if book.archive["disposition"] == "TECHNICAL_TICKET"
             else "BYTE_IDENTITY"
         ),
-        "is_mock": bool(models),
+        "is_mock": bool(models) and not external,
         "generation_mode": "ISOLATED_PREVIEW",
         "verification_status": "PENDING_WP13",
         "publication_eligible": False,

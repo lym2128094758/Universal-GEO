@@ -10,6 +10,8 @@ from geo.application.generate_article import _evidence
 from geo.application.plan_review import current_source, load_archive
 from geo.document_processing.audience_layout import OPERATION
 from geo.generation.patch_engine import parse_source
+from geo.generation.semantic_templates import BOUNDARY_LABEL
+from geo.generation.semantic_templates import POLICY as SEMANTIC_POLICY
 from geo.infrastructure.db.repos import generation_repo, plan_repo
 from geo.infrastructure.db.repos.retention_repo import raw_record, read_verified
 from geo.infrastructure.storage.object_store import StorageError
@@ -110,9 +112,18 @@ def _check(db, store, tenant, report, receipt, mode):
                 # insertion transform; clause boundaries are its intended change.
                 if patch["operation_id"] == OPERATION:
                     continue
+                after_text = patch["after"]
+                if (
+                    archive.get("operation_profile") == SEMANTIC_POLICY
+                    and patch["operation_id"] == "ISO_SEMANTIC_0014"
+                    and after_text == BOUNDARY_LABEL + patch["before"]
+                ):
+                    # The earlier independent document check proved the specific
+                    # versioned operation and exact unchanged original suffix.
+                    after_text = after_text[len(BOUNDARY_LABEL) :]
                 changes = compare(
                     patch["before"],
-                    patch["after"],
+                    after_text,
                     root,
                     approved=authorized,
                     cited=cited,

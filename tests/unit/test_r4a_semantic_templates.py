@@ -2,7 +2,7 @@
 
 import pytest
 
-from geo.generation.semantic_templates import evidence_spans, variants
+from geo.generation.semantic_templates import LEGACY_POLICY, evidence_spans, variants
 
 
 @pytest.mark.parametrize(
@@ -22,8 +22,8 @@ from geo.generation.semantic_templates import evidence_spans, variants
     ],
 )
 def test_closed_source_evidence_reproduces_original_bytes(strategy, body):
-    after = variants(strategy, body)[0]
-    spans = evidence_spans(strategy, body, after)
+    after = variants(strategy, body, LEGACY_POLICY)[0]
+    spans = evidence_spans(strategy, body, after, LEGACY_POLICY)
     assert spans and after != body
     assert all(
         body.encode()[item["source_byte_start"] : item["source_byte_end"]]

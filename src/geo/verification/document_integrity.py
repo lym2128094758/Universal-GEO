@@ -13,8 +13,7 @@ from geo.document_processing.audience_layout import (
 from geo.document_processing.ir import DocumentIR, parse_document
 from geo.generation.patch_engine import PatchBook, reproduce
 from geo.generation.semantic_templates import BY_OPERATION, evidence_spans
-from geo.generation.semantic_templates import POLICY as SEMANTIC_POLICY
-from geo.generation.semantic_templates import VERSION as SEMANTIC_VERSION
+from geo.generation.semantic_templates import PROFILES as SEMANTIC_PROFILES
 
 
 @dataclass(frozen=True)
@@ -93,13 +92,16 @@ def verify_document(
         after = patch["after"]
         semantic = BY_OPERATION.get(slot["operation_id"])
         if semantic is not None and (
-            archive.get("operation_profile") != SEMANTIC_POLICY
+            archive.get("operation_profile") not in SEMANTIC_PROFILES
             or patch.get("operation_id") != slot["operation_id"]
-            or patch.get("operation_version") != SEMANTIC_VERSION
+            or patch.get("operation_version")
+            != SEMANTIC_PROFILES[archive["operation_profile"]]
             or slot["strategy_id"] != semantic
             or action != "replace"
             or patch["cited_fact_ids"]
-            or not evidence_spans(semantic, patch["before"], after)
+            or not evidence_spans(
+                semantic, patch["before"], after, archive["operation_profile"]
+            )
         ):
             return Integrity(parsed, ("WP13_SEMANTIC_PROOF_INVALID",), False)
         if patch.get("operation_id") == OPERATION:

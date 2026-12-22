@@ -72,6 +72,7 @@ class LLMResponse(Contract):
     latency_ms: int = Field(ge=0)
     trace_id: UUID
     is_mock: bool = False
+    ledger_call_id: UUID | None = None
 
 
 class StreamEvent(Contract):

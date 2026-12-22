@@ -44,6 +44,10 @@ def create_decision(
             not in getattr(request.app.state, "wp12_semantic_mock_projects", ())
         ):
             raise forbidden()
+        if payload.semantic_legacy_replay and not getattr(
+            request.app.state, "wp12_semantic_legacy_replay", False
+        ):
+            raise forbidden()
         if payload.simulation_context is not None:
             raise ContentError(
                 409,

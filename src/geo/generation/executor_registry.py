@@ -6,9 +6,8 @@ from geo.document_processing.audience_layout import OPERATION, OPERATION_VERSION
 from geo.generation.patch_engine import fail
 from geo.generation.semantic_templates import (
     BY_OPERATION,
-    VERSION,
 )
-from geo.generation.semantic_templates import POLICY as SEMANTIC_POLICY
+from geo.generation.semantic_templates import PROFILES as SEMANTIC_PROFILES
 
 
 @dataclass(frozen=True)
@@ -165,12 +164,11 @@ def resolve(slot: dict) -> ExecutorSpec:
             True,
         )
     code = slot["operation_id"]
-    if (
-        code in BY_OPERATION
-        and slot["parameter_values"].get("profile") == SEMANTIC_POLICY
-    ):
+    profile = slot.get("parameter_values", {}).get("profile")
+    if code in BY_OPERATION and profile in SEMANTIC_PROFILES:
+        version = SEMANTIC_PROFILES[profile]
         if (
-            slot["operation_version"] != VERSION
+            slot["operation_version"] != version
             or slot["strategy_id"] != BY_OPERATION[code]
             or slot["allowed_fact_ids"]
         ):
@@ -179,10 +177,10 @@ def resolve(slot: dict) -> ExecutorSpec:
             )
         return ExecutorSpec(
             code,
-            VERSION,
-            SEMANTIC_POLICY,
-            VERSION,
-            "SEMANTIC_MOCK_ONLY",
+            version,
+            profile,
+            version,
+            "SEMANTIC_CONTROLLED",
             ("replace",),
             ("PARAGRAPH",),
             ("versioned_source_span",),

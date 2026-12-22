@@ -67,6 +67,7 @@ class DecisionRequest(BaseModel):
         Literal["SOURCE_PRESERVING", "SOURCE_SEMANTIC", "KNOWLEDGE_ENHANCED"] | None
     ) = None
     semantic_query: Annotated[str, Field(min_length=2, max_length=256)] | None = None
+    semantic_legacy_replay: bool = False
     mode: Mode = "OFFLINE_SIMULATION"
     experiment_id: UUID | None = None
     experiment_version: Annotated[str, Field(min_length=1, max_length=100)] | None = (
@@ -77,6 +78,8 @@ class DecisionRequest(BaseModel):
 
     @model_validator(mode="after")
     def mode_inputs(self) -> "DecisionRequest":
+        if self.semantic_legacy_replay and self.optimization_mode != "SOURCE_SEMANTIC":
+            raise ValueError("Legacy replay requires the isolated semantic profile.")
         if self.optimization_mode is not None and self.mode != "OFFLINE_SIMULATION":
             raise ValueError("Explicit optimization profiles are isolation-only.")
         if (

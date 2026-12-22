@@ -47,6 +47,7 @@ class FrozenGenerationResult(GenerationResult):
 class GenerateRequest(Strict):
     project_id: UUID
     plan_id: UUID
+    external_material_id: UUID | None = None
     expected_plan_hash: Annotated[str, Field(pattern=r"^[0-9a-f]{64}$")]
 
 

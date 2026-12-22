@@ -38,8 +38,13 @@ from geo.document_processing.audience_layout import structure_audience
 from geo.document_processing.ir import parse_document
 from geo.features.manifest import manifest
 from geo.generation.patch_engine import measure
+from geo.generation.semantic_templates import (
+    LEGACY_POLICY,
+    TEMPLATES,
+    overlap,
+    variants,
+)
 from geo.generation.semantic_templates import POLICY as SEMANTIC_POLICY
-from geo.generation.semantic_templates import TEMPLATES, overlap, variants
 from geo.infrastructure.db.repos.article_repo import get_version
 from geo.infrastructure.db.repos.decision_repo import (
     experiment_grant,
@@ -554,7 +559,9 @@ def _relations(
     ), unknown
 
 
-def _semantic_option(result, opt, paragraphs, original, request, profile, tombstones):
+def _semantic_option(
+    result, opt, paragraphs, original, request, profile, tombstones, policy
+):
     # The previously frozen predicates and requests remain visible in the record.
     result["frozen_profile_result"] = {
         key: result[key]
@@ -583,6 +590,8 @@ def _semantic_option(result, opt, paragraphs, original, request, profile, tombst
         reasons.append("R4A_ASSET_OR_LIFECYCLE_PROTECTED")
     elif strategy == "STR_CORE_0002" and profile.get("has_structured_summary") is True:
         reasons.append("R4A_EXISTING_SUMMARY")
+    elif strategy == "STR_CORE_0002" and policy == SEMANTIC_POLICY:
+        reasons.append("R4A_R1_NON_DUPLICATING_SUMMARY_UNAVAILABLE")
     elif request.semantic_query is None:
         reasons.append("R4A_QUERY_REQUIRED")
     else:
@@ -590,7 +599,7 @@ def _semantic_option(result, opt, paragraphs, original, request, profile, tombst
             relevance = overlap(request.semantic_query, body)
             if not relevance:
                 continue
-            forms = variants(strategy, body)
+            forms = variants(strategy, body, policy)
             amounts = [measure(body, form) for form in forms]
             if not amounts:
                 continue
@@ -623,7 +632,7 @@ def _semantic_option(result, opt, paragraphs, original, request, profile, tombst
         score=result["score"]
         | {
             "raw_rank_score": utility,
-            "offline_profile": SEMANTIC_POLICY,
+            "offline_profile": policy,
             "lexical_relevance": relevance,
         },
     )
@@ -797,6 +806,9 @@ def plan(
     original_bytes = original.encode()
     source_profile = request.optimization_mode == "SOURCE_PRESERVING"
     semantic_profile = request.optimization_mode == "SOURCE_SEMANTIC"
+    semantic_policy = (
+        LEGACY_POLICY if request.semantic_legacy_replay else SEMANTIC_POLICY
+    )
     semantic_paragraphs = []
     if semantic_profile and not corrupt:
         structure = diagnosis["document_structure"]
@@ -916,7 +928,14 @@ def plan(
             result["planning_eligible"] = eligible
         if semantic_profile and opt is not None:
             opt = _semantic_option(
-                result, opt, semantic_paragraphs, original, request, profile, tombstones
+                result,
+                opt,
+                semantic_paragraphs,
+                original,
+                request,
+                profile,
+                tombstones,
+                semantic_policy,
             )
         reports.append(result)
         if opt is not None:
@@ -1137,7 +1156,7 @@ def plan(
         **({"operation_profile": AUDIENCE_POLICY} if source_profile else {}),
         **(
             {
-                "operation_profile": SEMANTIC_POLICY,
+                "operation_profile": semantic_policy,
                 "semantic_query_sha256": sha256(
                     (request.semantic_query or "").encode()
                 ).hexdigest(),

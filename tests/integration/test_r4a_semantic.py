@@ -10,7 +10,7 @@ from test_article_diagnosis import _import
 from test_wp11_plans import actor, build, review
 from test_wp12_generation import enabled, post
 
-from geo.generation.semantic_templates import variants
+from geo.generation.semantic_templates import LEGACY_POLICY, variants
 from geo.infrastructure.llm.adapter import Model, ModelError
 from geo.infrastructure.llm.mock import MockLLMProviderAdapter
 
@@ -51,6 +51,7 @@ def prepare(wp04, actor, rows=CASES):
     headers = actor(project)
     enabled(wp04, project)
     state = wp04.client.app.state
+    state.wp12_semantic_legacy_replay = True
     state.wp12_semantic_mock_projects = set(state.wp12_isolated_projects)
     source = SUPPORT + "\n\n".join(row[2] for row in rows)
     article = _import(wp04, project, "synthetic-r4a", source)
@@ -67,6 +68,7 @@ def prepare(wp04, actor, rows=CASES):
     base = scope | {
         "feature_snapshot_id": diagnosis.json()["diagnosis_id"],
         "optimization_mode": "SOURCE_SEMANTIC",
+        "semantic_legacy_replay": True,
     }
     return source, state, headers, base
 
@@ -88,7 +90,9 @@ def decide(wp04, headers, base, key, query, intent="information"):
 def mock_factory(fault=None):
     def factory(archive, slot, local):
         key, before = next(iter(local.items()))
-        form = variants(slot["strategy_id"], before)[0]
+        form = variants(
+            slot["strategy_id"], before, slot["parameter_values"]["profile"]
+        )[0]
         citation = []
         action = "replace"
         if fault == "number":
@@ -152,7 +156,11 @@ def test_same_article_five_strategies_and_different_queries(wp04, actor):
             prerequisite = "STR_CORE_0013" if suffix == "0003" else "STR_CORE_0009"
             assert [prerequisite, strategy] in report["constraint_snapshot"]["requires"]
             assert strategy not in report["selected_strategies"]
-            assert variants(strategy, next(row[2] for row in CASES if row[0] == suffix))
+            assert variants(
+                strategy,
+                next(row[2] for row in CASES if row[0] == suffix),
+                LEGACY_POLICY,
+            )
             evidence.append(
                 {
                     "query": query,
