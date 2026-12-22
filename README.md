@@ -97,3 +97,7 @@ WP06 基础修订为 `0007_wp06_knowledge`，当前修订为 `0008_wp06b_governa
 ## WP10 方案零决策引擎
 
 升级至 `0013_wp10_decisions` 后，租户可用 `POST /optimization-runs` 提交项目、文章版本和 WP08 诊断快照。请求需要 `Idempotency-Key`，返回可查询的 `run_id`。在 `GET /optimization-runs/{run_id}` 查询状态或决策结果。离线模式可生成决策交接，正式执行与发布未开放。 [WP10 验收](docs/wp10_acceptance.md)
+
+## WP11 结构化优化计划
+
+升至 0014 后，通过 POST /optimization-runs/{id}/plan 从已落盘的 WP10 决策归档 V1.0 OptimizationPlan。审阅员可用 POST /optimization-runs/{id}/approve-plan 批准、拒绝或收窄计划并创建新修订。离线计划及审阅与生产执行、发布资格分别记录。 [WP11 验收](docs/wp11_acceptance.md)

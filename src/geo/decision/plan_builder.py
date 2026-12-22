@@ -1,0 +1,880 @@
+"""Compile immutable WP10 selections into bounded, versioned article slots."""
+
+import re
+from collections import defaultdict
+from dataclasses import dataclass
+from datetime import datetime
+from hashlib import sha256
+from uuid import UUID
+
+from jsonschema import ValidationError as SchemaError
+from pydantic import ValidationError
+from sqlalchemy import text
+from sqlalchemy.engine import Connection
+
+from geo.application.article_diagnosis import facts_at
+from geo.application.content_errors import ContentError
+from geo.decision.models import DecisionRequest
+from geo.decision.plan_models import BoundSlot, WirePlan, digest, validate_wire
+from geo.decision.scheme_zero import _fact_context, _verified_document, authorize_replay
+from geo.decision.solver_cpsat import stable_order
+from geo.document_processing.ir import DocumentIR, parse_document
+from geo.infrastructure.db.repos.article_repo import get_article, get_version
+from geo.infrastructure.db.repos.decision_repo import experiment_grant, load_snapshot
+from geo.infrastructure.db.repos.retention_repo import raw_record, read_verified
+from geo.infrastructure.db.repos.strategy_repo import (
+    catalog,
+    operations_for,
+    read_policy,
+)
+from geo.infrastructure.storage.object_store import ObjectStore, StorageError
+from geo.shared.contracts.enums import ActionType
+from geo.strategies.lifecycle import freshness
+from geo.strategies.loader import TECHNICAL
+
+RULESET = "wp11-frozen-slots-1"
+ROUTES = {
+    ActionType.HOLD_PUBLISH: "BLOCK_PUBLICATION",
+    ActionType.REJECT_UNRECOVERABLE: "BLOCK_SOURCE",
+    ActionType.AX_FIX_ONLY: "TECHNICAL_TICKET",
+    ActionType.REQUEST_MISSING_FACTS: "FACT_REQUEST",
+    ActionType.NO_OP: "PRESERVE_ORIGINAL",
+    ActionType.RETARGET_TOPIC: "MANUAL_REVIEW",
+    ActionType.SPLIT_ARTICLES: "MANUAL_REVIEW",
+    ActionType.CHANGE_FORMAT: "MANUAL_REVIEW",
+    ActionType.FULL_RESTRUCTURE: "MANUAL_REVIEW",
+    ActionType.INJECT_FACTS: "BOUNDED_SLOTS",
+    ActionType.ADJUST_ORG: "BOUNDED_SLOTS",
+    ActionType.MICRO_EDIT: "BOUNDED_SLOTS",
+    ActionType.MERGE_AND_DERIVE: "DERIVATION_REVIEW",
+}
+# A registry entry is a recipe candidate, never an implicit call to every operation
+# defined under the strategy. Other operations await an approved selection rule.
+RECIPES = {
+    "STR_CORE_0001": ("OP_01A", "lead_replace", "提炼原文已有结论，保留适用条件。"),
+    "STR_CORE_0002": ("OP_02B", "lead_replace", "在首段组织结构化摘要，仅概括原文。"),
+    "STR_CORE_0004": ("OP_04A", "insert_after", "在目标段后放置闭卷参数表。"),
+    "STR_CORE_0007": ("OP_07B", "replace", "仅绑定获授权的时间口径。"),
+    "STR_CORE_0008": ("OP_08B", "replace", "仅补入获授权的出处信息。"),
+    "STR_CORE_0009": ("OP_09A", "heading_replace", "保留原有实体，核对已登记全称。"),
+    "STR_CORE_0013": ("OP_13B", "replace", "仅在目标段绑定获授权的数值与条件。"),
+    "STR_CORE_0014": ("OP_14A", "insert_after", "仅附上经授权的适用边界。"),
+}
+ACTIVE_BLOCK_TYPES = {"PARAGRAPH", "HEADING", "TITLE"}
+STRUCTURAL_TYPES = {
+    "TABLE",
+    "TABLE_ROW",
+    "TABLE_CELL",
+    "CODE",
+    "QUOTE",
+    "REFERENCE",
+    "IMAGE_CAPTION",
+}
+FROZEN_CONTENT = re.compile(
+    r"免责声明|资质|证书编号|备案编号|招聘声明|(?:报价|收费|价格|售价|金额).{0,12}\d"
+)
+PRESERVE_TOKENS = re.compile(
+    r"[A-Za-z]+[-_][A-Za-z0-9]+|\d+(?:\.\d+)?(?:\s*[A-Za-z%℃°]+)?"
+)
+
+
+def blocked(code: str, message: str) -> ContentError:
+    return ContentError(409, code, message)
+
+
+@dataclass(frozen=True)
+class PlanSource:
+    report: dict
+    blocks: list[dict]
+    fact_refs: dict[str, dict]
+    strategy_definitions: dict[str, dict]
+    operations: dict[str, dict]
+    original_chars: int
+    original_bytes: int
+    content_sha256: str
+    protected_tokens: dict[str, list[str]]
+
+
+def block_map(ir: DocumentIR, wp10_blocks: list[dict]) -> list[dict]:
+    """Build exact offsets from source order. Never locate a block by text search."""
+    known = {b["block_id"]: b for b in wp10_blocks}
+    frozen = {
+        str(block.block_id)
+        for block in ir.blocks
+        if known[str(block.block_id)]["frozen"]
+        or block.block_type in STRUCTURAL_TYPES
+        or FROZEN_CONTENT.search(block.normalized_text)
+    }
+    by_id = {str(block.block_id): block for block in ir.blocks}
+    # A frozen heading protects its whole subtree. Parents containing a freeze
+    # cannot be replaced or deleted as containers.
+    frozen_headings = {
+        key for key in frozen if by_id[key].block_type in {"HEADING", "TITLE"}
+    }
+    parents_of_freezes = set()
+    for key, block in by_id.items():
+        parent = block.parent_block_id
+        while parent:
+            parent_key = str(parent)
+            if parent_key in frozen_headings:
+                frozen.add(key)
+            if key in frozen:
+                parents_of_freezes.add(parent_key)
+            parent = by_id[parent_key].parent_block_id
+    spans = [
+        (b.source_byte_start, b.source_byte_end)
+        for key, b in by_id.items()
+        if key in frozen and b.source_byte_start is not None
+    ]
+    result = []
+    for key, block in by_id.items():
+        start, end = block.source_byte_start, block.source_byte_end
+        overlaps = start is not None and any(
+            start < hi and end > lo for lo, hi in spans
+        )
+        access = (
+            "FROZEN"
+            if key in frozen or overlaps
+            else "READ_ONLY"
+            if (
+                key in parents_of_freezes
+                or ir.input_format == "html"
+                or block.block_type not in ACTIVE_BLOCK_TYPES
+                or start is None
+            )
+            else "EDITABLE"
+        )
+        adjacent = start is not None and any(lo <= end <= hi for lo, hi in spans)
+        result.append(
+            {
+                "block_id": key,
+                "block_type": block.block_type,
+                "parent_block_id": str(block.parent_block_id)
+                if block.parent_block_id
+                else None,
+                "byte_start": start,
+                "byte_end": end,
+                "codepoint_start": block.source_start,
+                "codepoint_end": block.source_end,
+                "sha256": block.content_sha256,
+                "access": access,
+                "insertion_after": (
+                    access == "EDITABLE"
+                    and not adjacent
+                    and block.block_type == "PARAGRAPH"
+                ),
+                "read_only_context": access != "EDITABLE",
+            }
+        )
+    return result
+
+
+def _fact_refs(
+    db: Connection,
+    store: ObjectStore,
+    report: dict,
+    original: str,
+    at: datetime,
+    *,
+    for_review: bool,
+) -> dict[str, dict]:
+    project = UUID(report["project_id"])
+    decision_at = datetime.fromisoformat(report["decision_timestamp"])
+    _, disputed, _ = _fact_context(db, project, at, original)
+    ids = set(report["authorized_fact_ids"])
+    if disputed and (
+        ids
+        or report["action"]
+        in {"NO_OP", "ADJUST_ORG", "MICRO_EDIT", "INJECT_FACTS", "FULL_RESTRUCTURE"}
+    ):
+        raise blocked(
+            "ERR_PLAN_FACT_CONFLICT", "A relevant fact conflict is unresolved."
+        )
+    if not ids:
+        return {}
+    current = {
+        str(row["claim_id"]): row
+        for row in facts_at(db, project, at)
+        if str(row["claim_id"]) in ids
+    }
+    if for_review:
+        # Serialize review with WP06 material revocation and exact fact revision.
+        db.execute(
+            text("""
+                SELECT f.claim_id FROM geo_core.factual_claims f
+                JOIN geo_core.client_materials m ON m.material_id=f.source_material_id
+                    AND m.tenant_id=f.tenant_id AND m.project_id=f.project_id
+                WHERE f.project_id=:project AND f.claim_id=ANY(CAST(:ids AS uuid[]))
+                ORDER BY f.claim_id FOR SHARE OF f,m
+            """),
+            {"project": project, "ids": sorted(ids)},
+        ).all()
+        check_at = db.scalar(text("SELECT clock_timestamp()"))
+        current = {
+            str(row["claim_id"]): row
+            for row in facts_at(db, project, check_at)
+            if str(row["claim_id"]) in ids
+        }
+        _, disputed, _ = _fact_context(db, project, check_at, original)
+        if disputed:
+            raise blocked(
+                "ERR_PLAN_FACT_CONFLICT", "A relevant fact conflict is unresolved."
+            )
+    historical = {str(row["claim_id"]) for row in facts_at(db, project, decision_at)}
+    if not ids <= historical or ids != current.keys():
+        raise blocked(
+            "ERR_PLAN_FACT_UNAVAILABLE", "Authorized facts must be refreshed."
+        )
+    active = set(
+        db.scalars(
+            text("""
+                SELECT f.claim_id::text FROM geo_core.factual_claims f
+                JOIN geo_core.client_materials m ON m.material_id=f.source_material_id
+                   AND m.tenant_id=f.tenant_id AND m.project_id=f.project_id
+                JOIN geo_core.article_versions v ON v.version_id=m.article_version_id AND v.tenant_id=m.tenant_id
+                JOIN geo_core.source_articles a ON a.source_article_id=v.source_article_id AND a.tenant_id=v.tenant_id
+                WHERE f.project_id=:project AND a.portfolio_id=:project
+                  AND f.claim_id=ANY(CAST(:ids AS uuid[])) AND f.claim_status='ACTIVE'
+                  AND v.origin_type='human_original' AND f.source_tier IN ('A','B')
+            """),
+            {"project": project, "ids": sorted(ids)},
+        )
+    )
+    if ids != active:
+        raise blocked(
+            "ERR_PLAN_FACT_UNAVAILABLE", "Approved original evidence is required."
+        )
+    origins = {}
+    for row in current.values():
+        identifier = row["article_version_id"]
+        if identifier not in origins:
+            evidence = raw_record(db, identifier)
+            if evidence is None or evidence.raw_object_uri != row["raw_object_uri"]:
+                raise blocked(
+                    "ERR_PLAN_EVIDENCE_MISSING", "Authorized source location changed."
+                )
+            origins[identifier] = read_verified(store, evidence).decode("utf-8")
+        start, quote = row["evidence_start"], row["evidence_text"]
+        if (
+            not quote
+            or start is None
+            or start < 0
+            or origins[identifier][start : start + len(quote)] != quote
+        ):
+            raise blocked(
+                "ERR_PLAN_EVIDENCE_MISSING",
+                "Authorized source span failed verification.",
+            )
+    return {
+        key: {
+            "attribute": row["numeric_payload"].get("attribute"),
+            "source_tier": row["source_tier"],
+            "entity_key": row["entity_key"],
+            "source_material_id": str(row["source_material_id"]),
+            "source_article_version_id": str(row["article_version_id"]),
+            "evidence_start": row["evidence_start"],
+            "evidence_sha256": sha256(
+                (row["evidence_text"] or "").encode()
+            ).hexdigest(),
+            "valid_from": row["valid_from"].isoformat() if row["valid_from"] else None,
+            "valid_to": row["valid_to"].isoformat() if row["valid_to"] else None,
+        }
+        for key, row in current.items()
+        if row["evidence_text"] and row["origin_ref"] and row["confirmed_by"]
+    }
+
+
+def _strategy_inputs(
+    db: Connection, tenant: UUID, report: dict, at: datetime
+) -> tuple[dict[str, dict], dict[str, dict]]:
+    selected = set(report["selected_strategies"])
+    if report["special_action_strategy"]:
+        selected.add(report["special_action_strategy"])
+    candidates = {c["strategy_id"]: c for c in report["candidate_strategy_pool"]}
+    definitions, operations = {}, {}
+    for strategy in sorted(selected):
+        version = report["strategy_version"].get(strategy)
+        row = next(
+            (r for r in catalog(db, strategy) if r["strategy_version"] == version), None
+        )
+        policy = read_policy(db, tenant, strategy, version, report["platform_id"], at)
+        if (
+            not row
+            or row["lifecycle_status"] != candidates[strategy]["lifecycle"]
+            or row["lifecycle_status"].startswith(("S10_", "S11_", "S12_", "S13_"))
+            or (policy is not None and freshness(policy, at, None))
+        ):
+            raise blocked("ERR_PLAN_STRATEGY_STALE", "Strategy eligibility changed.")
+        definitions[strategy] = row["definition"]
+        current = operations_for(db, strategy, version)
+        recorded = {
+            (op["operation_id"], op["version"], op["status"])
+            for op in candidates[strategy]["operations"]
+        }
+        if recorded != {
+            (op["operation_id"], op["operation_version"], op["implementation_status"])
+            for op in current
+        }:
+            raise blocked("ERR_PLAN_OPERATION_STALE", "Operation registry changed.")
+        operations.update({op["operation_id"]: op for op in current})
+    return definitions, operations
+
+
+def bind_source(
+    db: Connection,
+    store: ObjectStore,
+    tenant: UUID,
+    report: dict,
+    at: datetime,
+    *,
+    for_review: bool = False,
+) -> PlanSource:
+    authorize_replay(db, tenant, report)
+    if report["mode"] == "CONTROLLED_EXPERIMENT" and report["experiment_approval"]:
+        request = DecisionRequest.model_validate(
+            {
+                k: report[k]
+                for k in (
+                    "project_id",
+                    "article_version_id",
+                    "feature_snapshot_id",
+                    "platform_id",
+                    "surface_type",
+                    "mode",
+                    "experiment_id",
+                    "experiment_version",
+                )
+            }
+        )
+        grant = experiment_grant(db, tenant, request, at)
+        if (
+            grant is None
+            or grant["arm"] != report["experiment_arm"]
+            or grant["preregistration_hash"]
+            != report["experiment_approval"]["preregistration_hash"]
+            or not set(report["selected_strategies"])
+            <= set(grant["allowed_strategies"])
+        ):
+            raise blocked("ERR_PLAN_EXPERIMENT_STALE", "Experiment approval changed.")
+    version, project = UUID(report["article_version_id"]), UUID(report["project_id"])
+    article = get_version(db, version)
+    latest = get_article(db, article.source_article_id)
+    if latest.version_id != version or (
+        article.tenant_id,
+        article.project_id,
+        str(article.root_family_id),
+    ) != (tenant, project, report["root_family_id"]):
+        raise blocked("ERR_PLAN_VERSION_STALE", "Article version binding is stale.")
+    decision_at = datetime.fromisoformat(report["decision_timestamp"])
+    diagnosis, _ = load_snapshot(
+        db,
+        tenant,
+        UUID(report["feature_snapshot_id"]),
+        version,
+        decision_at,
+        research=report["mode"] == "OFFLINE_SIMULATION",
+    )
+    original, refs, _ = _verified_document(db, store, article, diagnosis, decision_at)
+    if refs != report["document_blocks"]:
+        raise blocked(
+            "ERR_PLAN_SNAPSHOT_CHANGED", "Decision block inventory has changed."
+        )
+    raw = original.encode("utf-8")
+    record = raw_record(db, version)
+    if record is None:
+        raise StorageError("Original unavailable.")
+    ir = parse_document(
+        raw,
+        record.input_format,
+        version_id=version,
+        tenant_id=tenant,
+        source_uri=record.raw_object_uri,
+    )
+    facts = _fact_refs(db, store, report, original, at, for_review=for_review)
+    if facts.keys() != set(report["authorized_fact_ids"]):
+        raise blocked("ERR_PLAN_EVIDENCE_MISSING", "Evidence provenance is incomplete.")
+    definitions, operations = _strategy_inputs(db, tenant, report, at)
+    # Bind facts to the source block containing the approved entity, with no
+    # ambiguous match across repeated paragraphs.
+    for fact in facts.values():
+        fact["bound_block_ids"] = [
+            str(block.block_id)
+            for block in ir.blocks
+            if block.block_type == "PARAGRAPH"
+            and fact["entity_key"]
+            and fact["entity_key"] in (block.original_text or "")
+        ]
+    tokens = {
+        str(block.block_id): list(
+            dict.fromkeys(PRESERVE_TOKENS.findall(block.original_text or ""))
+        )
+        for block in ir.blocks
+    }
+    return PlanSource(
+        report,
+        block_map(ir, refs),
+        facts,
+        definitions,
+        operations,
+        len(original),
+        len(raw),
+        ir.content_sha256,
+        tokens,
+    )
+
+
+def validate_selection(report: dict) -> None:
+    selected = report["selected_strategies"]
+    options = {item["strategy_id"]: item for item in report["solver_inputs"]}
+    picked = set(selected)
+    constraints = report["constraint_snapshot"]
+    requires = tuple(tuple(e) for e in constraints["requires"])
+    precedes = tuple(tuple(e) for e in constraints["precedes"])
+    if (
+        len(picked) != len(selected)
+        or not all(key in options and options[key]["eligible"] for key in picked)
+        or any(b in picked and a not in picked for a, b in requires)
+        or any(a in picked and b in picked for a, b in constraints["excludes"])
+        or (picked and not set(constraints["required"]) <= picked)
+        or selected
+        != stable_order(
+            picked, {key: options[key]["rank"] for key in picked}, requires + precedes
+        )
+    ):
+        raise blocked(
+            "ERR_PLAN_ORDER_INVALID", "Decision selection or order is invalid."
+        )
+    budget = report["budget_snapshot"]
+    if len(selected) > budget["steps"] or any(
+        sum(options[key][name] for key in picked) > budget[name]
+        for name in ("edit", "added", "cost")
+    ):
+        raise blocked(
+            "ERR_PLAN_BUDGET_EXCEEDED", "Decision exceeds its recorded budget."
+        )
+    if picked and report["solver_status"] not in {"FEASIBLE", "OPTIMAL"}:
+        raise blocked("ERR_PLAN_ORDER_INVALID", "Selection has no successful solve.")
+
+
+def _slot(
+    source: PlanSource, strategy: str, candidate: dict, option: dict, order: int
+) -> dict:
+    operation_id, kind, _ = RECIPES[strategy]
+    operation = source.operations[operation_id]
+    acceptable = {"TITLE", "HEADING"} if kind == "heading_replace" else {"PARAGRAPH"}
+    targets = [
+        block
+        for block in source.blocks
+        if block["block_id"] in candidate["target_block_ids"]
+        and block["access"] == "EDITABLE"
+        and block["block_type"] in acceptable
+        and (kind != "insert_after" or block["insertion_after"])
+    ]
+    # No fuzzy fallback for fact edits. Require a uniquely grounded target.
+    required = set(operation["required_inputs"]) - {"versioned_document"}
+    required |= set(
+        source.strategy_definitions[strategy]["fact_requirements"][
+            "required_fact_types"
+        ]
+    )
+    candidates = defaultdict(list)
+    for fact_id in sorted(candidate["authorized_fact_ids"]):
+        fact = source.fact_refs[fact_id]
+        candidates[fact["attribute"]].append(fact_id)
+    facts = [candidates[k][0] for k in sorted(required) if len(candidates[k]) == 1]
+    if facts:
+        targets = [
+            block
+            for block in targets
+            if all(
+                source.fact_refs[key]["bound_block_ids"] == [block["block_id"]]
+                for key in facts
+            )
+        ]
+    binding_complete = len(facts) == len(required) and (
+        not required or len(targets) == 1
+    )
+    if not binding_complete:
+        facts, targets = [], []
+    first = targets[:1]
+    changed = source.original_chars * option["edit"] // 10000
+    reserved = min(
+        changed, sum(b["codepoint_end"] - b["codepoint_start"] for b in first)
+    )
+    errors = []
+    if not binding_complete:
+        errors.append("FACT_SLOT_BINDING_REQUIRED")
+    if not first:
+        errors.append("NO_SAFE_TARGET")
+    if not reserved:
+        errors.append("NO_EDIT_BUDGET")
+    if operation["implementation_status"] != "BYTE_IDENTITY":
+        errors.append("EXECUTOR_UNAVAILABLE")
+    cap = changed if kind == "insert_after" and first else reserved
+    return {
+        "step_order": order,
+        "strategy_id": strategy,
+        "strategy_version": candidate["strategy_version"],
+        "operation_id": operation_id,
+        "operation_version": operation["operation_version"],
+        "operation_state": operation["implementation_status"],
+        "kind": kind,
+        "target_block_ids": [b["block_id"] for b in first],
+        "allowed_fact_ids": sorted(facts) if first else [],
+        "protected_entities": [
+            token
+            for block in first
+            for token in source.protected_tokens[block["block_id"]]
+        ],
+        "forbidden_changes": [
+            "FROZEN_BYTES",
+            "UNAUTHORIZED_FACTS",
+            "UNVERIFIED_NUMBERS_OR_ENTITIES",
+            "PARENT_REGION_EDIT",
+            "OUTSIDE_TARGET",
+            "CHANGE_DISCLAIMER_OR_REFERENCE",
+        ],
+        "parameter_values": {},
+        "preconditions": operation["preconditions"],
+        "verification_requirements": operation["validation_rules"],
+        "expected_output_type": "BLOCK_PATCH_PROPOSAL",
+        "blocked_reasons": errors,
+        "budget": {
+            "edit_basis_points": option["edit"],
+            "max_changed_chars": cap,
+            "max_added_chars": min(option["added"], cap),
+            "cost_cny_1e4": option["cost"],
+        },
+    }
+
+
+def build(source: PlanSource, plan_id: UUID, at: datetime) -> dict:
+    report = source.report
+    validate_selection(report)
+    action = ActionType(report["action"])
+    route = ROUTES[action]
+    if action == ActionType.HOLD_PUBLISH and report["reason"].startswith("SOLVER_"):
+        route = "SOLVER_FAILURE"
+    picked = report["selected_strategies"]
+    candidate = {
+        item["strategy_id"]: item for item in report["candidate_strategy_pool"]
+    }
+    options = {item["strategy_id"]: item for item in report["solver_inputs"]}
+    slots, unbound = [], []
+    if route == "BOUNDED_SLOTS":
+        for strategy in picked:
+            if strategy not in RECIPES:
+                unbound.append(
+                    {"strategy_id": strategy, "reason": "NO_APPROVED_SELECTION_RULE"}
+                )
+                continue
+            slot = _slot(
+                source, strategy, candidate[strategy], options[strategy], len(slots) + 1
+            )
+            if slot["target_block_ids"] and slot["budget"]["max_changed_chars"] > 0:
+                slots.append(slot)
+            else:
+                unbound.append(
+                    {"strategy_id": strategy, "reason": slot["blocked_reasons"][0]}
+                )
+    budget = report["budget_snapshot"].copy()
+    if action == ActionType.MICRO_EDIT:
+        budget["edit"] = min(1500, budget["edit"])
+    if route != "BOUNDED_SLOTS":
+        budget = dict.fromkeys(budget, 0)
+    identity = source.operations.get("OP_18A") if action == ActionType.NO_OP else None
+    archive = {
+        "metadata_version": RULESET,
+        "plan": {
+            "schema_version": "1.0",
+            "plan_id": str(plan_id),
+            "trace_id": report["trace_id"],
+            "snapshot_id": report["feature_snapshot_id"],
+            "action_mode": action.value,
+            "max_edit_ratio": budget["edit"] / 10000,
+            "immutable_block_ids": [
+                b["block_id"] for b in source.blocks if b["access"] == "FROZEN"
+            ],
+            "authorized_fact_ids": [],
+            "ordered_steps": [],
+        },
+        "decision_id": report["decision_id"],
+        "article_version_id": report["article_version_id"],
+        "root_family_id": report["root_family_id"],
+        "feature_snapshot_id": report["feature_snapshot_id"],
+        "feature_version": report["feature_version"],
+        "source_content_sha256": source.content_sha256,
+        "source_codepoints": source.original_chars,
+        "source_bytes": source.original_bytes,
+        "scope": {
+            k: report[k]
+            for k in ("tenant_id", "project_id", "platform_id", "surface_type", "mode")
+        },
+        "original_decision": {
+            k: report[k]
+            for k in (
+                "decision_mechanism",
+                "exploration_prob",
+                "experiment_id",
+                "experiment_version",
+                "experiment_arm",
+                "decision_timestamp",
+                "as_of_ts",
+                "solver_status",
+                "reason",
+            )
+        },
+        "selected_strategy_ids": picked,
+        "strategy_versions": {
+            s: report["strategy_version"][s]
+            for s in picked
+            + (
+                [report["special_action_strategy"]]
+                if report["special_action_strategy"]
+                else []
+            )
+        },
+        "disposition": route,
+        "missing_fact_requests": report["missing_fact_requests"],
+        "content_disposition": "PRESERVE_ORIGINAL_UNTIL_EXECUTION",
+        "publication_gate": "HOLD_PUBLISH",
+        "no_op_semantics": {
+            "preserve_original_bytes": True,
+            "experiment_control": report["experiment_arm"] == "G00",
+            "solver_optimal_no_op": action == ActionType.NO_OP
+            and report["reason"] == "NO_OP_NON_POSITIVE"
+            and report["solver_status"] == "OPTIMAL",
+            "abnormal_fallback": route == "SOLVER_FAILURE"
+            or (action == ActionType.NO_OP and report["reason"] == "NO_OP_EMPTY"),
+            "publication_allowed": False,
+            "publication_held": True,
+            "request_missing_facts": action == ActionType.REQUEST_MISSING_FACTS,
+            "human_review_required": report["manual_review_required"],
+        },
+        "manual_review_required": report["manual_review_required"],
+        "byte_identity_operation": (
+            {
+                "operation_id": "OP_18A",
+                "operation_version": identity["operation_version"],
+            }
+            if identity
+            else None
+        ),
+        "technical_operations": sorted(
+            op["operation_id"]
+            for op in source.operations.values()
+            if op["parent_strategy_id"] == TECHNICAL and route == "TECHNICAL_TICKET"
+        ),
+        "unbound": unbound,
+        "budget": budget,
+        "slots": slots,
+        "blocks": source.blocks,
+        "fact_refs": {},
+        "plan_revision": 1,
+        "parent_plan_id": None,
+        "created_at": at.isoformat(),
+    }
+    return finish_archive(archive, source)
+
+
+def finish_archive(archive: dict, source: PlanSource) -> dict:
+    plan, slots = archive["plan"], archive["slots"]
+    plan["max_edit_ratio"] = archive["budget"]["edit"] / 10000
+    plan["ordered_steps"] = [
+        {
+            "step_order": s["step_order"],
+            "strategy_id": s["strategy_id"],
+            "target_block_ids": s["target_block_ids"],
+            "instruction": RECIPES[s["strategy_id"]][2]
+            + " 严格使用本步骤的目标、事实白名单与预算。",
+        }
+        for s in slots
+    ]
+    facts = sorted({fact for slot in slots for fact in slot["allowed_fact_ids"]})
+    plan["authorized_fact_ids"] = facts
+    archive["fact_refs"] = {key: source.fact_refs[key] for key in facts}
+    archive["parameter_snapshot"] = {
+        "ruleset": RULESET,
+        "slot_parameters": [
+            {"operation_id": s["operation_id"], "values": s["parameter_values"]}
+            for s in slots
+        ],
+    }
+    archive["parameter_snapshot_hash"] = digest(archive["parameter_snapshot"])
+    archive["estimated_reservations"] = {
+        key: sum(s["budget"][key] for s in slots)
+        for key in (
+            "edit_basis_points",
+            "max_changed_chars",
+            "max_added_chars",
+            "cost_cny_1e4",
+        )
+    }
+    last_target = {}
+    for slot in slots:
+        targets = slot["target_block_ids"]
+        slot["depends_on_steps"] = sorted(
+            {last_target[b] for b in targets if b in last_target}
+        )
+        last_target.update(dict.fromkeys(targets, slot["step_order"]))
+    validate_archive(archive, source)
+    return archive
+
+
+def validate_archive(archive: dict, source: PlanSource) -> None:
+    """Apply the five plan gates to both new and previously archived material."""
+    wire = _validate_schema(archive)
+    _validate_references(archive, source, wire)
+    _validate_order(archive["slots"], source)
+    _validate_authority(archive, source, wire)
+    _validate_budget(archive, source, wire)
+
+
+def _validate_schema(archive: dict) -> WirePlan:
+    try:
+        wire = validate_wire(archive["plan"])
+        for item in archive["slots"]:
+            BoundSlot.model_validate(item)
+    except (ValidationError, SchemaError):
+        raise blocked(
+            "ERR_PLAN_SCHEMA_INVALID", "The plan schema rejected the archive."
+        ) from None
+    return wire
+
+
+def _validate_references(archive: dict, source: PlanSource, wire: WirePlan) -> None:
+    report = source.report
+    fields = (
+        "decision_id",
+        "article_version_id",
+        "root_family_id",
+        "feature_snapshot_id",
+    )
+    scope = ("tenant_id", "project_id", "mode", "platform_id", "surface_type")
+    if (
+        any(archive[k] != report[k] for k in fields)
+        or any(archive["scope"][k] != report[k] for k in scope)
+        or archive["metadata_version"] != RULESET
+        or archive["blocks"] != source.blocks
+        or archive["source_content_sha256"] != source.content_sha256
+        or str(wire.snapshot_id) != report["feature_snapshot_id"]
+        or str(wire.trace_id) != report["trace_id"]
+        or wire.action_mode != report["action"]
+        or len(wire.ordered_steps) != len(archive["slots"])
+    ):
+        raise blocked("ERR_PLAN_SNAPSHOT_CHANGED", "Plan source binding is invalid.")
+
+
+def _validate_order(slots: list[dict], source: PlanSource) -> None:
+    validate_selection(source.report)
+    order = source.report["selected_strategies"]
+    subsequence = [s["strategy_id"] for s in slots]
+    if subsequence != [s for s in order if s in subsequence]:
+        raise blocked(
+            "ERR_PLAN_ORDER_INVALID", "Plan does not follow the decision order."
+        )
+    seen = {}
+    for slot in slots:
+        ids = slot["target_block_ids"]
+        if slot["depends_on_steps"] != sorted(
+            {seen[key] for key in ids if key in seen}
+        ):
+            raise blocked("ERR_PLAN_ORDER_INVALID", "Missing same-block dependency.")
+        seen.update(dict.fromkeys(ids, slot["step_order"]))
+
+
+def _validate_authority(archive: dict, source: PlanSource, wire: WirePlan) -> None:
+    blocks = {b["block_id"]: b for b in source.blocks}
+    slots = archive["slots"]
+    allowed = {f for s in slots for f in s["allowed_fact_ids"]}
+    if (
+        {str(f) for f in wire.authorized_fact_ids} != allowed
+        or not allowed <= source.fact_refs.keys()
+        or archive["fact_refs"] != {key: source.fact_refs[key] for key in allowed}
+    ):
+        raise blocked(
+            "ERR_PLAN_FACT_UNAVAILABLE", "Whitelist does not match the slot scope."
+        )
+    if set(wire.immutable_block_ids) != {
+        k for k, b in blocks.items() if b["access"] == "FROZEN"
+    }:
+        raise blocked("ERR_PLAN_SLOT_FORBIDDEN", "The freeze mask changed.")
+    candidates = {c["strategy_id"]: c for c in source.report["candidate_strategy_pool"]}
+    options = {row["strategy_id"]: row for row in source.report["solver_inputs"]}
+    claimed = {}
+    for step, slot in zip(wire.ordered_steps, slots, strict=True):
+        strategy = slot["strategy_id"]
+        recipe = RECIPES.get(strategy)
+        if recipe is None:
+            raise blocked(
+                "ERR_PLAN_SLOT_FORBIDDEN", "Unknown operation selection rule."
+            )
+        base = _slot(
+            source, strategy, candidates[strategy], options[strategy], step.step_order
+        )
+        if (
+            step.strategy_id != strategy
+            or step.target_block_ids != slot["target_block_ids"]
+            or not set(slot["target_block_ids"]) <= set(base["target_block_ids"])
+            or step.instruction
+            != recipe[2] + " 严格使用本步骤的目标、事实白名单与预算。"
+            or any(
+                slot[key] != value
+                for key, value in base.items()
+                if key not in {"budget", "target_block_ids"}
+            )
+        ):
+            raise blocked(
+                "ERR_PLAN_SLOT_FORBIDDEN",
+                "Slot exceeds its versioned operation recipe.",
+            )
+        for key in slot["target_block_ids"]:
+            region = blocks[key]
+            low, high = region["byte_start"], region["byte_end"]
+            if key not in claimed and any(
+                left < high and right > low for left, right in claimed.values()
+            ):
+                raise blocked(
+                    "ERR_PLAN_SLOT_FORBIDDEN", "Overlapping distinct target regions."
+                )
+            claimed[key] = (low, high)
+
+
+def _validate_budget(archive: dict, source: PlanSource, wire: WirePlan) -> None:
+    budget, reported = archive["budget"], archive["estimated_reservations"]
+    slots = archive["slots"]
+    used = {key: sum(slot["budget"][key] for slot in slots) for key in reported}
+    ceiling = source.report["budget_snapshot"]
+    options = {row["strategy_id"]: row for row in source.report["solver_inputs"]}
+    for slot in slots:
+        option = options[slot["strategy_id"]]
+        cap = slot["budget"]
+        if (
+            cap["edit_basis_points"] != option["edit"]
+            or cap["cost_cny_1e4"] != option["cost"]
+            or not 0
+            < cap["max_changed_chars"]
+            <= source.original_chars * option["edit"] // 10000
+            or cap["max_added_chars"] > min(option["added"], cap["max_changed_chars"])
+        ):
+            raise blocked(
+                "ERR_PLAN_BUDGET_EXCEEDED",
+                "Operation budget exceeds the bound reservation.",
+            )
+    if (
+        used != reported
+        or any(
+            type(v) is not int or not 0 <= v <= ceiling[k] for k, v in budget.items()
+        )
+        or wire.max_edit_ratio != budget["edit"] / 10000
+        or used["edit_basis_points"] > budget["edit"]
+        or used["max_changed_chars"] > source.original_chars * budget["edit"] // 10000
+        or used["max_added_chars"] > budget["added"]
+        or used["cost_cny_1e4"] > budget["cost"]
+        or len(slots) > budget["steps"]
+        or archive["publication_gate"] != "HOLD_PUBLISH"
+    ):
+        raise blocked(
+            "ERR_PLAN_BUDGET_EXCEEDED",
+            "Cumulative plan budget or delivery gate exceeded.",
+        )

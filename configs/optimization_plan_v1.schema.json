@@ -1,0 +1,142 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "ActionType": {
+      "enum": [
+        "NO_OP",
+        "REJECT_UNRECOVERABLE",
+        "REQUEST_MISSING_FACTS",
+        "HOLD_PUBLISH",
+        "AX_FIX_ONLY",
+        "MICRO_EDIT",
+        "ADJUST_ORG",
+        "INJECT_FACTS",
+        "FULL_RESTRUCTURE",
+        "RETARGET_TOPIC",
+        "CHANGE_FORMAT",
+        "SPLIT_ARTICLES",
+        "MERGE_AND_DERIVE"
+      ],
+      "title": "ActionType",
+      "type": "string"
+    },
+    "PlanStep": {
+      "additionalProperties": false,
+      "properties": {
+        "step_order": {
+          "exclusiveMinimum": 0,
+          "title": "Step Order",
+          "type": "integer"
+        },
+        "strategy_id": {
+          "pattern": "^STR_CORE_(000[1-9]|001[0-8])$",
+          "title": "Strategy Id",
+          "type": "string"
+        },
+        "target_block_ids": {
+          "items": {
+            "pattern": "^(B[0-9]+|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$",
+            "type": "string"
+          },
+          "title": "Target Block Ids",
+          "type": "array"
+        },
+        "instruction": {
+          "maxLength": 1000,
+          "minLength": 1,
+          "title": "Instruction",
+          "type": "string"
+        }
+      },
+      "required": [
+        "step_order",
+        "strategy_id",
+        "target_block_ids",
+        "instruction"
+      ],
+      "title": "PlanStep",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "tenant_id": {
+      "anyOf": [
+        {
+          "format": "uuid",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Tenant Id"
+    },
+    "trace_id": {
+      "format": "uuid",
+      "title": "Trace Id",
+      "type": "string"
+    },
+    "plan_id": {
+      "format": "uuid",
+      "title": "Plan Id",
+      "type": "string"
+    },
+    "snapshot_id": {
+      "format": "uuid",
+      "title": "Snapshot Id",
+      "type": "string"
+    },
+    "action_mode": {
+      "$ref": "#/$defs/ActionType"
+    },
+    "max_edit_ratio": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Max Edit Ratio",
+      "type": "number"
+    },
+    "immutable_block_ids": {
+      "items": {
+        "pattern": "^(B[0-9]+|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$",
+        "type": "string"
+      },
+      "title": "Immutable Block Ids",
+      "type": "array"
+    },
+    "authorized_fact_ids": {
+      "items": {
+        "format": "uuid",
+        "type": "string"
+      },
+      "title": "Authorized Fact Ids",
+      "type": "array"
+    },
+    "ordered_steps": {
+      "items": {
+        "$ref": "#/$defs/PlanStep"
+      },
+      "title": "Ordered Steps",
+      "type": "array"
+    }
+  },
+  "required": [
+    "schema_version",
+    "trace_id",
+    "plan_id",
+    "snapshot_id",
+    "action_mode",
+    "max_edit_ratio",
+    "immutable_block_ids",
+    "authorized_fact_ids",
+    "ordered_steps"
+  ],
+  "title": "WirePlan",
+  "type": "object"
+}
