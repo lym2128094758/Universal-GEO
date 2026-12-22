@@ -1,0 +1,15 @@
+{
+  "version": "scheme-zero-wp10-offline-v1",
+  "source": "phase10 Appendix J.1-J.3, offline engineering priors, not approved production weights",
+  "production_weights_approved": false,
+  "weights": {
+    "severity": 0.45, "evidence": 0.25, "eb": 0.30,
+    "uncertainty": 0.35, "uncertainty_protected": 0.70,
+    "edit_cost": 0.20, "edit_scope": 0.15, "fact_risk": 0.20, "failure": 0.40
+  },
+  "priors": {"evidence": 0.35, "platform_match": 0.5, "eb_mean": 0.25, "failure_rate": 0.25,
+             "beta_alpha": 2, "beta_beta": 6},
+  "budget": {"steps": 3, "edit": 2000, "protected_edit": 1000, "added": 700, "cost": 1000},
+  "interaction_weight": 0,
+  "timeout_seconds": 2.0
+}

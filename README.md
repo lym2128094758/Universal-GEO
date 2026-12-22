@@ -93,3 +93,7 @@ WP06 基础修订为 `0007_wp06_knowledge`，当前修订为 `0008_wp06b_governa
 ## WP09 策略目录
 
 升级至 `0012_wp09_registry` 后，通过租户认证访问 `GET /strategies` 和 `GET /strategies/{strategy_id}`。目录包含 18 条候选策略与 62 项操作定义。应用侧提供类型化 GEO-DSL、图检查、PIT 特征解释及复核门控。旧用法 `STR_01` 支持目录查询，返回规范 `STR_CORE_0001`。当前正式生产策略为 0。 [WP09 验收](docs/wp09_acceptance.md)
+
+## WP10 方案零决策引擎
+
+升级至 `0013_wp10_decisions` 后，租户可用 `POST /optimization-runs` 提交项目、文章版本和 WP08 诊断快照。请求需要 `Idempotency-Key`，返回可查询的 `run_id`。在 `GET /optimization-runs/{run_id}` 查询状态或决策结果。离线模式可生成决策交接，正式执行与发布未开放。 [WP10 验收](docs/wp10_acceptance.md)

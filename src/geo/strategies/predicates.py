@@ -192,6 +192,7 @@ class ConditionResult:
     feature_version: str | None
     scope_key: str | None
     value: object = None
+    expected: object = None
 
 
 def evaluate(
@@ -235,6 +236,7 @@ def evaluate(
             signal.feature_version,
             signal.scope_key,
             signal.value if result != Truth.UNKNOWN else None,
+            target,
         )
     )
     return result
