@@ -6,12 +6,12 @@
 知识与事实底座,WP05,原始数据与版本保存,WP03 WP04,src/geo/document_processing/retention.py,有条件,tests/integration/test_version_retention.py,原文摘要和孤儿对账
 知识与事实底座,WP06,知识库与资料导入,WP03 WP05,src/geo/application/material_facts.py,部分,tests/integration/test_fact_review.py,过期撤权和冲突重放
 受控生成与事实核验,WP07,统一大模型接口,WP02,src/geo/infrastructure/llm,部分,tests/unit/test_llm_adapter.py,预算拒绝和模型降级
-资料与需求输入,WP08,文章解析与特征提取,WP05,src/geo/application/article_diagnosis.py,部分,tests/integration/test_article_diagnosis.py,七个全缺特征分解
-专业决策与策略系统,WP09,GEO-DSL与初始策略库,WP02 WP03,src/geo/strategies,有条件,tests/integration/test_wp09_strategy_registry.py,32边方向条件回放
+资料与需求输入,WP08,文章解析与特征提取,WP05,src/geo/application/article_diagnosis.py,部分,tests/integration/test_geo_r2_corpus.py；test_wp11r1_diagnostics.py,七个全缺特征分解
+专业决策与策略系统,WP09,GEO-DSL与初始策略库,WP02 WP03,src/geo/strategies,有条件,tests/integration/test_wp09_strategy_registry.py,0019 隔离复核工单；跨资源暂停传播及正式调度待验
 专业决策与策略系统,WP10,方案零专业决策引擎,WP08 WP09 WP06,src/geo/decision/scheme_zero.py,有条件,tests/unit/test_wp10_solver.py,先验标签和不可行解释
 专业决策与策略系统,WP11,结构化优化计划,WP10,src/geo/decision/plan_builder.py,有条件,tests/integration/test_wp11_plan_boundaries.py,共享槽预检预览
-受控生成与事实核验,WP12,大模型受控内容生成,WP07 WP11,src/geo/application/generate_article.py,有条件,tests/integration/test_wp12_generation.py,双版本执行能力卡
-受控生成与事实核验,WP13,事实核验与版本差异,WP06 WP07 WP12,src/geo/application/verify_candidate.py,部分,tests/integration/test_wp13a_api.py,中文反例与盲测
+受控生成与事实核验,WP12,大模型受控内容生成,WP07 WP11,src/geo/application/generate_article.py,有条件,tests/integration/test_wp12_generation.py,预检与 OP_11A 影子；其它候选仍按操作验收
+受控生成与事实核验,WP13,事实核验与版本差异,WP06 WP07 WP12,src/geo/application/verify_candidate.py,部分,tests/integration/test_wp13a_api.py,确定性门保持；中文独立影子与合成矩阵，NLI NOT_RUN
 受控生成与事实核验,WP14,用户操作界面,WP04 WP11 WP12 WP13,设计 WP14,未验,待完整验收,审核Diff及过期失效
 实验评估与平台反馈,WP15,发布记录与效果反馈,WP05 WP13,基线 DDL,未验,待完整验收,发布台账同源归并与采集失败
 实验评估与平台反馈,WP16,实验登记及基础评测,WP15,基线 DDL,未验,待完整验收,整群分配和预注册

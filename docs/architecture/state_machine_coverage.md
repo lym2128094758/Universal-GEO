@@ -30,3 +30,5 @@
 - S13_DORMANT_ARCHIVE → S5_SIM_RAG_L2
 
 研究图只用于核对，执行以仓库守卫为准。
+
+0019 复核工单是与策略生命周期并行的运营记录，状态为 PENDING、RUNNING、DONE、FAILED。测试见 tests/integration/test_strategy_review_queue.py。生命周期仍以原迁移与证据守卫为准。常驻调度与生产版事件传播属于待完成项。
