@@ -284,3 +284,77 @@ def test_preflight_is_read_only_and_respects_isolated_project(wp04, actor):
     )
     assert blocked.status_code == 409, blocked.json()
     assert blocked.json()["code"] == "ERR_PREVIEW_NOT_ELIGIBLE"
+
+
+def test_shadow_heading_edits_isolated_markdown(wp04, actor):
+    from uuid import UUID
+
+    from test_article_diagnosis import _import
+
+    project = wp04.project()
+    headers = actor(project)
+    enabled(wp04, project)
+    with wp04.db.begin() as db:
+        brand = db.scalar(
+            text("""
+            INSERT INTO geo_core.brands(tenant_id,brand_name)
+            VALUES (:tenant,'虚构独立观测站') RETURNING brand_id
+        """),
+            {"tenant": wp04.tenants[0]},
+        )
+        db.execute(
+            text(
+                "UPDATE geo_core.content_portfolios SET brand_id=:brand WHERE portfolio_id=:project"
+            ),
+            {"brand": brand, "project": UUID(project["project_id"])},
+        )
+    body = (
+        "# 山地观测记录\n\n本页记录观测条件。\n\n#### 阴坡测量\n\n"
+        "观测点温度为12℃，雨天停测。记录中的判断只适用于本次现场。"
+    )
+    article = _import(wp04, project, "shadow-heading", body, "markdown")
+    scope = {
+        "project_id": project["project_id"],
+        "article_version_id": article["version_id"],
+    }
+    diagnosis = wp04.client.post(
+        f"/articles/{article['source_article_id']}/diagnose",
+        json=scope,
+        headers=wp04.headers("shadow-heading-diagnose"),
+    )
+    assert diagnosis.status_code == 200, diagnosis.json()
+    report = submit(
+        wp04,
+        "shadow-heading-run",
+        scope | {"feature_snapshot_id": diagnosis.json()["diagnosis_id"]},
+    )
+    assert "STR_CORE_0011" in report["selected_strategies"], [
+        (item["strategy_id"], item["rejection_reasons"])
+        for item in report["candidate_strategy_pool"]
+    ]
+    url = f"/optimization-runs/{report['decision_id']}/shadow-heading"
+    params = {"project_id": project["project_id"]}
+    response = wp04.client.get(
+        url, params=params, headers=headers("shadow-heading-read")
+    )
+    assert response.status_code == 200, response.json()
+    output = response.json()
+    assert output["candidate"] == body.replace("#### 阴坡测量", "## 阴坡测量")
+    assert not output["publication_eligible"]
+    preflight = wp04.client.get(
+        url.replace("shadow-heading", "edit-preflight"),
+        params=params | {"operation_id": "OP_11A", "mode": "SOURCE_PRESERVING"},
+        headers=headers("heading-preflight"),
+    )
+    assert preflight.status_code == 200, preflight.json()
+    assessment = preflight.json()
+    assert assessment["operation_executable"] and not assessment["executed"]
+    assert assessment["target_block_id"] == output["patch"]["block_id"]
+    assert (
+        wp04.client.get(url, params=params, headers=headers("shadow-replay")).json()
+        == output
+    )
+
+    wp04.client.app.state.wp12_isolated_projects = set()
+    denied = wp04.client.get(url, params=params, headers=headers("revoked-isolation"))
+    assert denied.status_code == 403

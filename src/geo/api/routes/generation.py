@@ -10,7 +10,7 @@ from sqlalchemy import text
 from geo.api.content_dependencies import Database, IdempotencyKey, Tenant
 from geo.api.routes.articles import Store
 from geo.api.routes.plans import ReviewToken, reviewer
-from geo.application.content_errors import forbidden
+from geo.application.content_errors import ContentError, forbidden
 from geo.application.edit_preflight import PreviewMode, assess, checked_source
 from geo.application.generate_article import generate
 from geo.application.plan_review import current_source, load_archive
@@ -151,8 +151,27 @@ def edit_preflight(
     report = plan_repo.scope(
         db, tenant=tenant, project=project_id, run=run_id, writing=False
     )
-    source, _, _ = checked_source(db, store, tenant, report)
-    return assess(source, mode=mode, operation_id=operation_id, block_id=block_id)
+    source, record, raw = checked_source(db, store, tenant, report)
+    assessment = assess(source, mode=mode, operation_id=operation_id, block_id=block_id)
+    if mode != "SOURCE_PRESERVING" or operation_id != "OP_11A":
+        return assessment
+    try:
+        shadow = _preview_bound_heading(source, record, raw)
+    except ContentError as exc:
+        return assessment | {"reasons": [exc.code]}
+    target = shadow["patch"]["block_id"]
+    if block_id is not None and str(block_id) != target:
+        return assessment | {
+            "target_located": False,
+            "reasons": ["ERR_GENERATION_TARGET_FORBIDDEN"],
+        }
+    return assessment | {
+        "target_located": True,
+        "target_block_id": target,
+        "operation_executable": True,
+        "execution_scope": "ISOLATED_SHADOW",
+        "reasons": [],
+    }
 
 
 @router.get("/optimization-runs/{run_id}/shadow-heading")
@@ -170,6 +189,11 @@ def shadow_heading(
         db, tenant=tenant, project=project_id, run=run_id, writing=False
     )
     source, record, raw = checked_source(db, store, tenant, report)
+    return _preview_bound_heading(source, record, raw)
+
+
+def _preview_bound_heading(source, record, raw):
+    report = source.report
     if (
         report["mode"] != "OFFLINE_SIMULATION"
         or report["action"] != "ADJUST_ORG"
@@ -181,4 +205,7 @@ def shadow_heading(
         )
     max_changes = source.original_chars * report["budget_snapshot"]["edit"] // 10000
     ir = parse_source(raw, record, {"blocks": source.blocks})
-    return preview_heading(raw, ir, source.blocks, max_changes)
+    return preview_heading(raw, ir, source.blocks, max_changes) | {
+        "mode": "SOURCE_PRESERVING",
+        "execution_scope": "ISOLATED_SHADOW",
+    }
