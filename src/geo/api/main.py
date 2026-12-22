@@ -17,6 +17,7 @@ from geo.api.routes import (
     plans,
     projects,
     strategies,
+    verification,
 )
 from geo.application.health import database_health
 from geo.infrastructure.db.session import create_db_engine, database_url
@@ -55,6 +56,7 @@ def create_app(probe: Callable[[], bool] = probe_database) -> FastAPI:
     app.include_router(decisions.router)
     app.include_router(plans.router)
     app.include_router(generation.router)
+    app.include_router(verification.router)
 
     @app.get("/system/health")
     def health(response: Response) -> dict[str, str]:

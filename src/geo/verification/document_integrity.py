@@ -1,0 +1,150 @@
+"""WP13 reconstructs the candidate and proves it fits the approved document topology."""
+
+from dataclasses import dataclass
+from hashlib import sha256
+from uuid import UUID
+
+from geo.application.content_errors import ContentError
+from geo.document_processing.ir import DocumentIR, parse_document
+from geo.generation.patch_engine import PatchBook, reproduce
+
+
+@dataclass(frozen=True)
+class Integrity:
+    candidate_ir: DocumentIR | None
+    codes: tuple[str, ...]
+    frozen_intact: bool
+
+
+def _shape(ir: DocumentIR, ignored: set[UUID]) -> tuple:
+    indexes = {
+        block.block_id: index
+        for index, block in enumerate(
+            item for item in ir.blocks if item.block_id not in ignored
+        )
+    }
+    return tuple(
+        (
+            block.block_type,
+            block.heading_level,
+            indexes.get(block.parent_block_id, -1 if block.parent_block_id else None),
+        )
+        for block in ir.blocks
+        if block.block_id not in ignored
+    )
+
+
+def _duplicates(ir: DocumentIR) -> bool:
+    return len({b.block_id for b in ir.blocks}) != len(ir.blocks)
+
+
+def verify_document(
+    raw: bytes,
+    candidate: bytes,
+    source_ir: DocumentIR,
+    archive: dict,
+    patches: list[dict],
+    run: UUID,
+    *,
+    candidate_ir: DocumentIR | None = None,
+) -> Integrity:
+    if _duplicates(source_ir):
+        return Integrity(None, ("WP13_SOURCE_DUPLICATE_BLOCK_ID",), False)
+    try:
+        parsed = parse_document(
+            candidate,
+            source_ir.input_format,
+            version_id=source_ir.article_version_id,
+            tenant_id=source_ir.tenant_id,
+            source_uri=source_ir.source_uri,
+            parser_version=source_ir.parser_version,
+        )
+    except (ValueError, RecursionError):
+        return Integrity(None, ("WP13_CANDIDATE_INVALID",), False)
+    if _duplicates(parsed) or (candidate_ir is not None and _duplicates(candidate_ir)):
+        return Integrity(None, ("WP13_CANDIDATE_DUPLICATE_BLOCK_ID",), False)
+    if candidate_ir is not None and candidate_ir != parsed:
+        return Integrity(None, ("WP13_CANDIDATE_BLOCK_GRAPH_MISMATCH",), False)
+    by_step = {s["step_order"]: s for s in archive["slots"]}
+    seen = set()
+    last = 0
+    for patch in patches:
+        order, target = patch.get("step_order"), patch.get("block_id")
+        slot = by_step.get(order)
+        identity = order, target
+        if (
+            slot is None
+            or identity in seen
+            or order < last
+            or target not in slot["target_block_ids"]
+            or patch.get("action") not in {"replace", "insert_after"}
+        ):
+            return Integrity(parsed, ("WP13_UNAUTHORIZED_PATCH",), False)
+        action = patch["action"]
+        after = patch["after"]
+        if action == "replace" and (
+            "\n" in after.rstrip("\r\n") or "\r" in after.rstrip("\r\n")
+        ):
+            return Integrity(parsed, ("WP13_UNAUTHORIZED_STRUCTURE",), False)
+        if action == "insert_after":
+            line = after.lstrip("\r\n")
+            if (
+                not line
+                or "\n" in line
+                or "\r" in line
+                or line.lstrip().startswith(("#", "|", ">", chr(96), "<"))
+            ):
+                return Integrity(parsed, ("WP13_UNAUTHORIZED_STRUCTURE",), False)
+        if (
+            patch.get("plan_id") != archive["plan"]["plan_id"]
+            or patch.get("source_version_id") != str(source_ir.article_version_id)
+            or not set(patch.get("cited_fact_ids", ())) <= set(slot["allowed_fact_ids"])
+        ):
+            return Integrity(parsed, ("WP13_PATCH_SCOPE_MISMATCH",), False)
+        seen.add(identity)
+        last = order
+    try:
+        book = PatchBook(raw, source_ir, archive, run)
+        expected = reproduce(book, patches)
+    except (ContentError, ValueError, TypeError, KeyError, AttributeError):
+        return Integrity(parsed, ("WP13_PATCH_REPLAY_REJECTED",), False)
+    if expected != candidate or sha256(candidate).hexdigest() != parsed.content_sha256:
+        return Integrity(parsed, ("WP13_UNAUTHORIZED_BYTES",), False)
+
+    # Locate genuine insertion blocks using authoritative byte positions, not
+    # shared text. Include the net byte delta of earlier and same-target edits.
+    state_delta = {
+        key: len(data)
+        - len(raw[book.blocks[key]["byte_start"] : book.blocks[key]["byte_end"]])
+        for key, data in book.states.items()
+    }
+    ignored = set()
+    for key, data in sorted(
+        book.appended.items(), key=lambda item: book.blocks[item[0]]["byte_end"]
+    ):
+        end = book.blocks[key]["byte_end"]
+        shift = sum(
+            delta
+            for other, delta in state_delta.items()
+            if book.blocks[other]["byte_end"] <= end
+        )
+        shift += sum(
+            len(value)
+            for other, value in book.appended.items()
+            if book.blocks[other]["byte_end"] < end
+        )
+        inserted = data.lstrip(b"\r\n")
+        start = end + shift + len(data) - len(inserted)
+        located = [
+            b
+            for b in parsed.blocks
+            if b.source_byte_start == start
+            and b.source_byte_end == start + len(inserted)
+            and b.block_type == "PARAGRAPH"
+        ]
+        if len(located) != 1:
+            return Integrity(parsed, ("WP13_INSERTED_BLOCK_UNRESOLVED",), True)
+        ignored.add(located[0].block_id)
+    if _shape(source_ir, set()) != _shape(parsed, ignored):
+        return Integrity(parsed, ("WP13_STRUCTURE_CHANGED",), True)
+    return Integrity(parsed, (), True)

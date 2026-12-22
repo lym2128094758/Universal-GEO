@@ -1,0 +1,243 @@
+"""Independently verify a retained candidate and persist terminal dispositions."""
+
+import json
+from uuid import UUID, uuid4
+
+from sqlalchemy import text
+
+from geo.application.content_errors import ContentError, forbidden
+from geo.application.generate_article import _evidence
+from geo.application.plan_review import current_source, load_archive
+from geo.generation.patch_engine import parse_source
+from geo.infrastructure.db.repos import generation_repo, plan_repo
+from geo.infrastructure.db.repos.retention_repo import raw_record, read_verified
+from geo.infrastructure.storage.object_store import StorageError
+from geo.verification import cascade_scan, rerank_cliff, vcr_check
+from geo.verification.document_integrity import verify_document
+from geo.verification.fact_gate import Finding, compare
+from geo.verification.verification_policy import disposition, group
+from geo.verification.verification_result import result
+
+
+def scope(db, tenant: UUID, project: UUID, version: UUID, *, writing: bool):
+    db.execute(
+        text("SELECT set_config('geo.wp11_project_id',:project,true)"),
+        {"project": str(project)},
+    )
+    receipt = generation_repo.candidate_receipt(db, version)
+    if receipt is None or receipt["project_id"] != str(project):
+        raise forbidden()
+    report = plan_repo.scope(
+        db,
+        tenant=tenant,
+        project=project,
+        run=UUID(receipt["decision_id"]),
+        writing=writing,
+    )
+    return report, receipt
+
+
+def history(db, version: UUID) -> list[dict]:
+    return list(
+        db.scalars(
+            text("""
+        SELECT audit_detail_jsonb FROM geo_core.verification_audits
+        WHERE wp13_candidate_id=:candidate ORDER BY audited_at,audit_id
+    """),
+            {"candidate": version},
+        )
+    )
+
+
+def _check(db, store, tenant, report, receipt, mode):
+    findings = []
+    conflicts = []
+    frozen = False
+    edit = shrink = None
+    try:
+        source, _ = current_source(db, store, tenant, report, review=True)
+        plan = plan_repo.revision(
+            db, UUID(report["decision_id"]), UUID(receipt["plan_id"])
+        )
+        if plan is None or plan["plan_sha256"] != receipt["plan_hash"]:
+            raise ContentError(409, "WP13_PLAN_MISMATCH", "Verification plan changed.")
+        archive = load_archive(plan, source)
+        before = raw_record(db, UUID(receipt["article_version_id"]))
+        after = raw_record(db, UUID(receipt["candidate_version_id"]))
+        if (
+            not before
+            or not after
+            or before.source_article_id != after.source_article_id
+        ):
+            raise ContentError(
+                409, "WP13_CANDIDATE_MISMATCH", "Missing retained lineage."
+            )
+        original, candidate = read_verified(store, before), read_verified(store, after)
+        db_parent = db.scalar(
+            text("""
+            SELECT parent_version_id FROM geo_core.article_versions WHERE version_id=:version
+              AND origin_type='system_generated' AND structured_meta->>'wp12_isolated'='true'
+        """),
+            {"version": after.article_version_id},
+        )
+        if db_parent != before.article_version_id or (
+            before.content_sha256 != receipt["source_sha256"]
+            or after.content_sha256 != receipt["generated_sha256"]
+        ):
+            raise ContentError(
+                409, "WP13_CANDIDATE_MISMATCH", "Candidate version or hash mismatch."
+            )
+        ir = parse_source(original, before, archive)
+        checked = verify_document(
+            original,
+            candidate,
+            ir,
+            archive,
+            receipt["patches"],
+            UUID(receipt["run_id"]),
+        )
+        frozen = checked.frozen_intact
+        findings.extend(Finding(code, "BLOCKED", "document") for code in checked.codes)
+        if not checked.codes:
+            authorized = _evidence(db, store, archive)
+            citations = set()
+            for patch in receipt["patches"]:
+                root = patch["block_id"]
+                cited = patch["cited_fact_ids"]
+                citations.update(cited)
+                changes = compare(
+                    patch["before"],
+                    patch["after"],
+                    root,
+                    approved=authorized,
+                    cited=cited,
+                )
+                # Known project alias edits are still reviewed independently if the
+                # fact verifier cannot establish equivalence.
+                findings.extend(changes)
+            if citations != set(receipt["result"]["cited_fact_ids"]):
+                findings.append(
+                    Finding("WP13_CITATION_LEDGER_MISMATCH", "BLOCKED", "citations")
+                )
+            conflicts = cascade_scan.scan(checked.candidate_ir)
+            for item in conflicts:
+                findings.append(
+                    Finding(
+                        item["code"],
+                        "BLOCKED",
+                        f"{item['subject']}:{item['attribute']}",
+                    )
+                )
+            edit = sum(
+                patch["amount"]["changed"] for patch in receipt["patches"]
+            ) / max(1, len(original.decode()))
+            shrink = max(
+                0, 1 - len(candidate.decode()) / max(1, len(original.decode()))
+            )
+    except ContentError as exc:
+        findings.append(Finding(exc.code, "BLOCKED", "authorization_or_source"))
+    except StorageError:
+        findings.append(
+            Finding(
+                "WP13_RETAINED_OBJECT_UNAVAILABLE", "INSUFFICIENT_EVIDENCE", "document"
+            )
+        )
+    status = disposition(findings, mode)
+    roots = group(findings)
+    fact_codes = {
+        "WP13_FACT_BINDING_CHANGED",
+        "WP13_PROTECTED_FACT_REMOVED",
+        "WP13_QUALIFICATION_CHANGED",
+        "WP13_UNAUTHORIZED_CITATION",
+        "WP13_CITATION_SPAN_MISMATCH",
+    }
+    return result(
+        UUID(receipt["run_id"]),
+        uuid4(),
+        mode,
+        deterministic_status=status,
+        frozen_blocks_intact=frozen,
+        edit_ratio=edit,
+        shrink_ratio=shrink,
+        violation_codes=sorted({item.code for item in findings}),
+        fact_conflict_count=len(
+            {item.root for item in findings if item.code in fact_codes}
+        ),
+        cascade_conflict_count=len(conflicts),
+    ) | {
+        "candidate_version_id": receipt["candidate_version_id"],
+        "decision_id": report["decision_id"],
+        "plan_id": receipt["plan_id"],
+        "root_causes": roots,
+        "cascade": conflicts,
+        "validators": {
+            "rerank": rerank_cliff.outcome(),
+            "vcr": vcr_check.outcome(),
+            "nli": {"status": "NOT_RUN"},
+        },
+    }
+
+
+def verify(db, store, tenant, report, receipt, key, mode, actor):
+    scope_params = {"version": UUID(receipt["candidate_version_id"]), "key": key}
+    previous = db.execute(
+        text("""
+        SELECT audit_detail_jsonb, wp13_mode FROM geo_core.verification_audits
+        WHERE wp13_candidate_id=:version AND wp13_request_key=:key
+    """),
+        scope_params,
+    ).one_or_none()
+    # Recheck current evidence even for an idempotent read. A revoked plan must
+    # not expose its earlier detailed response.
+    if previous:
+        if previous.wp13_mode != mode:
+            raise ContentError(
+                409, "ERR_IDEMPOTENCY_CONFLICT", "Verification key binds another mode."
+            )
+        current_source(db, store, tenant, report, review=True)
+        return previous.audit_detail_jsonb
+    with db.begin_nested():
+        data = _check(db, store, tenant, report, receipt, mode)
+    params = scope_params | {
+        "audit": UUID(data["verification_id"]),
+        "decision": UUID(report["decision_id"]),
+        "tenant": tenant,
+        "project": UUID(report["project_id"]),
+        "actor": actor,
+        "mode": mode,
+        "status": data["deterministic_status"],
+        "cascade": data["cascade_conflict_count"],
+        "payload": json.dumps(data, ensure_ascii=False, allow_nan=False),
+        "isolated_pass": data["deterministic_status"] == "PASS",
+    }
+    db.execute(
+        text("""
+        INSERT INTO geo_core.verification_audits(
+            audit_id,run_id,tenant_id,fact_gate_passed,cascade_conflicts_cnt,
+            human_reviewer_id,audit_detail_jsonb,wp13_candidate_id,wp13_project_id,wp13_request_key,wp13_mode
+        ) VALUES (:audit,:decision,:tenant,false,:cascade,:actor,CAST(:payload AS jsonb),
+                  :version,:project,:key,:mode)
+    """),
+        params,
+    )
+    if data["deterministic_status"] != "PASS":
+        db.execute(
+            text("""
+            INSERT INTO geo_core.failure_cases(tenant_id,run_id,failure_taxonomy,root_cause_jsonb)
+            VALUES (:tenant,:decision,:status,jsonb_build_object(
+                'verification_id', CAST(:audit AS text), 'candidate_version_id', CAST(:version AS text)))
+        """),
+            params,
+        )
+    plan_repo.audit(
+        db,
+        report,
+        actor,
+        "WP13_VERIFICATION",
+        UUID(receipt["plan_id"]),
+        {
+            "verification_id": data["verification_id"],
+            "outcome": data["deterministic_status"],
+        },
+    )
+    return data
