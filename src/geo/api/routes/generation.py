@@ -11,6 +11,7 @@ from geo.api.content_dependencies import Database, IdempotencyKey, Tenant
 from geo.api.routes.articles import Store
 from geo.api.routes.plans import ReviewToken, reviewer
 from geo.application.content_errors import forbidden
+from geo.application.edit_preflight import PreviewMode, assess, checked_source
 from geo.application.generate_article import generate
 from geo.application.plan_review import current_source, load_archive
 from geo.generation.diff import markdown_diff
@@ -130,3 +131,24 @@ def executor_inventory(db: Database) -> list[dict]:
         asdict(spec) | {"availability_status": spec.availability_status}
         for spec in inventory(rows)
     ]
+
+
+@router.get("/optimization-runs/{run_id}/edit-preflight")
+def edit_preflight(
+    run_id: UUID,
+    project_id: UUID,
+    operation_id: str,
+    mode: PreviewMode,
+    request: Request,
+    db: Database,
+    tenant: Tenant,
+    store: Store,
+    block_id: UUID | None = None,
+    token: ReviewToken = None,
+):
+    _permit(request, tenant, project_id, token, store)
+    report = plan_repo.scope(
+        db, tenant=tenant, project=project_id, run=run_id, writing=False
+    )
+    source, _, _ = checked_source(db, store, tenant, report)
+    return assess(source, mode=mode, operation_id=operation_id, block_id=block_id)
