@@ -246,3 +246,41 @@ def test_candidate_write_failure_does_not_advance_versions(wp04, actor, monkeypa
             )
             == 1
         )
+
+
+def test_preflight_is_read_only_and_respects_isolated_project(wp04, actor):
+    project, headers, report, plan = setup(wp04, actor)
+    op = plan["slots"][0]
+    path = f"/optimization-runs/{report['decision_id']}/edit-preflight"
+    params = {
+        "project_id": project["project_id"],
+        "operation_id": op["operation_id"],
+        "block_id": op["target_block_ids"][0],
+        "mode": "SOURCE_PRESERVING",
+    }
+    assert (
+        wp04.client.get(path, params=params, headers=headers("preflight")).status_code
+        == 403
+    )
+    enabled(wp04, project)
+    preview = wp04.client.get(path, params=params, headers=headers("preflight"))
+    assert preview.status_code == 200, preview.json()
+    data = preview.json()
+    assert (
+        data["candidate_recalled"]
+        and data["strategy_eligible"]
+        and data["target_located"]
+    )
+    assert not data["operation_executable"] and not data["executed"]
+    assert data["verification"] == "NOT_RUN"
+    assert (
+        wp04.client.get(path, params=params, headers=wp04.headers(tenant=1)).status_code
+        == 403
+    )
+    blocked = wp04.client.get(
+        path.replace("edit-preflight", "shadow-heading"),
+        params={"project_id": project["project_id"]},
+        headers=headers("preflight"),
+    )
+    assert blocked.status_code == 409, blocked.json()
+    assert blocked.json()["code"] == "ERR_PREVIEW_NOT_ELIGIBLE"
