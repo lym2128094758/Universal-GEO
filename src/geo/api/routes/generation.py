@@ -179,8 +179,6 @@ def shadow_heading(
             "ERR_PREVIEW_NOT_ELIGIBLE",
             "A selected, eligible heading operation is required.",
         )
-    max_changes = (
-        source.original_chars * report["budget_snapshot"]["edit_basis_points"] // 10000
-    )
+    max_changes = source.original_chars * report["budget_snapshot"]["edit"] // 10000
     ir = parse_source(raw, record, {"blocks": source.blocks})
     return preview_heading(raw, ir, source.blocks, max_changes)
