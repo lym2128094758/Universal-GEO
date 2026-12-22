@@ -25,6 +25,7 @@ from geo.decision.ranker_port import (
     policy_config,
     severity,
 )
+from geo.decision.semantic_diagnostics import inspect_targets
 from geo.decision.solver_cpsat import (
     Budget,
     Constraints,
@@ -37,12 +38,9 @@ from geo.document_processing.audience_layout import STRATEGY as AUDIENCE_STRATEG
 from geo.document_processing.audience_layout import structure_audience
 from geo.document_processing.ir import parse_document
 from geo.features.manifest import manifest
-from geo.generation.patch_engine import measure
 from geo.generation.semantic_templates import (
     LEGACY_POLICY,
     TEMPLATES,
-    overlap,
-    variants,
 )
 from geo.generation.semantic_templates import POLICY as SEMANTIC_POLICY
 from geo.infrastructure.db.repos.article_repo import get_version
@@ -579,7 +577,7 @@ def _semantic_option(
     }
     strategy = opt.strategy_id
     reasons = list(result["policy_reasons"])
-    matches = []
+    check = None
     if strategy not in TEMPLATES:
         reasons.append("R4A_TEMPLATE_UNAVAILABLE")
     elif (
@@ -599,25 +597,14 @@ def _semantic_option(
     elif request.semantic_query is None:
         reasons.append("R4A_QUERY_REQUIRED")
     else:
-        for key, body in paragraphs:
-            relevance = overlap(request.semantic_query, body)
-            if not relevance:
-                continue
-            forms = variants(strategy, body, policy)
-            amounts = [measure(body, form) for form in forms]
-            if not amounts:
-                continue
-            added = max(a.added for a in amounts)
-            changed = max(a.changed for a in amounts)
-            edit = (changed * 10000 + len(original) - 1) // len(original)
-            if edit <= opt.edit and added <= opt.added:
-                matches.append((relevance, key, changed, added, edit))
-        matches.sort(key=lambda m: -m[0])
-        if not matches or len(matches) > 1 and matches[0][0] == matches[1][0]:
+        check = inspect_targets(
+            opt, paragraphs, request.semantic_query, len(original), policy
+        )
+        if check.match is None:
             reasons.append("R4A_NO_UNIQUE_RELEVANT_TARGET_WITHIN_BUDGET")
-    eligible = not reasons and bool(matches)
+    eligible = not reasons and check is not None and check.match is not None
     relevance, block, changed, added, edit = (
-        matches[0] if eligible else (0, None, 0, 0, 0)
+        check.match if eligible else (0, None, 0, 0, 0)
     )
     # Versioned offline heuristic only. Query relevance, not the intent label, ranks targets.
     utility = _semantic_rank(relevance)
@@ -633,6 +620,10 @@ def _semantic_option(
         else None,
         semantic_relevance=relevance,
         semantic_changed_cap=changed,
+        semantic_diagnostics={
+            "counters": check.counts if check is not None else {},
+            "reasons": check.reasons if check is not None else tuple(reasons),
+        },
         score=result["score"]
         | {
             "raw_rank_score": utility,
@@ -824,9 +815,10 @@ def plan(
                 (
                     block["block_id"],
                     original_bytes[block["byte_start"] : block["byte_end"]].decode(),
+                    block["frozen"],
                 )
                 for block in blocks
-                if block["type"] == "PARAGRAPH" and not block["frozen"]
+                if block["type"] == "PARAGRAPH"
             ]
     layout_targets = {}
     if source_profile and not corrupt:

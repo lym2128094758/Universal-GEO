@@ -78,6 +78,14 @@ def test_infra_benchmark_baseline(wp04, actor):
                     "selected": decision["selected_strategies"],
                     "unselected": decision["unselected_strategies"],
                     "solver": decision["solver_status"],
+                    "candidates": [
+                        {
+                            "id": c["strategy_id"],
+                            "diagnostics": c.get("semantic_diagnostics"),
+                            "policy": c.get("policy_reasons", []),
+                        }
+                        for c in decision["candidate_strategy_pool"]
+                    ],
                     "slots": len(plan["slots"]),
                     "generation": "NOT_RUN",
                     "verification": "NOT_RUN",
