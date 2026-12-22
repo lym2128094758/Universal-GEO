@@ -53,6 +53,52 @@ IMPLEMENTED = {
         True,
     ),
 }
+IMPLEMENTED["OP_09A"] = ExecutorSpec(
+    "OP_09A",
+    "1.0.0",
+    "wp12-verified-brand-alias",
+    "1.0.0",
+    "DETERMINISTIC_PROGRAM",
+    ("replace",),
+    ("TITLE", "HEADING"),
+    ("versioned_document", "project_brand_and_source_alias"),
+    (),
+    False,
+    True,
+)
+for technical in ("OP_16A", "OP_16B", "OP_16C", "OP_16D"):
+    IMPLEMENTED[technical] = ExecutorSpec(
+        technical,
+        "1.0.0",
+        "wp12-ax-work-order",
+        "1.0.0",
+        "TECHNICAL_TICKET",
+        (),
+        (),
+        ("approved_ax_plan",),
+        (),
+        False,
+        True,
+    )
+for operation_id, block_types in (
+    ("OP_01A", ("PARAGRAPH",)),
+    ("OP_01C", ("PARAGRAPH",)),
+    ("OP_09C", ("TITLE", "HEADING")),
+    ("OP_10A", ("PARAGRAPH",)),
+):
+    IMPLEMENTED[operation_id] = ExecutorSpec(
+        operation_id,
+        "1.0.0",
+        "wp12-mock-slot",
+        "1.0.0",
+        "MOCK_INTERFACE_ONLY",
+        ("replace",),
+        block_types,
+        ("versioned_document", "app_owned_mock_fixture"),
+        (),
+        True,
+        True,
+    )
 
 
 def inventory(registry_rows: list[dict]) -> list[ExecutorSpec]:

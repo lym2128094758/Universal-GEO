@@ -18,7 +18,7 @@ def find_attempt(db: Connection, decision: UUID, plan: UUID, key: str):
             text("""
         SELECT plan_id,plan_hash,status,receipt,request_key FROM geo_core.wp12_generation_attempts
         WHERE decision_id=:decision AND (request_key=:key OR
-          (plan_id=:plan AND status IN ('SUCCEEDED','NO_OP')))
+          (plan_id=:plan AND status IN ('SUCCEEDED','NO_OP','TECHNICAL_TICKET')))
         ORDER BY (request_key=:key) DESC LIMIT 1
     """),
             {"decision": decision, "plan": plan, "key": key},

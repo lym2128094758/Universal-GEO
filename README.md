@@ -101,3 +101,7 @@ WP06 基础修订为 `0007_wp06_knowledge`，当前修订为 `0008_wp06b_governa
 ## WP11 结构化优化计划
 
 升至 0014 后，通过 POST /optimization-runs/{id}/plan 从已落盘的 WP10 决策归档 V1.0 OptimizationPlan。审阅员可用 POST /optimization-runs/{id}/approve-plan 批准、拒绝或收窄计划并创建新修订。离线计划及审阅与生产执行、发布资格分别记录。 [WP11 验收](docs/wp11_acceptance.md)
+
+## WP12 隔离预览
+
+WP12-A 和 WP12-B1 通过已审核计划生成局部 Patch 或技术工单。程序候选与原稿可逐项对照，候选保持待核验。预览需由服务端启用项目级隔离权限。 [WP12-A](docs/wp12a_acceptance.md) · [WP12-B1](docs/wp12b1_acceptance.md)

@@ -2,6 +2,7 @@
 
 import json
 import os
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import pytest
@@ -183,3 +184,65 @@ def test_no_op_approved_uses_no_model_and_stores_no_candidate(wp04, actor):
     assert (
         result["generated_sha256"] == result["source_sha256"] and not result["is_mock"]
     )
+
+
+def test_concurrent_execution_and_human_branch_remains_current(wp04, actor):
+    project, headers, report, plan = setup(wp04, actor)
+    enabled(wp04, project)
+    assert review(wp04, report, plan, headers("approve")).status_code == 200
+    with ThreadPoolExecutor(2) as pool:
+        calls = [
+            pool.submit(post, wp04, report, plan, headers(f"parallel-{i}"))
+            for i in range(2)
+        ]
+        replies = [call.result() for call in calls]
+    assert all(r.status_code == 200 for r in replies)
+    assert len({r.json()["candidate_version_id"] for r in replies}) == 1
+    original = report["article_version_id"]
+    new = wp04.client.post(
+        "/articles/import",
+        json=wp04.import_data(
+            project,
+            article_id=report["source_article_id"],
+            parent_version_id=original,
+            content=LONG + "\n\n人工修订。",
+        ),
+        headers=wp04.headers("human-revision"),
+    )
+    assert new.status_code == 201, new.json()
+    assert new.json()["article"]["parent_version_id"] == original
+    assert new.json()["article"]["version_num"] == 2
+    response = post(wp04, report, plan, headers("after-human"))
+    assert (
+        response.status_code == 409
+        and response.json()["code"] == "ERR_PLAN_VERSION_STALE"
+    )
+
+
+def test_candidate_write_failure_does_not_advance_versions(wp04, actor, monkeypatch):
+    from geo.infrastructure.storage.local_store import LocalStore
+    from geo.infrastructure.storage.object_store import StorageError
+
+    project, headers, report, plan = setup(wp04, actor)
+    enabled(wp04, project)
+    assert review(wp04, report, plan, headers("approve")).status_code == 200
+
+    def fail_write(*args):
+        raise StorageError("fictional candidate object failure")
+
+    monkeypatch.setattr(LocalStore, "put_bytes", fail_write)
+    failed = post(wp04, report, plan, headers("storage-failure"))
+    assert (
+        failed.status_code == 409
+        and failed.json()["code"] == "ERR_GENERATION_PERSISTENCE"
+    )
+    with wp04.db.connect() as db:
+        assert db.scalar(text("SELECT count(*) FROM geo_core.article_versions")) == 1
+        assert (
+            db.scalar(
+                text(
+                    "SELECT count(*) FROM geo_core.wp12_generation_attempts WHERE status='FAILED'"
+                )
+            )
+            == 1
+        )

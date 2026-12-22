@@ -10,6 +10,7 @@ from geo.application.plan_review import current_source, load_archive
 from geo.generation.executor import execute
 from geo.generation.labeling import metadata
 from geo.generation.patch_engine import PatchBook, fail, parse_source
+from geo.generation.programs import brand_binding
 from geo.infrastructure.db.repos import generation_repo, plan_repo
 from geo.infrastructure.db.repos.article_repo import get_version
 from geo.infrastructure.db.repos.retention_repo import raw_record, read_verified
@@ -135,11 +136,21 @@ def generate(
             raw = read_verified(store, original)
             ir = parse_source(raw, original, archive)
             book = PatchBook(raw, ir, archive, run_id)
+            brand_alias = (
+                brand_binding(db, report, raw.decode())
+                if any(slot["operation_id"] == "OP_09A" for slot in archive["slots"])
+                else None
+            )
             output, receipt = execute(
-                book, _evidence(db, store, archive), provider_factory
+                book,
+                _evidence(db, store, archive),
+                provider_factory,
+                brand_alias=brand_alias,
             )
             result |= receipt | {
-                "status": "NO_OP" if output == raw else "SUCCEEDED",
+                "status": "TECHNICAL_TICKET"
+                if "work_order" in receipt
+                else ("NO_OP" if output == raw else "SUCCEEDED"),
                 "labeling": metadata(receipt["is_mock"]),
             }
             if result["status"] == "SUCCEEDED":

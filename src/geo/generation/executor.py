@@ -18,6 +18,7 @@ from geo.generation.generation_models import (
     LLMControlledEditResponse,
 )
 from geo.generation.patch_engine import PatchBook, check_budget, fail, sha
+from geo.generation.programs import expand_brand, technical_ticket
 from geo.generation.prompts import PROMPT_VERSION, make_request
 from geo.infrastructure.llm.adapter import Model, ModelError
 from geo.infrastructure.llm.mock import MockLLMProviderAdapter
@@ -81,7 +82,7 @@ def _built_in_mock(
 
 
 def execute(
-    book: PatchBook, facts: dict[str, str], provider_factory=None
+    book: PatchBook, facts: dict[str, str], provider_factory=None, *, brand_alias=None
 ) -> tuple[bytes, dict]:
     start = perf_counter()
     archive = book.archive
@@ -89,6 +90,12 @@ def execute(
     if archive["disposition"] == "PRESERVE_ORIGINAL":
         output = book.finish()
         return output, _receipt(book, output, models, calls, checks, start)
+    if archive["disposition"] == "TECHNICAL_TICKET":
+        output = book.finish()
+        order = technical_ticket(archive)
+        return output, _receipt(book, output, models, calls, checks, start) | {
+            "work_order": order
+        }
     if (
         archive["disposition"] != "BOUNDED_SLOTS"
         or archive["unbound"]
@@ -113,6 +120,27 @@ def execute(
             raise fail(
                 "ERR_GENERATION_CONTEXT_LIMIT",
                 "The bound source block exceeds the local context cap.",
+            )
+        if spec.executor_type == "DETERMINISTIC_PROGRAM":
+            for key, before in local.items():
+                edit, alias = expand_brand(key, before, brand_alias)
+                checks.append(
+                    verify_change(before, edit.new_text, key, {}, [], known_alias=alias)
+                )
+                book.stage(
+                    edit,
+                    slot,
+                    spec.executor_id,
+                    spec.executor_version,
+                    [],
+                    sha(before.encode()),
+                )
+            check_budget(archive, book.patches)
+            continue
+        if spec.executor_type == "MOCK_INTERFACE_ONLY" and provider_factory is None:
+            raise fail(
+                "ERR_GENERATION_OPERATION_UNAVAILABLE",
+                "This mock interface requires an app-owned fixture.",
             )
         evidence = {key: facts[key] for key in slot["allowed_fact_ids"]}
         request = make_request(archive, slot, local, evidence)
@@ -203,7 +231,11 @@ def _receipt(
         schema_version="1.0",
         run_id=book.run,
         plan_id=book.archive["plan"]["plan_id"],
-        provider_name="mock" if models else "none",
+        provider_name="mock"
+        if models
+        else "deterministic_program"
+        if book.patches
+        else "none",
         model_snapshot_id=(",".join(unique_models) if models else "NOT_CALLED"),
         prompt_version=PROMPT_VERSION if models else "NOT_CALLED",
         edits=[
@@ -225,6 +257,15 @@ def _receipt(
         "budget": check_budget(book.archive, book.patches),
         "freeze": {"verified": True, "range_count": len(book.freezes)},
         "calls": calls,
+        "execution_class": (
+            "ISOLATED_MOCK"
+            if models
+            else "DETERMINISTIC_PROGRAM"
+            if book.patches
+            else "TECHNICAL_TICKET"
+            if book.archive["disposition"] == "TECHNICAL_TICKET"
+            else "BYTE_IDENTITY"
+        ),
         "is_mock": bool(models),
         "generation_mode": "ISOLATED_PREVIEW",
         "verification_status": "PENDING_WP13",
