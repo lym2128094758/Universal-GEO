@@ -147,3 +147,88 @@ def power_simulation(
         "n_per_arm": n_per_arm,
         "simulation_model": "INDEPENDENT_BERNOULLI_UNIT_PERCENTILE_BOOTSTRAP",
     }
+
+
+def paired_randomization(
+    pairs: Mapping[UUID, tuple[float, float]],
+    *,
+    seed: int,
+    draws: int = 1999,
+) -> dict:
+    """Two-sided sharp-null sign randomization for independent randomized pairs."""
+    from itertools import product
+
+    if len(pairs) < 2 or draws < 1:
+        raise ValueError("Incomplete randomized pair sample.")
+    differences = [pairs[key][1] - pairs[key][0] for key in sorted(pairs)]
+    statistic = abs(sum(differences))
+    exact = len(differences) <= 16
+    rng = Random(seed)
+    assignments = (
+        product((-1, 1), repeat=len(differences))
+        if exact
+        else (rng.choices((-1, 1), k=len(differences)) for _ in range(draws))
+    )
+    hits = sum(
+        abs(sum(x * sign for x, sign in zip(differences, signs, strict=True)))
+        >= statistic - 1e-12
+        for signs in assignments
+    )
+    n = 2 ** len(differences) if exact else draws
+    return {
+        "p_two_sided": hits / n if exact else (hits + 1) / (n + 1),
+        "exact": exact,
+        "assignments": n,
+        "independent_pairs": len(differences),
+        "seed": seed,
+    }
+
+
+def paired_bernoulli_power(
+    *, control: float, treatment: float, pairs: int, trials: int, seed: int
+) -> dict:
+    """Exact paired binary randomization test under independent Bernoulli sampling."""
+    from math import comb, sqrt
+
+    if not (0 <= control <= 1 and 0 <= treatment <= 1 and pairs >= 2 and trials > 0):
+        raise ValueError("Invalid simulation design.")
+    rng = Random(seed)
+    rejected = 0
+    for _ in range(trials):
+        plus = minus = 0
+        for _ in range(pairs):
+            delta = int(rng.random() < treatment) - int(rng.random() < control)
+            plus += delta == 1
+            minus += delta == -1
+        discordant = plus + minus
+        p = min(
+            1.0,
+            2
+            * sum(comb(discordant, k) for k in range(min(plus, minus) + 1))
+            / 2**discordant,
+        )
+        rejected += p <= 0.05
+    probability = rejected / trials
+    return {
+        "input_control_probability": control,
+        "input_treatment_probability": treatment,
+        "rejection_rate": probability,
+        "mc_standard_error": sqrt(probability * (1 - probability) / trials),
+        "trials": trials,
+        "paired_units": pairs,
+        "seed": seed,
+        "alpha": 0.05,
+        "assumption": "Independent Bernoulli outcomes within and across simulated randomized pairs",
+        "test": "Exact two-sided discordant-pair randomization",
+    }
+
+
+def legacy_threshold_probability(threshold: float) -> float:
+    """CDF of 0.75U + 0.25V, for independent uniform U and V."""
+    if not 0 <= threshold <= 1:
+        raise ValueError("Threshold must be in [0,1].")
+    if threshold < 0.25:
+        return threshold**2 / 0.375
+    if threshold <= 0.75:
+        return (threshold - 0.125) / 0.75
+    return 1 - (1 - threshold) ** 2 / 0.375

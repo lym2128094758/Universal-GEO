@@ -81,6 +81,13 @@ class Arm(Strict):
     parameters: dict[str, float | str | bool] = Field(default_factory=dict)
 
 
+class UnitBinding(Strict):
+    family: UUID
+    stratum: str = ""
+    pair: UUID | None = None
+    side: Literal[0, 1] | None = None
+
+
 class Design(Strict):
     version: Text
     name: Text
@@ -95,6 +102,7 @@ class Design(Strict):
     arms: tuple[Arm, ...] = Field(min_length=1, max_length=12)
     article_families: tuple[UUID, ...] = Field(min_length=1)
     query_families: tuple[UUID, ...] = Field(min_length=1)
+    unit_bindings: tuple[UnitBinding, ...] | None = None
     platforms: tuple[Platform, ...] = Field(min_length=1)
     starts_at: AwareDatetime
     ends_at: AwareDatetime
@@ -126,13 +134,36 @@ class Design(Strict):
             or len({a.weight for a in self.arms}) != 1
         ):
             raise ValueError("Factorial cells require equal 2x2 allocation.")
+        if self.unit_bindings is not None:
+            if len(self.unit_bindings) != len(self.article_families) or {
+                item.family for item in self.unit_bindings
+            } != set(self.article_families):
+                raise ValueError(
+                    "Unit bindings must describe each preregistered family once."
+                )
+            cells: dict[UUID, set[int]] = {}
+            for item in self.unit_bindings:
+                if self.allocation == "paired":
+                    if item.pair is None or item.side is None:
+                        raise ValueError("Paired units require fixed pair sides.")
+                    seen = cells.setdefault(item.pair, set())
+                    if item.side in seen:
+                        raise ValueError("Duplicate pair side.")
+                    seen.add(item.side)
+                elif item.pair is not None or item.side is not None:
+                    raise ValueError("Unpaired design cannot preregister pairs.")
+                if bool(item.stratum) != (self.allocation == "stratified"):
+                    raise ValueError("Stratum must match the allocation method.")
+            if any(sides != {0, 1} for sides in cells.values()):
+                raise ValueError("Pairs must be complete.")
         return self
 
 
 def prereg_hash(design: Design) -> str:
-    raw = json.dumps(
-        design.model_dump(mode="json"), sort_keys=True, separators=(",", ":")
-    )
+    layout = design.model_dump(mode="json")
+    if design.unit_bindings is None:
+        layout.pop("unit_bindings")
+    raw = json.dumps(layout, sort_keys=True, separators=(",", ":"))
     return hashlib.sha256(raw.encode()).hexdigest()
 
 
@@ -145,6 +176,10 @@ def allocate(
 ) -> tuple[str, float | None]:
     if family not in design.article_families:
         raise ValueError("Family was not preregistered.")
+    if design.unit_bindings is not None:
+        unit = next(item for item in design.unit_bindings if item.family == family)
+        if (unit.stratum, unit.pair, unit.side) != (stratum, pair, side):
+            raise ValueError("Allocation metadata differs from preregistration.")
     if design.allocation == "fixed":
         return design.arms[0].arm_id, None
     if design.allocation == "paired":
