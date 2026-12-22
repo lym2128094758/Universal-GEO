@@ -18,6 +18,7 @@ from geo.generation.diff import markdown_diff
 from geo.generation.executor_registry import inventory
 from geo.generation.generation_models import GenerateRequest
 from geo.generation.patch_engine import PatchBook, fail, parse_source, reproduce
+from geo.generation.source_preserving import preview_heading
 from geo.infrastructure.db.repos import generation_repo, plan_repo
 from geo.infrastructure.db.repos.retention_repo import raw_record, read_verified
 from geo.infrastructure.storage.object_store import ObjectStore
@@ -152,3 +153,34 @@ def edit_preflight(
     )
     source, _, _ = checked_source(db, store, tenant, report)
     return assess(source, mode=mode, operation_id=operation_id, block_id=block_id)
+
+
+@router.get("/optimization-runs/{run_id}/shadow-heading")
+def shadow_heading(
+    run_id: UUID,
+    project_id: UUID,
+    request: Request,
+    db: Database,
+    tenant: Tenant,
+    store: Store,
+    token: ReviewToken = None,
+):
+    _permit(request, tenant, project_id, token, store)
+    report = plan_repo.scope(
+        db, tenant=tenant, project=project_id, run=run_id, writing=False
+    )
+    source, record, raw = checked_source(db, store, tenant, report)
+    if (
+        report["mode"] != "OFFLINE_SIMULATION"
+        or report["action"] != "ADJUST_ORG"
+        or "OP_11A" not in source.operations
+    ):
+        raise fail(
+            "ERR_PREVIEW_NOT_ELIGIBLE",
+            "A selected, eligible heading operation is required.",
+        )
+    max_changes = (
+        source.original_chars * report["budget_snapshot"]["edit_basis_points"] // 10000
+    )
+    ir = parse_source(raw, record, {"parser_version": report["parser_version"]})
+    return preview_heading(raw, ir, source.blocks, max_changes)
