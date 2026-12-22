@@ -5,6 +5,7 @@ import json
 import re
 from collections.abc import AsyncIterator
 from time import monotonic
+from typing import Literal
 from uuid import UUID
 
 import httpx
@@ -97,6 +98,7 @@ class OpenAICompatible:
         base_url: str,
         api_key: str,
         *,
+        thinking: Literal["enabled", "disabled"] | None = None,
         client: httpx.Client | None = None,
         async_client: httpx.AsyncClient | None = None,
     ) -> None:
@@ -110,6 +112,13 @@ class OpenAICompatible:
             or not api_key
         ):
             raise ValueError("Configure a trusted HTTPS endpoint and credential.")
+        if thinking is not None and (
+            model.provider != "deepseek" or url.host != "api.deepseek.com"
+        ):
+            raise ValueError(
+                "The thinking option requires the official DeepSeek provider."
+            )
+        self.thinking = thinking
         self.model = model
         self.url = base_url.rstrip("/") + "/chat/completions"
         self.headers = {"Authorization": f"Bearer {api_key}"}
@@ -123,6 +132,10 @@ class OpenAICompatible:
             "temperature": request.temperature,
             "max_tokens": request.max_tokens,
         }
+        if self.thinking is not None:
+            body["thinking"] = {"type": self.thinking}
+            if self.thinking == "enabled":
+                body.pop("temperature", None)
         if schema and self.model.capabilities.json_mode == "schema":
             body["response_format"] = {
                 "type": "json_schema",

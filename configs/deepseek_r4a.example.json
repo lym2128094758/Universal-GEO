@@ -1,0 +1,28 @@
+{
+  "models": {
+    "deepseek_candidate": {
+      "model": {
+        "provider": "deepseek",
+        "name": "REPLACE_WITH_APPROVED_MODEL",
+        "config_version": "REPLACE_WITH_APPROVED_ROUTE_VERSION",
+        "catalogue_id": "REPLACE_WITH_APPROVED_PRICE_CATALOGUE_ID",
+        "external": true,
+        "is_mock": false,
+        "capabilities": {
+          "json_mode": "object",
+          "snapshot": "alias_only",
+          "streaming": false,
+          "max_context": 8192,
+          "max_output": 1024,
+          "rpm": 1,
+          "tpm": 12000,
+          "concurrency": 1
+        }
+      },
+      "endpoint": "https://api.deepseek.com",
+      "key_env": "GEO_DEEPSEEK_API_KEY",
+      "thinking": "disabled"
+    }
+  },
+  "routes": {"generation": ["deepseek_candidate"]}
+}

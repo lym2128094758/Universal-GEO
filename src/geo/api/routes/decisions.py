@@ -35,10 +35,15 @@ def create_decision(
         from geo.api.routes.generation import _permit
 
         _permit(request, tenant_id, payload.project_id, token, object_store(tenant_id))
-        if payload.optimization_mode != "SOURCE_PRESERVING":
+        if payload.optimization_mode == "KNOWLEDGE_ENHANCED":
             raise ContentError(
                 409, "ERR_OPTIMIZATION_PROFILE_UNAVAILABLE", "Profile is reserved."
             )
+        if payload.optimization_mode == "SOURCE_SEMANTIC" and (
+            (tenant_id, payload.project_id)
+            not in getattr(request.app.state, "wp12_semantic_mock_projects", ())
+        ):
+            raise forbidden()
         if payload.simulation_context is not None:
             raise ContentError(
                 409,

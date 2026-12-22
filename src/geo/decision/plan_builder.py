@@ -27,6 +27,10 @@ from geo.document_processing.audience_layout import POLICY as AUDIENCE_POLICY
 from geo.document_processing.audience_layout import STRATEGY as AUDIENCE_STRATEGY
 from geo.document_processing.audience_layout import structure_audience
 from geo.document_processing.ir import DocumentIR, parse_document
+from geo.generation.semantic_templates import POLICY as SEMANTIC_POLICY
+from geo.generation.semantic_templates import TEMPLATES as SEMANTIC_TEMPLATES
+from geo.generation.semantic_templates import VERSION as SEMANTIC_VERSION
+from geo.generation.semantic_templates import variants
 from geo.infrastructure.db.repos.article_repo import get_article, get_version
 from geo.infrastructure.db.repos.decision_repo import experiment_grant, load_snapshot
 from geo.infrastructure.db.repos.retention_repo import raw_record, read_verified
@@ -448,6 +452,35 @@ def bind_source(
                 "A unique, approved audience span is required.",
             )
         eligible[0]["access"] = "EDITABLE"
+    if (
+        report.get("operation_profile") == SEMANTIC_POLICY
+        and report["selected_strategies"]
+    ):
+        _, disputed, expired = _fact_context(db, project, at, original)
+        if disputed or expired:
+            raise blocked("ERR_PLAN_FACT_UNAVAILABLE", "Current source facts are held.")
+        if ir.input_format != "markdown" or ir.parser_version != "wp08-ir-3":
+            raise blocked("ERR_PLAN_SNAPSHOT_CHANGED", "The source parser changed.")
+        by_id = {row["block_id"]: row for row in mapped}
+        for item in report["candidate_strategy_pool"]:
+            strategy = item["strategy_id"]
+            if strategy not in report["selected_strategies"]:
+                continue
+            targets = item["target_block_ids"]
+            row = by_id.get(targets[0]) if len(targets) == 1 else None
+            if (
+                row is None
+                or row["access"] == "FROZEN"
+                or row["block_type"] != "PARAGRAPH"
+                or row["byte_start"] is None
+                or not variants(
+                    strategy, raw[row["byte_start"] : row["byte_end"]].decode()
+                )
+            ):
+                raise blocked(
+                    "ERR_PLAN_SLOT_FORBIDDEN", "The semantic evidence span changed."
+                )
+            row["access"] = "EDITABLE"
     return PlanSource(
         report,
         mapped,
@@ -539,6 +572,46 @@ def _slot(
             "budget": {
                 "edit_basis_points": option["edit"],
                 "max_changed_chars": option["added"],
+                "max_added_chars": option["added"],
+                "cost_cny_1e4": option["cost"],
+            },
+        }
+    if source.report.get("operation_profile") == SEMANTIC_POLICY:
+        template = SEMANTIC_TEMPLATES[strategy]
+        targets = [
+            b["block_id"]
+            for b in source.blocks
+            if b["access"] == "EDITABLE"
+            and b["block_id"] in candidate["target_block_ids"]
+        ]
+        if len(targets) != 1 or candidate["semantic_changed_cap"] <= 0:
+            raise blocked(
+                "ERR_PLAN_SLOT_FORBIDDEN", "Semantic evidence is unavailable."
+            )
+        return {
+            "step_order": order,
+            "strategy_id": strategy,
+            "strategy_version": candidate["strategy_version"],
+            "operation_id": template.operation_id,
+            "operation_version": SEMANTIC_VERSION,
+            "operation_state": "DEFINITION_ONLY",
+            "kind": "replace",
+            "target_block_ids": targets,
+            "allowed_fact_ids": [],
+            "protected_entities": [],
+            "forbidden_changes": [
+                "FROZEN_BYTES",
+                "OUTSIDE_TARGET",
+                "UNSUPPORTED_SEMANTICS",
+            ],
+            "parameter_values": {"profile": SEMANTIC_POLICY},
+            "preconditions": ["versioned_source_span", "isolation_mock_approval"],
+            "verification_requirements": ["CLOSED_SOURCE_VARIANT", "SOURCE_SPAN_MAP"],
+            "expected_output_type": "BLOCK_PATCH_PROPOSAL",
+            "blocked_reasons": [],
+            "budget": {
+                "edit_basis_points": option["edit"],
+                "max_changed_chars": candidate["semantic_changed_cap"],
                 "max_added_chars": option["added"],
                 "cost_cny_1e4": option["cost"],
             },
@@ -650,6 +723,8 @@ def build(source: PlanSource, plan_id: UUID, at: datetime) -> dict:
             if strategy not in RECIPES and not (
                 strategy == AUDIENCE_STRATEGY
                 and report.get("operation_profile") == AUDIENCE_POLICY
+                or strategy in SEMANTIC_TEMPLATES
+                and report.get("operation_profile") == SEMANTIC_POLICY
             ):
                 unbound.append(
                     {"strategy_id": strategy, "reason": "NO_APPROVED_SELECTION_RULE"}
@@ -673,8 +748,11 @@ def build(source: PlanSource, plan_id: UUID, at: datetime) -> dict:
     archive = {
         "metadata_version": RULESET,
         **(
-            {"operation_profile": AUDIENCE_POLICY, "parser_version": "wp08-ir-3"}
-            if report.get("operation_profile") == AUDIENCE_POLICY
+            {
+                "operation_profile": report["operation_profile"],
+                "parser_version": "wp08-ir-3",
+            }
+            if report.get("operation_profile") in {AUDIENCE_POLICY, SEMANTIC_POLICY}
             else {}
         ),
         "plan": {
@@ -775,6 +853,8 @@ def _instruction(strategy: str, archive: dict) -> str:
         and strategy == AUDIENCE_STRATEGY
     ):
         return AUDIENCE_INSTRUCTION
+    if archive.get("operation_profile") == SEMANTIC_POLICY:
+        return SEMANTIC_TEMPLATES[strategy].instruction
     return RECIPES[strategy][2]
 
 
@@ -858,7 +938,7 @@ def _validate_references(archive: dict, source: PlanSource, wire: WirePlan) -> N
         or archive["metadata_version"] != RULESET
         or archive.get("operation_profile") != report.get("operation_profile")
         or (
-            archive.get("operation_profile") == AUDIENCE_POLICY
+            archive.get("operation_profile") in {AUDIENCE_POLICY, SEMANTIC_POLICY}
             and archive.get("parser_version") != "wp08-ir-3"
         )
         or archive["blocks"] != source.blocks
@@ -914,6 +994,8 @@ def _validate_authority(archive: dict, source: PlanSource, wire: WirePlan) -> No
         if recipe is None and not (
             strategy == AUDIENCE_STRATEGY
             and archive.get("operation_profile") == AUDIENCE_POLICY
+            or strategy in SEMANTIC_TEMPLATES
+            and archive.get("operation_profile") == SEMANTIC_POLICY
         ):
             raise blocked(
                 "ERR_PLAN_SLOT_FORBIDDEN", "Unknown operation selection rule."

@@ -61,10 +61,19 @@ def readiness(args) -> dict:
         )
     info["route_configured"] = True
     info["credential_present"] = bool(os.getenv(entry.key_env))
+    placeholders = any(
+        v.startswith("REPLACE_WITH_")
+        for v in (model.name, model.config_version, model.catalogue_id)
+    )
+    info["placeholder_values"] = placeholders
+    info["thinking"] = entry.thinking
+    info["json_mode"] = model.capabilities.json_mode
     info["model"] = model.name
     info["snapshot_policy"] = model.capabilities.snapshot
     if not args.envelope or not args.tenant:
         return info
+    if placeholders:
+        raise ValueError("Replace example IDs with approved values.")
     request = LLMRequest.model_validate_json(args.envelope.read_bytes())
     if (
         request.task_type != "generation"

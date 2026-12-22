@@ -7,6 +7,7 @@ from dataclasses import asdict
 from datetime import datetime
 from decimal import Decimal
 from hashlib import sha256
+from itertools import combinations
 from uuid import UUID, uuid4
 
 from sqlalchemy import text
@@ -36,6 +37,9 @@ from geo.document_processing.audience_layout import STRATEGY as AUDIENCE_STRATEG
 from geo.document_processing.audience_layout import structure_audience
 from geo.document_processing.ir import parse_document
 from geo.features.manifest import manifest
+from geo.generation.patch_engine import measure
+from geo.generation.semantic_templates import POLICY as SEMANTIC_POLICY
+from geo.generation.semantic_templates import TEMPLATES, overlap, variants
 from geo.infrastructure.db.repos.article_repo import get_version
 from geo.infrastructure.db.repos.decision_repo import (
     experiment_grant,
@@ -550,6 +554,82 @@ def _relations(
     ), unknown
 
 
+def _semantic_option(result, opt, paragraphs, original, request, profile, tombstones):
+    # The previously frozen predicates and requests remain visible in the record.
+    result["frozen_profile_result"] = {
+        key: result[key]
+        for key in (
+            "required",
+            "excluded",
+            "planning_eligible",
+            "missing_fact_types",
+            "rejection_reasons",
+        )
+    }
+    strategy = opt.strategy_id
+    reasons = list(result["policy_reasons"])
+    matches = []
+    if strategy not in TEMPLATES:
+        reasons.append("R4A_TEMPLATE_UNAVAILABLE")
+    elif (
+        result["lifecycle"] != "S2_CANDIDATE_DSL"
+        or result["strategy_version"] != "1.0.0"
+        or strategy in tombstones
+        or any(
+            profile.get(field) is True
+            for field in ("protected_genre", "protected_lead", "high_traffic")
+        )
+    ):
+        reasons.append("R4A_ASSET_OR_LIFECYCLE_PROTECTED")
+    elif strategy == "STR_CORE_0002" and profile.get("has_structured_summary") is True:
+        reasons.append("R4A_EXISTING_SUMMARY")
+    elif request.semantic_query is None:
+        reasons.append("R4A_QUERY_REQUIRED")
+    else:
+        for key, body in paragraphs:
+            relevance = overlap(request.semantic_query, body)
+            if not relevance:
+                continue
+            forms = variants(strategy, body)
+            amounts = [measure(body, form) for form in forms]
+            if not amounts:
+                continue
+            added = max(a.added for a in amounts)
+            changed = max(a.changed for a in amounts)
+            edit = (changed * 10000 + len(original) - 1) // len(original)
+            if edit <= opt.edit and added <= opt.added:
+                matches.append((relevance, key, changed, added, edit))
+        matches.sort(key=lambda m: -m[0])
+        if not matches or len(matches) > 1 and matches[0][0] == matches[1][0]:
+            reasons.append("R4A_NO_UNIQUE_RELEVANT_TARGET_WITHIN_BUDGET")
+    eligible = not reasons and bool(matches)
+    relevance, block, changed, added, edit = (
+        matches[0] if eligible else (0, None, 0, 0, 0)
+    )
+    # Versioned offline heuristic only. Query relevance, not the intent label, ranks targets.
+    utility = min(relevance, 20) / 20 if eligible else None
+    result.update(
+        candidate_eligible=eligible,
+        planning_eligible=eligible,
+        rejection_reasons=reasons,
+        missing_fact_types=[],
+        authorized_fact_ids=[],
+        target_block_ids=[block] if block else [],
+        semantic_template=TEMPLATES[strategy].operation_id
+        if strategy in TEMPLATES
+        else None,
+        semantic_relevance=relevance,
+        semantic_changed_cap=changed,
+        score=result["score"]
+        | {
+            "raw_rank_score": utility,
+            "offline_profile": SEMANTIC_POLICY,
+            "lexical_relevance": relevance,
+        },
+    )
+    return Option(strategy, utility, opt.rank, edit, added, opt.cost, eligible)
+
+
 def plan(
     db: Connection,
     store: ObjectStore,
@@ -716,6 +796,22 @@ def plan(
     )
     original_bytes = original.encode()
     source_profile = request.optimization_mode == "SOURCE_PRESERVING"
+    semantic_profile = request.optimization_mode == "SOURCE_SEMANTIC"
+    semantic_paragraphs = []
+    if semantic_profile and not corrupt:
+        structure = diagnosis["document_structure"]
+        if (
+            structure["parser_version"] == "wp08-ir-3"
+            and structure["input_format"] == "markdown"
+        ):
+            semantic_paragraphs = [
+                (
+                    block["block_id"],
+                    original_bytes[block["byte_start"] : block["byte_end"]].decode(),
+                )
+                for block in blocks
+                if block["type"] == "PARAGRAPH" and not block["frozen"]
+            ]
     layout_targets = {}
     if source_profile and not corrupt:
         ir_snapshot = diagnosis["document_structure"]
@@ -818,6 +914,10 @@ def plan(
                     "R3_PROFILE_OPERATION_UNAVAILABLE",
                 ]
             result["planning_eligible"] = eligible
+        if semantic_profile and opt is not None:
+            opt = _semantic_option(
+                result, opt, semantic_paragraphs, original, request, profile, tombstones
+            )
         reports.append(result)
         if opt is not None:
             options.append(opt)
@@ -874,6 +974,17 @@ def plan(
     )
     signals["ctx.same_target_block"] = overlap_signal(reports)
     constraint, unknown = _relations(graph, signals, tuple(options))
+    if semantic_profile:
+        by_target = defaultdict(list)
+        for item in reports:
+            if item["planning_eligible"]:
+                by_target[item["target_block_ids"][0]].append(item["strategy_id"])
+        exclusions = set(constraint.excludes)
+        for keys in by_target.values():
+            exclusions.update(combinations(sorted(keys), 2))
+        constraint = Constraints(
+            **(asdict(constraint) | {"excludes": tuple(sorted(exclusions))})
+        )
     if unknown:
         options = [
             Option(**(asdict(option) | {"eligible": False}))
@@ -887,6 +998,7 @@ def plan(
                 item["rejection_reasons"].append("RELATION_CONTEXT_UNKNOWN")
     task_facts_missing = (
         not source_profile
+        and not semantic_profile
         and bool(missing)
         and not any(option.eligible for option in options)
     )
@@ -1023,6 +1135,16 @@ def plan(
         },
         "mode": request.mode,
         **({"operation_profile": AUDIENCE_POLICY} if source_profile else {}),
+        **(
+            {
+                "operation_profile": SEMANTIC_POLICY,
+                "semantic_query_sha256": sha256(
+                    (request.semantic_query or "").encode()
+                ).hexdigest(),
+            }
+            if semantic_profile
+            else {}
+        ),
         "simulation_context": request.simulation_context.model_dump(exclude_none=True)
         if request.simulation_context
         else None,

@@ -4,6 +4,11 @@ from dataclasses import dataclass
 
 from geo.document_processing.audience_layout import OPERATION, OPERATION_VERSION, POLICY
 from geo.generation.patch_engine import fail
+from geo.generation.semantic_templates import (
+    BY_OPERATION,
+    VERSION,
+)
+from geo.generation.semantic_templates import POLICY as SEMANTIC_POLICY
 
 
 @dataclass(frozen=True)
@@ -159,7 +164,33 @@ def resolve(slot: dict) -> ExecutorSpec:
             False,
             True,
         )
-    spec = IMPLEMENTED.get(slot["operation_id"])
+    code = slot["operation_id"]
+    if (
+        code in BY_OPERATION
+        and slot["parameter_values"].get("profile") == SEMANTIC_POLICY
+    ):
+        if (
+            slot["operation_version"] != VERSION
+            or slot["strategy_id"] != BY_OPERATION[code]
+            or slot["allowed_fact_ids"]
+        ):
+            raise fail(
+                "ERR_GENERATION_OPERATION_UNAVAILABLE", "Invalid semantic template."
+            )
+        return ExecutorSpec(
+            code,
+            VERSION,
+            SEMANTIC_POLICY,
+            VERSION,
+            "SEMANTIC_MOCK_ONLY",
+            ("replace",),
+            ("PARAGRAPH",),
+            ("versioned_source_span",),
+            (),
+            True,
+            True,
+        )
+    spec = IMPLEMENTED.get(code)
     if (
         spec is None
         or spec.operation_version != slot["operation_version"]

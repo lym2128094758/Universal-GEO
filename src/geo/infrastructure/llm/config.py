@@ -2,6 +2,7 @@
 
 import os
 from pathlib import Path
+from typing import Literal
 
 from pydantic import Field
 
@@ -14,6 +15,7 @@ from geo.infrastructure.llm.router import Binding, Router
 class ProviderConfig(Contract):
     model: Model
     endpoint: str | None = None
+    thinking: Literal["enabled", "disabled"] | None = None
     key_env: str | None = Field(default=None, pattern=r"^[A-Z][A-Z0-9_]{0,79}$")
 
 
@@ -33,7 +35,10 @@ def reload_routes(router: Router, path: Path) -> None:
             if not model.catalogue_id:
                 raise ValueError("External model requires a price catalogue entry.")
             adapter = OpenAICompatible(
-                model, entry.endpoint, os.environ.get(entry.key_env, "")
+                model,
+                entry.endpoint,
+                os.environ.get(entry.key_env, ""),
+                thinking=entry.thinking,
             )
         else:
             raise ValueError("Unknown generation provider type.")

@@ -26,8 +26,10 @@ from geo.generation.generation_models import (
 from geo.generation.patch_engine import PatchBook, check_budget, fail, sha
 from geo.generation.programs import append_evidence, expand_brand, technical_ticket
 from geo.generation.prompts import PROMPT_VERSION, make_request
+from geo.generation.semantic_templates import POLICY as SEMANTIC_POLICY
+from geo.generation.semantic_templates import evidence_spans
 from geo.infrastructure.llm.adapter import Model, ModelError
-from geo.infrastructure.llm.authorization import Authorization
+from geo.infrastructure.llm.authorization import Authorization, request_fingerprint
 from geo.infrastructure.llm.budget import BudgetLedger
 from geo.infrastructure.llm.mock import MockLLMProviderAdapter
 from geo.infrastructure.llm.router import Binding, ModelGateway, RetryPolicy, Router
@@ -55,6 +57,12 @@ def _mock_response(
                     "attempt": attempt + 1,
                     "status": "VALIDATED_SCHEMA",
                     "fixture_usage": response.usage.model_dump(),
+                    "request_sha256": request_fingerprint(
+                        request, provider.model, RESPONSE_SCHEMA
+                    ),
+                    "response_sha256": sha(response.text.encode()),
+                    "model_config_version": response.model_config_version,
+                    "model_snapshot_id": response.model_snapshot_id,
                 }
             )
             return proposal, response.model_snapshot_id, attempts
@@ -195,7 +203,19 @@ def execute(
                 )
             check_budget(archive, book.patches)
             continue
-        if spec.executor_type == "MOCK_INTERFACE_ONLY" and provider_factory is None:
+        semantic_mock = spec.executor_type == "SEMANTIC_MOCK_ONLY"
+        if semantic_mock and (
+            gateway_engine is None
+            or archive.get("operation_profile") != SEMANTIC_POLICY
+        ):
+            raise fail(
+                "ERR_GENERATION_OPERATION_UNAVAILABLE",
+                "Semantic Mock requires WP07 dispatch.",
+            )
+        if (
+            spec.executor_type in {"MOCK_INTERFACE_ONLY", "SEMANTIC_MOCK_ONLY"}
+            and provider_factory is None
+        ):
             raise fail(
                 "ERR_GENERATION_OPERATION_UNAVAILABLE",
                 "This mock interface requires an app-owned fixture.",
@@ -206,7 +226,11 @@ def execute(
             if provider_factory
             else _built_in_mock(archive, slot, local)
         )
-        if type(provider) is not MockLLMProviderAdapter:
+        if (
+            type(provider) is not MockLLMProviderAdapter
+            or not provider.model.is_mock
+            or provider.model.external
+        ):
             raise fail(
                 "ERR_GENERATION_PROVIDER_FORBIDDEN",
                 "Only the exact isolated mock adapter is admitted.",
@@ -263,6 +287,12 @@ def execute(
                 {
                     "status": "WP07_GATEWAY_COMPLETED",
                     "fixture_usage": response.usage.model_dump(),
+                    "request_sha256": request_fingerprint(
+                        request, provider.model, RESPONSE_SCHEMA
+                    ),
+                    "response_sha256": sha(response.text.encode()),
+                    "model_config_version": response.model_config_version,
+                    "model_snapshot_id": response.model_snapshot_id,
                 }
             ]
         models.append(model)
@@ -306,15 +336,31 @@ def execute(
                     "ERR_GENERATION_ACTION_FORBIDDEN",
                     "An edit cannot change document block syntax.",
                 )
-            checks.append(
-                verify_change(
-                    before if edit.action == "replace" else "",
-                    edit.new_text,
-                    key,
-                    evidence,
-                    cited,
+            if semantic_mock:
+                spans = evidence_spans(slot["strategy_id"], before, edit.new_text)
+                if cited or not spans or not proposal.self_check_frozen_intact:
+                    raise fail(
+                        "ERR_GENERATION_SEMANTIC_PROOF",
+                        "Output has no admissible source proof.",
+                    )
+                checks.append(
+                    {
+                        "status": "CLOSED_SOURCE_VARIANT_PASS",
+                        "block_id": key,
+                        "evidence_spans": spans,
+                        "semantic_entailment": "NOT_RUN",
+                    }
                 )
-            )
+            else:
+                checks.append(
+                    verify_change(
+                        before if edit.action == "replace" else "",
+                        edit.new_text,
+                        key,
+                        evidence,
+                        cited,
+                    )
+                )
             book.stage(
                 edit,
                 slot,
@@ -337,6 +383,8 @@ def _receipt(
     start: float,
 ) -> dict:
     unique_models = list(dict.fromkeys(models))
+    prompt_versions = list(dict.fromkeys(call["prompt_version"] for call in calls))
+    semantic = book.archive.get("operation_profile") == SEMANTIC_POLICY
     contract = FrozenGenerationResult(
         schema_version="1.0",
         run_id=book.run,
@@ -347,7 +395,13 @@ def _receipt(
         if book.patches
         else "none",
         model_snapshot_id=(",".join(unique_models) if models else "NOT_CALLED"),
-        prompt_version=PROMPT_VERSION if models else "NOT_CALLED",
+        prompt_version=(
+            ",".join(prompt_versions)
+            if semantic and models
+            else PROMPT_VERSION
+            if models
+            else "NOT_CALLED"
+        ),
         edits=[
             {"block_id": p.block_id, "action": p.action, "new_text": p.after}
             for p in book.patches

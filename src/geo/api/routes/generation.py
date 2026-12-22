@@ -20,6 +20,7 @@ from geo.generation.diff import markdown_diff
 from geo.generation.executor_registry import inventory
 from geo.generation.generation_models import GenerateRequest
 from geo.generation.patch_engine import PatchBook, fail, parse_source, reproduce
+from geo.generation.semantic_templates import POLICY as SEMANTIC_POLICY
 from geo.generation.source_preserving import preview_heading
 from geo.infrastructure.db.repos import generation_repo, plan_repo
 from geo.infrastructure.db.repos.retention_repo import raw_record, read_verified
@@ -54,6 +55,11 @@ def generate_preview(
     report = plan_repo.scope(
         db, tenant=tenant, project=payload.project_id, run=run_id, writing=True
     )
+    if report.get("operation_profile") == SEMANTIC_POLICY and (
+        tenant,
+        payload.project_id,
+    ) not in getattr(request.app.state, "wp12_semantic_mock_projects", ()):
+        raise forbidden()
     provider_factory = getattr(request.app.state, "wp12_mock_provider_factory", None)
     result = generate(db, store, tenant, report, payload, key, actor, provider_factory)
     if result["status"] == "FAILED":

@@ -140,3 +140,37 @@ def test_unapproved_provider_has_zero_transport_calls():
         with pytest.raises(ModelError, match="FORBIDDEN"):
             gateway.generate(uuid4(), request())
     assert not calls
+
+
+def test_deepseek_json_object_and_explicit_thinking_use_mock_transport():
+    import json
+
+    captured = []
+
+    def handle(req):
+        captured.append(json.loads(req.content))
+        return httpx.Response(
+            200,
+            json={"choices": [{"message": {"content": "{}"}, "finish_reason": "stop"}]},
+        )
+
+    model = Model(
+        provider="deepseek",
+        name="fixture-alias",
+        config_version="fixture",
+        capabilities=Capabilities(json_mode="object"),
+    )
+    with httpx.Client(transport=httpx.MockTransport(handle)) as client:
+        OpenAICompatible(
+            model,
+            "https://api.deepseek.com",
+            "fixture",
+            thinking="disabled",
+            client=client,
+        ).generate(request(), {"type": "object"}, 1)
+        with pytest.raises(ValueError, match="official DeepSeek"):
+            OpenAICompatible(
+                model, "https://example.invalid", "fixture", thinking="disabled"
+            )
+    assert captured[0]["response_format"] == {"type": "json_object"}
+    assert captured[0]["thinking"] == {"type": "disabled"}
