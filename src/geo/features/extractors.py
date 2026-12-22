@@ -429,7 +429,14 @@ def tables(ctx: Context) -> Evaluation:
     cells = [b for b in ctx.ir.blocks if b.block_type == "TABLE_CELL"]
     if not cells:
         return approx(
-            0, ({"tables": sum(b.block_type == "TABLE" for b in ctx.ir.blocks)},)
+            0,
+            (
+                {
+                    "tables": sum(b.block_type == "TABLE" for b in ctx.ir.blocks),
+                    "data_cells": 0,
+                    "numeric_cells": 0,
+                },
+            ),
         )
     if any(
         b.attributes.get(key) not in {None, "1"}
@@ -448,12 +455,14 @@ def tables(ctx: Context) -> Evaluation:
     groups = {}
     for row in (b for b in ctx.ir.blocks if b.block_type == "TABLE_ROW"):
         groups.setdefault(row.parent_block_id, []).append(row_sizes[row.block_id])
+    numeric_cells = sum(bool(QUANTITY.search(b.normalized_text)) for b in data)
     return approx(
-        sum(bool(QUANTITY.search(b.normalized_text)) for b in data) / len(data),
+        numeric_cells / len(data),
         (
             {
                 "header_cells": len(cells) - len(data),
                 "data_cells": len(data),
+                "numeric_cells": numeric_cells,
                 "ragged_tables": sum(
                     len(set(widths)) > 1 for widths in groups.values()
                 ),

@@ -747,7 +747,8 @@ def plan(
             for kind in item["missing_fact_types"]
         }
     )
-    stages.append({"step": 9, "status": "COMPLETE", "missing_fact_types": missing})
+    fact_stage = {"step": 9, "status": "COMPLETE", "missing_fact_types": missing}
+    stages.append(fact_stage)
     stages.append(
         {
             "step": 10,
@@ -795,13 +796,26 @@ def plan(
             if item["strategy_id"] in unknown:
                 item["planning_eligible"] = False
                 item["rejection_reasons"].append("RELATION_CONTEXT_UNKNOWN")
+    task_facts_missing = bool(missing) and not any(
+        option.eligible for option in options
+    )
+    fact_stage.update(
+        {
+            "candidate_fact_requests": {
+                item["strategy_id"]: item["missing_fact_types"]
+                for item in reports
+                if item["candidate_eligible"] and item["missing_fact_types"]
+            },
+            "blocks_task_for_missing_facts": task_facts_missing,
+        }
+    )
     hard = preflight(
         corrupt=corrupt,
         disputed=disputed,
         all_facts_expired=expired,
         ax=ax,
         freeze_ratio=freeze_ratio,
-        facts_missing=bool(missing) and not any(option.eligible for option in options),
+        facts_missing=task_facts_missing,
         profile=profile,
     )
     if not hard and request.mode == "CONTROLLED_EXPERIMENT" and grant is None:
