@@ -559,6 +559,10 @@ def _relations(
     ), unknown
 
 
+def _semantic_rank(relevance: int) -> float | None:
+    return min(relevance, 20) / 20 if relevance else None
+
+
 def _semantic_option(
     result, opt, paragraphs, original, request, profile, tombstones, policy
 ):
@@ -616,7 +620,7 @@ def _semantic_option(
         matches[0] if eligible else (0, None, 0, 0, 0)
     )
     # Versioned offline heuristic only. Query relevance, not the intent label, ranks targets.
-    utility = min(relevance, 20) / 20 if eligible else None
+    utility = _semantic_rank(relevance)
     result.update(
         candidate_eligible=eligible,
         planning_eligible=eligible,
@@ -1267,7 +1271,13 @@ def authorize_replay(db: Connection, tenant: UUID, report: dict) -> None:
 def replay(report: dict) -> dict:
     ranker = ColdStartRanker(report["policy_snapshot"])
     scores_match = all(
-        ranker.score(ScoreInputs(**score["historical_observations"]))["raw_rank_score"]
+        (
+            _semantic_rank(score["lexical_relevance"])
+            if "offline_profile" in score
+            else ranker.score(ScoreInputs(**score["historical_observations"]))[
+                "raw_rank_score"
+            ]
+        )
         == score["raw_rank_score"]
         for score in report["score_breakdown"].values()
     )

@@ -3,14 +3,15 @@
 from uuid import UUID, uuid4
 
 from fastapi import APIRouter, BackgroundTasks, Request
-from fastapi.responses import JSONResponse
-from pydantic import RootModel
+from fastapi.responses import JSONResponse, Response
+from pydantic import AwareDatetime, RootModel
 from sqlalchemy import text
 
 from geo.api.content_dependencies import Database, IdempotencyKey, Tenant
 from geo.api.routes.articles import object_store
-from geo.api.routes.plans import ReviewToken
+from geo.api.routes.plans import ReviewToken, reviewer
 from geo.application.content_errors import ContentError, forbidden
+from geo.application.decision_export import export_decision
 from geo.application.decision_worker import work_on_decision
 from geo.decision.models import DecisionRequest
 from geo.decision.scheme_zero import authorize_replay, replay
@@ -154,3 +155,25 @@ def decision_replay(
     run_id: UUID, db: Database, tenant_id: Tenant, request_key: IdempotencyKey
 ) -> dict:
     return replay(_completed(run_id, db, tenant_id))
+
+
+@router.get("/{run_id}/learning-record")
+def learning_record(
+    run_id: UUID,
+    project_id: UUID,
+    cutoff: AwareDatetime,
+    request: Request,
+    db: Database,
+    tenant_id: Tenant,
+    token: ReviewToken = None,
+) -> Response:
+    if (tenant_id, project_id) not in getattr(
+        request.app.state, "geo_learning_export_projects", ()
+    ):
+        raise forbidden()
+    reviewer(tenant_id, project_id, token)
+    return Response(
+        export_decision(db, tenant_id, project_id, run_id, cutoff),
+        media_type="application/x-ndjson",
+        headers={"Cache-Control": "no-store"},
+    )
