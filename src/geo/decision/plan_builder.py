@@ -140,6 +140,7 @@ def block_map(ir: DocumentIR, wp10_blocks: list[dict]) -> list[dict]:
             if (
                 key in parents_of_freezes
                 or ir.input_format == "html"
+                or ir.parser_version == "wp08-ir-3"
                 or block.block_type not in ACTIVE_BLOCK_TYPES
                 or start is None
             )

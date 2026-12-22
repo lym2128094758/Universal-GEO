@@ -8,8 +8,16 @@ from typing import ClassVar
 from unicodedata import normalize
 from uuid import UUID, uuid5
 
+from geo.document_processing.paste_structure import classify
+
 LEGACY_PARSER_VERSION = "wp08-ir-1"
 PARSER_VERSION = "wp08-ir-2"
+PASTE_PARSER_VERSION = "wp08-ir-3"
+SUPPORTED_PARSER_VERSIONS = (
+    LEGACY_PARSER_VERSION,
+    PARSER_VERSION,
+    PASTE_PARSER_VERSION,
+)
 HEAD = re.compile(r"^ {0,3}(#{1,6})[ \t]+(.+?)[ \t]*#*\s*$")
 FENCE = re.compile(r"^ {0,3}(`{3,}|~{3,})")
 LIST = re.compile(r"^\s*(?:[-*+]|\d+[.)])\s+")
@@ -152,6 +160,9 @@ def _text_blocks(builder: _Builder, *, markdown: bool) -> None:
     matches = list(re.finditer(r"[^\r\n]*(?:\r\n|\r|\n|$)", builder.source))
     lines = [item for item in matches if item.end() > item.start()]
     i = 0
+    paste = builder.parser_version == PASTE_PARSER_VERSION
+    rendered = [m.group().rstrip("\r\n") for m in lines] if paste else []
+    first_content = next((i for i, line in enumerate(rendered) if line.strip()), -1)
     while i < len(lines):
         line = lines[i].group().rstrip("\r\n")
         if not line.strip():
@@ -164,7 +175,11 @@ def _text_blocks(builder: _Builder, *, markdown: bool) -> None:
         if head:
             level = len(head[1])
             builder.add(
-                "FAQ" if FAQ.search(head[2]) else "TITLE" if level == 1 else "HEADING",
+                "FAQ"
+                if not paste and FAQ.search(head[2])
+                else "TITLE"
+                if level == 1
+                else "HEADING",
                 head[2],
                 start,
                 end,
@@ -204,11 +219,11 @@ def _text_blocks(builder: _Builder, *, markdown: bool) -> None:
                 current = lines[index].group()
                 spans = (
                     _cell_spans(current)
-                    if builder.parser_version == PARSER_VERSION
+                    if builder.parser_version != LEGACY_PARSER_VERSION
                     else None
                 )
                 safe = spans is not None and len(spans) == expected
-                if not safe and builder.parser_version == PARSER_VERSION:
+                if not safe and builder.parser_version != LEGACY_PARSER_VERSION:
                     builder.warnings.append("MARKDOWN_CELL_POSITION_UNKNOWN")
                 cells = (
                     [current[a:b].strip().replace(r"\|", "|") for a, b in spans]
@@ -257,7 +272,26 @@ def _text_blocks(builder: _Builder, *, markdown: bool) -> None:
         elif markdown and re.match(r"^\[[^]]+\]:\s*\S", line):
             builder.add("REFERENCE", line, start, end)
         else:
-            builder.add("PARAGRAPH", line, start, end)
+            hint = (
+                classify(
+                    rendered,
+                    i,
+                    first_content=first_content,
+                    main_seen=bool(builder.headings),
+                    markdown=markdown,
+                )
+                if paste
+                else None
+            )
+            if hint is None:
+                builder.add("PARAGRAPH", line, start, end)
+            else:
+                attrs = {"structure_role": hint.role}
+                if hint.url:
+                    attrs["src"] = hint.url
+                builder.add(
+                    hint.kind, hint.visible, start, end, level=hint.level, attrs=attrs
+                )
         i += 1
 
 
@@ -405,7 +439,7 @@ def parse_document(
     parser_version: str = PARSER_VERSION,
 ) -> DocumentIR:
     source = raw.decode("utf-8")
-    if parser_version not in {LEGACY_PARSER_VERSION, PARSER_VERSION}:
+    if parser_version not in SUPPORTED_PARSER_VERSIONS:
         raise ValueError("Unsupported parser version.")
     builder = _Builder(source, version_id, parser_version)
     if input_format == "html":

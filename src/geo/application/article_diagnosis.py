@@ -39,6 +39,7 @@ class LockInput(Input):
 
 
 class DiagnosisConfig(Input):
+    parser_version: Literal["wp08-ir-1", "wp08-ir-2", "wp08-ir-3"] = "wp08-ir-2"
     freezes: tuple[LockInput, ...] = Field(default=(), max_length=100)
 
 
@@ -170,6 +171,7 @@ def diagnose(
         version_id=payload.article_version_id,
         tenant_id=version.tenant_id,
         source_uri=record.raw_object_uri,
+        parser_version=payload.diagnosis_config.parser_version,
     )
     targets = {}
     for lock in payload.diagnosis_config.freezes:
@@ -220,7 +222,14 @@ def diagnose(
         for ref in feature_values[key]["references"]
         if isinstance(ref, dict) and "claim_id" in ref
     ]
+    from geo.document_processing.source_understanding import understand
+
     return {
+        **(
+            {"source_understanding": understand(raw, ir)}
+            if ir.parser_version == "wp08-ir-3"
+            else {}
+        ),
         "diagnosis_id": uuid4(),
         "trace_id": uuid4(),
         "article_version_id": payload.article_version_id,
