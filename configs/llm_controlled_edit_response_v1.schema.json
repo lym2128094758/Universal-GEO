@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "EditProposal": {
+      "additionalProperties": false,
+      "properties": {
+        "block_id": {
+          "format": "uuid",
+          "title": "Block Id",
+          "type": "string"
+        },
+        "action": {
+          "enum": [
+            "replace",
+            "insert_after"
+          ],
+          "title": "Action",
+          "type": "string"
+        },
+        "new_text": {
+          "maxLength": 8192,
+          "minLength": 1,
+          "title": "New Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "block_id",
+        "action",
+        "new_text"
+      ],
+      "title": "EditProposal",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "plan_id": {
+      "format": "uuid",
+      "title": "Plan Id",
+      "type": "string"
+    },
+    "edits": {
+      "items": {
+        "$ref": "#/$defs/EditProposal"
+      },
+      "maxItems": 18,
+      "minItems": 1,
+      "title": "Edits",
+      "type": "array"
+    },
+    "cited_fact_ids": {
+      "items": {
+        "format": "uuid",
+        "type": "string"
+      },
+      "maxItems": 40,
+      "title": "Cited Fact Ids",
+      "type": "array"
+    },
+    "self_check_frozen_intact": {
+      "title": "Self Check Frozen Intact",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "plan_id",
+    "edits",
+    "cited_fact_ids",
+    "self_check_frozen_intact"
+  ],
+  "title": "LLMControlledEditResponse",
+  "type": "object"
+}

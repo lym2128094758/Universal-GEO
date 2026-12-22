@@ -1,0 +1,234 @@
+"""Dispatch only app-owned offline executors and reverify every proposed edit."""
+
+import json
+import re
+from dataclasses import asdict
+from time import perf_counter
+from uuid import UUID
+
+from jsonschema import ValidationError as SchemaError
+from pydantic import ValidationError
+
+from geo.generation.executor_registry import resolve
+from geo.generation.fact_guard import verify_change
+from geo.generation.generation_models import (
+    RESPONSE_SCHEMA,
+    RESPONSE_VALIDATOR,
+    FrozenGenerationResult,
+    LLMControlledEditResponse,
+)
+from geo.generation.patch_engine import PatchBook, check_budget, fail, sha
+from geo.generation.prompts import PROMPT_VERSION, make_request
+from geo.infrastructure.llm.adapter import Model, ModelError
+from geo.infrastructure.llm.mock import MockLLMProviderAdapter
+
+
+def _mock_response(
+    provider: MockLLMProviderAdapter, request
+) -> tuple[LLMControlledEditResponse, str, list]:
+    attempts = []
+    for attempt in range(3):
+        try:
+            response = provider.generate(request, RESPONSE_SCHEMA, timeout=5)
+            if not response.is_mock or not response.model_snapshot_id:
+                raise fail(
+                    "ERR_GENERATION_PROVIDER_FORBIDDEN",
+                    "Only an isolated mock adapter is admitted.",
+                )
+            if len(response.text.encode()) > 262144:
+                raise ValueError("Mock response exceeds size limit.")
+            value = json.loads(response.text)
+            RESPONSE_VALIDATOR.validate(value)
+            proposal = LLMControlledEditResponse.model_validate(value)
+            attempts.append(
+                {
+                    "attempt": attempt + 1,
+                    "status": "VALIDATED_SCHEMA",
+                    "fixture_usage": response.usage.model_dump(),
+                }
+            )
+            return proposal, response.model_snapshot_id, attempts
+        except (ValueError, ValidationError, SchemaError, ModelError) as exc:
+            attempts.append({"attempt": attempt + 1, "status": type(exc).__name__})
+    raise fail(
+        "ERR_GENERATION_RESPONSE_INVALID",
+        "Mock provider output failed all bounded schema attempts.",
+    )
+
+
+def _built_in_mock(
+    archive: dict, slot: dict, before: dict[str, str]
+) -> MockLLMProviderAdapter:
+    proposals = [
+        {"block_id": key, "action": "replace", "new_text": "**要点：** " + original}
+        for key, original in before.items()
+    ]
+    response = {
+        "plan_id": archive["plan"]["plan_id"],
+        "edits": proposals,
+        "cited_fact_ids": [],
+        "self_check_frozen_intact": True,
+    }
+    return MockLLMProviderAdapter(
+        Model(
+            provider="mock",
+            name="scripted-summary-fixture",
+            config_version="wp12-a-1",
+            is_mock=True,
+        ),
+        [json.dumps(response, ensure_ascii=False)],
+    )
+
+
+def execute(
+    book: PatchBook, facts: dict[str, str], provider_factory=None
+) -> tuple[bytes, dict]:
+    start = perf_counter()
+    archive = book.archive
+    models, calls, checks = [], [], []
+    if archive["disposition"] == "PRESERVE_ORIGINAL":
+        output = book.finish()
+        return output, _receipt(book, output, models, calls, checks, start)
+    if (
+        archive["disposition"] != "BOUNDED_SLOTS"
+        or archive["unbound"]
+        or not archive["slots"]
+    ):
+        raise fail(
+            "ERR_GENERATION_PLAN_BLOCKED",
+            "Plan contains a non-executable disposition or unbound operation.",
+        )
+    for slot in archive["slots"]:
+        spec = resolve(slot)
+        local = {key: book.current(key).decode() for key in slot["target_block_ids"]}
+        if any(
+            book.blocks[key]["block_type"] not in spec.supported_block_types
+            for key in local
+        ):
+            raise fail(
+                "ERR_GENERATION_TARGET_FORBIDDEN",
+                "Block type is unavailable for this executor.",
+            )
+        if any(len(value) > 4096 for value in local.values()):
+            raise fail(
+                "ERR_GENERATION_CONTEXT_LIMIT",
+                "The bound source block exceeds the local context cap.",
+            )
+        evidence = {key: facts[key] for key in slot["allowed_fact_ids"]}
+        request = make_request(archive, slot, local, evidence)
+        provider = (
+            provider_factory(archive, slot, local)
+            if provider_factory
+            else _built_in_mock(archive, slot, local)
+        )
+        if type(provider) is not MockLLMProviderAdapter:
+            raise fail(
+                "ERR_GENERATION_PROVIDER_FORBIDDEN",
+                "Only the exact isolated mock adapter is admitted.",
+            )
+        proposal, model, attempts = _mock_response(provider, request)
+        models.append(model)
+        calls.append(
+            {
+                "step_order": slot["step_order"],
+                "attempts": attempts,
+                "prompt_version": request.prompt_template_version,
+            }
+        )
+        if proposal.plan_id != UUID(archive["plan"]["plan_id"]):
+            raise fail(
+                "ERR_GENERATION_PLAN_MISMATCH", "Provider output binds the wrong plan."
+            )
+        if {str(item.block_id) for item in proposal.edits} != local.keys():
+            raise fail(
+                "ERR_GENERATION_TARGET_FORBIDDEN",
+                "Provider output deviates from the slot target.",
+            )
+        cited = [str(value) for value in proposal.cited_fact_ids]
+        for edit in proposal.edits:
+            key = str(edit.block_id)
+            if (
+                edit.action not in spec.supported_actions
+                or "\r" in edit.new_text
+                or "\n" in edit.new_text
+            ):
+                raise fail(
+                    "ERR_GENERATION_ACTION_FORBIDDEN",
+                    "Unsupported action or cross-block edit.",
+                )
+            before = local[key]
+            structural = r"^[ \t]*(?:#+ |[-*+] |[>] |\|)"
+            source_marker, new_marker = (
+                re.match(structural, item) for item in (before, edit.new_text)
+            )
+            if (source_marker[0] if source_marker else None) != (
+                new_marker[0] if new_marker else None
+            ):
+                raise fail(
+                    "ERR_GENERATION_ACTION_FORBIDDEN",
+                    "An edit cannot change document block syntax.",
+                )
+            checks.append(
+                verify_change(
+                    before if edit.action == "replace" else "",
+                    edit.new_text,
+                    key,
+                    evidence,
+                    cited,
+                )
+            )
+            book.stage(
+                edit,
+                slot,
+                spec.executor_id,
+                spec.executor_version,
+                cited,
+                sha(before.encode()),
+            )
+        check_budget(archive, book.patches)
+    output = book.finish()
+    return output, _receipt(book, output, models, calls, checks, start)
+
+
+def _receipt(
+    book: PatchBook,
+    output: bytes,
+    models: list,
+    calls: list,
+    checks: list,
+    start: float,
+) -> dict:
+    unique_models = list(dict.fromkeys(models))
+    contract = FrozenGenerationResult(
+        schema_version="1.0",
+        run_id=book.run,
+        plan_id=book.archive["plan"]["plan_id"],
+        provider_name="mock" if models else "none",
+        model_snapshot_id=(",".join(unique_models) if models else "NOT_CALLED"),
+        prompt_version=PROMPT_VERSION if models else "NOT_CALLED",
+        edits=[
+            {"block_id": p.block_id, "action": p.action, "new_text": p.after}
+            for p in book.patches
+        ],
+        cited_fact_ids=sorted({f for p in book.patches for f in p.cited_fact_ids}),
+        token_in=0,
+        token_out=0,
+        api_cost_cny=0,
+        latency_ms=round((perf_counter() - start) * 1000),
+    )
+    return {
+        "result": contract.model_dump(mode="json", exclude_unset=True),
+        "source_sha256": sha(book.raw),
+        "generated_sha256": sha(output),
+        "patches": [asdict(item) for item in book.patches],
+        "fact_checks": checks,
+        "budget": check_budget(book.archive, book.patches),
+        "freeze": {"verified": True, "range_count": len(book.freezes)},
+        "calls": calls,
+        "is_mock": bool(models),
+        "generation_mode": "ISOLATED_PREVIEW",
+        "verification_status": "PENDING_WP13",
+        "publication_eligible": False,
+        "execution_eligible": False,
+        "training_eligible": False,
+    }

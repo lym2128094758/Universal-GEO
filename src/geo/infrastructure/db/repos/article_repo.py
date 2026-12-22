@@ -38,6 +38,7 @@ LATEST = """FROM geo_core.source_articles a
             content_markdown, created_at
         FROM geo_core.article_versions
         WHERE source_article_id=a.source_article_id
+          AND structured_meta->>'wp12_isolated' IS DISTINCT FROM 'true'
         ORDER BY version_num DESC LIMIT 1
     ) v ON true"""
 BY_VERSION = """FROM geo_core.article_versions v
@@ -87,7 +88,8 @@ def get_version(
              v.structured_meta->>'raw_content' AS raw_content,
              COALESCE(v.structured_meta->>'raw_body_uri', a.raw_body_uri) AS raw_body_uri,
              COALESCE(v.structured_meta->>'raw_html_uri', a.raw_html_uri) AS raw_html_uri
-             {BY_VERSION} WHERE v.version_id=:version_id AND {AUTHORIZED_VERSION}"""),
+             {BY_VERSION} WHERE v.version_id=:version_id AND {AUTHORIZED_VERSION}
+               AND v.structured_meta->>'wp12_isolated' IS DISTINCT FROM 'true'"""),
             {"version_id": version_id},
         )
         .mappings()
@@ -105,8 +107,9 @@ def _known_content(db: Connection, digest: str) -> RowMapping | None:
     return (
         db.execute(
             text(f"""SELECT {VERSION_COLUMNS} {BY_VERSION}
-             WHERE v.structured_meta->>'content_sha256'=:digest
-                 OR (v.version_num=0 AND a.content_sha256=:digest)
+             WHERE (v.structured_meta->>'content_sha256'=:digest
+                 OR (v.version_num=0 AND a.content_sha256=:digest))
+               AND v.structured_meta->>'wp12_isolated' IS DISTINCT FROM 'true'
              ORDER BY v.created_at, v.version_id LIMIT 1"""),
             {"digest": digest},
         )
@@ -185,11 +188,14 @@ def import_article(
     # Its URI is deterministic from the selected storage backend.
     article_id = current.source_article_id if current is not None else uuid4()
     family_id = current.root_family_id if current is not None else uuid4()
-    version_num = (
-        current.version_num + 1
-        if current is not None and current.version_num is not None
-        else 0
-    )
+    version_num = 0
+    if current is not None:
+        version_num = db.scalar(
+            text(
+                "SELECT COALESCE(max(version_num),-1)+1 FROM geo_core.article_versions WHERE source_article_id=:article"
+            ),
+            {"article": current.source_article_id},
+        )
     identity = current or ArticleView(
         source_article_id=article_id,
         project_id=request.project_id,

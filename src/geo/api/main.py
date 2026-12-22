@@ -12,6 +12,7 @@ from geo.api.routes import (
     costs,
     decisions,
     diagnosis,
+    generation,
     materials,
     plans,
     projects,
@@ -53,6 +54,7 @@ def create_app(probe: Callable[[], bool] = probe_database) -> FastAPI:
     app.include_router(strategies.router)
     app.include_router(decisions.router)
     app.include_router(plans.router)
+    app.include_router(generation.router)
 
     @app.get("/system/health")
     def health(response: Response) -> dict[str, str]:

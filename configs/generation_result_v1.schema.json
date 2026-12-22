@@ -1,0 +1,140 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "FrozenResultEdit": {
+      "additionalProperties": false,
+      "properties": {
+        "block_id": {
+          "title": "Block Id",
+          "type": "string"
+        },
+        "action": {
+          "enum": [
+            "replace",
+            "insert_after"
+          ],
+          "title": "Action",
+          "type": "string"
+        },
+        "new_text": {
+          "title": "New Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "block_id",
+        "action",
+        "new_text"
+      ],
+      "title": "FrozenResultEdit",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "tenant_id": {
+      "anyOf": [
+        {
+          "format": "uuid",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Tenant Id"
+    },
+    "trace_id": {
+      "anyOf": [
+        {
+          "format": "uuid",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Trace Id"
+    },
+    "run_id": {
+      "format": "uuid",
+      "title": "Run Id",
+      "type": "string"
+    },
+    "plan_id": {
+      "format": "uuid",
+      "title": "Plan Id",
+      "type": "string"
+    },
+    "provider_name": {
+      "title": "Provider Name",
+      "type": "string"
+    },
+    "model_snapshot_id": {
+      "title": "Model Snapshot Id",
+      "type": "string"
+    },
+    "prompt_version": {
+      "title": "Prompt Version",
+      "type": "string"
+    },
+    "edits": {
+      "items": {
+        "$ref": "#/$defs/FrozenResultEdit"
+      },
+      "title": "Edits",
+      "type": "array"
+    },
+    "cited_fact_ids": {
+      "items": {
+        "format": "uuid",
+        "type": "string"
+      },
+      "title": "Cited Fact Ids",
+      "type": "array"
+    },
+    "token_in": {
+      "minimum": 0,
+      "title": "Token In",
+      "type": "integer"
+    },
+    "token_out": {
+      "minimum": 0,
+      "title": "Token Out",
+      "type": "integer"
+    },
+    "api_cost_cny": {
+      "minimum": 0,
+      "title": "Api Cost Cny",
+      "type": "number"
+    },
+    "latency_ms": {
+      "minimum": 0,
+      "title": "Latency Ms",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "schema_version",
+    "run_id",
+    "plan_id",
+    "provider_name",
+    "model_snapshot_id",
+    "prompt_version",
+    "edits",
+    "cited_fact_ids",
+    "token_in",
+    "token_out",
+    "api_cost_cny",
+    "latency_ms"
+  ],
+  "title": "FrozenGenerationResult",
+  "type": "object"
+}
