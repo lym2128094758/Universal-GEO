@@ -182,5 +182,5 @@ def shadow_heading(
     max_changes = (
         source.original_chars * report["budget_snapshot"]["edit_basis_points"] // 10000
     )
-    ir = parse_source(raw, record, {"parser_version": report["parser_version"]})
+    ir = parse_source(raw, record, {"blocks": source.blocks})
     return preview_heading(raw, ir, source.blocks, max_changes)
