@@ -1,11 +1,11 @@
 from concurrent.futures import ThreadPoolExecutor
+from datetime import UTC, datetime, timedelta
 from uuid import UUID, uuid4
 
 import pytest
 from sqlalchemy import text
-from test_infra_experiment_design import design
 
-from geo.experiments.design import Phase
+from geo.experiments.design import Arm, Design, Phase
 from geo.infrastructure.db.repos.isolated_experiments import (
     Scope,
     assign,
@@ -13,6 +13,31 @@ from geo.infrastructure.db.repos.isolated_experiments import (
     register,
     transition,
 )
+
+
+def design():
+    now = datetime(2026, 12, 23, tzinfo=UTC)
+    return Design(
+        version="1",
+        name="simulated",
+        question="difference",
+        hypothesis="A equals B",
+        primary=("M04",),
+        safeguards=("M12",),
+        allocation="stratified",
+        seed=42,
+        arms=(Arm(arm_id="G00", kind="original"), Arm(arm_id="G10", kind="strategy")),
+        article_families=tuple(UUID(int=i) for i in range(1, 41)),
+        query_families=(UUID(int=1),),
+        platforms=("deepseek",),
+        starts_at=now,
+        ends_at=now + timedelta(days=2),
+        minimum_units=10,
+        budget_cny=0,
+        stopping_rule="safety",
+        exclusion_rule="not available",
+        analysis="family bootstrap",
+    )
 
 
 def role(db, scope):

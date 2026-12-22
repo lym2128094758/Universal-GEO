@@ -189,6 +189,9 @@ def generate(
                 "labeling": metadata(receipt["is_mock"], external=external is not None),
             }
             if result["status"] == "SUCCEEDED":
+                # Recheck policy and approval after potentially long generation,
+                # before persisting candidate bytes or issuing a successful receipt.
+                approved_source(db, store, tenant, report, request)
                 generation_repo.store_candidate(
                     db,
                     store,

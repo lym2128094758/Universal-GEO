@@ -100,3 +100,90 @@ def complete(
         },
     )
     return result.rowcount == 1
+
+
+REVIEW_EVENTS = frozenset(
+    {
+        "PLATFORM_VERSION_CHANGED",
+        "EVIDENCE_REVOKED",
+        "CONSENT_REVOKED",
+        "STRATEGY_CONFIG_CHANGED",
+        "FACT_EXPIRED",
+        "EMERGENCY_SUSPENSION",
+        "ABNORMAL_COST",
+        "EFFECT_DECAY",
+    }
+)
+
+
+def signal_review(
+    db: Connection,
+    tenant: UUID,
+    platform: str,
+    strategy: str,
+    version: str,
+    event: str,
+    observed_version: str,
+    now: datetime,
+) -> bool:
+    """Trusted notice only. The operation cannot mutate a lifecycle or policy."""
+    if (
+        event not in REVIEW_EVENTS
+        or now.utcoffset() is None
+        or not observed_version.strip()
+    ):
+        raise ValueError("Invalid lifecycle review event.")
+    return (
+        db.execute(
+            text("""
+        INSERT INTO geo_core.strategy_review_jobs(
+          tenant_id,strategy_id,strategy_version,platform_id,policy_version,model_version,reason,available_at
+        )
+        SELECT p.tenant_id,p.strategy_id,p.strategy_version,p.platform_id,p.policy_version,
+               :observed_version,:event,:now
+        FROM geo_core.strategy_use_policies p JOIN geo_core.geo_strategies s USING(strategy_id,strategy_version)
+        WHERE p.tenant_id=:tenant AND p.platform_id=:platform AND p.strategy_id=:strategy
+          AND p.strategy_version=:version AND p.recorded_at<=:now
+          AND s.lifecycle_status<>'S12_RETIRED_NEGATIVE'
+        ORDER BY p.policy_version DESC LIMIT 1
+        ON CONFLICT DO NOTHING
+    """),
+            {
+                "tenant": tenant,
+                "platform": platform,
+                "strategy": strategy,
+                "version": version,
+                "event": event,
+                "observed_version": observed_version,
+                "now": now,
+            },
+        ).rowcount
+        == 1
+    )
+
+
+def retry(
+    db: Connection, tenant: UUID, platform: str, job: UUID, attempt: int, now: datetime
+) -> bool:
+    """Only the current live claimant can report a retryable failure."""
+    return (
+        db.execute(
+            text("""
+        UPDATE geo_core.strategy_review_jobs SET
+          status=CASE WHEN attempt=5 THEN 'FAILED' ELSE 'PENDING' END,
+          available_at=:now+make_interval(secs=>least(3600,30*(1<<attempt))),
+          lease_until=NULL,
+          history=history||jsonb_build_array(jsonb_build_object('event','RETRY','at',CAST(:now AS timestamptz),'attempt',attempt))
+        WHERE tenant_id=:tenant AND platform_id=:platform AND job_id=:job
+          AND status='RUNNING' AND attempt=:attempt AND lease_until>:now
+    """),
+            {
+                "tenant": tenant,
+                "platform": platform,
+                "job": job,
+                "attempt": attempt,
+                "now": now,
+            },
+        ).rowcount
+        == 1
+    )
