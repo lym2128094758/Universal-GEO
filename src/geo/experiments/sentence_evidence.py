@@ -1,7 +1,7 @@
 """Versioned, source-only sentence evidence and conservative claim support."""
 
 import re
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, replace
 from enum import StrEnum
 from hashlib import sha256
@@ -10,12 +10,19 @@ from uuid import UUID, uuid5
 from geo.document_processing.ir import DocumentIR
 from geo.document_processing.source_relations import analyze_relations
 from geo.document_processing.source_understanding import ATTRIBUTION, CONDITION, TIME
+from geo.experiments.subject_identity import (
+    SubjectMatch,
+    group_owner,
+    named,
+    normalized,
+    resolve,
+)
 from geo.generation.semantic_templates import overlap
 
-VERSION = "geo-sem-002-evidence-v1"
+VERSION = "geo-sem-002-evidence-r1"
 SENTENCES = re.compile(r"[^。！？\r\n]+[。！？]?")
 PRICE = re.compile(
-    r"(?P<owner>[\w·-]{2,40}?)(?:价格|售价|收费)(?:为|是|：|:)?(?P<value>[0-9]+(?:\.[0-9]+)?)\s*(?P<unit>万元|元)(?!\w*起)"
+    r"(?P<owner>[\w·-]{2,40}?)(?:在(?P<year>\d{4}年))?(?:价格|售价|收费)(?:为|是|：|:)?(?P<value>[0-9]+(?:\.[0-9]+)?)\s*(?P<unit>万元|元)(?!\w*起)"
 )
 POLARITY = re.compile(
     r"(?P<owner>[\w·-]{2,40}?)(?P<negative>不含|不提供|不包含|包含|提供|含)(?P<object>住宿|退款|接送)"
@@ -28,7 +35,7 @@ PLACE = re.compile(r"(?:位于|地点为)([\u3400-\u9fff]{2,20})(?=[，；。]|$
 REFERENCE = re.compile(r"(?:^|[，；。])\s*(?:该|其|它|上述|前者|后者)[\u3400-\u9fff]*")
 NEGATION = re.compile(r"不得|不含|不提供|不包含|未|不能|并非|不可")
 COMPARE = re.compile(r"低于|高于|相比|较|优于|不如")
-MULTI = re.compile(r"[？?；;]|分别是什么|以及")
+MULTI = re.compile(r"[？?；;，,]|分别是什么|以及")
 TIMING_HINT = re.compile(
     r"(?:备考|准备|复习|训练|筹备).{0,12}(?:周期|启动|提前|起点)|(?:提前|周期).{0,12}(?:备考|准备|复习|训练|筹备)"
 )
@@ -74,6 +81,8 @@ class Evidence:
     subject_candidates: tuple[str, ...] = ()
     context_block_ids: tuple[UUID, ...] = ()
     table_header: str | None = None
+    subject_binding: str = "UNBOUND"
+    subject_forms: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -87,6 +96,9 @@ class Subquestion:
     missing_fact: str | None
     reason: str
     qualifiers: tuple[str, ...]
+    query_subject_phrase: str | None = None
+    query_subject: str | None = None
+    subject_match: SubjectMatch = SubjectMatch.OMITTED
 
 
 @dataclass(frozen=True)
@@ -189,6 +201,7 @@ def extract(raw: bytes, ir: DocumentIR) -> tuple[Evidence, ...]:
                             evidence_id=uuid5(sentence, f"claim:{ordinal}"),
                             parent_evidence_ids=(sentence,),
                             confidence="EXPLICIT_SAME_CLAUSE",
+                            subject_binding="EXPLICIT_CLAUSE_SUBJECT",
                             **bound,
                         )
                     )
@@ -212,6 +225,7 @@ def extract(raw: bytes, ir: DocumentIR) -> tuple[Evidence, ...]:
                     )
                 )
     sentences = [item for item in output if item.evidence_id == item.sentence_id]
+    indexed = {b.block_id: b for b in ir.blocks}
     for group in relations["groups"]:
         predicate = "services" if group["kind"] == "ORDINAL_ITEMS" else "audience"
         block_id = UUID(group["block_id"])
@@ -231,6 +245,18 @@ def extract(raw: bytes, ir: DocumentIR) -> tuple[Evidence, ...]:
         )
         if not owner_ids:
             continue
+        block = indexed[block_id]
+        previous = [
+            (str(b.block_id), b.original_text or "")
+            for b in ir.blocks[max(0, block.block_index - 3) : block.block_index]
+            if b.heading_path == block.heading_path and b.block_type == "PARAGRAPH"
+        ]
+        owner, binding, forms, context_ids = group_owner(
+            predicate,
+            group["lead"]["text"],
+            block.heading_path[-1] if len(block.heading_path) > 1 else "",
+            previous,
+        )
         for item in group["items"]:
             span = item.get("explanation", item)
             value = raw[span["byte_start"] : span["byte_end"]].decode()
@@ -250,10 +276,14 @@ def extract(raw: bytes, ir: DocumentIR) -> tuple[Evidence, ...]:
                     span["byte_end"],
                     value,
                     predicate,
+                    subject=owner,
                     object=value,
+                    subject_binding=binding,
+                    subject_forms=forms,
+                    context_block_ids=tuple(UUID(k) for k in context_ids),
                     audience=(value,) if predicate == "audience" else (),
                     qualifiers=tuple(CONDITION.findall(value)),
-                    confidence="EXPLICIT_SOURCE_GROUP_SUBJECT_UNATTESTED",
+                    confidence="EXPLICIT_SOURCE_GROUP" if owner else "UNKNOWN",
                     parent_evidence_ids=owner_ids,
                     extraction_method="SOURCE_RELATIONS_GROUP",
                 )
@@ -325,7 +355,7 @@ def _references(ir: DocumentIR, output: list[Evidence]) -> tuple[Evidence, ...]:
 
 
 def _explicit(clause: str) -> dict | None:
-    if m := PRICE.fullmatch(clause):
+    if (m := PRICE.fullmatch(clause)) and named(m["owner"]):
         return {
             "subject": m["owner"],
             "predicate": "price",
@@ -333,14 +363,14 @@ def _explicit(clause: str) -> dict | None:
             "numeric_value": m["value"],
             "unit": m["unit"],
         }
-    if m := POLARITY.fullmatch(clause):
+    if (m := POLARITY.fullmatch(clause)) and named(m["owner"]):
         return {
             "subject": m["owner"],
             "predicate": m["object"],
             "object": m["object"],
             "negated": m["negative"].startswith("不"),
         }
-    if m := YEAR.fullmatch(clause):
+    if (m := YEAR.fullmatch(clause)) and named(m["owner"]):
         return {
             "subject": m["owner"],
             "predicate": "opening_year",
@@ -355,13 +385,19 @@ def _needs(question: str) -> tuple[tuple[str, str], ...]:
     parts = [part.strip() for part in MULTI.split(question) if part.strip()]
     needs = []
     patterns = {
-        "price": r"价[格钱]|多少钱|售价|学费|收费",
+        "fee_method": r"收费方式|怎么收费|计费方式",
+        "price": r"价[格钱]|多少钱|售价|学费|收费(?!方式)",
+        "location": r"地点|地址|在哪里",
+        "model": r"型号",
+        "staff": r"师资|老师|讲师",
+        "numeric": r"统计数字|样本|多少人|占比",
+        "conditions": r"限制条件|适用条件",
         "refund": r"退款|退费",
         "住宿": r"住宿",
         "audience": r"适合|适用人群|哪些人|面向谁",
-        "services": r"课程.{0,5}服务|有哪些服务|服务项目|开设.{0,6}课程",
+        "services": r"课程.{0,5}服务|有哪些服务|服务项目|开设.{0,6}课程|提供的服务|有.{1,22}服务吗",
         "opening_year": r"\d{4}年.{0,5}(?:开放|开通|启用)",
-        "timing": r"什么时候|何时|多早|几时",
+        "timing": r"什么时候|何时|多早|几时|几点",
         "evaluation": r"怎么样|值不值得|评价|第三方效果",
         "comparison": r"区别|对比|比较",
     }
@@ -370,71 +406,105 @@ def _needs(question: str) -> tuple[tuple[str, str], ...]:
             key for key, pattern in patterns.items() if re.search(pattern, part)
         ]
         for attribute in attributes or ["unclassified"]:
-            if attribute not in [key for key, _ in needs]:
+            if (attribute, part) not in needs:
                 needs.append((attribute, part))
     return tuple(needs)
 
 
 def assess(
-    question: str, items: Sequence[Evidence], ranked_blocks: Sequence[UUID]
+    question: str,
+    items: Sequence[Evidence],
+    ranked_blocks: Sequence[UUID],
+    *,
+    approved_aliases: Mapping[str, Sequence[str]] | None = None,
+    context_subject: str | None = None,
 ) -> Sufficiency:
-    if not question.strip() or len(question) > 4096:
+    if not question.strip() or len(question) > 4096 or not _needs(question):
         raise ValueError("A bounded, non-empty question is required.")
+    aliases = approved_aliases or {}
     by_block = set(ranked_blocks)
-    needs = _needs(question)
-    supplemental = {}
-    for attribute, _ in needs:
-        if attribute in {"audience", "services"}:
-            blocks = {e.block_id for e in items if e.predicate == attribute}
-            if len(blocks) == 1 and not blocks & by_block:
-                supplemental[attribute] = next(iter(blocks))
-    candidates = [
-        e
-        for e in items
-        if e.block_id in by_block or supplemental.get(e.predicate) == e.block_id
-    ]
-    subjects = {e.subject for e in items if e.subject and e.subject in question}
-    topic: bool | None = (
-        True
-        if subjects or any(needs[0][0] == e.predicate for e in candidates)
-        else None
-    )
+    forms: dict[str, set[str]] = {}
+    for item in items:
+        if item.subject:
+            forms.setdefault(item.subject, set()).update(item.subject_forms)
+    topic: bool | None = None
+    carried = context_subject
     results = []
-    for attribute, part in needs:
-        matched = [
+    for attribute, part in _needs(question):
+        identity = resolve(part, attribute, forms, aliases, carried)
+        if identity.subject and identity.match in {
+            SubjectMatch.EXACT,
+            SubjectMatch.APPROVED_ALIAS,
+        }:
+            carried = identity.subject
+        relevant = [e for e in items if e.predicate == attribute]
+        grouped = attribute in {"services", "audience"}
+        anonymous = (
+            identity.match == SubjectMatch.OMITTED
+            and not forms
+            and grouped
+            and len({e.block_id for e in relevant}) == 1
+        )
+        compatible = [
             e
-            for e in candidates
-            if e.predicate == attribute
-            and (
-                (e.subject is not None and e.subject in subjects and len(subjects) == 1)
-                or (attribute in {"audience", "services"} and len(subjects) <= 1)
+            for e in relevant
+            if (identity.subject is not None and e.subject == identity.subject)
+            or (
+                anonymous
+                and not e.subject
+                and e.subject_binding == "UNBOUND_GROUP_SUBJECT"
             )
         ]
-        reason = "BOUND_LITERAL_ATTRIBUTE"
+        matched = [e for e in compatible if e.block_id in by_block]
+        fallback = grouped and not matched and bool(compatible)
+        if fallback:
+            matched = compatible
+        scope_mismatch = False
+        if matched and attribute == "price" and (year := re.search(r"\d{4}年", part)):
+            dated = [item for item in matched if year[0] in item.time]
+            scope_mismatch = not dated
+            matched = dated
         missing = None
         support_ids = contradictions = ()
-        if re.search(r"^(?:它|他|她|他们)|由它", part):
-            status, reason = Support.UNKNOWN, "UNRESOLVED_QUERY_REFERENCE"
-        elif (
-            matched
-            and attribute in {"audience", "services"}
-            and len({e.block_id for e in matched}) != 1
-        ):
-            status, reason = Support.UNKNOWN, "MULTIPLE_SOURCE_GROUPS"
+        binding = SubjectMatch.CONTEXT_INHERITED if anonymous else identity.match
+        reason = "ATTRIBUTION_OR_ANSWER_NOT_PROVEN"
+        status = Support.UNKNOWN
+        if identity.match == SubjectMatch.UNRESOLVED_REFERENCE:
+            reason = "UNRESOLVED_QUERY_REFERENCE"
+        elif identity.match == SubjectMatch.AMBIGUOUS and attribute not in {
+            "comparison",
+            "evaluation",
+            "unclassified",
+        }:
+            reason = "AMBIGUOUS_QUERY_SUBJECT"
+        elif scope_mismatch:
+            status, reason, missing = (
+                Support.EXTERNAL_FACT_REQUIRED,
+                "QUERY_YEAR_DIFFERS_FROM_SOURCE_YEAR",
+                attribute,
+            )
         elif matched:
             status, reason = _status(part, attribute, matched)
-            if attribute in supplemental:
+            if fallback:
                 reason += "_DOCUMENT_STRUCTURE_FALLBACK"
             if status == Support.SUPPORTED:
                 support_ids = tuple(e.evidence_id for e in matched)
-            if status == Support.CONTRADICTED:
+            elif status == Support.CONTRADICTED:
                 contradictions = tuple(e.evidence_id for e in matched)
-            if status == Support.EXTERNAL_FACT_REQUIRED:
+            elif status == Support.EXTERNAL_FACT_REQUIRED:
                 missing = attribute
             topic = True
-        elif attribute == "timing" and (
-            hints := tuple(
-                e.evidence_id for e in candidates if e.predicate == "timing_context"
+        elif (
+            attribute == "timing"
+            and identity.phrase
+            and (
+                hints := tuple(
+                    e.evidence_id
+                    for e in items
+                    if e.predicate == "timing_context"
+                    and e.block_id in by_block
+                    and _event_form(identity.phrase) in _event_form(e.text)
+                )
             )
         ):
             status, reason, missing = (
@@ -444,6 +514,16 @@ def assess(
             )
             support_ids = hints
             topic = True
+        elif identity.match == SubjectMatch.NOT_IN_ARTICLE and attribute not in {
+            "evaluation",
+            "comparison",
+        }:
+            status, reason = Support.IRRELEVANT, "QUERY_SUBJECT_NOT_IN_ARTICLE"
+        elif identity.subject and relevant and not compatible:
+            binding, reason = (
+                SubjectMatch.MISMATCH,
+                "ATTRIBUTE_NOT_BOUND_TO_QUERY_SUBJECT",
+            )
         elif attribute in {
             "evaluation",
             "comparison",
@@ -456,35 +536,36 @@ def assess(
                 "NO_SOURCE_CLAIM_FOR_REQUIRED_ATTRIBUTE",
                 attribute,
             )
-        elif (
-            attribute == "unclassified"
-            and not subjects
-            and not any(overlap(part, e.text) >= 2 for e in candidates)
+        elif attribute == "unclassified" and not any(
+            overlap(part, e.text) >= 2 for e in items if e.block_id in by_block
         ):
             status, reason = Support.IRRELEVANT, "NO_ANCHORED_SOURCE_MATCH"
-        else:
-            status, reason = Support.UNKNOWN, "ATTRIBUTION_OR_ANSWER_NOT_PROVEN"
+        candidates = [
+            e.evidence_id
+            for e in items
+            if e in relevant
+            and (e.block_id in by_block or grouped)
+            or e.block_id in by_block
+            and e.evidence_id == e.sentence_id
+        ]
         results.append(
             Subquestion(
                 part,
                 attribute,
                 status,
-                tuple(
-                    e.evidence_id
-                    for e in candidates
-                    if (
-                        e.predicate == attribute
-                        or e.confidence == "UNKNOWN"
-                        and e.evidence_id == e.sentence_id
-                    )
-                ),
+                tuple(candidates),
                 support_ids,
                 contradictions,
                 missing,
                 reason,
                 tuple(dict.fromkeys(q for e in matched for q in e.qualifiers)),
+                identity.phrase,
+                identity.subject,
+                binding,
             )
         )
+    if topic is None and all(r.status == Support.IRRELEVANT for r in results):
+        topic = False
     statuses = {x.status for x in results}
     if Support.CONTRADICTED in statuses:
         overall = Support.CONTRADICTED
@@ -511,9 +592,35 @@ def assess(
     )
 
 
+def _event_form(text: str) -> str:
+    return re.sub(r"(?<=\d{4})年(?=[\u3400-\u9fff])", "", normalized(text))
+
+
 def _status(part: str, attribute: str, matched: list[Evidence]) -> tuple[Support, str]:
     if attribute in {"audience", "services"}:
+        if len({e.block_id for e in matched}) != 1:
+            return Support.UNKNOWN, "MULTIPLE_SOURCE_GROUPS"
+        if re.search(
+            r"是否|能否|有没有|服务吗|课程吗|人员吗|学生吗|人群吗", part
+        ) or not re.search(
+            r"哪些人|哪类|面向谁|哪些学生|哪些群体|有哪些|请列出|包括什么|包含什么",
+            part,
+        ):
+            return Support.UNKNOWN, "UNVERIFIED_QUERY_PREMISE"
         return Support.SUPPORTED, "SOURCE_GROUP_EXPLICIT_SCOPE"
+    if attribute == "price":
+        requested_year = re.search(r"\d{4}年", part)
+        if requested_year:
+            matched = [item for item in matched if requested_year[0] in item.time]
+            if not matched:
+                return (
+                    Support.EXTERNAL_FACT_REQUIRED,
+                    "QUERY_YEAR_DIFFERS_FROM_SOURCE_YEAR",
+                )
+        elif any(item.time or item.space or item.qualifiers for item in matched):
+            return Support.UNKNOWN, "PRICE_SCOPE_NOT_SPECIFIED"
+        if re.search(r"仅|只限|除外|不含|在[\u3400-\u9fff]{2,20}(?:地区|门店)", part):
+            return Support.UNKNOWN, "QUERY_PRICE_QUALIFIER_NOT_ATTESTED"
     values = {(row.object, row.unit, row.negated) for row in matched}
     if len(values) != 1:
         return Support.UNKNOWN, "MULTIPLE_VALUES_WITHOUT_COMPARABLE_SCOPE"
@@ -525,6 +632,12 @@ def _status(part: str, attribute: str, matched: list[Evidence]) -> tuple[Support
             return Support.UNKNOWN, "UNIT_COMPARABILITY_UNPROVEN"
         if actual.numeric_value != price[1]:
             return Support.CONTRADICTED, "MISMATCH_IN_SAME_BOUND_SUBJECT_AND_UNIT"
+    if (
+        attribute == "住宿"
+        and re.search(r"属实|是真的吗|对吗", part)
+        and actual.negated != bool(re.search(r"不含|不提供|不包含", part))
+    ):
+        return Support.CONTRADICTED, "ASSERTED_PREMISE_CONTRADICTS_SOURCE_POLARITY"
     if attribute == "opening_year" and actual.numeric_value not in part:
         return Support.EXTERNAL_FACT_REQUIRED, "QUERY_YEAR_DIFFERS_FROM_SOURCE_YEAR"
     return Support.SUPPORTED, "SOURCE_ANSWERS_ATTRIBUTE_WITH_ORIGINAL_POLARITY"
