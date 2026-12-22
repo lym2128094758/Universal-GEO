@@ -8,7 +8,8 @@ from typing import ClassVar
 from unicodedata import normalize
 from uuid import UUID, uuid5
 
-PARSER_VERSION = "wp08-ir-1"
+LEGACY_PARSER_VERSION = "wp08-ir-1"
+PARSER_VERSION = "wp08-ir-2"
 HEAD = re.compile(r"^ {0,3}(#{1,6})[ \t]+(.+?)[ \t]*#*\s*$")
 FENCE = re.compile(r"^ {0,3}(`{3,}|~{3,})")
 LIST = re.compile(r"^\s*(?:[-*+]|\d+[.)])\s+")
@@ -49,9 +50,10 @@ class DocumentIR:
 
 
 class _Builder:
-    def __init__(self, source: str, version: UUID) -> None:
+    def __init__(self, source: str, version: UUID, parser_version: str) -> None:
         self.source = source
         self.version = version
+        self.parser_version = parser_version
         self.offsets = [0]
         for char in source:
             self.offsets.append(self.offsets[-1] + len(char.encode()))
@@ -71,7 +73,9 @@ class _Builder:
         attrs: dict | None = None,
     ) -> UUID:
         idx = len(self.blocks)
-        identifier = uuid5(self.version, f"{PARSER_VERSION}:{idx}:{kind}:{start}:{end}")
+        identifier = uuid5(
+            self.version, f"{self.parser_version}:{idx}:{kind}:{start}:{end}"
+        )
         visible = normalize("NFC", value).strip()
         if level is not None:
             self.headings = [entry for entry in self.headings if entry[0] < level]
@@ -113,6 +117,34 @@ def _split_cells(line: str) -> list[str]:
 def _separator(line: str) -> bool:
     cells = _split_cells(line)
     return bool(cells) and all(re.fullmatch(r":?-{3,}:?", cell) for cell in cells)
+
+
+def _cell_spans(line: str) -> list[tuple[int, int]] | None:
+    """Split on structural pipes, preserving whitespace and zero-width cells."""
+    line = line.rstrip("\r\n")
+    code_width = 0
+    escape_count = 0
+    pipes = []
+    for token in re.finditer(r"`+|\x5c+|[|]|[^\x5c|`]+", line):
+        symbol = token[0][0]
+        escaped = escape_count % 2 != 0
+        escape_count = len(token[0]) if symbol == chr(92) else 0
+        if symbol == "`" and (code_width or not escaped):
+            width = len(token[0])
+            code_width = (
+                width if not code_width else 0 if code_width == width else code_width
+            )
+        elif symbol == "|" and not code_width and not escaped:
+            pipes.append(token.start())
+    if code_width or not pipes:
+        return None
+    points = [-1, *pipes, len(line)]
+    spans = list(zip((x + 1 for x in points[:-1]), points[1:], strict=True))
+    if not line[: pipes[0]].strip():
+        spans.pop(0)
+    if not line[pipes[-1] + 1 :].strip():
+        spans.pop()
+    return spans
 
 
 def _text_blocks(builder: _Builder, *, markdown: bool) -> None:
@@ -165,10 +197,24 @@ def _text_blocks(builder: _Builder, *, markdown: bool) -> None:
             ):
                 last += 1
             row_indices = [i, *range(i + 2, last)]
+            expected = len(_split_cells(lines[i + 1].group()))
             end = lines[last - 1].end()
             table = builder.add("TABLE", builder.source[start:end], start, end)
             for row_index, index in enumerate(row_indices):
-                cells = _split_cells(lines[index].group())
+                current = lines[index].group()
+                spans = (
+                    _cell_spans(current)
+                    if builder.parser_version == PARSER_VERSION
+                    else None
+                )
+                safe = spans is not None and len(spans) == expected
+                if not safe and builder.parser_version == PARSER_VERSION:
+                    builder.warnings.append("MARKDOWN_CELL_POSITION_UNKNOWN")
+                cells = (
+                    [current[a:b].strip().replace(r"\|", "|") for a, b in spans]
+                    if safe
+                    else _split_cells(current)
+                )
                 row = builder.add(
                     "TABLE_ROW",
                     " | ".join(cells),
@@ -181,8 +227,8 @@ def _text_blocks(builder: _Builder, *, markdown: bool) -> None:
                     builder.add(
                         "TABLE_CELL",
                         value,
-                        None,
-                        None,
+                        lines[index].start() + spans[col][0] if safe else None,
+                        lines[index].start() + spans[col][1] if safe else None,
                         parent=row,
                         attrs={"column": col, "header": row_index == 0},
                     )
@@ -350,10 +396,18 @@ class _HTMLBlocks(HTMLParser):
 
 
 def parse_document(
-    raw: bytes, input_format: str, *, version_id: UUID, tenant_id: UUID, source_uri: str
+    raw: bytes,
+    input_format: str,
+    *,
+    version_id: UUID,
+    tenant_id: UUID,
+    source_uri: str,
+    parser_version: str = PARSER_VERSION,
 ) -> DocumentIR:
     source = raw.decode("utf-8")
-    builder = _Builder(source, version_id)
+    if parser_version not in {LEGACY_PARSER_VERSION, PARSER_VERSION}:
+        raise ValueError("Unsupported parser version.")
+    builder = _Builder(source, version_id, parser_version)
     if input_format == "html":
         parser = _HTMLBlocks(builder)
         parser.feed(source)
@@ -369,7 +423,7 @@ def parse_document(
         source_uri,
         sha256(raw).hexdigest(),
         input_format,
-        PARSER_VERSION,
+        parser_version,
         tuple(builder.blocks),
         tuple(sorted(set(builder.warnings))),
     )

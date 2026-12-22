@@ -90,6 +90,25 @@ def verify_edits(
             raise ContentError(
                 409, "ERR_GATE_BLOCKED", "Freeze mask no longer matches the source."
             )
+    if edits and ir.input_format == "html":
+        raise ContentError(409, "ERR_GATE_BLOCKED", "HTML source is read-only.")
+    unresolved = set()
+    by_id = {block.block_id: block for block in ir.blocks}
+    for block in ir.blocks:
+        if block.position_status == "EXACT":
+            continue
+        scope = by_id.get(block.parent_block_id)
+        while scope and scope.position_status != "EXACT":
+            scope = by_id.get(scope.parent_block_id)
+        unresolved.add(
+            (scope.source_byte_start, scope.source_byte_end) if scope else (0, len(raw))
+        )
+
+    def touches(change: Edit, left: int, right: int) -> bool:
+        if change.start == change.end:
+            return left <= change.start <= right
+        return change.start < right and change.end > left
+
     previous = 0
     parts: list[bytes] = []
     for edit in edits:
@@ -99,11 +118,11 @@ def verify_edits(
             or not previous <= edit.start <= edit.end
         ):
             raise invalid("Edits must be ordered UTF-8 byte ranges.")
-        if any(edit.start < f.byte_end and edit.end > f.byte_start for f in mask):
+        if any(touches(edit, f.byte_start, f.byte_end) for f in mask):
             raise ContentError(
                 409, "ERR_GATE_BLOCKED", "Edit intersects a hard freeze."
             )
-        if any(block.position_status != "EXACT" for block in ir.blocks):
+        if any(touches(edit, left, right) for left, right in unresolved):
             raise ContentError(
                 409, "ERR_GATE_BLOCKED", "The source has unresolved block positions."
             )

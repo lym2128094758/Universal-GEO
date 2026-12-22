@@ -89,9 +89,9 @@ def actor(wp04, monkeypatch):
 
 def test_migration_roundtrip_wp11(db):
     config = Config("alembic.ini")
-    command.upgrade(config, "head")
+    command.upgrade(config, "0014_wp11_plans")
     command.downgrade(config, "0013_wp10_decisions")
-    command.upgrade(config, "head")
+    command.upgrade(config, "0014_wp11_plans")
     with db.connect() as con:
         assert (
             con.scalar(text("SELECT version_num FROM alembic_version"))

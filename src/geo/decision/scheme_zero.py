@@ -14,6 +14,7 @@ from sqlalchemy.engine import Connection
 
 from geo.application.article_diagnosis import decision_now, facts_at
 from geo.application.content_errors import ContentError, forbidden
+from geo.decision.context_supply import conservative_soft_gate, observe, overlap_signal
 from geo.decision.gating import Disposition, finish, preflight
 from geo.decision.models import DecisionRequest
 from geo.decision.ranker_port import (
@@ -92,6 +93,7 @@ def _verified_document(
         version_id=article.version_id,
         tenant_id=article.tenant_id,
         source_uri=record.raw_object_uri,
+        parser_version=diagnosis["document_structure"]["parser_version"],
     )
     blocks = {str(block.block_id): block for block in ir.blocks}
     if ir.parser_version != diagnosis["document_structure"]["parser_version"]:
@@ -526,12 +528,7 @@ def _relations(
         if match == Truth.UNKNOWN and edge.kind == "REQUIRES":
             unknown.add(b)
         if edge.kind == "SOFT_CONFLICT":
-            # A missing overlap observation cannot authorize concurrent edits to a common target.
-            match = (
-                Truth.TRUE
-                if match == Truth.UNKNOWN and by_id[a].eligible and by_id[b].eligible
-                else match
-            )
+            match = conservative_soft_gate(match, by_id[a].eligible, by_id[b].eligible)
         if match != Truth.TRUE:
             continue
         if edge.kind == "REQUIRES":
@@ -573,16 +570,30 @@ def plan(
         research=request.mode == "OFFLINE_SIMULATION",
     )
     query_cluster = None
+    query_intent, query_source = (
+        request.query_intent,
+        ("OFFLINE_CALLER_INTENT" if request.query_intent else "UNAVAILABLE"),
+    )
     if request.query_id:
-        query_cluster = db.scalar(
+        query = db.execute(
             text("""
-            SELECT query_cluster_id FROM geo_core.user_queries WHERE tenant_id=:tenant AND query_id=:id
-            AND created_at<=:at
-        """),
-            {"tenant": tenant, "id": request.query_id, "at": at},
-        )
-        if query_cluster is None:
+            SELECT q.query_cluster_id,c.intent_type FROM geo_core.user_queries q
+            JOIN geo_core.query_clusters c ON c.query_cluster_id=q.query_cluster_id AND c.tenant_id=q.tenant_id
+            JOIN geo_core.content_portfolios p ON p.portfolio_id=:project AND p.tenant_id=q.tenant_id
+            WHERE q.tenant_id=:tenant AND q.query_id=:id AND q.created_at<=:at AND c.created_at<=:at
+              AND (c.industry_id IS NULL OR c.industry_id=p.industry_id)
+            """),
+            {
+                "tenant": tenant,
+                "project": request.project_id,
+                "id": request.query_id,
+                "at": at,
+            },
+        ).one_or_none()
+        if query is None:
             raise forbidden()
+        query_cluster, query_intent = query
+        query_source = "TENANT_PIT_QUERY_CLUSTER"
     stages = [{"step": 1, "status": "COMPLETE"}]
     corrupt = False
     try:
@@ -636,7 +647,26 @@ def plan(
     )
     mask = {key: item["status"] == "AVAILABLE" for key, item in features.items()}
     stages.append({"step": 5, "status": "COMPLETE", "available": sum(mask.values())})
-    profile = _profile(request, original, blocks, disputed)
+    observed = observe(original, features, blocks, facts)
+    profile = observed | _profile(request, original, blocks, disputed)
+    context_sources = {key: "WP08_OR_AUTHORIZED_FACT_OBSERVATION" for key in observed}
+    for key in (
+        "char_count",
+        "has_price",
+        "protected_lead",
+        "protected_heading",
+        "disputed_facts",
+        "has_structured_summary",
+    ):
+        context_sources[key] = "VERIFIED_DOCUMENT_OR_FACT_GATE"
+    if request.simulation_context:
+        context_sources.update(
+            dict.fromkeys(
+                request.simulation_context.model_dump(exclude_none=True),
+                "OFFLINE_OVERLAY",
+            )
+        )
+
     topic, query_alignment = (
         features[key]["value"] for key in ("F_ART_01", "F_QRY_01")
     )
@@ -666,7 +696,7 @@ def plan(
         }
     )
     signals["x_art.char_count"] = Signal(len(original))
-    signals["query.intent_type"] = Signal(request.query_intent)
+    signals["query.intent_type"] = Signal(query_intent, reason=query_source)
     grant = (
         experiment_grant(db, tenant, request, at)
         if request.mode == "CONTROLLED_EXPERIMENT"
@@ -752,6 +782,7 @@ def plan(
         limits.added_chars,
         limits.cost_cny_1e4,
     )
+    signals["ctx.same_target_block"] = overlap_signal(reports)
     constraint, unknown = _relations(graph, signals, tuple(options))
     if unknown:
         options = [
@@ -870,7 +901,21 @@ def plan(
         "platform_epoch_id": None,
         "query_id": request.query_id,
         "query_cluster_id": query_cluster,
-        "query_intent_type": request.query_intent,
+        "query_intent_type": query_intent,
+        "context_supply": {
+            **{
+                f"ctx.{key}": {
+                    "value": value,
+                    "source": context_sources.get(key, "DERIVED"),
+                }
+                for key, value in profile.items()
+            },
+            "ctx.same_target_block": {
+                "value": signals["ctx.same_target_block"].value,
+                "source": signals["ctx.same_target_block"].reason,
+            },
+            "query.intent_type": {"value": query_intent, "source": query_source},
+        },
         "mode": request.mode,
         "simulation_context": request.simulation_context.model_dump(exclude_none=True)
         if request.simulation_context

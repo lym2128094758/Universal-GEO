@@ -389,6 +389,7 @@ def bind_source(
         version_id=version,
         tenant_id=tenant,
         source_uri=record.raw_object_uri,
+        parser_version=diagnosis["document_structure"]["parser_version"],
     )
     facts = _fact_refs(db, store, report, original, at, for_review=for_review)
     if facts.keys() != set(report["authorized_fact_ids"]):
