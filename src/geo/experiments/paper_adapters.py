@@ -173,6 +173,7 @@ def staged_retrieval(
     *,
     top_k: int,
     mock_reranker: Callable | None = None,
+    dense_scores: dict[UUID, float] | None = None,
 ) -> dict:
     by_id = {row.version_id: row for row in documents}
     if (
@@ -184,8 +185,18 @@ def staged_retrieval(
         raise ValueError("E3 corpus must contain one version per family.")
     scores = bm25(query, {i: row.text for i, row in by_id.items()}, k1=1.2, b=0.75)
     retrieved = sorted(scores, key=lambda i: (-scores[i], i))
-    fused = rrf([retrieved], 60)
-    context = sorted(fused, key=lambda i: (-fused[i], i))[:top_k]
+    dense = []
+    if dense_scores is not None:
+        if set(dense_scores) != by_id.keys() or not all(
+            map(math.isfinite, dense_scores.values())
+        ):
+            raise ValueError(
+                "Dense scores must be finite for the same E3 source versions."
+            )
+        dense = sorted(dense_scores, key=lambda i: (-dense_scores[i], i))
+    fused = rrf([retrieved, dense], 60)
+    fused_order = sorted(fused, key=lambda i: (-fused[i], i))
+    context = fused_order[:top_k]
     ranked = (
         list(mock_reranker(query, tuple(context))) if mock_reranker else context.copy()
     )
@@ -197,8 +208,10 @@ def staged_retrieval(
     return {
         "query": query,
         "retrieval": "WP06_BM25_CPU",
-        "fusion": "WP06_RRF_SINGLE_LEXICAL_LIST",
-        "vectors": "NOT_RUN",
+        "fusion": "WP06_RRF_BM25_AND_DENSE"
+        if dense
+        else "WP06_RRF_SINGLE_LEXICAL_LIST",
+        "vectors": "EXTERNAL_DENSE_INPUT" if dense else "NOT_RUN",
         "reranking": "MOCK" if mock_reranker else "NOT_RUN",
         "generation": "MOCK",
         "raw_answer": answer,
@@ -210,6 +223,14 @@ def staged_retrieval(
                 "retrieval_rank": retrieved.index(doc.version_id) + 1
                 if doc.version_id in retrieved
                 else None,
+                **(
+                    {
+                        "dense_rank": dense.index(doc.version_id) + 1,
+                        "hybrid_rank": fused_order.index(doc.version_id) + 1,
+                    }
+                    if dense
+                    else {}
+                ),
                 "rerank_rank": ranked.index(doc.version_id) + 1
                 if mock_reranker and doc.version_id in ranked
                 else None,
