@@ -1,0 +1,17 @@
+{
+  "version": "infra-r1-long-zh-1",
+  "unit": "non-trailing Unicode code points, including Markdown",
+  "article_count": 30,
+  "pair_count": 150,
+  "shared_reference_sections": true,
+  "sha256_words": [
+    "9501eac5",
+    "d6ff4fab",
+    "19901f6b",
+    "564f1d33",
+    "2c252d26",
+    "457a56e2",
+    "96f96c9d",
+    "5cc91f0d"
+  ]
+}
