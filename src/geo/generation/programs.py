@@ -106,3 +106,37 @@ def technical_ticket(archive: dict) -> dict:
         "observed_reason": archive["original_decision"]["reason"],
         "body_modified": False,
     }
+
+
+# The evidence itself must assert this precise kind of fact, with one closed
+# sentence and no markdown or links. No date or bibliographic field is inferred.
+EVIDENCE_FORMS = {
+    "OP_07B": re.compile(r"统计口径[：:][^\r\n。；！？<>\[\]{}]{1,140}。"),
+    "OP_08B": re.compile(r"出处[：:][^\r\n。；！？<>\[\]{}]{1,140}。"),
+}
+
+
+def append_evidence(
+    operation_id: str,
+    block_id: str,
+    before: str,
+    evidence: dict[str, str],
+) -> tuple[EditProposal, list[str]]:
+    if len(evidence) != 1 or not before.endswith(("。", "！", "？", "；")):
+        raise fail(
+            "ERR_GENERATION_EVIDENCE_FORM",
+            "A single bound evidence sentence and a closed target clause are required.",
+        )
+    identifier, quote = next(iter(evidence.items()))
+    if (
+        not EVIDENCE_FORMS[operation_id].fullmatch(quote)
+        or quote in before
+        or "://" in quote
+    ):
+        raise fail(
+            "ERR_GENERATION_EVIDENCE_FORM",
+            "Evidence does not match the operation's exact sentence form.",
+        )
+    return EditProposal(block_id=block_id, action="replace", new_text=before + quote), [
+        identifier
+    ]

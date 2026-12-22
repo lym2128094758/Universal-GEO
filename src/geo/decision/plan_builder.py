@@ -57,6 +57,7 @@ RECIPES = {
     "STR_CORE_0007": ("OP_07B", "replace", "仅绑定获授权的时间口径。"),
     "STR_CORE_0008": ("OP_08B", "replace", "仅补入获授权的出处信息。"),
     "STR_CORE_0009": ("OP_09A", "heading_replace", "保留原有实体，核对已登记全称。"),
+    "STR_CORE_0010": ("OP_10A", "replace", "仅明确已有且可证实的段落实体。"),
     "STR_CORE_0013": ("OP_13B", "replace", "仅在目标段绑定获授权的数值与条件。"),
     "STR_CORE_0014": ("OP_14A", "insert_after", "仅附上经授权的适用边界。"),
 }

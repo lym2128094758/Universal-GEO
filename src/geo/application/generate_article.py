@@ -146,6 +146,7 @@ def generate(
                 _evidence(db, store, archive),
                 provider_factory,
                 brand_alias=brand_alias,
+                gateway_engine=db.engine,
             )
             result |= receipt | {
                 "status": "TECHNICAL_TICKET"

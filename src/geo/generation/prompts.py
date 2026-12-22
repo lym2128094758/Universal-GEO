@@ -35,6 +35,12 @@ def make_request(
         project_id=UUID(archive["scope"]["project_id"]),
         trace_id=UUID(archive["plan"]["trace_id"]),
         task_type="generation",
+        generation_run_id=UUID(archive["decision_id"])
+        if archive.get("decision_id")
+        else None,
+        material_ids=tuple(
+            UUID(archive["fact_refs"][fact]["source_material_id"]) for fact in evidence
+        ),
         messages=(
             Message(role="system", content=ANCHOR),
             Message(

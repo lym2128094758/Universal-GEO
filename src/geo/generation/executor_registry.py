@@ -66,6 +66,20 @@ IMPLEMENTED["OP_09A"] = ExecutorSpec(
     False,
     True,
 )
+for code, kind in (("OP_07B", "temporal_metadata"), ("OP_08B", "source_citation")):
+    IMPLEMENTED[code] = ExecutorSpec(
+        code,
+        "1.0.0",
+        "wp12b2-verbatim-evidence",
+        "1.0.0",
+        "DETERMINISTIC_PROGRAM",
+        ("replace",),
+        ("PARAGRAPH",),
+        ("versioned_document", kind),
+        (kind,),
+        False,
+        True,
+    )
 for technical in ("OP_16A", "OP_16B", "OP_16C", "OP_16D"):
     IMPLEMENTED[technical] = ExecutorSpec(
         technical,

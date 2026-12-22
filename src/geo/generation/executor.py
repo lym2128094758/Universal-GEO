@@ -18,10 +18,13 @@ from geo.generation.generation_models import (
     LLMControlledEditResponse,
 )
 from geo.generation.patch_engine import PatchBook, check_budget, fail, sha
-from geo.generation.programs import expand_brand, technical_ticket
+from geo.generation.programs import append_evidence, expand_brand, technical_ticket
 from geo.generation.prompts import PROMPT_VERSION, make_request
 from geo.infrastructure.llm.adapter import Model, ModelError
+from geo.infrastructure.llm.authorization import Authorization
+from geo.infrastructure.llm.budget import BudgetLedger
 from geo.infrastructure.llm.mock import MockLLMProviderAdapter
+from geo.infrastructure.llm.router import Binding, ModelGateway, RetryPolicy, Router
 
 
 def _mock_response(
@@ -82,7 +85,12 @@ def _built_in_mock(
 
 
 def execute(
-    book: PatchBook, facts: dict[str, str], provider_factory=None, *, brand_alias=None
+    book: PatchBook,
+    facts: dict[str, str],
+    provider_factory=None,
+    *,
+    brand_alias=None,
+    gateway_engine=None,
 ) -> tuple[bytes, dict]:
     start = perf_counter()
     archive = book.archive
@@ -121,18 +129,33 @@ def execute(
                 "ERR_GENERATION_CONTEXT_LIMIT",
                 "The bound source block exceeds the local context cap.",
             )
+        evidence = {key: facts[key] for key in slot["allowed_fact_ids"]}
         if spec.executor_type == "DETERMINISTIC_PROGRAM":
             for key, before in local.items():
-                edit, alias = expand_brand(key, before, brand_alias)
+                alias = None
+                if spec.operation_id == "OP_09A":
+                    edit, alias = expand_brand(key, before, brand_alias)
+                    citations = []
+                else:
+                    edit, citations = append_evidence(
+                        spec.operation_id, key, before, evidence
+                    )
                 checks.append(
-                    verify_change(before, edit.new_text, key, {}, [], known_alias=alias)
+                    verify_change(
+                        before,
+                        edit.new_text,
+                        key,
+                        evidence,
+                        citations,
+                        known_alias=alias,
+                    )
                 )
                 book.stage(
                     edit,
                     slot,
                     spec.executor_id,
                     spec.executor_version,
-                    [],
+                    citations,
                     sha(before.encode()),
                 )
             check_budget(archive, book.patches)
@@ -142,7 +165,6 @@ def execute(
                 "ERR_GENERATION_OPERATION_UNAVAILABLE",
                 "This mock interface requires an app-owned fixture.",
             )
-        evidence = {key: facts[key] for key in slot["allowed_fact_ids"]}
         request = make_request(archive, slot, local, evidence)
         provider = (
             provider_factory(archive, slot, local)
@@ -154,7 +176,60 @@ def execute(
                 "ERR_GENERATION_PROVIDER_FORBIDDEN",
                 "Only the exact isolated mock adapter is admitted.",
             )
-        proposal, model, attempts = _mock_response(provider, request)
+        if gateway_engine is None:
+            proposal, model, attempts = _mock_response(provider, request)
+        else:
+            # Fixture-only routing envelope; no provider capability claim is made.
+            if provider.model.capabilities.max_context < 32768:
+                provider.model = provider.model.model_copy(
+                    update={
+                        "capabilities": provider.model.capabilities.model_copy(
+                            update={"max_context": 32768}
+                        ),
+                    }
+                )
+            gateway = ModelGateway(
+                Router({"generation": (Binding(provider.model, provider),)}),
+                Authorization(gateway_engine),
+                BudgetLedger(gateway_engine),
+                policies={
+                    "generation": RetryPolicy(
+                        timeout=5,
+                        total_timeout=12,
+                        network_attempts=3,
+                        total_attempts=3,
+                    )
+                },
+            )
+            try:
+                response, parsed = gateway.structured(
+                    book.ir.tenant_id, request, LLMControlledEditResponse
+                )
+            except ModelError as exc:
+                raise fail(
+                    "ERR_GENERATION_RESPONSE_INVALID"
+                    if exc.code
+                    in {
+                        "ERR_SCHEMA_INVALID",
+                        "ERR_MODEL_JSON_SYNTAX",
+                        "ERR_MODEL_JSON_SCHEMA",
+                    }
+                    else exc.code,
+                    "WP07 mock dispatch could not produce an admissible response.",
+                ) from None
+            if not response.is_mock or not response.model_snapshot_id:
+                raise fail(
+                    "ERR_GENERATION_PROVIDER_FORBIDDEN",
+                    "An isolated mock response is required.",
+                )
+            proposal = LLMControlledEditResponse.model_validate(parsed.model_dump())
+            model = response.model_snapshot_id
+            attempts = [
+                {
+                    "status": "WP07_GATEWAY_COMPLETED",
+                    "fixture_usage": response.usage.model_dump(),
+                }
+            ]
         models.append(model)
         calls.append(
             {
