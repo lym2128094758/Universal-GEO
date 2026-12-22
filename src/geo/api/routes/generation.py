@@ -14,6 +14,8 @@ from geo.application.content_errors import ContentError, forbidden
 from geo.application.edit_preflight import PreviewMode, assess, checked_source
 from geo.application.generate_article import generate
 from geo.application.plan_review import current_source, load_archive
+from geo.document_processing.ir import PASTE_PARSER_VERSION
+from geo.document_processing.source_relations import analyze_relations, render_preview
 from geo.generation.diff import markdown_diff
 from geo.generation.executor_registry import inventory
 from geo.generation.generation_models import GenerateRequest
@@ -208,4 +210,48 @@ def _preview_bound_heading(source, record, raw):
     return preview_heading(raw, ir, source.blocks, max_changes) | {
         "mode": "SOURCE_PRESERVING",
         "execution_scope": "ISOLATED_SHADOW",
+    }
+
+
+@router.get("/optimization-runs/{run_id}/source-structure-preview")
+def source_structure_preview(
+    run_id: UUID,
+    project_id: UUID,
+    request: Request,
+    db: Database,
+    tenant: Tenant,
+    store: Store,
+    token: ReviewToken = None,
+):
+    _permit(request, tenant, project_id, token, store)
+    report = plan_repo.scope(
+        db, tenant=tenant, project=project_id, run=run_id, writing=False
+    )
+    if report["mode"] != "OFFLINE_SIMULATION" or report["action"] in {
+        "HOLD_PUBLISH",
+        "REJECT_UNRECOVERABLE",
+    }:
+        raise fail(
+            "ERR_PREVIEW_NOT_ELIGIBLE", "The source is held or outside isolation."
+        )
+    source, record, raw = checked_source(db, store, tenant, report)
+    ir = parse_source(raw, record, {"parser_version": PASTE_PARSER_VERSION})
+    if {str(block.block_id) for block in ir.blocks} != {
+        b["block_id"] for b in source.blocks
+    }:
+        raise fail(
+            "ERR_PREVIEW_SOURCE_PROFILE",
+            "The decision must bind a paste-parser snapshot.",
+        )
+    if ir.input_format not in {"markdown", "text"}:
+        raise fail(
+            "ERR_PREVIEW_SOURCE_PROFILE", "This display accepts Markdown or text."
+        )
+    relations = analyze_relations(raw, ir)
+    frozen = frozenset(b["block_id"] for b in source.blocks if b["access"] == "FROZEN")
+    return {
+        "relations": relations,
+        "preview": render_preview(raw, ir, relations, frozen),
+        "decision_action": report["action"],
+        "execution_eligible": False,
     }
