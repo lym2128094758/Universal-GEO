@@ -50,6 +50,7 @@ def test_multisector_diagnosis_and_planning(wp04, reviews):
                 source,
                 "numeric_spec",
                 f"r2-fact-{conflict}",
+                subject="虚构岩岭机床",
             ),
         )
         if conflict:
@@ -127,6 +128,13 @@ def test_multisector_diagnosis_and_planning(wp04, reviews):
             plan = build(wp04, decision, key + "-plan")
             assert plan.status_code == 201, plan.json()
             assert decision["query_intent_type"] == intent
+            if index == 8:
+                assert decision["action"] == "HOLD_PUBLISH"
+            if index in (5, 6):
+                facts_stage = next(
+                    item for item in decision["stages"] if item["step"] == 4
+                )
+                assert facts_stage["visible_reviewed_facts"] == 1
             stage = next(item for item in decision["stages"] if item["step"] == 9)
             if stage["blocks_task_for_missing_facts"]:
                 assert stage["candidate_fact_requests"]
