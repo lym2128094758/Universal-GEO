@@ -19,7 +19,8 @@ _CONTEXT_GUARD = re.compile(
 )
 _UPDATE = re.compile(
     r"取消|终止|作废|废止|撤回|失效|到期|停办|停招|停止|撤销|暂停|结束|封存|下线|不再|恢复|改为|改由|改用|"
-    r"取代|替换|以.{0,16}为准|更正|只限|仅限|除外|例外|不适用"
+    r"取代|替换|以.{0,16}为准|更正|只限|仅限|除外|例外|不适用|撤下|撤掉|移除|删除|"
+    r"成为历史|已成过往|已成历史|仅剩|只剩|只保留|仅保留|不提供任何"
 )
 _POINTER = re.compile(
     r"上述|以上|前文|此前所述|前述|该项|该服务|这个服务|本项|所有|这些|原有|前款"
@@ -31,6 +32,7 @@ _PARTS = re.compile(r"[、，；,;]|以及|或者|与|和|及")
 _ARCHIVE_TITLE = re.compile(
     r"历史(?:记录|日志|数据|档案|账单)(?=查询|检索|导出|下载|归档|功能|管理|$)"
 )
+_GENERIC_SECTION = re.compile(r"^(?:地区|校区|门店|分区)(?:概况|安排|一览|介绍)$")
 _AUTHOR_END = re.compile(
     r"(?:学校|夜校|工坊|服务站|公司|平台|中心|校区|门店|站|馆|系统|团队|机构|产品|型号|医院|院|厨房|工作室|店|器|台|所|厅|室)(?:已|现|将|正式|已经|均|$)"
 )
@@ -41,6 +43,12 @@ _SUBJECT_BOUNDARY = re.compile(
     r"仅在|仅向|只在|只对|只为|提供|支持|包含|包括|适用于|面向|要求|允许|保留|开放|接受|不提供|不含|须|可"
 )
 _VALUE = re.compile(r"\d+(?:\.\d+)?")
+_GROUP_REFERENCE = re.compile(
+    r"以上|上述|前述|所列|这[一二两三四五六七八九十\d]*项|"
+    r"原有的?[一二两三四五六七八九十\d]+项"
+)
+_SCOPE_RETRACTION = re.compile(r"(?:不(?:再)?提供|没有|取消).{0,4}教学服务")
+_PAST_ONLY = re.compile(r"(?:仅限|只限).{0,12}(?:去年|旧版|旧款|上学期|上一期)")
 
 
 def _finding(note: str, key: str) -> Finding:
@@ -75,13 +83,28 @@ def _evidence_blocks(raw: bytes, ir: DocumentIR):
             yield row, raw[row.source_byte_start : row.source_byte_end].decode()
 
 
-def _matches_update(text: str, owner: str, targets: tuple[str, ...]) -> bool:
+def _matches_update(
+    text: str, owner: str, targets: tuple[str, ...], *, adjacent: bool = False
+) -> bool:
     for line in re.split(r"[。！？\n]", text):
+        line = re.sub(r"^(?:更正|修正)[：:]\s*", "", line)
         event = _UPDATE.search(line)
         if event is None:
             continue
         prefix = line[: event.start()].strip()
         if re.search(r"(?:尚未|没有|并未|未曾|未)$", prefix):
+            continue
+        if re.search(r"(?:传言|传闻).{0,24}(?:不实|实际并未(?:取消|停止|撤销))", line):
+            continue
+        restoration = re.search(
+            r"(?:现(?:已|重新|决定)|目前已).{0,12}(?:开放|恢复|继续提供)", line
+        )
+        if restoration and (
+            event.start() >= restoration.start()
+            or re.search(
+                r"原计划|上学期|此前|上一期|暂停后", line[: restoration.start()]
+            )
+        ):
             continue
         if (
             owner not in line
@@ -91,6 +114,15 @@ def _matches_update(text: str, owner: str, targets: tuple[str, ...]) -> bool:
             continue
         if any(part in line for part in targets):
             return True
+        if adjacent or owner in line:
+            if _GROUP_REFERENCE.search(line) or (
+                owner in line and _PAST_ONLY.search(line)
+            ):
+                return True
+            if _SCOPE_RETRACTION.search(line) and any(
+                re.search(r"教学|作业|教师|演练|授课", target) for target in targets
+            ):
+                return True
         if _POINTER.search(line) or (
             owner in line and re.search(r"所有|整体|全部", line)
         ):
@@ -134,6 +166,7 @@ def summary_findings(
         )
         if any(
             _CONTEXT_GUARD.search(_ARCHIVE_TITLE.sub("", section))
+            and not _GENERIC_SECTION.fullmatch(section)
             for section in (*block.heading_path, title)
         ):
             results.append(_finding("WP13_EXEC001_HEADING_SCOPE_LOST", key))
@@ -149,7 +182,13 @@ def summary_findings(
             if len(token := item.strip("。 ：")) > 1 and token not in _GENERIC
         )
         events = any(
-            _matches_update(unit.text, head, targets)
+            _matches_update(
+                unit.text,
+                head,
+                targets,
+                adjacent=unit.heading_path == block.heading_path
+                and 0 < unit.block_index - block.block_index <= 2,
+            )
             or (
                 unit.block_index == block.block_index + 1
                 and unit.heading_path == block.heading_path
@@ -161,13 +200,17 @@ def summary_findings(
             if unit.id != str(block.block_id)
         )
         tail = raw_block[occurrence.end() :].strip()
-        if events or (
-            tail
-            and (
-                _POINTER.search(tail)
-                or tail.startswith(("但", "除", "若", "仅", "例外"))
+        if (
+            events
+            or _matches_update(tail, head, targets, adjacent=True)
+            or (
+                tail
+                and (
+                    _POINTER.search(tail)
+                    or tail.startswith(("但", "除", "若", "仅", "例外"))
+                )
+                and _UPDATE.search(tail)
             )
-            and _UPDATE.search(tail)
         ):
             results.append(_finding("WP13_EXEC001_CONTEXT_UPDATE_UNRESOLVED", key))
     return results

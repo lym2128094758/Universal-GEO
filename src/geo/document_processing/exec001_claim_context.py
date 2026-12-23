@@ -51,6 +51,7 @@ _HEADS = (
 _MODIFIERS = re.compile(
     r"(?:仅|只|限于|例外|除外|不同校区|分店|门店|校区|分区|地区|适用对象|工作日|节假日|特定型号|基线|对照组|统计口径)"
 )
+_STRUCTURAL_HEADING = re.compile(r"^(?:门店|校区|分区|地区)(?:安排|概况|介绍|一览)$")
 _DATE = re.compile(
     r"\d{4}\s*年|截至|有效期|有效至|期满|自.{1,12}起|\d+\s*(?:月|日)(?:起|前|后|限定)"
 )
@@ -73,6 +74,19 @@ _CLAIM_ACTION = re.compile(
 UPDATE_ACTION = re.compile(
     r"废止|撤回|撤销|取消|作废|停办|暂停|不再|停止|到期|终止|下线|失效|"
     r"改为|改由|改用|取代|替换|更正|恢复|仅限|只限|不适用|除外|例外|以.{1,12}为准"
+)
+_REVISED_AVAILABILITY = re.compile(
+    r"撤下|移除|删除|撤掉|已结束|已成(?:为)?(?:历史|过往)|(?:只|仅)(?:剩|保留|提供)|"
+    r"(?:一项|一个|任何).{0,6}(?:没有|不提供)|不提供(?:任何|全部)|原计划撤销"
+)
+_COLLECTION = re.compile(
+    r"上述|以上|前述|这(?:[一二两三四五六七八九十\d]+)?项|"
+    r"(?:原有|所列|以上|前述)的?[一二两三四五六七八九十\d]+项"
+)
+_TEACHING = re.compile(r"教学|课堂|作业|授课|教务|分组演练|教师示范")
+_RESTORED = re.compile(r"(?:现已|目前已|现决定)[^。；]{0,14}(?:恢复|重新开放|继续提供)")
+_DISAVOWED = re.compile(
+    r"(?:传言|传闻)[^。；]{0,24}(?:不实|实际并未(?:取消|停止|撤销))"
 )
 _ARCHIVAL_FUNCTION = re.compile(
     r"历史(?:记录|日志|数据|档案|账单)(?=查询|检索|导出|下载|归档|功能|管理|查询功能|$)"
@@ -102,6 +116,7 @@ def _explicit_other_subject(body: str, subject: str, event: re.Match) -> bool:
     if (
         _REFERENT.search(prefix)
         or _PRECONDITION.search(prefix)
+        or prefix.startswith(("仅提供", "只提供", "仅保留", "只保留"))
         or re.search(r"此前所述|前文|前述|上述", prefix)
     ):
         return False
@@ -116,15 +131,35 @@ def _explicit_other_subject(body: str, subject: str, event: re.Match) -> bool:
     )
 
 
-def _related_update(body: str, subject: str, objects: tuple[str, ...]) -> bool:
+def _related_update(
+    body: str, subject: str, objects: tuple[str, ...], *, nearby: bool = False
+) -> bool:
     for sentence in re.split(r"[。！？\n]", body):
-        action = UPDATE_ACTION.search(sentence)
+        sentence = re.sub(r"^(?:更正|修正)[：:]\s*", "", sentence)
+        availability = _REVISED_AVAILABILITY.search(sentence)
+        action = UPDATE_ACTION.search(sentence) or availability
         if not action or _explicit_other_subject(sentence, subject, action):
             continue
+        if _DISAVOWED.search(sentence):
+            continue
+        if restored := _RESTORED.search(sentence):
+            earlier = sentence[: restored.start()]
+            if action.start() >= restored.start() or re.search(
+                r"此前|过去|上学期|上一期|原计划|暂停后", earlier
+            ):
+                continue
         if re.search(r"(?:尚未|没有|并未|未曾|未)\s*$", sentence[: action.start()]):
             continue
         if any(
             not _GENERIC_TARGET.fullmatch(obj) and obj in sentence for obj in objects
+        ):
+            return True
+        if (nearby or subject in sentence) and (
+            _COLLECTION.search(sentence)
+            or (
+                re.search(r"不提供任何教学|不再提供教学|无教学服务", sentence)
+                and any(_TEACHING.search(obj) for obj in objects)
+            )
         ):
             return True
         if (
@@ -197,7 +232,10 @@ def classify(
             break
         if (
             _DATE.search(heading)
-            or _MODIFIERS.search(heading)
+            or (
+                _MODIFIERS.search(heading)
+                and not _STRUCTURAL_HEADING.fullmatch(heading)
+            )
             or _ATTRIBUTION.search(heading)
         ):
             state = ClaimStatus.UNKNOWN
@@ -211,7 +249,13 @@ def classify(
         if unit.id == str(block.block_id):
             continue
         scope = unit.heading_path == headings
-        if _related_update(unit.text, subject, attributes) or (
+        if _related_update(
+            unit.text,
+            subject,
+            attributes,
+            nearby=scope
+            and unit.block_index in {block.block_index + 1, block.block_index + 2},
+        ) or (
             scope
             and unit.block_index == block.block_index + 1
             and (
@@ -227,7 +271,7 @@ def classify(
         if (
             _REFERENT.search(rest.strip())
             or _PRECONDITION.search(rest.strip())
-            or _related_update(rest, subject, attributes)
+            or _related_update(rest, subject, attributes, nearby=True)
             or _ATTRIBUTION.search(earlier)
             or _DATE.search(earlier)
             or _status(earlier) is not None
