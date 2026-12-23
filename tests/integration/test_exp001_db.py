@@ -19,7 +19,7 @@ def test_migration_round_trip(db):
     config = Config("alembic.ini")
     command.upgrade(config, "0022_exp_isolated")
     command.downgrade(config, "0021_infra_sim_observations")
-    command.upgrade(config, "head")
+    command.upgrade(config, "0022_exp_isolated")
     with db.begin() as conn:
         assert (
             conn.scalar(text("SELECT version_num FROM alembic_version"))
