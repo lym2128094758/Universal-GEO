@@ -32,7 +32,7 @@ from geo.generation.patch_engine import measure
 from geo.generation.semantic_templates import PROFILES as SEMANTIC_PROFILES
 from geo.generation.semantic_templates import TEMPLATES as SEMANTIC_TEMPLATES
 from geo.generation.semantic_templates import variants
-from geo.infrastructure.db.repos.article_repo import get_article, get_version
+from geo.infrastructure.db.repos.article_repo import get_article
 from geo.infrastructure.db.repos.decision_repo import experiment_grant, load_snapshot
 from geo.infrastructure.db.repos.retention_repo import raw_record, read_verified
 from geo.infrastructure.db.repos.strategy_repo import (
@@ -40,6 +40,7 @@ from geo.infrastructure.db.repos.strategy_repo import (
     operations_for,
     read_policy,
 )
+from geo.infrastructure.db.repos.workflow_source import workflow_root, workflow_version
 from geo.infrastructure.storage.object_store import ObjectStore, StorageError
 from geo.shared.contracts.enums import ActionType
 from geo.strategies.lifecycle import freshness
@@ -384,9 +385,9 @@ def bind_source(
         ):
             raise blocked("ERR_PLAN_EXPERIMENT_STALE", "Experiment approval changed.")
     version, project = UUID(report["article_version_id"]), UUID(report["project_id"])
-    article = get_version(db, version)
+    article = workflow_version(db, version)
     latest = get_article(db, article.source_article_id)
-    if latest.version_id != version or (
+    if latest.version_id != (workflow_root(db, version) or version) or (
         article.tenant_id,
         article.project_id,
         str(article.root_family_id),

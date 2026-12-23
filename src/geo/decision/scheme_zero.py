@@ -45,7 +45,6 @@ from geo.generation.semantic_templates import (
     TEMPLATES,
 )
 from geo.generation.semantic_templates import POLICY as SEMANTIC_POLICY
-from geo.infrastructure.db.repos.article_repo import get_version
 from geo.infrastructure.db.repos.decision_repo import (
     experiment_grant,
     history_at,
@@ -62,6 +61,7 @@ from geo.infrastructure.db.repos.strategy_repo import (
     read_graph,
     read_policy,
 )
+from geo.infrastructure.db.repos.workflow_source import workflow_version
 from geo.infrastructure.storage.object_store import ObjectStore, StorageError
 from geo.shared.contracts.enums import ActionType
 from geo.strategies.lifecycle import freshness
@@ -83,7 +83,7 @@ SUMMARY = re.compile(r"^(摘要|要点|内容提要|执行摘要)(?:\s|[:：]|$)
 
 
 def _authorized_article(db: Connection, tenant: UUID, project: UUID, version: UUID):
-    article = get_version(db, version)
+    article = workflow_version(db, version)
     if (article.tenant_id, article.project_id) != (tenant, project):
         raise forbidden()
     return article

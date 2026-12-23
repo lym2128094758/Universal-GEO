@@ -13,8 +13,8 @@ from geo.generation.labeling import metadata
 from geo.generation.patch_engine import PatchBook, fail, parse_source
 from geo.generation.programs import brand_binding
 from geo.infrastructure.db.repos import generation_repo, plan_repo
-from geo.infrastructure.db.repos.article_repo import get_version
 from geo.infrastructure.db.repos.retention_repo import raw_record, read_verified
+from geo.infrastructure.db.repos.workflow_source import workflow_version
 from geo.infrastructure.storage.object_store import ObjectKey, StorageError
 
 APPROVAL_TTL = timedelta(hours=24)
@@ -117,7 +117,7 @@ def generate(
         return previous["receipt"]
 
     run_id = uuid4()
-    article = get_version(db, UUID(report["article_version_id"]))
+    article = workflow_version(db, UUID(report["article_version_id"]))
     candidate = uuid5(run_id, "candidate")
     result = {
         "run_id": str(run_id),

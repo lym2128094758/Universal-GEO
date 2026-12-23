@@ -21,13 +21,13 @@ from geo.features.extractors import CLAIM, Context, extract_features
 from geo.features.manifest import manifest
 from geo.features.pit import visible_at
 from geo.features.scope import Computation, FeatureScope
-from geo.infrastructure.db.repos.article_repo import get_version
 from geo.infrastructure.db.repos.feature_pit import write_scoped_feature
 from geo.infrastructure.db.repos.retention_repo import (
     ancestry,
     raw_record,
     read_verified,
 )
+from geo.infrastructure.db.repos.workflow_source import workflow_version
 from geo.infrastructure.storage.object_store import ObjectStore, StorageError
 
 
@@ -61,7 +61,7 @@ class DiagnosisRequest(Input):
 
 
 def source_version(db: Connection, article_id: UUID, payload: DiagnosisRequest):
-    version = get_version(db, payload.article_version_id)
+    version = workflow_version(db, payload.article_version_id)
     if (
         version.project_id != payload.project_id
         or version.source_article_id != article_id

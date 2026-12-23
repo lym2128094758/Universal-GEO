@@ -82,6 +82,18 @@ def get_article(db: Connection, article_id: UUID) -> ArticleView:
 def get_version(
     db: Connection, version_id: UUID, store: ObjectStore | None = None
 ) -> VersionView:
+    return _read_version(db, version_id, store, isolated=False)
+
+
+def _read_version(
+    db: Connection, version_id: UUID, store: ObjectStore | None, *, isolated: bool
+) -> VersionView:
+    # Separate fixed policy branches. Public get_version always selects the ordinary branch.
+    predicate = (
+        "v.origin_type='system_generated' AND v.structured_meta->>'wp12_isolated'='true'"
+        if isolated
+        else "v.structured_meta->>'wp12_isolated' IS DISTINCT FROM 'true'"
+    )
     row = (
         db.execute(
             text(f"""SELECT {VERSION_COLUMNS}, v.content_markdown,
@@ -89,7 +101,7 @@ def get_version(
              COALESCE(v.structured_meta->>'raw_body_uri', a.raw_body_uri) AS raw_body_uri,
              COALESCE(v.structured_meta->>'raw_html_uri', a.raw_html_uri) AS raw_html_uri
              {BY_VERSION} WHERE v.version_id=:version_id AND {AUTHORIZED_VERSION}
-               AND v.structured_meta->>'wp12_isolated' IS DISTINCT FROM 'true'"""),
+               AND {predicate}"""),
             {"version_id": version_id},
         )
         .mappings()
