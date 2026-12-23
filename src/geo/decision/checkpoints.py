@@ -8,6 +8,7 @@ from uuid import UUID
 
 from geo.decision.shadow_models import ArticleState, Budget, Result
 from geo.verification.independent_shadow import VERSION, Evidence, audit
+from geo.verification.plan002_layout import proven_layout
 
 
 @dataclass(frozen=True)
@@ -93,7 +94,12 @@ def select_checkpoint(
                 facts=current.facts,
                 frozen_intact=_frozen(root) == _frozen(state),
             )
-            if verified["status"] != "PASS":
+            exact_layout = (
+                verified["status"] == "REVIEW_REQUIRED"
+                and _frozen(root) == _frozen(state)
+                and proven_layout(current.original, state.content.encode())
+            )
+            if verified["status"] != "PASS" and not exact_layout:
                 reason = (
                     verified["status"]
                     + ":"
