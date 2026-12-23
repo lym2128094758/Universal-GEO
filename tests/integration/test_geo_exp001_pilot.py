@@ -59,6 +59,7 @@ def test_pilot001_a_real_paired_retrieval(wp04):
             f"/article-versions/{variant['G11']}/integrity", headers=wp04.headers()
         )
         assert receipt.status_code == 200 and len(receipt.json()["chain"]) == 4
+    runtime = Path(os.environ["GEO_EXP001_BGE"]) if output else None
     protocols = configure(
         run,
         {family_book[row["family"]]: row["industry"] for row in families},
@@ -71,6 +72,7 @@ def test_pilot001_a_real_paired_retrieval(wp04):
         "E3" if output else "E0",
         "OFFLINE_LOCAL",
         manifest_hash=full,
+        model_version=runtime.name if runtime else None,
     )
     clock = perf_counter()
     with session(wp04.db, run) as db:
@@ -84,8 +86,7 @@ def test_pilot001_a_real_paired_retrieval(wp04):
             )
         }
         index = None
-        if output:
-            runtime = Path(os.environ["GEO_EXP001_BGE"])
+        if runtime is not None:
             provider = LocalOnnxEmbedding(
                 runtime / "model_quantized.onnx",
                 runtime / "tokenizer.json",

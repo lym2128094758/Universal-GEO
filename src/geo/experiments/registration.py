@@ -60,6 +60,7 @@ class Protocol(Strict):
     platform: Text
     surface_type: Literal["local_offline", "api_fixed_context"]
     model_version: Text
+    real_model: bool = False
     window_start: AwareDatetime
     window_end: AwareDatetime
     primary: tuple[Text, ...] = Field(min_length=1)
@@ -93,6 +94,10 @@ class Protocol(Strict):
             or self.window_start >= self.window_end
             or (self.environment == "E2" and self.source != "SIMULATED")
             or (self.environment == "E3" and self.repeats != 1)
+            or (
+                self.real_model
+                and (self.source != "OFFLINE_LOCAL" or self.environment != "E3")
+            )
         ):
             raise ValueError("Incomplete or incompatible preregistration profile.")
         return self

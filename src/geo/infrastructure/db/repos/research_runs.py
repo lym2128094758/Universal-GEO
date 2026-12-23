@@ -213,6 +213,9 @@ def record(
     ):
         raise ValueError("Query does not belong to the assigned family.")
     _assert_version(db, scope, assigned.family_id, observation.article_version_id)
+    now = db.scalar(text("SELECT statement_timestamp()"))
+    if not protocol.window_start <= now < protocol.window_end:
+        raise ValueError("Observation is outside its preregistered window.")
     params = (
         asdict(scope)
         | observation.model_dump()
@@ -328,6 +331,12 @@ def settle(db: Connection, scope: RunScope, *, actor: str) -> dict:
         "preregistration_hash": protocol.preregistration_hash,
         "source": protocol.source,
         "environment": protocol.environment,
+        "simulated": protocol.source == "SIMULATED",
+        "real_model": protocol.real_model,
+        "real_network": False,
+        "real_publication": False,
+        "customer_authorized_data": False,
+        "formal_evidence_allowed": False,
         "assigned": len(assigned),
         "expected": expected,
         "outcomes": dict(Counter(row.state for row in data)),

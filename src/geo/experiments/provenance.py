@@ -41,10 +41,14 @@ class Profile(Strict):
 def fact_outcome(labels: Iterable[EvidenceState]) -> dict:
     labels = tuple(labels)
     if EvidenceState.REFUTED in labels:
-        denominator = len(labels) - labels.count(EvidenceState.NOT_APPLICABLE)
+        refuted = labels.count(EvidenceState.REFUTED)
+        supported = labels.count(EvidenceState.SUPPORTED)
+        unresolved = any(
+            x in labels for x in (EvidenceState.UNKNOWN, EvidenceState.NOT_RUN)
+        )
         return {
             "state": EvidenceState.REFUTED,
-            "value": 1 - labels.count(EvidenceState.REFUTED) / denominator,
+            "value": None if unresolved else supported / (supported + refuted),
             "gate": False,
         }
     if not labels or EvidenceState.UNKNOWN in labels:

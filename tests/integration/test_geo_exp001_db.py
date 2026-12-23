@@ -42,6 +42,7 @@ def configure(
     source,
     *,
     manifest_hash=None,
+    model_version=None,
 ):
     now = datetime.now(UTC)
     return Protocol(
@@ -62,7 +63,8 @@ def configure(
         query_pool_version="pilot001-a-v1",
         platform="local_rag",
         surface_type="local_offline",
-        model_version="explicit-profile",
+        model_version=model_version or "explicit-profile",
+        real_model=model_version is not None,
         window_start=now - timedelta(minutes=1),
         window_end=now + timedelta(hours=2),
         primary=("PILOT_RECALL",),
