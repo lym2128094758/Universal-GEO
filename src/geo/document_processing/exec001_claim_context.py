@@ -82,6 +82,9 @@ _SPLIT_OBJECTS = re.compile(r"[、，；,;]|以及|或者|与|和|及")
 _QUALIFIER_TAIL = re.compile(
     r"^(?:仅|只|适用|面向|不含|不提供|例外|除外|前提|若|如|但)"
 )
+_DISTINCT_ACTOR = re.compile(
+    r"^(?:别|其他|另(?:一|一所|一家|一处)?)(?:院|馆|校|机构|门店|单位|团队)(?:已|现|将|正式|已经|\s|$)"
+)
 
 
 def _objects(value: str) -> tuple[str, ...]:
@@ -102,6 +105,8 @@ def _explicit_other_subject(body: str, subject: str, event: re.Match) -> bool:
         or re.search(r"此前所述|前文|前述|上述", prefix)
     ):
         return False
+    if _DISTINCT_ACTOR.match(prefix):
+        return True
     # Recognize an explicit name with an organization/product designator only.
     return bool(
         re.match(
