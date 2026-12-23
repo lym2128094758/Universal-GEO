@@ -54,6 +54,7 @@ def main():
     data = [
         json.loads(p.read_text(encoding="utf8"))
         for p in sorted(args.cohort.glob("*.json"))
+        if p.stem != "汇总"
     ]
     assert len(data) >= 6
     tokenizer_path = args.model / "tokenizer.json"
