@@ -7,10 +7,11 @@ from pathlib import Path
 
 from study_geo_plan001 import OBJECTIVE, scenario
 
+from geo.decision.checkpoints import Authority, select_checkpoint
 from geo.decision.shadow_models import Action, Edit, Kind, Verification
 from geo.decision.shadow_planner import Method, run
 from geo.decision.shadow_semantic_gate import require_independent
-from geo.verification.independent_shadow import Evidence
+from geo.verification.independent_shadow import VERSION, Evidence
 
 
 def replay(revoke):
@@ -62,7 +63,31 @@ def replay(revoke):
     result = run(root, new_ports, OBJECTIVE, Method.BEAM, simulate=True)
     assert result.action_path == ("round-1",)
     assert any(x.status == "VERIFICATION_BLOCKED" for x in result.attempts)
-    return result.model_dump(mode="json")
+    current = Authority(
+        root.tenant_id,
+        root.project_id,
+        root.as_of,
+        original,
+        True,
+        root.remaining,
+        frozenset({("synthetic", "1")}),
+        root.model_version,
+        VERSION,
+        tuple(replace(item, approved=False) for item in authorizations)
+        if revoke
+        else authorizations,
+    )
+    selected = select_checkpoint(
+        result,
+        current,
+        read_retained=lambda state: state.content.encode(),
+    )
+    assert selected.state is not None
+    assert selected.state.applied == (() if revoke else ("round-1",))
+    return result.model_dump(mode="json") | {
+        "currently_eligible": selected.state.fingerprint,
+        "checkpoint_revalidation": selected.checks,
+    }
 
 
 def main():
