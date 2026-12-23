@@ -30,6 +30,8 @@ def prepare(row, model_tokenizer):
             versions.append(
                 (f"candidate-{observation['round']}", outcome["diff"]["after"])
             )
+        elif (outcome := observation.get("result")) and outcome["can_continue"]:
+            versions.append((f"candidate-{outcome['round_index']}", outcome["text"]))
     for name, raw in versions:
         ir = parse_document(
             raw.encode(),
@@ -50,6 +52,9 @@ def main():
     parser.add_argument("cohort", type=Path)
     parser.add_argument("model", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument(
+        "--continuation", action="store_true", help="Evaluate the new business cohort."
+    )
     args = parser.parse_args()
     data = [
         json.loads(p.read_text(encoding="utf8"))
@@ -69,19 +74,23 @@ def main():
     )
     engine = create_engine(os.environ["GEO_TEST_ADMIN_DATABASE_URL"])
     args.output.mkdir(parents=True, exist_ok=True)
-    cohort = [
-        row
-        for row in data
-        if row["id"]
-        in {
-            "education-short",
-            "electronics-medium",
-            "industry-long",
-            "software-short",
-            "service-medium",
-            "tourism-long",
-        }
-    ]
+    cohort = (
+        [row for row in data if row.get("type") in ("B", "C")]
+        if args.continuation
+        else [
+            row
+            for row in data
+            if row["id"]
+            in {
+                "education-short",
+                "electronics-medium",
+                "industry-long",
+                "software-short",
+                "service-medium",
+                "tourism-long",
+            }
+        ]
+    )
     for row in cohort:
         start = perf_counter()
         prepared = list(prepare(row, tokenizer))
