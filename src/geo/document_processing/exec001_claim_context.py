@@ -4,6 +4,7 @@ import re
 from dataclasses import dataclass
 from enum import StrEnum
 
+from geo.document_processing.context_units import context_units
 from geo.document_processing.ir import Block, DocumentIR
 
 
@@ -24,7 +25,7 @@ class ClaimStatus(StrEnum):
 _HEADS = (
     (
         ClaimStatus.HISTORICAL,
-        r"历史|往期|旧版|原版本|旧方案|此前|过去|曾经|旧款|旧口径|再开放前|(?:停办|中止|取消|下线|变更|更换|退出|收官)前|上(?:一|个)?学期|去年",
+        r"历史|往期|旧版|原版本|旧方案|此前|过去|曾经|旧款|旧口径|过往|早期|再开放前|(?:停办|中止|取消|下线|变更|更换|退出|收官)前|上(?:一|个)?学期|去年",
     ),
     (
         ClaimStatus.FUTURE,
@@ -39,7 +40,10 @@ _HEADS = (
         r"试运[行转]|试营业|试运营|试点|测试版|体验期|实验室|内测|演练",
     ),
     (ClaimStatus.ENDED, r"已结束|停止招生|已结项|结束后|停办|不再招"),
-    (ClaimStatus.CANCELLED, r"取消|撤销|终止|作废|下线|不再提供|停止提供"),
+    (
+        ClaimStatus.CANCELLED,
+        r"取消|撤销|终止|作废|废止|撤回|失效|下线|不再提供|停止提供",
+    ),
     (ClaimStatus.SUSPENDED, r"暂停|暂缓|停办期间|停止受理"),
     (ClaimStatus.RESUMED, r"恢复|重启|重新开放"),
     (ClaimStatus.SUPERSEDED, r"替换|取代|更新版|新版|修订|更正|变更|以本版为准"),
@@ -63,28 +67,68 @@ _ATTRIBUTION = re.compile(
     r"据称|传闻|用户评价|顾客评价|第三方(?:认为|称|评测)|自称|宣传(?:称|资料)|有望|据介绍|受访者|引述"
 )
 _NEGATION = re.compile(r"不再|不含|不得|不能|禁止|未|不提供|尚无")
-_CHANGING_OBJECTS = frozenset(
-    {
-        "服务",
-        "课程",
-        "招生",
-        "预约",
-        "退款",
-        "办理",
-        "权限",
-        "订单",
-        "工况",
-        "原价",
-        "价格",
-        "承诺",
-        "地区",
-        "版本",
-        "开放",
-        "样本",
-        "项目",
-        "档期",
-    }
+_CLAIM_ACTION = re.compile(
+    r"仅向.{1,28}?开放|只为.{1,28}?提供|不提供|不含|提供|支持|包含|包括|开放|保留|允许|接受|适用于|面向"
 )
+UPDATE_ACTION = re.compile(
+    r"废止|撤回|撤销|取消|作废|停办|暂停|不再|停止|到期|终止|下线|失效|"
+    r"改为|改由|改用|取代|替换|更正|恢复|仅限|只限|不适用|除外|例外|以.{1,12}为准"
+)
+_ARCHIVAL_FUNCTION = re.compile(
+    r"历史(?:记录|日志|数据|档案|账单)(?=查询|检索|导出|下载|归档|功能|管理|查询功能|$)"
+)
+_GENERIC_TARGET = re.compile(r"^(?:服务|活动|课程|项目|安排|办理|业务|通知|功能|事项)$")
+_SPLIT_OBJECTS = re.compile(r"[、，；,;]|以及|或者|与|和|及")
+_QUALIFIER_TAIL = re.compile(
+    r"^(?:仅|只|适用|面向|不含|不提供|例外|除外|前提|若|如|但)"
+)
+
+
+def _objects(value: str) -> tuple[str, ...]:
+    return tuple(
+        item
+        for x in _SPLIT_OBJECTS.split(value)
+        if len(item := x.strip("。 ：）()")) >= 2
+    )
+
+
+def _explicit_other_subject(body: str, subject: str, event: re.Match) -> bool:
+    prefix = body[: event.start()].strip().strip(" ：，,")
+    if subject in prefix:
+        return False
+    if (
+        _REFERENT.search(prefix)
+        or _PRECONDITION.search(prefix)
+        or re.search(r"此前所述|前文|前述|上述", prefix)
+    ):
+        return False
+    # Recognize an explicit name with an organization/product designator only.
+    return bool(
+        re.match(
+            r"^[㐀-鿿A-Za-z0-9·-]{2,36}(?:学校|夜校|工坊|服务站|公司|平台|中心|校区|门店|站|馆|系统|团队|机构|产品|型号|医院|厨房|工作室|店|器|台|所|厅|室)",
+            prefix,
+        )
+    )
+
+
+def _related_update(body: str, subject: str, objects: tuple[str, ...]) -> bool:
+    for sentence in re.split(r"[。！？\n]", body):
+        action = UPDATE_ACTION.search(sentence)
+        if not action or _explicit_other_subject(sentence, subject, action):
+            continue
+        if re.search(r"(?:尚未|没有|并未|未曾|未)\s*$", sentence[: action.start()]):
+            continue
+        if any(
+            not _GENERIC_TARGET.fullmatch(obj) and obj in sentence for obj in objects
+        ):
+            return True
+        if (
+            _REFERENT.search(sentence)
+            or re.search(r"(?:上述|前述|此前所述|该项|前款)", sentence)
+            or (subject in sentence and re.search(r"所有|整体|全部", sentence))
+        ):
+            return True
+    return False
 
 
 @dataclass(frozen=True)
@@ -114,10 +158,14 @@ class ClaimContext:
         )
 
 
-def _status(value: str) -> ClaimStatus:
+def _status(value: str) -> ClaimStatus | None:
     return next(
-        (state for state, pattern in _HEADS if re.search(pattern, value)),
-        ClaimStatus.CURRENT,
+        (
+            state
+            for state, pattern in _HEADS
+            if re.search(pattern, _ARCHIVAL_FUNCTION.sub("", value))
+        ),
+        None,
     )
 
 
@@ -139,7 +187,7 @@ def classify(
         else "",
     ):
         qualified = _status(heading)
-        if qualified != ClaimStatus.CURRENT:
+        if qualified is not None:
             state = qualified
             break
         if (
@@ -152,34 +200,32 @@ def classify(
     conflicts = []
     if _ATTRIBUTION.search(quote):
         state = ClaimStatus.UNKNOWN
-    # A later state event with an anaphor is unresolved by default. Do not bind it
-    # to whichever earlier sentence happened to be selected for the summary.
-    for other in ir.blocks:
-        if other.block_type != "PARAGRAPH" or other.block_id == block.block_id:
+    match = _CLAIM_ACTION.search(quote, len(subject))
+    attributes = _objects(quote[match.end() :]) if match else ()
+    for unit in context_units(ir):
+        if unit.id == str(block.block_id):
             continue
-        body = (other.original_text or "").strip()
-        if not body or other.source_byte_start is None:
-            continue
-        shares = other.heading_path == headings
-        effect = _STATE_EVENT.search(body)
-        continued = _REFERENT.search(body) or _PRECONDITION.search(body)
-        looks_relevant = subject in body and any(
-            word in quote and word in body for word in _CHANGING_OBJECTS
-        )
-        if (effect and (continued or looks_relevant)) or (
-            shares and continued and other.block_index == block.block_index + 1
+        scope = unit.heading_path == headings
+        if _related_update(unit.text, subject, attributes) or (
+            scope
+            and unit.block_index == block.block_index + 1
+            and (
+                _PRECONDITION.search(unit.text)
+                or _REFERENT.search(unit.text)
+                or _QUALIFIER_TAIL.search(unit.text)
+            )
         ):
-            conflicts.append(str(other.block_id))
+            conflicts.append(unit.id)
     # Nearby qualification within the same paragraph must travel in the excerpt.
     if block.original_text and quote != block.original_text.strip():
         earlier, _, rest = block.original_text.partition(quote)
         if (
             _REFERENT.search(rest.strip())
             or _PRECONDITION.search(rest.strip())
-            or _STATE_EVENT.search(rest)
+            or _related_update(rest, subject, attributes)
             or _ATTRIBUTION.search(earlier)
             or _DATE.search(earlier)
-            or _status(earlier) != ClaimStatus.CURRENT
+            or _status(earlier) is not None
         ):
             conflicts.append(str(block.block_id))
     evidence = tuple(dict.fromkeys(conflicts))
@@ -187,7 +233,7 @@ def classify(
         state = ClaimStatus.UNKNOWN
     return ClaimContext(
         subject,
-        "source_statement",
+        match[0] if match else "source_statement",
         quote,
         state,
         headings,

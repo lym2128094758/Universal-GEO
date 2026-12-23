@@ -5,7 +5,12 @@ from dataclasses import asdict, dataclass
 from hashlib import sha256
 from uuid import uuid5
 
-from geo.document_processing.exec001_claim_context import ClaimContext, classify
+from geo.document_processing.context_units import context_units
+from geo.document_processing.exec001_claim_context import (
+    UPDATE_ACTION,
+    ClaimContext,
+    classify,
+)
 from geo.document_processing.ir import DocumentIR
 from geo.experiments.sentence_evidence import extract
 
@@ -131,7 +136,9 @@ def summary(raw: bytes, ir: DocumentIR, blocks: list[dict]) -> Edit | None:
         and row.predicate in {"sentence", "timing_context"}
     ]
     chosen = []
-    for group in groups:
+    updates = context_units(ir)
+    headings = [b for b in ir.blocks if b.heading_level == 2]
+    for index, group in enumerate(groups):
         members = {b["block_id"] for b in group}
         matched = None
         for row in rows:
@@ -144,7 +151,21 @@ def summary(raw: bytes, ir: DocumentIR, blocks: list[dict]) -> Edit | None:
                 break
         if matched is None:
             if has_h2:
-                return None
+                heading = headings[index]
+                end = (
+                    headings[index + 1].source_byte_start
+                    if index + 1 < len(headings)
+                    else len(raw)
+                )
+                notices = [
+                    u for u in updates if heading.source_byte_end <= u.byte_start < end
+                ]
+                has_update = any(UPDATE_ACTION.search(u.text) for u in notices)
+                if not has_update or not all(
+                    UPDATE_ACTION.search(u.text) or u.kind == "TABLE_ROW"
+                    for u in notices
+                ):
+                    return None
             continue
         row, identifier = matched
         if any(b.object == row.text for b in chosen):

@@ -2,6 +2,7 @@
 
 import re
 
+from geo.document_processing.context_units import context_units
 from geo.document_processing.ir import DocumentIR
 from geo.verification.fact_gate import Finding
 
@@ -11,14 +12,14 @@ _CONTEXT_GUARD = re.compile(
     r"停办|停招|曾经|过往|往期|历史|早期|旧(?:版|款|方案|口径)|前一版本|此前|原版本|上学期|去年|"
     r"尚未|未获|未经|草案|拟议|提案|筹备|预计|将来|未来|计划|暂定|待(?:定|确认|审批|批准)|下季度|下一期|即将|"
     r"试点|试运[行转]|演练|内测|预览|体验期|实验室|试运营|试营业|"
-    r"停办|停招|停止(?:招生|提供|受理|办理)|终止|撤销|暂停|中止|过期|到期|取消|作废|结束|下线|"
+    r"停办|停招|停止(?:招生|提供|受理|办理)|终止|撤销|暂停|中止|过期|到期|取消|作废|废止|撤回|失效|结束|收官|下线|"
     r"恢复|重启|重新开放|再开放前|改版|取代|替换|新版|修订|更正|"
     r"仅|限于|例外|除外|校区|门店|地区|分区|统计口径|对照组|"
-    r"传闻|据称|受访|宣传|用户评价|第三方|访问反馈|\d{4}年|截至|有效期"
+    r"传闻|据称|受访|宣传|用户评价|顾客评价|第三方|访问反馈|\d{4}年|截至|有效期"
 )
 _UPDATE = re.compile(
-    r"取消|终止|作废|到期|停办|停招|停止|撤销|暂停|结束|封存|下线|不再|恢复|改为|改由|"
-    r"取代|替换|以.{0,16}为准|更正|仅限|除外|例外|不适用"
+    r"取消|终止|作废|废止|撤回|失效|到期|停办|停招|停止|撤销|暂停|结束|封存|下线|不再|恢复|改为|改由|改用|"
+    r"取代|替换|以.{0,16}为准|更正|只限|仅限|除外|例外|不适用"
 )
 _POINTER = re.compile(
     r"上述|以上|前文|此前所述|前述|该项|该服务|这个服务|本项|所有|这些|原有|前款"
@@ -26,25 +27,15 @@ _POINTER = re.compile(
 _RISKY_ATTRIBUTION = re.compile(
     r"传闻|据称|自称|用户评价|顾客评价|宣传称|第三方|评价称|受访|引述"
 )
-_ATTRIBUTES = (
-    "提供",
-    "包含",
-    "保留",
-    "支持",
-    "开放",
-    "课程",
-    "招生",
-    "服务",
-    "维护",
-    "预约",
-    "工况",
-    "样本",
-    "退款",
-    "价格",
-    "权限",
-    "办理",
-    "续航",
-    "保修",
+_PARTS = re.compile(r"[、，；,;]|以及|或者|与|和|及")
+_ARCHIVE_TITLE = re.compile(
+    r"历史(?:记录|日志|数据|档案|账单)(?=查询|检索|导出|下载|归档|功能|管理|$)"
+)
+_AUTHOR_END = re.compile(
+    r"(?:学校|夜校|工坊|服务站|公司|平台|中心|校区|门店|站|馆|系统|团队|机构|产品|型号|医院|厨房|工作室|店|器|台|所|厅|室)(?:已|现|将|正式|已经|均|$)"
+)
+_GENERIC = frozenset(
+    {"服务", "活动", "项目", "业务", "安排", "办理", "课程", "功能", "事项"}
 )
 _SUBJECT_BOUNDARY = re.compile(
     r"仅在|仅向|只在|只对|只为|提供|支持|包含|包括|适用于|面向|要求|允许|保留|开放|接受|不提供|不含|须|可"
@@ -84,6 +75,29 @@ def _evidence_blocks(raw: bytes, ir: DocumentIR):
             yield row, raw[row.source_byte_start : row.source_byte_end].decode()
 
 
+def _matches_update(text: str, owner: str, targets: tuple[str, ...]) -> bool:
+    for line in re.split(r"[。！？\n]", text):
+        event = _UPDATE.search(line)
+        if event is None:
+            continue
+        prefix = line[: event.start()].strip()
+        if re.search(r"(?:尚未|没有|并未|未曾|未)$", prefix):
+            continue
+        if (
+            owner not in line
+            and _AUTHOR_END.search(prefix)
+            and not _POINTER.search(prefix)
+        ):
+            continue
+        if any(part in line for part in targets):
+            return True
+        if _POINTER.search(line) or (
+            owner in line and re.search(r"所有|整体|全部", line)
+        ):
+            return True
+    return False
+
+
 def summary_findings(
     raw: bytes, source: DocumentIR, candidate: DocumentIR
 ) -> list[Finding]:
@@ -93,6 +107,7 @@ def summary_findings(
         return [_finding("WP13_EXEC001_SUMMARY_FORMAT_INVALID", "summary")]
     rows = list(_evidence_blocks(raw, source))
     results = []
+    units = context_units(source)
     for index, claim in enumerate(claims, 1):
         key = f"summary:{index}"
         # Exact complete statement rather than a substring inside a different claim.
@@ -118,29 +133,33 @@ def summary_findings(
             (b.normalized_text for b in source.blocks if b.block_type == "TITLE"), ""
         )
         if any(
-            _CONTEXT_GUARD.search(section) for section in (*block.heading_path, title)
+            _CONTEXT_GUARD.search(_ARCHIVE_TITLE.sub("", section))
+            for section in (*block.heading_path, title)
         ):
             results.append(_finding("WP13_EXEC001_HEADING_SCOPE_LOST", key))
         if _RISKY_ATTRIBUTION.search(raw_block[: occurrence.end()]):
             results.append(_finding("WP13_EXEC001_ATTRIBUTION_UNRESOLVED", key))
         if _CONTEXT_GUARD.search(raw_block[: occurrence.start()]):
             results.append(_finding("WP13_EXEC001_PRECEDING_SCOPE_LOST", key))
-        head = _SUBJECT_BOUNDARY.split(claim.removeprefix("结论："), maxsplit=1)[0]
-        terms = tuple(token for token in _ATTRIBUTES if token in claim)
-        events = [
-            text
-            for other, text in rows
-            if other.block_id != block.block_id
-            and _UPDATE.search(text)
-            and (
-                _POINTER.search(text)
-                or (
-                    len(head) > 1
-                    and head in text
-                    and any(term in text for term in terms)
+        parts = _SUBJECT_BOUNDARY.split(claim.removeprefix("结论："), maxsplit=1)
+        head = parts[0]
+        targets = tuple(
+            token
+            for item in _PARTS.split(parts[1] if len(parts) == 2 else "")
+            if len(token := item.strip("。 ：")) > 1 and token not in _GENERIC
+        )
+        events = any(
+            _matches_update(unit.text, head, targets)
+            or (
+                unit.block_index == block.block_index + 1
+                and unit.heading_path == block.heading_path
+                and unit.text.startswith(
+                    ("仅", "只限", "例外", "除外", "若", "不过", "前提")
                 )
             )
-        ]
+            for unit in units
+            if unit.id != str(block.block_id)
+        )
         tail = raw_block[occurrence.end() :].strip()
         if events or (
             tail
