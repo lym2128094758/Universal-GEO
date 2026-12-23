@@ -121,6 +121,45 @@ def test_original_abnormalities_and_new_candidates(wp04, actor, monkeypatch, leg
 def test_external_route_no_network_authority_budget_and_receipt(
     wp04, actor, reviews, monkeypatch, tmp_path, revoke_during_response
 ):
+    _exercise_external(
+        wp04, actor, reviews, monkeypatch, tmp_path, revoke_during_response
+    )
+
+
+@pytest.mark.parametrize("revoke_during_response", [False, True])
+def test_inkstone_mock_transport_reuses_real_wp12_and_wp13(
+    wp04, actor, reviews, monkeypatch, tmp_path, revoke_during_response
+):
+    _exercise_external(
+        wp04,
+        actor,
+        reviews,
+        monkeypatch,
+        tmp_path,
+        revoke_during_response,
+        inkstone=True,
+    )
+
+
+def _exercise_external(
+    wp04,
+    actor,
+    reviews,
+    monkeypatch,
+    tmp_path,
+    revoke_during_response,
+    *,
+    inkstone=False,
+):
+    provider = "intern_inkstone" if inkstone else "deepseek"
+    url = (
+        "https://discovery-api.intern-ai.org.cn/v1"
+        if inkstone
+        else "https://api.deepseek.com"
+    )
+    catalogue = f"{provider}:fixture-alias" if inkstone else "r4a-r1-fixture"
+    key_env = "GEO_INTERN_API_KEY" if inkstone else "GEO_R4A_R1_TEST_KEY"
+    unit = "INK_POINT" if inkstone else "CNY"
     _, _, headers, base = prepare(wp04, actor)
     tenant, project = wp04.tenants[0], UUID(base["project_id"])
     report = decide(
@@ -147,13 +186,13 @@ def test_external_route_no_network_authority_budget_and_receipt(
     material = UUID(m.json()["material_id"])
 
     model = Model(
-        provider="deepseek",
+        provider=provider,
         name="fixture-alias",
         config_version="test-r4a-r1",
         external=True,
-        catalogue_id="r4a-r1-fixture",
+        catalogue_id=catalogue,
         capabilities=Capabilities(
-            json_mode="object",
+            json_mode="prompt" if inkstone else "object",
             max_context=32768,
         ),
     )
@@ -164,9 +203,9 @@ def test_external_route_no_network_authority_budget_and_receipt(
                 "models": {
                     "one": {
                         "model": model.model_dump(mode="json"),
-                        "endpoint": "https://api.deepseek.com",
-                        "key_env": "GEO_R4A_R1_TEST_KEY",
-                        "thinking": "disabled",
+                        "endpoint": url,
+                        "key_env": key_env,
+                        "thinking": None if inkstone else "disabled",
                     }
                 },
                 "routes": {"generation": ["one"]},
@@ -174,7 +213,10 @@ def test_external_route_no_network_authority_budget_and_receipt(
         ),
         encoding="utf-8",
     )
-    monkeypatch.setenv("GEO_R4A_R1_TEST_KEY", "fixture")
+    monkeypatch.setenv(key_env, "fixture")
+    if inkstone:
+        monkeypatch.setenv("GEO_INTERN_BASE_URL", url)
+        monkeypatch.setenv("GEO_INTERN_MODEL", model.name)
     monkeypatch.delenv("GEO_WP12_EXTERNAL_CONFIG", raising=False)
     monkeypatch.delenv("GEO_WP12_EXTERNAL_PROJECTS", raising=False)
     wire = []
@@ -195,6 +237,7 @@ def test_external_route_no_network_authority_budget_and_receipt(
     )
 
     def handler(request):
+        assert str(request.url) == url + "/chat/completions"
         wire.append(json.loads(request.content))
         if revoke_during_response:
             with wp04.db.begin() as db:
@@ -214,7 +257,7 @@ def test_external_route_no_network_authority_budget_and_receipt(
                     "prompt_tokens": 57,
                     "completion_tokens": 28,
                     "total_tokens": 85,
-                    "prompt_cache_hit_tokens": 0,
+                    **({} if inkstone else {"prompt_cache_hit_tokens": 0}),
                 },
             },
         )
@@ -260,18 +303,21 @@ def test_external_route_no_network_authority_budget_and_receipt(
             (tenant,),
         )
         db.exec_driver_sql(
-            "INSERT INTO geo_core.llm_models(llm_model_id,provider_name,snapshot_version) VALUES ('r4a-r1-fixture','deepseek','alias')"
+            "INSERT INTO geo_core.llm_models(llm_model_id,provider_name,snapshot_version) VALUES (%s,%s,'alias')",
+            (catalogue, provider),
         )
         db.exec_driver_sql(
-            "INSERT INTO geo_core.llm_prices VALUES ('r4a-r1-fixture','fixture',2,2,4,now(),NULL,false)"
+            "INSERT INTO geo_core.llm_prices VALUES (%s,'fixture',1,2,4,now(),NULL,false,%s)",
+            (catalogue, unit),
         )
         db.exec_driver_sql(
             """INSERT INTO geo_core.llm_external_grants
                (tenant_id,project_id,provider,request_sha256,material_ids,reviewed_by,redacted,expires_at)
-               VALUES (%s,%s,'deepseek',%s,%s,'independent-isolated-fixture',true,now()+interval '1 hour')""",
+               VALUES (%s,%s,%s,%s,%s,'independent-isolated-fixture',true,now()+interval '1 hour')""",
             (
                 tenant,
                 project,
+                provider,
                 request_fingerprint(outbound, model, RESPONSE_SCHEMA),
                 [material],
             ),
@@ -279,9 +325,16 @@ def test_external_route_no_network_authority_budget_and_receipt(
     assert call("no-budget").json()["code"] == "ERR_BUDGET_EXHAUSTED"
     assert not wire
     with wp04.db.begin() as db:
-        db.exec_driver_sql(
-            "INSERT INTO geo_core.llm_budget_limits VALUES (%s,false,1,1,1)", (tenant,)
-        )
+        if inkstone:
+            db.exec_driver_sql(
+                "INSERT INTO geo_core.llm_budget_limits VALUES (%s,false,NULL,NULL,NULL,'INK_POINT',1,1,1)",
+                (tenant,),
+            )
+        else:
+            db.exec_driver_sql(
+                "INSERT INTO geo_core.llm_budget_limits VALUES (%s,false,1,1,1)",
+                (tenant,),
+            )
     ran = call("transport")
     if revoke_during_response:
         assert ran.status_code == 409 and ran.json()["code"] == "ERR_TENANT_FORBIDDEN"
@@ -306,7 +359,9 @@ def test_external_route_no_network_authority_budget_and_receipt(
                 == 1
             )
         save(
-            "模拟响应期间撤权.json",
+            f"{provider}-模拟响应期间撤权.json"
+            if inkstone
+            else "模拟响应期间撤权.json",
             {
                 "transport_calls": len(wire),
                 "external_requests": 0,
@@ -320,8 +375,16 @@ def test_external_route_no_network_authority_budget_and_receipt(
     assert receipt["candidate_version_id"] and not receipt["is_mock"]
     assert not receipt["publication_eligible"]
     assert receipt["result"]["token_in"] == 57 and receipt["result"]["token_out"] == 28
-    assert receipt["result"]["api_cost_cny"] > 0
-    assert len(wire) == 1 and wire[0]["thinking"] == {"type": "disabled"}
+    assert len(wire) == 1
+    if inkstone:
+        assert "thinking" not in wire[0] and "response_format" not in wire[0]
+        assert receipt["result"]["api_cost_cny"] == 0
+        attempt = receipt["calls"][0]["attempts"][0]
+        assert attempt["billing_unit"] == "INK_POINT"
+        assert float(attempt["charged_ink_points"]) == 0.000226
+    else:
+        assert receipt["result"]["api_cost_cny"] > 0
+        assert wire[0]["thinking"] == {"type": "disabled"}
     assert "现场工作" not in json.dumps(wire[0], ensure_ascii=False)
     qa = wp04.client.post(
         f"/article-versions/{receipt['candidate_version_id']}/verify",
@@ -349,9 +412,12 @@ def test_external_route_no_network_authority_budget_and_receipt(
     replay = call("after-revoke")
     assert len(wire) == 1
     save(
-        "真实适配器_MockTransport.json",
+        f"{provider}-真实适配器_MockTransport.json"
+        if inkstone
+        else "真实适配器_MockTransport.json",
         {
             "http_external_requests": 0,
+            "provider": provider,
             "mock_transport_calls": len(wire),
             "request": wire[0],
             "response_content": response_text,

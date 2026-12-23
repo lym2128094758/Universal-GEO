@@ -1,0 +1,25 @@
+{
+  "models": {
+    "inkstone": {
+      "model": {
+        "provider": "intern_inkstone",
+        "name": "ACCOUNT_CONFIRMED_MODEL_ID",
+        "config_version": "inkstone-reviewed-v1",
+        "catalogue_id": "intern_inkstone:ACCOUNT_CONFIRMED_MODEL_ID",
+        "external": true,
+        "capabilities": {
+          "json_mode": "prompt",
+          "streaming": false,
+          "max_context": 16384,
+          "max_output": 1200,
+          "rpm": 6,
+          "tpm": 32768,
+          "concurrency": 1
+        }
+      },
+      "endpoint": "https://discovery-api.intern-ai.org.cn/v1",
+      "key_env": "GEO_INTERN_API_KEY"
+    }
+  },
+  "routes": {"generation": ["inkstone"]}
+}

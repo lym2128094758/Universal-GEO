@@ -18,6 +18,7 @@ from geo.infrastructure.llm.adapter import (
     StreamEvent,
     Usage,
 )
+from geo.infrastructure.llm.inkstone import PROVIDER, official_endpoint
 
 
 def _check(response: httpx.Response) -> None:
@@ -102,6 +103,8 @@ class OpenAICompatible:
         client: httpx.Client | None = None,
         async_client: httpx.AsyncClient | None = None,
     ) -> None:
+        if model.provider == PROVIDER:
+            base_url = official_endpoint(base_url)
         url = httpx.URL(base_url)
         if (
             url.scheme != "https"
@@ -191,7 +194,7 @@ class OpenAICompatible:
                     timeout=timeout,
                     follow_redirects=False,
                 )
-            _check(response)
+            self._check_response(response)
             data = response.json()
             choice = data["choices"][0]
             return self._result(
@@ -208,8 +211,17 @@ class OpenAICompatible:
             raise ModelError("ERR_PROVIDER_TIMEOUT", ambiguous=True) from None
         except httpx.TransportError:
             raise ModelError("ERR_PROVIDER_TRANSPORT", ambiguous=True) from None
-        except (KeyError, IndexError, TypeError, ValueError):
+        except (AttributeError, KeyError, IndexError, TypeError, ValueError):
             raise ModelError("ERR_PROVIDER_RESPONSE", ambiguous=True) from None
+
+    def _check_response(self, response: httpx.Response) -> None:
+        try:
+            _check(response)
+        except ModelError as exc:
+            if self.model.provider == PROVIDER and exc.ambiguous:
+                # The endpoint has no confirmed request-idempotency guarantee.
+                raise ModelError(exc.code, ambiguous=True) from None
+            raise
 
     async def _post(
         self, request: LLMRequest, schema: dict | None, timeout: float
@@ -251,7 +263,7 @@ class OpenAICompatible:
                 timeout=timeout,
                 follow_redirects=False,
             ) as response:
-                _check(response)
+                self._check_response(response)
                 async for line in response.aiter_lines():
                     if not line.startswith("data:"):
                         continue
@@ -286,7 +298,7 @@ class OpenAICompatible:
                     start,
                 )
                 yield StreamEvent(final=final)
-        except (httpx.TransportError, KeyError, TypeError, ValueError):
+        except (httpx.TransportError, AttributeError, KeyError, TypeError, ValueError):
             raise ModelError("ERR_STREAM_INTERRUPTED", ambiguous=True) from None
         finally:
             if own:

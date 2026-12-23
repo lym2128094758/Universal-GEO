@@ -417,7 +417,8 @@ def execute(
                 with tenant_connection(gateway_engine, book.ir.tenant_id) as db:
                     row = db.execute(
                         text("""
-                        SELECT status, charged_cny FROM geo_core.cost_ledger
+                        SELECT status, charged_cny, billing_unit, charged_ink_points
+                        FROM geo_core.cost_ledger
                         WHERE call_id=:call AND trace_id=:trace
                     """),
                         {"call": response.ledger_call_id, "trace": request.trace_id},
@@ -430,7 +431,10 @@ def execute(
                 attempts[0].update(
                     ledger_call_id=str(response.ledger_call_id),
                     charged_cny=str(row.charged_cny),
+                    billing_unit=row.billing_unit,
                 )
+                if row.charged_ink_points is not None:
+                    attempts[0]["charged_ink_points"] = str(row.charged_ink_points)
         models.append(model)
         calls.append(
             {

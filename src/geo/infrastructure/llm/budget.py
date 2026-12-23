@@ -17,6 +17,7 @@ from geo.infrastructure.llm.adapter import (
     ModelError,
     Usage,
 )
+from geo.infrastructure.llm.inkstone import PROVIDER
 
 ZERO = Decimal(0)
 MILLION = Decimal(1_000_000)
@@ -29,11 +30,17 @@ class Price:
     output: Decimal
     cached: Decimal
 
-    def charge(self, usage: Usage) -> Decimal | None:
+    def charge(
+        self, usage: Usage, *, unknown_cache_is_miss: bool = False
+    ) -> Decimal | None:
         if usage.prompt_tokens is None or usage.completion_tokens is None:
             return None
         # Unknown cache splits are not reported as exact billed cost.
-        if usage.cached_tokens is None and self.cached != self.input:
+        if (
+            usage.cached_tokens is None
+            and self.cached != self.input
+            and not unknown_cache_is_miss
+        ):
             return None
         cached = usage.cached_tokens or 0
         return self._round(
@@ -57,6 +64,7 @@ class Price:
 class Reservation:
     call_id: UUID
     price: Price | None
+    billing_unit: str = "CNY"
 
 
 @contextmanager
@@ -79,11 +87,13 @@ class BudgetLedger:
 
     def reserve(self, tenant: UUID, request: LLMRequest, model: Model) -> Reservation:
         call_id = uuid4()
+        unit = "INK_POINT" if model.provider == PROVIDER else "CNY"
         with tenant_connection(self.engine, tenant) as db:
             params = {
                 "tenant": tenant,
                 "mock": model.is_mock,
                 "trace": request.trace_id,
+                "unit": unit,
             }
             # Transaction-scoped lock serializes all reservations for this tenant and ledger class.
             db.execute(
@@ -111,6 +121,7 @@ class BudgetLedger:
                     SELECT p.*, m.allows_distillation FROM geo_core.llm_prices p
                     JOIN geo_core.llm_models m ON m.llm_model_id=p.model_id
                     WHERE p.model_id=:id AND m.provider_name=:provider AND p.is_test=:mock
+                      AND p.billing_unit=:unit
                       AND effective_at<=clock_timestamp()
                       AND (expires_at IS NULL OR expires_at>clock_timestamp())
                     ORDER BY effective_at DESC,price_version DESC LIMIT 1
@@ -119,6 +130,7 @@ class BudgetLedger:
                             "id": model.catalogue_id,
                             "provider": model.provider,
                             "mock": model.is_mock,
+                            "unit": unit,
                         },
                     )
                     .mappings()
@@ -138,8 +150,10 @@ class BudgetLedger:
             if price is not None:
                 limits = db.execute(
                     text("""
-                    SELECT daily_cny,monthly_cny,task_cny FROM geo_core.llm_budget_limits
-                    WHERE tenant_id=:tenant AND is_mock=:mock
+                    SELECT COALESCE(daily_ink_points,daily_cny),
+                           COALESCE(monthly_ink_points,monthly_cny),COALESCE(task_ink_points,task_cny)
+                    FROM geo_core.llm_budget_limits
+                    WHERE tenant_id=:tenant AND is_mock=:mock AND billing_unit=:unit
                 """),
                     params,
                 ).one_or_none()
@@ -148,12 +162,12 @@ class BudgetLedger:
                 totals = db.execute(
                     text("""
                     SELECT
-                      COALESCE(sum(COALESCE(charged_cny,reserved_cny)) FILTER
+                      COALESCE(sum(COALESCE(charged_ink_points,reserved_ink_points,charged_cny,reserved_cny)) FILTER
                          (WHERE created_at>=date_trunc('day',now(),'UTC') OR charged_cny IS NULL),0),
-                      COALESCE(sum(COALESCE(charged_cny,reserved_cny)) FILTER
+                      COALESCE(sum(COALESCE(charged_ink_points,reserved_ink_points,charged_cny,reserved_cny)) FILTER
                          (WHERE created_at>=date_trunc('month',now(),'UTC') OR charged_cny IS NULL),0),
-                      COALESCE(sum(COALESCE(charged_cny,reserved_cny)) FILTER (WHERE trace_id=:trace),0)
-                    FROM geo_core.cost_ledger WHERE tenant_id=:tenant AND is_mock=:mock
+                      COALESCE(sum(COALESCE(charged_ink_points,reserved_ink_points,charged_cny,reserved_cny)) FILTER (WHERE trace_id=:trace),0)
+                    FROM geo_core.cost_ledger WHERE tenant_id=:tenant AND is_mock=:mock AND billing_unit=:unit
                 """),
                     params,
                 ).one()
@@ -167,9 +181,10 @@ class BudgetLedger:
                 text("""
                 INSERT INTO geo_core.cost_ledger(call_id,tenant_id,project_id,trace_id,generation_run_id,
                     task_type,provider,requested_model,model_config_version,prompt_template_version,schema_version,
-                    allows_distillation,is_mock,price_model_id,price_version,reserved_cny,status)
+                    allows_distillation,is_mock,price_model_id,price_version,reserved_cny,status,
+                    billing_unit,reserved_ink_points)
                 VALUES (:call,:tenant,:project,:trace,:run,:task,:provider,:model,:config,:prompt,:schema,
-                    :distillation,:mock,:price_id,:version,:reserve,'reserved')
+                    :distillation,:mock,:price_id,:version,:reserve,'reserved',:unit,:ink)
             """),
                 params
                 | {
@@ -185,10 +200,11 @@ class BudgetLedger:
                     "distillation": distillation,
                     "price_id": model.catalogue_id if price else None,
                     "version": price_version,
-                    "reserve": reserve,
+                    "reserve": reserve if unit == "CNY" else ZERO,
+                    "ink": reserve if unit == "INK_POINT" else None,
                 },
             )
-        return Reservation(call_id, price)
+        return Reservation(call_id, price, unit)
 
     def settle(
         self,
@@ -203,7 +219,12 @@ class BudgetLedger:
         status = "released"
         if response is not None:
             charge = (
-                reservation.price.charge(response.usage) if reservation.price else ZERO
+                reservation.price.charge(
+                    response.usage,
+                    unknown_cache_is_miss=reservation.billing_unit == "INK_POINT",
+                )
+                if reservation.price
+                else ZERO
             )
             status = "settled" if charge is not None else "pending"
         elif ambiguous:
@@ -211,7 +232,8 @@ class BudgetLedger:
         with tenant_connection(self.engine, tenant) as db:
             db.execute(
                 text("""
-                UPDATE geo_core.cost_ledger SET charged_cny=:charge,status=:status,outcome=:outcome,
+                UPDATE geo_core.cost_ledger SET charged_cny=:charge,charged_ink_points=:ink,
+                    status=:status,outcome=:outcome,
                     returned_model=:returned, model_snapshot_id=:snapshot,provider_request_id=:provider_id,
                     usage_json=CAST(:usage AS jsonb),settled_at=clock_timestamp()
                 WHERE call_id=:call AND tenant_id=:tenant AND status='reserved'
@@ -219,7 +241,10 @@ class BudgetLedger:
                 {
                     "call": reservation.call_id,
                     "tenant": tenant,
-                    "charge": charge,
+                    "charge": charge
+                    if reservation.billing_unit == "CNY" or charge is None
+                    else ZERO,
+                    "ink": charge if reservation.billing_unit == "INK_POINT" else None,
                     "status": status,
                     "outcome": outcome,
                     "returned": response.model if response else None,
@@ -235,12 +260,15 @@ class BudgetLedger:
 def cost_summary(db: Connection, tenant: UUID) -> list[dict]:
     rows = db.execute(
         text("""
-        SELECT is_mock, task_type, count(*) AS attempts, count(*) FILTER (WHERE charged_cny IS NULL) AS unresolved,
+        SELECT is_mock, task_type, billing_unit, count(*) AS attempts, count(*) FILTER (WHERE charged_cny IS NULL) AS unresolved,
             sum(charged_cny) AS settled_cny,
             COALESCE(sum(reserved_cny) FILTER (WHERE charged_cny IS NULL),0) AS outstanding_cny,
             COALESCE(sum(charged_cny) FILTER (WHERE created_at>=date_trunc('day',now(),'UTC')),0) AS daily_settled_cny,
-            COALESCE(sum(charged_cny) FILTER (WHERE created_at>=date_trunc('month',now(),'UTC')),0) AS monthly_settled_cny
-        FROM geo_core.cost_ledger WHERE tenant_id=:tenant GROUP BY is_mock,task_type ORDER BY is_mock,task_type
+            COALESCE(sum(charged_cny) FILTER (WHERE created_at>=date_trunc('month',now(),'UTC')),0) AS monthly_settled_cny,
+            sum(charged_ink_points) AS settled_ink_points,
+            sum(reserved_ink_points) FILTER (WHERE charged_ink_points IS NULL) AS outstanding_ink_points
+        FROM geo_core.cost_ledger WHERE tenant_id=:tenant
+        GROUP BY is_mock,task_type,billing_unit ORDER BY is_mock,task_type,billing_unit
     """),
         {"tenant": tenant},
     ).mappings()

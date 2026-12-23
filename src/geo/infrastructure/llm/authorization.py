@@ -9,6 +9,7 @@ from sqlalchemy.engine import Engine
 
 from geo.infrastructure.llm.adapter import LLMRequest, Model, ModelError
 from geo.infrastructure.llm.budget import tenant_connection
+from geo.infrastructure.llm.inkstone import PROVIDER
 
 
 def request_fingerprint(request: LLMRequest, model: Model, schema: dict | None) -> str:
@@ -46,6 +47,8 @@ class Authorization:
             "materials": sorted(set(request.material_ids)),
         }
         with tenant_connection(self.engine, tenant) as db:
+            if model.provider == PROVIDER and not request.material_ids:
+                raise ModelError("ERR_TENANT_FORBIDDEN")
             if not db.scalar(
                 text("""
                 SELECT EXISTS(SELECT 1 FROM geo_core.content_portfolios

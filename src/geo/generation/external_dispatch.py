@@ -8,6 +8,7 @@ from geo.generation.patch_engine import fail
 from geo.infrastructure.llm.authorization import Authorization
 from geo.infrastructure.llm.budget import BudgetLedger
 from geo.infrastructure.llm.config import RoutingConfig, configured_routes
+from geo.infrastructure.llm.inkstone import PROVIDER
 from geo.infrastructure.llm.openai_compat import OpenAICompatible
 from geo.infrastructure.llm.router import ModelGateway, RetryPolicy, Router
 
@@ -32,17 +33,27 @@ def external_gateway(engine, tenant: UUID, project: UUID) -> ModelGateway:
             "ERR_GENERATION_PROVIDER_FORBIDDEN", "Use one approved generation route."
         )
     entry = config.models[names[0]]
-    if (
-        entry.model.provider != "deepseek"
-        or not entry.model.external
-        or entry.model.is_mock
-        or (entry.endpoint or "").rstrip("/") != "https://api.deepseek.com"
-        or entry.model.capabilities.json_mode != "object"
+    deepseek = (
+        entry.model.provider == "deepseek"
+        and (entry.endpoint or "").rstrip("/") == "https://api.deepseek.com"
+        and entry.model.capabilities.json_mode == "object"
+    )
+    inkstone = (
+        entry.model.provider == PROVIDER
+        and entry.model.capabilities.json_mode == "prompt"
+    )
+    if not (
+        entry.model.external and not entry.model.is_mock and (deepseek or inkstone)
     ):
         raise fail(
             "ERR_GENERATION_PROVIDER_FORBIDDEN", "Invalid external generation route."
         )
-    router = Router(configured_routes(config))
+    try:
+        router = Router(configured_routes(config))
+    except ValueError:
+        raise fail(
+            "ERR_GENERATION_PROVIDER_FORBIDDEN", "Invalid external generation route."
+        ) from None
     return ModelGateway(
         router,
         Authorization(engine),
