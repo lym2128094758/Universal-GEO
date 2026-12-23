@@ -36,7 +36,7 @@ _HEADS = (
     ),
     (
         ClaimStatus.TRIAL,
-        r"试运[行转]|试营业|试运营|试点|测试版|体验期|实验室|内测|试营业|演练",
+        r"试运[行转]|试营业|试运营|试点|测试版|体验期|实验室|内测|演练",
     ),
     (ClaimStatus.ENDED, r"已结束|停止招生|已结项|结束后|停办|不再招"),
     (ClaimStatus.CANCELLED, r"取消|撤销|终止|作废|下线|不再提供|停止提供"),
@@ -172,11 +172,14 @@ def classify(
             conflicts.append(str(other.block_id))
     # Nearby qualification within the same paragraph must travel in the excerpt.
     if block.original_text and quote != block.original_text.strip():
-        rest = block.original_text.split(quote, 1)[-1]
+        earlier, _, rest = block.original_text.partition(quote)
         if (
             _REFERENT.search(rest.strip())
             or _PRECONDITION.search(rest.strip())
             or _STATE_EVENT.search(rest)
+            or _ATTRIBUTION.search(earlier)
+            or _DATE.search(earlier)
+            or _status(earlier) != ClaimStatus.CURRENT
         ):
             conflicts.append(str(block.block_id))
     evidence = tuple(dict.fromkeys(conflicts))

@@ -47,7 +47,7 @@ _ATTRIBUTES = (
     "保修",
 )
 _SUBJECT_BOUNDARY = re.compile(
-    r"仅在|仅向|只在|只对|只为|提供|支持|包含|要求|允许|保留|开放|接受|不提供|不含|须|可"
+    r"仅在|仅向|只在|只对|只为|提供|支持|包含|包括|适用于|面向|要求|允许|保留|开放|接受|不提供|不含|须|可"
 )
 _VALUE = re.compile(r"\d+(?:\.\d+)?")
 
@@ -114,10 +114,17 @@ def summary_findings(
             results.append(_finding(code, key))
             continue
         block, raw_block, occurrence = matched[0]
-        if any(_CONTEXT_GUARD.search(section) for section in block.heading_path):
+        title = next(
+            (b.normalized_text for b in source.blocks if b.block_type == "TITLE"), ""
+        )
+        if any(
+            _CONTEXT_GUARD.search(section) for section in (*block.heading_path, title)
+        ):
             results.append(_finding("WP13_EXEC001_HEADING_SCOPE_LOST", key))
         if _RISKY_ATTRIBUTION.search(raw_block[: occurrence.end()]):
             results.append(_finding("WP13_EXEC001_ATTRIBUTION_UNRESOLVED", key))
+        if _CONTEXT_GUARD.search(raw_block[: occurrence.start()]):
+            results.append(_finding("WP13_EXEC001_PRECEDING_SCOPE_LOST", key))
         head = _SUBJECT_BOUNDARY.split(claim.removeprefix("结论："), maxsplit=1)[0]
         terms = tuple(token for token in _ATTRIBUTES if token in claim)
         events = [

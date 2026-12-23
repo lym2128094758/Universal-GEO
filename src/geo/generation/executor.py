@@ -225,6 +225,11 @@ def execute(
                         }
                         for binding in program.ledger()
                     ],
+                    "claim_contexts": [
+                        asdict(b.claim_context)
+                        for b in program.bindings
+                        if b.claim_context
+                    ],
                 }
             )
             check_budget(archive, book.patches)

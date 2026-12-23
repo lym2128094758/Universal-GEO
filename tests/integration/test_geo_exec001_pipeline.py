@@ -648,6 +648,19 @@ def test_five_query_private_replay(wp04, actor):
                 else "STRUCTURAL_CANDIDATE_DISCOVERY",
                 "ranked_block_indices": top,
                 "question_support": researched.result.status,
+                "semantic_evidence_locations": [
+                    {
+                        "predicate": e.predicate,
+                        "bytes": [e.byte_start, e.byte_end],
+                        "block_id": str(e.block_id),
+                        "confidence": e.confidence,
+                    }
+                    for e in researched.observations
+                    if any(
+                        e.evidence_id in q.support_ids
+                        for q in researched.result.subquestions
+                    )
+                ],
                 "source_structure_suggestion": researched.display is not None,
                 "wp10_action": report["action"],
                 "strategies": report["selected_strategies"],
@@ -656,6 +669,14 @@ def test_five_query_private_replay(wp04, actor):
                     for k in ("STR_CORE_0002", "STR_CORE_0006")
                 },
                 "wp11_slots": len(checked.json()["slots"]),
+                "relevant_predicates": {
+                    c["strategy_id"]: c["conditions"]
+                    for c in report["candidate_strategy_pool"]
+                    if c["strategy_id"] in {"STR_CORE_0002", "STR_CORE_0006"}
+                },
+                "context_high_traffic": report["context_supply"].get(
+                    "ctx.high_traffic", {"value": None, "source": "UNAVAILABLE"}
+                ),
                 "wp12": "NOT_RUN",
                 "wp13": "NOT_RUN",
             }
