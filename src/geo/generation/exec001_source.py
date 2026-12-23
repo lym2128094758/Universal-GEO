@@ -13,7 +13,9 @@ VERSION = "1.0.0"
 SUMMARY = "STR_CORE_0002"
 NUMERIC = "STR_CORE_0006"
 OPS = {SUMMARY: "OP_02B", NUMERIC: "OP_06B"}
-OPERATIONS = frozenset(OPS.values())
+UNIT_OPERATION = "OP_06A"
+NUMERIC_OPERATIONS = frozenset({UNIT_OPERATION, OPS[NUMERIC]})
+OPERATIONS = frozenset({OPS[SUMMARY], *NUMERIC_OPERATIONS})
 MAX_SUMMARY_CHARS = 200  # Frozen STR_CORE_0002 metadata.
 MAX_NUMBER_SENTENCE = 65  # Frozen STR_CORE_0006 metadata.
 LABEL = "**摘要：** "
@@ -64,6 +66,7 @@ class Edit:
     before: str
     after: str
     bindings: tuple[Binding, ...]
+    operation_id: str = OPS[SUMMARY]
 
     def ledger(self) -> list[dict]:
         # Tuples are normalized for JSON persistence and plan wire comparison.
@@ -94,6 +97,11 @@ def summary(raw: bytes, ir: DocumentIR, blocks: list[dict]) -> Edit | None:
     sentence_rows = extract(raw, ir)
     chosen = []
     for index, section in enumerate(sections):
+        if QUALIFIER.search(section.normalized_text) or NUMBER.search(
+            section.normalized_text
+        ):
+            # A scoped heading may qualify every sentence below it.
+            return None
         boundary = (
             sections[index + 1].source_byte_start
             if index + 1 < len(sections)
@@ -178,9 +186,29 @@ def numeric(
     ):
         return None
     match = CONDITION.search(evidence)
-    if not match or not evidence.startswith(entity) or UNSAFE_SCOPE.search(match[2]):
+    if not evidence.startswith(entity) or (match and UNSAFE_SCOPE.search(match[2])):
         return None
-    head = evidence[: match.start()]
+    if not match and (
+        not evidence.endswith("。")
+        or unit
+        not in {
+            "毫米",
+            "厘米",
+            "米",
+            "克",
+            "千克",
+            "公斤",
+            "秒",
+            "分钟",
+            "小时",
+            "天",
+            "兆帕",
+            "摄氏度",
+            "℃",
+        }
+    ):
+        return None
+    head = evidence[: match.start()] if match else evidence.removesuffix("。")
     if not head.endswith(f"{value}{unit}") or NUMBER.findall(head[len(entity) :]) != [
         str(value)
     ]:
@@ -191,7 +219,8 @@ def numeric(
     ):
         return None
     # Preserve exact qualifiers; the governed source is a separate, unchanged paragraph.
-    target = [(p, t) for p, t in _paragraphs(raw, blocks) if t == head + "。"]
+    bare = head if match else head.removesuffix(unit)
+    target = [(p, t) for p, t in _paragraphs(raw, blocks) if t == bare + "。"]
     quote = [(p, t) for p, t in _paragraphs(raw, blocks) if t == evidence]
     if len(target) != 1 or len(quote) != 1 or target[0][0]["frozen"]:
         return None
@@ -199,8 +228,8 @@ def numeric(
     other, _ = quote[0]
     if other["byte_start"] <= p["byte_end"]:
         return None
-    suffix = evidence[match.start() + 1 :].removesuffix("。")
-    after = f"{head}（{suffix}）。"
+    suffix = evidence[match.start() + 1 :].removesuffix("。") if match else ""
+    after = f"{head}（{suffix}）。" if match else evidence
     if len(after) > MAX_NUMBER_SENTENCE:
         return None
     sentence = uuid5(
@@ -230,11 +259,18 @@ def numeric(
                 evidence,
                 str(value),
                 unit,
-                (str(uuid5(sentence, "approved_condition")),),
+                (
+                    str(
+                        uuid5(
+                            sentence, "approved_condition" if match else "approved_unit"
+                        )
+                    ),
+                ),
                 bool(re.search(r"不|未|禁止", suffix)),
                 "AUTHORIZED_CURRENT_AB",
             ),
         ),
+        OPS[NUMERIC] if match else UNIT_OPERATION,
     )
 
 
@@ -251,13 +287,17 @@ def from_slot(raw, ir, archive, slot, evidence):
     ]
     if slot["operation_id"] == OPS[SUMMARY] and not slot["allowed_fact_ids"]:
         return summary(raw, ir, blocks)
-    if slot["operation_id"] == OPS[NUMERIC] and len(slot["allowed_fact_ids"]) == 1:
+    if (
+        slot["operation_id"] in NUMERIC_OPERATIONS
+        and len(slot["allowed_fact_ids"]) == 1
+    ):
         ident = slot["allowed_fact_ids"][0]
-        return numeric(
+        edit = numeric(
             raw,
             ir,
             blocks,
             archive["fact_refs"][ident] | {"claim_id": ident},
             evidence[ident],
         )
+        return edit if edit and edit.operation_id == slot["operation_id"] else None
     return None

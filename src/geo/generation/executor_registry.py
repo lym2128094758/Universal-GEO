@@ -144,11 +144,7 @@ def inventory(registry_rows: list[dict]) -> list[ExecutorSpec]:
 
 
 def exec001_spec(code: str) -> ExecutorSpec:
-    required = (
-        ("condition_spec",)
-        if code == exec001_source.OPS[exec001_source.NUMERIC]
-        else ()
-    )
+    required = ("condition_spec",) if code in exec001_source.NUMERIC_OPERATIONS else ()
     return ExecutorSpec(
         code,
         exec001_source.VERSION,
@@ -190,8 +186,15 @@ def resolve(slot: dict) -> ExecutorSpec:
     code = slot["operation_id"]
     profile = slot.get("parameter_values", {}).get("profile")
     if profile == exec001_source.PROFILE:
+        admitted = (
+            slot["strategy_id"] == exec001_source.SUMMARY
+            and code == exec001_source.OPS[exec001_source.SUMMARY]
+        ) or (
+            slot["strategy_id"] == exec001_source.NUMERIC
+            and code in exec001_source.NUMERIC_OPERATIONS
+        )
         if (
-            exec001_source.OPS.get(slot["strategy_id"]) != code
+            not admitted
             or slot["operation_version"] != exec001_source.VERSION
             or len(slot["allowed_fact_ids"])
             != int(slot["strategy_id"] == exec001_source.NUMERIC)

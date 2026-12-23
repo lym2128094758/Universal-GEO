@@ -609,7 +609,7 @@ def _slot(
 ) -> dict:
     if source.report.get("operation_profile") == exec001_source.PROFILE:
         proof = (source.exec001_proofs or {})[strategy]
-        operation_id = exec001_source.OPS[strategy]
+        operation_id = proof.operation_id
         operation = source.operations[operation_id]
         amount = measure(proof.before, proof.after)
         return {
