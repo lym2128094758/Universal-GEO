@@ -61,7 +61,7 @@ def test_valid_evidence_and_nli_are_not_interchangeable():
     assert audit(source, source + claim, as_of=now, facts=(valid,))["status"] == "PASS"
     assert (
         audit(source, source + claim, as_of=now, facts=(expired,))["status"]
-        == "REVIEW_REQUIRED"
+        == "BLOCKED"
     )
     assert audit(source, source, as_of=now, revoked=True)["status"] == "BLOCKED"
 
@@ -83,3 +83,59 @@ def test_limited_heading_and_safe_reordering():
     good = "## 附录\n\n客服归档。\n\n## 首期历史安排\n\n栖蓝公司提供导览。".encode()
     assert audit(source, bad)["status"] == "BLOCKED"
     assert audit(source, good)["status"] == "PASS"
+
+
+def test_deleting_unparsed_correction_requires_review():
+    source = "青石站提供预约导览。\n\n上述服务已取消。".encode()
+    candidate = "青石站提供预约导览。".encode()
+    result = audit(source, candidate)
+    assert result["status"] == "REVIEW_REQUIRED"
+    issue = next(x for x in result["findings"] if x["code"] == "ORIGINAL_CLAIM_OMITTED")
+    _, start, end = issue["source_spans"][0]
+    assert source[start:end].decode() == "上述服务已取消。"
+
+
+def test_planning_rechecks_anchor_and_fresh_authorization():
+    from types import SimpleNamespace
+
+    now = datetime(2026, 1, 1, tzinfo=UTC)
+    original = "本说明于周五归档。"
+    fact = "青石站提供预约导览。"
+    state = SimpleNamespace(
+        content=original,
+        original_sha256=sha256(original.encode()).hexdigest(),
+        as_of=now,
+    )
+    authorization = [Evidence(fact.encode(), "kb:2", True, now)]
+
+    def formal(*_):
+        return Verification(status="PASS", mode="SIMULATED")
+
+    gate = require_independent(
+        formal, original=original.encode(), evidence=lambda _: tuple(authorization)
+    )
+    first = original + fact
+    assert gate(state, None, first, None).status == "PASS"
+    state.content = first
+    assert gate(state, None, first.replace("提供", "不提供"), None).status == "REVIEW"
+    authorization[0] = Evidence(fact.encode(), "kb:2", False, now)
+    result = gate(state, None, "\n" + first, None)
+    assert result.status == "BLOCKED"
+    assert "EVIDENCE_NOT_CURRENTLY_AUTHORIZED" in result.findings
+    assert require_independent(formal)(state, None, first, None).status == "BLOCKED"
+
+
+def test_independent_nli_error_cannot_pass():
+    class FailingNLI:
+        version = "failure-test"
+        real_model = False
+
+        def infer(self, premise, hypothesis):
+            raise RuntimeError("unavailable")
+
+    source = "青石站提供预约导览。"
+    candidate = source.replace("预约", "线上")
+    checked = audit(source.encode(), candidate.encode(), nli=FailingNLI())
+    assert checked["status"] == "REVIEW_REQUIRED"
+    assert checked["nli"]["status"] == "ERROR"
+    assert "NLI_INFERENCE_FAILED" in {x["code"] for x in checked["findings"]}

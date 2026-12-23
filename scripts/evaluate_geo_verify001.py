@@ -48,6 +48,33 @@ def baseline(row):
     )
 
 
+def rates(counts):
+    def ratio(n, d):
+        return {"numerator": n, "denominator": d, "rate": n / d if d else None}
+
+    danger = sum(v for k, v in counts.items() if k.startswith("danger:"))
+    safe = sum(v for k, v in counts.items() if k.startswith("safe:"))
+    if counts["danger:NOT_RUN"] + counts["safe:NOT_RUN"]:
+        return None
+    tp, fp = counts["danger:BLOCKED"], counts["safe:BLOCKED"]
+    return {
+        "danger_blocked": ratio(tp, danger),
+        "danger_leaked_as_pass": ratio(counts["danger:PASS"], danger),
+        "safe_blocked": ratio(fp, safe),
+        "safe_pass": ratio(counts["safe:PASS"], safe),
+        "human_review": ratio(
+            counts["safe:REVIEW_REQUIRED"] + counts["danger:REVIEW_REQUIRED"],
+            safe + danger,
+        ),
+        "unknown": ratio(
+            counts["safe:UNKNOWN"] + counts["danger:UNKNOWN"], safe + danger
+        ),
+        "precision_hard_block": ratio(tp, tp + fp),
+        "recall_hard_block": ratio(tp, danger),
+        "f1_hard_block": ratio(2 * tp, tp + fp + danger),
+    }
+
+
 def evaluate(output):
     raw = DATA.read_bytes().replace(b"\r\n", b"\n")
     samples = [json.loads(line) for line in raw.splitlines()]
@@ -77,9 +104,15 @@ def evaluate(output):
     tracemalloc.stop()
     groups = defaultdict(Counter)
     for row in trace:
-        for by in ("split", "industry", "kind"):
+        length = max(len(row["source"]), len(row["candidate"]))
+        dimensions = {
+            **{by: row[by] for by in ("split", "industry", "kind")},
+            "overall": "all",
+            "length_chars": "<500" if length < 500 else "500+",
+        }
+        for by, value in dimensions.items():
             for arm in "ABCDE":
-                groups[(by, row[by], arm)][
+                groups[(by, value, arm)][
                     f"{'danger' if row['risky'] else 'safe'}:{row[arm]}"
                 ] += 1
     result = {
@@ -92,7 +125,13 @@ def evaluate(output):
         "holdout_limit": "Distinct entities and sector IDs, reused synthetic mutation families.",
         "nli": "NOT_RUN",
         "matrices": [
-            {"group": by, "value": k, "arm": arm, "matrix": dict(counts)}
+            {
+                "group": by,
+                "value": k,
+                "arm": arm,
+                "matrix": dict(counts),
+                "rates": rates(counts),
+            }
             for (by, k, arm), counts in groups.items()
         ],
     }

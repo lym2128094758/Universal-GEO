@@ -9,7 +9,7 @@ from hashlib import sha256
 from typing import Protocol
 from unicodedata import normalize
 
-VERSION = "geo-verify001-v1"
+VERSION = "geo-verify001-v2"
 
 
 class Verdict(StrEnum):
@@ -250,6 +250,17 @@ def audit(
         and (fact.valid_until is None or as_of < fact.valid_until)
         for claim in extractor.extract(fact.data, fact.reference)
     )
+    unavailable = {
+        claim.key: claim
+        for fact in facts
+        if not (
+            fact.approved
+            and as_of
+            and fact.valid_from <= as_of
+            and (fact.valid_until is None or as_of < fact.valid_until)
+        )
+        for claim in extractor.extract(fact.data, fact.reference)
+    }
     changed = extractor.extract(candidate, "CANDIDATE")
     findings = [
         Finding(code, Verdict.BLOCKED)
@@ -291,6 +302,16 @@ def audit(
                     )
                 )
             continue
+        if restricted := unavailable.get(claim.key):
+            findings.append(
+                Finding(
+                    "EVIDENCE_NOT_CURRENTLY_AUTHORIZED",
+                    Verdict.BLOCKED,
+                    span,
+                    references((restricted,)),
+                )
+            )
+            continue
         related = tuple(groups.get((claim.owner, claim.relation), ()))
         risks = tuple(
             x
@@ -325,17 +346,24 @@ def audit(
             else "UNSUPPORTED_CLAIM"
         )
         if nli and related and verdict != Verdict.BLOCKED:
-            inference = nli.infer("\n".join(x.text for x in related[:3]), claim.text)
-            nli_observations.append(asdict(inference) | {"span": span})
-            if inference.label == Inference.CONTRADICTION:
-                code = "NLI_CONTRADICTION_REVIEW"
+            try:
+                inference = nli.infer(
+                    "\n".join(x.text for x in related[:3]), claim.text
+                )
+            except Exception:  # noqa: BLE001 -- optional provider boundary
+                nli_observations.append({"span": span, "status": "ERROR"})
+                code = "NLI_INFERENCE_FAILED"
+            else:
+                nli_observations.append(asdict(inference) | {"span": span})
+                if inference.label == Inference.CONTRADICTION:
+                    code = "NLI_CONTRADICTION_REVIEW"
         findings.append(
             Finding(code, verdict, span, references(risks or polarity or related))
         )
+    # A standalone correction can carry no parsed subject, number or relation.
+    # Deleting that clause must still be surfaced.
     for claim in source:
-        if not current_counts[claim.key] and (
-            claim.relation or claim.quantities or claim.context
-        ):
+        if not current_counts[claim.key]:
             findings.append(
                 Finding(
                     "ORIGINAL_CLAIM_OMITTED",
@@ -366,7 +394,13 @@ def audit(
         "alignments": aligned,
         "findings": [asdict(x) for x in findings],
         "nli": {
-            "status": "RUN" if nli_observations else "NOT_RUN",
+            "status": (
+                "ERROR"
+                if any(x.get("status") == "ERROR" for x in nli_observations)
+                else "RUN"
+                if nli_observations
+                else "NOT_RUN"
+            ),
             "version": nli.version if nli else None,
             "real_model": bool(nli and nli.real_model),
             "observations": nli_observations,
