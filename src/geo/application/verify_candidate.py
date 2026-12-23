@@ -21,6 +21,7 @@ from geo.verification import cascade_scan, rerank_cliff, vcr_check
 from geo.verification.document_integrity import verify_document
 from geo.verification.exec001_semantic_audit import numeric_findings, summary_findings
 from geo.verification.fact_gate import Finding, compare
+from geo.verification.independent_shadow import audit as independent_audit
 from geo.verification.verification_policy import disposition, group
 from geo.verification.verification_result import result
 
@@ -61,6 +62,7 @@ def _check(db, store, tenant, report, receipt, mode):
     frozen = False
     edit = shrink = None
     context_audits = []
+    shadow_audit = None
     try:
         source, _ = current_source(db, store, tenant, report, review=True)
         plan = plan_repo.revision(
@@ -126,6 +128,10 @@ def _check(db, store, tenant, report, receipt, mode):
             UUID(receipt["run_id"]),
         )
         frozen = checked.frozen_intact
+        if mode == "OFFLINE_RESEARCH" and ir.input_format in {"markdown", "text"}:
+            shadow_audit = independent_audit(
+                original, candidate, frozen_intact=frozen, conflict=bool(checked.codes)
+            )
         findings.extend(Finding(code, "BLOCKED", "document") for code in checked.codes)
         if not checked.codes:
             authorized = _evidence(db, store, archive)
@@ -262,6 +268,9 @@ def _check(db, store, tenant, report, receipt, mode):
         "root_causes": roots,
         "cascade": conflicts,
         "validators": {
+            **(
+                {"independent_shadow": shadow_audit} if shadow_audit is not None else {}
+            ),
             "rerank": rerank_cliff.outcome(),
             "vcr": vcr_check.outcome(),
             "nli": {"status": "NOT_RUN"},
