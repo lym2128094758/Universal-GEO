@@ -21,7 +21,7 @@ from geo.application.article_diagnosis import (
 )
 from geo.application.content_errors import ContentError, forbidden
 from geo.application.content_models import VersionView
-from geo.application.generate_article import approved_source, generate
+from geo.application.generate_article import _evidence, approved_source, generate
 from geo.decision.models import BudgetLimits, DecisionRequest
 from geo.decision.plan_models import ReviewRequest
 from geo.decision.scheme_zero import plan
@@ -40,6 +40,8 @@ from geo.infrastructure.db.repos.retention_repo import (
 )
 from geo.infrastructure.db.repos.workflow_source import _activate
 from geo.infrastructure.storage.local_store import LocalStore
+from geo.infrastructure.storage.object_store import StorageError
+from geo.verification.continuation_numeric import exact_authorized_numeric
 from geo.verification.plan002_layout import proven_layout
 
 PROFILES = ("SOURCE_PRESERVING", "KNOWLEDGE_ENHANCED")
@@ -94,7 +96,13 @@ def _retained(db, store, version):
     return read_verified(store, record)
 
 
-def proof_kind(before: bytes, after: bytes, receipt: dict, audit: dict) -> str:
+def proof_kind(
+    before: bytes,
+    after: bytes,
+    receipt: dict,
+    audit: dict,
+    evidence: dict | None = None,
+) -> str:
     independent = audit.get("validators", {}).get("independent_shadow", {})
     if (
         audit["deterministic_status"] == "BLOCKED"
@@ -113,10 +121,25 @@ def proof_kind(before: bytes, after: bytes, receipt: dict, audit: dict) -> str:
         and proven_layout(before, after)
     ):
         return "EXACT_LAYOUT_PROOF"
+    if independent.get("status") == "REVIEW_REQUIRED" and len(receipt["patches"]) == 1:
+        patch = receipt["patches"][0]
+        cited = patch["cited_fact_ids"]
+        if (
+            len(cited) == 1
+            and evidence
+            and exact_authorized_numeric(
+                before, after, patch, evidence.get(cited[0]), independent
+            )
+        ):
+            return "EXACT_AUTHORIZED_NUMERIC_PROOF"
     return "REVIEW_REQUIRED" if independent else "NOT_RUN"
 
 
-PASSING = {"INDEPENDENT_SEMANTIC_PASS", "EXACT_LAYOUT_PROOF"}
+PASSING = {
+    "INDEPENDENT_SEMANTIC_PASS",
+    "EXACT_LAYOUT_PROOF",
+    "EXACT_AUTHORIZED_NUMERIC_PROOF",
+}
 
 
 def _spent(receipt):
@@ -244,7 +267,9 @@ def checkpoint(
             fresh = verify_candidate._check(
                 db, store, policy.tenant, report, receipt, "OFFLINE_RESEARCH"
             )
-            verdict = proof_kind(retained, here, receipt, fresh)
+            verdict = proof_kind(
+                retained, here, receipt, fresh, _evidence(db, store, archive)
+            )
             if verdict not in PASSING:
                 raise denied("CONTINUATION_CURRENT_VERIFICATION_FAILED")
             freezes.update(
@@ -408,7 +433,7 @@ def execute(db, store, policy, run, request: GenerateRequest, *, key: str):
     if request.external_material_id is not None:
         raise forbidden()
     with _pending(db, store, policy, run, request) as (report, source):
-        _, review = approved_source(db, store, policy.tenant, report, request)
+        archive, review = approved_source(db, store, policy.tenant, report, request)
         if review["actor_id"] not in policy.reviewers:
             raise forbidden()
         receipt = generate(
@@ -429,7 +454,9 @@ def execute(db, store, policy, run, request: GenerateRequest, *, key: str):
             policy.operator,
         )
         raw = _retained(db, store, _read_version(db, candidate, None, isolated=True))
-        proof = proof_kind(source.raw, raw, receipt, wp13)
+        proof = proof_kind(
+            source.raw, raw, receipt, wp13, _evidence(db, store, archive)
+        )
         return {
             "round_index": source.round_index + 1,
             "receipt": receipt,
@@ -439,3 +466,36 @@ def execute(db, store, policy, run, request: GenerateRequest, *, key: str):
             "text": raw.decode(),
             "publication_eligible": False,
         }
+
+
+@dataclass(frozen=True)
+class FinalSelection:
+    version: UUID | None
+    content: bytes | None
+    trace: tuple[tuple[str, str], ...]
+
+
+def select_current(db, store, policy, version: UUID, eligible: frozenset[UUID]):
+    """Recheck the preferred version, then older ancestors, before returning bytes."""
+    checks = []
+    try:
+        chain = ancestry(db, version)
+    except StorageError:
+        return FinalSelection(
+            None, None, ((str(version), "RETAINED_LINEAGE_UNAVAILABLE"),)
+        )
+    if chain[0] != policy.original:
+        raise forbidden()
+    for ident in reversed(chain):
+        if ident not in eligible and ident != policy.original:
+            checks.append((str(ident), "UNSELECTED_BY_EVALUATION"))
+            continue
+        try:
+            with checkpoint(db, store, policy, ident) as current:
+                checks.append((str(ident), "CURRENTLY_AUTHORIZED"))
+                return FinalSelection(ident, current.raw, tuple(checks))
+        except ContentError as exc:
+            checks.append((str(ident), exc.code))
+        except StorageError:
+            checks.append((str(ident), "RETAINED_OBJECT_UNAVAILABLE"))
+    return FinalSelection(None, None, tuple(checks))

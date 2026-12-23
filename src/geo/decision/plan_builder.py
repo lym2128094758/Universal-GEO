@@ -109,6 +109,7 @@ class PlanSource:
     content_sha256: str
     protected_tokens: dict[str, list[str]]
     exec001_proofs: dict | None = None
+    continuation_original: UUID | None = None
 
 
 def block_map(ir: DocumentIR, wp10_blocks: list[dict]) -> list[dict]:
@@ -386,8 +387,9 @@ def bind_source(
             raise blocked("ERR_PLAN_EXPERIMENT_STALE", "Experiment approval changed.")
     version, project = UUID(report["article_version_id"]), UUID(report["project_id"])
     article = workflow_version(db, version)
+    continuation_original = workflow_root(db, version)
     latest = get_article(db, article.source_article_id)
-    if latest.version_id != (workflow_root(db, version) or version) or (
+    if latest.version_id != (continuation_original or version) or (
         article.tenant_id,
         article.project_id,
         str(article.root_family_id),
@@ -489,7 +491,14 @@ def bind_source(
                     "",
                 )
                 edit = exec001_source.numeric(
-                    raw, ir, proof_blocks, ref | {"claim_id": ident}, quote
+                    raw,
+                    ir,
+                    proof_blocks,
+                    ref | {"claim_id": ident},
+                    quote,
+                    retained_origin=str(continuation_original)
+                    if continuation_original
+                    else None,
                 )
             else:
                 edit = None
@@ -569,6 +578,7 @@ def bind_source(
         ir.content_sha256,
         tokens,
         exec_proofs,
+        continuation_original,
     )
 
 
@@ -632,6 +642,12 @@ def _slot(
             "parameter_values": {
                 "profile": exec001_source.PROFILE,
                 "evidence_digest": digest({"bindings": proof.ledger()}),
+                **(
+                    {"continuation_original_version": str(source.continuation_original)}
+                    if source.continuation_original
+                    and operation_id in exec001_source.NUMERIC_OPERATIONS
+                    else {}
+                ),
             },
             "preconditions": operation["preconditions"],
             "verification_requirements": [

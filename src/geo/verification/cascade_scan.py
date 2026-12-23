@@ -33,7 +33,10 @@ def indexed_mentions(ir: DocumentIR) -> dict:
         for clause in clauses(block.normalized_text):
             if entry := binding(clause):
                 subject, kind, value = entry
-                if value:
+                # The legacy generic 限 predicate can split the compound 权限.
+                # Preserve numeric/qualifier checks in the fact gate; this compound
+                # does not express a standalone restriction relation in this index.
+                if value and not (kind == "限" and subject.endswith("权")):
                     index[subject, kind][value].add(str(block.block_id))
     # Tables contribute only when the left header explicitly denotes the entity
     # and all other accepted columns express one known attribute each.

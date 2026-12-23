@@ -61,7 +61,7 @@ from geo.infrastructure.db.repos.strategy_repo import (
     read_graph,
     read_policy,
 )
-from geo.infrastructure.db.repos.workflow_source import workflow_version
+from geo.infrastructure.db.repos.workflow_source import workflow_root, workflow_version
 from geo.infrastructure.storage.object_store import ObjectStore, StorageError
 from geo.shared.contracts.enums import ActionType
 from geo.strategies.lifecycle import freshness
@@ -844,7 +844,15 @@ def plan(
                 "claim_id": str(fact["claim_id"]),
                 "evidence_sha256": sha256(quote.encode()).hexdigest(),
             }
-            if edit := exec001_source.numeric(original_bytes, ir, blocks, ref, quote):
+            root = workflow_root(db, request.article_version_id)
+            if edit := exec001_source.numeric(
+                original_bytes,
+                ir,
+                blocks,
+                ref,
+                quote,
+                retained_origin=str(root) if root else None,
+            ):
                 numeric_options.append((edit, [ref["claim_id"]]))
         if len(numeric_options) == 1:
             exec_options[exec001_source.NUMERIC] = numeric_options[0]

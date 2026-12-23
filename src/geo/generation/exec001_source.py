@@ -214,7 +214,13 @@ def summary(raw: bytes, ir: DocumentIR, blocks: list[dict]) -> Edit | None:
 
 
 def numeric(
-    raw: bytes, ir: DocumentIR, blocks: list[dict], approved: dict, evidence: str
+    raw: bytes,
+    ir: DocumentIR,
+    blocks: list[dict],
+    approved: dict,
+    evidence: str,
+    *,
+    retained_origin: str | None = None,
 ) -> Edit | None:
     """Bind one explicitly repeated subject, predicate, amount and unit."""
     entity, unit, value = (
@@ -228,7 +234,8 @@ def numeric(
         or not all(isinstance(x, str) and x for x in (entity, unit))
         or type(value) not in {str, int, float}
         or not NUMBER.fullmatch(str(value))
-        or approved.get("source_article_version_id") != str(ir.article_version_id)
+        or approved.get("source_article_version_id")
+        != (retained_origin or str(ir.article_version_id))
         or approved.get("evidence_sha256") != sha256(evidence.encode()).hexdigest()
     ):
         return None
@@ -345,6 +352,9 @@ def from_slot(raw, ir, archive, slot, evidence):
             blocks,
             archive["fact_refs"][ident] | {"claim_id": ident},
             evidence[ident],
+            retained_origin=slot["parameter_values"].get(
+                "continuation_original_version"
+            ),
         )
         return edit if edit and edit.operation_id == slot["operation_id"] else None
     return None
