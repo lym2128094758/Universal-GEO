@@ -19,6 +19,7 @@ from geo.infrastructure.db.repos.retention_repo import raw_record, read_verified
 from geo.infrastructure.storage.object_store import StorageError
 from geo.verification import cascade_scan, rerank_cliff, vcr_check
 from geo.verification.document_integrity import verify_document
+from geo.verification.exec001_semantic_audit import numeric_findings, summary_findings
 from geo.verification.fact_gate import Finding, compare
 from geo.verification.verification_policy import disposition, group
 from geo.verification.verification_result import result
@@ -59,6 +60,7 @@ def _check(db, store, tenant, report, receipt, mode):
     conflicts = []
     frozen = False
     edit = shrink = None
+    context_audits = []
     try:
         source, _ = current_source(db, store, tenant, report, review=True)
         plan = plan_repo.revision(
@@ -134,6 +136,34 @@ def _check(db, store, tenant, report, receipt, mode):
                 citations.update(cited)
                 if archive.get("operation_profile") == exec001_source.PROFILE:
                     slot = archive["slots"][patch["step_order"] - 1]
+                    if patch["operation_id"] == "OP_02B":
+                        independent = summary_findings(
+                            original, ir, checked.candidate_ir
+                        )
+                    elif len(cited) == 1 and cited[0] in authorized:
+                        independent = numeric_findings(
+                            patch["before"],
+                            patch["after"],
+                            patch["operation_id"],
+                            authorized[cited[0]],
+                            root,
+                        )
+                    else:
+                        independent = [
+                            Finding(
+                                "WP13_EXEC001_CONTEXT_AUTHORITY_MISSING",
+                                "BLOCKED",
+                                root,
+                            )
+                        ]
+                    context_audits.append(
+                        {
+                            "operation_id": patch["operation_id"],
+                            "status": "BLOCKED" if independent else "PASS",
+                            "codes": [f.code for f in independent],
+                        }
+                    )
+                    findings.extend(independent)
                     proof = exec001_source.from_slot(
                         original, ir, archive, slot, authorized
                     )
@@ -235,6 +265,16 @@ def _check(db, store, tenant, report, receipt, mode):
             "rerank": rerank_cliff.outcome(),
             "vcr": vcr_check.outcome(),
             "nli": {"status": "NOT_RUN"},
+            **(
+                {
+                    "context_claim_audit": {
+                        "version": "exec001-wp13-context-v1",
+                        "checks": context_audits,
+                    }
+                }
+                if context_audits
+                else {}
+            ),
         },
     }
 

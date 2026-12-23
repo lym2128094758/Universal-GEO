@@ -5,6 +5,7 @@ from dataclasses import asdict, dataclass
 from hashlib import sha256
 from uuid import uuid5
 
+from geo.document_processing.exec001_claim_context import ClaimContext, classify
 from geo.document_processing.ir import DocumentIR
 from geo.experiments.sentence_evidence import extract
 
@@ -23,13 +24,10 @@ ALREADY_SUMMARY = re.compile(
     r"^(?:#{1,6}\s*|\*\*)?(?:摘要|要点|内容提要|执行摘要)[：:\s*]", re.MULTILINE
 )
 SUBJECT_STANDALONE = re.compile(
-    r"^([\u3400-\u9fffA-Za-z0-9·-]{2,24}?)(仅在|只在|要求|允许|不含|不提供|提供|保留|支持|位于|包含|开放|须|仅向|只对|可|采用)"
+    r"^([\u3400-\u9fffA-Za-z0-9·-]{2,24}?)(仅在|只在|要求|允许|接受|不含|不提供|提供|保留|支持|位于|包含|开放|须|仅向|只对|可|采用)"
 )
 AMBIGUOUS = re.compile(
     r"^(?:该|其|这|那|上述|前者|后者|但是|除外|仅|如果|如需)|\[|\]|https?://"
-)
-FOLLOW_ON = re.compile(
-    r"^(?:该|其|这|上述|它|前者|后者|但|除外|另有|仅|如果|例外|前提|不适用)"
 )
 NUMBER = re.compile(r"(?<![\d.])\d+(?:\.\d+)?(?![\d.])")
 QUALIFIER = re.compile(r"仅|只|除外|不得|不含|未|如果|条件|截至|样本|试验|实验")
@@ -58,6 +56,7 @@ class Binding:
     negation: bool | None
     authorization_state: str = "ORIGINAL_ASSERTION_ONLY"
     confidence_state: str = "EXACT_SOURCE_SPAN"
+    claim_context: ClaimContext | None = None
 
 
 @dataclass(frozen=True)
@@ -71,7 +70,9 @@ class Edit:
     def ledger(self) -> list[dict]:
         # Tuples are normalized for JSON persistence and plan wire comparison.
         return [
-            asdict(b) | {"qualifier_ids": list(b.qualifier_ids)} for b in self.bindings
+            {key: value for key, value in asdict(b).items() if key != "claim_context"}
+            | {"qualifier_ids": list(b.qualifier_ids)}
+            for b in self.bindings
         ]
 
 
@@ -82,60 +83,82 @@ def _paragraphs(raw, blocks):
         yield item, raw[item["byte_start"] : item["byte_end"]].decode()
 
 
+def _summary_groups(ir, paragraphs, lead_end):
+    headings = [b for b in ir.blocks if b.heading_level == 2]
+    if headings:
+        if lead_end > headings[0].source_byte_start:
+            return []
+        limits = [h.source_byte_start for h in headings[1:]] + [float("inf")]
+        return [
+            [
+                span
+                for span in paragraphs
+                if heading.source_byte_end <= span["byte_start"] < limit
+            ]
+            for heading, limit in zip(headings, limits, strict=True)
+        ]
+    # The paste IR can recover standalone paragraphs without Markdown markers.
+    return [[span] for span in paragraphs if span["byte_start"] >= lead_end]
+
+
+def _subject(text):
+    literal = text.removeprefix("结论：")
+    matched = SUBJECT_STANDALONE.match(literal)
+    return matched[1] if matched and not AMBIGUOUS.search(literal) else None
+
+
 def summary(raw: bytes, ir: DocumentIR, blocks: list[dict]) -> Edit | None:
-    """Collect whole, standalone source sentences from every visible H2 (3–5)."""
+    """Extract literal complete claims after checking document-level context."""
     if ALREADY_SUMMARY.search(raw.decode()) or ir.input_format != "markdown":
         return None
     paragraphs = list(_paragraphs(raw, blocks))
     if not paragraphs or paragraphs[0][0]["frozen"]:
         return None
     lead, before = paragraphs[0]
-    sections = [b for b in ir.blocks if b.heading_level == 2]
-    if not 3 <= len(sections) <= 5 or lead["byte_end"] > sections[0].source_byte_start:
+    groups = _summary_groups(ir, [block for block, _ in paragraphs], lead["byte_end"])
+    if not groups:
+        return None
+    has_h2 = any(b.heading_level == 2 for b in ir.blocks)
+    if has_h2 and not 3 <= len(groups) <= 5:
         return None
     safe = {b["block_id"] for b in blocks if not b["frozen"]}
-    sentence_rows = extract(raw, ir)
+    lookup = {b.block_id: b for b in ir.blocks}
+    rows = [
+        row
+        for row in extract(raw, ir)
+        if str(row.block_id) in safe
+        and row.evidence_id == row.sentence_id
+        and row.predicate in {"sentence", "timing_context"}
+    ]
     chosen = []
-    for index, section in enumerate(sections):
-        if QUALIFIER.search(section.normalized_text) or NUMBER.search(
-            section.normalized_text
-        ):
-            # A scoped heading may qualify every sentence below it.
+    for group in groups:
+        members = {b["block_id"] for b in group}
+        matched = None
+        for row in rows:
+            if str(row.block_id) not in members:
+                continue
+            text = row.text
+            identifier = _subject(text)
+            if identifier and text.endswith("。") and text not in before:
+                matched = row, identifier
+                break
+        if matched is None:
+            if has_h2:
+                return None
+            continue
+        row, identifier = matched
+        if any(b.object == row.text for b in chosen):
             return None
-        boundary = (
-            sections[index + 1].source_byte_start
-            if index + 1 < len(sections)
-            else len(raw)
+        context = classify(
+            ir,
+            lookup[row.block_id],
+            row.text,
+            identifier,
+            str(row.sentence_id),
+            row.byte_start,
+            row.byte_end,
         )
-        members = [
-            (block, text)
-            for block, text in paragraphs
-            if section.source_byte_end <= block["byte_start"] < boundary
-        ]
-        if not members or any(FOLLOW_ON.match(t) for _, t in members[1:]):
-            return None
-        first, text = members[0]
-        row = next(
-            (
-                row
-                for row in sentence_rows
-                if row.byte_start == first["byte_start"]
-                and row.byte_end == first["byte_end"]
-                and row.evidence_id == row.sentence_id
-                and row.predicate == "sentence"
-            ),
-            None,
-        )
-        subject = SUBJECT_STANDALONE.match(text)
-        if (
-            row is None
-            or first["block_id"] not in safe
-            or subject is None
-            or AMBIGUOUS.search(text)
-            or not text.endswith("。")
-            or text in before
-            or any(b.object == text for b in chosen)
-        ):
+        if not context.standalone:
             return None
         chosen.append(
             Binding(
@@ -144,19 +167,22 @@ def summary(raw: bytes, ir: DocumentIR, blocks: list[dict]) -> Edit | None:
                 row.byte_start,
                 row.byte_end,
                 ir.content_sha256,
-                subject[1],
+                identifier,
                 str(row.sentence_id),
                 "original_statement",
-                text,
+                row.text,
                 None,
                 None,
                 tuple(
                     str(uuid5(row.sentence_id, f"q:{m.start()}"))
-                    for m in QUALIFIER.finditer(text)
+                    for m in QUALIFIER.finditer(row.text)
                 ),
                 row.negated,
+                claim_context=context,
             )
         )
+    if not 3 <= len(chosen) <= 5:
+        return None
     compact = LABEL + " ".join(
         f"{marker}{binding.object}" for marker, binding in zip("①②③④⑤", chosen)
     )
