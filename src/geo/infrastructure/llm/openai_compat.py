@@ -102,6 +102,7 @@ class OpenAICompatible:
         thinking: Literal["enabled", "disabled"] | None = None,
         client: httpx.Client | None = None,
         async_client: httpx.AsyncClient | None = None,
+        require_reported_model: bool = False,
     ) -> None:
         if model.provider == PROVIDER:
             base_url = official_endpoint(base_url)
@@ -127,6 +128,7 @@ class OpenAICompatible:
         self.headers = {"Authorization": f"Bearer {api_key}"}
         self.client = client
         self.async_client = async_client
+        self.require_reported_model = require_reported_model
 
     def _body(self, request: LLMRequest, schema: dict | None) -> dict:
         body = {
@@ -161,6 +163,8 @@ class OpenAICompatible:
         provider_id: str | None,
         start: float,
     ) -> LLMResponse:
+        if self.require_reported_model and data.get("model") != self.model.name:
+            raise ModelError("ERR_PROVIDER_MODEL_UNCONFIRMED", ambiguous=True)
         return LLMResponse(
             text=_visible(content),
             provider=self.model.provider,
