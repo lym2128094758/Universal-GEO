@@ -197,9 +197,11 @@ def test_exec001_signed_pipeline(wp04, actor, reviews, case, asset, operations):
         else joint_article()
     )
     if case == "unit":
-        body = body.replace("连续记录时长为18小时。", "连续记录时长为18。", 1).replace(
-            QUOTE, "榆雷监测器连续记录时长为18小时。"
-        )
+        body = body.replace(
+            "榆雷监测器连续记录时长为18小时。",
+            "榆雷监测器仅在预先登记的固定台位使用。\n\n榆雷监测器连续记录时长为18。",
+            1,
+        ).replace(QUOTE, "榆雷监测器连续记录时长为18小时。")
     project, headers, article = setup(
         wp04, actor, case, body, entity=ENTITY if case != "summary" else None
     )
