@@ -17,6 +17,19 @@ def test_fact_coverage_de_duplicates_and_budget_does_not_count_partial_chunk():
     assert scored["qualifier_coverage"]["value"] == 0.5
     assert scored["wrong_entity_rate"]["value"] == 0.25
     assert scored["original_retention"]["value"] == 1
+    assert scored["contradictory_evidence"]["state"] == State.UNKNOWN
+    for hits, expected in (
+        ([], 0),
+        ([Evidence("conflict", 2, contradictions=frozenset({"a"}))], 1),
+    ):
+        classified = evaluate(
+            hits,
+            Reference(frozenset({"a"}), contradiction_labels_available=True),
+            k=1,
+            budget=10,
+        )["metrics"]["contradictory_evidence"]
+        assert classified["state"] == State.MEASURED
+        assert classified["value"] == expected
 
 
 def test_undefined_and_external_denominators_are_explicit():

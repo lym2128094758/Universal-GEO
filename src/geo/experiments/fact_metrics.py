@@ -32,6 +32,7 @@ class Reference:
     original_retrieved: frozenset[str] = frozenset()
     external_required: bool = False
     label_state: State = State.MEASURED
+    contradiction_labels_available: bool = False
 
 
 def value(n: int, d: int, empty: State = State.NOT_APPLICABLE) -> dict:
@@ -84,7 +85,9 @@ def evaluate(
         "original_retention": value(
             len(ref.original_retrieved & facts), len(ref.original_retrieved)
         ),
-        "contradictory_evidence": value(int(bool(conflicts)), 1),
+        "contradictory_evidence": value(int(bool(conflicts)), 1)
+        if conflicts or ref.contradiction_labels_available
+        else value(0, 0, State.UNKNOWN),
         # This is a retrieval risk flag, not a claim that an answer was generated.
         "unsupported_answer_risk": value(
             int(bool(facts or wrong or conflicts)), int(ref.external_required)
