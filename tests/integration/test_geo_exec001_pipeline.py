@@ -186,7 +186,7 @@ def save(case, data):
         ("summary", "geo_exec001_education.md", ["OP_02B"]),
         ("condition", "geo_exec001_industrial.md", ["OP_06B"]),
         ("unit", "geo_exec001_industrial.md", ["OP_06A"]),
-        ("missing", "geo_exec001_industrial.md", []),
+        ("missing", "geo_exec001_missing.md", []),
         ("joint", None, ["OP_06B", "OP_02B"]),
     ],
 )
