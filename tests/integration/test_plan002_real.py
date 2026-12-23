@@ -9,38 +9,14 @@ from uuid import UUID
 
 from test_geo_exec001_pipeline import actor, execute, setup
 
-from geo.decision.plan002_state import load_context, measure, net_gain, slices
-from geo.document_processing.ir import parse_document
-from geo.experiments.local_pilot_retrieval import rank
+from geo.decision.plan002_state import net_gain
+from geo.experiments.plan002_article import ArticleStateProvider
 from geo.verification.plan002_layout import proven_layout
 
 sys.path.insert(0, str(Path("scripts").resolve()))
 from plan002_articles import articles
 
 _ = actor
-
-
-def read_metrics(wp04, version, raw, row, encode, tokenizer_hash):
-    ir = parse_document(
-        raw.encode(),
-        "markdown",
-        version_id=UUID(version),
-        tenant_id=wp04.tenants[0],
-        source_uri="plan002:retained",
-        parser_version="wp08-ir-3",
-    )
-    chunks = slices(raw, ir, encode, "structure")
-    docs = {str(i): raw[c.start : c.end] for i, c in enumerate(chunks)}
-    ordered = [chunks[int(x["key"])] for x in rank(row["query"], docs, None)["bm25"]]
-    context = load_context(raw, ordered, encode, 256, "sentence")
-    return measure(
-        raw,
-        ir,
-        row["facets"],
-        context,
-        version=version,
-        comparison_scope=f"bm25:structure:sentence:256:{tokenizer_hash}",
-    )
 
 
 def decide(wp04, project, headers, article, key, profile, remaining):
@@ -86,8 +62,14 @@ def run_article(wp04, actor, row, encode, tokenizer_hash):
     project, headers, article = setup(wp04, actor, key, original)
     current = original
     result = row | {"rounds": [], "tokenizer_sha256": tokenizer_hash}
-    initial = read_metrics(
-        wp04, article["version_id"], original, row, encode, tokenizer_hash
+    provider = ArticleStateProvider(encode, tokenizer_hash)
+    initial = provider.observe(
+        original.encode(),
+        expected_sha256=article["content_sha256"],
+        tenant=wp04.tenants[0],
+        version=UUID(article["version_id"]),
+        query=row["query"],
+        facets=row["facets"],
     )
     eligible = [(0.0, original, initial, 0)]
     result["original_metrics"] = initial
@@ -129,7 +111,14 @@ def run_article(wp04, actor, row, encode, tokenizer_hash):
         candidate = evidence["diff"]["after"]
         assert candidate != current
         ident = receipt["candidate_version_id"]
-        metrics = read_metrics(wp04, ident, candidate, row, encode, tokenizer_hash)
+        metrics = provider.observe(
+            candidate.encode(),
+            expected_sha256=receipt["generated_sha256"],
+            tenant=wp04.tenants[0],
+            version=UUID(ident),
+            query=row["query"],
+            facets=row["facets"],
+        )
         cost = sum(patch["amount"]["changed"] for patch in receipt["patches"]) / max(
             1, len(original)
         )
