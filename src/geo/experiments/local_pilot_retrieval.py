@@ -2,6 +2,8 @@
 
 from collections.abc import Mapping
 from hashlib import sha256
+from time import perf_counter
+from typing import Literal
 from uuid import NAMESPACE_URL, uuid5
 
 from sqlalchemy import text
@@ -14,24 +16,38 @@ from geo.experiments.provenance import digest
 
 
 class LocalIndex:
-    def __init__(self, db: Connection, provider: EmbeddingProvider, corpus: set[str]):
+    def __init__(
+        self,
+        db: Connection,
+        provider: EmbeddingProvider,
+        corpus: set[str],
+        *,
+        storage: Literal["halfvec", "vector"] = "halfvec",
+    ):
         if provider.is_mock:
             raise ValueError("E3 real vector indexing requires a real local provider.")
+        if storage not in {"halfvec", "vector"}:
+            raise ValueError("Unsupported vector storage.")
         self.db = db
         self.provider = provider
+        self.storage = storage
         self.hashes = {
             body: sha256(body.encode()).hexdigest() for body in sorted(corpus)
         }
+        embedding_start = perf_counter()
         self.vector = dict(
             zip(
                 self.hashes, validated_vectors(provider, list(self.hashes)), strict=True
             )
         )
+        self.embedding_seconds = perf_counter() - embedding_start
         db.exec_driver_sql(
-            "CREATE TEMP TABLE pilot_vectors (id text PRIMARY KEY, embedding halfvec(1024)) ON COMMIT DROP"
+            f"CREATE TEMP TABLE pilot_vectors (id text PRIMARY KEY, embedding {storage}(1024)) ON COMMIT DROP"
         )
         db.execute(
-            text("INSERT INTO pilot_vectors VALUES (:id,CAST(:vec AS halfvec(1024)))"),
+            text(
+                f"INSERT INTO pilot_vectors VALUES (:id,CAST(:vec AS {storage}(1024)))"
+            ),
             [
                 {"id": key, "vec": self.vector[body]}
                 for body, key in self.hashes.items()
@@ -42,6 +58,7 @@ class LocalIndex:
                 "model": provider.model_name,
                 "revision": provider.provider_version,
                 "dimension": provider.dimension,
+                **({"storage": storage} if storage != "halfvec" else {}),
                 "rows": [
                     (key, sha256(self.vector[body].encode()).hexdigest())
                     for body, key in self.hashes.items()
@@ -51,8 +68,8 @@ class LocalIndex:
 
     def dense(self, query: str, docs: Mapping[str, str]) -> dict[str, float]:
         ranked = self.db.execute(
-            text("""
-            SELECT id,1-(embedding <=> CAST(:query AS halfvec(1024))) AS score
+            text(f"""
+            SELECT id,1-(embedding <=> CAST(:query AS {self.storage}(1024))) AS score
             FROM pilot_vectors WHERE id=ANY(CAST(:ids AS text[]))
         """),
             {

@@ -4,6 +4,7 @@ from collections import defaultdict
 from collections.abc import Iterable, Mapping, Sequence
 from random import Random
 from statistics import mean
+from typing import Literal
 from uuid import UUID
 
 from geo.experiments.design import SimObservation
@@ -154,14 +155,23 @@ def paired_randomization(
     *,
     seed: int,
     draws: int = 1999,
+    alternative: Literal["two-sided", "greater", "less"] = "two-sided",
 ) -> dict:
-    """Two-sided sharp-null sign randomization for independent randomized pairs."""
+    """Sharp-null sign randomization for independent randomized pairs."""
     from itertools import product
 
     if len(pairs) < 2 or draws < 1:
         raise ValueError("Incomplete randomized pair sample.")
     differences = [pairs[key][1] - pairs[key][0] for key in sorted(pairs)]
-    statistic = abs(sum(differences))
+
+    def tail(value: float) -> float:
+        if alternative == "two-sided":
+            return abs(value)
+        return value if alternative == "greater" else -value
+
+    if alternative not in {"two-sided", "greater", "less"}:
+        raise ValueError("Unknown test alternative.")
+    statistic = tail(sum(differences))
     exact = len(differences) <= 16
     rng = Random(seed)
     assignments = (
@@ -170,13 +180,15 @@ def paired_randomization(
         else (rng.choices((-1, 1), k=len(differences)) for _ in range(draws))
     )
     hits = sum(
-        abs(sum(x * sign for x, sign in zip(differences, signs, strict=True)))
+        tail(sum(x * sign for x, sign in zip(differences, signs, strict=True)))
         >= statistic - 1e-12
         for signs in assignments
     )
     n = 2 ** len(differences) if exact else draws
     return {
-        "p_two_sided": hits / n if exact else (hits + 1) / (n + 1),
+        ("p_two_sided" if alternative == "two-sided" else "p_one_sided"): (
+            hits / n if exact else (hits + 1) / (n + 1)
+        ),
         "exact": exact,
         "assignments": n,
         "independent_pairs": len(differences),
