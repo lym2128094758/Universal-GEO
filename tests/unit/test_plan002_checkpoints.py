@@ -59,6 +59,8 @@ def fixture():
                 strategy=f"s{number}",
                 strategy_version="1",
                 operation="OP_02B",
+                operation_version="1",
+                reason="ACCEPTED",
                 eligible=True,
                 recalled=True,
                 selected=True,
