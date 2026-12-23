@@ -38,6 +38,8 @@ from geo.document_processing.audience_layout import STRATEGY as AUDIENCE_STRATEG
 from geo.document_processing.audience_layout import structure_audience
 from geo.document_processing.ir import parse_document
 from geo.features.manifest import manifest
+from geo.generation import exec001_source
+from geo.generation.patch_engine import measure
 from geo.generation.semantic_templates import (
     LEGACY_POLICY,
     TEMPLATES,
@@ -737,6 +739,20 @@ def plan(
     observed = observe(original, features, blocks, facts)
     profile = observed | _profile(request, original, blocks, disputed)
     context_sources = {key: "WP08_OR_AUTHORIZED_FACT_OBSERVATION" for key in observed}
+    exec001 = request.optimization_mode == "KNOWLEDGE_ENHANCED"
+    if (
+        exec001
+        and db.scalar(
+            text("""SELECT project_config->'isolated_unpublished' = 'true'::jsonb
+                 FROM geo_core.content_portfolios WHERE portfolio_id=:project"""),
+            {"project": request.project_id},
+        )
+        is True
+    ):
+        profile["high_traffic"] = False
+        context_sources["high_traffic"] = (
+            "EXPLICIT_ISOLATED_UNPUBLISHED_PROJECT_ATTESTATION"
+        )
     for key in (
         "char_count",
         "has_price",
@@ -799,6 +815,39 @@ def plan(
         db, tenant, request.platform_id, request.surface_type, industry, at
     )
     original_bytes = original.encode()
+    exec_options = {}
+    if (
+        exec001
+        and not corrupt
+        and diagnosis["document_structure"]["input_format"] == "markdown"
+    ):
+        record = raw_record(db, request.article_version_id)
+        ir = parse_document(
+            original_bytes,
+            "markdown",
+            version_id=request.article_version_id,
+            tenant_id=tenant,
+            source_uri=record.raw_object_uri,
+            parser_version=diagnosis["document_structure"]["parser_version"],
+        )
+        if edit := exec001_source.summary(original_bytes, ir, blocks):
+            exec_options[exec001_source.SUMMARY] = (edit, [])
+        numeric_options = []
+        for fact in facts:
+            if fact["numeric_payload"].get("attribute") != "condition_spec":
+                continue
+            quote = fact["evidence_text"] or ""
+            ref = fact["numeric_payload"] | {
+                "entity_key": fact["entity_key"],
+                "source_tier": fact["source_tier"],
+                "source_article_version_id": str(fact["article_version_id"]),
+                "claim_id": str(fact["claim_id"]),
+                "evidence_sha256": sha256(quote.encode()).hexdigest(),
+            }
+            if edit := exec001_source.numeric(original_bytes, ir, blocks, ref, quote):
+                numeric_options.append((edit, [ref["claim_id"]]))
+        if len(numeric_options) == 1:
+            exec_options[exec001_source.NUMERIC] = numeric_options[0]
     source_profile = request.optimization_mode == "SOURCE_PRESERVING"
     semantic_profile = request.optimization_mode == "SOURCE_SEMANTIC"
     semantic_policy = (
@@ -933,6 +982,40 @@ def plan(
                 tombstones,
                 semantic_policy,
             )
+        if exec001 and opt is not None:
+            strategy = result["strategy_id"]
+            edit, citations = exec_options.get(strategy, (None, []))
+            reasons = result["rejection_reasons"]
+            if strategy not in exec001_source.OPS:
+                result["candidate_eligible"] = False
+                reasons.append("EXEC001_RECIPE_UNAVAILABLE")
+            elif result["lifecycle"] != "S2_CANDIDATE_DSL":
+                reasons.append("EXEC001_ISOLATED_LIFECYCLE_GUARD")
+            elif edit is None:
+                reasons.append("EXEC001_SAFE_UNIQUE_SOURCE_BINDING_REQUIRED")
+            elif edit.key not in result["target_block_ids"] or not set(
+                citations
+            ) <= set(result["authorized_fact_ids"]):
+                reasons.append("EXEC001_TARGET_OR_FACT_OUTSIDE_DECISION")
+            else:
+                amount = measure(edit.before, edit.after)
+                basis_points = (amount.changed * 10000 + len(original) - 1) // len(
+                    original
+                )
+                if amount.added > opt.added or basis_points > opt.edit:
+                    reasons.append("EXEC001_BUDGET")
+                else:
+                    result.update(
+                        target_block_ids=[edit.key],
+                        authorized_fact_ids=citations,
+                        exec001_changed=amount.changed,
+                        operation_profile=exec001_source.PROFILE,
+                    )
+                    opt = Option(
+                        **(asdict(opt) | {"edit": basis_points, "added": amount.added})
+                    )
+            result["planning_eligible"] = opt.eligible and not reasons
+            opt = Option(**(asdict(opt) | {"eligible": result["planning_eligible"]}))
         reports.append(result)
         if opt is not None:
             options.append(opt)
@@ -989,7 +1072,7 @@ def plan(
     )
     signals["ctx.same_target_block"] = overlap_signal(reports)
     constraint, unknown = _relations(graph, signals, tuple(options))
-    if semantic_profile:
+    if semantic_profile or exec001:
         by_target = defaultdict(list)
         for item in reports:
             if item["planning_eligible"]:
@@ -1149,6 +1232,16 @@ def plan(
             "query.intent_type": {"value": query_intent, "source": query_source},
         },
         "mode": request.mode,
+        **(
+            {
+                "operation_profile": exec001_source.PROFILE,
+                "exec001_parser_version": diagnosis["document_structure"][
+                    "parser_version"
+                ],
+            }
+            if exec001
+            else {}
+        ),
         **({"operation_profile": AUDIENCE_POLICY} if source_profile else {}),
         **(
             {

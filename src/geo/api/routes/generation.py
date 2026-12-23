@@ -17,6 +17,7 @@ from geo.application.plan_review import current_source, load_archive
 from geo.document_processing.ir import PASTE_PARSER_VERSION
 from geo.document_processing.source_relations import analyze_relations, render_preview
 from geo.generation.diff import markdown_diff
+from geo.generation.exec001_source import PROFILE as EXEC001_PROFILE
 from geo.generation.executor_registry import inventory
 from geo.generation.external_dispatch import external_gateway
 from geo.generation.generation_models import GenerateRequest
@@ -61,6 +62,11 @@ def generate_preview(
         tenant,
         payload.project_id,
     ) not in getattr(request.app.state, "wp12_semantic_mock_projects", ()):
+        raise forbidden()
+    if report.get("operation_profile") == EXEC001_PROFILE and (
+        tenant,
+        payload.project_id,
+    ) not in getattr(request.app.state, "wp12_exec001_projects", ()):
         raise forbidden()
     provider_factory = getattr(request.app.state, "wp12_mock_provider_factory", None)
     gateway = None

@@ -27,6 +27,8 @@ from geo.document_processing.audience_layout import POLICY as AUDIENCE_POLICY
 from geo.document_processing.audience_layout import STRATEGY as AUDIENCE_STRATEGY
 from geo.document_processing.audience_layout import structure_audience
 from geo.document_processing.ir import DocumentIR, parse_document
+from geo.generation import exec001_source
+from geo.generation.patch_engine import measure
 from geo.generation.semantic_templates import PROFILES as SEMANTIC_PROFILES
 from geo.generation.semantic_templates import TEMPLATES as SEMANTIC_TEMPLATES
 from geo.generation.semantic_templates import variants
@@ -105,6 +107,7 @@ class PlanSource:
     original_bytes: int
     content_sha256: str
     protected_tokens: dict[str, list[str]]
+    exec001_proofs: dict | None = None
 
 
 def block_map(ir: DocumentIR, wp10_blocks: list[dict]) -> list[dict]:
@@ -291,6 +294,17 @@ def _fact_refs(
             ).hexdigest(),
             "valid_from": row["valid_from"].isoformat() if row["valid_from"] else None,
             "valid_to": row["valid_to"].isoformat() if row["valid_to"] else None,
+            **(
+                {
+                    "value": row["numeric_payload"].get("value"),
+                    "unit": row["numeric_payload"].get("unit"),
+                    "system_from": row["system_from"].isoformat()
+                    if row.get("system_from")
+                    else None,
+                }
+                if report.get("operation_profile") == exec001_source.PROFILE
+                else {}
+            ),
         }
         for key, row in current.items()
         if row["evidence_text"] and row["origin_ref"] and row["confirmed_by"]
@@ -425,6 +439,67 @@ def bind_source(
         for block in ir.blocks
     }
     mapped = block_map(ir, refs)
+    exec_proofs = {}
+    if (
+        report.get("operation_profile") == exec001_source.PROFILE
+        and report["selected_strategies"]
+    ):
+        if report["mode"] != "OFFLINE_SIMULATION" or ir.input_format != "markdown":
+            raise blocked(
+                "ERR_PLAN_SLOT_FORBIDDEN", "Expected a local Markdown source."
+            )
+        if (
+            exec001_source.SUMMARY in report["selected_strategies"]
+            and db.scalar(
+                text(
+                    "SELECT project_config->'isolated_unpublished' = 'true'::jsonb FROM geo_core.content_portfolios WHERE portfolio_id=:project"
+                ),
+                {"project": project},
+            )
+            is not True
+        ):
+            raise blocked(
+                "ERR_PLAN_SLOT_FORBIDDEN",
+                "Unpublished-project attestation is no longer current.",
+            )
+        original_by_id = {b["block_id"]: b for b in mapped}
+        proof_blocks = [
+            b | {"frozen": original_by_id[b["block_id"]]["access"] == "FROZEN"}
+            for b in refs
+        ]
+        for strategy in report["selected_strategies"]:
+            candidate = next(
+                c
+                for c in report["candidate_strategy_pool"]
+                if c["strategy_id"] == strategy
+            )
+            allowed = candidate["authorized_fact_ids"]
+            if strategy == exec001_source.SUMMARY:
+                edit = exec001_source.summary(raw, ir, proof_blocks)
+            elif strategy == exec001_source.NUMERIC and len(allowed) == 1:
+                ident = allowed[0]
+                ref = facts[ident]
+                quote = next(
+                    (
+                        row["evidence_text"]
+                        for row in facts_at(db, project, at)
+                        if str(row["claim_id"]) == ident
+                    ),
+                    "",
+                )
+                edit = exec001_source.numeric(
+                    raw, ir, proof_blocks, ref | {"claim_id": ident}, quote
+                )
+            else:
+                edit = None
+            if edit is None or [edit.key] != candidate["target_block_ids"]:
+                raise blocked(
+                    "ERR_PLAN_SLOT_FORBIDDEN", "Versioned source binding changed."
+                )
+            row = original_by_id[edit.key]
+            row["access"] = "EDITABLE"
+            row["read_only_context"] = False
+            exec_proofs[strategy] = edit
     if (
         report.get("operation_profile") == AUDIENCE_POLICY
         and AUDIENCE_STRATEGY in report["selected_strategies"]
@@ -492,6 +567,7 @@ def bind_source(
         len(raw),
         ir.content_sha256,
         tokens,
+        exec_proofs,
     )
 
 
@@ -531,6 +607,45 @@ def validate_selection(report: dict) -> None:
 def _slot(
     source: PlanSource, strategy: str, candidate: dict, option: dict, order: int
 ) -> dict:
+    if source.report.get("operation_profile") == exec001_source.PROFILE:
+        proof = (source.exec001_proofs or {})[strategy]
+        operation_id = exec001_source.OPS[strategy]
+        operation = source.operations[operation_id]
+        amount = measure(proof.before, proof.after)
+        return {
+            "step_order": order,
+            "strategy_id": strategy,
+            "strategy_version": candidate["strategy_version"],
+            "operation_id": operation_id,
+            "operation_version": operation["operation_version"],
+            "operation_state": operation["implementation_status"],
+            "kind": "replace",
+            "target_block_ids": [proof.key],
+            "allowed_fact_ids": candidate["authorized_fact_ids"],
+            "protected_entities": source.protected_tokens[proof.key],
+            "forbidden_changes": [
+                "FROZEN_BYTES",
+                "OUTSIDE_TARGET",
+                "UNSUPPORTED_FACTS",
+            ],
+            "parameter_values": {
+                "profile": exec001_source.PROFILE,
+                "evidence_digest": digest({"bindings": proof.ledger()}),
+            },
+            "preconditions": operation["preconditions"],
+            "verification_requirements": [
+                "EXACT_SOURCE_BOUND_EDIT",
+                "INDEPENDENT_WP13_REPLAY",
+            ],
+            "expected_output_type": "BLOCK_PATCH_PROPOSAL",
+            "blocked_reasons": [],
+            "budget": {
+                "edit_basis_points": option["edit"],
+                "max_changed_chars": amount.changed,
+                "max_added_chars": amount.added,
+                "cost_cny_1e4": option["cost"],
+            },
+        }
     if source.report.get("operation_profile") == AUDIENCE_POLICY:
         if strategy != AUDIENCE_STRATEGY:
             raise blocked(
@@ -722,7 +837,9 @@ def build(source: PlanSource, plan_id: UUID, at: datetime) -> dict:
     if route == "BOUNDED_SLOTS":
         for strategy in picked:
             if strategy not in RECIPES and not (
-                strategy == AUDIENCE_STRATEGY
+                strategy in exec001_source.OPS
+                and report.get("operation_profile") == exec001_source.PROFILE
+                or strategy == AUDIENCE_STRATEGY
                 and report.get("operation_profile") == AUDIENCE_POLICY
                 or strategy in SEMANTIC_TEMPLATES
                 and report.get("operation_profile") in SEMANTIC_PROFILES
@@ -751,9 +868,10 @@ def build(source: PlanSource, plan_id: UUID, at: datetime) -> dict:
         **(
             {
                 "operation_profile": report["operation_profile"],
-                "parser_version": "wp08-ir-3",
+                "parser_version": report.get("exec001_parser_version", "wp08-ir-3"),
             }
-            if report.get("operation_profile") in {AUDIENCE_POLICY, *SEMANTIC_PROFILES}
+            if report.get("operation_profile")
+            in {AUDIENCE_POLICY, exec001_source.PROFILE, *SEMANTIC_PROFILES}
             else {}
         ),
         "plan": {
@@ -770,6 +888,11 @@ def build(source: PlanSource, plan_id: UUID, at: datetime) -> dict:
             "ordered_steps": [],
         },
         "decision_id": report["decision_id"],
+        **(
+            {"source_article_id": report["source_article_id"]}
+            if report.get("operation_profile") == exec001_source.PROFILE
+            else {}
+        ),
         "article_version_id": report["article_version_id"],
         "root_family_id": report["root_family_id"],
         "feature_snapshot_id": report["feature_snapshot_id"],
@@ -849,6 +972,12 @@ def build(source: PlanSource, plan_id: UUID, at: datetime) -> dict:
 
 
 def _instruction(strategy: str, archive: dict) -> str:
+    if archive.get("operation_profile") == exec001_source.PROFILE:
+        return (
+            "以版本化原文句子建立结构化摘要，保留每条限定。"
+            if strategy == exec001_source.SUMMARY
+            else "仅使用当前授权的同主体原文工况绑定同一数值句。"
+        )
     if (
         archive.get("operation_profile") == AUDIENCE_POLICY
         and strategy == AUDIENCE_STRATEGY
@@ -941,6 +1070,13 @@ def _validate_references(archive: dict, source: PlanSource, wire: WirePlan) -> N
         or archive["metadata_version"] != RULESET
         or archive.get("operation_profile") != report.get("operation_profile")
         or (
+            archive.get("operation_profile") == exec001_source.PROFILE
+            and (
+                archive.get("parser_version") != report.get("exec001_parser_version")
+                or archive.get("source_article_id") != report.get("source_article_id")
+            )
+        )
+        or (
             archive.get("operation_profile") in {AUDIENCE_POLICY, *SEMANTIC_PROFILES}
             and archive.get("parser_version") != "wp08-ir-3"
         )
@@ -995,7 +1131,9 @@ def _validate_authority(archive: dict, source: PlanSource, wire: WirePlan) -> No
         strategy = slot["strategy_id"]
         recipe = RECIPES.get(strategy)
         if recipe is None and not (
-            strategy == AUDIENCE_STRATEGY
+            strategy in exec001_source.OPS
+            and archive.get("operation_profile") == exec001_source.PROFILE
+            or strategy == AUDIENCE_STRATEGY
             and archive.get("operation_profile") == AUDIENCE_POLICY
             or strategy in SEMANTIC_TEMPLATES
             and archive.get("operation_profile") in SEMANTIC_PROFILES

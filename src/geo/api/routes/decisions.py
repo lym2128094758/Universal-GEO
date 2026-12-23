@@ -36,7 +36,10 @@ def create_decision(
         from geo.api.routes.generation import _permit
 
         _permit(request, tenant_id, payload.project_id, token, object_store(tenant_id))
-        if payload.optimization_mode == "KNOWLEDGE_ENHANCED":
+        if payload.optimization_mode == "KNOWLEDGE_ENHANCED" and (
+            tenant_id,
+            payload.project_id,
+        ) not in getattr(request.app.state, "wp12_exec001_projects", ()):
             raise ContentError(
                 409, "ERR_OPTIMIZATION_PROFILE_UNAVAILABLE", "Profile is reserved."
             )

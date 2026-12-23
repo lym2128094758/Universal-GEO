@@ -3,6 +3,7 @@
 from dataclasses import dataclass
 
 from geo.document_processing.audience_layout import OPERATION, OPERATION_VERSION, POLICY
+from geo.generation import exec001_source
 from geo.generation.patch_engine import fail
 from geo.generation.semantic_templates import (
     BY_OPERATION,
@@ -122,7 +123,9 @@ for operation_id, block_types in (
 
 def inventory(registry_rows: list[dict]) -> list[ExecutorSpec]:
     return [
-        IMPLEMENTED.get(op["operation_id"])
+        exec001_spec(op["operation_id"])
+        if op["operation_id"] in exec001_source.OPERATIONS
+        else IMPLEMENTED.get(op["operation_id"])
         or ExecutorSpec(
             op["operation_id"],
             op["operation_version"],
@@ -138,6 +141,27 @@ def inventory(registry_rows: list[dict]) -> list[ExecutorSpec]:
         )
         for op in registry_rows
     ]
+
+
+def exec001_spec(code: str) -> ExecutorSpec:
+    required = (
+        ("condition_spec",)
+        if code == exec001_source.OPS[exec001_source.NUMERIC]
+        else ()
+    )
+    return ExecutorSpec(
+        code,
+        exec001_source.VERSION,
+        exec001_source.PROFILE,
+        exec001_source.VERSION,
+        "DETERMINISTIC_PROGRAM",
+        ("replace",),
+        ("PARAGRAPH",),
+        ("versioned_document", *required),
+        required,
+        False,
+        True,
+    )
 
 
 def resolve(slot: dict) -> ExecutorSpec:
@@ -165,6 +189,17 @@ def resolve(slot: dict) -> ExecutorSpec:
         )
     code = slot["operation_id"]
     profile = slot.get("parameter_values", {}).get("profile")
+    if profile == exec001_source.PROFILE:
+        if (
+            exec001_source.OPS.get(slot["strategy_id"]) != code
+            or slot["operation_version"] != exec001_source.VERSION
+            or len(slot["allowed_fact_ids"])
+            != int(slot["strategy_id"] == exec001_source.NUMERIC)
+        ):
+            raise fail(
+                "ERR_GENERATION_OPERATION_UNAVAILABLE", "Invalid source program."
+            )
+        return exec001_spec(code)
     if code in BY_OPERATION and profile in SEMANTIC_PROFILES:
         version = SEMANTIC_PROFILES[profile]
         if (

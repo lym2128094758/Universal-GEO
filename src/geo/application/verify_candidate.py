@@ -8,7 +8,9 @@ from sqlalchemy import text
 from geo.application.content_errors import ContentError, forbidden
 from geo.application.generate_article import _evidence
 from geo.application.plan_review import current_source, load_archive
+from geo.decision.plan_models import digest
 from geo.document_processing.audience_layout import OPERATION
+from geo.generation import exec001_source
 from geo.generation.patch_engine import parse_source
 from geo.generation.semantic_templates import BOUNDARY_LABEL
 from geo.generation.semantic_templates import POLICY as SEMANTIC_POLICY
@@ -65,6 +67,28 @@ def _check(db, store, tenant, report, receipt, mode):
         if plan is None or plan["plan_sha256"] != receipt["plan_hash"]:
             raise ContentError(409, "WP13_PLAN_MISMATCH", "Verification plan changed.")
         archive = load_archive(plan, source)
+        if archive.get("operation_profile") == exec001_source.PROFILE:
+            approval = next(
+                (
+                    r
+                    for r in plan_repo.reviews(db, UUID(report["decision_id"]))
+                    if str(r["review_id"]) == receipt.get("review_id")
+                    and r["plan_id"] == plan["plan_id"]
+                ),
+                None,
+            )
+            if approval is None or approval["action"] != "APPROVE":
+                raise ContentError(
+                    409,
+                    "WP13_EXEC001_APPROVAL_REQUIRED",
+                    "Missing independent plan approval.",
+                )
+            if len(receipt["patches"]) != len(archive["slots"]):
+                raise ContentError(
+                    409,
+                    "WP13_EXEC001_PATCH_COUNT",
+                    "Each approved source program must be replayed.",
+                )
         before = raw_record(db, UUID(receipt["article_version_id"]))
         after = raw_record(db, UUID(receipt["candidate_version_id"]))
         if (
@@ -108,6 +132,27 @@ def _check(db, store, tenant, report, receipt, mode):
                 root = patch["block_id"]
                 cited = patch["cited_fact_ids"]
                 citations.update(cited)
+                if archive.get("operation_profile") == exec001_source.PROFILE:
+                    slot = archive["slots"][patch["step_order"] - 1]
+                    proof = exec001_source.from_slot(
+                        original, ir, archive, slot, authorized
+                    )
+                    if (
+                        proof is None
+                        or (proof.key, proof.before, proof.after)
+                        != (root, patch["before"], patch["after"])
+                        or set(cited) != set(slot["allowed_fact_ids"])
+                        or digest({"bindings": proof.ledger()})
+                        != slot["parameter_values"].get("evidence_digest")
+                        or patch["executor_id"] != exec001_source.PROFILE
+                        or patch["executor_version"] != exec001_source.VERSION
+                    ):
+                        findings.append(
+                            Finding(
+                                "WP13_EXEC001_SOURCE_PROOF_INVALID", "BLOCKED", root
+                            )
+                        )
+                    continue
                 # The document gate independently reconstructed the only authorized
                 # insertion transform; clause boundaries are its intended change.
                 if patch["operation_id"] == OPERATION:

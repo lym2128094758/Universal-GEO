@@ -11,6 +11,7 @@ from geo.document_processing.audience_layout import (
     structure_audience,
 )
 from geo.document_processing.ir import DocumentIR, parse_document
+from geo.generation import exec001_source
 from geo.generation.patch_engine import PatchBook, reproduce
 from geo.generation.semantic_templates import BY_OPERATION, evidence_spans
 from geo.generation.semantic_templates import PROFILES as SEMANTIC_PROFILES
@@ -74,6 +75,7 @@ def verify_document(
         return Integrity(None, ("WP13_CANDIDATE_BLOCK_GRAPH_MISMATCH",), False)
     by_step = {s["step_order"]: s for s in archive["slots"]}
     isolated_layout = None
+    exec_summary = None
     seen = set()
     last = 0
     for patch in patches:
@@ -117,6 +119,19 @@ def verify_document(
             ):
                 return Integrity(parsed, ("WP13_UNAUTHORIZED_STRUCTURE",), False)
             isolated_layout = patch
+        elif (
+            archive.get("operation_profile") == exec001_source.PROFILE
+            and slot["operation_id"] == exec001_source.OPS[exec001_source.SUMMARY]
+        ):
+            if (
+                exec_summary is not None
+                or action != "replace"
+                or patch["cited_fact_ids"]
+                or not after.startswith(exec001_source.LABEL)
+                or not after.endswith(patch["before"])
+            ):
+                return Integrity(parsed, ("WP13_EXEC001_STRUCTURE_INVALID",), False)
+            exec_summary = patch
         elif action == "replace" and (
             "\n" in after.rstrip("\r\n") or "\r" in after.rstrip("\r\n")
         ):
@@ -154,6 +169,29 @@ def verify_document(
         for key, data in book.states.items()
     }
     ignored = set()
+    if exec_summary:
+        left = exec_summary["original_byte_start"]
+        shift = sum(
+            delta
+            for key, delta in state_delta.items()
+            if book.blocks[key]["byte_end"] <= left
+        )
+        prefix = (
+            exec_summary["after"][: -len(exec_summary["before"])]
+            .rstrip("\r\n")
+            .encode()
+        )
+        start = left + shift
+        inserted = [
+            b
+            for b in parsed.blocks
+            if b.source_byte_start == start
+            and b.source_byte_end == start + len(prefix)
+            and b.block_type == "PARAGRAPH"
+        ]
+        if len(inserted) != 1:
+            return Integrity(parsed, ("WP13_EXEC001_STRUCTURE_INVALID",), True)
+        ignored.add(inserted[0].block_id)
     for key, data in sorted(
         book.appended.items(), key=lambda item: book.blocks[item[0]]["byte_end"]
     ):

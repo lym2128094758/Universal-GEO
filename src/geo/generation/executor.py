@@ -10,11 +10,13 @@ from jsonschema import ValidationError as SchemaError
 from pydantic import ValidationError
 from sqlalchemy import text
 
+from geo.decision.plan_models import digest
 from geo.document_processing.audience_layout import (
     OPERATION,
     POLICY,
     structure_audience,
 )
+from geo.generation import exec001_source
 from geo.generation.executor_registry import resolve
 from geo.generation.external_dispatch import external_binding
 from geo.generation.fact_guard import verify_change
@@ -162,6 +164,71 @@ def execute(
                 "The bound source block exceeds the local context cap.",
             )
         evidence = {key: facts[key] for key in slot["allowed_fact_ids"]}
+        if spec.executor_id == exec001_source.PROFILE:
+            program = exec001_source.from_slot(
+                book.raw, book.ir, archive, slot, evidence
+            )
+            if (
+                policy != exec001_source.PROFILE
+                or program is None
+                or local != {program.key: program.before}
+                or digest({"bindings": program.ledger()})
+                != slot["parameter_values"].get("evidence_digest")
+            ):
+                raise fail(
+                    "ERR_GENERATION_SOURCE_STALE",
+                    "Source evidence does not match approved program.",
+                )
+            book.stage(
+                EditProposal(
+                    block_id=program.key, action="replace", new_text=program.after
+                ),
+                slot,
+                spec.executor_id,
+                spec.executor_version,
+                sorted(evidence),
+                sha(program.before.encode()),
+            )
+            checks.append(
+                {
+                    "execution_origin": "ISOLATED_DETERMINISTIC",
+                    "operation_id": spec.operation_id,
+                    "operation_version": spec.operation_version,
+                    "strategy_id": slot["strategy_id"],
+                    "strategy_version": slot["strategy_version"],
+                    "plan_revision": archive["plan_revision"],
+                    "article_version_id": archive["article_version_id"],
+                    "root_family_id": archive["root_family_id"],
+                    "article_id": book.archive.get("source_article_id"),
+                    **{
+                        key: archive["scope"][key]
+                        for key in ("tenant_id", "project_id")
+                    },
+                    "bindings": [
+                        binding
+                        | {
+                            "authorization_as_of": archive["original_decision"][
+                                "decision_timestamp"
+                            ],
+                            "source_material_id": archive["fact_refs"]
+                            .get(binding["fact_id"], {})
+                            .get("source_material_id"),
+                            "valid_time": [
+                                archive["fact_refs"]
+                                .get(binding["fact_id"], {})
+                                .get(key)
+                                for key in ("valid_from", "valid_to")
+                            ],
+                            "system_time": archive["fact_refs"]
+                            .get(binding["fact_id"], {})
+                            .get("system_from"),
+                        }
+                        for binding in program.ledger()
+                    ],
+                }
+            )
+            check_budget(archive, book.patches)
+            continue
         if spec.operation_id == OPERATION:
             if (
                 archive.get("operation_profile") != POLICY
