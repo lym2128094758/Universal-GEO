@@ -29,11 +29,19 @@ def industry_examples(out, outcomes):
         strategy = any(
             row["arm"] == "D" and row["raw_complete"] == "True" for row in group
         )
+        approved = any(
+            row["arm"] == "D"
+            and row["status"] == "PASS"
+            and row["raw_complete"] == "True"
+            for row in group
+        )
         states = "，".join(f"{row['arm']} {row['status']}" for row in group)
-        examples[group[0]["industry"]].append((score, strategy, family, query, states))
+        examples[group[0]["industry"]].append(
+            (score, approved, strategy, family, query, states)
+        )
     lines = []
     for industry, rows in sorted(examples.items()):
-        _, _, family, query, states = max(rows)
+        _, _, _, family, query, states = max(rows)
         lines.append(
             f"- [{industry} · {family} · {query}](<10_完整文章优化对照/{family}-{query}.md>)，{states}"
         )
@@ -73,6 +81,16 @@ def export(out, old, pilot, *, bundle):
         known_total_tokens=known_tokens,
         known_estimated_ink=float(known_ink),
     )
+    full_by_pilot = {
+        pilot_name: sum(
+            row["pilot"] == pilot_name
+            and row["arm"] in "BCD"
+            and row["raw_complete"] == "True"
+            for row in outcomes
+        )
+        for pilot_name in ("002", "003", "joint")
+    }
+    summary["full_candidates_by_pilot"] = full_by_pilot
     save(out / "acceptance.json", summary)
     industry_examples(out, outcomes)
     if usage:
@@ -95,6 +113,8 @@ def export(out, old, pilot, *, bundle):
 账本已知总量 {known_tokens:,} token，估算 {known_ink:,.4f} 墨点。HTTP 429 的原始失败保留。恢复只重开已确认拒绝且账本计费为零的调度尝试。已成功和待对账的请求沿用原记录。{diagnosis}
 
 待运行分组 {dict(missing)}。供应商错误或待对账记录 {dict(issues)}。预注册的原文指标存在天花板，Pilot-002 查询和证据存在错配。两批结果用于工程验证。
+
+B/C/D 完整候选按批次计数。Pilot-002 {full_by_pilot["002"]} 篇，Pilot-003 单目标 {full_by_pilot["003"]} 篇，联合查询 {full_by_pilot["joint"]} 篇。账本中的请求记录包含被拒绝的调用。正式对照的失败、缺稿及回退见逐篇结果。
 
 - [六行业全文对照](六行业真实全文对照.md)
 - [各臂状态和成本](experiment_results.csv)
