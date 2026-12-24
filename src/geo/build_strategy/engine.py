@@ -12,7 +12,7 @@ from pathlib import Path
 
 from geo.strategies.loader import load_seed
 
-VERSION = "offline-ops-1.0.0"
+VERSION = "offline-ops-1.1.0"
 ROUTES = {
     "MOVE": "01A 01B",
     "CONSTRAINED": "01C 02B 02C 03B 03C 05A 05B 06B 11B 11C 12C 14A",
@@ -432,7 +432,13 @@ def _read(code, p, facts):
         require(signals.get(key) is True, "NOT_APPLICABLE")
         return "TICKET", {
             "issue": key,
-            "action": "人工核对公开页面配置并复测",
+            "action": {
+                "16A": "核对公开地址的状态码与重定向链，再复测可访问性。",
+                "16B": "由站点负责人核对公开路径抓取授权，保留私有路径限制。",
+                "16C": "比较初始 HTML 与渲染后正文，评估服务端渲染或静态生成。",
+                "16D": "核对正文、标题层级与表头语义标签，并复测可读性。",
+            }[code],
+            "source_sha256": p["version"],
             "applied": False,
         }
     if code.startswith("18"):
@@ -456,6 +462,13 @@ def _read(code, p, facts):
         return "PRESERVED", {
             "identity": fingerprint(t),
             "reasons": signals.get("reasons", []),
+            "diagnostics": {
+                "characters": len(t),
+                "paragraphs": sum(bool(x.strip()) for x in re.split(r"\r?\n\r?\n", t)),
+                "numeric_mentions": len(NUMBER.findall(t)),
+                "frozen_ranges": len(p["frozen"]),
+                "query_match": _matches(p.get("query", ""), t),
+            },
         }
     if code == "17C":
         require(signals.get("conflict") == "DISPUTED", "NOT_APPLICABLE")
@@ -516,7 +529,9 @@ def _table(code, target, facts):
         if code == "04B":
             require(
                 all(
-                    cell[column].endswith(value) and NUMBER.search(cell[column])
+                    re.fullmatch(
+                        r"[+-]?\d+(?:\.\d+)?\s*" + re.escape(value), cell[column]
+                    )
                     for cell in rows[2:]
                 ),
                 "TABLE_UNIT_MISMATCH",
@@ -648,6 +663,9 @@ def _replacement(code, p, facts):
         require(
             len(nums) == 1
             and re.fullmatch(r"\d+(?:\.\d+)?", nums[0])
+            and re.search(
+                rf"{re.escape(nums[0])}\s*(?:[，。！？；、,.!?;）)]|$)", target
+            )
             and re.fullmatch(re.escape(nums[0]) + r"[a-zA-Z\u4e00-\u9fff%]+", value),
             "NUMERIC_MISMATCH",
         )
@@ -661,13 +679,26 @@ def _replacement(code, p, facts):
     if code == "06C":
         base, post = facts[0]["baseline"], facts[0]["post"]
         require(
-            0 <= base <= 100
+            type(base) in (int, float)
+            and type(post) in (int, float)
+            and 0 <= base <= 100
             and 0 <= post <= 100
             and value == f"由{base}%变为{post}%，相差{abs(post - base)}个百分点"
             and NUMBER.findall(target) == [str(abs(post - base)) + "%"],
             "PERCENT_BASELINE_MISMATCH",
         )
-        return target.replace(NUMBER.findall(target)[0], value)
+        require(
+            not (post <= base and re.search("增加|提高|上升|增长|上涨|提升", target))
+            and not (post >= base and re.search("减少|降低|下降|下跌|下滑", target)),
+            "PERCENT_DIRECTION_MISMATCH",
+        )
+        return re.sub(
+            r"(?:增加|提高|上升|增长|上涨|提升|减少|降低|下降|下跌|下滑)?"
+            + re.escape(NUMBER.findall(target)[0]),
+            lambda _: value,
+            target,
+            count=1,
+        )
     if code == "07B":
         require(
             re.fullmatch(r"\d{4}-(?:0[1-9]|1[0-2])", value) and "截至" not in target,
@@ -689,6 +720,7 @@ def _replacement(code, p, facts):
         )
         return target + "（来源：" + value + "）"
     if code in ("09A", "15C"):
+        require(not p.get("signals", {}).get("trademark"), "PROTECTED_TRADEMARK")
         require(
             value not in target and (code != "09A" or HEADING.match(target)),
             "UNSAFE_ALIAS",
@@ -755,6 +787,7 @@ def _validate(key, p):
     ranges = _ranges(p["frozen"], len(t)) + _ranges(p.get("edited", []), len(t))
     prior = set(p.get("completed", []))
     require(prior <= ops.keys() and key not in prior, "REPEATED_OR_UNKNOWN_ACTION")
+    require(not any(set(ops[k]["conflicts"]) & prior for k in prior), "CONFLICT")
     bindings = set()
     if key == "OP_01A" and p.get("entity_anchor"):
         entity = p["entity_anchor"]
@@ -849,6 +882,7 @@ def _plan(key, p):
         moved.append([a + offset, b + offset])
     details = {
         "edits": sorted([list(edit) for edit in edits]),
+        "source_sha256": p["version"],
         "frozen": moved[: len(p["frozen"])],
         "fact_ids": [f["fact_id"] for f in facts],
         "edit_cost_chars": cost,
@@ -979,6 +1013,34 @@ def execute(operation_id: str, payload: dict) -> dict:
             else "INVALID_INPUT"
         )
         return out
+
+
+def rollback(original: str, current: str, result: dict) -> str:
+    """Undo a candidate only against exact versioned text. Never mutate a newer revision."""
+    require(current == result["text"], "DOCUMENT_CHANGED")
+    if not result["changed"]:
+        require(current == original, "DOCUMENT_CHANGED")
+        return original
+    evidence = result["details"]
+    require(
+        evidence["source_sha256"] == fingerprint(original)
+        and evidence["version"] == fingerprint(current),
+        "DOCUMENT_CHANGED",
+    )
+    cursor = delta = 0
+    inverse = []
+    for left, right, replacement in evidence["edits"]:
+        require(cursor <= left <= right <= len(original), "INVALID_PATCH")
+        start = left + delta
+        end = start + len(replacement)
+        require(current[start:end] == replacement, "INVALID_PATCH")
+        inverse.append((start, end, original[left:right]))
+        cursor = right
+        delta += len(replacement) - (right - left)
+    for left, right, old in reversed(inverse):
+        current = current[:left] + old + current[right:]
+    require(current == original, "INVALID_PATCH")
+    return current
 
 
 def preview(text: str, query: str = "", frozen: list[list[int]] | None = None) -> dict:
