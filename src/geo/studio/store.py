@@ -142,8 +142,6 @@ class Store:
             try:
                 value = dispatch(job, lambda point: self.pulse(job, point))
                 self.pulse(job, status="done", result=value)
-            except Conflict:
-                raise
             except Exception as exc:  # noqa: BLE001 - isolate task errors at the worker boundary
                 self.pulse(job, status="failed", error=type(exc).__name__)
         except Conflict:
