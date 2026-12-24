@@ -546,10 +546,11 @@ def feedback(store, p):
         raise PermissionError()
     with store.engine.begin() as db:
         db.execute(sql("LOCK TABLE geo_studio.records IN SHARE ROW EXCLUSIVE MODE"))
-        doc = document(store, s, r["name"], r["revision"])
+        locked = store.bind(db)
+        doc = document(locked, s, r["name"], r["revision"])
         revision = r["revision"]
         if accepted:
-            if resources(store, s, r["scope"])[2] != r["stamp"]:
+            if resources(locked, s, r["scope"])[2] != r["stamp"]:
                 raise Conflict("authorization changed")
             doc = {
                 **doc,

@@ -17,10 +17,24 @@ def encoded(obj):
 
 
 class Store:
-    def __init__(self, engine):
+    def __init__(self, engine, *, connection=None):
         self.engine = engine
+        self._connection = connection
+
+    def bind(self, connection):
+        """Use an existing transaction for reads protected by its locks."""
+        if connection.engine is not self.engine or not connection.in_transaction():
+            raise ValueError("requires active transaction on same engine")
+        return Store(self.engine, connection=connection)
 
     def rows(self, sql, **args):
+        if self._connection is not None:
+            if not self._connection.in_transaction():
+                raise RuntimeError("transaction ended")
+            return [
+                dict(row)
+                for row in self._connection.execute(text(sql), args).mappings()
+            ]
         with self.engine.begin() as db:
             return [dict(row) for row in db.execute(text(sql), args).mappings()]
 

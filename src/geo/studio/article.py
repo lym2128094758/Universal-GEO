@@ -272,6 +272,26 @@ def analyze(text, query="", fmt="markdown"):
     return graph
 
 
+def anchored_value(value, quote):
+    """A selected substring may not truncate a signed or grouped numeric token."""
+    raw = str(value)
+    if value is None or not raw.strip() or raw not in quote:
+        return False
+    if not re.search(r"\d", raw):
+        return True
+    numbers = list(
+        re.finditer(
+            r"[+＋−﹣－-]?(?:\d{1,3}(?:[,，]\d{3})+|\d+)(?:[.．]\d+)?(?:[eE][+-]?\d+)?",
+            quote,
+        )
+    )
+    interior = {pos for n in numbers for pos in range(n.start() + 1, n.end())}
+    return any(
+        m.start() not in interior and m.end() not in interior
+        for m in re.finditer(re.escape(raw), quote)
+    )
+
+
 def timeline(records, cutoff):
     """Rebuild source versions as known at cutoff. All intervals half open."""
     visible = {}
@@ -303,7 +323,7 @@ def timeline(records, cutoff):
         if (
             not 0 <= a < b <= len(r["source_text"])
             or r["source_text"][a:b] != r["quote"]
-            or str(r["value"]) not in r["quote"]
+            or not anchored_value(r["value"], r["quote"])
         ):
             raise ValueError("bad source anchor")
         groups.setdefault((r["subject"], r["attribute"], r.get("scope")), []).append(r)

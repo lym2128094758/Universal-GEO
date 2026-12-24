@@ -175,3 +175,17 @@ def test_corrupt_recovery_manifest_is_rejected_before_restore(tmp_path):
     manifest.write_text("{}", encoding="utf8")
     with pytest.raises(ValueError, match="清单损坏"):
         inspect_manifest(folder)
+
+
+@pytest.mark.parametrize("amount", ["116个", "1.16个", "-16个", "1,116个"])
+def test_quantity_substring_is_not_a_reviewed_source_anchor(amount):
+    record = _record("2026-01-01", "16个")
+    quote = "青岚新增座位" + amount
+    record.update(
+        attribute="numeric_spec", quote=quote, source_text=quote, span=[0, len(quote)]
+    )
+    with pytest.raises(ValueError):
+        timeline([record], "2026-12-24")
+    correct = "青岚新增座位16个"
+    record.update(quote=correct, source_text=correct, span=[0, len(correct)])
+    assert timeline([record], "2026-12-24")[0]["state"] == "REVIEWED_LOCAL"
