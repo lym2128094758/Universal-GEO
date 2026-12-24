@@ -42,6 +42,12 @@ async function main(){
   await click("mReplay");await p.getByText("回放一致",{exact:true}).waitFor();
   await shot("监测回放");
  }
+ if(stage==="8"){
+   await go(12);await click("localOpen");await p.locator("#localInputs").waitFor({timeout:45000});
+   await p.fill("#localQuery","如何预约自习室？");await p.fill("#localInputs","通过图书馆预约自习座位。\n天气预报说明天气情况。");
+   await click("localRun");await p.getByText("COMPLETED",{exact:true}).waitFor({timeout:150000});
+   await shot("本机语义相似度");await click("localFree");await p.getByText("本机推理缓存已清空").waitFor();
+ }
  assert.deepEqual(errors,[]);
  console.log(JSON.stringify({ok:true,stage,browser:browser.version(),errors}));
  }finally{await browser.close()}

@@ -1709,9 +1709,10 @@ act.importObs = () =>
     },
   );
 function models() {
+  act.localOpen=async()=> (await import("./local8.js")).localPage(context());
   const l = historyData.ledger;
   main.innerHTML =
-    title("模型管理", btn("profile", "登记配置")) +
+    title("模型管理", bar(primary("localOpen","本机推理"),btn("profile", "登记配置"))) +
     table(
       "供应商|模型 ID|版本|验证状态",
       boot.models.map((p) => [

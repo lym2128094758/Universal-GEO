@@ -487,8 +487,8 @@ def studio(engine=None, workers=2):
             "backups": len(list((ROOT / "backups").glob("*.zip"))),
         }
 
-    from geo.studio import dr2, flow, lab2, monitor7, obs2, research2, review2
+    from geo.studio import dr2, flow, lab2, local8, monitor7, obs2, research2, review2
 
-    for module in (flow, research2, review2, lab2, obs2, dr2, monitor7):
+    for module in (flow, research2, review2, lab2, obs2, dr2, monitor7, local8):
         module.install(app, store)
     return app

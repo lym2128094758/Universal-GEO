@@ -34,3 +34,4 @@
 005-01,接入实验样本质控与独立统计和轨迹复算,TESTED,src/geo/studio/qc5.py,见 BUILD-005 阶段验收
 006-01,按可见预测和计算预算复核有界规划,TESTED,src/geo/build_planning/fair6.py,见 BUILD-006 阶段验收
 007-01,作用域监测、证据衰减和撤权回放,TESTED,src/geo/studio/monitor7.py,见 BUILD-007 阶段验收
+008-01,接入本机推理、能力探测与取消及资源释放,TESTED,src/geo/studio/models8.py,见 BUILD-008 阶段验收
