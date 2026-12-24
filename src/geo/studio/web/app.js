@@ -792,6 +792,51 @@ function card() {
     );
   };
 }
+// Snapshots are compared locally and can never become execution input.
+function compareCatalog(previous, current) {
+  const stable = (value) => JSON.stringify(value, (_, item) =>
+    item && typeof item === "object" && !Array.isArray(item)
+      ? Object.fromEntries(Object.keys(item).sort().map((k) => [k, item[k]]))
+      : item,
+  );
+  function index(catalog) {
+    const entries = new Map();
+    function put(key, value) {
+      if (entries.has(key)) throw Error("重复标识");
+      entries.set(key, value);
+    }
+    function id(key) {
+      if (typeof key !== "string" || !key.trim() || key.length > 200)
+        throw Error("无效标识");
+      return key;
+    }
+    for (const k of ["strategies", "operations", "relations"])
+      if (!Array.isArray(catalog[k])) throw Error("缺少目录");
+    if (!catalog.strategies.length) throw Error("策略为空");
+    for (const s of catalog.strategies) put("策略 " + id(s.strategy_id), s);
+    for (const o of catalog.operations) put("操作 " + id(o.operation_id), o);
+    for (const r of catalog.relations)
+      put("关系 " + [r.source, r.kind, r.target].map(id).join(" → "), r);
+    return entries;
+  }
+  const old = index(previous), now = index(current), rows = [];
+  for (const k of new Set([...old.keys(), ...now.keys()])) {
+    const a = old.get(k), b = now.get(k);
+    if (stable(a) === stable(b)) continue;
+    const fields = [...new Set([...Object.keys(a || {}), ...Object.keys(b || {})])]
+      .filter((f) => stable(a?.[f]) !== stable(b?.[f]));
+    rows.push([
+      h(k), tag(!a ? "新增" : !b ? "移除" : "变更"),
+      h(a?.version ?? "—") + " → " + h(b?.version ?? "—"),
+      fields.map((f) => details(f, {
+        快照: a && Object.hasOwn(a, f) ? a[f] : "（缺失）",
+        当前: b && Object.hasOwn(b, f) ? b[f] : "（缺失）",
+      })).join(""),
+    ]);
+  }
+  return hint("本地快照 → 当前目录 · " + rows.length + " 项差异 · 仅供对照") +
+    (rows.length ? table("条目|变化|版本|字段对照", rows) : "");
+}
 function network() {
   const c = boot.catalog;
   let zoom = 1;
@@ -805,6 +850,8 @@ function network() {
     title(
       "策略关系图",
       bar(
+        btn("snapshot", "导出快照"),
+        btn("compareCatalog", "版本对比"),
         btn("zoom", "−", -0.15),
         btn("zoom", "+", 0.15),
         btn("go", "重置", 4),
@@ -815,7 +862,27 @@ function network() {
       tag("虚线 · 冲突", "bad"),
       hint("拖动节点调整位置，选择节点查看条件。"),
     ) +
+    '<input type="file" id="reference" accept=".json" hidden>' +
+    '<div id="comparison" aria-live="polite"></div>' +
     '<svg class="graph" viewBox="0 0 844 650"></svg>';
+  act.snapshot = () => download("geo-strategies.json", c);
+  const input = $("#reference"), panel = $("#comparison");
+  act.compareCatalog = () => input.click();
+  input.onchange = async () => {
+    const file = input.files[0];
+    if (!file) return;
+    input.value = "";
+    panel.textContent = "正在比较…";
+    input.disabled = true;
+    try {
+      if (file.size > 2 * 1024 * 1024) throw Error("文件过大");
+      panel.innerHTML = compareCatalog(JSON.parse(await file.text()), c);
+    } catch {
+      panel.textContent = "无法比较，请选择导出的有效目录快照（JSON，最多 2 MiB）。";
+    } finally {
+      input.disabled = false;
+    }
+  };
   const svg = $(".graph");
   function draw() {
     const id = nodes[selected].strategy_id;

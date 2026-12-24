@@ -90,6 +90,33 @@ async function suite() {
     await p.mouse.up();
     assert.notEqual((await rect.boundingBox()).x, before.x);
     await shot(4);
+    const downloaded = p.waitForEvent("download");
+    await click("snapshot");
+    const file = await downloaded;
+    const snapshot = JSON.parse(fs.readFileSync(await file.path(), "utf8"));
+    assert.equal(snapshot.strategies.length, 18);
+    const compare = async (data, expected) => {
+      const open = p.waitForEvent("filechooser");
+      await click("compareCatalog");
+      await (await open).setFiles({
+        name: "test.json", mimeType: "application/json",
+        buffer: Buffer.from(JSON.stringify(data)),
+      });
+      await p.locator("#comparison").getByText(expected).first().waitFor();
+    };
+    await compare(snapshot, /· 0 项差异/);
+    snapshot.strategies[0].version = "合成旧版";
+    snapshot.operations.pop();
+    snapshot.operations.push({ operation_id: "OP_SYNTH", name: "<b>样例</b>" });
+    await compare(snapshot, /· 3 项差异/);
+    for (const label of ["新增", "移除", "变更"])
+      assert.equal(await p.locator("#comparison").getByText(label, {exact:true}).count(), 1);
+    assert.equal(await p.locator("#comparison details pre b").count(), 0);
+    snapshot.strategies.push(snapshot.strategies[0]);
+    await compare(snapshot, /无法比较/);
+    await compare({}, /无法比较/);
+    await file.delete();
+    actions.push("快照导出、只读差异与异常拒绝");
     actions.push("定位与预览", "策略筛选", "关系缩放与拖动");
     await go(5);
     await shot(5);
