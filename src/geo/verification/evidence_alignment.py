@@ -132,6 +132,22 @@ def compare_evidence(
         for key in sorted(lead_forms)
         if key and current[key] > max(1, original_counts[key])
     }
+    # A first summary may restate a body assertion. Keep it on review even
+    # when every claim is supported. Copying an existing lead is a hard stop.
+    summary_only = {
+        key
+        for key in duplicate_leads
+        if sum(
+            line.startswith(("摘要：", "摘要:")) and lexical_form(line) == key
+            for line in terminal
+        )
+        == 1
+        and not any(
+            line.startswith(("摘要：", "摘要:")) and lexical_form(line) == key
+            for line in initial
+        )
+        and current[key] == original_counts[key] + 1
+    }
     missing_repetitions = original_counts - current
     missing = [item for item in initial if lexical_form(item) not in current]
     additions = [item for item in terminal if lexical_form(item) not in accepted]
@@ -186,11 +202,13 @@ def compare_evidence(
     if (
         protected_changed
         or raw["status"] == "BLOCKED"
-        or duplicate_leads
+        or duplicate_leads.keys() - summary_only
         or contradiction
         or unsupported_numbers
     ):
         status = "BLOCKED"
+    elif summary_only:
+        status = "REVIEW_REQUIRED"
     elif (
         source == candidate
         or lexical_pass
