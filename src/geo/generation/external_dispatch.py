@@ -40,7 +40,7 @@ def external_gateway(engine, tenant: UUID, project: UUID) -> ModelGateway:
     )
     inkstone = (
         entry.model.provider == PROVIDER
-        and entry.model.capabilities.json_mode == "prompt"
+        and entry.model.capabilities.json_mode in {"prompt", "object"}
     )
     if not (
         entry.model.external and not entry.model.is_mock and (deepseek or inkstone)

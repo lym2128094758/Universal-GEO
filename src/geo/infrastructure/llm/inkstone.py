@@ -10,6 +10,7 @@ from geo.infrastructure.llm.adapter import ModelError
 PROVIDER = "intern_inkstone"
 BASE_URL = "https://discovery-api.intern-ai.org.cn/v1"
 KEY_ENV = "GEO_INTERN_API_KEY"
+PILOT_MODEL = "deepseek-v4.1-flash-1214"
 MODEL_PATTERN = re.compile(r"[A-Za-z0-9][A-Za-z0-9._:/-]{0,159}")
 
 

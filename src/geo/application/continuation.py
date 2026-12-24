@@ -115,6 +115,11 @@ def proof_kind(
     if independent.get("status") == "PASS":
         return "INDEPENDENT_SEMANTIC_PASS"
     if (
+        audit.get("validators", {}).get("closed_sentence_move", {}).get("status")
+        == "PASS"
+    ):
+        return "EXACT_SENTENCE_MOVE_PROOF"
+    if (
         independent.get("status") == "REVIEW_REQUIRED"
         and [p["operation_id"] for p in receipt["patches"]]
         == ["ISO_AUDIENCE_LAYOUT_001"]
@@ -138,6 +143,7 @@ def proof_kind(
 PASSING = {
     "INDEPENDENT_SEMANTIC_PASS",
     "EXACT_LAYOUT_PROOF",
+    "EXACT_SENTENCE_MOVE_PROOF",
     "EXACT_AUTHORIZED_NUMERIC_PROOF",
 }
 

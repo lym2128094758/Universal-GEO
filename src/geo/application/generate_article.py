@@ -1,6 +1,7 @@
 """Run a reviewed WP11 plan in the isolated local generation boundary."""
 
 from datetime import timedelta
+from hashlib import sha256
 from uuid import UUID, uuid4, uuid5
 
 from sqlalchemy import text
@@ -12,9 +13,11 @@ from geo.generation.executor import execute
 from geo.generation.labeling import metadata
 from geo.generation.patch_engine import PatchBook, fail, parse_source
 from geo.generation.programs import brand_binding
+from geo.generation.prompts import PilotBrief
 from geo.infrastructure.db.repos import generation_repo, plan_repo
 from geo.infrastructure.db.repos.retention_repo import raw_record, read_verified
 from geo.infrastructure.db.repos.workflow_source import workflow_version
+from geo.infrastructure.llm.authorization import external_receipt_authorized
 from geo.infrastructure.storage.object_store import ObjectKey, StorageError
 
 APPROVAL_TTL = timedelta(hours=24)
@@ -89,8 +92,16 @@ def generate(
     provider_factory=None,
     *,
     external=None,
+    pilot: PilotBrief | None = None,
 ) -> dict:
     if report["mode"] != "OFFLINE_SIMULATION":
+        raise forbidden()
+    if pilot is not None and (
+        external is None
+        or request.external_material_id is None
+        or sha256(pilot.query.encode()).hexdigest()
+        != report.get("semantic_query_sha256")
+    ):
         raise forbidden()
     # The request can be associated only with a plan in the active tenant/project.
     binding = plan_repo.revision(db, UUID(report["decision_id"]), request.plan_id)
@@ -114,6 +125,12 @@ def generate(
             raise fail(
                 "ERR_IDEMPOTENCY_CONFLICT", "Request key is bound to another plan."
             )
+        if previous["receipt"][
+            "status"
+        ] == "SUCCEEDED" and not external_receipt_authorized(
+            db, tenant, previous["receipt"]
+        ):
+            raise forbidden()
         return previous["receipt"]
 
     run_id = uuid4()
@@ -181,6 +198,7 @@ def generate(
                 gateway_engine=db.engine,
                 external=external,
                 external_material_id=request.external_material_id,
+                pilot=pilot,
             )
             result |= receipt | {
                 "status": "TECHNICAL_TICKET"
@@ -192,6 +210,8 @@ def generate(
                 # Recheck policy and approval after potentially long generation,
                 # before persisting candidate bytes or issuing a successful receipt.
                 approved_source(db, store, tenant, report, request)
+                if not external_receipt_authorized(db, tenant, result):
+                    raise forbidden()
                 generation_repo.store_candidate(
                     db,
                     store,

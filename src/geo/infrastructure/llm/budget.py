@@ -17,7 +17,7 @@ from geo.infrastructure.llm.adapter import (
     ModelError,
     Usage,
 )
-from geo.infrastructure.llm.inkstone import PROVIDER
+from geo.infrastructure.llm.inkstone import PILOT_MODEL, PROVIDER
 
 ZERO = Decimal(0)
 MILLION = Decimal(1_000_000)
@@ -82,8 +82,38 @@ def tenant_connection(engine: Engine, trusted_tenant: UUID) -> Iterator[Connecti
 
 
 class BudgetLedger:
-    def __init__(self, engine: Engine) -> None:
+    def __init__(
+        self, engine: Engine, *, uncapped_pilot_scope: tuple[UUID, UUID] | None = None
+    ) -> None:
         self.engine = engine
+        self.uncapped_pilot_scope = uncapped_pilot_scope
+
+    def _uncapped_pilot(
+        self, db: Connection, tenant: UUID, request: LLMRequest, model: Model
+    ) -> bool:
+        if (
+            self.uncapped_pilot_scope != (tenant, request.project_id)
+            or not model.external
+            or model.is_mock
+            or model.provider != PROVIDER
+            or model.name != PILOT_MODEL
+            or request.task_type != "generation"
+            or db.engine.url.host != "127.0.0.1"
+            or not (db.engine.url.database or "").startswith("geo_test_")
+        ):
+            return False
+        return bool(
+            db.scalar(
+                text(
+                    """SELECT EXISTS (
+                    SELECT 1 FROM geo_core.content_portfolios
+                    WHERE tenant_id=:tenant AND portfolio_id=:project
+                      AND project_config @> jsonb_build_object('isolated_unpublished',true,'geo_model_002_synthetic',true)
+                    )"""
+                ),
+                {"tenant": tenant, "project": request.project_id},
+            )
+        )
 
     def reserve(self, tenant: UUID, request: LLMRequest, model: Model) -> Reservation:
         call_id = uuid4()
@@ -147,7 +177,9 @@ class BudgetLedger:
                 distillation = row["allows_distillation"]
 
             reserve = price.ceiling(model, request) if price else ZERO
-            if price is not None:
+            if price is not None and not self._uncapped_pilot(
+                db, tenant, request, model
+            ):
                 limits = db.execute(
                     text("""
                     SELECT COALESCE(daily_ink_points,daily_cny),

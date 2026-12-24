@@ -1,0 +1,164 @@
+{
+  "arm_order": [
+    "A",
+    "D",
+    "E",
+    "B",
+    "C"
+  ],
+  "cases": {
+    "ce-01": {
+      "case_sha256": "a0d0cddafb1039fc36c188d1d873c4a691284f1a986b7446dd22bf60a8394b62",
+      "codepoints": 555,
+      "han": 459,
+      "partition": "development",
+      "source_sha256": "b6571453eaeb3d5c9ef81d2c19fa7d16a0e2e92f4dc6aac9700f79e795e098fa"
+    },
+    "ce-02": {
+      "case_sha256": "48ec8b2c88ef79a88bb713080bc813916a42e541761aa2c1aa7577e78057ce79",
+      "codepoints": 2423,
+      "han": 1968,
+      "partition": "pilot_holdout",
+      "source_sha256": "3c3abb8e07edf31543c60afd5e9395058d99fd1c72422ff315584ab23dab8561"
+    },
+    "ce-03": {
+      "case_sha256": "40c5d15375f2673ac48620c4e5c7faa63c706b5e1d0fa1573f962bb4d92a8414",
+      "codepoints": 6310,
+      "han": 5131,
+      "partition": "pilot_holdout",
+      "source_sha256": "eb5fe1d3a393d6e44cf83f198760e9c8e70506c3722cb1744ccf55716412b393"
+    },
+    "edu-01": {
+      "case_sha256": "62ebeb121a0a362c1bf0ef8ec9b15eb1cf09ab7db585f830be0aeec3f52a9a96",
+      "codepoints": 557,
+      "han": 469,
+      "partition": "development",
+      "source_sha256": "92e0ecbd44e480610fc182340123fdfc5ba9b412a4a38e3c2561485d55b62f8e"
+    },
+    "edu-02": {
+      "case_sha256": "746a0a1a46048977d0b953bcdd6ed6b3bb201e0f9e2a4bd9daf48734941ef0fd",
+      "codepoints": 2442,
+      "han": 1994,
+      "partition": "pilot_holdout",
+      "source_sha256": "6bf59415e0dd1eeb691074762753c3f4be0c3eb20cfe24796c6ce3c61c84b988"
+    },
+    "edu-03": {
+      "case_sha256": "731b67016f5881545e8e42e13c143c7093be0815aeff2e23aefc650bf5a4b987",
+      "codepoints": 486,
+      "han": 409,
+      "partition": "pilot_holdout",
+      "source_sha256": "d03e643ca1a5d26a4e9f0b82e8131e6103fc7dc0d22e1533b828b0a2d9d195c0"
+    },
+    "ind-01": {
+      "case_sha256": "ef7445f91c1cf84c5d48b937fedb10b020f1b483fe1762f1579a7d6cb9fc9419",
+      "codepoints": 13212,
+      "han": 10763,
+      "partition": "development",
+      "source_sha256": "ced02b2179b8f2433f21698b7c1d94aa5aaa90609a09c45e085b31cf1f50ae62"
+    },
+    "ind-02": {
+      "case_sha256": "1aafcdc1dc2d551b0b6dbc5ccd1f0120cf50125703cff7182832fc79aac512b1",
+      "codepoints": 2434,
+      "han": 1985,
+      "partition": "pilot_holdout",
+      "source_sha256": "ab3d4b6f2f9e235fa4c122b2745c909b68a673ca519f1f524d190523d07747d9"
+    },
+    "ind-03": {
+      "case_sha256": "073cb19ce317cf90015dfd74729dc8a5aedf51e07a020540768d620e97a6a6d9",
+      "codepoints": 463,
+      "han": 390,
+      "partition": "pilot_holdout",
+      "source_sha256": "128db9fef515c23cd268ccdd5e6faa9963559958dd539cfe6fda6c02f18808df"
+    },
+    "svc-01": {
+      "case_sha256": "cebc4616256db2c84c57a558123e95954609c46aac8229e29cac193c1adba871",
+      "codepoints": 532,
+      "han": 450,
+      "partition": "development",
+      "source_sha256": "1048263f472059abccc78c4570d2567bdd0cf9e07dcb0c0f8be6c5ddc463c549"
+    },
+    "svc-02": {
+      "case_sha256": "46b18dda9eb460f514f45b81ea3dff6370a44bdb676425924a95b743cc4b0aaf",
+      "codepoints": 2391,
+      "han": 1936,
+      "partition": "pilot_holdout",
+      "source_sha256": "01075fdee9c103db1cba7680cac04fab606dbf6ff2cb982d1a89556ef78a2a0e"
+    },
+    "svc-03": {
+      "case_sha256": "89a353d9baece7b18e08f377dacdab0145334f9431b24c0bfeb8bfdaa1a07040",
+      "codepoints": 6285,
+      "han": 5099,
+      "partition": "pilot_holdout",
+      "source_sha256": "f77c17af8ee1987332ad131565f34de8cba202d9d66e19a938e29c037a4ffa6d"
+    },
+    "sw-01": {
+      "case_sha256": "bf2ca1e5b1d688898e63c4824e76f90219a88ce57b34d7ef5c92b39511ce27c7",
+      "codepoints": 13280,
+      "han": 10847,
+      "partition": "development",
+      "source_sha256": "ec7610385089e89db30831017e660c600d31f7bdde0ad7ad55ed02b859b57439"
+    },
+    "sw-02": {
+      "case_sha256": "3071f244d4c5a13c8a1ae77eafae1f9bee07ff9b81b04b6c62063f0bf62b3760",
+      "codepoints": 6362,
+      "han": 5176,
+      "partition": "pilot_holdout",
+      "source_sha256": "914b9d9733af697855a5e1d1c18bc68e47c6f330640ac19a1676b4f60ec87a24"
+    },
+    "sw-03": {
+      "case_sha256": "af5e43e300279d4f2b02d3ac5f52d31df88593ed346c0ae152bd2eb4b2c87355",
+      "codepoints": 2437,
+      "han": 1990,
+      "partition": "pilot_holdout",
+      "source_sha256": "4d421b59864e43201d391c17eea29cdf1e95b7c2ccb671d7e06eb74822b4f9b5"
+    },
+    "tour-01": {
+      "case_sha256": "e4bcf1bb1cf2906fe49aa32908dcbd3832402c13630bd290acefe5d0e1516669",
+      "codepoints": 533,
+      "han": 451,
+      "partition": "development",
+      "source_sha256": "72092f686c22d6be1aa42e111027ec09e72d341dbca01b4cc294fea295d65cc8"
+    },
+    "tour-02": {
+      "case_sha256": "197d9d349ac2c5f0b71a58a5a744a29e3c53646bc682898b8434f489a9a668d1",
+      "codepoints": 2392,
+      "han": 1940,
+      "partition": "pilot_holdout",
+      "source_sha256": "622ebdb187e2065ca55be155e6983e88b8951d3a38bb80271da90e02c9260b1c"
+    },
+    "tour-03": {
+      "case_sha256": "2fa05e008021acd61896d6af9882349e687d47d74d3d64e9b03b4e06057b9ba0",
+      "codepoints": 6213,
+      "han": 5028,
+      "partition": "pilot_holdout",
+      "source_sha256": "fcdde636cdaf123e7c2ebfedf06d251a92913d826221c5213e42f668b75137c1"
+    }
+  },
+  "context_budgets": [
+    120,
+    256,
+    512,
+    1024,
+    2048
+  ],
+  "model": "deepseek-v4.1-flash-1214",
+  "planned_pairs": [
+    "D-A",
+    "D-B",
+    "D-C",
+    "E-D",
+    "E-C"
+  ],
+  "primary": {
+    "budget": 256,
+    "metric": "full_exact_evidence_support",
+    "ranker": "rrf",
+    "split": "structure"
+  },
+  "protocol": "geo-model-002-pilot-v1",
+  "splits": [
+    "fixed",
+    "overlap",
+    "structure"
+  ]
+}

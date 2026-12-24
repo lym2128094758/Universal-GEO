@@ -29,7 +29,7 @@ from geo.generation.generation_models import (
 )
 from geo.generation.patch_engine import PatchBook, check_budget, fail, sha
 from geo.generation.programs import append_evidence, expand_brand, technical_ticket
-from geo.generation.prompts import PROMPT_VERSION, make_request
+from geo.generation.prompts import PROMPT_VERSION, PilotBrief, make_request
 from geo.generation.quality import diagnose
 from geo.generation.semantic_templates import POLICY as SEMANTIC_POLICY
 from geo.generation.semantic_templates import PROFILES as SEMANTIC_PROFILES
@@ -113,6 +113,7 @@ def execute(
     gateway_engine=None,
     external=None,
     external_material_id=None,
+    pilot: PilotBrief | None = None,
 ) -> tuple[bytes, dict]:
     start = perf_counter()
     archive = book.archive
@@ -299,7 +300,7 @@ def execute(
                 "ERR_GENERATION_OPERATION_UNAVAILABLE",
                 "Semantic preview requires WP07 dispatch.",
             )
-        request = make_request(archive, slot, local, evidence)
+        request = make_request(archive, slot, local, evidence, pilot=pilot)
         if external is not None:
             binding = external_binding(external, request)
             request = request.model_copy(
@@ -409,6 +410,8 @@ def execute(
                     "provider": response.provider,
                     "returned_model": response.model,
                     "provider_request_id": response.provider_request_id,
+                    "latency_ms": response.latency_ms,
+                    "finish_reason": response.finish_reason,
                 }
             ]
             if response.ledger_call_id:

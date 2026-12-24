@@ -16,12 +16,14 @@ from geo.generation.semantic_templates import BOUNDARY_LABEL
 from geo.generation.semantic_templates import POLICY as SEMANTIC_POLICY
 from geo.infrastructure.db.repos import generation_repo, plan_repo
 from geo.infrastructure.db.repos.retention_repo import raw_record, read_verified
+from geo.infrastructure.llm.authorization import external_receipt_authorized
 from geo.infrastructure.storage.object_store import StorageError
 from geo.verification import cascade_scan, rerank_cliff, vcr_check
 from geo.verification.document_integrity import verify_document
 from geo.verification.exec001_semantic_audit import numeric_findings, summary_findings
 from geo.verification.fact_gate import Finding, compare
 from geo.verification.independent_shadow import audit as independent_audit
+from geo.verification.sentence_move import prove as sentence_move_proof
 from geo.verification.verification_policy import disposition, group
 from geo.verification.verification_result import result
 
@@ -63,7 +65,14 @@ def _check(db, store, tenant, report, receipt, mode):
     edit = shrink = None
     context_audits = []
     shadow_audit = None
+    closed_sentence_move = False
     try:
+        if not external_receipt_authorized(db, tenant, receipt):
+            raise ContentError(
+                409,
+                "WP13_EXTERNAL_GRANT_INACTIVE",
+                "External source authorization is inactive.",
+            )
         source, _ = current_source(db, store, tenant, report, review=True)
         plan = plan_repo.revision(
             db, UUID(report["decision_id"]), UUID(receipt["plan_id"])
@@ -132,6 +141,10 @@ def _check(db, store, tenant, report, receipt, mode):
             shadow_audit = independent_audit(
                 original, candidate, frozen_intact=frozen, conflict=bool(checked.codes)
             )
+            if receipt.get("external_material_id") and len(receipt["patches"]) == 1:
+                closed_sentence_move = sentence_move_proof(
+                    original, candidate, receipt["patches"][0], shadow_audit
+                )
         findings.extend(Finding(code, "BLOCKED", "document") for code in checked.codes)
         if not checked.codes:
             authorized = _evidence(db, store, archive)
@@ -271,6 +284,11 @@ def _check(db, store, tenant, report, receipt, mode):
             **(
                 {"independent_shadow": shadow_audit} if shadow_audit is not None else {}
             ),
+            **(
+                {"closed_sentence_move": {"status": "PASS"}}
+                if closed_sentence_move
+                else {}
+            ),
             "rerank": rerank_cliff.outcome(),
             "vcr": vcr_check.outcome(),
             "nli": {"status": "NOT_RUN"},
@@ -299,13 +317,19 @@ def verify(db, store, tenant, report, receipt, key, mode, actor):
     ).one_or_none()
     # Recheck current evidence even for an idempotent read. A revoked plan must
     # not expose its earlier detailed response.
-    if previous:
+    if previous and external_receipt_authorized(db, tenant, receipt):
         if previous.wp13_mode != mode:
             raise ContentError(
                 409, "ERR_IDEMPOTENCY_CONFLICT", "Verification key binds another mode."
             )
         current_source(db, store, tenant, report, review=True)
         return previous.audit_detail_jsonb
+    if previous:
+        raise ContentError(
+            409,
+            "WP13_EXTERNAL_GRANT_INACTIVE",
+            "External source authorization is inactive.",
+        )
     with db.begin_nested():
         data = _check(db, store, tenant, report, receipt, mode)
     params = scope_params | {

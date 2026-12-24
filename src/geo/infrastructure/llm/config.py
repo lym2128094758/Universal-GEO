@@ -61,7 +61,9 @@ def configured_routes(config: RoutingConfig) -> dict[Task, tuple[Binding, ...]]:
                 raise ValueError(
                     "Intern InkStone route requires matching reviewed configuration."
                 )
-            adapter = OpenAICompatible(model, endpoint, credential)
+            adapter = OpenAICompatible(
+                model, endpoint, credential, require_reported_model=True
+            )
         elif model.external and entry.endpoint and entry.key_env:
             if not model.catalogue_id:
                 raise ValueError("External model requires a price catalogue entry.")

@@ -25,6 +25,7 @@ from geo.infrastructure.llm.adapter import (
 )
 from geo.infrastructure.llm.authorization import Authorization
 from geo.infrastructure.llm.budget import BudgetLedger
+from geo.infrastructure.llm.inkstone import PROVIDER
 
 
 @dataclass(frozen=True)
@@ -144,6 +145,13 @@ class DispatchLimits:
             self.active -= 1
 
 
+def _unique_object(pairs):
+    value = dict(pairs)
+    if len(value) != len(pairs):
+        raise ValueError("Duplicate JSON property.")
+    return value
+
+
 class ModelGateway:
     def __init__(
         self,
@@ -153,7 +161,9 @@ class ModelGateway:
         *,
         policies: Mapping[Task, RetryPolicy] | None = None,
         pause: Callable[[float], None] = sleep,
+        observe_attempt: Callable[[LLMRequest, LLMResponse], None] | None = None,
     ) -> None:
+        self.observe_attempt = observe_attempt
         self.router, self.auth, self.ledger = router, auth, ledger
         self.policies = dict(policies or {})
         self.pause = pause
@@ -310,14 +320,34 @@ class ModelGateway:
                 circuit.leave(failed)
             if response is None:
                 continue
+            if model.external:
+                self.auth.check(tenant, request, model, schema_json)
+            if self.observe_attempt is not None:
+                self.observe_attempt(wire, response)
             if monotonic() > deadline:
                 raise ModelError("ERR_PROVIDER_DEADLINE")
+            if model.provider == PROVIDER:
+                if response.finish_reason != "stop":
+                    raise ModelError(
+                        "ERR_MODEL_OUTPUT_TRUNCATED"
+                        if response.finish_reason == "length"
+                        else "ERR_MODEL_FINISH_REASON"
+                    )
+                if not response.text.strip():
+                    last = ModelError("ERR_MODEL_EMPTY_OUTPUT")
+                    if schema is None:
+                        raise last
+                    repairs += 1
+                    continue
             if request.exact_snapshot_required and not response.model_snapshot_id:
                 raise ModelError("ERR_MODEL_SNAPSHOT_UNKNOWN")
             if schema is None:
                 return response, None
             try:
-                json.loads(response.text)
+                if model.provider == PROVIDER:
+                    json.loads(response.text, object_pairs_hook=_unique_object)
+                else:
+                    json.loads(response.text)
             except ValueError:
                 last = ModelError("ERR_MODEL_JSON_SYNTAX")
             else:

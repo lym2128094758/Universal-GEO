@@ -169,8 +169,19 @@ class OpenAICompatible:
     ) -> LLMResponse:
         if self.require_reported_model and data.get("model") != self.model.name:
             raise ModelError("ERR_PROVIDER_MODEL_UNCONFIRMED", ambiguous=True)
+        visible = _visible(content)
+        if self.model.provider == PROVIDER:
+            credential = self.headers["Authorization"].removeprefix("Bearer ")
+            identifier = provider_id or data.get("id") or ""
+            if (
+                credential == visible
+                or credential == identifier
+                or len(credential) >= 12
+                and (credential in visible or credential in identifier)
+            ):
+                raise ModelError("ERR_PROVIDER_SENSITIVE_RESPONSE", ambiguous=True)
         return LLMResponse(
-            text=_visible(content),
+            text=visible,
             provider=self.model.provider,
             requested_model=self.model.name,
             model=data.get("model") or self.model.name,
