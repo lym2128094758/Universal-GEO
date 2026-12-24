@@ -172,6 +172,7 @@ def build_snapshot(rows, *, space, train_until, dev_until, as_of, revoked=()):
     invalid = set()
     errors = Counter()
     families = defaultdict(set)
+    sources = defaultdict(set)
     revocations = set(revoked) | {
         r["source_id"]
         for r in rows
@@ -190,6 +191,7 @@ def build_snapshot(rows, *, space, train_until, dev_until, as_of, revoked=()):
                 continue
             clean[identity] = row
             families[row["root_family_id"]].add(row["split"])
+            sources[row["source_id"], row["source_version"]].add(row["split"])
         except (TypeError, ValueError, KeyError, AttributeError) as exc:
             errors[str(exc) if str(exc).isupper() else "MALFORMED"] += 1
     output = []
@@ -198,6 +200,8 @@ def build_snapshot(rows, *, space, train_until, dev_until, as_of, revoked=()):
             errors["ID_COLLISION"] += 1
         elif len(families[row["root_family_id"]]) > 1:
             errors["FAMILY_LEAKAGE"] += 1
+        elif len(sources[row["source_id"], row["source_version"]]) > 1:
+            errors["SOURCE_LEAKAGE"] += 1
         else:
             output.append(row)
     quality = {

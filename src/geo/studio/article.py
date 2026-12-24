@@ -276,8 +276,9 @@ def timeline(records, cutoff):
     """Rebuild source versions as known at cutoff. All intervals half open."""
     visible = {}
     revoked = set()
-    for r in sorted(records, key=lambda r: r["recorded"]):
-        if date.fromisoformat(r["recorded"]) <= date.fromisoformat(cutoff):
+    as_of = date.fromisoformat(cutoff)
+    for r in sorted(records, key=lambda r: date.fromisoformat(r["recorded"])):
+        if date.fromisoformat(r["recorded"]) <= as_of:
             visible[r["source"], r["id"]] = r
             if r.get("revoked"):
                 revoked.add(r["source"])
@@ -289,7 +290,14 @@ def timeline(records, cutoff):
             or r.get("reviewed") is not True
         ):
             continue
-        if date.fromisoformat(r["start"]) >= date.fromisoformat(r["end"]):
+        r = {
+            **r,
+            **{
+                k: date.fromisoformat(r[k]).isoformat()
+                for k in ("start", "end", "recorded")
+            },
+        }
+        if r["start"] >= r["end"]:
             raise ValueError("invalid validity")
         a, b = r["span"]
         if (

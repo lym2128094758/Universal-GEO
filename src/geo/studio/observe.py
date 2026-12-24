@@ -124,12 +124,14 @@ def snapshot(record):
                 "position": round(m.start() / len(answer), 4),
             }
         )
+    # Preserve offsets while excluding destination URLs from visible brand text.
+    visible = URL.sub(lambda m: " " * len(m[0]), answer)
     mentions = []
     for brand, aliases in r.get("brands", {}).items():
         names = sorted({brand, *aliases}, key=len, reverse=True)
         if not all(names):
             raise ValueError("empty brand")
-        for m in re.finditer("|".join(map(re.escape, names)), answer, re.IGNORECASE):
+        for m in re.finditer("|".join(map(re.escape, names)), visible, re.IGNORECASE):
             p = answer.count("\n", 0, m.start()) + 1
             mentions.append(
                 {

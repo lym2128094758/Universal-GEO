@@ -354,19 +354,32 @@ def summarize(items):
     for key, group in sorted(grouped.items()):
 
         def total(field, group=group):
-            values = [i[field] for i in group if i.get(field) is not None]
+            values = [i[field] for i in group if i.get(field) not in (None, UNKNOWN)]
             return sum(values) if values else None
 
+        def observed(*fields, group=group):
+            return [
+                r for r in group if all(r.get(k) not in (None, UNKNOWN) for k in fields)
+            ]
+
         row = dict(zip(names, key, strict=True))
+        display = observed("search_indicator")
+        row["displayed_n"] = len(display)
+        row["displayed"] = (
+            sum(r["search_indicator"] is True for r in display) if display else None
+        )
         if row["dataset"] == PANEL:
+            paired = observed("target_panel", "strict_mention")
             row.update(
                 mention=total("strict_mention"),
                 panel=total("target_panel"),
                 panel_only=sum(
-                    r["target_panel"] and not r["strict_mention"] for r in group
-                ),
+                    r["target_panel"] and not r["strict_mention"] for r in paired
+                )
+                if paired
+                else None,
+                paired_n=len(paired),
                 named=total("prompt_names_brand"),
-                displayed=sum(r["search_indicator"] is True for r in group),
                 keywords=total("keywords"),
                 source_cards=total("source_cards"),
                 citation=None,
@@ -375,18 +388,25 @@ def summarize(items):
                 domains=None,
             )
         else:
+            paired = observed("brand_count", "citation")
+            known = observed("brand_count")
             row.update(
-                mention=sum(bool(r["brand_count"]) for r in group),
+                mention=sum(bool(r["brand_count"]) for r in known) if known else None,
+                mention_n=len(known),
+                paired_n=len(paired),
                 mentions=total("brand_count"),
                 citation=total("citation"),
                 target_cited=total("target_cited"),
                 mention_only=sum(
-                    bool(r["brand_count"]) and not r["citation"] for r in group
-                ),
+                    bool(r["brand_count"]) and not r["citation"] for r in paired
+                )
+                if paired
+                else None,
                 citation_only=sum(
-                    not r["brand_count"] and r["citation"] for r in group
-                ),
-                displayed=sum(r["search_indicator"] is True for r in group),
+                    not r["brand_count"] and r["citation"] for r in paired
+                )
+                if paired
+                else None,
                 domains=Counter(
                     urlsplit(c["url"]).hostname
                     for r in group
