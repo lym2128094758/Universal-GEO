@@ -1,0 +1,152 @@
+{
+  "dataset": "demo",
+  "model": "local",
+  "version": "v1",
+  "environment": "E3",
+  "kind": "retrieval",
+  "seed": 42,
+  "arms": [
+    {
+      "id": "A",
+      "ranker": "bm25",
+      "split": "sentence",
+      "budget": 128
+    },
+    {
+      "id": "B",
+      "ranker": "bm25",
+      "split": "fixed",
+      "budget": 64
+    }
+  ],
+  "families": [
+    {
+      "id": "demo1",
+      "industry": "教育",
+      "partition": "test",
+      "authorized": true,
+      "evidence_id": "synthetic-1",
+      "article": "河谷写作课使用须知。河谷写作课的个人版价格为80元，仅限首次购买。试用期为7天，企业用户需单独申请。",
+      "competitors": {
+        "c1": "河谷写作课旧版价格说明已下架。",
+        "c2": "相似产品的试用期与河谷写作课无关。"
+      },
+      "queries": [
+        {
+          "id": "price",
+          "intent": "价格",
+          "text": "河谷写作课个人版价格是多少？",
+          "gold": [
+            "80元",
+            "仅限首次购买"
+          ]
+        },
+        {
+          "id": "trial",
+          "intent": "试用",
+          "text": "河谷写作课试用期多长？",
+          "gold": [
+            "7天",
+            "企业用户需单独申请"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "demo2",
+      "industry": "教育",
+      "partition": "test",
+      "authorized": true,
+      "evidence_id": "synthetic-2",
+      "article": "山间研读课使用须知。山间研读课的个人版价格为120元，仅限首次购买。试用期为10天，企业用户需单独申请。",
+      "competitors": {
+        "c1": "山间研读课旧版价格说明已下架。",
+        "c2": "相似产品的试用期与山间研读课无关。"
+      },
+      "queries": [
+        {
+          "id": "price",
+          "intent": "价格",
+          "text": "山间研读课个人版价格是多少？",
+          "gold": [
+            "120元",
+            "仅限首次购买"
+          ]
+        },
+        {
+          "id": "trial",
+          "intent": "试用",
+          "text": "山间研读课试用期多长？",
+          "gold": [
+            "10天",
+            "企业用户需单独申请"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "demo3",
+      "industry": "软件",
+      "partition": "test",
+      "authorized": true,
+      "evidence_id": "synthetic-3",
+      "article": "晨光编辑器使用须知。晨光编辑器的个人版价格为49元，仅限首次购买。试用期为30天，企业用户需单独申请。",
+      "competitors": {
+        "c1": "晨光编辑器旧版价格说明已下架。",
+        "c2": "相似产品的试用期与晨光编辑器无关。"
+      },
+      "queries": [
+        {
+          "id": "price",
+          "intent": "价格",
+          "text": "晨光编辑器个人版价格是多少？",
+          "gold": [
+            "49元",
+            "仅限首次购买"
+          ]
+        },
+        {
+          "id": "trial",
+          "intent": "试用",
+          "text": "晨光编辑器试用期多长？",
+          "gold": [
+            "30天",
+            "企业用户需单独申请"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "demo4",
+      "industry": "软件",
+      "partition": "test",
+      "authorized": true,
+      "evidence_id": "synthetic-4",
+      "article": "云杉记录器使用须知。云杉记录器的个人版价格为23元，仅限首次购买。试用期为14天，企业用户需单独申请。",
+      "competitors": {
+        "c1": "云杉记录器旧版价格说明已下架。",
+        "c2": "相似产品的试用期与云杉记录器无关。"
+      },
+      "queries": [
+        {
+          "id": "price",
+          "intent": "价格",
+          "text": "云杉记录器个人版价格是多少？",
+          "gold": [
+            "23元",
+            "仅限首次购买"
+          ]
+        },
+        {
+          "id": "trial",
+          "intent": "试用",
+          "text": "云杉记录器试用期多长？",
+          "gold": [
+            "14天",
+            "企业用户需单独申请"
+          ]
+        }
+      ]
+    }
+  ]
+}
