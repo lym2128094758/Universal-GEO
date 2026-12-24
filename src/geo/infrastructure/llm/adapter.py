@@ -45,11 +45,19 @@ class Usage(Contract):
     prompt_tokens: int | None = Field(default=None, ge=0)
     completion_tokens: int | None = Field(default=None, ge=0)
     cached_tokens: int | None = Field(default=None, ge=0)
+    reasoning_tokens: int | None = Field(
+        default=None, ge=0, exclude_if=lambda count: count is None
+    )
     total_tokens: int | None = Field(default=None, ge=0)
     source: Literal["provider", "tokenizer", "estimate", "unknown", "mock"] = "unknown"
 
     @model_validator(mode="after")
     def validate_counts(self) -> "Usage":
+        if self.reasoning_tokens is not None and (
+            self.completion_tokens is None
+            or self.reasoning_tokens > self.completion_tokens
+        ):
+            raise ValueError("Invalid reasoning token count.")
         if self.cached_tokens is not None and (
             self.prompt_tokens is None or self.cached_tokens > self.prompt_tokens
         ):

@@ -43,12 +43,16 @@ def _usage(data: dict) -> Usage:
     if not isinstance(tokens, dict):
         return Usage()
     details = tokens.get("prompt_tokens_details") or {}
+    completion = tokens.get("completion_tokens_details") or {}
     return Usage(
         prompt_tokens=tokens.get("prompt_tokens"),
         completion_tokens=tokens.get("completion_tokens"),
         total_tokens=tokens.get("total_tokens"),
         cached_tokens=tokens.get(
             "prompt_cache_hit_tokens", details.get("cached_tokens")
+        ),
+        reasoning_tokens=completion.get(
+            "reasoning_tokens", tokens.get("reasoning_tokens")
         ),
         source="provider",
     )

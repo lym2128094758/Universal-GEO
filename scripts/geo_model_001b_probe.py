@@ -3,6 +3,7 @@
 import argparse
 import json
 import os
+from collections.abc import Callable
 from datetime import UTC, datetime
 from decimal import Decimal
 from pathlib import Path
@@ -15,13 +16,14 @@ from geo.infrastructure.db.session import create_db_engine
 from geo.infrastructure.llm.adapter import (
     Capabilities,
     LLMRequest,
+    LLMResponse,
     Message,
     Model,
     ModelError,
 )
 from geo.infrastructure.llm.authorization import Authorization, request_fingerprint
 from geo.infrastructure.llm.budget import Price, tenant_connection
-from geo.infrastructure.llm.inkstone import PROVIDER, local_config
+from geo.infrastructure.llm.inkstone import PROVIDER
 from geo.infrastructure.llm.openai_compat import OpenAICompatible
 
 MODEL = "deepseek-v4.1-flash-1214"
@@ -29,8 +31,8 @@ PRICE = Price(Decimal(1000), Decimal(4000), Decimal(1000))
 INPUT_BOUND = 2048
 OUTPUT_BOUND = 64
 LIMIT = Decimal(100)
-EXPECTED = "青岑工坊连接成功"
-PROMPT = f"这是虚构场景。只输出这句话：{EXPECTED}"
+EXPECTED = "GEO模型连接成功"
+PROMPT = f"请仅回复：{EXPECTED}。"
 
 
 def _record(path: Path, evidence: dict) -> None:
@@ -48,7 +50,7 @@ def make_request(project_id: UUID, material_id: UUID) -> LLMRequest:
         task_type="generation",
         messages=(Message(role="user", content=PROMPT),),
         max_tokens=OUTPUT_BOUND,
-        prompt_template_version="geo-model-001b-probe-v1",
+        prompt_template_version="geo-model-001b-probe-r1",
         material_ids=(material_id,),
     )
 
@@ -77,9 +79,22 @@ def authorize_isolated_probe(request: LLMRequest, model: Model, tenant: UUID) ->
         engine.dispose()
 
 
-def run(directory: Path, adapter: OpenAICompatible, request: LLMRequest) -> dict:
+def run(
+    directory: Path,
+    adapter: OpenAICompatible,
+    request: LLMRequest,
+    *,
+    dispatch: Callable[[], LLMResponse] | None = None,
+) -> dict:
     preauthorized = PRICE.ceiling(adapter.model, request)
-    if preauthorized > LIMIT or adapter.model.capabilities.max_context != INPUT_BOUND:
+    if (
+        preauthorized > min(LIMIT, Decimal(3))
+        or adapter.model.provider != PROVIDER
+        or adapter.model.name != MODEL
+        or request.messages != (Message(role="user", content=PROMPT),)
+        or request.max_tokens != OUTPUT_BOUND
+        or adapter.model.capabilities.max_context != INPUT_BOUND
+    ):
         raise ModelError("ERR_PROBE_BUDGET")
     directory.mkdir(parents=True, exist_ok=True)
     reservation = {
@@ -98,7 +113,7 @@ def run(directory: Path, adapter: OpenAICompatible, request: LLMRequest) -> dict
     except FileExistsError:
         raise ModelError("ERR_PROBE_ALREADY_RESERVED") from None
     try:
-        result = adapter.generate(request, None, timeout=30)
+        result = dispatch() if dispatch else adapter.generate(request, None, timeout=30)
         usage = result.usage
         if (
             usage.source != "provider"
@@ -112,15 +127,22 @@ def run(directory: Path, adapter: OpenAICompatible, request: LLMRequest) -> dict
         cost = PRICE.charge(usage)
         if cost is None or cost > preauthorized:
             raise ModelError("ERR_PROBE_RESERVATION_EXCEEDED", ambiguous=True)
+        matches = result.text.strip().removesuffix("。") == EXPECTED
+        clean = result.finish_reason == "stop"
         outcome = {
-            "status": "PENDING_CONSOLE_RECONCILIATION",
+            "status": "PENDING_CONSOLE_RECONCILIATION"
+            if matches and clean
+            else "RECONCILIATION_REQUIRED",
             "response_model": result.model,
-            "expected_chinese_response": result.text.strip() == EXPECTED,
-            "clean_completion": result.finish_reason == "stop",
+            "expected_chinese_response": matches,
+            "clean_completion": clean,
             "usage": usage.model_dump(),
             "usage_cost_upper_bound_ink_points": str(cost),
             "console_charge_ink_points": None,
             "latency_ms": result.latency_ms,
+            "ledger_call_id": str(result.ledger_call_id)
+            if result.ledger_call_id
+            else None,
         }
     except ModelError as error:
         outcome = {"status": "RECONCILIATION_REQUIRED", "error_code": error.code}
@@ -153,31 +175,16 @@ def main() -> int:
             ),
         )
         if not args.describe_request:
-            base, configured_model, credential = local_config()
-            if configured_model != MODEL or not credential:
-                raise ModelError("ERR_PROBE_CREDENTIAL_OR_MODEL_MISSING")
-            if not args.confirm_output_limit:
-                raise ModelError("ERR_PROBE_OUTPUT_LIMIT_UNCONFIRMED")
+            raise ModelError("ERR_USE_START_GEO_MODEL_TEST")
         request = make_request(
             UUID(os.environ["GEO_MODEL_001B_TEST_PROJECT"]),
             UUID(os.environ["GEO_MODEL_001B_TEST_MATERIAL"]),
         )
-        if args.describe_request:
-            print(request_fingerprint(request, model, None))
-            return 0
-        tenant = UUID(os.environ["GEO_MODEL_001B_TEST_TENANT"])
-        authorize_isolated_probe(request, model, tenant)
-        adapter = OpenAICompatible(
-            model, base, credential, require_reported_model=True
-        )
-        directory = Path(os.environ["LOCALAPPDATA"]) / "UniversalGEO" / "GEO-MODEL-001-B"
-        receipt = run(directory, adapter, request)
+        print(request_fingerprint(request, model, None))
+        return 0
     except (KeyError, OSError, ValueError, ModelError, SQLAlchemyError) as error:
         print(error.code if isinstance(error, ModelError) else "ERR_PROBE_LOCAL_CONFIG")
         return 1
-    print(receipt["status"])
-    print(directory / "receipt.json")
-    return 0 if receipt["status"] == "PENDING_CONSOLE_RECONCILIATION" else 1
 
 
 if __name__ == "__main__":
