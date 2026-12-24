@@ -314,6 +314,18 @@ def studio(engine=None, workers=2):
     def diagnose(p: dict):
         return analyze(p["text"], p.get("query", ""), p.get("format", "markdown"))
 
+    @app.post("/api/deep3")
+    def deep_diagnosis(p: dict):
+        from geo.studio.deep3 import diagnose as inspect_document
+
+        return inspect_document(
+            p["text"],
+            p.get("queries", []),
+            fmt=p.get("format", "markdown"),
+            industry=p.get("industry", "通用"),
+            glossary=p.get("glossary"),
+        )
+
     @app.post("/api/plan")
     def decision(p: dict):
         return solve(guarded(store, p["space"], p))

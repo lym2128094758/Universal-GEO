@@ -1,0 +1,43 @@
+const fs=require("node:fs"),path=require("node:path"),assert=require("node:assert/strict");
+const {chromium}=require("playwright");
+const [out,space,stage="3"]=process.argv.slice(2);
+async function main(){
+ assert(/^联合验收-\d+$/.test(space),"Synthetic acceptance space required");
+ fs.mkdirSync(out,{recursive:true});
+ const browser=await chromium.launch({executablePath:process.env.GEO_CHROMIUM,headless:true});
+ try{
+ const p=await browser.newPage({viewport:{width:1500,height:990}});
+ const errors=[];
+ p.setDefaultTimeout(12000);
+ p.on("pageerror",e=>errors.push(e.message));
+ p.on("response",r=>{if(r.status()>=400)errors.push([r.status(),new URL(r.url()).pathname])});
+ await p.route("**/*",r=>new URL(r.request().url()).origin==="http://127.0.0.1:8763"?r.continue():r.abort());
+ const click=a=>p.locator('[data-act="'+a+'"]').first().click();
+ const go=async i=>{await p.locator("nav button").nth(i).click();await p.waitForSelector('main[data-ready="'+i+'"]')};
+ const shot=async name=>{await p.screenshot({path:path.join(out,name+".png")});assert(await p.locator("body").evaluate(x=>x.scrollWidth<=x.clientWidth+2))};
+ await p.goto("http://127.0.0.1:8763/?demo=1");await p.waitForSelector("#editor");
+ await p.selectOption("#project",{label:space});
+ await p.waitForFunction(s=>document.querySelector("#project")?.value===s&&document.querySelector("#editor")?.value.includes("图书馆"),space);
+ if(stage==="3"){
+   await go(2);await click("deepOpen");await p.waitForSelector("[data-act=deepQuestion]");
+   await p.selectOption("#industry3",{label:"公共服务"});await p.locator("details:has(#terms3) summary").click();await p.fill("#terms3","澄江图书馆，澄江馆");await click("deepRun");
+   await p.waitForSelector("[data-act=deepClaim]");await click("deepQuestion");await shot("查询与证据");
+   await click("deepClaim");await shot("原句定位");
+   const dl=p.waitForEvent("download");await click("deepExport");const f=await (await dl).path();
+   const d=JSON.parse(fs.readFileSync(f,"utf8"));assert.equal(d.industry,"公共服务");
+   assert.equal(Object.keys(d.frozen_features).length,20);assert.equal(d.production,false);
+   await click("locate");await p.waitForSelector("#editor");
+ }
+ if(stage==="4"){
+   await go(16);await click("sdkCheck");await p.waitForSelector("#sdkResult table");await shot("组合策略检查");
+ }
+ if(stage==="5"){
+   await go(20);await click("lbOpen");await click("lbAudit");await p.waitForSelector("#qcAudit");
+   assert((await p.locator("#qcAudit").innerText()).includes("MATCH"));await shot("实验复算");
+   await click("lbQC");await p.waitForSelector("#qcSamples");await shot("样本质控");
+ }
+ assert.deepEqual(errors,[]);
+ console.log(JSON.stringify({ok:true,stage,browser:browser.version(),errors}));
+ }finally{await browser.close()}
+}
+main().catch(e=>{console.error(e.message.slice(0,460));process.exitCode=1})

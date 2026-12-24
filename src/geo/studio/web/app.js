@@ -625,7 +625,7 @@ function diagnose() {
   const fs = Object.entries(graph.features),
     d = graph.diagnosis;
   main.innerHTML =
-    title("文章诊断", primary("go", "优化决策", 5)) +
+    title("文章诊断", bar(btn("deepOpen","查询与证据图"),primary("go", "优化决策", 5))) +
     numbers({
       特征可用:
         fs.filter((x) => x[1].status === "AVAILABLE").length +
@@ -664,6 +664,7 @@ function diagnose() {
       d.recommendations.map((x) => tag(x.strategy) + hint(x.reason)).join("") +
       details("跨句关系", graph.Relation),
   );
+  act.deepOpen = async () => (await import("./deep3.js")).deepPage(context());
   act.feature = (i) => inspect(fs[i][1].name, pre(fs[i][1]));
 }
 act.locate = async (start) => {
