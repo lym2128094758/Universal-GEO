@@ -1,6 +1,7 @@
 """Independently verify a retained candidate and persist terminal dispositions."""
 
 import json
+import re
 from datetime import datetime
 from uuid import UUID, uuid4
 
@@ -59,6 +60,55 @@ def history(db, version: UUID) -> list[dict]:
             {"candidate": version},
         )
     )
+
+
+def open_evidence_diagnostics(audit, authorized):
+    """Explain holds. Scope-preserving reorder hints never confer authorization."""
+    reasons = []
+    hints = []
+    for field, code in (
+        ("duplicate_leads", "DUPLICATE_LEAD"),
+        ("missing_occurrences", "CLAIM_REMOVED"),
+        ("unbound_heading_review", "HEADING_UNBOUND"),
+        ("protected_markup_changed", "PROTECTED_MARKUP"),
+        ("unsupported_quantities", "QUANTITY_NOT_SUPPORTED"),
+        ("qualifiers_unresolved", "CONDITION_LOST"),
+        ("explicit_numeric_conflict", "NUMERIC_CONFLICT"),
+    ):
+        if audit.get(field):
+            reasons.append(code)
+    for index, addition in enumerate(audit.get("unsupported_candidate_claims", ())):
+        matches = []
+        for identifier, claim in authorized.items():
+            # Example: 甲仅在乙受理补办 -> 甲的补办仅在乙受理.
+            parsed = re.fullmatch(
+                r"([一-鿿A-Za-z0-9]{2,48})仅在([一-鿿A-Za-z0-9]{2,48})受理(补办|登记|申请|退换)。?",
+                claim,
+            )
+            if not parsed:
+                continue
+            owner, site, action = parsed.groups()
+            if addition.rstrip("。") in {
+                owner + link + action + pause + "仅在" + site + "受理"
+                for link in ("", "的")
+                for pause in ("", "，")
+            }:
+                matches.append(identifier)
+        if len(matches) == 1:
+            hints.append(
+                {
+                    "addition_index": index,
+                    "reference": matches[0],
+                    "relation": "REORDER_REVIEW_ONLY",
+                }
+            )
+        else:
+            reasons.append(
+                "EVIDENCE_AMBIGUOUS" if matches else "UNSUPPORTED_EXPRESSION"
+            )
+    if hints:
+        reasons.append("REORDER_REVIEW_ONLY")
+    return {"reasons": sorted(set(reasons)), "review_hints": hints}
 
 
 def _check(db, store, tenant, report, receipt, mode):
@@ -169,6 +219,9 @@ def _check(db, store, tenant, report, receipt, mode):
                 formal_conflict=bool(checked.codes),
             )
             if shadow_audit["status"] != "PASS":
+                shadow_audit["diagnostics"] = open_evidence_diagnostics(
+                    shadow_audit, authorized
+                )
                 findings.append(
                     Finding("WP13_R1_OPEN_EVIDENCE", shadow_audit["status"], "document")
                 )

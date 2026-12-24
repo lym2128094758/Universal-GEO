@@ -177,10 +177,8 @@ def _spent(receipt, *, is_open=False):
     )
 
 
-def _freeze_inputs(raw, version, hashes):
-    if not hashes:
-        return ()
-    ir = parse_document(
+def _frozen_ir(raw, version):
+    return parse_document(
         raw,
         "markdown",
         version_id=version.version_id,
@@ -188,22 +186,93 @@ def _freeze_inputs(raw, version, hashes):
         source_uri="internal:continuation",
         parser_version="wp08-ir-3",
     )
-    result = []
-    for digest in sorted(hashes):
+
+
+def _initial_ranges(raw, version, locks):
+    """Bootstrap legacy policy locks by unique digest, or explicit exact index."""
+    if not locks:
+        return set()
+    blocks = _frozen_ir(raw, version).blocks
+    result = set()
+    for lock in locks:
         hits = [
             b
-            for b in ir.blocks
-            if b.content_sha256 == digest and b.source_byte_start is not None
+            for b in blocks
+            if b.content_sha256 == lock.original_sha256
+            and b.source_byte_start is not None
         ]
+        if len(hits) > 1:
+            hits = [b for b in hits if b.block_index == lock.block_index]
         if len(hits) != 1:
+            raise denied("CONTINUATION_FROZEN_RANGE_UNRESOLVED")
+        b = hits[0]
+        result.add(
+            (b.source_byte_start, b.source_byte_end, b.content_sha256, b.block_type)
+        )
+    return result
+
+
+def _advance_ranges(before, after, previous, blocks, patches):
+    """Carry every approved span through an already verified WP13 patch set."""
+    ranges = previous | {
+        (b["byte_start"], b["byte_end"], b["sha256"], b["block_type"])
+        for b in blocks
+        if b["access"] == "FROZEN"
+    }
+    result = set()
+    for start, end, digest, kind in ranges:
+        if (
+            start is None
+            or end is None
+            or not 0 <= start <= end <= len(before)
+            or sha256(before[start:end]).hexdigest() != digest
+        ):
+            raise denied("CONTINUATION_FROZEN_RANGE_UNRESOLVED")
+        shift = 0
+        for patch in patches:
+            left, right = patch["original_byte_start"], patch["original_byte_end"]
+            if patch["action"] == "insert_after":
+                left = right
+            if (left == right and start <= left <= end) or (
+                left < end and right > start
+            ):
+                raise denied("CONTINUATION_FROZEN_RANGE_UNRESOLVED")
+            if right <= start:
+                shift += len(patch["after"].encode()) - len(patch["before"].encode())
+        lo, hi = start + shift, end + shift
+        if not 0 <= lo <= hi <= len(after) or before[start:end] != after[lo:hi]:
+            raise denied("CONTINUATION_FROZEN_RANGE_UNRESOLVED")
+        result.add((lo, hi, digest, kind))
+    return result
+
+
+def _freeze_inputs(raw, version, ranges):
+    if not ranges:
+        return ()
+    hits = {}
+    for b in _frozen_ir(raw, version).blocks:
+        key = (b.source_byte_start, b.source_byte_end, b.content_sha256, b.block_type)
+        hits.setdefault(key, []).append(b)
+    result = []
+    previous_end = -1
+    for key in sorted(ranges, key=lambda r: (r[0], -r[1], r[3])):
+        start, end, digest, _ = key
+        if len(hits.get(key, ())) != 1:
+            raise denied("CONTINUATION_FROZEN_RANGE_UNRESOLVED")
+        # An exact frozen table encloses rows and cells. Verify each above, but
+        # send only maximal disjoint byte spans to WP08's non-overlap contract.
+        if end <= previous_end:
+            continue
+        if start < previous_end or len(result) >= 100:
             raise denied("CONTINUATION_FROZEN_RANGE_UNRESOLVED")
         result.append(
             LockInput(
-                block_index=hits[0].block_index,
+                block_index=hits[key][0].block_index,
                 original_sha256=digest,
                 reason="Retain an approved prior freeze",
             )
         )
+        previous_end = end
     return tuple(result)
 
 
@@ -241,7 +310,7 @@ def checkpoint(
     retained = _retained(db, store, org)
     head = org
     changed = added = 0
-    freezes = {item.original_sha256 for item in policy.initial_freezes}
+    freezes = _initial_ranges(retained, org, policy.initial_freezes)
     trace = []
     with _activate(db, org.version_id, versions):
         for ident in chain[1:]:
@@ -296,11 +365,10 @@ def checkpoint(
             )
             if verdict not in PASSING:
                 raise denied("CONTINUATION_CURRENT_VERIFICATION_FAILED")
-            freezes.update(
-                row["sha256"]
-                for row in archive["blocks"]
-                if row["access"] == "FROZEN" and row["sha256"]
+            freezes = _advance_ranges(
+                retained, here, freezes, archive["blocks"], receipt["patches"]
             )
+            _freeze_inputs(here, node, freezes)
             trace.append(
                 {
                     "candidate": str(ident),
