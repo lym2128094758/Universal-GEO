@@ -114,11 +114,6 @@ try {
         throw '已存在 R2 请求记录，请先核对历史用量。'
     }
     Write-Host "仅调用 $model，最多 3 次，无自动重试。"
-    Write-Host '请在端砚控制台为本次专用新密钥设置 100 墨点上限。输入 CAP100 确认。'
-    if ((Read-Host '确认专用密钥已设置额度上限') -cne 'CAP100') {
-        Write-Output 'CANCELLED; HTTP requests: 0'
-        return
-    }
     $secure = Read-Host '输入新的端砚测试 API Key（隐藏）' -AsSecureString
     $ptr = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($secure)
     try { $credential = [Runtime.InteropServices.Marshal]::PtrToStringBSTR($ptr).Trim() }
@@ -128,7 +123,7 @@ try {
     }
     Write-NewJson $runPath @{
         started_at = [DateTimeOffset]::UtcNow.ToString('o')
-        model = $model; attempt_limit = 3; key_cap_confirmed_by_operator = 100
+        model = $model; attempt_limit = 3
     }
     $receipts = @()
     for ($i = 0; $i -lt $tests.Count; $i++) {
