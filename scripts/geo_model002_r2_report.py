@@ -17,6 +17,7 @@ from scripts.geo_model002_r1_report import PAIRS, evaluation, markdown, table
 from scripts.geo_model002_r1_run import PREPARED, RESULTS, save, saved
 from scripts.geo_model002_r2_corpus import checked
 from scripts.geo_model002_r2_run import JOINT, JOINT_READY, LIVE, READY, REVIEW, SPECIAL
+from scripts.geo_model002_rate_limit import retry_backup
 
 
 def read_csv(path):
@@ -183,8 +184,13 @@ def use_log(out, roots):
     entries = []
     for pilot, root in roots:
         reports = {}
-        for f in root.glob("*/*/result.json"):
-            record = saved(f)
+        cells = {
+            f.with_name("result.json")
+            for name in ("result.json", "result.provider-429.json")
+            for f in root.glob(f"*/*/{name}")
+        }
+        for f in sorted(cells):
+            record = saved(f) or saved(retry_backup(f))
             for arm, item in record.get("arms", {}).items():
                 execution = item.get("execution", {})
                 trace = execution.get("receipt", {}).get("trace_id") or item.get(
@@ -400,6 +406,8 @@ def run(out, old, *, experiment=None):
         ("joint", experiment / JOINT),
         ("special", experiment / SPECIAL),
         ("review", experiment / REVIEW),
+        ("provider-recheck", out / "19_自动化测试/provider-recheck"),
+        ("full-budget-probe", out / "19_自动化测试/full-budget-probe"),
     ]
     usage = use_log(out, roots)
     cases = checked()
@@ -465,7 +473,9 @@ def run(out, old, *, experiment=None):
             )
             for q in queries:
                 path = Path(key) / q["id"] / "result.json"
-                record = saved(folder / path) or {}
+                record = (
+                    saved(folder / path) or saved(retry_backup(folder / path)) or {}
+                )
                 preflight = saved(ready / path) or {}
                 arms = record.get("arms", {})
                 if not record:

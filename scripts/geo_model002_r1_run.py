@@ -55,6 +55,7 @@ from geo.verification.evidence_alignment import compare_evidence
 from geo.verification.independent_shadow import Evidence
 from scripts.geo_model002_corpus import canonical
 from scripts.geo_model002_r1_corpus import checked_cases
+from scripts.geo_model002_rate_limit import execution_key, prepare_retry
 
 RESULTS = "10_真实模型请求与响应"
 PREPARED = "02_18条策略触发漏斗/prepared-v3"
@@ -62,6 +63,7 @@ TENANT = UUID("f0cc53d6-fdd5-4b8f-a02b-1817a6501733")
 REVIEWER = "pilot002-plan-reviewer"
 OPERATOR = "pilot002-operator"
 STARTED = monotonic()
+STARTED_UTC = datetime.now(UTC)
 AUTH_ERRORS = {"ERR_PROVIDER_HTTP_401", "ERR_PROVIDER_HTTP_403"}
 
 
@@ -669,7 +671,7 @@ def run_offer(
             policy,
             run,
             expected,
-            key="pilot002",
+            key=execution_key(artifact),
             external=gateway,
             pilot=brief,
         )
@@ -1135,6 +1137,13 @@ def ledger(session, output, *, query_key=None):
 
 
 def show_progress(output, data, prior=()):
+    def timestamp(row):
+        created = row["created_at"]
+        return datetime.fromisoformat(created) if isinstance(created, str) else created
+
+    recent = [
+        row for row in sorted(data, key=timestamp) if timestamp(row) >= STARTED_UTC
+    ]
     known = {row["call_id"]: row for row in data}
     for root in prior:
         known.update((row["call_id"], row) for row in saved(root / "ledger.json") or [])
@@ -1165,13 +1174,21 @@ def show_progress(output, data, prior=()):
         f"待对账 {open_calls} · 进程用时 {monotonic() - STARTED:.0f}s",
         flush=True,
     )
+    if len(recent) >= 4 and all(
+        row["outcome"] == "ERR_PROVIDER_HTTP_429" for row in recent[-4:]
+    ):
+        save(output / "provider-stop.json", {"reason": "PERSISTENT_HTTP_429"})
+        raise ModelError("ERR_PROVIDER_HTTP_429")
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("delivery", type=Path)
     parser.add_argument("--live", action="store_true")
+    parser.add_argument("--resume-rate-limited", action="store_true")
     args = parser.parse_args()
+    if args.resume_rate_limited and not args.live:
+        parser.error("Rate-limit recovery requires live mode.")
     cases = checked_cases()
     if args.live and not local_config()[2]:
         parser.error("Use the PowerShell launcher to supply the InkStone credential.")
@@ -1208,6 +1225,8 @@ def main():
                             )
             journal = AttemptJournal(journal_path) if args.live else None
             for key, engine in engines.items():
+                if args.resume_rate_limited:
+                    prepare_retry(output, query_key=key)
                 with pilot_session(
                     engine, output / ".objects" / (key or "prepare")
                 ) as session:

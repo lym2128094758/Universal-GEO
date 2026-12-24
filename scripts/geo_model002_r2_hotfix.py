@@ -2,6 +2,7 @@
 
 import argparse
 from collections import Counter, defaultdict
+from decimal import Decimal
 from pathlib import Path
 from shutil import copy2, copytree, ignore_patterns
 
@@ -60,10 +61,17 @@ def export(out, old, pilot, *, bundle):
     acknowledged = sum(bool(row["returned"]) for row in usage)
     missing = Counter(row["pilot"] for row in outcomes if row["status"] == "NOT_RUN")
     issues = Counter(row["outcome"] for row in usage if row["outcome"] != "completed")
+    quota = saved(out / "19_自动化测试/full-budget-probe/provider-diagnosis.json")
+    blocked = bool(quota and quota["quota"] and quota["http"] == 429)
+    known_tokens = sum(int(row["total_tokens"] or 0) for row in usage)
+    known_ink = sum(Decimal(row["estimated_ink"] or "0") for row in usage)
     summary.update(
         provider_responses=acknowledged,
         missing_cells=dict(missing),
         provider_issues=dict(issues),
+        provider_full_budget_diagnosis=quota,
+        known_total_tokens=known_tokens,
+        known_estimated_ink=float(known_ink),
     )
     save(out / "acceptance.json", summary)
     industry_examples(out, outcomes)
@@ -71,9 +79,20 @@ def export(out, old, pilot, *, bundle):
         state = "已收集真实回执" if acknowledged else "供应商尚未返回可确认的模型结果"
     else:
         state = "真实调用尚未开始"
+    if blocked:
+        state = "已取得 Pilot-002 真实全文，正式额度请求受供应商配额阻塞"
+        summary["status"] = "BLOCKED_PROVIDER_QUOTA"
+        save(out / "acceptance.json", summary)
+    diagnosis = (
+        "冷却后小额度复检通过，正式输出额度仍返回配额类 HTTP 429，未提供重试时间。"
+        if blocked
+        else ""
+    )
     report = f"""# {RELEASE}
 
 **{state}。** WP07 账本记录 {len(usage)} 条，确认返回目标模型 {acknowledged} 次。B/C 完整候选 {summary["complete_BC"]} 篇，D 完整候选 {summary["complete_D"]} 篇。已确认正文修改涉及 {summary["real_strategy_changes"]} 条策略及 {summary["real_operation_changes"]} 项操作。实际墨点以平台对账为准。
+
+账本已知总量 {known_tokens:,} token，估算 {known_ink:,.4f} 墨点。HTTP 429 的原始失败保留。恢复只重开已确认拒绝且账本计费为零的调度尝试。已成功和待对账的请求沿用原记录。{diagnosis}
 
 待运行分组 {dict(missing)}。供应商错误或待对账记录 {dict(issues)}。预注册的原文指标存在天花板，Pilot-002 查询和证据存在错配。两批结果用于工程验证。
 
@@ -97,11 +116,12 @@ def export(out, old, pilot, *, bundle):
         "数据库覆盖模型、检索和打包全程。启动器结束时恢复环境并关闭自己启动的数据库。\n\n"
         f"Pilot-002 状态目录为 {old}。Pilot-003 状态目录为 {pilot}。保留这些目录、数据库和对象库以续跑。"
         "审查包用于只读复核。账本中的未决请求需与平台对账。\n\n"
-        "开启 -ReportOnly 可重新整理已保存记录。正式实验通过第一个尚未执行的计划请求验证服务连通性。",
+        "开启 -ReportOnly 可重新整理已保存记录。正式实验通过第一个尚未执行的计划请求验证服务连通性。"
+        "端砚配额恢复后，-ResumeRateLimited 仅允许一次明确拒绝且未扣费的恢复。原账本、失败回执和已支付成功请求保留。",
     )
     if bundle:
         package(out, release=RELEASE, source_dir=SOURCE_DIR)
-        if acknowledged and not missing:
+        if acknowledged and (not missing or blocked):
             desktop = desktop_path()
             archive_root = Path("E:/GEO_Archive")
             updates = {

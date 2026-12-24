@@ -11,6 +11,7 @@ from scripts import geo_model002_r1_run as r1
 from scripts.geo_model002_r1_corpus import checked_cases
 from scripts.geo_model002_r1_report import table
 from scripts.geo_model002_r2_corpus import checked
+from scripts.geo_model002_rate_limit import prepare_retry
 
 PROBES = ("补充操作模拟", "自包含补充模拟")
 LIVE = "09_五组真实实验/live"
@@ -207,7 +208,7 @@ def allow_research_intent(session):
             )
 
 
-def batch(root, cases, mode, live, *, prior=()):
+def batch(root, cases, mode, live, *, prior=(), resume_rate_limited=False):
     root.mkdir(parents=True, exist_ok=True)
     path = root / "dispatch.sqlite3"
     if live and not path.exists() and any(root.glob("*/provider-*.json")):
@@ -232,6 +233,8 @@ def batch(root, cases, mode, live, *, prior=()):
             ):
                 raise RuntimeError("Missing dispatch journal.")
             journal = r1.AttemptJournal(path) if live else None
+            if resume_rate_limited:
+                prepare_retry(root)
             if live:
                 with closing(connect(path)) as db:
                     if db.execute(
@@ -287,7 +290,10 @@ def main():
     p.add_argument("out", type=Path)
     p.add_argument("old", type=Path)
     p.add_argument("--live", action="store_true")
+    p.add_argument("--resume-rate-limited", action="store_true")
     args = p.parse_args()
+    if args.resume_rate_limited and not args.live:
+        p.error("Rate-limit recovery requires live mode.")
     cases = checked()
     if not args.live:
         batch(args.out / CONTROLS, [], "intent", False)
@@ -318,7 +324,14 @@ def main():
     ):
         root = args.out / folder
         print(f"Pilot-003 · {label}", flush=True)
-        batch(root, inputs, mode, True, prior=prior)
+        batch(
+            root,
+            inputs,
+            mode,
+            True,
+            prior=prior,
+            resume_rate_limited=args.resume_rate_limited,
+        )
         prior.append(root)
 
 

@@ -3,6 +3,7 @@ param(
     [switch]$PrepareOnly,
     [switch]$ReportOnly,
     [switch]$SaveCredential,
+    [switch]$ResumeRateLimited,
     [string]$OutputRoot = 'D:\gpt\outputs\GEO-MODEL-002-R2-HOTFIX',
     [string]$Pilot002 = 'D:\gpt\outputs\GEO-MODEL-002-R1',
     [string]$Pilot003 = 'D:\gpt\outputs\GEO-MODEL-002-R2',
@@ -11,6 +12,7 @@ param(
 $ErrorActionPreference = 'Stop'
 if ($PrepareOnly -and $ReportOnly) { throw '只能选择一种离线模式。' }
 if ($SaveCredential -and ($PrepareOnly -or $ReportOnly)) { throw '保存凭据仅适用于真实运行。' }
+if ($ResumeRateLimited -and ($PrepareOnly -or $ReportOnly)) { throw '429 恢复仅适用于真实运行。' }
 if (-not $BgeModel) {
     $BgeModel = Join-Path $env:USERPROFILE '.cache\huggingface\hub\models--gpahal--bge-m3-onnx-int8\snapshots\2b34e84df040034d4b9eabb62383a87c18955822'
 }
@@ -32,10 +34,12 @@ Invoke-GeoModelSession -Live:(-not ($PrepareOnly -or $ReportOnly)) -SaveCredenti
     $generationError = $null
     try {
         if (-not $ReportOnly) {
+            $liveArgs = @('--live')
+            if ($ResumeRateLimited) { $liveArgs += '--resume-rate-limited' }
             Write-Host '[真实运行] Pilot-002 · 36 族 / 72 查询'
-            Run-Geo 'scripts.geo_model002_r1_run' @($Pilot002,'--live')
+            Run-Geo 'scripts.geo_model002_r1_run' (@($Pilot002) + $liveArgs)
             Write-Host '[真实运行] Pilot-003 · 审查 / 专项 / 单目标 / 联合'
-            Run-Geo 'scripts.geo_model002_r2_run' @($Pilot003,$Pilot002,'--live')
+            Run-Geo 'scripts.geo_model002_r2_run' (@($Pilot003,$Pilot002) + $liveArgs)
         }
     } catch {
         $generationError = $_

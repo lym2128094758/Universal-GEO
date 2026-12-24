@@ -15,6 +15,7 @@ from geo.infrastructure.llm.local_models import LocalOnnxEmbedding
 from geo.verification.evidence_alignment import classify
 from scripts.geo_model002_r1_corpus import BUDGETS, SPLITS, checked_cases
 from scripts.geo_model002_r1_run import RESULTS, save, saved
+from scripts.geo_model002_rate_limit import retry_backup
 from scripts.geo_model002_retrieval import chunks
 
 SUPPORTS = {"EXACT", "RULE_EQUIVALENT"}
@@ -104,7 +105,8 @@ def artifacts(case, delivery):
     for query in case["questions"]:
         source = case["source"]
         yield query, "A", "delivered", "PASS", source
-        result = saved(delivery / RESULTS / case["id"] / query["id"] / "result.json")
+        path = delivery / RESULTS / case["id"] / query["id"] / "result.json"
+        result = saved(path) or saved(retry_backup(path))
         for arm, outcome in (result or {}).get("arms", {}).items():
             if arm == "A":
                 continue

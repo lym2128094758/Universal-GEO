@@ -15,13 +15,15 @@ from scripts.geo_model002_r1_retrieval import evaluate
 from scripts.geo_model002_r1_run import save, saved
 from scripts.geo_model002_r2_corpus import checked, protocol
 from scripts.geo_model002_r2_run import JOINT, LIVE
+from scripts.geo_model002_rate_limit import retry_backup
 from scripts.geo_model002_retrieval import chunks
 
 
 def versions(out, case):
     yield "A", "delivered", case["source"]
     for folder, key in ((LIVE, case["focus"]), (JOINT, "joint")):
-        result = saved(out / folder / case["id"] / key / "result.json")
+        path = out / folder / case["id"] / key / "result.json"
+        result = saved(path) or saved(retry_backup(path))
         for arm, record in (result or {}).get("arms", {}).items():
             if arm == "A":
                 continue
