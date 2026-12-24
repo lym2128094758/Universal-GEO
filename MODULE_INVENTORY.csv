@@ -20,7 +20,8 @@
 10,研究选模和策略隔离,UNIT_TESTED,src/geo/build_learning/research.py,144行合成样本
 11,八平台快照导入,INTEGRATION_TESTED,src/geo/studio/observe.py,四类输入和浏览器合成导入
 11,八平台在线效果,BLOCKED,src/geo/studio/observe.py,无授权实网数据
-12,本机工作台,INTEGRATION_TESTED,src/geo/studio/api.py,15页和14组操作
+12,本机工作台,INTEGRATION_TESTED,src/geo/studio/api.py,15页和15组操作
 12,任务队列与数据库,INTEGRATION_TESTED,src/geo/studio/store.py,0026_studio往返和双线程
 12,启动与恢复演练,INTEGRATION_TESTED,Start-GEO.ps1,含数据库冷启动及临时表回读
-12,B/C自动改稿及图上多版本比较,DESIGNED,src/geo/studio/web/app.js,尚未开放
+12,B/C自动改稿,DESIGNED,src/geo/studio/web/app.js,尚未开放
+12,策略快照导出和版本差异,INTEGRATION_TESTED,src/geo/studio/web/app.js,Chromium合成差异和异常拒绝
