@@ -37,7 +37,7 @@ body {
     "Microsoft YaHei UI",
     sans-serif;
   display: grid;
-  grid-template-columns: 198px minmax(0, 1fr) 300px;
+  grid-template-columns: 198px minmax(0, 1fr) var(--aside9,300px);
   grid-template-rows: 58px minmax(0, 1fr) 28px;
   height: 100vh;
   margin: 0;
@@ -484,7 +484,7 @@ dialog::backdrop {
 }
 @media (max-width: 1190px) {
   body {
-    grid-template-columns: 168px minmax(0, 1fr) 250px;
+    grid-template-columns: 168px minmax(0, 1fr) var(--aside9,250px);
   }
   main {
     padding: 18px;
@@ -551,3 +551,23 @@ button:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-vis
 button[disabled]{cursor:progress}
 @media(max-width:1250px){.desk{grid-template-columns:138px minmax(0,1fr);gap:10px}.desk .sheet button{font-size:12px;padding:3px 6px}}
 @media(max-width:970px){.desk,.pair,.compare2{grid-template-columns:1fr}.desk .shelf{max-height:145px}}
+
+.navFind9{display:block;margin:4px 6px 9px;padding:5px 10px;font-size:12px;color:var(--muted);border:1px solid var(--stroke);border-radius:5px;text-decoration:none}
+.pages9{width:min(430px,82vw);max-height:65vh;overflow:auto;padding:14px;background:var(--bg);color:var(--text);border:1px solid var(--stroke);border-radius:8px;box-shadow:0 8px 22px #0002}
+.pages9 input,.pages9 button{width:100%;text-align:left;margin-top:5px}
+.pages9 label{position:sticky;top:-14px;background:var(--bg);display:block;padding:5px 0}
+.pages9::backdrop{background:#16273133}
+#grip9{position:fixed;z-index:3;right:calc(var(--aside9,300px) - 3px);top:58px;bottom:28px;width:7px;touch-action:none;cursor:col-resize}
+#grip9:hover,#grip9:focus-visible{background:var(--accent);opacity:.55}
+body.wide #grip9{display:none}
+@media(max-width:900px){#grip9,.navFind9{display:none}}
+.table9{margin:8px 0;font-size:12px;gap:6px}
+.table9 input{width:170px;max-width:100%;padding:5px 8px}
+.table9 button{font-size:12px;padding:4px 8px}
+.table9 button[disabled]{cursor:default;opacity:.55}
+table[data-tools] th button{padding:0;border:0;background:none;font:inherit;color:inherit;text-align:left}
+th[aria-sort=ascending] button:after{content:" ↑"}
+th[aria-sort=descending] button:after{content:" ↓"}
+.mark9 button{border-color:transparent;background:var(--quiet);font-size:12px}
+#dq,#terms3{min-height:64px}
+#localResult pre{max-height:42vh;overflow:auto}

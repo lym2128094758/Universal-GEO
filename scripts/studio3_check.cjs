@@ -9,7 +9,7 @@ async function main(){
  const p=await browser.newPage({viewport:{width:1500,height:990}});
  const errors=[];
  p.setDefaultTimeout(12000);
- p.on("pageerror",e=>errors.push(e.message));
+ p.on("pageerror",e=>{errors.push(e.message);console.error(e.message.slice(0,120))});
  p.on("response",r=>{if(r.status()>=400)errors.push([r.status(),new URL(r.url()).pathname])});
  await p.route("**/*",r=>new URL(r.request().url()).origin==="http://127.0.0.1:8763"?r.continue():r.abort());
  const click=a=>p.locator('[data-act="'+a+'"]').first().click();
@@ -17,7 +17,28 @@ async function main(){
  const shot=async name=>{await p.screenshot({path:path.join(out,name+".png")});assert(await p.locator("body").evaluate(x=>x.scrollWidth<=x.clientWidth+2))};
  await p.goto("http://127.0.0.1:8763/?demo=1");await p.waitForSelector("#editor");
  await p.selectOption("#project",{label:space});
- await p.waitForFunction(s=>document.querySelector("#project")?.value===s&&document.querySelector("#editor")?.value.includes("图书馆"),space);
+ await p.waitForFunction(s=>document.querySelector("footer")?.innerText.includes(s)&&document.querySelector("#project")?.value===s&&document.querySelector("#editor")?.value.includes("图书馆"),space);
+ if(stage==="9"){
+    const editor=p.locator("#editor"),initial=await editor.inputValue();
+    await editor.evaluate(el=>{el.focus();el.setSelectionRange(2,6)});
+    await click("md9");assert.notEqual(await editor.inputValue(),initial);
+    await click("undoText");assert.equal((await editor.inputValue())===initial,true,"Undo must restore original");
+    await shot("编辑与格式");
+    await p.keyboard.press("Control+k");await p.getByLabel("输入页面名称").fill("文章诊断");await p.keyboard.press("Enter");
+    await p.waitForSelector('main[data-ready="2"]');
+    const grid=p.locator(".table9").first();
+    await grid.locator("input").fill("F_ART_01");
+    assert.equal(await p.locator("table[data-tools] tbody tr:visible").count(),1);
+    await grid.locator("input").fill("");await p.locator("table[data-tools] th button").first().click();
+    const dl=p.waitForEvent("download");await grid.getByText("导出筛选结果").click();
+    assert.equal(JSON.parse(fs.readFileSync(await (await dl).path(),"utf8")).rows.length,20);
+    await click("theme");await p.locator("#grip9").press("ArrowLeft");await shot("特征排序与深色主题");
+    await click("theme");await go(18);await p.waitForSelector(".table9");
+    const next=p.locator(".table9 button").filter({hasText:"下一页"}).first();
+    if(await next.isEnabled()){await next.click();assert.match(await p.locator(".table9 span").first().innerText(),/^2 /)}
+    await shot("历史候选翻页");
+    for(let i=0;i<24;i++){await go(i);assert.equal(await p.locator(".error").count(),0)}
+ }
  if(stage==="3"){
    await go(2);await click("deepOpen");await p.waitForSelector("[data-act=deepQuestion]");
    await p.selectOption("#industry3",{label:"公共服务"});await p.locator("details:has(#terms3) summary").click();await p.fill("#terms3","澄江图书馆，澄江馆");await click("deepRun");
@@ -52,4 +73,4 @@ async function main(){
  console.log(JSON.stringify({ok:true,stage,browser:browser.version(),errors}));
  }finally{await browser.close()}
 }
-main().catch(e=>{console.error(e.message.slice(0,460));process.exitCode=1})
+main().catch(e=>{console.error(e.stack.slice(0,480));process.exitCode=1})

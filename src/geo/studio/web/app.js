@@ -1,3 +1,4 @@
+import {tools9} from "./tools9.js";
 const $ = (s) => document.querySelector(s),
   main = $("main"),
   side = $("aside");
@@ -194,6 +195,7 @@ async function switchSpace(s) {
 }
 act.theme = () => {
   document.documentElement.classList.toggle("dark");
+  localStorage.setItem("geoTheme",document.documentElement.classList.contains("dark")?"dark":"light");
   header();
 };
 act.aside = () => document.body.classList.toggle("wide");
@@ -217,7 +219,7 @@ async function go(n) {
   page = Number(n);
   header();
   $("nav").innerHTML =
-    `<div class="logo"><svg viewBox="0 0 28 28"><path fill="currentColor" d="M14 1 27 8 14 15 1 8zm-10 12 10 5 10-5 3 2-13 7-13-7zm0 7 10 5 10-5 3 2-13 6-13-6z"/></svg>Universal GEO</div>` +
+    `<div class="logo"><svg viewBox="0 0 28 28"><path fill="currentColor" d="M14 1 27 8 14 15 1 8zm-10 12 10 5 10-5 3 2-13 7-13-7zm0 7 10 5 10-5 3 2-13 6-13-6z"/></svg>Universal GEO</div><a href="#pages" class="navFind9" title="跳转页面 Ctrl K">查找页面　Ctrl K</a>` +
     sections
       .map(
         (t, i) =>
@@ -462,6 +464,7 @@ function editor() {
       btn("index", "更新结构"),
     );
   const e = $("#editor");
+  e.value=doc.text;
   e.onpaste = async (ev) => {
     const rich = ev.clipboardData?.getData("text/html");
     if (doc.format !== "html" || !rich || doc.frozen.length) return;
@@ -544,20 +547,27 @@ act.jump = (i) => {
   const b = graph.Block[i],
     e = $("#editor");
   e.focus();
-  const pos = (n) => [...doc.text].slice(0, n).join("").length;
+  const pos = (n) => [...doc.text].slice(0,n).join("").replace(/\r\n?/g,"\n").length;
   e.setSelectionRange(pos(b.source_start), pos(b.source_end));
   e.scrollTop = Math.max(
     0,
-    doc.text.slice(0, pos(b.source_start)).split("\n").length * 30 - 105,
+    e.value.slice(0, pos(b.source_start)).split("\n").length * 30 - 105,
   );
 };
 act.freeze = () => {
   const e = $("#editor");
   if (e.selectionEnd === e.selectionStart) throw Error("请先选择原文片段");
   doc.frozen.push(
-    [e.selectionStart, e.selectionEnd].map(
-      (n) => [...e.value.slice(0, n)].length,
-    ),
+    [e.selectionStart, e.selectionEnd].map(n=>{
+      let source=0, view=0;
+      for(const m of doc.text.matchAll(/\r\n|[\s\S]/gu)){
+        if(view===n)return source;
+        view+=m[0]==="\r\n"?1:m[0].length;
+        source+=m[0]==="\r\n"?2:1;
+      }
+      if(view!==n)throw Error("选区边界无效，请重新选择");
+      return source;
+    }),
   );
   dirty = true;
   reset();
@@ -1898,6 +1908,23 @@ function editorShelf(){
  const tree=graph?graph.Block.map((b,i)=>["TITLE","HEADING"].includes(b.role)?'<button class="tree" data-act="jump" data-k="'+i+'">'+h(b.normalized_text.slice(0,24))+'</button>':"").join(""):"";
  const queries=doc.queries||[doc.query].filter(Boolean);
  wrap.innerHTML='<section class="shelf"><small>文章目录</small>'+project.articles.map((a,i)=>'<button class="tree '+(doc.name===a.name?'current':'')+'" data-act="article" data-k="'+i+'">'+h(a.name)+'</button>').join("")+'<small>章节定位</small>'+(tree||hint("更新结构后定位标题"))+'<small>目标查询</small>'+queries.map((q,i)=>btn("setQ",q,i)).join("")+btn("editQueries","编辑查询集")+'<small>知识库</small>'+btn("newFact","＋ 授权事实")+'<div id="draftHint"></div></section><div class="sheet">'+commands+'</div>';
+ if(doc.format==="markdown"){
+   const format=document.createElement("div");format.className="bar mark9";
+   format.innerHTML=btn("md9","二级标题","head")+btn("md9","加粗","bold")+btn("md9","斜体","italic")+btn("md9","引用","quote")+btn("md9","列表","list");
+   wrap.lastElementChild.append(format);
+   act.md9=k=>{
+     if(doc.frozen.length)throw Error("请先解除冻结后再修改");
+     let a=e.selectionStart,b=e.selectionEnd;
+     const token={bold:"**",italic:"*"}[k];
+     if(token&&a===b)throw Error("请先选择要格式化的文字");
+     if(!token){a=e.value.lastIndexOf("\n",a-1)+1;const end=e.value.indexOf("\n",Math.max(a,b-1));b=end<0?e.value.length:end}
+     const before=e.value.slice(a,b);
+     if(!before.trim())return;
+     const prefix={head:"## ",quote:"> ",list:"- "}[k];
+     const next=token?token+before+token:before.split("\n").map(t=>t.trim()?prefix+t:t).join("\n");
+     e.setRangeText(next,a,b,"select");e.dispatchEvent(new Event("input"));e.focus();
+   };
+ }
  wrap.lastElementChild.append(e);
  const schedule=()=>{
   clearTimeout(draftTimer);
@@ -1968,4 +1995,5 @@ async function start() {
           ?.name || "离线示例",
   );
 }
+tools9({download,go,sections});
 start().catch(error);
