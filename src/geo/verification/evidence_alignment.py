@@ -1,0 +1,202 @@
+"""Conservative independent evidence alignment for experiment and R1 WP13."""
+
+import re
+from collections import Counter
+from datetime import datetime
+from typing import Literal
+from unicodedata import normalize
+
+from geo.verification.independent_shadow import Evidence, audit
+from geo.verification.numeric_normalizer import normalize as normalize_units
+
+Grade = Literal["EXACT", "RULE_EQUIVALENT", "CONFLICT", "UNRESOLVED"]
+_END = re.compile(r"[^。！？；!?;\r\n]+[。！？；!?;]?")
+_PREFIX = re.compile(r"^(?:结论|摘要|答|办理结论|执行结论|要点)[：:]")
+_MARKUP = re.compile(r"^\s*#{1,6}\s+|\s+")
+_VALUE = re.compile(
+    r"[+−-]?\d+(?:\.\d+)?\s*(?:个百分点|%|分钟|小时|天|年|元|摄氏度|℃|克|台|次|人|份)?"
+)
+_GUARDS = re.compile(
+    r"仅|只限|须|必须|如果|否则|除外|但|禁止|不得|不支持|不提供|不包含|已撤销"
+)
+_SIMPLIFICATIONS = (
+    ("不少于", "至少"),
+    ("不低于", "至少"),
+    ("不多于", "至多"),
+    ("不超过", "至多"),
+    ("仅限于", "仅限"),
+    ("只限于", "仅限"),
+    ("只限", "仅限"),
+    ("不允许", "禁止"),
+    ("严禁", "禁止"),
+    ("不含", "不包含"),
+)
+
+
+def propositions(body: str) -> tuple[str, ...]:
+    return tuple(
+        sentence
+        for match in _END.finditer(body)
+        if (sentence := match[0].strip())
+        and not sentence.startswith(("#", "|", ">", chr(96)))
+        and not sentence.endswith(("？", "?"))
+    )
+
+
+def lexical_form(clause: str) -> str:
+    value = _MARKUP.sub("", normalize_units(normalize("NFKC", clause)))
+    value = _PREFIX.sub("", value).rstrip("。！？!?；;")
+    # Apply in one pass so a replacement cannot trigger a second alias rewrite.
+    aliases = dict(_SIMPLIFICATIONS)
+    return re.sub("|".join(aliases), lambda match: aliases[match[0]], value)
+
+
+def _looks_numeric_conflict(left: str, right: str) -> bool:
+    if not (_VALUE.search(left) and _VALUE.search(right)):
+        return False
+    return left != right and _VALUE.sub("□", left) == _VALUE.sub("□", right)
+
+
+def classify(reference: str, candidate: str) -> Grade:
+    # Match a complete assertion. Raw substrings can match inside a denial.
+    normalized = lexical_form(reference)
+    for item in propositions(candidate):
+        if item == reference.strip():
+            return "EXACT"
+        if normalized and lexical_form(item) == normalized:
+            return "RULE_EQUIVALENT"
+    if any(
+        _looks_numeric_conflict(normalized, lexical_form(item))
+        for item in propositions(candidate)
+    ):
+        return "CONFLICT"
+    return "UNRESOLVED"
+
+
+def compare_evidence(
+    source: str,
+    candidate: str,
+    *,
+    evidence: tuple[Evidence, ...] = (),
+    as_of: datetime | None = None,
+    frozen_intact: bool | None = None,
+    formal_conflict: bool = False,
+) -> dict:
+    """Run original WP13 logic, plus bounded wording equivalence with explicit evidence grade."""
+    raw = audit(
+        source.encode(),
+        candidate.encode(),
+        facts=evidence,
+        as_of=as_of,
+        frozen_intact=frozen_intact,
+        conflict=formal_conflict,
+    )
+
+    # The prose extractor ignores Markdown rows and quoted text. Protect those
+    # bytes independently, including code, images and their source links.
+    def protected_lines(body):
+        return [
+            line
+            for line in body.splitlines()
+            if line.lstrip().startswith(("|", ">", "`", "!["))
+            or "](" in line
+            or "http://" in line
+            or "https://" in line
+        ]
+
+    protected_changed = protected_lines(source) != protected_lines(candidate)
+    initial = propositions(source)
+    terminal = propositions(candidate)
+    evidence_texts = [
+        item.data.decode()
+        for item in evidence
+        if item.approved
+        and as_of is not None
+        and item.valid_from <= as_of
+        and (item.valid_until is None or as_of < item.valid_until)
+    ]
+    accepted = set(map(lexical_form, initial))
+    for text in evidence_texts:
+        accepted.update(map(lexical_form, propositions(text)))
+    current = Counter(map(lexical_form, terminal))
+    original_counts = Counter(map(lexical_form, initial))
+    missing_repetitions = original_counts - current
+    missing = [item for item in initial if lexical_form(item) not in current]
+    additions = [item for item in terminal if lexical_form(item) not in accepted]
+    contradiction = any(
+        _looks_numeric_conflict(lexical_form(a), lexical_form(b))
+        for a in missing
+        for b in additions
+    )
+    # A changed numeric expression is blocked when even its value/unit is unsupported.
+    supplied_numbers = set(
+        _VALUE.findall(lexical_form(source + "\n" + "\n".join(evidence_texts)))
+    )
+    unsupported_numbers = sorted(
+        {
+            qty
+            for clause in additions
+            for qty in _VALUE.findall(lexical_form(clause))
+            if qty not in supplied_numbers
+        }
+    )
+    lexical_pass = (
+        bool(initial)
+        and not missing_repetitions
+        and not additions
+        and all(
+            finding["code"]
+            in {
+                "UNSUPPORTED_CLAIM",
+                "ORIGINAL_CLAIM_OMITTED",
+                "STRUCTURE_CHANGE_REQUIRES_REVIEW",
+            }
+            for finding in raw["findings"]
+        )
+    )
+    source_guards = Counter(
+        guard for item in initial for guard in _GUARDS.findall(lexical_form(item))
+    )
+    output_guards = Counter(
+        guard for item in terminal for guard in _GUARDS.findall(lexical_form(item))
+    )
+    old_markup = {line.strip() for line in source.splitlines() if line.startswith("#")}
+    added_headings = [
+        _MARKUP.sub("", line).strip()
+        for line in candidate.splitlines()
+        if line.startswith("#") and line.strip() not in old_markup
+    ]
+    unbound_headings = [
+        line
+        for line in added_headings
+        if not line or lexical_form(line) not in lexical_form(source)
+    ]
+    if (
+        protected_changed
+        or raw["status"] == "BLOCKED"
+        or contradiction
+        or unsupported_numbers
+    ):
+        status = "BLOCKED"
+    elif (
+        source == candidate
+        or lexical_pass
+        and not (source_guards - output_guards or unbound_headings)
+    ):
+        status = "PASS"
+    else:
+        status = "REVIEW_REQUIRED"
+    return {
+        **raw,
+        "status": status,
+        "original_shadow_status": raw["status"],
+        "evidence_grade": "INDEPENDENT_CONSERVATIVE_RULES",
+        "missing_source_claims": missing,
+        "missing_occurrences": dict(missing_repetitions),
+        "unsupported_candidate_claims": additions,
+        "unsupported_quantities": unsupported_numbers,
+        "explicit_numeric_conflict": contradiction,
+        "unbound_heading_review": unbound_headings,
+        "protected_markup_changed": protected_changed,
+        "qualifiers_unresolved": sorted((source_guards - output_guards).elements()),
+    }

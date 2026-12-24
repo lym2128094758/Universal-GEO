@@ -64,7 +64,13 @@ class DecisionRequest(BaseModel):
         | None
     ) = None
     optimization_mode: (
-        Literal["SOURCE_PRESERVING", "SOURCE_SEMANTIC", "KNOWLEDGE_ENHANCED"] | None
+        Literal[
+            "SOURCE_PRESERVING",
+            "SOURCE_SEMANTIC",
+            "KNOWLEDGE_ENHANCED",
+            "SOURCE_OPEN_R1",
+        ]
+        | None
     ) = None
     semantic_query: Annotated[str, Field(min_length=2, max_length=256)] | None = None
     semantic_legacy_replay: bool = False
@@ -82,11 +88,17 @@ class DecisionRequest(BaseModel):
             raise ValueError("Legacy replay requires the isolated semantic profile.")
         if self.optimization_mode is not None and self.mode != "OFFLINE_SIMULATION":
             raise ValueError("Explicit optimization profiles are isolation-only.")
-        if (
-            self.semantic_query is not None
-            and self.optimization_mode != "SOURCE_SEMANTIC"
-        ):
+        if self.semantic_query is not None and self.optimization_mode not in {
+            "SOURCE_SEMANTIC",
+            "SOURCE_OPEN_R1",
+        }:
             raise ValueError("Semantic query belongs to the isolated semantic profile.")
+        if self.optimization_mode == "SOURCE_OPEN_R1" and (
+            not self.semantic_query
+            or not self.query_id
+            or self.simulation_context is not None
+        ):
+            raise ValueError("R1 requires a retained query and real observations.")
         experiment_fields = (self.experiment_id, self.experiment_version)
         if self.mode == "CONTROLLED_EXPERIMENT" and not all(experiment_fields):
             raise ValueError(

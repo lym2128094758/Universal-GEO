@@ -145,6 +145,7 @@ def diagnose(
     payload: DiagnosisRequest,
     *,
     decided_at: datetime,
+    query_terms: tuple[str, ...] = (),
 ) -> dict:
     started = perf_counter()
     version = source_version(db, article_id, payload)
@@ -203,6 +204,7 @@ def diagnose(
         facts_available=bool(facts),
         entities=_entities(db, payload.project_id, decided_at),
         body_chunks=spans,
+        query_terms=query_terms,
     )
     feature_values = extract_features(context)
     for identifier, entry in feature_values.items():

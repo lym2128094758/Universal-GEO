@@ -26,6 +26,7 @@ from geo.decision.models import BudgetLimits, DecisionRequest
 from geo.decision.plan_models import ReviewRequest
 from geo.decision.scheme_zero import plan
 from geo.document_processing.ir import parse_document
+from geo.generation import open_slots
 from geo.generation.generation_models import GenerateRequest
 from geo.infrastructure.db.repos import decision_repo, plan_repo
 from geo.infrastructure.db.repos.article_repo import (
@@ -64,6 +65,8 @@ class Policy:
     max_rounds: int = 3
     max_changed: int = 600
     max_added: int = 400
+    allow_open_r1: bool = False
+    initial_freezes: tuple[LockInput, ...] = ()
 
     def __post_init__(self):
         if not 1 <= self.max_rounds <= 12 or min(self.max_added, self.max_changed) < 0:
@@ -148,9 +151,20 @@ PASSING = {
 }
 
 
-def _spent(receipt):
+def _spent(receipt, *, is_open=False):
     patches = receipt["patches"]
-    if len(patches) != 1 or patches[0]["operation_id"] not in OPERATIONS:
+    valid = (
+        receipt.get("execution_class") == "ISOLATED_EXTERNAL"
+        and 1 <= len(patches) <= 3
+        and all(
+            patch["executor_id"] == open_slots.PROFILE
+            and patch["operation_id"] in open_slots.BY_OPERATION
+            for patch in patches
+        )
+        if is_open
+        else len(patches) == 1 and patches[0]["operation_id"] in OPERATIONS
+    )
+    if not valid:
         raise denied("CONTINUATION_OPERATION_UNAVAILABLE")
     if (
         receipt["is_mock"]
@@ -158,7 +172,9 @@ def _spent(receipt):
         or receipt["status"] != "SUCCEEDED"
     ):
         raise denied("CONTINUATION_RECEIPT_UNAVAILABLE")
-    return patches[0]["amount"]["changed"], patches[0]["amount"]["added"]
+    return sum(p["amount"]["changed"] for p in patches), sum(
+        p["amount"]["added"] for p in patches
+    )
 
 
 def _freeze_inputs(raw, version, hashes):
@@ -225,7 +241,7 @@ def checkpoint(
     retained = _retained(db, store, org)
     head = org
     changed = added = 0
-    freezes = set()
+    freezes = {item.original_sha256 for item in policy.initial_freezes}
     trace = []
     with _activate(db, org.version_id, versions):
         for ident in chain[1:]:
@@ -266,7 +282,9 @@ def checkpoint(
                 or review["actor_id"] not in policy.reviewers
             ):
                 raise denied("CONTINUATION_APPROVAL_CHANGED")
-            delta, extra = _spent(receipt)
+            delta, extra = _spent(
+                receipt, is_open=archive.get("operation_profile") == open_slots.PROFILE
+            )
             changed += delta
             added += extra
             here = _retained(db, store, node)
@@ -331,9 +349,11 @@ def _budget(source):
     )
 
 
-def prepare(db, store, policy, version, profile, *, query_id=None):
+def prepare(db, store, policy, version, profile, *, query_id=None, query=None):
     """Persist WP08 and WP10, then create a separate pending WP11 plan."""
-    if profile not in PROFILES:
+    if profile not in PROFILES and not (
+        policy.allow_open_r1 and profile == open_slots.MODE
+    ):
         raise forbidden()
     with checkpoint(db, store, policy, version) as source:
         if source.round_index >= policy.max_rounds:
@@ -347,8 +367,30 @@ def prepare(db, store, policy, version, profile, *, query_id=None):
                 parser_version="wp08-ir-3", freezes=source.freezes
             ),
         )
+        scoped_terms = ()
+        if profile == open_slots.MODE:
+            if not db.scalar(
+                text(
+                    "SELECT geo_core.matches_pilot002_query(:project,:query,:supplied,:at)"
+                ),
+                {
+                    "project": policy.project,
+                    "query": query_id,
+                    "supplied": query,
+                    "at": at,
+                },
+            ):
+                raise forbidden()
+            from geo.application.hybrid_retrieval import tokenize
+
+            scoped_terms = tuple(dict.fromkeys(tokenize(query)))
         diagnosis = diagnose(
-            db, store, source.version.source_article_id, payload, decided_at=at
+            db,
+            store,
+            source.version.source_article_id,
+            payload,
+            decided_at=at,
+            query_terms=scoped_terms,
         )
         write_snapshot(
             db, policy.tenant, source.version.source_article_id, payload, diagnosis
@@ -360,7 +402,12 @@ def prepare(db, store, policy, version, profile, *, query_id=None):
             query_id=query_id,
             query_intent="definition" if not query_id else None,
             optimization_mode=profile,
-            budget=_budget(source),
+            semantic_query=query if profile == open_slots.MODE else None,
+            budget=(
+                _budget(source).model_copy(update={"steps": 3})
+                if profile == open_slots.MODE
+                else _budget(source)
+            ),
         )
         run, trace = uuid4(), uuid4()
         decision_repo.enqueue(
@@ -400,7 +447,9 @@ def _pending(db, store, policy, run, request):
     if report["mode"] != "OFFLINE_SIMULATION":
         raise forbidden()
     ticket = decision_repo.get_ticket(db, policy.tenant, run)
-    if ticket["request_jsonb"].get("optimization_mode") not in PROFILES:
+    profile = ticket["request_jsonb"].get("optimization_mode")
+    open_mode = policy.allow_open_r1 and profile == open_slots.MODE
+    if profile not in PROFILES and not open_mode:
         raise forbidden()
     with checkpoint(db, store, policy, UUID(report["article_version_id"])) as source:
         current = plan_repo.latest(db, run)
@@ -413,12 +462,20 @@ def _pending(db, store, policy, run, request):
         ):
             raise denied("CONTINUATION_PLAN_CHANGED")
         slots = current["archive"]["slots"]
-        if len(slots) != 1 or slots[0]["operation_id"] not in OPERATIONS:
+        if not slots or (
+            open_mode
+            and any(
+                slot["operation_id"] not in open_slots.BY_OPERATION for slot in slots
+            )
+            or not open_mode
+            and (len(slots) != 1 or slots[0]["operation_id"] not in OPERATIONS)
+        ):
             raise denied("CONTINUATION_OPERATION_UNAVAILABLE")
-        cap = slots[0]["budget"]
         if (
-            cap["max_changed_chars"] > source.remaining_changed
-            or cap["max_added_chars"] > source.remaining_added
+            sum(slot["budget"]["max_changed_chars"] for slot in slots)
+            > source.remaining_changed
+            or sum(slot["budget"]["max_added_chars"] for slot in slots)
+            > source.remaining_added
         ):
             raise denied("CONTINUATION_BUDGET_EXCEEDED")
         yield report, source
@@ -435,19 +492,46 @@ def approve(db, store, policy, run, request: ReviewRequest, *, actor: str):
         return plan_review.review(db, bound, now, actor, request)
 
 
-def execute(db, store, policy, run, request: GenerateRequest, *, key: str):
-    if request.external_material_id is not None:
+def execute(
+    db,
+    store,
+    policy,
+    run,
+    request: GenerateRequest,
+    *,
+    key: str,
+    external=None,
+    pilot=None,
+):
+    if request.external_material_id is not None and (
+        not policy.allow_open_r1 or external is None
+    ):
         raise forbidden()
     with _pending(db, store, policy, run, request) as (report, source):
         archive, review = approved_source(db, store, policy.tenant, report, request)
         if review["actor_id"] not in policy.reviewers:
             raise forbidden()
         receipt = generate(
-            db, store, policy.tenant, report, request, key, policy.operator
+            db,
+            store,
+            policy.tenant,
+            report,
+            request,
+            key,
+            policy.operator,
+            external=external,
+            pilot=pilot,
         )
         if receipt["status"] != "SUCCEEDED":
+            if archive.get("operation_profile") == open_slots.PROFILE:
+                return {
+                    "round_index": source.round_index + 1,
+                    "receipt": receipt,
+                    "proof": receipt["status"],
+                    "can_continue": False,
+                }
             raise denied("CONTINUATION_EXECUTION_FAILED")
-        _spent(receipt)
+        _spent(receipt, is_open=archive.get("operation_profile") == open_slots.PROFILE)
         candidate = UUID(receipt["candidate_version_id"])
         wp13 = verify_candidate.verify(
             db,

@@ -15,6 +15,7 @@ from sqlalchemy.engine import Connection
 
 from geo.application.article_diagnosis import decision_now, facts_at
 from geo.application.content_errors import ContentError, forbidden
+from geo.decision import open_research
 from geo.decision.context_supply import conservative_soft_gate, observe, overlap_signal
 from geo.decision.gating import Disposition, finish, preflight
 from geo.decision.models import DecisionRequest
@@ -38,7 +39,7 @@ from geo.document_processing.audience_layout import STRATEGY as AUDIENCE_STRATEG
 from geo.document_processing.audience_layout import structure_audience
 from geo.document_processing.ir import parse_document
 from geo.features.manifest import manifest
-from geo.generation import exec001_source
+from geo.generation import exec001_source, open_slots
 from geo.generation.patch_engine import measure
 from geo.generation.semantic_templates import (
     LEGACY_POLICY,
@@ -682,6 +683,18 @@ def plan(
         if query is None:
             raise forbidden()
         query_cluster, query_intent = query
+        if request.optimization_mode == open_slots.MODE and not db.scalar(
+            text(
+                "SELECT geo_core.matches_pilot002_query(:project,:query,:supplied,:at)"
+            ),
+            {
+                "project": request.project_id,
+                "query": request.query_id,
+                "supplied": request.semantic_query,
+                "at": at,
+            },
+        ):
+            raise forbidden()
         query_source = "TENANT_PIT_QUERY_CLUSTER"
     stages = [{"step": 1, "status": "COMPLETE"}]
     corrupt = False
@@ -739,6 +752,19 @@ def plan(
     observed = observe(original, features, blocks, facts)
     profile = observed | _profile(request, original, blocks, disputed)
     context_sources = {key: "WP08_OR_AUTHORIZED_FACT_OBSERVATION" for key in observed}
+    open_profile = request.optimization_mode == open_slots.MODE
+    if open_profile:
+        if not open_research.isolated(db, request.project_id):
+            raise forbidden()
+        real_context = open_research.observations(
+            original, blocks, facts, request.semantic_query
+        )
+        if profile.get("protected_genre") is True:
+            real_context["protected_genre"] = True
+        profile.update(real_context)
+        context_sources.update(
+            dict.fromkeys(real_context, "R1_RETAINED_SOURCE_AND_ISOLATION_ATTESTATION")
+        )
     exec001 = request.optimization_mode == "KNOWLEDGE_ENHANCED"
     if (
         exec001
@@ -877,6 +903,42 @@ def plan(
                 for block in blocks
                 if block["type"] == "PARAGRAPH"
             ]
+    open_blocks = blocks
+    if (
+        open_profile
+        and not corrupt
+        and diagnosis["document_structure"]["input_format"] == "markdown"
+    ):
+        from geo.decision.plan_builder import block_map
+
+        ir = parse_document(
+            original_bytes,
+            "markdown",
+            version_id=request.article_version_id,
+            tenant_id=tenant,
+            source_uri=raw_record(db, request.article_version_id).raw_object_uri,
+            parser_version=diagnosis["document_structure"]["parser_version"],
+        )
+        # R1 and WP11 use the same ancestor and adjacency protection.
+        if diagnosis["document_structure"]["input_format"] == "markdown":
+            mapped = block_map(ir, blocks)
+            by_key = {row["block_id"]: row for row in mapped}
+            protected_parents = set()
+            for row in mapped:
+                if row["access"] != "FROZEN":
+                    continue
+                parent = row["parent_block_id"]
+                while parent:
+                    protected_parents.add(parent)
+                    parent = by_key[parent]["parent_block_id"]
+            open_blocks = [
+                row
+                | {
+                    "frozen": by_key[row["block_id"]]["access"] == "FROZEN",
+                    "r1_parent_of_freeze": row["block_id"] in protected_parents,
+                }
+                for row in blocks
+            ]
     layout_targets = {}
     if source_profile and not corrupt:
         ir_snapshot = diagnosis["document_structure"]
@@ -990,6 +1052,18 @@ def plan(
                 tombstones,
                 semantic_policy,
             )
+        if open_profile and opt is not None:
+            opt = open_research.operation_option(
+                result,
+                opt,
+                open_blocks,
+                original_bytes,
+                facts,
+                not corrupt
+                and diagnosis["document_structure"]["input_format"] == "markdown"
+                and diagnosis["document_structure"]["parser_version"] == "wp08-ir-3",
+                request.semantic_query,
+            )
         if exec001 and opt is not None:
             strategy = result["strategy_id"]
             edit, citations = exec_options.get(strategy, (None, []))
@@ -1080,7 +1154,7 @@ def plan(
     )
     signals["ctx.same_target_block"] = overlap_signal(reports)
     constraint, unknown = _relations(graph, signals, tuple(options))
-    if semantic_profile or exec001:
+    if semantic_profile or exec001 or open_profile:
         by_target = defaultdict(list)
         for item in reports:
             if item["planning_eligible"]:
@@ -1105,6 +1179,7 @@ def plan(
     task_facts_missing = (
         not source_profile
         and not semantic_profile
+        and not open_profile
         and bool(missing)
         and not any(option.eligible for option in options)
     )
@@ -1251,6 +1326,16 @@ def plan(
             else {}
         ),
         **({"operation_profile": AUDIENCE_POLICY} if source_profile else {}),
+        **(
+            {
+                "operation_profile": open_slots.PROFILE,
+                "semantic_query_sha256": sha256(
+                    request.semantic_query.encode()
+                ).hexdigest(),
+            }
+            if open_profile
+            else {}
+        ),
         **(
             {
                 "operation_profile": semantic_policy,

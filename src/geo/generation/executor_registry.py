@@ -3,7 +3,7 @@
 from dataclasses import dataclass
 
 from geo.document_processing.audience_layout import OPERATION, OPERATION_VERSION, POLICY
-from geo.generation import exec001_source
+from geo.generation import exec001_source, open_slots
 from geo.generation.patch_engine import fail
 from geo.generation.semantic_templates import (
     BY_OPERATION,
@@ -185,6 +185,31 @@ def resolve(slot: dict) -> ExecutorSpec:
         )
     code = slot["operation_id"]
     profile = slot.get("parameter_values", {}).get("profile")
+    if profile == open_slots.PROFILE:
+        recipe = open_slots.RECIPES.get(slot["strategy_id"])
+        if (
+            recipe is None
+            or recipe.operation != code
+            or slot["operation_version"] != open_slots.VERSION
+            or slot["kind"] != recipe.kind
+            or len(slot["allowed_fact_ids"]) != (1 if recipe.fact_type else 0)
+        ):
+            raise fail(
+                "ERR_GENERATION_OPERATION_UNAVAILABLE", "Invalid open semantic recipe."
+            )
+        return ExecutorSpec(
+            code,
+            open_slots.VERSION,
+            open_slots.PROFILE,
+            open_slots.VERSION,
+            "OPEN_SEMANTIC_CONTROLLED",
+            (recipe.action,),
+            recipe.types,
+            ("versioned_document",) + ((recipe.fact_type,) if recipe.fact_type else ()),
+            (recipe.fact_type,) if recipe.fact_type else (),
+            True,
+            True,
+        )
     if profile == exec001_source.PROFILE:
         admitted = (
             slot["strategy_id"] == exec001_source.SUMMARY

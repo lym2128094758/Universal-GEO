@@ -75,7 +75,9 @@ def external_receipt_authorized(db, tenant, receipt):
             project=UUID(receipt["project_id"]),
             provider=attempt["provider"],
             fingerprint=attempt["request_sha256"],
-            materials=[UUID(material)],
+            materials=[
+                UUID(value) for value in attempt.get("material_ids", [material])
+            ],
         )
         for attempt in attempts
     )

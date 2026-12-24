@@ -48,6 +48,11 @@ def create_decision(
             not in getattr(request.app.state, "wp12_semantic_mock_projects", ())
         ):
             raise forbidden()
+        if payload.optimization_mode == "SOURCE_OPEN_R1" and (
+            tenant_id,
+            payload.project_id,
+        ) not in getattr(request.app.state, "wp12_open_r1_projects", ()):
+            raise forbidden()
         if payload.semantic_legacy_replay and not getattr(
             request.app.state, "wp12_semantic_legacy_replay", False
         ):

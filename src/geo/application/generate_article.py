@@ -9,6 +9,7 @@ from sqlalchemy.exc import SQLAlchemyError
 
 from geo.application.content_errors import ContentError, forbidden
 from geo.application.plan_review import current_source, load_archive
+from geo.generation import open_slots
 from geo.generation.executor import execute
 from geo.generation.labeling import metadata
 from geo.generation.patch_engine import PatchBook, fail, parse_source
@@ -16,7 +17,7 @@ from geo.generation.programs import brand_binding
 from geo.generation.prompts import PilotBrief
 from geo.infrastructure.db.repos import generation_repo, plan_repo
 from geo.infrastructure.db.repos.retention_repo import raw_record, read_verified
-from geo.infrastructure.db.repos.workflow_source import workflow_version
+from geo.infrastructure.db.repos.workflow_source import workflow_root, workflow_version
 from geo.infrastructure.llm.authorization import external_receipt_authorized
 from geo.infrastructure.storage.object_store import ObjectKey, StorageError
 
@@ -186,7 +187,11 @@ def generate(
                     "tenant": tenant,
                     "project": request.project_id,
                     "material": request.external_material_id,
-                    "version": article.version_id,
+                    "version": (
+                        workflow_root(db, article.version_id) or article.version_id
+                        if archive.get("operation_profile") == open_slots.PROFILE
+                        else article.version_id
+                    ),
                 },
             ):
                 raise forbidden()

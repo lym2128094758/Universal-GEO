@@ -16,7 +16,7 @@ from geo.document_processing.audience_layout import (
     POLICY,
     structure_audience,
 )
-from geo.generation import exec001_source
+from geo.generation import exec001_source, open_slots
 from geo.generation.executor_registry import resolve
 from geo.generation.external_dispatch import external_binding
 from geo.generation.fact_guard import verify_change
@@ -29,7 +29,12 @@ from geo.generation.generation_models import (
 )
 from geo.generation.patch_engine import PatchBook, check_budget, fail, sha
 from geo.generation.programs import append_evidence, expand_brand, technical_ticket
-from geo.generation.prompts import PROMPT_VERSION, PilotBrief, make_request
+from geo.generation.prompts import (
+    PROMPT_VERSION,
+    PilotBrief,
+    make_open_request,
+    make_request,
+)
 from geo.generation.quality import diagnose
 from geo.generation.semantic_templates import POLICY as SEMANTIC_POLICY
 from geo.generation.semantic_templates import PROFILES as SEMANTIC_PROFILES
@@ -120,11 +125,21 @@ def execute(
     models, calls, checks = [], [], []
     approved_requests = []
     policy = archive.get("operation_profile")
+    is_open = policy == open_slots.PROFILE
+    if (
+        is_open
+        and archive["disposition"] == "BOUNDED_SLOTS"
+        and (external is None or pilot is None or gateway_engine is None)
+    ):
+        raise fail(
+            "ERR_GENERATION_PROVIDER_FORBIDDEN", "R1 needs authorized WP07 dispatch."
+        )
     if external is not None and (
-        policy != SEMANTIC_POLICY
+        policy not in {SEMANTIC_POLICY, open_slots.PROFILE}
         or external_material_id is None
         or archive["disposition"] != "BOUNDED_SLOTS"
-        or len(archive["slots"]) != 1
+        or not is_open
+        and len(archive["slots"]) != 1
     ):
         raise fail(
             "ERR_GENERATION_PROVIDER_FORBIDDEN",
@@ -300,13 +315,27 @@ def execute(
                 "ERR_GENERATION_OPERATION_UNAVAILABLE",
                 "Semantic preview requires WP07 dispatch.",
             )
-        request = make_request(archive, slot, local, evidence, pilot=pilot)
+        request = (
+            make_open_request(
+                archive,
+                slot,
+                local,
+                evidence,
+                book.raw.decode(),
+                external_material_id,
+                pilot,
+            )
+            if is_open
+            else make_request(archive, slot, local, evidence, pilot=pilot)
+        )
         if external is not None:
             binding = external_binding(external, request)
             request = request.model_copy(
                 update={
                     "model": binding.model.name,
-                    "material_ids": (external_material_id,),
+                    "material_ids": request.material_ids
+                    if is_open
+                    else (external_material_id,),
                 }
             )
             gateway, model_config = external, binding.model
@@ -410,6 +439,11 @@ def execute(
                     "provider": response.provider,
                     "returned_model": response.model,
                     "provider_request_id": response.provider_request_id,
+                    **(
+                        {"material_ids": [str(value) for value in request.material_ids]}
+                        if is_open
+                        else {}
+                    ),
                     "latency_ms": response.latency_ms,
                     "finish_reason": response.finish_reason,
                 }
@@ -472,14 +506,26 @@ def execute(
             source_marker, new_marker = (
                 re.match(structural, item) for item in (before, edit.new_text)
             )
-            if (source_marker[0] if source_marker else None) != (
+            if not is_open and (source_marker[0] if source_marker else None) != (
                 new_marker[0] if new_marker else None
             ):
                 raise fail(
                     "ERR_GENERATION_ACTION_FORBIDDEN",
                     "An edit cannot change document block syntax.",
                 )
-            if semantic:
+            if is_open:
+                recipe = open_slots.RECIPES[slot["strategy_id"]]
+                if (
+                    set(cited) != set(evidence)
+                    or not proposal.self_check_frozen_intact
+                    or not open_slots.structural_ok(recipe, before, edit.new_text)
+                ):
+                    raise fail(
+                        "ERR_GENERATION_OPEN_SLOT_CONTRACT",
+                        "R1 proposal violates the authorized slot.",
+                    )
+                checks.append({"status": "PENDING_INDEPENDENT_WP13", "block_id": key})
+            elif semantic:
                 spans = evidence_spans(
                     slot["strategy_id"], before, edit.new_text, policy
                 )

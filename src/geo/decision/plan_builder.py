@@ -15,6 +15,7 @@ from sqlalchemy.engine import Connection
 from geo.application.article_diagnosis import facts_at
 from geo.application.content_errors import ContentError
 from geo.decision.models import DecisionRequest
+from geo.decision.open_research import isolated as isolated_open
 from geo.decision.plan_models import BoundSlot, WirePlan, digest, validate_wire
 from geo.decision.scheme_zero import _fact_context, _verified_document, authorize_replay
 from geo.decision.solver_cpsat import stable_order
@@ -27,7 +28,7 @@ from geo.document_processing.audience_layout import POLICY as AUDIENCE_POLICY
 from geo.document_processing.audience_layout import STRATEGY as AUDIENCE_STRATEGY
 from geo.document_processing.audience_layout import structure_audience
 from geo.document_processing.ir import DocumentIR, parse_document
-from geo.generation import exec001_source
+from geo.generation import exec001_source, open_slots
 from geo.generation.patch_engine import measure
 from geo.generation.semantic_templates import PROFILES as SEMANTIC_PROFILES
 from geo.generation.semantic_templates import TEMPLATES as SEMANTIC_TEMPLATES
@@ -442,6 +443,58 @@ def bind_source(
         for block in ir.blocks
     }
     mapped = block_map(ir, refs)
+    if report.get("operation_profile") == open_slots.PROFILE:
+        if (
+            not isolated_open(db, project)
+            or report["mode"] != "OFFLINE_SIMULATION"
+            or ir.input_format != "markdown"
+            or ir.parser_version != "wp08-ir-3"
+        ):
+            raise blocked(
+                "ERR_PLAN_SLOT_FORBIDDEN",
+                "R1 requires current isolated Markdown scope.",
+            )
+        by_id = {row["block_id"]: row for row in mapped}
+        protected_parents = set()
+        for item in mapped:
+            if item["access"] != "FROZEN":
+                continue
+            parent = item["parent_block_id"]
+            while parent:
+                protected_parents.add(parent)
+                parent = by_id[parent]["parent_block_id"]
+        for item in report["candidate_strategy_pool"]:
+            if item["strategy_id"] not in report["selected_strategies"]:
+                continue
+            recipe = open_slots.RECIPES[item["strategy_id"]]
+            targets = item["target_block_ids"]
+            row = by_id.get(targets[0]) if len(targets) == 1 else None
+            if (
+                row is None
+                or row["access"] == "FROZEN"
+                or row["byte_end"] is None
+                or row["block_type"] not in recipe.types
+                or row["byte_start"] is None
+                or recipe.action == "replace"
+                and row["block_id"] in protected_parents
+            ):
+                raise blocked(
+                    "ERR_PLAN_SLOT_FORBIDDEN", "R1 target crosses a protected range."
+                )
+            row["access"] = "EDITABLE"
+            row["read_only_context"] = False
+            if recipe.action == "insert_after":
+                edge = row["byte_end"]
+                row["insertion_after"] = not any(
+                    item["access"] == "FROZEN"
+                    and item["byte_start"] is not None
+                    and item["byte_start"] <= edge <= item["byte_end"]
+                    for item in mapped
+                )
+                if not row["insertion_after"]:
+                    raise blocked(
+                        "ERR_PLAN_SLOT_FORBIDDEN", "R1 insertion boundary is frozen."
+                    )
     exec_proofs = {}
     if (
         report.get("operation_profile") == exec001_source.PROFILE
@@ -749,6 +802,48 @@ def _slot(
                 "cost_cny_1e4": option["cost"],
             },
         }
+    if source.report.get("operation_profile") == open_slots.PROFILE:
+        recipe = open_slots.RECIPES[strategy]
+        return {
+            "step_order": order,
+            "strategy_id": strategy,
+            "strategy_version": candidate["strategy_version"],
+            "operation_id": recipe.operation,
+            "operation_version": open_slots.VERSION,
+            "operation_state": "DEFINITION_ONLY",
+            "kind": recipe.kind,
+            "target_block_ids": candidate["target_block_ids"],
+            "allowed_fact_ids": candidate["authorized_fact_ids"],
+            "protected_entities": [
+                token
+                for key in candidate["target_block_ids"]
+                for token in source.protected_tokens[key]
+            ],
+            "forbidden_changes": [
+                "FROZEN_BYTES",
+                "OUTSIDE_TARGET",
+                "UNAUTHORIZED_FACTS",
+                "CHANGED_QUALIFIERS",
+            ],
+            "parameter_values": {"profile": open_slots.PROFILE},
+            "preconditions": [
+                "isolated_project",
+                "current_review",
+                "exact_source_version",
+            ],
+            "verification_requirements": [
+                "WP13_INDEPENDENT_SOURCE_AND_EVIDENCE",
+                "CHECK_FROZEN_BYTES",
+            ],
+            "expected_output_type": "BLOCK_PATCH_PROPOSAL",
+            "blocked_reasons": [],
+            "budget": {
+                "edit_basis_points": option["edit"],
+                "max_changed_chars": candidate["r1_changed_cap"],
+                "max_added_chars": option["added"],
+                "cost_cny_1e4": option["cost"],
+            },
+        }
     operation_id, kind, _ = RECIPES[strategy]
     operation = source.operations[operation_id]
     acceptable = {"TITLE", "HEADING"} if kind == "heading_replace" else {"PARAGRAPH"}
@@ -860,6 +955,8 @@ def build(source: PlanSource, plan_id: UUID, at: datetime) -> dict:
                 and report.get("operation_profile") == AUDIENCE_POLICY
                 or strategy in SEMANTIC_TEMPLATES
                 and report.get("operation_profile") in SEMANTIC_PROFILES
+                or strategy in open_slots.RECIPES
+                and report.get("operation_profile") == open_slots.PROFILE
             ):
                 unbound.append(
                     {"strategy_id": strategy, "reason": "NO_APPROVED_SELECTION_RULE"}
@@ -888,7 +985,12 @@ def build(source: PlanSource, plan_id: UUID, at: datetime) -> dict:
                 "parser_version": report.get("exec001_parser_version", "wp08-ir-3"),
             }
             if report.get("operation_profile")
-            in {AUDIENCE_POLICY, exec001_source.PROFILE, *SEMANTIC_PROFILES}
+            in {
+                AUDIENCE_POLICY,
+                exec001_source.PROFILE,
+                open_slots.PROFILE,
+                *SEMANTIC_PROFILES,
+            }
             else {}
         ),
         "plan": {
@@ -1004,6 +1106,8 @@ def _instruction(strategy: str, archive: dict) -> str:
         from geo.generation.semantic_templates import instruction
 
         return instruction(strategy, archive["operation_profile"])
+    if archive.get("operation_profile") == open_slots.PROFILE:
+        return open_slots.RECIPES[strategy].instruction
     return RECIPES[strategy][2]
 
 
@@ -1094,7 +1198,8 @@ def _validate_references(archive: dict, source: PlanSource, wire: WirePlan) -> N
             )
         )
         or (
-            archive.get("operation_profile") in {AUDIENCE_POLICY, *SEMANTIC_PROFILES}
+            archive.get("operation_profile")
+            in {AUDIENCE_POLICY, open_slots.PROFILE, *SEMANTIC_PROFILES}
             and archive.get("parser_version") != "wp08-ir-3"
         )
         or archive["blocks"] != source.blocks
@@ -1154,6 +1259,8 @@ def _validate_authority(archive: dict, source: PlanSource, wire: WirePlan) -> No
             and archive.get("operation_profile") == AUDIENCE_POLICY
             or strategy in SEMANTIC_TEMPLATES
             and archive.get("operation_profile") in SEMANTIC_PROFILES
+            or strategy in open_slots.RECIPES
+            and archive.get("operation_profile") == open_slots.PROFILE
         ):
             raise blocked(
                 "ERR_PLAN_SLOT_FORBIDDEN", "Unknown operation selection rule."

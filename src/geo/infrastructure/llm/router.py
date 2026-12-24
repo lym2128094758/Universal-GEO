@@ -23,6 +23,7 @@ from geo.infrastructure.llm.adapter import (
     StreamEvent,
     Task,
 )
+from geo.infrastructure.llm.attempt_journal import AttemptJournal
 from geo.infrastructure.llm.authorization import Authorization
 from geo.infrastructure.llm.budget import BudgetLedger
 from geo.infrastructure.llm.inkstone import PROVIDER
@@ -136,7 +137,12 @@ class DispatchLimits:
                 or len(self.events) >= caps.rpm
                 or sum(n for _, n in self.events) + tokens > caps.tpm
             ):
-                raise ModelError("ERR_MODEL_RATE_LIMIT")
+                raise ModelError(
+                    "ERR_MODEL_RATE_LIMIT",
+                    retry_after=max(0.0, 60 - (now - self.events[0][0]))
+                    if self.events
+                    else 0,
+                )
             self.events.append((now, tokens))
             self.active += 1
 
@@ -162,8 +168,10 @@ class ModelGateway:
         policies: Mapping[Task, RetryPolicy] | None = None,
         pause: Callable[[float], None] = sleep,
         observe_attempt: Callable[[LLMRequest, LLMResponse], None] | None = None,
+        attempt_journal: AttemptJournal | None = None,
     ) -> None:
         self.observe_attempt = observe_attempt
+        self.attempt_journal = attempt_journal
         self.router, self.auth, self.ledger = router, auth, ledger
         self.policies = dict(policies or {})
         self.pause = pause
@@ -225,7 +233,7 @@ class ModelGateway:
         schema_json = schema.model_json_schema() if schema else None
         last = ModelError("ERR_MODEL_CAPABILITY_UNAVAILABLE")
         repairs = consecutive_failures = index = 0
-        for _ in range(policy.total_attempts):
+        for attempt in range(policy.total_attempts):
             binding = choices[index]
             model = binding.model
             # A request starting local is never escalated to an external fallback.
@@ -264,38 +272,28 @@ class ModelGateway:
             failed = False
             response = None
             try:
-                limiter.enter(model, token_bound)
                 try:
-                    reservation = self.ledger.reserve(tenant, request, model)
-                    try:
-                        remaining = deadline - monotonic()
-                        if remaining <= 0:
-                            raise ModelError("ERR_PROVIDER_DEADLINE")
-                        self.auth.check(tenant, request, model, schema_json)
-                        response = binding.adapter.generate(
-                            wire, schema_json, min(policy.timeout, remaining)
-                        )
-                    except ModelError as exc:
-                        self.ledger.settle(
-                            tenant, reservation, None, exc.code, ambiguous=exc.ambiguous
-                        )
+                    limiter.enter(model, token_bound)
+                except ModelError as exc:
+                    if (
+                        not self.attempt_journal
+                        or not exc.retry_after
+                        or monotonic() + exc.retry_after >= deadline
+                    ):
                         raise
-                    except Exception:  # noqa: BLE001 - vendor/plugin exceptions may have billed the request.
-                        self.ledger.settle(
-                            tenant,
-                            reservation,
-                            None,
-                            "ERR_PROVIDER_RESPONSE",
-                            ambiguous=True,
-                        )
-                        raise ModelError(
-                            "ERR_PROVIDER_RESPONSE", ambiguous=True
-                        ) from None
-                    self.ledger.settle(tenant, reservation, response, "completed")
-                    if model.external:
-                        response = response.model_copy(
-                            update={"ledger_call_id": reservation.call_id}
-                        )
+                    self.pause(exc.retry_after)
+                    limiter.enter(model, token_bound)
+                try:
+                    response = self._dispatch(
+                        tenant,
+                        request,
+                        wire,
+                        schema_json,
+                        binding,
+                        policy,
+                        deadline,
+                        attempt,
+                    )
                 finally:
                     limiter.leave()
             except ModelError as exc:
@@ -361,6 +359,54 @@ class ModelGateway:
                 raise last
             repairs += 1
         raise last
+
+    def _dispatch(
+        self, tenant, request, wire, schema, binding, policy, deadline, attempt
+    ):
+        model = binding.model
+        journal = self.attempt_journal if model.external else None
+        key = journal.key(wire, model, schema, attempt) if journal else None
+        cached = journal.lookup(key) if journal else None
+        if isinstance(cached, ModelError):
+            raise cached
+        if cached is not None:
+            return cached
+        reservation = self.ledger.reserve(tenant, request, model)
+        begun = False
+        try:
+            remaining = deadline - monotonic()
+            if remaining <= 0:
+                raise ModelError("ERR_PROVIDER_DEADLINE")
+            self.auth.check(tenant, request, model, schema)
+            if journal:
+                journal.begin(key, reservation.call_id)
+                begun = True
+            response = binding.adapter.generate(
+                wire, schema, min(policy.timeout, remaining)
+            )
+        except ModelError as exc:
+            self.ledger.settle(
+                tenant, reservation, None, exc.code, ambiguous=exc.ambiguous
+            )
+            if begun:
+                journal.failed(key, exc)
+            raise
+        except Exception:  # noqa: BLE001 - a failed transport may already have billed.
+            code = ModelError("ERR_PROVIDER_RESPONSE", ambiguous=True)
+            self.ledger.settle(
+                tenant, reservation, None, code.code, ambiguous=begun or journal is None
+            )
+            if begun:
+                journal.failed(key, code)
+            raise code from None
+        self.ledger.settle(tenant, reservation, response, "completed")
+        if model.external:
+            response = response.model_copy(
+                update={"ledger_call_id": reservation.call_id}
+            )
+        if begun:
+            journal.complete(key, response)
+        return response
 
     async def stream_generate(
         self, tenant: UUID, request: LLMRequest

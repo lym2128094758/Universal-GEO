@@ -1,6 +1,7 @@
 """Independently verify a retained candidate and persist terminal dispositions."""
 
 import json
+from datetime import datetime
 from uuid import UUID, uuid4
 
 from sqlalchemy import text
@@ -10,7 +11,7 @@ from geo.application.generate_article import _evidence
 from geo.application.plan_review import current_source, load_archive
 from geo.decision.plan_models import digest
 from geo.document_processing.audience_layout import OPERATION
-from geo.generation import exec001_source
+from geo.generation import exec001_source, open_slots
 from geo.generation.patch_engine import parse_source
 from geo.generation.semantic_templates import BOUNDARY_LABEL
 from geo.generation.semantic_templates import POLICY as SEMANTIC_POLICY
@@ -20,8 +21,10 @@ from geo.infrastructure.llm.authorization import external_receipt_authorized
 from geo.infrastructure.storage.object_store import StorageError
 from geo.verification import cascade_scan, rerank_cliff, vcr_check
 from geo.verification.document_integrity import verify_document
+from geo.verification.evidence_alignment import compare_evidence
 from geo.verification.exec001_semantic_audit import numeric_findings, summary_findings
 from geo.verification.fact_gate import Finding, compare
+from geo.verification.independent_shadow import Evidence
 from geo.verification.independent_shadow import audit as independent_audit
 from geo.verification.sentence_move import prove as sentence_move_proof
 from geo.verification.verification_policy import disposition, group
@@ -73,13 +76,18 @@ def _check(db, store, tenant, report, receipt, mode):
                 "WP13_EXTERNAL_GRANT_INACTIVE",
                 "External source authorization is inactive.",
             )
-        source, _ = current_source(db, store, tenant, report, review=True)
+        source, verified_at = current_source(db, store, tenant, report, review=True)
         plan = plan_repo.revision(
             db, UUID(report["decision_id"]), UUID(receipt["plan_id"])
         )
         if plan is None or plan["plan_sha256"] != receipt["plan_hash"]:
             raise ContentError(409, "WP13_PLAN_MISMATCH", "Verification plan changed.")
         archive = load_archive(plan, source)
+        is_open = archive.get("operation_profile") == open_slots.PROFILE
+        if is_open and len(receipt["patches"]) != len(archive["slots"]):
+            raise ContentError(
+                409, "WP13_OPEN_SLOT_COUNT", "Every approved open slot must be audited."
+            )
         if archive.get("operation_profile") == exec001_source.PROFILE:
             approval = next(
                 (
@@ -137,7 +145,34 @@ def _check(db, store, tenant, report, receipt, mode):
             UUID(receipt["run_id"]),
         )
         frozen = checked.frozen_intact
-        if mode == "OFFLINE_RESEARCH" and ir.input_format in {"markdown", "text"}:
+        if mode == "OFFLINE_RESEARCH" and is_open:
+            authorized = _evidence(db, store, archive)
+            shadow_audit = compare_evidence(
+                original.decode(),
+                candidate.decode(),
+                as_of=verified_at,
+                evidence=tuple(
+                    Evidence(
+                        quote.encode(),
+                        identifier,
+                        True,
+                        datetime.fromisoformat(
+                            archive["fact_refs"][identifier]["valid_from"]
+                        ),
+                        datetime.fromisoformat(until)
+                        if (until := archive["fact_refs"][identifier]["valid_to"])
+                        else None,
+                    )
+                    for identifier, quote in authorized.items()
+                ),
+                frozen_intact=frozen,
+                formal_conflict=bool(checked.codes),
+            )
+            if shadow_audit["status"] != "PASS":
+                findings.append(
+                    Finding("WP13_R1_OPEN_EVIDENCE", shadow_audit["status"], "document")
+                )
+        elif mode == "OFFLINE_RESEARCH" and ir.input_format in {"markdown", "text"}:
             shadow_audit = independent_audit(
                 original, candidate, frozen_intact=frozen, conflict=bool(checked.codes)
             )
@@ -153,6 +188,8 @@ def _check(db, store, tenant, report, receipt, mode):
                 root = patch["block_id"]
                 cited = patch["cited_fact_ids"]
                 citations.update(cited)
+                if is_open:
+                    continue
                 if archive.get("operation_profile") == exec001_source.PROFILE:
                     slot = archive["slots"][patch["step_order"] - 1]
                     if patch["operation_id"] == "OP_02B":

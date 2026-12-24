@@ -11,7 +11,7 @@ from geo.document_processing.audience_layout import (
     structure_audience,
 )
 from geo.document_processing.ir import DocumentIR, parse_document
-from geo.generation import exec001_source
+from geo.generation import exec001_source, open_slots
 from geo.generation.patch_engine import PatchBook, reproduce
 from geo.generation.semantic_templates import BY_OPERATION, evidence_spans
 from geo.generation.semantic_templates import PROFILES as SEMANTIC_PROFILES
@@ -92,6 +92,22 @@ def verify_document(
             return Integrity(parsed, ("WP13_UNAUTHORIZED_PATCH",), False)
         action = patch["action"]
         after = patch["after"]
+        if archive.get("operation_profile") == open_slots.PROFILE:
+            recipe = open_slots.RECIPES.get(slot["strategy_id"])
+            value = after.lstrip("\r\n") if action == "insert_after" else after
+            before = patch["before"]
+            if (
+                recipe is None
+                or patch.get("operation_id") != recipe.operation
+                or slot["operation_id"] != recipe.operation
+                or patch.get("executor_id") != open_slots.PROFILE
+                or patch.get("operation_version") != open_slots.VERSION
+                or patch.get("executor_version") != open_slots.VERSION
+                or action != recipe.action
+                or set(patch["cited_fact_ids"]) != set(slot["allowed_fact_ids"])
+                or not open_slots.structural_ok(recipe, before, value)
+            ):
+                return Integrity(parsed, ("WP13_OPEN_SLOT_CONTRACT",), False)
         semantic = BY_OPERATION.get(slot["operation_id"])
         if semantic is not None and (
             archive.get("operation_profile") not in SEMANTIC_PROFILES
