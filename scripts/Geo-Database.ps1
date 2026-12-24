@@ -2,7 +2,7 @@ param([switch]$Stop)
 $ErrorActionPreference = 'Stop'
 $state = Join-Path $env:LOCALAPPDATA 'UniversalGEO\Studio'
 $cluster = Join-Path $state 'pg'
-$locations = @($env:GEO_MODEL_TEST_PG_BIN, (Join-Path $env:ProgramFiles 'PostgreSQL\18\bin'))
+$locations = @($env:GEO_MODEL_TEST_PG_BIN, (Join-Path $state 'runtime\bin'), (Join-Path $env:ProgramFiles 'PostgreSQL\18\bin'))
 $locations += @(Get-ChildItem -LiteralPath $env:TEMP -Directory -Filter 'geo-wp03-*' | ForEach-Object { Join-Path $_.FullName 'bin' })
 $bin = $locations | Where-Object { $_ -and (Test-Path "$_\pg_ctl.exe") -and (Test-Path "$_\..\share\extension\vector.control") -and ((& "$_\pg_ctl.exe" --version) -match '18\.') } | Select-Object -First 1
 if (!$bin) { throw 'Set GEO_MODEL_TEST_PG_BIN to PostgreSQL 18 bin with vector' }
