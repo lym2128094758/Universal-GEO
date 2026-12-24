@@ -48,3 +48,65 @@ def test_route_pause_and_unsettled():
 
     assert g.once(req, p, now, fail) is None
     assert g.paused == ["ERR_PROVIDER_HTTP_429"] and g.ledger[-1]["actual"] is None
+
+
+def test_stream_invoice_and_single_attempt_bridge():
+    from decimal import Decimal
+
+    from geo.infrastructure.llm.adapter import LLMRequest, Message
+    from geo.infrastructure.llm.router import RetryPolicy
+
+    g = Governor()
+    with pytest.raises(ModelError):
+        list(g.stream([{"seconds": 3, "reasoning": "thinking"}], 2))
+    assert g.paused == ["NO_BODY_DEADLINE"]
+    g.review("operator", "offline test")
+    assert len(list(g.stream([{"seconds": 1, "text": "ok"}, {"seconds": 10}], 2))) == 2
+    profile = catalogue()[2].model_copy(
+        update={
+            "validation": "LOCAL_VERIFIED",
+            "adapter": "local",
+            "context": 300,
+            "max_output": 40,
+            "id": "local",
+        }
+    )
+    req = LLMRequest(
+        project_id=uuid4(),
+        trace_id=uuid4(),
+        task_type="generation",
+        messages=(Message(role="user", content="示例"),),
+        max_tokens=30,
+        prompt_template_version="v1",
+    )
+    model = SimpleNamespace(
+        provider="local", config_version=profile.version, external=False, is_mock=False
+    )
+    gateway = SimpleNamespace(
+        router=SimpleNamespace(snapshot=lambda r: [SimpleNamespace(model=model)]),
+        policies={},
+        generate=lambda t, r: SimpleNamespace(
+            model=r.model,
+            trace_id=r.trace_id,
+            usage=Usage(prompt_tokens=10, completion_tokens=10),
+            finish_reason="stop",
+            text="ok",
+        ),
+    )
+    args = (
+        gateway,
+        uuid4(),
+        req,
+        "改写",
+        datetime(2026, 12, 25, tzinfo=UTC),
+        [profile],
+        10,
+        "墨点",
+    )
+    with pytest.raises(ValueError):
+        g.wp07(*args)
+    gateway.policies["generation"] = RetryPolicy(network_attempts=1, total_attempts=1)
+    assert g.wp07(*args).text == "ok"
+    assert g.reconcile(req.trace_id, "墨点", "0.07", "fixture") == Decimal(".02")
+    with pytest.raises(ValueError):
+        g.reconcile(req.trace_id, "墨点", "0.07", "fixture")

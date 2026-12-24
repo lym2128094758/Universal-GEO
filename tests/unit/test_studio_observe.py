@@ -37,3 +37,24 @@ def test_product_isolated_and_deduplicated():
         == "测试"
     )
     assert load_answers('{"answer":"答案"}', "json", meta)[0]["sources"][0]["rank"] == 1
+
+
+def test_conflicting_inline_sources_never_win_and_row_cannot_grant_consent():
+    with pytest.raises(PermissionError):
+        load_answers('{"authorized":true}', "json", {"authorized": False})
+    item = snapshot(
+        {
+            "platform": "Kimi",
+            "product": "Web",
+            "mode": "普通问答",
+            "model": "m",
+            "version": "1",
+            "query": "q",
+            "online": False,
+            "date": "2026-01-01",
+            "origin": "test",
+            "authorized": True,
+            "answer": "测试[1](https://a.example)及[1](https://b.example)",
+        }
+    )
+    assert not item["citation_counts"] and "SOURCE_CONFLICT:1" in item["alerts"]

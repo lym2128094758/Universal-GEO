@@ -104,6 +104,25 @@ def catalogue():
             ),
         ),
     )
+    from geo.build_lab.contracts import REVISION
+
+    base = (
+        Path.home()
+        / ".cache/huggingface/hub/models--gpahal--bge-m3-onnx-int8/snapshots"
+        / REVISION
+    )
+    if all(
+        (base / name).is_file() for name in ("model_quantized.onnx", "tokenizer.json")
+    ):
+        entries[8] = Profile(
+            provider=SUPPLIERS[8],
+            id="bge-m3-onnx-int8",
+            version=REVISION,
+            adapter="LocalOnnxEmbedding",
+            tasks=("向量",),
+            context=512,
+            validation="本地权重已配置",
+        )
     return entries
 
 
@@ -153,6 +172,94 @@ class Governor:
             raise ValueError("review required")
         self.reviews.append((actor, reason, self.paused))
         self.paused = []
+
+    def reconcile(self, trace, unit, actual, receipt_id):
+        """An amount is actual only when it is bound to a unique invoice line."""
+        row = next((r for r in self.ledger if r["trace"] == str(trace)), None)
+        amount = Decimal(str(actual))
+        if (
+            not row
+            or not receipt_id.strip()
+            or row["unit"] != unit
+            or not amount.is_finite()
+            or amount < 0
+            or row["actual"] is not None
+            or any(r.get("receipt") == receipt_id for r in self.ledger)
+        ):
+            raise ValueError("invalid or duplicate settlement")
+        row.update(actual=amount, receipt=receipt_id)
+        return None if row["estimate"] is None else amount - row["estimate"]
+
+    def stream(self, events, first_text_deadline):
+        """Use adapter-relative monotonic seconds and visible text only."""
+        if first_text_deadline <= 0 or self.paused:
+            raise ValueError("invalid deadline or unresolved review")
+        elapsed = 0
+        visible = False
+        for event in events:
+            if event["seconds"] < elapsed:
+                raise ValueError("nonmonotonic stream")
+            elapsed = event["seconds"]
+            if not visible and elapsed >= first_text_deadline:
+                self.paused = ["NO_BODY_DEADLINE"]
+                raise ModelError("NO_BODY_DEADLINE")
+            visible = visible or bool(event.get("text", "").strip())
+            yield event
+        if not visible:
+            self.paused = ["EMPTY_STREAM"]
+            raise ModelError("EMPTY_STREAM")
+
+    def wp07(
+        self,
+        gateway,
+        tenant,
+        request,
+        task,
+        at,
+        profiles,
+        prompt,
+        unit,
+        *,
+        schema_type=None,
+    ):
+        """Fail closed unless a single WP07 binding and one attempt were authorized."""
+        profile = select(
+            profiles,
+            task,
+            at,
+            prompt,
+            request.max_tokens,
+            unit,
+            structured=schema_type is not None,
+        )
+        if request.task_type != TASKS[task] or request.model not in (None, profile.id):
+            raise ValueError("task mismatch")
+        chosen = request.model_copy(update={"model": profile.id})
+        bindings = gateway.router.snapshot(chosen)
+        policy = gateway.policies.get(request.task_type)
+        if len(bindings) != 1 or not policy or policy.total_attempts != 1:
+            raise ValueError("single attempt required")
+        model = bindings[0].model
+        if (
+            model.provider != profile.adapter
+            or model.config_version != profile.version
+            or model.external != (profile.validation == "REAL_PROVIDER_VERIFIED")
+            or model.is_mock
+        ):
+            raise ValueError("mismatched WP07 binding")
+
+        def invoke(req, schema):
+            if schema_type:
+                return gateway.structured(tenant, req, schema_type)[0]
+            return gateway.generate(tenant, req)
+
+        return self.once(
+            chosen,
+            profile,
+            at,
+            invoke,
+            schema=schema_type.model_json_schema() if schema_type else None,
+        )
 
     def once(self, request, profile, at, invoke, *, schema=None):
         if self.paused:

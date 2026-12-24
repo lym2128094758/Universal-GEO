@@ -275,10 +275,12 @@ def analyze(text, query="", fmt="markdown"):
 def timeline(records, cutoff):
     """Rebuild source versions as known at cutoff. All intervals half open."""
     visible = {}
+    revoked = set()
     for r in sorted(records, key=lambda r: r["recorded"]):
         if date.fromisoformat(r["recorded"]) <= date.fromisoformat(cutoff):
             visible[r["source"], r["id"]] = r
-    revoked = {r["source"] for r in visible.values() if r.get("revoked")}
+            if r.get("revoked"):
+                revoked.add(r["source"])
     groups = {}
     for r in visible.values():
         if (

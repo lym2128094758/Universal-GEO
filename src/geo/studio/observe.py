@@ -99,12 +99,17 @@ def snapshot(record):
         add(m[2], m[1])
     for m in URL.finditer(answer):
         add(m[0])
+    # Resolve all definitions before attributing the first mention. A later
+    # conflicting definition invalidates earlier uses of the same number.
+    for m in REF.finditer(answer):
+        if m[2]:
+            add(m[2], m[1])
     citations = []
     for m in REF.finditer(answer):
         if answer[m.end() :].startswith(":"):
             continue
         num = m[1] or m[3]
-        key = add(m[2], num) if m[2] else numbered.get(num)
+        key = numbered.get(num)
         if key and numbered.get(num):
             sources[key]["count"] += 1
         else:
@@ -165,6 +170,8 @@ def snapshot(record):
 
 
 def load_answers(content, fmt, meta):
+    if meta.get("authorized") is not True:
+        raise PermissionError("import authorization required")
     if fmt == "json":
         rows = json.loads(content)
         if isinstance(rows, dict):
