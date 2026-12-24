@@ -12,7 +12,10 @@ export async function dslPage(c){
  '<div class="pair">'+field("rq","目标查询",c.doc.query)+field("rn","候选名称","长文结构检查")+'</div>'+
  bar("前置",picker("req",'<option value="">无</option>'),"互斥",picker("exc",'<option value="">无</option>'))+
  '<h2>触发条件</h2><div id="ast"></div>'+bar(primary("sim","模拟判断"),btn("saveRule","保存隔离版本"))+
- '<div id="verdict"></div><h2>候选版本</h2>'+table("名称|版本|判断|操作",d.catalog.map((r,i)=>[h(r.body.title),r.revision,h(r.body.result),bar(btn("loadRule","载入",i),btn("compareRule","对比",i))]))+'<div id="compareRule"></div>';
+ '<div id="verdict"></div><h2>组合与冲突检查</h2>'+hint("单独试算所选操作，留空时检查父策略全部操作。仅在内存中运行，不保存组合或更改正文。")+
+ field("sdkOps","操作编号 · 用逗号分隔","")+field("sdkTarget","可选目标原文","")+
+ bar('<select id="sdkScope"><option value="">项目默认</option>'+options(d.scopes,x=>h(x.body.fields.platform+" · "+x.body.fields.industry))+'</select>',btn("sdkCheck","编译与模拟"))+
+ '<section id="sdkResult"></section><h2>候选版本</h2>'+table("名称|版本|判断|操作",d.catalog.map((r,i)=>[h(r.body.title),r.revision,h(r.body.result),bar(btn("loadRule","载入",i),btn("compareRule","对比",i))]))+'<div id="compareRule"></div>';
  $("#ra").selectedIndex=Math.max(0,article);
  function leaf(){return {field:"ctx.char_count",op:"GE",value:100}}
  let ast={op:"AND",children:[leaf()]},serial=0,timer;
@@ -57,6 +60,21 @@ export async function dslPage(c){
    $("#verdict").innerHTML=bar(tag(r.result),h(r.intent),tag("未启用","warn"))+table("字段|实际值|判断|解释",r.trace.map(t=>[h(t.field),h(t.value??"—"),h(t.truth),h(t.reason||t.operator+" "+JSON.stringify(t.expected))]))+details("条件冲突与原始规则",[r.conflicts,r.rule])
   }catch(e){if($("#verdict")&&v===serial)$("#verdict").innerHTML=hint(e.message);if(save)throw e}
  }
+ act.sdkCheck=async()=>{
+   const item=arty[+value("ra")],ids=k=>value(k)===""?[]:[cards[+value(k)].strategy_id];
+   const spec={title:value("rn").trim(),parent:cards[+value("rp")].strategy_id,rule:ast,requires:ids("req"),excludes:ids("exc")};
+   const ops=value("sdkOps").split(/[,，\s]+/).filter(Boolean);
+   if(ops.length)spec.operations=ops;
+   if(value("sdkTarget"))spec.target=value("sdkTarget");
+   const panel=$("#sdkResult");panel.innerHTML=hint("正在检查依赖与反例…");
+   try{
+    const r=await api("research2/compile",{space,name:item.name,revision:item.revision,query:value("rq"),scope_id:value("sdkScope")===""?"":d.scopes[+value("sdkScope")].name,spec});
+    panel.innerHTML=bar(tag(r.eligible?"编译通过":"存在阻断"),tag("隔离模拟"))+hint(r.order.join(" → ")||"无法生成操作顺序")+
+      table("冲突|等级|说明",r.conflicts.map(x=>[h(x.kind),h(x.severity),h(x.detail)]))+
+      table("相似策略|相似度|共有操作",r.similar.slice(0,8).map(x=>[h(x.strategy_id),h(x.score),h(x.shared_operations.join("、"))]))+
+      details("执行与核验",r.simulation)+details("反例",r.examples)+details("授权与依赖",r.requirements);
+   }catch(e){panel.innerHTML=hint("编译失败，请核对参数。");throw e}
+ };
  act.sim=()=>run(false);act.saveRule=()=>run(true);
  act.loadRule=i=>{const a=d.catalog[i].body;ast=structuredClone(a.rule);$("#rn").value=a.title;$("#rp").value=cards.findIndex(s=>s.strategy_id===a.parent);$("#rq").value=a.query;
  for(const [id,arr] of [["req",a.requires],["exc",a.excludes]])$("#"+id).value=arr.length?cards.findIndex(s=>s.strategy_id===arr[0]):"";

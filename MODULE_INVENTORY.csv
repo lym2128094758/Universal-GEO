@@ -30,3 +30,4 @@
 002-04,独立审核和历史观测,PARTIAL,src/geo/studio/review2.py,110 条历史元数据及合成演练
 002-05,实验影子及灾备,TESTED,src/geo/studio/dr2.py,80 表同版核对及影子保持隔离
 003-01,文档证据图、查询分解和独立候选特征,TESTED,src/geo/studio/docgraph3.py,见 BUILD-003 阶段验收
+004-01,隔离研究策略编译、组合核验与参数标定,TESTED,src/geo/studio/sdk4.py,见 BUILD-004 阶段验收

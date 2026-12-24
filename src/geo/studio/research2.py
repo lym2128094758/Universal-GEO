@@ -218,6 +218,34 @@ def install(app, store):
     def check(p: dict):
         return candidate(store, p)
 
+    @app.post("/api/research2/compile")
+    def compile_strategy(p: dict):
+        from geo.studio.flow import resources
+        from geo.studio.sdk4 import inspect_candidate
+
+        space = p["space"]
+        if not store.read("_", "project", space):
+            raise PermissionError()
+        doc = document(store, space, p["name"], p["revision"])
+        key = p.get("scope_id", "")
+        facts, paused, _ = resources(store, space, key)
+        scope = store.read(space, "scope2", key)[0]["body"]["fields"] if key else {}
+        peers = [
+            r
+            for r in store.read(space, "dsl2")
+            if r["body"]["title"] != p["spec"]["title"]
+        ]
+        return inspect_candidate(
+            p["spec"],
+            doc,
+            p["query"],
+            peers[:256],
+            scope=scope,
+            facts=facts,
+            tenant=space,
+            paused=paused,
+        )
+
     @app.post("/api/research2/scope")
     def scope(p: dict):
         s = p["space"]
