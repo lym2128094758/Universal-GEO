@@ -1,0 +1,330 @@
+"""Versioned projections on top of WP08. Extracted links are never approvals."""
+
+import io
+import itertools
+import re
+import subprocess
+from dataclasses import asdict
+from datetime import date
+from hashlib import sha256
+from uuid import NAMESPACE_URL, UUID, uuid5
+from xml.etree import ElementTree
+from zipfile import ZipFile
+
+from geo.document_processing.ax_audit import audit_ax
+from geo.document_processing.ir import PASTE_PARSER_VERSION, parse_document
+from geo.features.extractors import Context, extract_features
+from geo.features.manifest import manifest
+
+TAGS = {
+    "副标题": "SUBTITLE",
+    "作者": "AUTHOR",
+    "来源": "SOURCE",
+    "发布时间": "PUBLISHED",
+    "免责声明": "DISCLAIMER",
+    "图": "CAPTION",
+    "[^": "FOOTNOTE",
+    "问：": "QUESTION",
+    "答：": "ANSWER",
+}
+QUANTITY = re.compile(
+    r"(?<!\d)(-?\d+(?:\.\d+)?)\s*(万元|人次|公里|小时|分钟|年|月|日|元|人|岁|天|次|%|％|GB|MB|kg|毫升|米|个|℃)"
+)
+RULES = {
+    "Condition": r"(?:仅限|适用于|前提|如果|须|限于|除非)[^，。；\n]+",
+    "TimeRange": r"(?:19|20)\d\d(?:年(?:\d+月(?:\d+日)?)?|-\d{2}-\d{2})",
+    "Citation": r"https?://[^\s)）。，]+|\[\^?\d+\]|来源[：:].+",
+    "Entity": r"(?:[\w·]{2,16}(?:公司|大学|学院|方案|中心|计划|产品))|[A-Za-z][\w-]{1,10}",
+}
+
+
+def unpack(raw, fmt):
+    if len(raw) > 12_000_000:
+        raise ValueError("oversize input")
+    if fmt == "pdf":
+        if not raw.startswith(b"%PDF-"):
+            raise ValueError("not PDF")
+        doc = subprocess.run(
+            ["pdftotext", "-layout", "-enc", "UTF-8", "-", "-"],
+            input=raw,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.DEVNULL,
+            timeout=20,
+            check=True,
+        ).stdout.decode()
+        return doc.split("\f"), "text", "page"
+    if fmt == "docx":
+        with ZipFile(io.BytesIO(raw)) as z:
+            item = z.getinfo("word/document.xml")
+            if item.file_size > 20_000_000:
+                raise ValueError("oversize XML")
+            xml = z.read(item)
+        if b"<!DOCTYPE" in xml.upper():
+            raise ValueError("unsupported DTD")
+        body = ElementTree.fromstring(xml).find("{*}body")
+        parts = []
+        for element in body:
+
+            def content(e):
+                return "".join(x.text or "" for x in e.iterfind(".//{*}t"))
+
+            if element.tag.split("}")[-1] == "tbl":
+                rows = [
+                    [content(cell).replace("|", r"\|") for cell in row.findall("{*}tc")]
+                    for row in element.findall("{*}tr")
+                ]
+                if rows:
+                    rows.insert(1, ["---"] * len(rows[0]))
+                    parts.append("\n".join("|" + "|".join(row) + "|" for row in rows))
+            elif element.tag.split("}")[-1] == "p":
+                style = element.find(".//{*}pStyle")
+                title = (
+                    re.search(
+                        r"(?:Heading|标题)([1-6])",
+                        next(iter(style.attrib.values()), ""),
+                    )
+                    if style is not None
+                    else None
+                )
+                parts.append(
+                    ("#" * int(title[1]) + " " if title else "") + content(element)
+                )
+        return parts, "markdown", "body"
+    return (
+        [raw.decode("utf-8-sig")],
+        {"snapshot": "html", "rich": "html", "table": "markdown"}.get(fmt, fmt),
+        "source",
+    )
+
+
+def read_document(raw, fmt):
+    pieces, kind, unit = unpack(raw, fmt)
+    spans = []
+    offset = 0
+    for n, p in enumerate(pieces, 1):
+        spans.append([unit, n, offset, offset + len(p)])
+        offset += len(p) + 2
+    text = "\n\n".join(pieces)
+    if not text.strip() or len(text) > 500000:
+        raise ValueError("empty, scanned or oversize document")
+    return {
+        "text": text,
+        "format": kind,
+        "origin": {
+            "sha256": sha256(raw).hexdigest(),
+            "positions": spans,
+            "format": fmt,
+        },
+    }
+
+
+def analyze(text, query="", fmt="markdown"):
+    if not text.strip() or len(text) > 500000:
+        raise ValueError("invalid article")
+    version = uuid5(NAMESPACE_URL, fmt + ":" + text)
+    ir = parse_document(
+        text.encode(),
+        fmt,
+        version_id=version,
+        tenant_id=UUID(int=0),
+        source_uri="studio://article/" + str(version),
+        parser_version=PASTE_PARSER_VERSION,
+    )
+    ctx = Context(
+        ir, audit_ax(ir), facts_available=False, query_terms=tuple(query.split())
+    )
+    features = extract_features(ctx)
+    for spec in manifest()["features"]:
+        features[spec["feature_id"]]["name"] = spec["feature_name"]
+    graph = {
+        key: []
+        for key in (
+            "Section",
+            "Block",
+            "Sentence",
+            "Entity",
+            "Claim",
+            "Evidence",
+            "Relation",
+            "Condition",
+            "TimeRange",
+            "Citation",
+            "TableCell",
+        )
+    }
+    graph["Document"] = {
+        "version": str(version),
+        "hash": ir.content_sha256,
+        "parser": ir.parser_version,
+        "warnings": ir.warnings,
+    }
+    previous = None
+    heading = None
+    for b in ir.blocks:
+        block = asdict(b)
+        block["block_id"] = str(b.block_id)
+        block["parent_block_id"] = str(b.parent_block_id) if b.parent_block_id else None
+        s = b.normalized_text.strip()
+        block["role"] = next(
+            (v for k, v in TAGS.items() if s.startswith(k)), b.block_type
+        )
+        graph["Block"].append(block)
+        if b.heading_level:
+            heading = b.block_index
+            previous = None
+            graph["Section"].append(
+                {"heading": heading, "path": b.heading_path, "level": b.heading_level}
+            )
+        if b.block_type == "TABLE_CELL":
+            graph["TableCell"].append(block)
+        if b.source_start is None or b.block_type in ("TABLE", "TABLE_ROW", "CODE"):
+            continue
+        for part in re.finditer(
+            r"[^。！？；\n]+[。！？；]?", text[b.source_start : b.source_end]
+        ):
+            start = b.source_start + part.start()
+            value = part[0]
+            sid = len(graph["Sentence"])
+            graph["Sentence"].append(
+                {
+                    "id": sid,
+                    "block": b.block_index,
+                    "section": heading,
+                    "text": value,
+                    "start": start,
+                    "end": start + len(value),
+                }
+            )
+            refs = {}
+            for typ, pattern in RULES.items():
+                refs[typ] = []
+                for m in re.finditer(pattern, value):
+                    node = {
+                        "text": m[0],
+                        "sentence": sid,
+                        "start": start + m.start(),
+                        "end": start + m.end(),
+                    }
+                    graph[typ].append(node)
+                    refs[typ].append(m[0])
+            for q in QUANTITY.finditer(value):
+                ev = {
+                    "sentence": sid,
+                    "start": start + q.start(),
+                    "end": start + q.end(),
+                    "quote": q[0],
+                    "version": str(version),
+                }
+                graph["Evidence"].append(ev)
+                claim = {
+                    "subject": refs["Entity"][0] if len(refs["Entity"]) == 1 else None,
+                    "attribute": value[: q.start()].strip()[-12:] or None,
+                    "value": q[1],
+                    "unit": q[2],
+                    "time": refs["TimeRange"],
+                    "location": None,
+                    "audience": None,
+                    "conditions": refs["Condition"],
+                    "negated": bool(re.search("不得|不含|禁止|不能|不适用", value)),
+                    "exception": re.findall(r"除[^，。]+外", value),
+                    "sources": refs["Citation"],
+                    "evidence": ev,
+                    "authorization": "UNKNOWN",
+                    "confidence": None,
+                    "status": "UNKNOWN",
+                }
+                graph["Claim"].append(claim)
+                if previous is not None:
+                    graph["Relation"].append(
+                        {
+                            "from_sentence": previous,
+                            "to_sentence": sid,
+                            "type": "POSSIBLE_CONTEXT",
+                            "status": "UNKNOWN",
+                        }
+                    )
+            if refs["Condition"] or refs["Entity"]:
+                previous = sid
+    intent = next(
+        (
+            name
+            for pat, name in [
+                ("多少|费用|价格", "数值"),
+                ("条件|限制|适用", "适用边界"),
+                ("对比|差异", "比较"),
+                ("怎么|如何", "步骤"),
+            ]
+            if re.search(pat, query)
+        ),
+        "开放问题" if query else "未配置",
+    )
+    graph["diagnosis"] = {
+        "version": "studio-research-1",
+        "intent": intent,
+        "unsupported": [c["evidence"] for c in graph["Claim"] if not c["sources"]],
+        "recommendations": [
+            {"strategy": "STR_CORE_0008", "reason": "数值句缺少就近来源，先核实授权"}
+        ]
+        if any(not c["sources"] for c in graph["Claim"])
+        else [],
+    }
+    graph["features"] = features
+    return graph
+
+
+def timeline(records, cutoff):
+    """Rebuild source versions as known at cutoff. All intervals half open."""
+    visible = {}
+    for r in sorted(records, key=lambda r: r["recorded"]):
+        if date.fromisoformat(r["recorded"]) <= date.fromisoformat(cutoff):
+            visible[r["source"], r["id"]] = r
+    revoked = {r["source"] for r in visible.values() if r.get("revoked")}
+    groups = {}
+    for r in visible.values():
+        if (
+            r["source"] in revoked
+            or r.get("authorized") is not True
+            or r.get("reviewed") is not True
+        ):
+            continue
+        if date.fromisoformat(r["start"]) >= date.fromisoformat(r["end"]):
+            raise ValueError("invalid validity")
+        a, b = r["span"]
+        if (
+            not 0 <= a < b <= len(r["source_text"])
+            or r["source_text"][a:b] != r["quote"]
+            or str(r["value"]) not in r["quote"]
+        ):
+            raise ValueError("bad source anchor")
+        groups.setdefault((r["subject"], r["attribute"], r.get("scope")), []).append(r)
+    results = []
+    for key, rows in groups.items():
+        points = sorted({r[k] for r in rows for k in ("start", "end")})
+        for a, b in itertools.pairwise(points):
+            subset = [r for r in rows if r["start"] <= a and b <= r["end"]]
+            if subset:
+                results.append(
+                    {
+                        "key": key,
+                        "start": a,
+                        "end": b,
+                        "state": "CONFLICT"
+                        if len({(r["value"], r.get("unit")) for r in subset}) > 1
+                        else "REVIEWED_LOCAL",
+                        "evidence": [
+                            {
+                                k: r[k]
+                                for k in (
+                                    "source",
+                                    "version",
+                                    "grade",
+                                    "span",
+                                    "quote",
+                                    "value",
+                                )
+                            }
+                            for r in subset
+                        ],
+                    }
+                )
+    return results
