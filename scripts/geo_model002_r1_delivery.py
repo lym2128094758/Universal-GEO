@@ -12,7 +12,6 @@ from pathlib import Path
 from scripts.geo_model002_r1_run import save
 
 RELEASE = "GEO-MODEL-002-R1"
-PACKAGE = RELEASE + "-review-bundle.zip"
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -147,11 +146,12 @@ def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def package(out):
+def package(out, *, release=RELEASE, source_dir="18_完整脱敏源码"):
     commit = subprocess.check_output(
         ["git", "rev-parse", "HEAD"], cwd=ROOT, text=True
     ).strip()
-    source = out / "18_完整脱敏源码" / "universal-geo-source.zip"
+    source = out / source_dir / "universal-geo-source.zip"
+    package_name = release + "-review-bundle.zip"
     acceptance = json.loads((out / "acceptance.json").read_bytes())
     if acceptance.get("commit") and acceptance["commit"] != commit:
         raise ValueError("Source revision differs from the acceptance record.")
@@ -185,7 +185,7 @@ def package(out):
         ):
             raise ValueError("Invalid source archive.")
     excluded = {
-        PACKAGE,
+        package_name,
         "SHA256SUMS.txt",
         "独立审查包校验.json",
         "归档预览.json",
@@ -204,7 +204,7 @@ def package(out):
     hashes = {name: sha(path) for name, path in files.items()}
     sums = out / "SHA256SUMS.txt"
     write_text(sums, "".join(f"{value}  {name}\n" for name, value in hashes.items()))
-    target = out / PACKAGE
+    target = out / package_name
     temp = target.with_suffix(".pending")
     with zipfile.ZipFile(temp, "w", zipfile.ZIP_DEFLATED) as archive:
         for name, path in files.items():

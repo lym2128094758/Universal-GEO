@@ -285,7 +285,7 @@ def case_setup(session, case):
     )
 
 
-def retained_query(session, key, query):
+def retained_query(session, key, query, *, native_intent=False):
     with session.engine.begin() as db:
         value = db.scalar(
             text("""SELECT q.query_id FROM geo_core.user_queries q JOIN geo_core.query_clusters c
@@ -303,7 +303,7 @@ def retained_query(session, key, query):
                 "tenant": TENANT,
                 "name": key,
                 "intent": "definition"
-                if query["intent"] == "information"
+                if not native_intent and query["intent"] == "information"
                 else query["intent"],
             },
         )
@@ -724,7 +724,10 @@ def dynamic(
             eligible = [
                 item
                 for item in candidates
-                if item.get("plan", {}).get("slots")
+                # Only the open profile has a real external executor. Keep the
+                # other offers as evidence, but never dispatch a mock in E.
+                if item["profile"] == open_slots.MODE
+                and item.get("plan", {}).get("slots")
                 and not item["plan"]["unbound"]
                 and tuple(slot["operation_id"] for slot in item["plan"]["slots"])
                 not in attempted
@@ -734,6 +737,7 @@ def dynamic(
                     {
                         "round": index,
                         "status": "REPLANNED_NO_EDIT",
+                        "reason": "NO_UNUSED_EXTERNAL_SLOT",
                         "offers": candidates,
                     }
                 )
@@ -805,6 +809,9 @@ def dynamic(
                 "round": index,
                 "score": score,
                 "outcome": latest,
+                "independent_audit": verdict,
+                "prior_best_net": best_net,
+                "input_sha256": sha256(body.encode()).hexdigest(),
                 "considered": candidates,
             }
         )
@@ -887,7 +894,9 @@ def revalidate_completed(session, store, policy, case, directory, result):
             save(directory / "result.json", result)
 
 
-def run_case(session, case, output, live_mode, journal, *, query_key=None):
+def run_case(
+    session, case, output, live_mode, journal, *, query_key=None, native_intent=False
+):
     case_dir = output / case["id"]
     case_dir.mkdir(parents=True, exist_ok=True)
     policy, source_material, approved = case_setup(session, case)
@@ -906,7 +915,9 @@ def run_case(session, case, output, live_mode, journal, *, query_key=None):
                     session, store, policy, case, directory, saved(finish)
                 )
             continue
-        query_id = retained_query(session, f"{case['id']}:{query['id']}", query)
+        query_id = retained_query(
+            session, f"{case['id']}:{query['id']}", query, native_intent=native_intent
+        )
         first_offer = offers(
             session,
             store,

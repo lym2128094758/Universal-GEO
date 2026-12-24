@@ -2,6 +2,7 @@
 param(
     [switch]$PrepareOnly,
     [switch]$ReportOnly,
+    [switch]$RunOnly,
     [string]$OutputRoot = 'D:\gpt\outputs\GEO-MODEL-002-R1'
 )
 
@@ -90,6 +91,10 @@ try {
             $runExit = $LASTEXITCODE
         }
         [Environment]::SetEnvironmentVariable('GEO_INTERN_API_KEY', $null, 'Process')
+        if ($RunOnly) {
+            if ($runExit) { throw '真实实验中断，已保存逐篇记录。' }
+            return
+        }
         $bge = $env:GEO_MODEL002_BGE_DIR
         if (-not $bge) {
             $bge = Join-Path $env:USERPROFILE '.cache\huggingface\hub\models--gpahal--bge-m3-onnx-int8\snapshots\2b34e84df040034d4b9eabb62383a87c18955822'

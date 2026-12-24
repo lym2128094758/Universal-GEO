@@ -22,8 +22,21 @@ SUPPORTS = {"EXACT", "RULE_EQUIVALENT"}
 
 def evaluate(query, docs, index, offsets):
     reference = query["required"]
+    alternatives = query.get("alternatives", [[] for _ in reference])
+
+    def grade(fact, aliases, passage):
+        verdict = classify(fact, passage)
+        if verdict == "UNRESOLVED" and any(
+            classify(alias, passage) in SUPPORTS for alias in aliases
+        ):
+            return "RULE_EQUIVALENT"
+        return verdict
+
     labels = {
-        key: tuple(classify(fact, body) for fact in reference)
+        key: tuple(
+            grade(fact, aliases, body)
+            for fact, aliases in zip(reference, alternatives, strict=True)
+        )
         for key, body in docs.items()
         if key.startswith("target:")
     }
@@ -58,7 +71,8 @@ def evaluate(query, docs, index, offsets):
                 if owner[row.start].startswith("target:")
             ]
             matches = [
-                {classify(fact, body) for body in passages} for fact in reference
+                {grade(fact, aliases, body) for body in passages}
+                for fact, aliases in zip(reference, alternatives, strict=True)
             ]
             covered = sum(bool(accepted & SUPPORTS) for accepted in matches)
             yield {

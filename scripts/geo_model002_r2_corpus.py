@@ -337,7 +337,7 @@ def protocol(cases):
 
 def checked():
     cases = corpus()
-    if FREEZE.read_bytes() != canonical(protocol(cases)):
+    if FREEZE.read_text(encoding="utf8").encode() != canonical(protocol(cases)):
         raise ValueError("Frozen Pilot-003 mismatch.")
     return cases
 
