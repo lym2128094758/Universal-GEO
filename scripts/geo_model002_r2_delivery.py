@@ -14,12 +14,19 @@ from scripts.geo_model002_r1_delivery import package
 from scripts.geo_model002_r1_report import markdown, table
 from scripts.geo_model002_r1_run import PREPARED, RESULTS, save, saved
 from scripts.geo_model002_r2_report import read_csv, run
-from scripts.geo_model002_r2_run import JOINT_READY, READY, SPECIAL_READY, probes
+from scripts.geo_model002_r2_run import (
+    JOINT_READY,
+    READY,
+    SPECIAL,
+    SPECIAL_READY,
+    probes,
+)
 
 RELEASE = "GEO-MODEL-002-R2"
 
 
-def matrix(out, old, usage, actions):
+def matrix(out, old, usage, actions, *, experiment=None):
+    experiment = experiment or out
     ops = saved(DATA.parent / "operations/operations_v1.json")
     simulation = saved(old / "04_新增真实模型执行器/transport-summary.json")
     planned = {}
@@ -30,7 +37,7 @@ def matrix(out, old, usage, actions):
     ]:
         planned[group] = Counter(
             s["operation_id"]
-            for path in (out / folder).glob("*/*/result.json")
+            for path in (experiment / folder).glob("*/*/result.json")
             for s in saved(path)["offer"].get("plan", {}).get("slots", [])
         )
     history = read_csv(old / "02_18条策略触发漏斗/funnel.csv")
@@ -103,7 +110,43 @@ def matrix(out, old, usage, actions):
     return summaries, rows
 
 
-def stage(out, old):
+def special_actions(root):
+    for path in root.glob("*/*/result.json"):
+        arms = saved(path)["arms"]
+        seen = set()
+        for arm in "DE":
+            outcome = arms[arm]
+            runs = (
+                [outcome.get("execution", {})]
+                if arm == "D"
+                else [step.get("outcome", {}) for step in outcome.get("rounds", [])]
+            )
+            for execution in runs:
+                receipt = execution.get("receipt", {})
+                trace = receipt.get("trace_id")
+                if trace in seen or receipt.get("is_mock"):
+                    continue
+                seen.add(trace)
+                for patch in receipt.get("patches", []):
+                    yield {
+                        "pilot": "special",
+                        "family": path.parent.parent.name,
+                        "query": path.parent.name,
+                        "arm": arm,
+                        "strategy": patch["strategy_id"],
+                        "operation": patch["operation_id"],
+                        "trace": trace,
+                        "changed": patch["before"] != patch["after"],
+                        "wp13": execution["can_continue"],
+                        "retained": patch["after"] in outcome["retained"],
+                        "raw_gain": None,
+                        "final_gain": None,
+                        "risk": execution["proof"],
+                    }
+
+
+def stage(out, old, *, experiment=None, release=RELEASE):
+    experiment = experiment or out
     receipt_root = out / "02_Pilot002真实模型运行结果"
 
     def ignore_runtime(directory, names):
@@ -125,8 +168,10 @@ def stage(out, old):
             dirs_exist_ok=True,
             ignore=ignore_runtime,
         )
-    outcomes, usage, actions, rows = run(out, old)
-    summaries, ops = matrix(out, old, usage, actions)
+    outcomes, usage, actions, rows = run(out, old, experiment=experiment)
+    actions.extend(special_actions(experiment / SPECIAL))
+    save(out / "14_收益与成本分析/operations.json", actions)
+    summaries, ops = matrix(out, old, usage, actions, experiment=experiment)
     observed = [v for v in outcomes if v["arm"] != "A" and v["status"] != "NOT_RUN"]
     raw = [v for v in observed if v["raw_complete"] and v["arm"] != "E"]
     seen = {v["family"] for v in observed if v["retained_original"]}
@@ -140,7 +185,7 @@ def stage(out, old):
         and r["ranker"] == "rrf"
         and r["budget"] == 256
     ]
-    plans = [saved(f)["offer"] for f in (out / READY).glob("*/*/result.json")]
+    plans = [saved(f)["offer"] for f in (experiment / READY).glob("*/*/result.json")]
     no_op = sum(x["plan"]["disposition"] == "PRESERVE_ORIGINAL" for x in plans)
     stage = out / "19_自动化测试"
     tests = saved(stage / "regression.json") or {}
@@ -159,7 +204,7 @@ def stage(out, old):
         )
     }
     result = {
-        "release": RELEASE,
+        "release": release,
         "commit": commit,
         "status": "PARTIAL" if not usage or len(observed) < 480 else "REVIEW_REQUIRED",
         "provider": "deepseek-v4.1-flash-1214",
@@ -207,7 +252,7 @@ def stage(out, old):
         if usage
         else "当前会话没有可用的端砚运行凭据。Pilot-002 和 Pilot-003 的真实账本均为空。模型对照与独立请求复核待执行。"
     )
-    report = f"""# GEO-MODEL-002-R2 工程验收
+    report = f"""# {release} 工程验收
 
 **{result["status"]}**。{note}
 
@@ -283,6 +328,7 @@ Pilot-003 含六个行业各四族，120 条独立问题。96 题有原文证据
 持久账本与对象库留在原主机。审查包用于只读复核。断点续跑须保留原目录、数据库、对象目录和 dispatch.sqlite3。未决请求须核对平台账单后处理。""",
     )
     if (out / "annotation_review.xlsx").exists():
+        (out / "18_人工审核表").mkdir(exist_ok=True)
         copy2(
             out / "annotation_review.xlsx", out / "18_人工审核表/annotation_review.xlsx"
         )

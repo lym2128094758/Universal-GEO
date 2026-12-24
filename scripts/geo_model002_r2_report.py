@@ -392,13 +392,14 @@ def comparison(out, case, q, record, preflight, rows, metrics, provider):
     return path.relative_to(out).as_posix()
 
 
-def run(out, old):
+def run(out, old, *, experiment=None):
+    experiment = experiment or out
     roots = [
         ("002", old / RESULTS),
-        ("003", out / LIVE),
-        ("joint", out / JOINT),
-        ("special", out / SPECIAL),
-        ("review", out / REVIEW),
+        ("003", experiment / LIVE),
+        ("joint", experiment / JOINT),
+        ("special", experiment / SPECIAL),
+        ("review", experiment / REVIEW),
     ]
     usage = use_log(out, roots)
     cases = checked()
@@ -417,8 +418,20 @@ def run(out, old):
             old / PREPARED,
             old / "12_检索与证据覆盖",
         ),
-        ("003", cases, out / LIVE, out / READY, out / "13_检索评价"),
-        ("joint", cases, out / JOINT, out / JOINT_READY, out / "13_检索评价"),
+        (
+            "003",
+            cases,
+            experiment / LIVE,
+            experiment / READY,
+            experiment / "13_检索评价",
+        ),
+        (
+            "joint",
+            cases,
+            experiment / JOINT,
+            experiment / JOINT_READY,
+            experiment / "13_检索评价",
+        ),
     ):
         ledger = saved(folder / "ledger.json") or []
         for case in corpus:
@@ -455,6 +468,17 @@ def run(out, old):
                 record = saved(folder / path) or {}
                 preflight = saved(ready / path) or {}
                 arms = record.get("arms", {})
+                if not record:
+                    directory = (folder / path).parent
+                    failure = saved(directory / "setup-failure.json") or saved(
+                        directory.parent / "setup-failure.json"
+                    )
+                    if failure:
+                        arms.update({arm: failure for arm in "BCDE"})
+                    for arm in "BC":
+                        if item := saved(directory / f"{arm}.json"):
+                            arms[arm] = item
+                    record["arms"] = arms
                 source = case["source"]
                 subset = [
                     r

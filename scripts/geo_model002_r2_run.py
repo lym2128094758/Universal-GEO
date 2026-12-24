@@ -207,7 +207,7 @@ def allow_research_intent(session):
             )
 
 
-def batch(root, cases, mode, live):
+def batch(root, cases, mode, live, *, prior=()):
     root.mkdir(parents=True, exist_ok=True)
     path = root / "dispatch.sqlite3"
     if live and not path.exists() and any(root.glob("*/provider-*.json")):
@@ -237,8 +237,9 @@ def batch(root, cases, mode, live):
                     if db.execute(
                         "SELECT count(*) FROM attempts WHERE state IN ('pending','unknown')"
                     ).fetchone()[0]:
-                        raise RuntimeError(
-                            "Unresolved provider attempts require reconciliation."
+                        print(
+                            "存在待对账请求。网关保留原状态，只继续其余请求。",
+                            flush=True,
                         )
             with r1.pilot_session(engine, root / ".objects") as session:
                 if mode in {"focus", "joint", "intent"}:
@@ -271,7 +272,7 @@ def batch(root, cases, mode, live):
                         print("FAILED", case["id"], exc.code, flush=True)
                     finally:
                         if live:
-                            r1.ledger(session, root)
+                            r1.show_progress(root, r1.ledger(session, root), prior)
                     print(mode, case["id"], flush=True)
     finally:
         engine.dispose()
@@ -302,15 +303,23 @@ def main():
     if not r1.local_config()[2]:
         p.error("Missing local provider configuration.")
     if not all(
-        r1.saved(args.old / r1.RESULTS / c["id"] / q["id"] / "result.json")
+        (args.old / r1.RESULTS / c["id"] / q["id"] / "result.json").exists()
+        or (args.old / r1.RESULTS / c["id"] / q["id"] / "setup-failure.json").exists()
         for c in checked_cases()
         for q in c["questions"]
     ):
         p.error("Complete frozen Pilot-002 first.")
-    batch(args.out / REVIEW, cases, "review", True)
-    batch(args.out / SPECIAL, list(probes(args.old)), "special", True)
-    batch(args.out / LIVE, [input_case(case) for case in cases], "focus", True)
-    batch(args.out / JOINT, [input_case(case, True) for case in cases], "joint", True)
+    prior = [args.old / r1.RESULTS]
+    for folder, inputs, mode, label in (
+        (LIVE, [input_case(case) for case in cases], "focus", "单目标优化"),
+        (SPECIAL, list(probes(args.old)), "special", "策略专项"),
+        (JOINT, [input_case(case, True) for case in cases], "joint", "联合查询优化"),
+        (REVIEW, cases, "review", "独立标注审查"),
+    ):
+        root = args.out / folder
+        print(f"Pilot-003 · {label}", flush=True)
+        batch(root, inputs, mode, True, prior=prior)
+        prior.append(root)
 
 
 if __name__ == "__main__":

@@ -2,46 +2,52 @@
 param(
     [switch]$PrepareOnly,
     [switch]$ReportOnly,
-    [string]$OutputRoot = 'D:\gpt\outputs\GEO-MODEL-002-R2',
+    [switch]$SaveCredential,
+    [string]$OutputRoot = 'D:\gpt\outputs\GEO-MODEL-002-R2-HOTFIX',
     [string]$Pilot002 = 'D:\gpt\outputs\GEO-MODEL-002-R1',
-    [string]$BgeModel = (Join-Path $env:USERPROFILE '.cache\huggingface\hub\models--gpahal--bge-m3-onnx-int8\snapshots\2b34e84df040034d4b9eabb62383a87c18955822')
+    [string]$Pilot003 = 'D:\gpt\outputs\GEO-MODEL-002-R2',
+    [string]$BgeModel = $env:GEO_MODEL002_BGE_DIR
 )
 $ErrorActionPreference = 'Stop'
 if ($PrepareOnly -and $ReportOnly) { throw '只能选择一种离线模式。' }
-$repo = Split-Path -Parent $PSScriptRoot
-$python = Join-Path $repo '.venv\Scripts\python.exe'
-$original = @{}
-foreach ($name in 'GEO_TEST_ADMIN_DATABASE_URL','GEO_INTERN_MODEL','GEO_INTERN_BASE_URL','PYTHONUTF8') {
-    $original[$name] = [Environment]::GetEnvironmentVariable($name, 'Process')
+if ($SaveCredential -and ($PrepareOnly -or $ReportOnly)) { throw '保存凭据仅适用于真实运行。' }
+if (-not $BgeModel) {
+    $BgeModel = Join-Path $env:USERPROFILE '.cache\huggingface\hub\models--gpahal--bge-m3-onnx-int8\snapshots\2b34e84df040034d4b9eabb62383a87c18955822'
 }
-function Run-Geo([string]$module, [string[]]$moduleArgs) {
-    & $python -m $module @moduleArgs
-    if ($LASTEXITCODE -ne 0) { throw "执行失败 $module ($LASTEXITCODE)" }
-}
-Push-Location -LiteralPath $repo
-try {
-    $env:PYTHONUTF8 = '1'
-    $env:GEO_TEST_ADMIN_DATABASE_URL = 'postgresql+psycopg://geo_model002_local@127.0.0.1:55602/postgres'
-    $env:GEO_INTERN_MODEL = 'deepseek-v4.1-flash-1214'
-    $env:GEO_INTERN_BASE_URL = 'https://discovery-api.intern-ai.org.cn/v1'
-    if (-not ($PrepareOnly -or $ReportOnly)) {
-        if (-not $env:GEO_INTERN_API_KEY) { throw '当前进程缺少已授权的端砚环境配置。' }
-        & (Join-Path $PSScriptRoot 'Start-GEO-Model-002-R1.ps1') -OutputRoot $Pilot002 -RunOnly
-        Run-Geo 'scripts.geo_model002_r2_run' @($OutputRoot,$Pilot002,'--live')
+. (Join-Path $PSScriptRoot 'Geo-Model-002-Session.ps1')
+
+Invoke-GeoModelSession -Live:(-not ($PrepareOnly -or $ReportOnly)) -SaveCredential:$SaveCredential -BgeModel $BgeModel -Work {
+    param($python)
+    function Run-Geo([string]$module, [string[]]$moduleArgs) {
+        & $python -m $module @moduleArgs
+        if ($LASTEXITCODE -ne 0) { throw "执行失败 $module ($LASTEXITCODE)" }
     }
-    Run-Geo 'scripts.geo_model002_r2_audit' @($Pilot002,$OutputRoot,$BgeModel)
-    Run-Geo 'scripts.geo_model002_r2_corpus' @($OutputRoot,$BgeModel)
-    if (-not $ReportOnly) {
-        Run-Geo 'scripts.geo_model002_r2_run' @($OutputRoot,$Pilot002)
+    if ($PrepareOnly) {
+        Write-Host '[预检] 现有 Pilot-002 和 Pilot-003'
+        Run-Geo 'scripts.geo_model002_r1_corpus' @((Join-Path $Pilot002 '08_Pilot002新增实验'))
+        Run-Geo 'scripts.geo_model002_r2_corpus' @($Pilot003,$BgeModel)
+        Run-Geo 'scripts.geo_model002_r2_run' @($Pilot003,$Pilot002)
+        return
     }
-    if (-not $PrepareOnly) {
-        Run-Geo 'scripts.geo_model002_r1_retrieval' @($Pilot002,$BgeModel)
-        Run-Geo 'scripts.geo_model002_r2_retrieval' @($OutputRoot,$BgeModel)
-        Run-Geo 'scripts.geo_model002_r2_delivery' @($OutputRoot,$Pilot002)
+    $generationError = $null
+    try {
+        if (-not $ReportOnly) {
+            Write-Host '[真实运行] Pilot-002 · 36 族 / 72 查询'
+            Run-Geo 'scripts.geo_model002_r1_run' @($Pilot002,'--live')
+            Write-Host '[真实运行] Pilot-003 · 审查 / 专项 / 单目标 / 联合'
+            Run-Geo 'scripts.geo_model002_r2_run' @($Pilot003,$Pilot002,'--live')
+        }
+    } catch {
+        $generationError = $_
+        Write-Warning '模型批次中断。将整理已保存的回执。'
+    } finally {
+        Remove-Item -LiteralPath 'Env:GEO_INTERN_API_KEY' -ErrorAction SilentlyContinue
     }
-} finally {
-    foreach ($name in $original.Keys) {
-        [Environment]::SetEnvironmentVariable($name, $original[$name], 'Process')
-    }
-    Pop-Location
+    Write-Host '[本地检索] Pilot-002'
+    Run-Geo 'scripts.geo_model002_r1_retrieval' @($Pilot002,$BgeModel)
+    Write-Host '[本地检索] Pilot-003'
+    Run-Geo 'scripts.geo_model002_r2_retrieval' @($Pilot003,$BgeModel)
+    Write-Host '[交付] 汇总实际回执、全文和审查包'
+    Run-Geo 'scripts.geo_model002_r2_hotfix' @($OutputRoot,$Pilot002,$Pilot003,'--package')
+    if ($generationError) { throw $generationError }
 }

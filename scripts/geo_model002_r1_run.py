@@ -9,6 +9,7 @@ from dataclasses import dataclass
 from datetime import UTC, datetime
 from hashlib import sha256
 from pathlib import Path
+from time import monotonic
 from uuid import UUID, uuid5
 
 from alembic import command
@@ -60,6 +61,8 @@ PREPARED = "02_18条策略触发漏斗/prepared-v3"
 TENANT = UUID("f0cc53d6-fdd5-4b8f-a02b-1817a6501733")
 REVIEWER = "pilot002-plan-reviewer"
 OPERATOR = "pilot002-operator"
+STARTED = monotonic()
+AUTH_ERRORS = {"ERR_PROVIDER_HTTP_401", "ERR_PROVIDER_HTTP_403"}
 
 
 def save(path, value):
@@ -385,6 +388,12 @@ def research_gateway(session, project, path, journal):
                 "response": response.model_dump(mode="json"),
             },
         )
+        print(
+            f"模型回执 {path.name} · {wire.prompt_template_version} · "
+            f"{response.model} · {response.finish_reason} · "
+            f"{response.usage.total_tokens} token · {response.latency_ms} ms",
+            flush=True,
+        )
 
     return model, ModelGateway(
         Router(
@@ -468,6 +477,7 @@ def control(
                 save(artifact, result)
         return result
     model, gateway = live
+    envelope = saved(output / f"{arm}-request.json")
     instruction = {
         "B": "提高中文文章整体质量、可读性和组织。使用适当的改写和衔接，给出完整 Markdown。",
         "C": "使用通用 GEO 编辑实践。根据查询改善可引用性和答案组织，可用明确小节、摘要和自包含证据段。给出完整 Markdown。",
@@ -478,8 +488,10 @@ def control(
         model=model.name,
         task_type="generation",
         material_ids=(source_material, *(fact["material_id"] for fact in approved)),
-        max_tokens=min(
-            model.capabilities.max_output, max(4096, len(case["source"]) * 2)
+        max_tokens=(
+            envelope["request"]["max_tokens"]
+            if envelope
+            else model.capabilities.max_output
         ),
         prompt_template_version=f"Pilot-002-{arm}-v1",
         messages=(
@@ -506,10 +518,11 @@ def control(
         ),
     )
     grant(session, request, model, None, output / f"{arm}-request.json")
+    print(f"{case['id']}/{query['id']} · {arm} · 整文生成", flush=True)
     try:
         response = gateway.generate(TENANT, request)
     except ModelError as exc:
-        if exc.code in {"ERR_PROVIDER_HTTP_401", "ERR_PROVIDER_HTTP_403"}:
+        if exc.code in AUTH_ERRORS:
             raise
         result = {
             "status": "FAILED",
@@ -553,7 +566,18 @@ def audited(case, candidate, approved, arm):
 
 
 def run_offer(
-    session, store, policy, case, query, entry, source_material, live, output, current
+    session,
+    store,
+    policy,
+    case,
+    query,
+    entry,
+    source_material,
+    live,
+    output,
+    current,
+    *,
+    arm="D",
 ):
     report, plan = entry["report"], entry["plan"]
     run = UUID(report["decision_id"])
@@ -589,6 +613,14 @@ def run_offer(
             lane.approve(db, store, policy, run, review_input, actor=REVIEWER)
     gateway = brief = None
     if is_open:
+        print(
+            f"{case['id']}/{query['id']} · {arm} · "
+            + " ".join(
+                f"{slot['strategy_id']}/{slot['operation_id']}"
+                for slot in plan["slots"]
+            ),
+            flush=True,
+        )
         model, gateway = live
         brief = PilotBrief(
             case["industry"],
@@ -642,6 +674,9 @@ def run_offer(
             pilot=brief,
         )
     save(artifact, result)
+    reason = result["receipt"].get("failure_reason")
+    if reason in AUTH_ERRORS:
+        raise ModelError(reason)
     return jsonable_encoder(result)
 
 
@@ -763,6 +798,7 @@ def dynamic(
                 live,
                 output,
                 body,
+                arm=f"E 轮次 {index}",
             )
         else:
             candidates = []
@@ -914,6 +950,7 @@ def run_case(
                 revalidate_completed(
                     session, store, policy, case, directory, saved(finish)
                 )
+                print(f"{case['id']}/{query['id']} · 复用已完成结果", flush=True)
             continue
         query_id = retained_query(
             session, f"{case['id']}:{query['id']}", query, native_intent=native_intent
@@ -993,6 +1030,7 @@ def run_case(
                 "retained": original,
                 "reason": first_offer.get("error") or first_offer["report"]["reason"],
             }
+            print(f"{case['id']}/{query['id']} · D · {arms['D']['status']}", flush=True)
         if arms["D"]["status"] in {"FAILED", "BLOCKED"}:
             arms["E"] = {
                 "status": arms["D"]["status"],
@@ -1093,6 +1131,40 @@ def ledger(session, output, *, query_key=None):
                 for row in saved(file)
             ]
         save(output / "ledger.json", data)
+        return data
+
+
+def show_progress(output, data, prior=()):
+    known = {row["call_id"]: row for row in data}
+    for root in prior:
+        known.update((row["call_id"], row) for row in saved(root / "ledger.json") or [])
+    data = list(known.values())
+    cells = [
+        saved(path)
+        for root in (output, *prior)
+        for path in root.glob("*/*/result.json")
+    ]
+    arms = [
+        outcome
+        for cell in cells
+        for arm, outcome in cell.get("arms", {}).items()
+        if arm != "A"
+    ]
+    known_tokens = sum(
+        (row["usage_json"] or {}).get("total_tokens") or 0 for row in data
+    )
+    known_cost = sum(float(row["charged_ink_points"] or 0) for row in data)
+    open_calls = sum(row["status"] in {"reserved", "pending"} for row in data)
+    failures = sum(
+        item["status"] in {"FAILED", "BLOCKED", "REVIEW_REQUIRED"} for item in arms
+    )
+    print(
+        f"累计 模型账本 {len(data)} 次 · 完整分组 {len(cells)} · "
+        f"完整候选 {sum(bool(item.get('raw')) for item in arms)} · 失败或待复核 {failures} · "
+        f"已知 {known_tokens} token · 估算 {known_cost:.4f} 墨点 · "
+        f"待对账 {open_calls} · 进程用时 {monotonic() - STARTED:.0f}s",
+        flush=True,
+    )
 
 
 def main():
@@ -1161,7 +1233,9 @@ def main():
                             )
                         finally:
                             if args.live:
-                                ledger(session, output, query_key=key)
+                                show_progress(
+                                    output, ledger(session, output, query_key=key)
+                                )
                         print(case["id"], key or "prepare", flush=True)
     finally:
         for engine in engines.values():
