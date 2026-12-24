@@ -17,6 +17,7 @@ const sections = [
   "模型管理",
   "数据与学习",
   "系统管理",
+  "组合优化","策略实验室","作用域与漂移","收益分析","人工审核","实验向导","学习与发现","历史观测","备份与恢复",
 ];
 const icons = [
   "M2 6h8l2 2h10v12H2zM2 6V4h7l2 2",
@@ -150,6 +151,7 @@ const reset = () => {
   graph = decision = candidate = verification = null;
 };
 function loadDoc(entry) {
+  clearTimeout(draftTimer); draftToken++; undoStack=[];redoStack=[];
   rev = entry?.revision || 0;
   doc = structuredClone(
     entry?.body || {
@@ -211,6 +213,7 @@ function summary() {
 }
 async function go(n) {
   const ticket = ++serial;
+  if(page===1 && dirty && $("#editor") && act.keepDraft)await act.keepDraft();
   page = Number(n);
   header();
   $("nav").innerHTML =
@@ -218,7 +221,7 @@ async function go(n) {
     sections
       .map(
         (t, i) =>
-          `${{ 0: "内容", 3: "策略与决策", 8: "研究", 12: "工程" }[i] ? `<small>${{ 0: "内容", 3: "策略与决策", 8: "研究", 12: "工程" }[i]}</small>` : ""}<button data-act="go" data-k="${i}" title="${t}" class="${i === page ? "active" : ""}"><svg viewBox="0 0 24 24"><path d="${icons[i]}"/></svg>${t}</button>`,
+          `${{ 0: "内容", 3: "策略与决策", 8: "研究", 12: "工程",15:"联合研究" }[i] ? `<small>${{ 0: "内容", 3: "策略与决策", 8: "研究", 12: "工程",15:"联合研究" }[i]}</small>` : ""}<button data-act="go" data-k="${i}" title="${t}" class="${i === page ? "active" : ""}"><svg viewBox="0 0 24 24"><path d="${icons[i]||icons[[5,3,10,9,7,8,13,11,14][i-15]]}"/></svg>${t}</button>`,
       )
       .join("");
   main.innerHTML = "正在读取…";
@@ -234,6 +237,7 @@ async function go(n) {
   if (ticket !== serial) return;
   await pages[page]();
   if (ticket === serial) {
+    if(page===1)editorShelf();
     main.dataset.ready = page;
     status(dirty ? "存在未保存修改" : sections[page] + "　·　" + space);
   }
@@ -346,7 +350,7 @@ act.knowledge = (i) => {
     "本地证据补录",
     field("src", "来源名称", r.source) +
       field("subject", "主体", r.subject) +
-      field("attr", "属性", r.attribute) +
+      field("attr", "属性 · 可选标准类型", r.attribute)+hint("数值单位 numeric_spec　时间 temporal_metadata　术语 terminology_glossary　实体 entity　来源 source_citation。自动执行限已核对、已授权的 A/B 级原句。") +
       field("val", "值", r.value) +
       field("quote", "证据原句", r.quote) +
       field(
@@ -387,7 +391,7 @@ act.knowledge = (i) => {
         version: id,
       });
       await fetchProject();
-      projects();
+      if(page===1)await go(1);else projects();
     },
   );
 };
@@ -566,6 +570,7 @@ act.unfreeze = () => {
   return go(1);
 };
 act.save = async () => {
+  clearTimeout(draftTimer);await draftPending.catch(()=>{});
   rev = await save("article", doc.name, doc, rev);
   dirty = false;
   await fetchProject();
@@ -734,7 +739,7 @@ function card() {
           ),
         )
         .join("") +
-      bar(btn("opHistory", "历史执行记录"), btn("tryOp", "本地试运行")),
+      bar(btn("go","策略模拟",16),btn("opHistory", "历史执行记录"), btn("tryOp", "本地试运行")),
   );
   act.tryOp = () =>
     modal(
@@ -1222,7 +1227,7 @@ const jobsLabel = {
   metrics: "指标分析",
   lifecycle: "生命周期扫描",
   dataset: "历史数据集",
-  train: "合成训练",
+  train: "合成训练", lab2_experiment:"注册实验",lab2_train:"影子训练",
   report: "审计报告",
 };
 let lastJob,
@@ -1860,7 +1865,98 @@ const pages = [
   models,
   learning,
   system,
+  async()=> (await import("./flow.js")).flowPage(context()),
+  async()=> (await import("./research2.js")).dslPage(context()),
+  async()=> (await import("./research2.js")).scopePage(context()),
+  async()=> (await import("./review2.js")).rewardPage(context()),
+  async()=> (await import("./review2.js")).reviewPage(context()),
+  async()=> (await import("./lab2.js")).labPage(context()),
+  async()=> (await import("./lab2.js")).learnPage(context()),
+  async()=> (await import("./obs2.js")).observePage(context()),
+  async()=> (await import("./dr2.js")).restorePage(context()),
 ];
+
+let draftTimer, draftPending=Promise.resolve(),draftToken=0, undoStack=[],redoStack=[], draftBase=0;
+function editorShelf(){
+ const e=$("#editor"), orig=structuredClone(doc), owner=space, version=rev;
+ const token=++draftToken;
+ const saved=api("flow/draft"+qs()+"&name="+encodeURIComponent(doc.name));
+ saved.then(rows=>{
+  if(token!==draftToken || !$("#editor"))return;
+  draftBase=rows[0]?.revision||0;
+  if(rows.length && rows[0].body.revision===rev && rows[0].body.text!==doc.text){
+   $("#draftHint").innerHTML=btn("loadDraft","恢复未提交草稿");
+   act.loadDraft=()=>{Object.assign(doc,rows[0].body); delete doc.revision;dirty=true;reset();return go(1)};
+  }
+ }).catch(error);
+ const wrap=document.createElement("div");
+ wrap.className="desk";
+ e.before(wrap);
+ const commands=bar(btn("undoText","撤销"),btn("redoText","重做"),btn("lockBlock","冻段"),btn("lockLine","冻句"),btn("keepDraft","存草稿"),btn("exportDoc","导出"),primary("toFlow","组合优化 →"));
+ const tree=graph?graph.Block.map((b,i)=>["TITLE","HEADING"].includes(b.role)?'<button class="tree" data-act="jump" data-k="'+i+'">'+h(b.normalized_text.slice(0,24))+'</button>':"").join(""):"";
+ const queries=doc.queries||[doc.query].filter(Boolean);
+ wrap.innerHTML='<section class="shelf"><small>文章目录</small>'+project.articles.map((a,i)=>'<button class="tree '+(doc.name===a.name?'current':'')+'" data-act="article" data-k="'+i+'">'+h(a.name)+'</button>').join("")+'<small>章节定位</small>'+(tree||hint("更新结构后定位标题"))+'<small>目标查询</small>'+queries.map((q,i)=>btn("setQ",q,i)).join("")+btn("editQueries","编辑查询集")+'<small>知识库</small>'+btn("newFact","＋ 授权事实")+'<div id="draftHint"></div></section><div class="sheet">'+commands+'</div>';
+ wrap.lastElementChild.append(e);
+ const schedule=()=>{
+  clearTimeout(draftTimer);
+  draftTimer=setTimeout(()=>{if(token===draftToken && dirty)act.keepDraft().catch(error)},1300)
+ };
+ act.keepDraft=async()=>{
+  clearTimeout(draftTimer);
+  const snap=structuredClone(doc);
+  draftPending=draftPending.catch(()=>{}).then(async()=>{
+   await saved;
+   if(owner!==space||token!==draftToken||version!==rev)return;
+   draftBase=await api("flow/draft",{...snap,space:owner,revision:version,base:draftBase});
+   if(token===draftToken)status("草稿已保存　·　未提交为正式版本");
+  });
+  return draftPending;
+ };
+ let last=orig.text;
+ e.addEventListener("input",()=>{
+  if(last===doc.text)return;
+  undoStack.push(last);if(undoStack.length>60)undoStack.shift();
+  redoStack=[];last=doc.text;schedule();
+ });
+ $("#query").addEventListener("input",()=>{doc.queries=[doc.query,...queries.slice(1)].filter(Boolean);schedule()});
+ function step(from,to){
+  if(doc.frozen.length)throw Error("请先解除冻结");
+  if(!from.length)return;
+  to.push(doc.text);last=doc.text=e.value=from.pop();dirty=true;reset();return act.keepDraft();
+ }
+ act.undoText=()=>step(undoStack,redoStack);
+ act.redoText=()=>step(redoStack,undoStack);
+ const freeze=(stops)=>{
+  let a=e.selectionStart,b=e.selectionEnd;
+  while(a>0&&!stops.includes(e.value[a-1]))a--;
+  while(b<e.value.length&&!stops.includes(e.value[b]))b++;
+  if(b<e.value.length&&e.value[b]!=="\n")b++;
+  e.setSelectionRange(a,b);return act.freeze()
+ };
+ act.lockBlock=()=>freeze("\n");act.lockLine=()=>freeze("\n。！？");
+ act.setQ=i=>{doc.query=queries[i];doc.queries=[doc.query,...queries.filter(q=>q!==doc.query)];dirty=true;reset();return go(1)};
+ act.editQueries=()=>modal("目标查询 · 每行一条",area("targets",queries.join("\n")),"应用查询",()=>{
+  doc.queries=[...new Set(value("targets").split("\n").map(q=>q.trim()).filter(Boolean))];
+  doc.query=doc.queries[0]||"";dirty=true;reset();return go(1)
+ });
+ act.newFact=()=>act.knowledge(-1);
+ if(graph)inspect("诊断与建议",kv({特征项:Object.keys(graph.features).length,事实线索:graph.Claim.length,证据缺口:graph.diagnosis.unsupported.length,查询意图:graph.diagnosis.intent})+
+  graph.diagnosis.recommendations.map(x=>hint(x.strategy+"　"+x.reason)).join("")+bar(btn("go","定位证据",2),btn("go","核验候选",7))+details("结构与关系",graph.Relation)+hint("候选经独立核验后才可保存。授权仅用于本机研究。"));
+}
+act.exportDoc=()=>modal("导出已保存文章",select("fileType",["md","html","docx"]),"下载文件",async()=>{
+ if(!rev||dirty)throw Error("请先保存当前版本");
+ const format=value("fileType"), r=await api("flow/export",{space,name:doc.name,revision:rev,format});
+ const link=document.createElement("a");
+ link.href=URL.createObjectURL(new Blob([Uint8Array.from(atob(r.data),c=>c.charCodeAt(0))]));
+ link.download=doc.name+"-v"+rev+"."+format;link.click();
+ setTimeout(()=>URL.revokeObjectURL(link.href),2500)
+});
+act.toFlow=async()=>{if(dirty||!rev)await act.save();await go(15)};
+function context(){
+ return {$,main,side,h,json,pre,btn,primary,tag,select,field,area,hint,bar,kv,numbers,details,table,value,act,title,status,error,api,space,project,doc,rev,boot,qs,inspect,modal,download,go,dirty,
+ refresh:async()=>{await fetchProject();loadDoc(project.articles.find(a=>a.name===doc.name));await go(1)}}
+}
+
 async function start() {
   boot = await api("bootstrap");
   await switchSpace(

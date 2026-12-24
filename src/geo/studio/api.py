@@ -73,8 +73,15 @@ def run_loop(store, stop, scheduler=False):
     due = 0
 
     def handle(job, pulse):
+        if job["kind"].startswith("lab2_"):
+            from geo.studio.lab2 import dispatch2
+
+            return dispatch2(store, job, pulse)
         if job["kind"] == "lifecycle":
             pulse({"phase": "scan"})
+            from geo.studio.research2 import refresh_scopes
+
+            refresh_scopes(store, job["space"])
             return scan_space(store, job["space"])
         if job["kind"] == "optimize":
             job = {**job, "payload": guarded(store, job["space"], job["payload"])}
@@ -268,7 +275,12 @@ def studio(engine=None, workers=2):
             if not body["reason"].strip():
                 raise ValueError("请填写裁决原因")
             body = {**body, "publication": False}
-        return store.save(s, kind, p["name"], body, p.get("base", 0))
+        revision = store.save(s, kind, p["name"], body, p.get("base", 0))
+        if kind == "knowledge" and body.get("revoked"):
+            from geo.studio.research2 import refresh_scopes
+
+            refresh_scopes(store, s, body["source"])
+        return revision
 
     @app.post("/api/import")
     def ingest(p: dict):
@@ -459,4 +471,8 @@ def studio(engine=None, workers=2):
             "backups": len(list((ROOT / "backups").glob("*.zip"))),
         }
 
+    from geo.studio import dr2, flow, lab2, obs2, research2, review2
+
+    for module in (flow, research2, review2, lab2, obs2, dr2):
+        module.install(app, store)
     return app

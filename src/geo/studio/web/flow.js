@@ -1,0 +1,70 @@
+import {rewardHTML} from "./review2.js";
+export async function flowPage(c) {
+ const {main,act,api,h,btn,primary,details,hint,tag,table,field,area,bar,kv,select,inspect,value,qs,boot,title,doc,space,rev,dirty,go,$}=c;
+ if(!rev||dirty){main.innerHTML=title("组合优化")+hint("请先保存文章，冻结范围与授权证据将在每轮重新检查。")+primary("go","返回编辑器",1);return}
+ const [model,history]=await Promise.all([api("research2"+qs()),api("flow/runs"+qs()+"&name="+encodeURIComponent(doc.name))]);
+ const scopes=model.scopes;
+ const modes=["自动推荐","半自动选择","人工指定","单策略实验","多策略组合","多轮动态优化"];
+ const config=()=>({space,name:doc.name,revision:rev,queries:value("focusQs").split("\n").map(q=>q.trim()).filter(Boolean),algorithm:value("flowAlgo"),mode:value("flowMode"),budget:Number(value("steps")),scope:value("flowScope"),strategies:value("flowMode")===modes[0]?[]:[...document.querySelectorAll("#flowCards input:checked")].map(i=>i.value)});
+ main.innerHTML=title("组合优化",bar(tag("本地研究"),btn("go","返回原文",1)))+
+ '<section id="setup">'+bar(select("flowMode",modes,modes[5]),select("flowAlgo",["AUTO",...boot.algorithms]),'<label>步数 <input id="steps" type="number" min="1" max="10" value="7" style="width:65px"></label>')+
+ '<label>目标查询 · 每行一条</label>'+area("focusQs",(doc.queries||[doc.query]).join("\n"),2)+
+ bar('<select id="flowScope"><option value="">项目通用范围</option>'+scopes.map(s=>'<option value="'+h(s.name)+'">'+h(s.body.fields.platform+" · "+s.body.fields.product+" · "+s.body.profile.name)+'</option>').join("")+'</select>',primary("flowPlan","生成待审计划"))+
+ '<details id="flowCards"><summary>限制候选策略 · 自动推荐使用全部适用项</summary><div class="choices">'+boot.catalog.strategies.map(s=>'<label><input type="checkbox" value="'+h(s.strategy_id)+'">'+h(s.strategy_id.slice(-4)+" "+s.name)+'</label>').join("")+'</div></details></section><div id="flowResult"></div>';
+ const out=$("#flowResult");
+ const identity=()=>inspect("当前版本",kv({文章:doc.name,版本:rev,冻结片段:doc.frozen.length,知识记录:c.project.facts.length,模型:"未配置",发布:"关闭"})+hint("计划分用于局部搜索。业务收益及实际账单保持缺测。")+bar(btn("go","人工审核",19),btn("go","实验向导",20))+"<h2>历史运行</h2>"+history.map((r,i)=>btn("oldRun","v"+r.revision+" · "+r.algorithm+" · "+r.rounds.length+" 轮",i)).join(""));
+ identity();
+ let proposal,run,active,skip=[];
+ $("#setup").oninput=()=>{proposal=run=null;out.innerHTML="";identity()};
+ act.flowPlan=async()=>{
+  const input=config();
+  proposal=await api("flow/plan",input);
+  skip=[];
+  const r=proposal.report, order=r.operations;
+  out.innerHTML=title("审核计划",tag(r.algorithm))+
+   hint(r.recommendation?.reasons.join(" ")||"按指定算法执行")+
+   table("顺序|操作|目标片段|代理分|选择",proposal.actions.map(a=>[order.includes(a.id)?order.indexOf(a.id)+1:"—",h(a.title),h(a.target.slice(0,28)),a.gain,btn("oneStep","仅此项",a.id)]))+
+   (order.length?bar(primary("flowRun","批准并逐轮核验"),btn("go","调整原文",1)):hint("无适用动作，保留原文。可检查冻结、证据、策略范围和查询。"))+
+   details("排除与未匹配原因",proposal.excluded)+details("规划轨迹与边界",r);
+  inspect("计划约束",kv({可执行:proposal.actions.length,搜索节点:r.nodes,计划成本:r.cost,已绑定证据:proposal.evidence.length})+details("证据清单",proposal.evidence)+details("已暂停策略",proposal.paused)+hint(proposal.model));
+ };
+ act.oneStep=async id=>execute(id);
+ act.flowRun=async()=>execute("");
+ async function execute(only){
+  if(!proposal)throw Error("请重新生成计划");
+  const ref=proposal;
+  const res=await api("flow/run",{space,plan:ref.execution_id,approve:true,only,skip});
+  if(ref!==proposal)return;
+  run=res;render(run.best||run.rounds.length)
+ }
+ act.oldRun=i=>{proposal=null;run=history[i];render(run.best||run.rounds.length)};
+ act.inspectRound=k=>render(+k);
+ act.runExport=()=>c.download("article-"+run.execution_id+".json",run);
+ act.skipChange=async()=>{skip.push(run.rounds[active-1].id);await execute("")};
+ act.flowAccept=async idx=>finish("accept",+idx);
+ act.flowReject=async()=>finish("reject",active);
+ async function finish(action,round){
+  await api("flow/feedback",{space,execution_id:run.execution_id,action,round,feedback:value("flowNote")});
+  await c.refresh();c.status(action==="accept"?"已另存审核版本 · 可从版本记录回退":"已记录拒绝，原文保留")
+ }
+ function render(index){
+  active=index;
+  const step=run.rounds[index-1], same=run.revision===rev;
+  const x=run.counts;
+  const diff=step?.diff||[["equal",run.original,run.original]];
+  const side=i=>diff.map(a=>a[0]==="equal"?h(a[i]):'<mark class="'+(i===1?"removed":"added")+'">'+h(a[i])+'</mark>').join("");
+  const actions=bar(btn("inspectRound","原文",0),...run.rounds.map((r,i)=>btn("inspectRound","第 "+(i+1)+" 轮",i+1,i+1===index?"primary":"")),btn("inspectRound","推荐保留 v"+run.best,run.best));
+  out.innerHTML=title("逐轮对照",btn("runExport","导出记录"))+actions+
+   hint("实际改文 "+x.text_edits+" 次　搜索节点 "+x.simulated_nodes+"　重新规划 "+x.replans+"　评估 "+x.evaluated+"　外部模型 "+x.model_calls)+
+   (step?bar(tag(step.name),tag(step.verdict),tag("剩余 "+step.remaining+" 步")):hint("保留原始版本"))+
+   '<div class="compare2"><section><small>上一步输入</small><div>'+side(1)+'</div></section><section><small>候选正文</small><div>'+side(2)+'</div></section></div>'+
+   (step?'<h2>局部指标与查询变化</h2>'+rewardHTML(c,step.reward)+details("本轮独立核验与重新切片",{issues:step.issues,blocks:step.blocks,diagnosis:step.diagnosis})+details("顺序与约束",step.plan):"")+
+   "<h2>未进入安全版本的候选</h2>"+run.rejected.map(r=>details(r.name+" · "+r.verdict,{issues:r.issues,patches:r.patches})).join("")+
+   details("所有轮次与损益",run.rounds.map((a,i)=>({round:i+1,title:a.name,delta:a.reward.local_gain,loss:a.reward.local_gain==null?null:Math.min(0,a.reward.local_gain),cost:1})));
+  inspect("审核与反馈",kv({原始版本:run.revision,安全轮次:run.rounds.length,保留建议:run.best?"第 "+run.best+" 轮":"原文",未通过:run.rejected.length})+
+   hint("每轮依赖上轮。接受第 N 轮会保留之前的安全修改。可排除当前项后重新计算。")+
+   (same?area("flowNote","",3)+bar(step?primary("flowAccept","接受至本轮",index):"",run.rounds.length?btn("flowAccept","接受全部安全修改",run.rounds.length):"",step&&proposal?btn("skipChange","拒绝此项并重算"):"",btn("flowReject","拒绝本次运行")):hint("历史版本只读"))+
+   "<h2>逐轮局部变化</h2>"+table("轮次|指标差|余量",run.rounds.map((r,i)=>[i+1,r.reward.local_gain?.toFixed(4)??"—",r.remaining]))+bar(btn("go","实验对照",20),btn("go","学习资格",21)));
+  out.scrollIntoView({block:"start"})
+ }
+}

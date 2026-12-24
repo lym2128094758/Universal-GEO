@@ -1,0 +1,694 @@
+"""Local article revisions -> executable choices -> WP13 -> research decisions."""
+
+import base64
+import io
+import json
+import re
+import zipfile
+from collections import Counter
+from datetime import UTC, date, datetime
+from difflib import SequenceMatcher
+from html import escape
+from uuid import uuid4
+
+from sqlalchemy import text as sql
+from sqlalchemy.exc import IntegrityError
+
+from geo.build_planning import plan
+from geo.build_planning.adaptive import adaptive_plan
+from geo.build_strategy import catalog, execute, fingerprint
+from geo.build_strategy.engine import CONCLUSION, FACTS
+from geo.build_verify import verify
+from geo.studio.article import analyze, timeline
+from geo.studio.store import Conflict, encoded
+
+OPS = {o["operation_id"]: o for o in catalog()["operations"]}
+ALLOWED = [
+    "01A",
+    "01B",
+    "04B",
+    "04D",
+    "05C",
+    "06A",
+    "07A",
+    "07B",
+    "07C",
+    "08A",
+    "08B",
+    "09A",
+    "09B",
+    "11A",
+]
+MODES = (
+    "自动推荐",
+    "半自动选择",
+    "人工指定",
+    "单策略实验",
+    "多策略组合",
+    "多轮动态优化",
+)
+
+
+def digest(*parts):
+    return fingerprint(
+        json.dumps(parts, ensure_ascii=False, sort_keys=True, default=str)
+    )
+
+
+def now():
+    return datetime.now(UTC).isoformat()
+
+
+def document(store, space, name, revision):
+    if not space or not name or not store.read("_", "project", space):
+        raise ValueError("请选择有效项目和文章")
+    rows = store.read(space, "article", name)
+    if not rows or revision != rows[0]["revision"]:
+        raise Conflict("source revision changed")
+    return rows[0]["body"]
+
+
+def resources(store, space, scope):
+    today = date.today().isoformat()
+    facts = []
+    records = sorted(
+        store.read(space, "knowledge", history=True), key=lambda r: r["created"]
+    )
+    for slot in timeline([r["body"] for r in records], today):
+        if (
+            slot["state"] != "REVIEWED_LOCAL"
+            or not slot["start"] <= today < slot["end"]
+        ):
+            continue
+        subject, kind, context = slot["key"]
+        if context and context != scope:
+            continue
+        for e in slot["evidence"]:
+            if e["grade"] in ("A", "B") and subject and subject in e["quote"]:
+                facts.append(
+                    {
+                        "source_id": e["source"],
+                        "fact_id": digest(e, slot["key"]),
+                        "kind": kind,
+                        "subject": subject,
+                        "value": str(e["value"]),
+                        "quote": e["quote"],
+                        "tenant": space,
+                        "tier": e["grade"],
+                        "authorized": True,
+                        "active": True,
+                    }
+                )
+    paused = {r["name"] for r in store.read(space, "profile") if r["body"]["paused"]}
+    if scope:
+        groups = store.read(space, "scope2", scope)
+        if not groups:
+            raise ValueError("无此研究作用域")
+        group = groups[0]["body"]
+        if (
+            group["profile"]["paused"]
+            or not group["fields"]["start"] <= today < group["fields"]["end"]
+        ):
+            paused.add(group["profile"]["strategy_id"])
+    return facts, paused, digest(today, facts, sorted(paused), scope)
+
+
+def spans(body):
+    yield from re.finditer(r"(?m)^\|[^\r\n]+(?:\r?\n\|[^\r\n]+)*|^(?!\|)[^\r\n]+", body)
+
+
+def short_diff(a, b):
+    if len(a) + len(b) > 24000:
+        a, b = a.splitlines(True), b.splitlines(True)
+    return [
+        [tag, "".join(a[i:j]), "".join(b[u:v])]
+        for tag, i, j, u, v in SequenceMatcher(
+            None, a, b, autojunk=len(a) > 3000
+        ).get_opcodes()
+    ]
+
+
+def choices(state, context, blocked):
+    t = state["text"]
+    version = fingerprint(t)
+    base = {
+        "text": t,
+        "tenant": context["space"],
+        "version": version,
+        "frozen": state["frozen"],
+        "edited": state["edited"],
+    }
+    queries = context["queries"]
+    marker = CONCLUSION.search(t)
+    found = {}
+    omitted = {}
+    seen = set()
+    occurrences = Counter()
+    for m in spans(t):
+        target = m[0]
+        anchor = digest(target, occurrences[target])[:12]
+        occurrences[target] += 1
+        if target.startswith("|"):
+            codes = ["04B", "04D", "07A"]
+        elif target.startswith(("#", "**")):
+            codes = ["11A", "09A"]
+        else:
+            codes = ["05C", "06A", "07B", "07C", "08A", "08B", "09B"]
+            if re.match(r"大家好|各位读者好|欢迎阅读|您好", target):
+                codes.append("01B")
+        if marker and marker.start() == m.start():
+            codes.append("01A")
+        for code in codes:
+            op = "OP_" + code
+            spec = OPS[op]
+            sid = spec["parent_strategy_id"]
+            if (
+                sid in context["paused"]
+                or context["strategies"]
+                and sid not in context["strategies"]
+            ):
+                continue
+            if code == "04D" and "↑" not in target:
+                continue
+            if code == "07C" and "今年" not in target:
+                continue
+            if code == "06A" and not re.search(
+                r"\d(?![\dA-Za-z%年月日天人个次分钟小时元米千克])", target
+            ):
+                continue
+            key = op + "-" + anchor
+            if (
+                key in blocked
+                or key in seen
+                or (context.get("only") and context["only"] != key)
+            ):
+                continue
+            seen.add(key)
+            facts = []
+            if op in FACTS:
+                facts = [
+                    {**f, "version": version}
+                    for f in context["facts"]
+                    if f["kind"] == FACTS[op] and f["subject"] in target
+                ]
+                if len(facts) != 1:
+                    continue
+                f = facts[0]
+                if code == "06A" and (
+                    f["value"] in target
+                    or not re.search(r"\d+([.]\d+)?(?=[，。；！？,;.\s]|$)", target)
+                ):
+                    continue
+                if code in ("07B", "08B") and ("截至" in target or "来源：" in target):
+                    continue
+            data = {
+                **base,
+                "facts": facts,
+                "target": target,
+                "start": m.start(),
+                "completed": list(set(state["done"]) - {op}),
+            }
+            if code == "01A":
+                data["entity_anchor"] = re.split("[：:，,]", target, maxsplit=1)[-1][:2]
+            hits = []
+            for q in queries:
+                result = execute(op, {**data, "query": q})
+                if result["changed"]:
+                    hits.append(q)
+                    picked = result
+                else:
+                    omitted[op] = result["reason"]
+            if not hits:
+                continue
+            gain = (
+                len(hits)
+                + int(code in ("04D", "11A", "06A"))
+                + sum(q in target for q in hits)
+            )
+            found[key] = {
+                "id": key,
+                "operation": op,
+                "title": spec["name"],
+                "strategy": sid,
+                "gain": gain,
+                "queries": hits,
+                "target": target,
+                "start": m.start(),
+                "facts": [f["fact_id"] for f in facts],
+                "output": picked,
+            }
+            if len(found) >= 32:
+                return found, omitted
+    return found, omitted
+
+
+def decide(state, ctx, remaining, blocked):
+    picks, omitted = choices(state, ctx, blocked)
+    actions = []
+    for key, a in picks.items():
+        conflicts = set(OPS[a["operation"]]["conflicts"])
+        exclude = [
+            k
+            for k, b in picks.items()
+            if k != key and (b["start"] == a["start"] or b["operation"] in conflicts)
+        ]
+        prior = []
+        if a["operation"] == "OP_11A":
+            prior = [
+                k
+                for k, b in picks.items()
+                if b["operation"] == "OP_11A" and b["start"] < a["start"]
+            ][-1:]
+        actions.append(
+            {
+                "id": key,
+                "gain": a["gain"],
+                "strategy": a["strategy"],
+                "queries": [digest(q) for q in a["queries"]],
+                "cost": 1,
+                "blocks": [str(a["start"])],
+                "evidence": a["facts"],
+                "excludes": exclude,
+                "after": prior,
+            }
+        )
+    payload = {
+        "source": "LOCAL_PROXY",
+        "article": fingerprint(state["text"]),
+        "steps": remaining,
+        "budget": remaining,
+        "queries": [digest(q) for q in ctx["queries"]],
+        "blocks": [str(a["start"]) for a in picks.values()],
+        "actions": actions,
+        "authorized": [f["fact_id"] for f in ctx["facts"]],
+    }
+    algo = ctx["algorithm"]
+    report = adaptive_plan(payload) if algo == "AUTO" else plan(payload, algo)
+    return report, picks, omitted
+
+
+def start(
+    store,
+    space,
+    name,
+    revision,
+    queries,
+    strategies,
+    algorithm,
+    budget,
+    scope="",
+    mode=MODES[0],
+):
+    doc = document(store, space, name, revision)
+    if doc["format"] not in ("markdown", "text"):
+        raise ValueError("请先转换为 Markdown 或纯文本并保存")
+    if (
+        not isinstance(queries, list)
+        or not 1 <= len(queries) <= 12
+        or not all(isinstance(q, str) and q.strip() and len(q) <= 256 for q in queries)
+    ):
+        raise ValueError("请提供 1 至 12 条目标查询")
+    queries = list(dict.fromkeys(q.strip() for q in queries))
+    if (
+        not isinstance(strategies, list)
+        or set(strategies) - {o["parent_strategy_id"] for o in OPS.values()}
+        or type(budget) != int
+        or not 1 <= budget <= 10
+        or mode not in MODES
+    ):
+        raise ValueError("策略或预算无效")
+    if (
+        (mode in MODES[1:5] and not strategies)
+        or (mode == "单策略实验" and len(strategies) != 1)
+        or (mode == "多策略组合" and len(set(strategies)) < 2)
+    ):
+        raise ValueError("所选策略数量与模式不一致")
+    facts, paused, stamp = resources(store, space, scope)
+    article_id = digest(space, name)
+    ctx = {
+        "space": space,
+        "name": name,
+        "scope": scope,
+        "mode": mode,
+        "revision": revision,
+        "queries": queries,
+        "strategies": strategies,
+        "algorithm": algorithm,
+        "budget": budget,
+        "stamp": stamp,
+        "facts": facts,
+        "paused": sorted(paused),
+        "article_id": article_id,
+        "version_id": digest(article_id, revision, doc["text"]),
+        "query_ids": [digest(space, q) for q in queries],
+        "execution_id": str(uuid4()),
+        "experiment_id": str(uuid4()),
+        "decision_time": now(),
+    }
+    return ctx, {**doc, "edited": [], "done": []}
+
+
+def expose(picks):
+    return [{k: v for k, v in row.items() if k != "output"} for row in picks.values()]
+
+
+def simulate(ctx, state, *, preview=False, skip=()):
+    from geo.studio.review2 import local_reward
+
+    original = state["text"]
+    checks = []
+    rounds = []
+    blocked = set(skip)
+    spent = 0
+    nodes = 0
+    best = 0
+    score = 0
+    selected = []
+    allowed = [f["quote"] for f in ctx["facts"]]
+    first = analyze(original, ctx["queries"][0], state["format"])
+    current = first
+    while spent < ctx["budget"] and len(checks) < 32:
+        report, picks, omitted = decide(state, ctx, ctx["budget"] - spent, blocked)
+        if preview:
+            return {
+                "report": report,
+                "actions": expose(picks),
+                "excluded": omitted,
+                "evidence": [
+                    [f["subject"], f["kind"], f["source_id"]] for f in ctx["facts"]
+                ],
+                "paused": ctx["paused"],
+                "diagnosis": first["diagnosis"],
+                "execution_id": ctx["execution_id"],
+                "stamp": ctx["stamp"],
+                "model": "未配置 · 仅执行确定性操作",
+            }
+        nodes += report["nodes"]
+        if not report["operations"]:
+            break
+        key = report["operations"][0]
+        pick = picks[key]
+        r = pick["output"]
+        after = r["text"]
+        before = state["text"]
+        patches = [
+            {"start": a, "end": b, "before": before[a:b], "after": c}
+            for a, b, c in r["details"]["edits"]
+        ]
+        audit = verify(
+            before,
+            after,
+            authorized=allowed,
+            frozen=state["frozen"],
+            source_sha256=fingerprint(before),
+            patches=patches,
+        )
+        full = verify(original, after, authorized=allowed)
+        verdict = max(
+            [audit["status"], full["status"]],
+            key=["PASS", "REVIEW_REQUIRED", "BLOCKED"].index,
+        )
+        gain = local_reward(original, after, ctx["queries"])
+        row = {
+            "id": key,
+            "name": pick["title"],
+            "strategy": pick["strategy"],
+            "operation": pick["operation"],
+            "query_hits": pick["queries"],
+            "before": before,
+            "text": after,
+            "patches": patches,
+            "frozen": r["details"]["frozen"],
+            "diff": short_diff(before, after),
+            "reward": gain,
+            "verdict": verdict,
+            "issues": audit["findings"] + full["findings"],
+            "plan": report,
+            "fact_ids": pick["facts"],
+            "remaining": ctx["budget"] - spent - 1,
+        }
+        checks.append(row)
+        if verdict != "PASS":
+            blocked.add(key)
+            continue
+        spent += 1
+        state = {
+            **state,
+            "text": after,
+            "frozen": r["details"]["frozen"],
+            "edited": r["details"]["edited"],
+            "done": [*state["done"], pick["operation"]],
+        }
+        selected.append(pick["strategy"])
+        current = analyze(after, ctx["queries"][0], state["format"])
+        row["diagnosis"] = current["diagnosis"]
+        row["blocks"] = len(current["Block"])
+        row["version_id"] = digest(ctx["article_id"], ctx["execution_id"], spent, after)
+        rounds.append(row)
+        if gain["local_gain"] is not None and gain["local_gain"] >= score:
+            score = gain["local_gain"]
+            best = spent
+    kept = rounds[best - 1] if best else None
+    return {
+        **{k: v for k, v in ctx.items() if k not in ("facts", "paused")},
+        "strategy_ids": list(dict.fromkeys(selected)),
+        "features": {k: r["value"] for k, r in first["features"].items()},
+        "original": original,
+        "text": kept["text"] if kept else original,
+        "verdict": "PASS" if kept else "NO_OP",
+        "local_gain": score if kept else None,
+        "rounds": rounds,
+        "best": best,
+        "rejected": [c for c in checks if c["verdict"] != "PASS"],
+        "counts": {
+            "text_edits": spent,
+            "simulated_nodes": nodes,
+            "replans": max(0, len(checks) - 1),
+            "evaluated": len(checks),
+            "model_calls": 0,
+        },
+        "publication": False,
+    }
+
+
+def run_article(store, space, name, revision, queries, strategies, algorithm, budget):
+    ctx, state = start(
+        store, space, name, revision, queries, strategies, algorithm, budget
+    )
+    result = simulate(ctx, state)
+    if resources(store, space, "")[2] != ctx["stamp"]:
+        raise Conflict("permissions changed")
+    store.save(space, "flow_run", ctx["execution_id"], result)
+    return result
+
+
+def export(doc, fmt):
+    s = doc["text"]
+    if fmt == "md":
+        return s.encode()
+    if fmt == "html":
+        return (
+            '<!doctype html><html lang="zh"><meta charset="utf-8"><title>'
+            + escape(doc["name"])
+            + '</title><article style="white-space:pre-wrap">'
+            + escape(s)
+            + "</article></html>"
+        ).encode()
+    if fmt != "docx":
+        raise ValueError("无此格式")
+    buffer = io.BytesIO()
+    paras = []
+    for line in s.split("\n"):
+        m = re.match(r"^(#{1,6}) ", line)
+        run = '<w:rPr><w:b/><w:sz w:val="32"/></w:rPr>' if m else ""
+        paras.append(
+            "<w:p><w:r>"
+            + run
+            + '<w:t xml:space="preserve">'
+            + escape(line)
+            + "</w:t></w:r></w:p>"
+        )
+    with zipfile.ZipFile(buffer, "w", zipfile.ZIP_DEFLATED) as z:
+        z.writestr(
+            "[Content_Types].xml",
+            '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>',
+        )
+        z.writestr(
+            "_rels/.rels",
+            '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>',
+        )
+        z.writestr(
+            "word/document.xml",
+            '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>'
+            + "".join(paras)
+            + "</w:body></w:document>",
+        )
+    return buffer.getvalue()
+
+
+def feedback(store, p):
+    s = p["space"]
+    key = p["execution_id"]
+    rows = store.read(s, "flow_run", key)
+    if not rows:
+        raise PermissionError()
+    r = rows[0]["body"]
+    idx = p["round"]
+    if (
+        type(idx) != int
+        or not 0 <= idx <= len(r["rounds"])
+        or p["action"] not in ("accept", "reject")
+    ):
+        raise ValueError("无效裁决")
+    accepted = p["action"] == "accept"
+    step = r["rounds"][idx - 1] if idx else None
+    if accepted and (not step or step["verdict"] != "PASS"):
+        raise PermissionError()
+    with store.engine.begin() as db:
+        db.execute(sql("LOCK TABLE geo_studio.records IN SHARE ROW EXCLUSIVE MODE"))
+        doc = document(store, s, r["name"], r["revision"])
+        revision = r["revision"]
+        if accepted:
+            if resources(store, s, r["scope"])[2] != r["stamp"]:
+                raise Conflict("authorization changed")
+            doc = {
+                **doc,
+                "text": step["text"],
+                "frozen": step["frozen"],
+                "execution_id": key,
+                "queries": r["queries"],
+                "query": r["queries"][0],
+            }
+            revision += 1
+        sample = {
+            k: r[k]
+            for k in (
+                "article_id",
+                "version_id",
+                "execution_id",
+                "experiment_id",
+                "query_ids",
+                "features",
+                "decision_time",
+            )
+        }
+        sample.update(
+            strategy_ids=[x["strategy"] for x in r["rounds"][:idx]],
+            feedback_time=now(),
+            prediction=sum(x["plan"]["trace"][0]["base"] for x in r["rounds"][:idx]),
+            actual=None,
+            local_delta=step["reward"]["local_gain"] if step else None,
+            verdict=step["verdict"] if step else r["verdict"],
+            authorized=False,
+            propensity=None,
+            feedback=str(p.get("feedback", ""))[:3000],
+            action=p["action"],
+            round=idx,
+            result_revision=revision,
+        )
+        writes = [("flow_feedback", key, 1, sample)]
+        if accepted:
+            writes.append(("article", r["name"], revision, doc))
+        try:
+            for kind, name, rev, body in writes:
+                db.execute(
+                    sql(
+                        "INSERT INTO geo_studio.records(space,kind,name,revision,body) VALUES(:s,:k,:n,:r,CAST(:b AS jsonb))"
+                    ),
+                    {"s": s, "k": kind, "n": name, "r": rev, "b": encoded(body)},
+                )
+        except IntegrityError as e:
+            raise Conflict("duplicate review") from e
+    return sample
+
+
+def install(app, store):
+    @app.post("/api/flow/plan")
+    def propose(p: dict):
+        args = {
+            k: p[k]
+            for k in (
+                "space",
+                "name",
+                "revision",
+                "queries",
+                "strategies",
+                "algorithm",
+                "budget",
+                "mode",
+            )
+        }
+        args["scope"] = p.get("scope", "")
+        ctx, state = start(store, **args)
+        proposal = simulate(ctx, state, preview=True)
+        store.save(
+            ctx["space"],
+            "flow_plan",
+            ctx["execution_id"],
+            {"params": args, "plan": proposal, "at": ctx["decision_time"]},
+        )
+        return proposal
+
+    @app.post("/api/flow/run")
+    def run(p: dict):
+        s = p["space"]
+        plan_id = p["plan"]
+        rows = store.read(s, "flow_plan", plan_id)
+        if not rows or p.get("approve") is not True:
+            raise PermissionError()
+        proposal = rows[0]["body"]
+        ctx, state = start(store, **proposal["params"])
+        if ctx["stamp"] != proposal["plan"]["stamp"]:
+            raise Conflict("authority changed")
+        ctx["experiment_id"] = plan_id
+        skip = p.get("skip", [])
+        if not isinstance(skip, list) or not all(isinstance(i, str) for i in skip):
+            raise ValueError("无效排除记录")
+        if p.get("only"):
+            only = p["only"]
+            if only not in {a["id"] for a in proposal["plan"]["actions"]}:
+                raise PermissionError()
+            skip = [a["id"] for a in proposal["plan"]["actions"] if a["id"] != only]
+            ctx["budget"] = 1
+            ctx["only"] = only
+        report = simulate(ctx, state, skip=skip)
+        if resources(store, s, ctx["scope"])[2] != ctx["stamp"]:
+            raise Conflict("授权变化")
+        store.save(s, "flow_run", ctx["execution_id"], report)
+        return report
+
+    @app.post("/api/flow/feedback")
+    def decide_feedback(p: dict):
+        return feedback(store, p)
+
+    @app.get("/api/flow/runs")
+    def runs(space: str, name: str):
+        return [
+            r["body"]
+            for r in store.read(space, "flow_run")
+            if r["body"]["name"] == name
+        ]
+
+    @app.post("/api/flow/export")
+    def download(p: dict):
+        doc = document(store, p["space"], p["name"], p["revision"])
+        return {"data": base64.b64encode(export(doc, p["format"])).decode()}
+
+    @app.post("/api/flow/draft")
+    def draft(p: dict):
+        s, n = p["space"], p["name"]
+        if not store.read("_", "project", s) or not n or len(p["text"]) > 500000:
+            raise ValueError("无效草稿")
+        if p["revision"]:
+            document(store, s, n, p["revision"])
+        return store.save(
+            s,
+            "draft",
+            n,
+            {k: p[k] for k in ("text", "query", "revision", "format", "frozen")},
+            p["base"],
+        )
+
+    @app.get("/api/flow/draft")
+    def drafts(space: str, name: str):
+        return store.read(space, "draft", name)
