@@ -50,6 +50,35 @@ def evaluate_case(out, case, corpus, engine, embedder, offsets):
     ).hexdigest()
     if (existing := saved(path)) and existing["signature"] == digest:
         return
+    if existing and all(body == case["source"] for _, _, body in bodies):
+        original_signature = sha256(
+            canonical([protocol(corpus), [bodies[0]], peers, embedder.provider_version])
+        ).hexdigest()
+        if original_signature in {
+            existing["signature"],
+            existing.get("original_signature"),
+        }:
+            baseline = [
+                row
+                for row in existing["rows"]
+                if row["arm"] == "A" and row["artifact"] == "delivered"
+            ]
+            results = [
+                row | {"arm": arm, "artifact": stage}
+                for arm, stage, _ in bodies
+                for row in baseline
+            ]
+            save(
+                path,
+                existing
+                | {
+                    "signature": digest,
+                    "original_signature": original_signature,
+                    "rows": results,
+                },
+            )
+            print(case["id"], len(results), "reused identical original", flush=True)
+            return
     queries = [q for q in case["questions"] if q["answerability"] != "UNANSWERABLE"]
     docs = {
         s: {key: chunks(text, offsets, s) for key, text in peers.items()}
