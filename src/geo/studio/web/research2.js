@@ -87,6 +87,7 @@ export async function dslPage(c){
 export async function scopePage(c){
  const {main,inspect,api,qs,space,boot,field,bar,hint,h,tag,title,btn,primary,kv,value,details,modal,table,act,area}=c;
  const data=await api("research2"+qs()),cards=boot.catalog.strategies;
+ const monitors=(await api("monitor7"+qs())).monitors;
  main.innerHTML=title("作用域与漂移",primary("addScope","新建作用域"))+hint("研究投影按平台、产品版本、行业、文体、意图、模型、策略版本和有效期隔离。工单审核不自动恢复策略。")+
  table("平台与产品|适用范围|策略|状态|待复核|操作",data.scopes.map((r,i)=>{const f=r.body.fields,p=r.body.profile;return [h(f.platform+" · "+f.product),h([f.industry,f.article_type,f.intent].join(" / ")),h(p.name),tag(p.paused?"隔离":"监测",p.paused?"bad":"tag"),p.tickets.filter(a=>a.status==="open").length,btn("openScope","查看",i)]}))+ '<section id="scopePanel"></section>';
  act.addScope=()=>modal("新建研究作用域",'<select id="scopeCard">'+options(cards,a=>h(a.name))+'</select><div class="pair">'+[["platform","平台","本地"],["product","产品与版本","研究版 v1"],["industry","行业","公共服务"],["article_type","文章类型","指南"],["intent","查询意图","步骤"],["model","执行模型","规则 v1"],["start","生效日",new Date().toISOString().slice(0,10)],["end","失效日","2030-01-01"]].map(([k,l,v])=>field(k,l,v)).join("")+'</div>'+field("bound","关联证据来源 · 逗号分隔"),"创建",async()=>{
@@ -97,6 +98,23 @@ export async function scopePage(c){
   const send=async(action,extra)=>{await api("research2/scope",{space,key:r.name,base:r.revision,action,...extra});await scopePage(c);act.openScope(i)};
   c.$("#scopePanel").innerHTML=title(p.name,tag("v"+r.revision))+bar(btn("drift","合成漂移演练"),btn("customDrift","输入观测"),btn("riskHold","风险隔离"),btn("scopeCheck","重新验证"))+table("风险原因|状态|处理",p.tickets.map((x,j)=>[h(x.reason),tag(x.status),x.status==="open"?btn("ticketReview","复核",j):"已留痕"]))+details("事件记录",p.history);
   inspect("作用域详情",kv({平台:r.body.fields.platform,产品:r.body.fields.product,模型:r.body.fields.model,策略版本:p.version,有效至:r.body.fields.end,状态:p.status,暂停:p.paused?"是":"否"})+details("监测统计量",p.detectors)+details("关联证据",r.body.sources)+hint("研究演练仅影响所选本地投影。正式资格保持关闭。"));
+  const monitor=monitors.find(m=>m.key===r.name);
+  const request=async(action,extra={})=>{
+    const res=await api("monitor7",{space,key:r.name,base:monitor?.revision||0,action,...extra});
+    if(action==="replay"){inspect("事件回放",tag(res.replayed?"回放一致":"回放异常")+details("复算结果",res));return}
+    await scopePage(c);act.openScope(i);
+  };
+  c.$("#scopePanel").insertAdjacentHTML("beforeend","<h2>证据衰减与监控</h2>"+hint("独立研究档案，按小时扫描。模拟样本不进入业务学习和策略晋级。")+
+   (monitor?kv({事件:monitor.history,状态:monitor.status,已暂停:monitor.paused?"是":"否",有效样本:monitor.active_n,折算样本:monitor.effective_n??"未知",加权收益:monitor.weighted_gain??"未知",半衰期天数:monitor.half_life_days})+
+    bar(btn("mScan","立即扫描"),btn("mSample","录入模拟样本"),btn("mReplay","核对回放"),btn("mPause","紧急暂停"))+
+    details("风险和复核单",monitor):btn("mCreate","建立隔离监控")));
+  act.mCreate=()=>request("create");act.mScan=()=>request("scan");act.mReplay=()=>request("replay");
+  act.mPause=()=>modal("暂停研究监控",field("mReason","原因"),"确认暂停",()=>request("pause",{reason:value("mReason")}));
+  act.mSample=()=>modal("合成样本",hint("每个值为一个观测收益，逗号分隔。")+area("mVals","",3)+field("mDays","有效天数","30"),"录入",()=>{
+    const values=value("mVals").split(/[,，]/);
+    if(values.some(v=>!v.trim()||!Number.isFinite(Number(v))))throw Error("每项必须是有效数字");
+    return request("sample",{id:crypto.randomUUID(),gains:values.map(Number),days:Number(value("mDays"))});
+  });
   act.drift=()=>send("scan",{signals:{reference:Array.from({length:60},(_,i)=>Math.sin(i)),observed:Array.from({length:60},(_,i)=>Math.sin(i)+(i>=20?2:0))}});
   act.riskHold=()=>send("scan",{signals:{fact_risk:true}});
   act.scopeCheck=()=>send("revalidate",{reason:"人工申请独立重新验证"});

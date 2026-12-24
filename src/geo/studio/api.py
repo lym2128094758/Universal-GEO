@@ -79,8 +79,10 @@ def run_loop(store, stop, scheduler=False):
             return dispatch2(store, job, pulse)
         if job["kind"] == "lifecycle":
             pulse({"phase": "scan"})
+            from geo.studio.monitor7 import scheduled
             from geo.studio.research2 import refresh_scopes
 
+            scheduled(store, job["space"], datetime.now(UTC))
             refresh_scopes(store, job["space"])
             return scan_space(store, job["space"])
         if job["kind"] == "optimize":
@@ -277,8 +279,10 @@ def studio(engine=None, workers=2):
             body = {**body, "publication": False}
         revision = store.save(s, kind, p["name"], body, p.get("base", 0))
         if kind == "knowledge" and body.get("revoked"):
+            from geo.studio.monitor7 import scheduled
             from geo.studio.research2 import refresh_scopes
 
+            scheduled(store, s, datetime.now(UTC), revoked=body["source"])
             refresh_scopes(store, s, body["source"])
         return revision
 
@@ -483,8 +487,8 @@ def studio(engine=None, workers=2):
             "backups": len(list((ROOT / "backups").glob("*.zip"))),
         }
 
-    from geo.studio import dr2, flow, lab2, obs2, research2, review2
+    from geo.studio import dr2, flow, lab2, monitor7, obs2, research2, review2
 
-    for module in (flow, research2, review2, lab2, obs2, dr2):
+    for module in (flow, research2, review2, lab2, obs2, dr2, monitor7):
         module.install(app, store)
     return app

@@ -36,6 +36,12 @@ async function main(){
    assert((await p.locator("#qcAudit").innerText()).includes("MATCH"));await shot("实验复算");
    await click("lbQC");await p.waitForSelector("#qcSamples");await shot("样本质控");
  }
+ if(stage==="7"){
+  await go(17);
+  if(await p.locator("[data-act=mCreate]").count())await click("mCreate");
+  await click("mReplay");await p.getByText("回放一致",{exact:true}).waitFor();
+  await shot("监测回放");
+ }
  assert.deepEqual(errors,[]);
  console.log(JSON.stringify({ok:true,stage,browser:browser.version(),errors}));
  }finally{await browser.close()}

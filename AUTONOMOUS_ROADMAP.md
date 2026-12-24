@@ -13,9 +13,9 @@
 |003-01|文档图、查询、诊断|P1|002|追加四|CASE-001 本地复验并隔离候选特征|studio/docgraph3.py · tests/unit|TESTED|参见 003 交付/阶段验收.md|d017d29|
 |004-01|策略编译、参数和冲突|P1|003|追加五|多操作冲突及反例测试|build_strategy · tests/unit|TESTED|参见 004 交付/阶段验收.md|f6473e7|
 |005-01|配置实验与样本质量|P1|004|追加六|验证切分、重复、泄漏和来源|build_lab · tests/unit|TESTED|参见 005 交付/阶段验收.md|618a1dc|
-|006-01|规划与独立真值|P1|005|追加七|独立穷举、预算、间隙与边界|build_planning · tests/unit|TESTED|参见 006 交付/阶段验收.md|git log --grep=BUILD-006|
-|007-01|生命周期与影子学习|P1|006|追加八|撤权回放和准入核验|build_lifecycle · tests/integration|IN_PROGRESS|待可信审批环境|—|
-|008-01|模型服务与资源|P1|007|追加九|实测已有模型，缺失项 NOT_RUN|infrastructure · tests/unit|BACKLOG|下载权重须授权|—|
+|006-01|规划与独立真值|P1|005|追加七|独立穷举、预算、间隙与边界|build_planning · tests/unit|TESTED|参见 006 交付/阶段验收.md|711f3fb|
+|007-01|生命周期与影子学习|P1|006|追加八|撤权回放和准入核验|build_lifecycle · tests/integration|TESTED|参见 007 交付/阶段验收.md|git log --grep=BUILD-007|
+|008-01|模型服务与资源|P1|007|追加九|实测已有模型，缺失项 NOT_RUN|infrastructure · tests/unit|IN_PROGRESS|下载权重须授权|—|
 |009-01|工作台交互|P2|008|追加十|端到端浏览器实测与录制|studio/web · scripts|BACKLOG|未运行|—|
 |010-01|性能与可靠性|P0|009|追加十一|六档长文及故障恢复|studio · tests/integration|BACKLOG|未运行|—|
 |011-01|独立压力验收|P0|010|追加十二|复核缺陷及独立回归|tests · scripts|BACKLOG|须独立审查|—|
