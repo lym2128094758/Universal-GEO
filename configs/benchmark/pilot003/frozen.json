@@ -1,0 +1,39 @@
+{
+  "arms": "ABCDE",
+  "budgets": [
+    120,
+    256,
+    512,
+    1024,
+    2048
+  ],
+  "comparisons": [
+    "D-A",
+    "D-B",
+    "D-C",
+    "E-D",
+    "E-C"
+  ],
+  "competitors": "first 850 characters of three other same-industry articles, unchanged per family",
+  "data_sha256": "fd28a62c0762d016957ec9c4c8360def9ef8d1beef689331910d5934e41f5134",
+  "design": "one focus question per family, score every source question; separate joint arm on all source questions",
+  "family_count": 24,
+  "joint": "all source questions, one shared article per family; no gold provided",
+  "primary": {
+    "budget": 256,
+    "population": "SOURCE",
+    "ranker": "rrf",
+    "split": "structure",
+    "stage": "delivered"
+  },
+  "query_count": 120,
+  "review": "program only; no human adjudication; keep unresolved cases visible",
+  "seed": 30203,
+  "splits": [
+    "fixed",
+    "overlap",
+    "structure"
+  ],
+  "supplemental": "authorized material evaluation separate from source; no invented answers",
+  "version": "Pilot-003/R2-v1"
+}
