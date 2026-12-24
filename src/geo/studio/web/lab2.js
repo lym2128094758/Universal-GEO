@@ -69,6 +69,10 @@ function plot(c,r){
 function report(c,job){
   const {summary,rows,source,stamp}=job.result;
   const {h,btn,bar,table,details,hint,act,download,inspect}=c;
+  act.lbAudit=async()=>{
+    const r=await c.api("lab2/audit",{space:c.space,job:job.id});
+    inspect("独立复算",'<div id="qcAudit">'+bar(c.tag(r.status),c.tag("样本 "+r.quality.status))+hint("核对预注册、逐行分母、排序和统计量。样本质量单独报告。")+details("设计错误",r.design_errors)+details("复算结果",r.audit)+details("完整检查",r)+"</div>");
+  };
   const figure=plot(c,job.result);
   const series=Object.entries(summary.arms).map(([k,r])=>{
     const delta=summary.contrasts[k];
@@ -93,7 +97,7 @@ function report(c,job){
   act.lbRow=i=>inspect("逐样本轨迹",details("核验结论",rows[i].verification)+c.pre(rows[i]));
   return '<h2>配对结果</h2>'+figure.svg+table("实验臂|文章族|均值|配对差|95% 区间|校正 p|缺失",series)+
     hint("按文章族配对。查询在族内平均。少于两对时不推断区间或显著性。未观测值显示为 —。")+
-    bar(...["csv","json","md","tex","png","svg","pdf"].map(x=>btn("lbOut",x.toUpperCase(),x)))+
+    bar(btn("lbAudit","独立复算"),...["csv","json","md","tex","png","svg","pdf"].map(x=>btn("lbOut",x.toUpperCase(),x)))+
     details("统计量与对照",summary)+details("行业分层",job.result.industry)+details("时间分层",job.result.epoch)+
     '<h2>样本轨迹</h2>'+hint("选择一行查看排序、上下文、正文变动与事实核验。")+
     table("文章族|问题|实验臂|预算使用|核验|主指标",rows.map(x=>[h(x.family.slice(0,12)),h(x.query_id.slice(0,10)),x.arm,x.tokens,c.tag(x.verification.status),num(x[summary.metric])]),"lbRow");
@@ -184,7 +188,7 @@ function wizard(c,home,v={}){
     '<h2>预注册与实验臂</h2>'+group(text("lbTitle","实验名称",v.title||"检索预算与证据保留")+text("lbHyp","待检验假设",v.hypothesis||"切片方式影响预算内证据保留。"))+
     '<div id="lbArms"></div><label id="lbAuthLabel"><input type="checkbox" id="lbAuth"> 已获得所选文章的本地实验授权</label>'+
     '<label><input type="checkbox" id="lbReg"> 确认冻结配置与输入版本。仅在本机执行。</label>'+
-    bar(btn("lbPreview","检查实验臂"),primary("lbRun","预注册并运行"));
+    bar(btn("lbPreview","检查实验臂"),btn("lbQC","样本质控"),primary("lbRun","预注册并运行"));
   function family(){
     const demo=value("lbData")==="demo";
     const items=demo?boot.experiment.families.map(x=>[x.id,x.article.split("。")[0]]):project.articles.map(x=>[x.name,x.name+" · v"+x.revision]);
@@ -215,6 +219,11 @@ function wizard(c,home,v={}){
     if(["lbData","lbDesign"].includes(e.target.id))design();
     if(!e.target.closest("#lbArms")&&!["lbReg","lbAuth"].includes(e.target.id))$("#lbArms").innerHTML="";
     if(e.target.id!=="lbReg")$("#lbReg").checked=false;
+  };
+  act.lbQC=async()=>{
+    const r=await api("lab2/quality",{space,config:readStudy(c)});
+    inspect("样本质控",'<section id="qcSamples">'+tag(r.status)+hint("按文章族检查模板、泄漏和样本独立性。未测量的项目保持未知。")+
+      c.table("问题|等级",r.issues.slice(0,80).map(x=>[h(x.code),h(x.severity)]))+details("样本与分层",r)+"</section>");
   };
   act.lbPreview=async()=>{
     const config=readStudy(c);

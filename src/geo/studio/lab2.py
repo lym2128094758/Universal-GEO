@@ -181,6 +181,39 @@ def install(app, store):
         check(p["space"])
         return Study.model_validate(p["config"]).expand()
 
+    @app.post("/api/lab2/quality")
+    def quality_check(p: dict):
+        from geo.studio.lab2_design import prepare
+        from geo.studio.qc5 import quality
+
+        check(p["space"])
+        c = Study.model_validate(p["config"])
+        if c.dataset == "project" and not c.authorized:
+            raise PermissionError()
+        exp, links = prepare(store, p["space"], c)
+        return quality(exp, links)
+
+    @app.post("/api/lab2/audit")
+    def rerun_stats(p: dict):
+        from geo.studio.qc5 import audit_export
+
+        s = p["space"]
+        check(s)
+        records = store.rows(
+            """SELECT payload,result FROM geo_studio.jobs
+            WHERE space=:s AND id=:id AND kind='lab2_experiment' AND status='done'""",
+            s=s,
+            id=str(UUID(p["job"])),
+        )
+        if not records:
+            raise PermissionError()
+        row = records[0]
+        return audit_export(
+            {"registration": row["payload"], "result": row["result"]},
+            space=s,
+            store=store,
+        )
+
     @app.post("/api/lab2/run")
     def run(p: dict):
         s = p["space"]
