@@ -6,11 +6,11 @@
 |---|---|---|---|---|---|---|---|---|---|
 |002-01|真实性与执行器|P0|001|原一三|逐项回放和逆向恢复|scripts/ops2_acceptance.py · test_ops2_acceptance|TESTED|01、03，需与工作台核对|28bb11a|
 |002-02|规划选型|P1|001|原六|匹配限制和独立留出|build_planning/adaptive.py · test_plan2|TESTED|04，静态问题单列|286a664|
-|002-03|多轮文章、编辑、模拟、治理|P0|002-01、02|原二四六七十|保存、授权、重算和回退|studio/flow.py、research2.py · test_flow2_pg|IN_PROGRESS|06、07，待浏览器验收|工作区|
-|002-04|审核、收益、观测|P0|001|原八九十三|历史任务与观测隔离|studio/review2.py、obs2.py · test_review2_pg|IN_PROGRESS|05、08、11，缺真实人工裁决|工作区|
-|002-05|实验、学习、恢复|P0|002-03|原十一十二十四|实库、合成影子、灾备|studio/lab2.py、dr2.py · test_lab2_pg|IN_PROGRESS|09、10、14，待恢复|工作区|
-|002-06|交付与回归|P0|002-01 至 05|原十五至十七|十二演示、矩阵、源码和归档|scripts/studio2_browser.cjs · tests|IN_PROGRESS|12 至 18|工作区|
-|003-01|文档图、查询、诊断|P1|002|追加四|CASE-001 本地复验并隔离候选特征|studio/article.py · tests/unit|BACKLOG|未运行，歧义保留未知|—|
+|002-03|多轮文章、编辑、模拟、治理|P0|002-01、02|原二四六七十|保存、授权、重算和回退|studio/flow.py、research2.py · test_flow2_pg|PARTIAL|06、07、12，14 项接入|b3a37d0|
+|002-04|审核、收益、观测|P0|001|原八九十三|历史任务与观测隔离|studio/review2.py、obs2.py · test_review2_pg|PARTIAL|05、08、11，缺真实人工裁决|f0d8679、1e9671f|
+|002-05|实验、学习、恢复|P0|002-03|原十一十二十四|实库、合成影子、灾备|studio/lab2.py、dr2.py · test_lab2_pg|TESTED|09、10、14，独立库一致|05e3e4f、1e9671f|
+|002-06|交付与回归|P0|002-01 至 05|原十五至十七|十二演示、矩阵、源码和归档|scripts/studio2_browser.cjs · tests|TESTED|12 至 18，915 项与末次专项|b3a37d0|
+|003-01|文档图、查询、诊断|P1|002|追加四|CASE-001 本地复验并隔离候选特征|studio/docgraph3.py · tests/unit|IN_PROGRESS|图结构已初测，歧义保留未知|—|
 |004-01|策略编译、参数和冲突|P1|003|追加五|多操作冲突及反例测试|build_strategy · tests/unit|BACKLOG|未运行，禁止正式启用|—|
 |005-01|配置实验与样本质量|P1|004|追加六|验证切分、重复、泄漏和来源|build_lab · tests/unit|BACKLOG|未运行|—|
 |006-01|规划与独立真值|P1|005|追加七|独立穷举、预算、间隙与边界|build_planning · tests/unit|BACKLOG|未运行|—|

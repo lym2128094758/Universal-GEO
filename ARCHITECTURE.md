@@ -43,3 +43,7 @@ flowchart TD
 |网关、回放与核验|src/geo/infrastructure/llm、studio/gateway.py、build_audit、build_verify|
 |实验、观测与学习|src/geo/build_lab、studio/observe.py、build_learning|
 |运行与工作台|src/geo/studio、migrations/versions/0026_studio.py、scripts/Geo-Database.ps1|
+
+## BUILD-002 追加路径
+
+工作台 flow.py 按项目与文章版本计算计划并绑定查询、冻结位置、授权事实摘要和局部停用状态。批准后逐轮调用原执行器并复核。反馈通过版本锁追加修订。research2 保存候选域，review2 保存隔离评审，lab2 共用任务租约与检查点，obs2 独立记录来源。dr2 从一致快照恢复至验证库并逐表比对。未改变 0026_studio。
