@@ -1,0 +1,24 @@
+# Universal GEO 持续研发路线
+
+任务号为工作包号加模块序号。下表为实际台账，具体变更按提交追加至 SYSTEM_BUILD_PROGRESS 与 CHANGELOG。各项验收限本机研究，正式验收由负责人执行。需求来自 BUILD-002 原任务和持续自主研发指令对应章。运行证据根目录为 D:/gpt/outputs/GEO-SYSTEM-BUILD-编号。
+
+|任务 ID|模块与任务|优先级|依赖|来源|验收条件|代码 / 测试|状态|证据和遗留|提交|
+|---|---|---|---|---|---|---|---|---|---|
+|002-01|真实性与执行器|P0|001|原一三|逐项回放和逆向恢复|scripts/ops2_acceptance.py · test_ops2_acceptance|TESTED|01、03，需与工作台核对|28bb11a|
+|002-02|规划选型|P1|001|原六|匹配限制和独立留出|build_planning/adaptive.py · test_plan2|TESTED|04，静态问题单列|286a664|
+|002-03|多轮文章、编辑、模拟、治理|P0|002-01、02|原二四六七十|保存、授权、重算和回退|studio/flow.py、research2.py · test_flow2_pg|IN_PROGRESS|06、07，待浏览器验收|工作区|
+|002-04|审核、收益、观测|P0|001|原八九十三|历史任务与观测隔离|studio/review2.py、obs2.py · test_review2_pg|IN_PROGRESS|05、08、11，缺真实人工裁决|工作区|
+|002-05|实验、学习、恢复|P0|002-03|原十一十二十四|实库、合成影子、灾备|studio/lab2.py、dr2.py · test_lab2_pg|IN_PROGRESS|09、10、14，待恢复|工作区|
+|002-06|交付与回归|P0|002-01 至 05|原十五至十七|十二演示、矩阵、源码和归档|scripts/studio2_browser.cjs · tests|IN_PROGRESS|12 至 18|工作区|
+|003-01|文档图、查询、诊断|P1|002|追加四|CASE-001 本地复验并隔离候选特征|studio/article.py · tests/unit|BACKLOG|未运行，歧义保留未知|—|
+|004-01|策略编译、参数和冲突|P1|003|追加五|多操作冲突及反例测试|build_strategy · tests/unit|BACKLOG|未运行，禁止正式启用|—|
+|005-01|配置实验与样本质量|P1|004|追加六|验证切分、重复、泄漏和来源|build_lab · tests/unit|BACKLOG|未运行|—|
+|006-01|规划与独立真值|P1|005|追加七|独立穷举、预算、间隙与边界|build_planning · tests/unit|BACKLOG|未运行|—|
+|007-01|生命周期与影子学习|P1|006|追加八|撤权回放和准入核验|build_lifecycle · tests/integration|BACKLOG|待可信审批环境|—|
+|008-01|模型服务与资源|P1|007|追加九|实测已有模型，缺失项 NOT_RUN|infrastructure · tests/unit|BACKLOG|下载权重须授权|—|
+|009-01|工作台交互|P2|008|追加十|端到端浏览器实测与录制|studio/web · scripts|BACKLOG|未运行|—|
+|010-01|性能与可靠性|P0|009|追加十一|六档长文及故障恢复|studio · tests/integration|BACKLOG|未运行|—|
+|011-01|独立压力验收|P0|010|追加十二|复核缺陷及独立回归|tests · scripts|BACKLOG|须独立审查|—|
+|012-01|论文实验复算|P1|011|追加十三|绑定版本与原始结果，独立复算|build_lab · tests|BACKLOG|未运行|—|
+
+012 后按实际缺陷决定 013 以后的任务。先处理数据、授权和结算错误，再处理核心流程和性能。未完成的事项不能仅因缺少模型而全部跳过。
