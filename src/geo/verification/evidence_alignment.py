@@ -120,6 +120,18 @@ def compare_evidence(
         accepted.update(map(lexical_form, propositions(text)))
     current = Counter(map(lexical_form, terminal))
     original_counts = Counter(map(lexical_form, initial))
+    # An authenticated claim can still be a copied lead. Only compare complete
+    # propositions, preserve existing repetitions, and permit one-for-one moves.
+    lead_forms = {
+        lexical_form(line)
+        for line in (*initial, *terminal)
+        if re.match(r"^(?:结论|办理结论|执行结论|选用结论|摘要)[：:]", line)
+    }
+    duplicate_leads = {
+        key: current[key] - original_counts[key]
+        for key in sorted(lead_forms)
+        if key and current[key] > max(1, original_counts[key])
+    }
     missing_repetitions = original_counts - current
     missing = [item for item in initial if lexical_form(item) not in current]
     additions = [item for item in terminal if lexical_form(item) not in accepted]
@@ -174,6 +186,7 @@ def compare_evidence(
     if (
         protected_changed
         or raw["status"] == "BLOCKED"
+        or duplicate_leads
         or contradiction
         or unsupported_numbers
     ):
@@ -193,6 +206,7 @@ def compare_evidence(
         "evidence_grade": "INDEPENDENT_CONSERVATIVE_RULES",
         "missing_source_claims": missing,
         "missing_occurrences": dict(missing_repetitions),
+        "duplicate_leads": duplicate_leads,
         "unsupported_candidate_claims": additions,
         "unsupported_quantities": unsupported_numbers,
         "explicit_numeric_conflict": contradiction,
