@@ -28,7 +28,7 @@ async function suite(){
  const marker=s=>"图书馆 · 隔离测试 "+(s===a?"A":"B");
  const writes=[], errors=[];
  let confirmations=0, realFixture=false, decline=false, imports=0, articleName="";
- let hold=null, fail=false;
+ let hold=null, fail=false, draftPatch=null, baseDoc=null;
  const pause=match=>{
    const gate={match,hit:deferred(),send:deferred(),sent:deferred()};
    hold=gate;return gate;
@@ -84,9 +84,11 @@ async function suite(){
      fixture.articles[0].body.text="# "+marker(s)+"\n\n仅供复测。";
      fixture.articles[0].body.query=marker(s);
      fixture.articles[0].body.frozen=[];
+     delete fixture.articles[0].body.queries;
+     baseDoc={...fixture.articles[0].body,revision:fixture.articles[0].revision};
      return reply({json:fixture});
    }
-   if(url==="/api/flow/draft"&&verb==="GET")return reply({json:[{revision:s===a?2:7,body:{revision:-1}}]});
+   if(url==="/api/flow/draft"&&verb==="GET")return reply({json:[{revision:s===a?2:7,body:draftPatch?{...baseDoc,...draftPatch}:{revision:-1}}]});
    if(verb==="GET")return gate?reply({response:await r.fetch()}):r.continue();
    if(verb==="POST"&&(url==="/api/diagnose"||realFixture&&["/api/plan","/api/verify","/api/research2/dsl"].includes(url)&&!post.save&&ids.includes(post.space)))return reply({response:await r.fetch()});
    if(verb==="POST"&&["/api/flow/draft","/api/save"].includes(url)){
@@ -184,6 +186,26 @@ async function suite(){
  await choose("同名文件另存",articleName);
  await p.waitForFunction(()=>document.querySelector("#editor")?.value==="同名文件另存");
  record("same_name_preserves_old", (await p.locator("main h1").first().innerText()).includes(articleName+" (2)"));
+ for(const [key,patch] of Object.entries({
+   query:{query:"查询修订"},more:{queries:[marker(a),"草稿第二问"]},format:{format:"text"},frozen:{frozen:[[0,1]]}
+ })){
+   draftPatch=patch;
+   await load();await p.waitForSelector('main[data-ready="1"]');
+   await p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
+   const offered=await p.locator("[data-act=loadDraft]").count();
+   let restored=false;
+   if(offered){
+     await click("loadDraft");
+     await p.waitForSelector('main[data-ready="1"]');
+     await p.waitForFunction(()=>window.pending15===0);
+     const content=await p.locator("main").innerText();
+     restored=key==="query"?await p.inputValue("#query")==="查询修订":
+          key==="more"?content.includes("草稿第二问"):
+          key==="format"?await p.inputValue("#format")==="text":content.includes("1 处冻结");
+   }
+   record("recover_only_"+key,!!offered&&restored);
+ }
+ draftPatch=null;
  realFixture=true;fail=false;
  await p.goto(origin+"/");await p.waitForSelector('main[data-ready="1"]');
  const failedPages=[];

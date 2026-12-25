@@ -1981,9 +1981,20 @@ function editorShelf(){
  saved.then(rows=>{
   if(token!==draftToken || !$("#editor"))return;
   draftBase=rows[0]?.revision||0;
-  if(rows.length && rows[0].body.revision===rev && rows[0].body.text!==doc.text){
+  const pending=rows[0]?.body;
+  if(pending?.revision!==rev)return;
+  const content=d=>JSON.stringify([d.text,d.query,d.format,d.frozen,d.queries??[d.query].filter(Boolean)]);
+  const candidate={...doc,...pending};
+  if(!pending.queries && pending.query!==doc.query){
+    candidate.queries=[...new Set([pending.query,...(doc.queries||[]).slice(1)].filter(Boolean))];
+  }
+  if(content(candidate)!==content(doc)){
    $("#draftHint").innerHTML=btn("loadDraft","恢复未提交草稿");
-   act.loadDraft=()=>{Object.assign(doc,rows[0].body); delete doc.revision;dirty=true;reset();return go(1)};
+   act.loadDraft=()=>{
+     if(!ownsDraft() || (dirty&&!confirm("恢复草稿将替换当前修改，是否继续？")))return;
+     const {text,query,format,frozen,queries}=candidate;
+     Object.assign(doc,{text,query,format,frozen,queries});dirty=true;reset();return go(1);
+   };
   }
  }).catch(error);
  const wrap=document.createElement("div");
@@ -2034,6 +2045,7 @@ function editorShelf(){
   undoStack.push(last);if(undoStack.length>60)undoStack.shift();
   redoStack=[];last=doc.text;schedule();
  });
+ $("#format").addEventListener("change",schedule);
  $("#query").addEventListener("input",()=>{doc.queries=[doc.query,...queries.slice(1)].filter(Boolean);schedule()});
  function step(from,to){
   if(doc.frozen.length)throw Error("请先解除冻结");

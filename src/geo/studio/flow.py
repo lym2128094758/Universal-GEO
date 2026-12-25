@@ -794,17 +794,33 @@ def install(app, store):
     @app.post("/api/flow/draft")
     def draft(p: dict):
         s, n = p["space"], p["name"]
-        if not store.read("_", "project", s) or not n or len(p["text"]) > 500000:
+        if (
+            not store.read("_", "project", s)
+            or not isinstance(n, str)
+            or not n.strip()
+            or not isinstance(p["text"], str)
+            or len(p["text"]) > 500000
+            or p["format"] not in ("text", "markdown", "html")
+            or not isinstance(p["query"], str)
+            or any(type(p[k]) is not int or p[k] < 0 for k in ("revision", "base"))
+        ):
             raise ValueError("无效草稿")
-        if p["revision"]:
-            document(store, s, n, p["revision"])
-        return store.save(
-            s,
-            "draft",
-            n,
-            {k: p[k] for k in ("text", "query", "revision", "format", "frozen")},
-            p["base"],
-        )
+        check_frozen(p["text"], p["frozen"])
+        body = {k: p[k] for k in ("text", "query", "revision", "format", "frozen")}
+        if "queries" in p:
+            if not isinstance(p["queries"], list) or not all(
+                isinstance(q, str) for q in p["queries"]
+            ):
+                raise ValueError("无效目标查询")
+            body["queries"] = p["queries"]
+        with store.engine.begin() as db:
+            db.execute(sql("LOCK TABLE geo_studio.records IN SHARE ROW EXCLUSIVE MODE"))
+            writer = store.bind(db)
+            if p["revision"]:
+                document(writer, s, n, p["revision"])
+            elif writer.read(s, "article", n):
+                raise Conflict("article already exists")
+            return writer.save(s, "draft", n, body, p["base"])
 
     @app.get("/api/flow/draft")
     def drafts(space: str, name: str):
