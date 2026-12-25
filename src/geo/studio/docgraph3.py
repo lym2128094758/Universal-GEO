@@ -396,7 +396,9 @@ def _claims(g, s, ids):
             _edge(g, claim["id"], scope["id"], "QUALIFIED_BY")
 
 
-def build_graph(text: str, glossary: dict | None = None, *, fmt="markdown") -> dict:
+def build_graph(
+    text: str, glossary: dict | None = None, *, fmt="markdown", _ir=None
+) -> dict:
     """Construct a deterministic local projection, without resolving external links."""
     if not isinstance(text, str) or not text.strip() or len(text) > 500000:
         raise ValueError("invalid article")
@@ -404,14 +406,20 @@ def build_graph(text: str, glossary: dict | None = None, *, fmt="markdown") -> d
     if fmt not in ("markdown", "text"):
         raise ValueError("invalid format")
     version = uuid5(NAMESPACE_URL, fmt + ":" + text)
-    ir = parse_document(
-        text.encode(),
-        fmt,
-        version_id=version,
-        tenant_id=UUID(int=0),
-        source_uri="studio://article/" + str(version),
-        parser_version=PASTE_PARSER_VERSION,
+    ir = (
+        _ir
+        if _ir is not None
+        else parse_document(
+            text.encode(),
+            fmt,
+            version_id=version,
+            tenant_id=UUID(int=0),
+            source_uri="studio://article/" + str(version),
+            parser_version=PASTE_PARSER_VERSION,
+        )
     )
+    if ir.article_version_id != version or ir.input_format != fmt:
+        raise ValueError("article snapshot mismatch")
     collections = (
         "sections",
         "paragraphs",

@@ -144,8 +144,13 @@ def choices(state, context, blocked):
     omitted = {}
     seen = set()
     occurrences = Counter()
+    heading_depth = 0
     for m in spans(t):
         target = m[0]
+        previous_depth = heading_depth
+        heading = re.match(r"^(#{1,6})\s", t[m.start() : m.start() + 7])
+        if heading:
+            heading_depth = len(heading[1])
         anchor = digest(target, occurrences[target])[:12]
         occurrences[target] += 1
         if target.startswith("|"):
@@ -167,6 +172,15 @@ def choices(state, context, blocked):
                 or context["strategies"]
                 and sid not in context["strategies"]
             ):
+                continue
+            if (
+                code == "11A"
+                and heading
+                and heading_depth <= previous_depth + 1
+                and not state["frozen"]
+                and not state["edited"]
+            ):
+                omitted[op] = "NOT_A_HEADING_GAP"
                 continue
             if code == "04D" and "↑" not in target:
                 continue

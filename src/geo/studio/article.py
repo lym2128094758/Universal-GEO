@@ -118,11 +118,11 @@ def read_document(raw, fmt):
     }
 
 
-def analyze(text, query="", fmt="markdown"):
-    if not text.strip() or len(text) > 500000:
+def parse_snapshot(text, fmt="markdown"):
+    if not isinstance(text, str) or not text.strip() or len(text) > 500000:
         raise ValueError("invalid article")
     version = uuid5(NAMESPACE_URL, fmt + ":" + text)
-    ir = parse_document(
+    return parse_document(
         text.encode(),
         fmt,
         version_id=version,
@@ -130,6 +130,15 @@ def analyze(text, query="", fmt="markdown"):
         source_uri="studio://article/" + str(version),
         parser_version=PASTE_PARSER_VERSION,
     )
+
+
+def analyze(text, query="", fmt="markdown", *, _ir=None):
+    ir = parse_snapshot(text, fmt) if _ir is None else _ir
+    version = ir.article_version_id
+    if _ir is not None and (
+        ir.input_format != fmt or ir.content_sha256 != sha256(text.encode()).hexdigest()
+    ):
+        raise ValueError("article snapshot mismatch")
     ctx = Context(
         ir, audit_ax(ir), facts_available=False, query_terms=tuple(query.split())
     )

@@ -1,5 +1,5 @@
-# BUILD-010 · IN_PROGRESS
+# BUILD-011 · IN_PROGRESS
 
-BUILD-009 · 工作台搜索、筛选导出、Markdown 编辑与精确冻结 · PARTIAL。24 页巡检、258 帧实录、筛选排序、撤销、深色主题与面板调整通过。独立 Chromium 复验 LF、CRLF、emoji 及首行空白坐标。长表在客户端分页。富文本支持 Markdown 格式命令，未提供通用所见即所得编辑。
+BUILD-010 · 长文解析复用、实验批量复核和日志轮转 · TESTED。六档原文指纹、候选摘要、核验与补丁一致。10 万字合成标题样本单次墙钟 1428.96 降到 1172.38 毫秒，执行次数 334 降到 1。40 项专项通过。服务日志按 2 MB 轮转，保留四个旧文件，错误只记类型。真实长时间负载未验证。
 
-按 AUTONOMOUS_ROADMAP 和持续指令继续 010-01。保留既有验收、在研文件与本地原件。启动 .\Start-GEO.ps1 -NoBrowser，测试用独立库。
+按 AUTONOMOUS_ROADMAP 和持续指令继续。保留既有验收和本地原件，启动 .\Start-GEO.ps1 -NoBrowser，测试用独立库。

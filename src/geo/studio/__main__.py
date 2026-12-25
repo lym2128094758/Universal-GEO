@@ -2,8 +2,10 @@
 
 import argparse
 import json
+import logging
 import os
 import threading
+from logging.config import dictConfig
 from pathlib import Path
 
 import uvicorn
@@ -16,12 +18,65 @@ from geo.studio.service import DEMO, ROOT, generate, overview, seed, snapshot_st
 from geo.studio.store import Store
 
 
+class SafeFormatter(logging.Formatter):
+    def format(self, record):
+        if record.exc_info:
+            event = record.exc_info[0].__name__
+        elif record.msg in (
+            "Application startup complete.",
+            "Application shutdown complete.",
+            "Shutting down",
+            "Waiting for application startup.",
+            "Waiting for application shutdown.",
+        ):
+            event = record.msg
+        else:
+            event = "server-event"
+        return f"{self.formatTime(record)} {record.levelname} {event}"
+
+
+def configure_logs(root):
+    """Keep lifecycle notices and exception types, never exception payloads or URLs."""
+    dictConfig(
+        {
+            "version": 1,
+            "disable_existing_loggers": False,
+            "formatters": {"safe": {"()": SafeFormatter}},
+            "handlers": {
+                "studio": {
+                    "class": "logging.handlers.RotatingFileHandler",
+                    "filename": str(root / "service-runtime.log"),
+                    "encoding": "utf-8",
+                    "maxBytes": 2_000_000,
+                    "backupCount": 4,
+                    "formatter": "safe",
+                }
+            },
+            "loggers": {
+                "uvicorn": {
+                    "handlers": ["studio"],
+                    "level": "INFO",
+                    "propagate": False,
+                },
+                "uvicorn.error": {"handlers": [], "level": "INFO", "propagate": True},
+                "uvicorn.access": {"handlers": [], "propagate": False},
+            },
+        }
+    )
+
+
 def serve(engine):
     ROOT.mkdir(parents=True, exist_ok=True)
+    configure_logs(ROOT)
     app = studio(engine)
     server = uvicorn.Server(
         uvicorn.Config(
-            app, host="127.0.0.1", port=8763, access_log=False, proxy_headers=False
+            app,
+            host="127.0.0.1",
+            port=8763,
+            access_log=False,
+            proxy_headers=False,
+            log_config=None,
         )
     )
     sentinel = ROOT / f"stop-{os.getpid()}"

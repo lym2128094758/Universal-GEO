@@ -330,13 +330,18 @@ def execute_study(store, job, pulse):
             raise ValueError("预注册数据已变化，请重新预注册")
         if links and content_stamp(store, s) != p["scope"]:
             raise PermissionError("资料或策略版本已变化，须重新审核")
+        latest = {r["name"]: r for r in store.read(s, "article")} if links else {}
         for v in links.values():
-            current = store.read(s, "article", v["name"])[0]
+            current = latest.get(v["name"])
+            if current is None:
+                raise ValueError("原文已不可用，请重新预注册")
             if (
                 current["revision"] != v["revision"]
                 or checksum(current["body"]) != v["hash"]
             ):
                 raise ValueError("版本已变化，请重新预注册")
+
+        return latest
 
     check()
     cells = [(f, a) for f in exp.selected for a in exp.arms]
@@ -366,7 +371,7 @@ def execute_study(store, job, pulse):
             for group in groups:
                 if all((f.id, a.id, q.id) in done for q in group):
                     continue
-                check()
+                current_articles = check()
                 flow = None
                 target = f
                 link = links.get(f.id, {})
@@ -386,9 +391,7 @@ def execute_study(store, job, pulse):
                     target = f.model_copy(update={"versions": {a.id: flow["text"]}})
                 body = target.versions.get(a.id, f.article)
                 frozen = (
-                    store.read(s, "article", link["name"])[0]["body"]["frozen"]
-                    if link
-                    else []
+                    current_articles[link["name"]]["body"]["frozen"] if link else []
                 )
                 report = verify(f.article, body, frozen=frozen)
                 local = exp.model_copy(update={"arms": (a,), "families": (target,)})

@@ -5,7 +5,7 @@ import re
 from collections import defaultdict
 from statistics import mean
 
-from geo.studio.article import analyze
+from geo.studio.article import analyze, parse_snapshot
 from geo.studio.docgraph3 import build_graph
 
 VERSION = "research/3.1"
@@ -290,7 +290,8 @@ def diagnose(text, queries, *, industry="通用", glossary=None, fmt="markdown")
         raise ValueError("未知行业")
     if fmt not in ("markdown", "text"):
         raise ValueError("请先转换为文本或 Markdown")
-    g = build_graph(text, glossary, fmt=fmt)
+    snapshot = parse_snapshot(text, fmt)
+    g = build_graph(text, glossary, fmt=fmt, _ir=snapshot)
     # Attributions such as "某机构指出" identify speakers, not retrievable documents.
     anchored = set()
     for e in g["evidence"]:
@@ -308,7 +309,7 @@ def diagnose(text, queries, *, industry="通用", glossary=None, fmt="markdown")
             anchored.add(e["id"])
     for claim in g["claims"]:
         claim["locator_ids"] = [eid for eid in claim["evidence_ids"] if eid in anchored]
-    frozen = analyze(text, queries[0] if queries else "", fmt)["features"]
+    frozen = analyze(text, queries[0] if queries else "", fmt, _ir=snapshot)["features"]
     matches = match_queries(g, queries, INDUSTRIES[industry], glossary or {})
     risk = conflicts(g)
     seen = defaultdict(set)
