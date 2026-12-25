@@ -281,6 +281,26 @@ def analyze(text, query="", fmt="markdown", *, _ir=None):
     return graph
 
 
+def checked_span(source, pair):
+    """Offsets are Unicode code points in the unmodified string, end exclusive."""
+    if (
+        not isinstance(source, str)
+        or not isinstance(pair, (list, tuple))
+        or len(pair) != 2
+        or not all(type(v) is int for v in pair)
+        or not 0 <= pair[0] < pair[1] <= len(source)
+    ):
+        raise ValueError("位置必须为原文内的非空整数区间")
+    return pair
+
+
+def check_frozen(source, ranges):
+    if not isinstance(ranges, list):
+        raise TypeError("冻结范围必须为列表")
+    for pair in ranges:
+        checked_span(source, pair)
+
+
 def anchored_value(value, quote, *, source=None, offset=0):
     """A selected substring may not truncate a signed or grouped numeric token."""
     raw = str(value)
@@ -348,13 +368,9 @@ def timeline(records, cutoff):
         }
         if r["start"] >= r["end"]:
             raise ValueError("invalid validity")
-        a, b = r["span"]
-        if (
-            not 0 <= a < b <= len(r["source_text"])
-            or r["source_text"][a:b] != r["quote"]
-            or not anchored_value(
-                r["value"], r["quote"], source=r["source_text"], offset=a
-            )
+        a, b = checked_span(r["source_text"], r["span"])
+        if r["source_text"][a:b] != r["quote"] or not anchored_value(
+            r["value"], r["quote"], source=r["source_text"], offset=a
         ):
             raise ValueError("bad source anchor")
         groups.setdefault((r["subject"], r["attribute"], r.get("scope")), []).append(r)

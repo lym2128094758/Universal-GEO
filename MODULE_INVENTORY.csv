@@ -52,3 +52,4 @@
 023-01,在预览、执行和接受前重查绑定来源及文章版本,TESTED,src/geo/studio/flow.py,见 BUILD-023 阶段验收
 024-01,区分漂移漏检、短暂恢复、复发与右删失,TESTED,scripts/drift24_eval.py,见 BUILD-024 阶段验收
 025-01,恢复实验前复算预注册分组并拒绝清单错配,TESTED,src/geo/build_lab/runner.py,见 BUILD-025 阶段验收
+026-01,统一校验冻结选区与原文证据的整数位置,TESTED,src/geo/studio/article.py,见 BUILD-026 阶段验收

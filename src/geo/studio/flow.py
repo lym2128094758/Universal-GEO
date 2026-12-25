@@ -20,7 +20,7 @@ from geo.build_strategy import catalog, execute, fingerprint
 from geo.build_strategy.engine import CONCLUSION, FACTS
 from geo.build_verify import verify
 from geo.studio import recall17
-from geo.studio.article import analyze, timeline
+from geo.studio.article import analyze, check_frozen, timeline
 from geo.studio.store import Conflict, encoded
 
 OPS = {o["operation_id"]: o for o in catalog()["operations"]}
@@ -68,7 +68,9 @@ def document(store, space, name, revision):
     rows = store.read(space, "article", name)
     if not rows or revision != rows[0]["revision"]:
         raise Conflict("source revision changed")
-    return rows[0]["body"]
+    body = rows[0]["body"]
+    check_frozen(body["text"], body["frozen"])
+    return body
 
 
 def active_evidence(store, space, scope, today):

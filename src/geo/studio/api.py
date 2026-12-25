@@ -23,7 +23,14 @@ from geo.build_lifecycle import apply_event, profiles, scan_space, schedule
 from geo.build_planning import ALGORITHMS
 from geo.build_strategy import catalog, execute, fingerprint
 from geo.infrastructure.db.session import create_db_engine, database_url
-from geo.studio.article import analyze, project_evidence, read_document, timeline
+from geo.studio.article import (
+    analyze,
+    check_frozen,
+    checked_span,
+    project_evidence,
+    read_document,
+    timeline,
+)
 from geo.studio.gateway import catalogue
 from geo.studio.observe import MODES, PLATFORMS, PRODUCTS, load_answers, trend
 from geo.studio.service import (
@@ -62,6 +69,7 @@ def guarded(store, space, body, operation="OP_01A"):
             or body["text"] != current["body"]["text"]
         ):
             raise Conflict("save revision before execution")
+        check_frozen(current["body"]["text"], current["body"]["frozen"])
         return {
             **body,
             "frozen": current["body"]["frozen"],
@@ -69,6 +77,7 @@ def guarded(store, space, body, operation="OP_01A"):
         }
     if body.get("revision"):
         raise Conflict("missing revision")
+    check_frozen(body["text"], body.get("frozen", []))
     return body
 
 
@@ -276,9 +285,7 @@ def studio(engine=None, workers=2):
                 raise ValueError("文章名称、格式或冻结范围无效")
             if not body["text"].strip() or len(body["text"]) > 500000:
                 raise ValueError("请输入文章正文")
-            for a, b in body.get("frozen", []):
-                if not 0 <= a < b <= len(body["text"]):
-                    raise ValueError("冻结范围失效")
+            check_frozen(body["text"], body["frozen"])
         if kind == "knowledge":
             for field in (
                 "source",
@@ -290,6 +297,8 @@ def studio(engine=None, workers=2):
             ):
                 if not isinstance(body.get(field), str) or not body[field].strip():
                     raise ValueError("请填写资料、主体、属性与版本")
+            if "span" in body and not body.get("revoked"):
+                checked_span(body.get("source_text"), body["span"])
             timeline([body], body["recorded"])
         if kind == "settings":
             body = {k: body[k] for k in ("provider", "model", "version", "reasoning")}
@@ -390,6 +399,7 @@ def studio(engine=None, workers=2):
                 raise Conflict("source changed")
             digest = sha256(source.encode()).hexdigest()
             frozen = entry["body"]["frozen"]
+        check_frozen(source, frozen)
         return verify(
             source,
             p["candidate"],
