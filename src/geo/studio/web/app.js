@@ -154,7 +154,7 @@ let boot,
 const qs = () => "?space=" + encodeURIComponent(space);
 const fetchProject = async () => (project = await api("project" + qs()));
 const save = (kind, name, body, base = 0) =>
-  api("save", { kind, name, body, base, space });
+  api("save", { kind, name, body, base, space, ...(kind==="article" && base===0 ? {draft_base:draftBase} : {}) });
 function modal(t, body, ok, action) {
   const d = $("dialog");
   d.innerHTML =
@@ -172,6 +172,7 @@ const reset = () => {
 function loadDoc(entry) {
   clearTimeout(draftTimer); draftToken++; undoStack=[];redoStack=[];
   rev = entry?.revision || 0;
+  draftBase = entry?.draftRevision ?? 0;
   doc = structuredClone(
     entry?.body || {
       name: "新文章",
@@ -486,7 +487,7 @@ act.openNewDraft = async i => {
   if (dirty && !confirm("离开当前稿件并打开所选草稿？")) return;
   const [row] = await api("flow/draft"+qs()+"&name="+encodeURIComponent(entry.name)+"&expected="+entry.revision);
   const {revision, ...body} = row.body;
-  loadDoc({revision:0,body:{...body,name:entry.name}});
+  loadDoc({revision:0,draftRevision:row.revision,body:{...body,name:entry.name}});
   dirty = true;
   await go(1);
 };
@@ -2031,7 +2032,25 @@ function editorShelf(){
  const saved=api("flow/draft"+qs()+"&name="+encodeURIComponent(doc.name),undefined,ownsDraft);
  saved.then(rows=>{
   if(token!==draftToken || !$("#editor"))return;
-  draftBase=rows[0]?.revision||0;
+  const observed=rows[0]?.revision||0;
+  // An editor with an unsaved article owns only the revision it actually opened.
+  if(version===0 && observed!==draftBase){
+    if(observed){
+      $("#draftHint").innerHTML=hint("另一窗口已更新同名草稿。当前修改仍在本页。")+btn("loadDraft","重新打开最新草稿");
+      act.loadDraft=async()=>{
+        if(!ownsDraft() || !confirm("用另一窗口的最新草稿替换当前修改？"))return;
+        const before=JSON.stringify(doc);
+        const [fresh]=await api("flow/draft"+qs()+"&name="+encodeURIComponent(doc.name)+"&expected="+observed);
+        if(!ownsDraft()||before!==JSON.stringify(doc))throw Error("仍有新输入，已保留当前修改。");
+        const {revision,...body}=fresh.body;
+        loadDoc({revision:0,draftRevision:fresh.revision,body:{...body,name:doc.name}});
+        dirty=true;
+        await go(1);
+      };
+    }
+    return;
+  }
+  draftBase=observed;
   const pending=rows[0]?.body;
   if(pending?.revision!==rev)return;
   const content=d=>JSON.stringify([d.text,d.query,d.format,d.frozen,d.queries??[d.query].filter(Boolean)]);

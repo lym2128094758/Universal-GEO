@@ -50,7 +50,12 @@ def test_imported_draft_and_revision_copy(tmp_path, db, monkeypatch):
             )
         assert post("flow/draft", draft | {"space": "离线示例"}).status_code == 422
         article = {**key, "kind": "article", "body": {**draft, "text": "定稿"}}
+        assert post("save", article).status_code == 409
+        assert post("save", article | {"draft_base": 1}).status_code == 409
+        article["draft_base"] = 2
         assert post("save", article).status_code == 200
+        saved = Store(db).read(space, "article", key["name"])[0]["body"]
+        assert saved["text"] == "定稿" and saved["origin"] == origin
         history = c.get("/api/flow/draft-history", params=key).json()
         assert [r["revision"] for r in history] == [2, 1]
         assert all("body" not in r and "text" not in r for r in history)

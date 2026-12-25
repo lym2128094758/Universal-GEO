@@ -65,3 +65,4 @@
 036-01,参数或审核对象变更时撤销过期计划入口,TESTED,src/geo/studio/web/flow.js,见 BUILD-036 阶段验收
 037-01,分开逐轮与累计指标并列明配对查询数,TESTED,src/geo/studio/metrics37.py,见 BUILD-037 阶段验收
 038-01,离开编辑器前核对最新草稿快照,TESTED,src/geo/studio/web/app.js,见 BUILD-038 阶段验收
+039-01,按实际打开的草稿序号保护双窗口首版提交,TESTED,src/geo/studio/api.py,见 BUILD-039 阶段验收

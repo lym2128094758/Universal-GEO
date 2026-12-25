@@ -122,3 +122,38 @@ def test_adjacent_and_cumulative_in_real_browser(db, tmp_path, monkeypatch):
             assert v["paired"]["query"] == 2 and v["total_queries"] == 3
             assert v["by_query"][2]["query_gain"] is None
             assert v["actual_cost"] is None and v["business"] is None
+
+
+def test_first_version_fences_newer_draft_in_second_window(db, tmp_path, monkeypatch):
+    with isolated_studio(db, tmp_path, monkeypatch) as origin:
+        store = Store(db)
+        space = "研究草稿"
+        names = ["新稿并发keepDraft", "新稿并发save"]
+        for name in names:
+            store.save(
+                space,
+                "draft",
+                name,
+                {
+                    "revision": 0,
+                    "format": "text",
+                    "query": "预约",
+                    "text": "第一窗口起点",
+                    "frozen": [],
+                },
+            )
+        subprocess.run(
+            [
+                os.environ["GEO_BROWSER_NODE"],
+                "scripts/studio_concurrent39.cjs",
+                origin,
+                os.environ["GEO_BROWSER_EVIDENCE"],
+            ],
+            timeout=75,
+            check=True,
+        )
+        for name in names:
+            assert not store.read(space, "article", name)
+            drafts = store.read(space, "draft", name, history=True)
+            assert len(drafts) == 2
+            assert drafts[0]["body"]["text"] == "第二窗口更新"

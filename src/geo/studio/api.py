@@ -15,6 +15,7 @@ from uuid import UUID, uuid4
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
+from sqlalchemy import text as sql
 from sqlalchemy.exc import DBAPIError
 from sqlalchemy.exc import TimeoutError as PoolTimeout
 from starlette.middleware.trustedhost import TrustedHostMiddleware
@@ -123,6 +124,30 @@ def run_loop(store, stop, scheduler=False):
             )
             stop.wait(delay)
             delay = min(30, delay * 2)
+
+
+def first_article(store, space, name, body, payload):
+    """Serialize the first local article version with new-draft writes."""
+    expected = payload.get("draft_base")
+    if "draft_base" in payload and (type(expected) is not int or expected < 0):
+        raise ValueError("无效草稿序号")
+    with store.engine.begin() as db:
+        db.execute(sql("LOCK TABLE geo_studio.records IN SHARE ROW EXCLUSIVE MODE"))
+        writer = store.bind(db)
+        rows = writer.read(space, "draft", name)
+        revision = rows[0]["revision"] if rows else 0
+        if expected is not None:
+            if expected != revision:
+                raise Conflict("new draft changed before first save")
+        elif rows:
+            # A legacy client can submit a verbatim copy, never hide later edits.
+            draft = rows[0]["body"]
+            fields = ("text", "query", "queries", "format", "frozen", "origin")
+            if draft.get("revision") != 0 or any(
+                body.get(k) != draft.get(k) for k in fields
+            ):
+                raise Conflict("new draft version required")
+        return writer.save(space, "article", name, body, 0)
 
 
 def studio(engine=None, workers=2):
@@ -322,6 +347,12 @@ def studio(engine=None, workers=2):
             if not body["reason"].strip():
                 raise ValueError("请填写裁决原因")
             body = {**body, "publication": False}
+        if kind == "article":
+            base = p.get("base", 0)
+            if type(base) is not int or base < 0:
+                raise ValueError("无效文章版本")
+            if base == 0:
+                return first_article(store, s, p["name"], body, p)
         revision = store.save(s, kind, p["name"], body, p.get("base", 0))
         if kind == "knowledge" and body.get("revoked"):
             from geo.studio.monitor7 import scheduled
