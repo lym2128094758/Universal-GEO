@@ -44,6 +44,19 @@ async function suite(){
  const draftPosts=[];
  const flowWrites=[];
  const simulatedRun=id=>({execution_id:id,revision:baseDoc.revision,algorithm:"AUTO",original:"原稿",best:0,rejected:[],rounds:[],counts:{text_edits:0,simulated_nodes:1,replans:0,evaluated:0,model_calls:0}});
+ let recommendation=null;
+ function testRun(id){
+   const run=simulatedRun(id);
+   if(recommendation===null)return run;
+   run.best=recommendation;
+   run.rounds=["候选第一轮","候选第二轮"].map((text,i)=>({
+     id:"step"+i,name:"实验候选",verdict:"PASS",remaining:1-i,
+     diff:[["replace",i===0?"原稿":"候选第一轮",text]],
+     reward:{base:{},current:{},delta:{},local_gain:i===0&&recommendation===1?0.25:-0.15},
+     issues:[],blocks:1,plan:{},
+   }));
+   return run;
+ }
  p.on("pageerror",e=>errors.push(e.name));
  p.on("dialog",d=>{confirmations++;return decline?d.dismiss():d.accept()});
  await p.addInitScript(s=>{
@@ -72,14 +85,14 @@ async function suite(){
      if(gate){gate.hit.release();await gate.send.done}
      try{await r.fulfill(args)}finally{gate?.sent.release()}
    }
-   if(!realFixture && url==="/api/flow/runs"&&verb==="GET")return reply({json:[simulatedRun("历史存档")]});
+   if(!realFixture && url==="/api/flow/runs"&&verb==="GET")return reply({json:[testRun("历史存档")]});
    if(!realFixture && url==="/api/flow/plan"&&verb==="POST"){
      const id=post.queries[0]+"-"+post.budget;
      return reply({json:{execution_id:id,report:{operations:["one"],algorithm:"AUTO",nodes:1,cost:1},actions:[{id:"one",title:id,target:"示例",gain:1}],evidence:[],paused:[],excluded:[],model:"本机"}})
    }
    if(!realFixture && url==="/api/flow/run"&&verb==="POST"){
      flowWrites.push(post.plan);
-     return reply({json:simulatedRun(post.plan)})
+     return reply({json:testRun(post.plan)})
    }
    if(url==="/api/import"&&verb==="POST"){
      assert(ids.includes(post.space));imports++;
@@ -303,6 +316,24 @@ async function suite(){
  const retired=await p.locator("[data-act=flowRun]").count()===0;
  await resume(gate);
  record("retire_plan_during_replan",retired&&await p.locator("[data-act=flowRun]").count()===1);
+ for(const best of [0,1]){
+   recommendation=best;
+   await load();await go(15);await p.waitForSelector("#focusQs");
+   await click("flowPlan");await p.waitForSelector("[data-act=flowRun]");
+   await click("flowRun");await p.waitForSelector(".compare2");
+   const current=()=>p.locator(".compare2 section > div").last().innerText();
+   const shown=(await current()).trim();
+   const expected=best===0?"原稿":"候选第一轮";
+   const approvals=()=>p.locator("[data-act=flowAccept]");
+   const offered=await approvals().evaluateAll(xs=>xs.map(x=>Number(x.dataset.k)));
+   record("recommendation_default_"+best,shown===expected&&offered.join(",")===(best?"1":""),{shown,offered});
+   await p.locator('[data-act=inspectRound][data-k="2"]').first().click();
+   const selected=await approvals().evaluateAll(xs=>xs.map(x=>Number(x.dataset.k)));
+   record("manual_round_choice_"+best,(await current()).trim()==="候选第二轮"&&selected.join(",")==="2",{selected});
+   await load();await go(15);await p.waitForSelector("#focusQs");await click("oldRun");
+   record("historical_recommendation_"+best,(await current()).trim()===expected);
+ }
+ recommendation=null;
  realFixture=true;fail=false;
  await p.goto(origin+"/");await p.waitForSelector('main[data-ready="1"]');
  const failedPages=[];

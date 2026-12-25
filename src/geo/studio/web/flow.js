@@ -61,10 +61,10 @@ export async function flowPage(c) {
   try{
    const res=await api("flow/run",{space,plan:ref.execution_id,approve:true,only,skip});
    if(ref!==proposal)return;
-   run=res;render(run.best||run.rounds.length)
+   run=res;render(run.best ?? 0)
   }finally{if(executing===ref)executing=null}
  }
- act.oldRun=i=>{invalidate();run=history[i];render(run.best||run.rounds.length)};
+ act.oldRun=i=>{invalidate();run=history[i];render(run.best ?? 0)};
  act.inspectRound=k=>render(+k);
  act.runExport=()=>c.download("article-"+run.execution_id+".json",run);
  act.skipChange=async()=>{if(executing===proposal)return;skip.push(run.rounds[active-1].id);await execute("")};
@@ -80,18 +80,23 @@ export async function flowPage(c) {
   const x=run.counts;
   const diff=step?.diff||[["equal",run.original,run.original]];
   const side=i=>diff.map(a=>a[0]==="equal"?h(a[i]):'<mark class="'+(i===1?"removed":"added")+'">'+h(a[i])+'</mark>').join("");
-  const actions=bar(btn("inspectRound","原文",0),...run.rounds.map((r,i)=>btn("inspectRound","第 "+(i+1)+" 轮",i+1,i+1===index?"primary":"")),btn("inspectRound","推荐保留 v"+run.best,run.best));
+  const rounds=["原稿",...run.rounds.map((_,i)=>"第 "+(i+1)+" 轮")];
+  const actions=bar(...rounds.map((label,i)=>btn(
+   "inspectRound",label+(i===run.best?" · 推荐":""),i,i===index?"primary":""
+  )));
   out.innerHTML=title("逐轮对照",btn("runExport","导出记录"))+actions+
    hint("实际改文 "+x.text_edits+" 次　搜索节点 "+x.simulated_nodes+"　重新规划 "+x.replans+"　评估 "+x.evaluated+"　外部模型 "+x.model_calls)+
    (step?bar(tag(step.name),tag(step.verdict),tag("剩余 "+step.remaining+" 步")):hint("保留原始版本"))+
-   '<div class="compare2"><section><small>上一步输入</small><div>'+side(1)+'</div></section><section><small>候选正文</small><div>'+side(2)+'</div></section></div>'+
+   '<div class="compare2"><section><small>上一步输入</small><div>'+side(1)+'</div></section><section><small>'+(step?"候选正文":"原稿")+'</small><div>'+side(2)+'</div></section></div>'+
    (step?stepPanel(c,step,index)+'<h2>局部指标与查询变化</h2>'+hint("下表以最初原稿为基准，展示累计变化。")+rewardHTML(c,step.reward)+details("本轮独立核验与重新切片",{issues:step.issues,blocks:step.blocks,diagnosis:step.diagnosis})+details("顺序与约束",step.plan):"")+
    "<h2>未进入安全版本的候选</h2>"+run.rejected.map(r=>details(r.name+" · "+r.verdict,{issues:r.issues,patches:r.patches})).join("")+
    details("各轮指标与步数明细",run.rounds.map((a,i)=>({round:i+1,title:a.name,from_original:a.reward.local_gain,step_change:a.step_change})));
   inspect("审核与反馈",kv({原始版本:run.revision,安全轮次:run.rounds.length,保留建议:run.best?"第 "+run.best+" 轮":"原文",未通过:run.rejected.length})+
-   hint("每轮依赖上轮。接受第 N 轮会保留之前的安全修改。可排除当前项后重新计算。")+
-   (same?area("flowNote","",3)+bar(step?primary("flowAccept","接受至本轮",index):"",run.rounds.length?btn("flowAccept","接受全部安全修改",run.rounds.length):"",step&&proposal?btn("skipChange","拒绝此项并重算"):"",btn("flowReject","拒绝本次运行")):hint("历史版本只读"))+
+   hint("接受当前轮次会一并保留它依赖的前序修改。")+
+   (step&&index!==run.best?hint("当前查看的是第 "+index+" 轮。推荐保留"+(run.best?"第 "+run.best+" 轮":"原稿")+"。"):"")+
+   (same?area("flowNote","",3)+bar(step?primary("flowAccept","接受至第 "+index+" 轮",index):"",step&&proposal?btn("skipChange","拒绝此项并重算"):"",btn("flowReject","拒绝本次运行")):hint("历史版本只读"))+
    "<h2>逐轮局部变化</h2>"+table("轮次|本轮|累计|剩余步数",run.rounds.map((r,i)=>[i+1,change(r.step_change?.local_gain),change(r.reward.local_gain),r.remaining]))+bar(btn("go","实验对照",20),btn("go","学习资格",21)));
+  out.querySelector('[data-act="inspectRound"][data-k="'+index+'"]')?.setAttribute("aria-pressed","true");
   out.scrollIntoView({block:"start"})
  }
 }
