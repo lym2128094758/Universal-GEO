@@ -77,3 +77,4 @@
 048-01,复算限定条件与原数字主张的独立裁决,TESTED,scripts/check_condition48.py,见 BUILD-048 阶段验收
 049-01,固化受约束模型离线复算与审查交付,TESTED,scripts/verify_constrained47.py,见 BUILD-049 阶段验收
 050-01,在读取与解码前检查导入文件大小,TESTED,src/geo/studio/article.py,见 BUILD-050 阶段验收
+051-01,在 PDF 提取期间限定正文大小,TESTED,src/geo/studio/article.py,见 BUILD-051 阶段验收

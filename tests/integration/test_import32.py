@@ -67,7 +67,7 @@ def test_import_reports_specific_failures_and_leaves_no_object(
                 raise error
 
             with monkeypatch.context() as patch:
-                patch.setattr(article.subprocess, "run", fail)
+                patch.setattr(article, "pdf_text", fail)
                 check("pdf", b"%PDF-test", label)
         assert not errors
         assert not (tmp_path / "objects").exists()

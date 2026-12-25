@@ -1,5 +1,6 @@
 """Versioned projections on top of WP08. Extracted links are never approvals."""
 
+import codecs
 import io
 import itertools
 import re
@@ -7,6 +8,7 @@ import subprocess
 from dataclasses import asdict
 from datetime import date
 from hashlib import sha256
+from threading import Event, Thread, Timer
 from uuid import NAMESPACE_URL, UUID, uuid5
 from xml.etree import ElementTree
 from zipfile import BadZipFile, ZipFile
@@ -18,6 +20,8 @@ from geo.features.extractors import Context, extract_features
 from geo.features.manifest import manifest
 
 MAX_ARTICLE_IMPORT_BYTES = 12_000_000
+MAX_ARTICLE_TEXT = 500_000
+IMPORT_TEXT_TOO_LARGE = "正文超过 50 万字，请拆分后导入"
 IMPORT_TOO_LARGE = "文件超过 12 MB，请拆分后导入"
 
 TAGS = {
@@ -42,6 +46,80 @@ RULES = {
 }
 
 
+def pdf_text(raw, command=None, *, timeout=20):
+    """Stream UTF-8 output with the same limit as the assembled article."""
+    command = command or ["pdftotext", "-layout", "-enc", "UTF-8", "-", "-"]
+    with subprocess.Popen(
+        command,
+        stdin=subprocess.PIPE,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.DEVNULL,
+    ) as process:
+        input_pipe, output_pipe = process.stdin, process.stdout
+        timed_out = Event()
+        input_errors = []
+
+        def stop():
+            if process.poll() is None:
+                try:
+                    process.kill()
+                except ProcessLookupError:
+                    pass
+
+        def expire():
+            if process.poll() is None:
+                timed_out.set()
+                stop()
+
+        def feed():
+            try:
+                with input_pipe:
+                    input_pipe.write(raw)
+            except BrokenPipeError:
+                pass
+            except OSError as exc:
+                input_errors.append(exc)
+
+        reader = codecs.getincrementaldecoder("utf-8")()
+        pieces = []
+        chars = 0
+        feeder = Thread(target=feed, name="geo-pdf-input", daemon=True)
+        timer = Timer(timeout, expire)
+        timer.daemon = True
+        try:
+            feeder.start()
+            timer.start()
+            while True:
+                block = output_pipe.read1(65536)
+                if timed_out.is_set():
+                    raise subprocess.TimeoutExpired(command, timeout)
+                text = reader.decode(block, final=not block)
+                # Page separators become two newlines during article assembly.
+                chars += len(text) + text.count("\f")
+                if chars > MAX_ARTICLE_TEXT:
+                    raise ValueError(IMPORT_TEXT_TOO_LARGE)
+                pieces.append(text)
+                if not block:
+                    break
+            code = process.wait()
+            if timed_out.is_set():
+                raise subprocess.TimeoutExpired(command, timeout)
+            if code:
+                raise subprocess.CalledProcessError(code, command)
+            feeder.join()
+            if input_errors:
+                raise input_errors[0]
+            return "".join(pieces)
+        finally:
+            timer.cancel()
+            stop()
+            process.wait()
+            if feeder.ident is not None:
+                feeder.join()
+            if timer.ident is not None:
+                timer.join()
+
+
 def unpack(raw, fmt):
     if fmt not in (
         "text",
@@ -59,14 +137,7 @@ def unpack(raw, fmt):
     if fmt == "pdf":
         if not raw.startswith(b"%PDF-"):
             raise ValueError("文件不是有效的 PDF，请检查格式后重新导入")
-        doc = subprocess.run(
-            ["pdftotext", "-layout", "-enc", "UTF-8", "-", "-"],
-            input=raw,
-            stdout=subprocess.PIPE,
-            stderr=subprocess.DEVNULL,
-            timeout=20,
-            check=True,
-        ).stdout.decode()
+        doc = pdf_text(raw)
         return doc.split("\f"), "text", "page"
     if fmt == "docx":
         with ZipFile(io.BytesIO(raw)) as z:
@@ -147,8 +218,8 @@ def read_document(raw, fmt):
         raise ValueError("没有可提取的正文。扫描件请先进行文字识别")
     if "\x00" in text:
         raise ValueError("正文含空字符，请检查编码并另存为 UTF-8")
-    if len(text) > 500000:
-        raise ValueError("正文超过 50 万字，请拆分后导入")
+    if len(text) > MAX_ARTICLE_TEXT:
+        raise ValueError(IMPORT_TEXT_TOO_LARGE)
     return {
         "text": text,
         "format": kind,
