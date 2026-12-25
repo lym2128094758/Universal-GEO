@@ -320,15 +320,12 @@ def studio(engine=None, workers=2):
         check(p["space"])
         raw = base64.b64decode(p["data"], validate=True)
         doc = read_document(raw, p["format"])
-        location = (
-            ROOT
-            / "objects"
-            / sha256(p["space"].encode()).hexdigest()
-            / doc["origin"]["sha256"]
-        )
-        location.parent.mkdir(parents=True, exist_ok=True)
-        if not location.exists():
-            location.write_bytes(raw)
+        from geo.studio.objects27 import persist
+
+        try:
+            persist(ROOT, p["space"], raw, doc["origin"]["sha256"])
+        except OSError as exc:
+            raise ValueError("原件未能完整保存，请检查本机存储空间与文件权限") from exc
         return doc
 
     @app.post("/api/evidence")
