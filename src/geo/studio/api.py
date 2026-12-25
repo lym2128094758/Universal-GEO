@@ -256,6 +256,18 @@ def studio(engine=None, workers=2):
         )
         return {
             "articles": store.read(space, "article"),
+            "new_drafts": store.rows(
+                """SELECT name,revision,created,body->>'format' AS format,
+                    length(body->>'text') AS characters
+                    FROM (SELECT DISTINCT ON (name) name,revision,created,body
+                      FROM geo_studio.records WHERE space=:s AND kind='draft'
+                      ORDER BY name,revision DESC) d
+                    WHERE d.body->'revision'='0'::jsonb AND NOT EXISTS (
+                       SELECT 1 FROM geo_studio.records a
+                       WHERE a.space=:s AND a.kind='article' AND a.name=d.name)
+                    ORDER BY created DESC,name""",
+                s=space,
+            ),
             "reviews": store.read(space, "review"),
             "observations": obs,
             "trends": trend(obs),

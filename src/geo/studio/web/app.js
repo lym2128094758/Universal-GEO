@@ -335,6 +335,12 @@ function projects() {
       ]),
       "article",
     ) +
+    (project.new_drafts?.length
+      ? "<h2>未提交的新稿</h2>" + hint("单击草稿继续编辑。保存首个正式版本后，文章会移入上方目录。") +
+        table("名称|草稿版本|字数|类型|保存时间",project.new_drafts.map(r=>[
+          h(r.name),r.revision,r.characters,h(r.format),new Date(r.created).toLocaleString()
+        ]),"openNewDraft")
+      : "") +
     title("知识库", btn("knowledge", "补录资料")) +
     table(
       "来源|主体|属性|证据|授权",
@@ -469,12 +475,21 @@ act.article = (i) => {
     return go(1);
   }
 };
+act.openNewDraft = async i => {
+  const entry = project.new_drafts[i];
+  if (dirty && !confirm("离开当前稿件并打开所选草稿？")) return;
+  const [row] = await api("flow/draft"+qs()+"&name="+encodeURIComponent(entry.name)+"&expected="+entry.revision);
+  const {revision, ...body} = row.body;
+  loadDoc({revision:0,body:{...body,name:entry.name}});
+  dirty = true;
+  await go(1);
+};
 act.new = () => {
   if (dirty && !confirm("放弃尚未保存的修改？")) return;
   return modal("新建文章", field("name", "文章名称"), "进入编辑", () => {
     if (
       !value("name").trim() ||
-      project.articles.some((a) => a.name === value("name"))
+      [...project.articles,...(project.new_drafts||[])].some((a) => a.name === value("name"))
     )
       throw Error("请填写唯一名称");
     loadDoc();
@@ -566,7 +581,7 @@ function editor() {
       const data = await api("import", { space, format, data: btoa(raw) }, alive);
       requireCurrent(alive);
       if (changed()) return keepEdits();
-      const existing = new Set(project.articles.map(a=>a.name));
+      const existing = new Set([...project.articles,...(project.new_drafts||[])].map(a=>a.name));
       let name = file.name;
       for (let n=2; existing.has(name); n++) name = file.name+" ("+n+")";
       loadDoc();
@@ -2035,6 +2050,10 @@ function editorShelf(){
    const written=await api("flow/draft",{...snap,space:owner,revision:version,base:draftBase},ownsDraft);
    if(!ownsDraft())return;
    draftBase=written;
+   if(version===0){
+     const item={name:snap.name,revision:written,characters:[...snap.text].length,format:snap.format,created:new Date().toISOString()};
+     project.new_drafts=[item,...(project.new_drafts||[]).filter(x=>x.name!==snap.name)];
+   }
    if(token===draftToken)status("草稿已保存　·　未提交为正式版本");
   });
   return draftPending;

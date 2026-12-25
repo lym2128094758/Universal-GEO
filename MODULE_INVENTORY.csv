@@ -56,3 +56,4 @@
 027-01,原件校验与并发导入的不可覆盖写入,TESTED,src/geo/studio/objects27.py,见 BUILD-027 阶段验收
 028-01,保护文件导入期间的新输入和后选文件,TESTED,src/geo/studio/web/app.js,见 BUILD-028 阶段验收
 029-01,草稿保留多查询并恢复格式和冻结区,TESTED,src/geo/studio/flow.py,见 BUILD-029 阶段验收
+030-01,在项目首页恢复尚未提交首版的新文章,TESTED,src/geo/studio/api.py,见 BUILD-030 阶段验收

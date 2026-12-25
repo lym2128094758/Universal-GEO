@@ -823,5 +823,16 @@ def install(app, store):
             return writer.save(s, "draft", n, body, p["base"])
 
     @app.get("/api/flow/draft")
-    def drafts(space: str, name: str):
-        return store.read(space, "draft", name)
+    def drafts(space: str, name: str, expected: int | None = None):
+        rows = store.read(space, "draft", name)
+        if expected is not None:
+            if (
+                not rows
+                or rows[0]["revision"] != expected
+                or rows[0]["body"]["revision"] != 0
+                or store.read(space, "article", name)
+            ):
+                raise Conflict("new draft has changed")
+            body = rows[0]["body"]
+            check_frozen(body["text"], body["frozen"])
+        return rows

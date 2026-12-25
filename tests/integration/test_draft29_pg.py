@@ -58,3 +58,59 @@ def test_draft_preserves_queries_and_typed_positions(db):
             Store(db).read(source["space"], "article", source["name"])[0]["revision"]
             == 1
         )
+
+
+def test_first_draft_directory_scoped_and_version_checked(db):
+    command.upgrade(Config("alembic.ini"), "head")
+    with TestClient(studio(db, workers=0), base_url="http://localhost") as c:
+        owner = "研究草稿"
+        fields = {"space": owner, "name": "待定稿"}
+        draft = {
+            **DEMO,
+            **fields,
+            "queries": ["查询一", "查询二"],
+            "query": "查询一",
+            "base": 0,
+            "revision": 0,
+        }
+
+        def directory(space):
+            return c.get("/api/project", params={"space": space}).json()["new_drafts"]
+
+        assert c.post("/api/flow/draft", json=draft).json() == 1
+        assert (
+            c.post(
+                "/api/flow/draft", json=draft | {"base": 1, "text": "二次编辑😀"}
+            ).json()
+            == 2
+        )
+        assert directory("离线示例") == []
+        (row,) = directory(owner)
+        assert (
+            row["name"] == "待定稿" and row["revision"] == 2 and row["characters"] == 5
+        )
+        assert set(row) == {"name", "revision", "characters", "created", "format"}
+
+        def reopen(rev):
+            return c.get("/api/flow/draft", params=fields | {"expected": rev})
+
+        assert reopen(1).status_code == 409
+        (saved,) = reopen(2).json()
+        assert (
+            saved["body"]["queries"] == draft["queries"]
+            and saved["body"]["text"] == "二次编辑😀"
+        )
+        assert (
+            c.post(
+                "/api/save",
+                json={
+                    **fields,
+                    "kind": "article",
+                    "body": {**saved["body"], "name": "待定稿"},
+                },
+            ).status_code
+            == 200
+        )
+        assert not directory(owner)
+        assert reopen(2).status_code == 409
+        assert len(Store(db).read(owner, "draft", fields["name"], history=True)) == 2
