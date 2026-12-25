@@ -61,3 +61,4 @@
 032-01,隔离坏文件导入并为解析失败提供具体提示,TESTED,src/geo/studio/article.py,见 BUILD-032 阶段验收
 033-01,避免保存按钮和快捷键并发重复提交,TESTED,src/geo/studio/web/app.js,见 BUILD-033 阶段验收
 034-01,复核并发原件、草稿实录与离线交付,TESTED,src/geo/studio/web/app.js,见 BUILD-034 阶段验收
+035-01,重复保存只复用已核对的原件位置摘要,TESTED,src/geo/studio/objects27.py,见 BUILD-035 阶段验收

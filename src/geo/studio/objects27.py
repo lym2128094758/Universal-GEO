@@ -1,10 +1,13 @@
 """Durable publication of immutable article originals in each local project."""
 
+import json
 import os
 import re
+from collections import OrderedDict
 from hashlib import sha256
 from pathlib import Path
 from tempfile import NamedTemporaryFile
+from threading import Lock
 
 from geo.studio.dr2 import fingerprint, require, safe, under
 
@@ -58,6 +61,23 @@ def persist(root: Path, space: str, raw: bytes, expected: str):
             temp.unlink(missing_ok=True)
 
 
+# Only verified digests are retained, never uploaded bytes, names or draft text.
+_ORIGINS = OrderedDict()
+_ORIGIN_LOCK = Lock()
+_MAX_ORIGINS = 256
+
+
+def _stamp(origin):
+    data = json.dumps(
+        origin,
+        sort_keys=True,
+        ensure_ascii=False,
+        allow_nan=False,
+        separators=(",", ":"),
+    ).encode()
+    return sha256(data).digest()
+
+
 def checked_origin(root, space, origin):
     """Derive provenance from the project object. The draft may have been edited."""
     from geo.studio.article import read_document
@@ -84,6 +104,21 @@ def checked_origin(root, space, origin):
     except OSError as exc:
         raise ValueError("本机原件无法读取") from exc
     require(sha256(raw).hexdigest() == key, "原件摘要不符")
+    # Scope by resolved object path, format and payload. Always re-read the file above.
+    cache_key = (sha256(os.fsencode(path.resolve())).digest(), fmt, key)
+    supplied = _stamp(origin)
+    with _ORIGIN_LOCK:
+        if cache_key in _ORIGINS:
+            expected = _ORIGINS[cache_key]
+            require(supplied == expected, "原件位置与导入记录不一致")
+            _ORIGINS.move_to_end(cache_key)
+            return origin
     actual = read_document(raw, fmt)["origin"]
-    require(actual == origin, "原件位置与导入记录不一致")
+    expected = _stamp(actual)
+    require(expected == supplied, "原件位置与导入记录不一致")
+    with _ORIGIN_LOCK:
+        _ORIGINS[cache_key] = expected
+        _ORIGINS.move_to_end(cache_key)
+        if len(_ORIGINS) > _MAX_ORIGINS:
+            _ORIGINS.popitem(last=False)
     return actual
