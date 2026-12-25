@@ -48,3 +48,4 @@
 019-01,从新目录独立重跑冻结检索并核验源码和统计,TESTED,scripts/package19.py,见 BUILD-019 阶段验收
 020-01,让生命周期扫描和任务完成在同一事务内提交,TESTED,src/geo/studio/store.py,见 BUILD-020 阶段验收
 021-01,恢复短暂断连后的调度、轮询与心跳,TESTED,src/geo/studio/api.py,见 BUILD-021 阶段验收
+022-01,分时负载、断连恢复与跨模块验收,TESTED,scripts/soak22.py,见 BUILD-022 阶段验收
