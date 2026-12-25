@@ -5,7 +5,7 @@ import os
 from dataclasses import asdict
 from datetime import UTC, datetime
 from hashlib import sha256
-from pathlib import Path
+from pathlib import Path, PurePath, PureWindowsPath
 from shutil import rmtree
 from tempfile import TemporaryDirectory
 from uuid import UUID
@@ -18,6 +18,19 @@ from geo.infrastructure.storage.object_store import (
 )
 
 
+def same_location(path: PurePath, resolved: PurePath) -> bool:
+    """Windows can retain its extended drive prefix during concurrent mkdir."""
+    if path == resolved:
+        return True
+    if not isinstance(path, PureWindowsPath) or not isinstance(
+        resolved, PureWindowsPath
+    ):
+        return False
+    if not path.is_absolute() or len(path.drive) != 2 or path.drive[1] != ":":
+        return False
+    return resolved == PureWindowsPath("\\\\?\\" + str(path))
+
+
 class LocalStore:
     def __init__(self, root: Path, tenant_id: UUID) -> None:
         self.root = root.resolve()
@@ -26,8 +39,15 @@ class LocalStore:
     def _path(self, key: ObjectKey) -> Path:
         require_scope(self.tenant_id, key)
         path = self.root.joinpath(*key.path.split("/"))
-        if path.resolve() != path or any(
-            (path / file).is_symlink() for file in ("payload", "metadata.json")
+        if not same_location(path, path.resolve()) or any(
+            part.is_symlink() or part.is_junction()
+            for part in (
+                path.parent.parent,
+                path.parent,
+                path,
+                path / "payload",
+                path / "metadata.json",
+            )
         ):
             raise StorageError("Unsafe object path.")
         return path
