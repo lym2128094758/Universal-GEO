@@ -48,6 +48,7 @@ def install(app, store):
                 query=p.get("query", ""),
                 cancel=cancel,
                 timeout=150,
+                backend=p.get("backend", "default"),
             )
         except InterruptedError:
             return {"status": "CANCELLED", "production": False}

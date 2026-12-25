@@ -17,6 +17,9 @@ export async function localPage(c){
    const q={similarity:"目标问题",reranker:"目标问题",nli:"待检验的假设",classification:"类别 · 用 | 分隔"};
    $("#localEntry").innerHTML=task.value==="ocr"?'<label>选择 PNG 图片<input type="file" accept="image/png" id="localImage"></label>':
     (q[task.value]?field("localQuery",q[task.value]):"")+'<label>输入文本 · 每行一条</label>'+area("localInputs","",4);
+   if(["reranker","nli"].includes(task.value)){
+     $("#localEntry").insertAdjacentHTML("beforeend",'<label>执行后端<select id="localBackend"><option value="default">默认 · '+(task.value==="nli"?"本地提示分类":"向量余弦重排")+'</option><option value="dedicated">专用 ONNX · 缺少权重时停止</option></select></label>');
+   }
    box.innerHTML="";
  };task.onchange();
  act.localRun=async()=>{
@@ -28,7 +31,7 @@ export async function localPage(c){
    request=crypto.randomUUID();task.disabled=true;stop.disabled=false;
    const start=Date.now(),tick=()=>box.textContent="本机加载或推理中 · "+Math.floor((Date.now()-start)/1000)+" 秒";tick();const timer=setInterval(tick,1000);
    try{
-     const r=await api("models8",{space,request,action:"infer",task:task.value,query:value("localQuery")||"",texts});
+     const r=await api("models8",{space,request,action:"infer",backend:value("localBackend")||"default",task:task.value,query:value("localQuery")||"",texts});
      box.innerHTML=r.status==="CANCELLED"?hint("任务已取消"):bar(tag(r.status),tag(r.ms+" ms"))+c.pre(r.output)+details("执行信息",r.info);
    }catch(e){box.innerHTML=hint("未完成 · "+e.message);throw e}
    finally{clearInterval(timer);request=null;stop.disabled=true;task.disabled=false}

@@ -9,6 +9,7 @@ import math
 import multiprocessing
 import os
 import platform
+import re
 import secrets
 import shutil
 import socket
@@ -48,7 +49,32 @@ MIB = 2**20
 HIDDEN = getattr(subprocess, "CREATE_NO_WINDOW", 0)
 
 
-def _run(args, timeout=6, **kwargs):
+def _run(args, timeout=6, *, deadline=None, cancel=None, **kwargs):
+    if deadline is not None:
+        _check(deadline, cancel)
+        try:
+            child = subprocess.Popen(
+                args,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE,
+                stdin=subprocess.DEVNULL,
+                creationflags=HIDDEN,
+                **kwargs,
+            )
+        except OSError:
+            return ""
+        try:
+            limit = min(deadline, time.monotonic() + timeout)
+            with _watchdog(child, limit, cancel):
+                output, errors = child.communicate()
+            _check(deadline, cancel)
+            return (
+                (output or errors).decode("utf-8", errors="replace").strip()
+                if child.returncode == 0
+                else ""
+            )
+        finally:
+            _stop(child)
     try:
         p = subprocess.run(
             args,
@@ -111,7 +137,7 @@ def _memory():
     return {"total_mib": m.total // MIB, "available_mib": m.available // MIB}
 
 
-def _gpus():
+def _gpus(*, deadline=None, cancel=None):
     exe = shutil.which("nvidia-smi")
     if not exe:
         return []
@@ -120,7 +146,9 @@ def _gpus():
             exe,
             "--query-gpu=name,memory.total,memory.free,driver_version",
             "--format=csv,noheader,nounits",
-        ]
+        ],
+        deadline=deadline,
+        cancel=cancel,
     )
     out = []
     for line in data.splitlines():
@@ -137,11 +165,13 @@ def _gpus():
     return out
 
 
-def _languages():
+def _languages(*, deadline=None, cancel=None):
     return _run(
         _ps(
             "[Windows.Media.Ocr.OcrEngine, Windows.Foundation, ContentType=WindowsRuntime]::AvailableRecognizerLanguages | ForEach-Object { $_.LanguageTag }"
-        )
+        ),
+        deadline=deadline,
+        cancel=cancel,
     ).splitlines()
 
 
@@ -289,12 +319,26 @@ def _check(deadline, cancel):
 
 
 def _verify(path, expected, deadline, cancel):
+    _check(deadline, cancel)
+    if not isinstance(expected, str) or not re.fullmatch(r"[a-f0-9]{64}", expected):
+        raise ValueError("权重摘要格式不正确")
     h = hashlib.sha256()
     try:
         with path.open("rb") as stream:
+            original = os.fstat(stream.fileno())
+            if not original.st_size:
+                raise ValueError("权重文件不能为空")
             while block := stream.read(4 * MIB):
                 _check(deadline, cancel)
                 h.update(block)
+            final = path.stat()
+            if (original.st_ino, original.st_size, original.st_mtime_ns) != (
+                final.st_ino,
+                final.st_size,
+                final.st_mtime_ns,
+            ):
+                raise ValueError("校验期间模型文件发生变化")
+            _check(deadline, cancel)
     except (TimeoutError, InterruptedError):
         raise
     except OSError:
@@ -302,6 +346,34 @@ def _verify(path, expected, deadline, cancel):
     if h.hexdigest() != expected:
         raise ValueError("权重完整性校验失败")
     return h.hexdigest()
+
+
+def _spawn_worker(target, *args, duplex=False):
+    ctx = multiprocessing.get_context("spawn")
+    parent, child = ctx.Pipe(duplex=duplex)
+    worker = ctx.Process(target=target, args=(child, *args), daemon=True)
+    try:
+        worker.start()
+        return parent, worker
+    except BaseException:
+        parent.close()
+        if worker.pid is not None:
+            _reap_worker(worker)
+        else:
+            worker.close()
+        raise
+    finally:
+        child.close()
+
+
+def _reap_worker(worker):
+    if worker.is_alive():
+        worker.terminate()
+    worker.join(timeout=3)
+    if worker.is_alive():
+        worker.kill()
+        worker.join(timeout=3)
+    worker.close()
 
 
 def _dense_worker(pipe):
@@ -384,9 +456,35 @@ def _stop(process):
             process.wait(timeout=3)
 
 
-def _device():
+@contextmanager
+def _watchdog(process, deadline, cancel):
+    """Interrupt blocking Windows pipe writes, reads and HTTP waits from another thread."""
+    finished = threading.Event()
+
+    def supervise():
+        while not finished.is_set():
+            left = deadline - time.monotonic()
+            if left <= 0 or cancel is not None and cancel.is_set():
+                try:
+                    process.terminate()
+                except (OSError, ValueError):
+                    pass
+                return
+            finished.wait(min(0.025, left))
+
+    thread = threading.Thread(target=supervise, daemon=True, name="geo-local-deadline")
+    try:
+        thread.start()
+        yield
+    finally:
+        finished.set()
+        if thread.ident is not None:
+            thread.join(timeout=1)
+
+
+def _device(*, deadline=None, cancel=None):
     ram = _memory()["available_mib"]
-    gpus = _gpus()
+    gpus = _gpus(deadline=deadline, cancel=cancel) if deadline is not None else _gpus()
     if (
         gpus
         and gpus[0]["free_mib"] >= 5900
@@ -424,6 +522,8 @@ def _prompt(task, text, query):
 
 
 def _parse(task, answer, query, text):
+    if not isinstance(answer, str) or len(answer) > 8192:
+        raise ValueError("生成模型输出结构无效")
     answer = answer.strip()
     if not answer:
         raise ValueError("模型未返回可见答案")
@@ -436,8 +536,12 @@ def _parse(task, answer, query, text):
             values = json.loads(answer)
         except json.JSONDecodeError:
             raise ValueError("实体输出不符合 JSON 契约") from None
-        if not isinstance(values, list) or any(
-            not isinstance(v, str) or not v.strip() or v not in text for v in values
+        if (
+            not isinstance(values, list)
+            or len(values) > 10
+            or any(
+                not isinstance(v, str) or not v.strip() or v not in text for v in values
+            )
         ):
             raise ValueError("实体缺少原文依据")
         return list(dict.fromkeys(values))
@@ -446,11 +550,17 @@ def _parse(task, answer, query, text):
 
 def _language_batch(items, deadline, cancel, *, isolate_errors=False):
     _verify(GGUF, QWEN_PIN, deadline, cancel)
-    device = _device()
-    before = _gpus()
+    device = _device(deadline=deadline, cancel=cancel)
+    before = _gpus(deadline=deadline, cancel=cancel)
     with _runtime(device == "CUDA") as (binary, env):
         if device == "CUDA":
-            devices = _run([str(binary), "--list-devices"], env=env, timeout=8)
+            devices = _run(
+                [str(binary), "--list-devices"],
+                env=env,
+                timeout=8,
+                deadline=deadline,
+                cancel=cancel,
+            )
             if "CUDA0:" not in devices:
                 if (_memory()["available_mib"] or 0) < 6656:
                     raise ValueError("CUDA 后端未就绪，CPU 内存不足")
@@ -504,26 +614,16 @@ def _language_batch(items, deadline, cancel, *, isolate_errors=False):
             stderr=subprocess.DEVNULL,
             creationflags=HIDDEN,
         )
-        done = threading.Event()
-
-        def watch():
-            while not done.wait(0.08):
-                if (
-                    cancel is not None and cancel.is_set()
-                ) or time.monotonic() >= deadline:
-                    if process.poll() is None:
-                        process.terminate()
-                    return
-
-        guard = threading.Thread(target=watch, daemon=True)
-        guard.start()
         try:
-            with httpx.Client(
-                base_url=f"http://127.0.0.1:{port}",
-                trust_env=False,
-                follow_redirects=False,
-                headers={"Authorization": "Bearer " + token},
-            ) as client:
+            with (
+                _watchdog(process, deadline, cancel),
+                httpx.Client(
+                    base_url=f"http://127.0.0.1:{port}",
+                    trust_env=False,
+                    follow_redirects=False,
+                    headers={"Authorization": "Bearer " + token},
+                ) as client,
+            ):
                 while True:
                     _check(deadline, cancel)
                     if process.poll() is not None:
@@ -535,7 +635,7 @@ def _language_batch(items, deadline, cancel, *, isolate_errors=False):
                         pass
                     time.sleep(0.1)
                 load_ms = round((time.monotonic() - start) * 1000, 1)
-                after = _gpus()
+                after = _gpus(deadline=deadline, cancel=cancel)
                 records = []
                 for task, text, query in items:
                     _check(deadline, cancel)
@@ -573,8 +673,8 @@ def _language_batch(items, deadline, cancel, *, isolate_errors=False):
                     choice = raw["choices"][0]
                     error = None
                     try:
-                        if choice["finish_reason"] == "length":
-                            raise ValueError("本地模型返回内容被截断")
+                        if choice["finish_reason"] != "stop":
+                            raise ValueError("本地模型未正常完成生成")
                         parsed = _parse(task, choice["message"]["content"], query, text)
                     except ValueError as e:
                         if not isolate_errors:
@@ -599,12 +699,17 @@ def _language_batch(items, deadline, cancel, *, isolate_errors=False):
                     "version": QWEN_PIN,
                     "unloaded": True,
                 }
-        except (httpx.HTTPError, KeyError, IndexError, json.JSONDecodeError, OSError):
+        except (
+            httpx.HTTPError,
+            KeyError,
+            IndexError,
+            TypeError,
+            json.JSONDecodeError,
+            OSError,
+        ):
             _check(deadline, cancel)
             raise ValueError("本地生成进程通信或响应异常") from None
         finally:
-            done.set()
-            guard.join(timeout=1)
             _stop(process)
 
 
@@ -653,7 +758,7 @@ def _png(data):
 
 def _ocr(image, language, deadline, cancel):
     _png(image)
-    if language not in _languages():
+    if language not in _languages(deadline=deadline, cancel=cancel):
         raise ValueError("本机未启用指定 OCR 语言")
     _check(deadline, cancel)
     payload = json.dumps({"language": language, "image": image}).encode()
@@ -665,13 +770,13 @@ def _ocr(image, language, deadline, cancel):
         creationflags=HIDDEN,
     )
     try:
-        while True:
-            _check(deadline, cancel)
+        with _watchdog(p, deadline, cancel):
             try:
-                data, _ = p.communicate(payload, timeout=0.1)
-                break
-            except subprocess.TimeoutExpired:
-                payload = None
+                data, _ = p.communicate(payload)
+            except OSError:
+                _check(deadline, cancel)
+                raise
+        _check(deadline, cancel)
         if p.returncode:
             raise ValueError("本地 OCR 引擎不可用")
         return json.loads(data.decode("utf-8-sig")) | {"status": "PENDING_REVIEW"}
@@ -692,8 +797,12 @@ class LocalService:
 
     @contextmanager
     def _lease(self, deadline, cancel):
-        while not self.lock.acquire(timeout=0.075):
+        while True:
             _check(deadline, cancel)
+            if self.lock.acquire(
+                timeout=max(0.0, min(0.025, deadline - time.monotonic()))
+            ):
+                break
         try:
             _check(deadline, cancel)
             yield
@@ -701,16 +810,13 @@ class LocalService:
             self.lock.release()
 
     def _release(self):
-        if self.process:
-            if self.process.is_alive():
-                self.process.terminate()
-            self.process.join(timeout=3)
-            if self.process.is_alive():
-                self.process.kill()
-                self.process.join(timeout=3)
-            self.pipe.close()
-            self.process.close()
-            self.process = self.pipe = None
+        if self.process is not None:
+            pipe, worker = self.pipe, self.process
+            self.pipe = self.process = None
+            try:
+                _reap_worker(worker)
+            finally:
+                pipe.close()
 
     def unload(self):
         with self.lock:
@@ -726,23 +832,24 @@ class LocalService:
                 raise ValueError("可用内存不足，暂缓加载 BGE")
             for name, expected in PINS.items():
                 _verify(BGE / name, expected, deadline, cancel)
-            ctx = multiprocessing.get_context("spawn")
-            parent, child = ctx.Pipe()
-            worker = ctx.Process(target=_dense_worker, args=(child,), daemon=True)
-            worker.start()
-            child.close()
-            self.pipe, self.process = parent, worker
+            _check(deadline, cancel)
+            self.pipe, self.process = _spawn_worker(_dense_worker, duplex=True)
         try:
-            self.pipe.send(texts)
-            while not self.pipe.poll(0.08):
-                _check(deadline, cancel)
-            result = self.pipe.recv()
+            _check(deadline, cancel)
+            with _watchdog(self.process, deadline, cancel):
+                self.pipe.send(texts)
+                result = self.pipe.recv()
             _check(deadline, cancel)
             if (
                 not isinstance(result, list)
                 or len(result) != len(texts)
                 or any(
-                    len(v) != 1024
+                    not isinstance(v, list)
+                    or len(v) != 1024
+                    or any(
+                        type(x) not in (int, float) or not -1.001 <= x <= 1.001
+                        for x in v
+                    )
                     or not math.isclose(math.fsum(n * n for n in v), 1.0, abs_tol=1e-4)
                     for v in result
                 )
@@ -754,29 +861,37 @@ class LocalService:
             raise
         except (OSError, EOFError):
             self._release()
+            _check(deadline, cancel)
             raise ValueError("本地向量进程意外退出") from None
 
     def _vectors(self, texts, space, deadline, cancel):
-        keys = [digest([REVISION, space, s]) for s in texts]
+        # Bind cache entries to the validated artifacts, including the tokenizer.
+        keys = [digest([REVISION, PINS, space, s]) for s in texts]
         batch = {k: t for k, t in zip(keys, texts, strict=True) if k not in self.cache}
         found = {k: self.cache[k] for k in keys if k in self.cache}
         if batch:
             values = self._run_dense(list(batch.values()), deadline, cancel)
             found.update(zip(batch, values, strict=True))
+        _check(deadline, cancel)
+        staged = self.cache.copy()
         for k in keys:
-            self.cache[k] = found[k]
-            self.cache.move_to_end(k)
-            if len(self.cache) > self.cache_size:
-                self.cache.popitem(last=False)
-        return [found[k].copy() for k in keys], {
-            "cache_hits": len(keys) - len(batch),
-            "computed": len(batch),
-            "cache_entries": len(self.cache),
-            "backend": "BGE-M3 INT8",
-            "version": REVISION,
-            "device": "CPU",
-            "batch_size": 4,
-        }
+            staged[k] = found[k]
+            staged.move_to_end(k)
+            if len(staged) > self.cache_size:
+                staged.popitem(last=False)
+        return (
+            [found[k].copy() for k in keys],
+            staged,
+            {
+                "cache_hits": len(keys) - len(batch),
+                "computed": len(batch),
+                "cache_entries": len(staged),
+                "backend": "BGE-M3 INT8",
+                "version": REVISION,
+                "device": "CPU",
+                "batch_size": 4,
+            },
+        )
 
     def infer(
         self,
@@ -823,6 +938,7 @@ class LocalService:
             raise ValueError("需要查询、假设或类别")
         if task == "classification" and (
             not 2 <= len(query.split("|")) <= 12
+            or len(set(query.split("|"))) != len(query.split("|"))
             or not all(x.strip() == x and x for x in query.split("|"))
         ):
             raise ValueError("以 | 分隔候选类别")
@@ -836,12 +952,13 @@ class LocalService:
         start = time.perf_counter()
         deadline = time.monotonic() + timeout
         with self._lease(deadline, cancel):
+            staged = None
             if backend == "dedicated":
                 self._release()
                 output, info = _optional(task, texts, query, deadline, cancel)
             elif task in DENSE:
                 items = [query, *texts] if task in ("similarity", "reranker") else texts
-                vectors, info = self._vectors(items, space, deadline, cancel)
+                vectors, staged, info = self._vectors(items, space, deadline, cancel)
                 output = _dense_output(task, vectors, threshold)
             elif task in LANGUAGE:
                 self._release()
@@ -860,6 +977,8 @@ class LocalService:
                     "version": platform.version(),
                 }
             _check(deadline, cancel)
+            if staged is not None:
+                self.cache = staged
             return {
                 "task": task,
                 "status": "COMPLETED",
@@ -980,17 +1099,13 @@ def _optional(task, texts, query, deadline, cancel):
         root / "model.onnx"
     ).stat().st_size * 2 / MIB + 1024:
         raise ValueError("加载专用模型所需内存不足")
-    ctx = multiprocessing.get_context("spawn")
-    parent, child = ctx.Pipe(duplex=False)
-    worker = ctx.Process(
-        target=_optional_worker, args=(child, task, root, query, texts), daemon=True
-    )
-    worker.start()
-    child.close()
+    _check(deadline, cancel)
+    parent, worker = _spawn_worker(_optional_worker, task, root, query, texts)
     try:
-        while not parent.poll(0.08):
-            _check(deadline, cancel)
-        result = parent.recv()
+        _check(deadline, cancel)
+        with _watchdog(worker, deadline, cancel):
+            result = parent.recv()
+        _check(deadline, cancel)
         if not isinstance(result, list) or len(result) != len(texts):
             raise ValueError("已安装的 ONNX 权重不符合推理契约")
         return result, {
@@ -999,14 +1114,11 @@ def _optional(task, texts, query, deadline, cancel):
             "device": "CPU",
             "unloaded": True,
         }
-    except EOFError:
+    except (EOFError, OSError):
+        _check(deadline, cancel)
         raise ValueError("专用推理进程意外退出") from None
     finally:
-        if worker.is_alive():
-            worker.terminate()
-        worker.join(timeout=3)
-        if worker.is_alive():
-            worker.kill()
-            worker.join(timeout=3)
-        worker.close()
-        parent.close()
+        try:
+            _reap_worker(worker)
+        finally:
+            parent.close()

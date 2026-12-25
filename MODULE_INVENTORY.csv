@@ -40,3 +40,4 @@
 011-01,独立复核八项缺陷并保留失败证据,PARTIAL,tests/unit/test_independent11.py,见 BUILD-011 阶段验收
 012-01,锁定合成实验、重跑检索并独立复算九张表,TESTED,src/geo/studio/paper12.py,见 BUILD-012 阶段验收
 013-01,按完整父本重建差异快照并在独立库验收,TESTED,src/geo/studio/increment13.py,见 BUILD-013 阶段验收
+014-01,本机模型取消、超时和缓存事务隔离,TESTED,src/geo/studio/models8.py,见 BUILD-014 阶段验收

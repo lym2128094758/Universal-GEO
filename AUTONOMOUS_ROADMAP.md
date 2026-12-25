@@ -20,9 +20,9 @@
 |010-01|性能与可靠性|P0|009|追加十一|六档长文及故障恢复|studio · tests/integration|TESTED|见 010 交付/阶段验收.md|65bc7ae|
 |011-01|独立压力验收|P0|010|追加十二|复核缺陷及独立回归|tests · scripts|PARTIAL|见 011 交付/阶段验收.md|afa3d67|
 |012-01|论文实验复算|P1|011|追加十三|绑定版本与原始结果，独立复算|build_lab · tests|TESTED|见 012 交付/阶段验收.md|196eaeb|
-|013-01|差异备份和独立恢复|P0|010、011|追加十一、十四|校验父本、篡改拒绝、实库恢复一致|studio/increment13.py · test_increment13|TESTED|见 013 交付/阶段验收.md|git log --grep=BUILD-013|
-|014-01|本机推理取消和工件检查|P0|008|追加九、十四|八个独立反例全部符合预期|studio/models8.py · models14_eval|IN_PROGRESS|六个首测失败|—|
-|015-01|异步工作台项目隔离|P0|009、011|追加十、十四|切换失败或响应乱序不跨项目写入|studio/web/app.js · navigation15.cjs|READY|五个首测缺陷，写入均已拦截|—|
+|013-01|差异备份和独立恢复|P0|010、011|追加十一、十四|校验父本、篡改拒绝、实库恢复一致|studio/increment13.py · test_increment13|TESTED|见 013 交付/阶段验收.md|3285336|
+|014-01|本机推理取消和工件检查|P0|008|追加九、十四|八个独立反例全部符合预期|studio/models8.py · models14_eval|TESTED|见 014 交付/阶段验收.md|git log --grep=BUILD-014|
+|015-01|异步工作台项目隔离|P0|009、011|追加十、十四|切换失败或响应乱序不跨项目写入|studio/web/app.js · navigation15.cjs|IN_PROGRESS|五个首测缺陷，写入均已拦截|—|
 
 ### 缺口与验收依据
 
