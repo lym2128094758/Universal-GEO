@@ -548,7 +548,8 @@ def _parse(task, answer, query, text):
     return answer
 
 
-def _language_batch(items, deadline, cancel, *, isolate_errors=False):
+@contextmanager
+def _local_chat_session(deadline, cancel):
     _verify(GGUF, QWEN_PIN, deadline, cancel)
     device = _device(deadline=deadline, cancel=cancel)
     before = _gpus(deadline=deadline, cancel=cancel)
@@ -636,69 +637,20 @@ def _language_batch(items, deadline, cancel, *, isolate_errors=False):
                     time.sleep(0.1)
                 load_ms = round((time.monotonic() - start) * 1000, 1)
                 after = _gpus(deadline=deadline, cancel=cancel)
-                records = []
-                for task, text, query in items:
-                    _check(deadline, cancel)
-                    started = time.monotonic()
-                    payload = {
-                        "messages": [
-                            {"role": "user", "content": _prompt(task, text, query)}
-                        ],
-                        "max_tokens": 96,
-                        "temperature": 0,
-                        "seed": 42,
-                        "stream": False,
-                        "chat_template_kwargs": {"enable_thinking": False},
-                    }
-                    if task == "ner":
-                        payload["response_format"] = {
-                            "type": "json_schema",
-                            "json_schema": {
-                                "name": "entities",
-                                "schema": {
-                                    "type": "array",
-                                    "items": {"type": "string"},
-                                    "maxItems": 10,
-                                },
-                            },
-                        }
-                    r = client.post(
-                        "/v1/chat/completions",
-                        json=payload,
-                        timeout=max(0.1, deadline - time.monotonic()),
-                    )
-                    if r.status_code != 200:
-                        raise ValueError(f"本机生成失败 HTTP {r.status_code}")
-                    raw = r.json()
-                    choice = raw["choices"][0]
-                    error = None
-                    try:
-                        if choice["finish_reason"] != "stop":
-                            raise ValueError("本地模型未正常完成生成")
-                        parsed = _parse(task, choice["message"]["content"], query, text)
-                    except ValueError as e:
-                        if not isolate_errors:
-                            raise
-                        parsed = None
-                        error = str(e)
-                    records.append(
-                        {
-                            "task": task,
-                            "value": parsed,
-                            "error": error,
-                            "usage": raw.get("usage"),
-                            "ms": round((time.monotonic() - started) * 1000, 1),
-                        }
-                    )
-                return records, {
-                    "backend": "Qwen3 8B Q4_K_M",
-                    "device_requested": device,
-                    "gpu_free_before_mib": before[0]["free_mib"] if before else None,
-                    "gpu_free_loaded_mib": after[0]["free_mib"] if after else None,
-                    "load_ms": load_ms,
-                    "version": QWEN_PIN,
-                    "unloaded": True,
-                }
+                yield (
+                    client,
+                    {
+                        "backend": "Qwen3 8B Q4_K_M",
+                        "device_requested": device,
+                        "gpu_free_before_mib": before[0]["free_mib"]
+                        if before
+                        else None,
+                        "gpu_free_loaded_mib": after[0]["free_mib"] if after else None,
+                        "load_ms": load_ms,
+                        "version": QWEN_PIN,
+                        "unloaded": True,
+                    },
+                )
         except (
             httpx.HTTPError,
             KeyError,
@@ -711,6 +663,63 @@ def _language_batch(items, deadline, cancel, *, isolate_errors=False):
             raise ValueError("本地生成进程通信或响应异常") from None
         finally:
             _stop(process)
+
+
+def _language_batch(items, deadline, cancel, *, isolate_errors=False):
+    with _local_chat_session(deadline, cancel) as (client, info):
+        records = []
+        for task, text, query in items:
+            _check(deadline, cancel)
+            started = time.monotonic()
+            payload = {
+                "messages": [{"role": "user", "content": _prompt(task, text, query)}],
+                "max_tokens": 96,
+                "temperature": 0,
+                "seed": 42,
+                "stream": False,
+                "chat_template_kwargs": {"enable_thinking": False},
+            }
+            if task == "ner":
+                payload["response_format"] = {
+                    "type": "json_schema",
+                    "json_schema": {
+                        "name": "entities",
+                        "schema": {
+                            "type": "array",
+                            "items": {"type": "string"},
+                            "maxItems": 10,
+                        },
+                    },
+                }
+            r = client.post(
+                "/v1/chat/completions",
+                json=payload,
+                timeout=max(0.1, deadline - time.monotonic()),
+            )
+            if r.status_code != 200:
+                raise ValueError(f"本机生成失败 HTTP {r.status_code}")
+            raw = r.json()
+            choice = raw["choices"][0]
+            error = None
+            try:
+                if choice["finish_reason"] != "stop":
+                    raise ValueError("本地模型未正常完成生成")
+                parsed = _parse(task, choice["message"]["content"], query, text)
+            except ValueError as e:
+                if not isolate_errors:
+                    raise
+                parsed = None
+                error = str(e)
+            records.append(
+                {
+                    "task": task,
+                    "value": parsed,
+                    "error": error,
+                    "usage": raw.get("usage"),
+                    "ms": round((time.monotonic() - started) * 1000, 1),
+                }
+            )
+    return records, info
 
 
 _OCR = r"""
