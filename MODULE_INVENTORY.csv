@@ -59,3 +59,4 @@
 030-01,在项目首页恢复尚未提交首版的新文章,TESTED,src/geo/studio/api.py,见 BUILD-030 阶段验收
 031-01,恢复导入原件关联并支持历史草稿另存副本,TESTED,src/geo/studio/objects27.py,见 BUILD-031 阶段验收
 032-01,隔离坏文件导入并为解析失败提供具体提示,TESTED,src/geo/studio/article.py,见 BUILD-032 阶段验收
+033-01,避免保存按钮和快捷键并发重复提交,TESTED,src/geo/studio/web/app.js,见 BUILD-033 阶段验收

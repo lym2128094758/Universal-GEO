@@ -661,7 +661,18 @@ act.unfreeze = () => {
   reset();
   return go(1);
 };
+let saving = null;
 act.save = async () => {
+  const article = doc;
+  if (saving === article) return;
+  saving = article;
+  try {
+    await saveEditor();
+  } finally {
+    if (saving === article) saving = null;
+  }
+};
+async function saveEditor() {
   const alive = viewOwner();
   clearTimeout(draftTimer);await draftPending.catch(()=>{});
   requireCurrent(alive);
@@ -678,7 +689,7 @@ act.save = async () => {
   } else {
     status("已保存 v" + rev);
   }
-};
+}
 act.versions = async () => {
   const args = qs() + "&name=" + encodeURIComponent(doc.name);
   const [rows, drafts] = await Promise.all([api("versions"+args), api("flow/draft-history"+args)]);
