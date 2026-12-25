@@ -14,8 +14,8 @@ from geo.strategies.predicates import (
     field_registry,
     validate_predicates,
 )
-from geo.studio.article import analyze, timeline
-from geo.studio.flow import digest, document, now
+from geo.studio.article import analyze
+from geo.studio.flow import active_evidence, digest, document, now
 from geo.studio.service import OUT
 from geo.studio.store import Conflict
 
@@ -271,18 +271,7 @@ def install(app, store):
                 )
                 locked = store.bind(db)
                 today = date.today().isoformat()
-                history = sorted(
-                    locked.read(s, "knowledge", history=True),
-                    key=lambda r: r["created"],
-                )
-                sources = {
-                    e["source"]
-                    for slot in timeline([r["body"] for r in history], today)
-                    if slot["state"] == "REVIEWED_LOCAL"
-                    and slot["start"] <= today < slot["end"]
-                    and (not slot["key"][2] or slot["key"][2] == key)
-                    for e in slot["evidence"]
-                }
+                _, _, sources = active_evidence(locked, s, key, today)
                 if not set(body["sources"]) <= sources:
                     raise ValueError("含未授权、未审核、已撤销、冲突或不适用的来源")
                 return rescan(locked, s, key, body, 0, {"type": "scan"})

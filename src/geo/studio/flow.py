@@ -71,12 +71,26 @@ def document(store, space, name, revision):
     return rows[0]["body"]
 
 
-def resources(store, space, scope):
-    today = date.today().isoformat()
-    facts = []
+def active_evidence(store, space, scope, today):
+    """Use one snapshot for scope grants and the stricter article facts."""
     records = sorted(
         store.read(space, "knowledge", history=True), key=lambda r: r["created"]
     )
+    slots = [
+        slot
+        for slot in timeline([r["body"] for r in records], today)
+        if slot["state"] == "REVIEWED_LOCAL"
+        and slot["start"] <= today < slot["end"]
+        and (not slot["key"][2] or slot["key"][2] == scope)
+    ]
+    sources = {e["source"] for slot in slots for e in slot["evidence"]}
+    return records, slots, sources
+
+
+def resources(store, space, scope):
+    today = date.today().isoformat()
+    facts = []
+    records, slots, sources = active_evidence(store, space, scope, today)
     # Typed evidence for BUILD-017 is deliberately limited to complete records.
     # A selected substring can otherwise remove a negation or qualification.
     fragments = {
@@ -87,15 +101,8 @@ def resources(store, space, scope):
         and isinstance(r.get("quote"), str)
         and r.get("source_text") != r["quote"]
     }
-    for slot in timeline([r["body"] for r in records], today):
-        if (
-            slot["state"] != "REVIEWED_LOCAL"
-            or not slot["start"] <= today < slot["end"]
-        ):
-            continue
-        subject, kind, context = slot["key"]
-        if context and context != scope:
-            continue
+    for slot in slots:
+        subject, kind, _ = slot["key"]
         for e in slot["evidence"]:
             if e["grade"] in ("A", "B") and subject and subject in e["quote"]:
                 facts.append(
@@ -123,6 +130,10 @@ def resources(store, space, scope):
         if not groups:
             raise ValueError("无此研究作用域")
         group = groups[0]["body"]
+        # A monitoring source need not be an A/B article fact. Never infer its
+        # continued authorization from the article stamp or a delayed scan.
+        if not set(group.get("sources", [])) <= sources:
+            raise PermissionError("研究作用域绑定的来源已失效")
         if (
             group["profile"]["paused"]
             or not group["fields"]["start"] <= today < group["fields"]["end"]
@@ -569,9 +580,7 @@ def run_article(store, space, name, revision, queries, strategies, algorithm, bu
         store, space, name, revision, queries, strategies, algorithm, budget
     )
     result = simulate(ctx, state)
-    if resources(store, space, "")[2] != ctx["stamp"]:
-        raise Conflict("permissions changed")
-    store.save(space, "flow_run", ctx["execution_id"], result)
+    save_flow(store, ctx, "flow_run", result)
     return result
 
 
@@ -696,6 +705,20 @@ def feedback(store, p):
     return sample
 
 
+def save_flow(store, ctx, kind, body):
+    space = ctx["space"]
+    scope = ctx["scope"]
+    # Keep expensive simulation outside the lock. A concurrent withdrawal,
+    # revision or permission change must win if committed before this check.
+    with store.engine.begin() as db:
+        db.execute(sql("LOCK TABLE geo_studio.records IN SHARE ROW EXCLUSIVE MODE"))
+        locked = store.bind(db)
+        document(locked, space, ctx["name"], ctx["revision"])
+        if resources(locked, space, scope)[2] != ctx["stamp"]:
+            raise Conflict("授权变化")
+        return locked.save(space, kind, ctx["execution_id"], body)
+
+
 def install(app, store):
     @app.post("/api/flow/plan")
     def propose(p: dict):
@@ -715,10 +738,10 @@ def install(app, store):
         args["scope"] = p.get("scope", "")
         ctx, state = start(store, **args)
         proposal = simulate(ctx, state, preview=True)
-        store.save(
-            ctx["space"],
+        save_flow(
+            store,
+            ctx,
             "flow_plan",
-            ctx["execution_id"],
             {"params": args, "plan": proposal, "at": ctx["decision_time"]},
         )
         return proposal
@@ -746,9 +769,7 @@ def install(app, store):
             ctx["budget"] = 1
             ctx["only"] = only
         report = simulate(ctx, state, skip=skip)
-        if resources(store, s, ctx["scope"])[2] != ctx["stamp"]:
-            raise Conflict("授权变化")
-        store.save(s, "flow_run", ctx["execution_id"], report)
+        save_flow(store, ctx, "flow_run", report)
         return report
 
     @app.post("/api/flow/feedback")

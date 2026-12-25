@@ -49,3 +49,4 @@
 020-01,让生命周期扫描和任务完成在同一事务内提交,TESTED,src/geo/studio/store.py,见 BUILD-020 阶段验收
 021-01,恢复短暂断连后的调度、轮询与心跳,TESTED,src/geo/studio/api.py,见 BUILD-021 阶段验收
 022-01,分时负载、断连恢复与跨模块验收,TESTED,scripts/soak22.py,见 BUILD-022 阶段验收
+023-01,在预览、执行和接受前重查绑定来源及文章版本,TESTED,src/geo/studio/flow.py,见 BUILD-023 阶段验收
