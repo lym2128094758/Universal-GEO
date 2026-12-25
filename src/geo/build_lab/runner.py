@@ -26,16 +26,7 @@ def write(path, value):
     os.replace(temp, path)
 
 
-def freeze(c, out):
-    reg = out / "registration.json"
-    if reg.exists():
-        data = json.loads(reg.read_bytes())
-        previous = Protocol.model_validate(data["protocol"])
-        current = c.preregister(previous.window_start)
-        if previous != current or current.preregistration_hash != data["digest"]:
-            raise ValueError("configuration or manifest has changed")
-        return current
-    p = c.preregister(datetime.now(UTC))
+def allocation(p: Protocol):
     assignments = assign(
         p.experiment_id,
         p.families,
@@ -44,12 +35,29 @@ def freeze(c, out):
         seed=p.seed,
         assigned_at=p.window_start,
     )
+    return [row.model_dump(mode="json") for row in assignments]
+
+
+def freeze(c, out):
+    reg = out / "registration.json"
+    if reg.exists():
+        data = json.loads(reg.read_bytes())
+        previous = Protocol.model_validate(data["protocol"])
+        current = c.preregister(previous.window_start)
+        if previous != current or current.preregistration_hash != data["digest"]:
+            raise ValueError("configuration or manifest has changed")
+        if not isinstance(data.get("assignments"), list) or digest(
+            data["assignments"]
+        ) != digest(allocation(current)):
+            raise ValueError("allocation has changed")
+        return current
+    p = c.preregister(datetime.now(UTC))
     write(
         reg,
         {
             "protocol": p.model_dump(mode="json"),
             "digest": p.preregistration_hash,
-            "assignments": [a.model_dump(mode="json") for a in assignments],
+            "assignments": allocation(p),
         },
     )
     return p
