@@ -19,6 +19,7 @@ from geo.build_planning.adaptive import adaptive_plan
 from geo.build_strategy import catalog, execute, fingerprint
 from geo.build_strategy.engine import CONCLUSION, FACTS
 from geo.build_verify import verify
+from geo.studio import recall17
 from geo.studio.article import analyze, timeline
 from geo.studio.store import Conflict, encoded
 
@@ -30,6 +31,7 @@ ALLOWED = [
     "04D",
     "05C",
     "06A",
+    "06C",
     "07A",
     "07B",
     "07C",
@@ -38,6 +40,7 @@ ALLOWED = [
     "09A",
     "09B",
     "11A",
+    *recall17.FOLLOW,
 ]
 MODES = (
     "自动推荐",
@@ -74,6 +77,16 @@ def resources(store, space, scope):
     records = sorted(
         store.read(space, "knowledge", history=True), key=lambda r: r["created"]
     )
+    # Typed evidence for BUILD-017 is deliberately limited to complete records.
+    # A selected substring can otherwise remove a negation or qualification.
+    fragments = {
+        (r["source"], r["version"], r["quote"])
+        for row in records
+        if (r := row["body"]).get("authorized") is True
+        and r.get("reviewed") is True
+        and isinstance(r.get("quote"), str)
+        and r.get("source_text") != r["quote"]
+    }
     for slot in timeline([r["body"] for r in records], today):
         if (
             slot["state"] != "REVIEWED_LOCAL"
@@ -97,6 +110,11 @@ def resources(store, space, scope):
                         "tier": e["grade"],
                         "authorized": True,
                         "active": True,
+                        **(
+                            {"fragment": True}
+                            if (e["source"], e["version"], e["quote"]) in fragments
+                            else {}
+                        ),
                     }
                 )
     paused = {r["name"] for r in store.read(space, "profile") if r["body"]["paused"]}
@@ -145,12 +163,24 @@ def choices(state, context, blocked):
     seen = set()
     occurrences = Counter()
     heading_depth = 0
+    bindings = recall17.bound_headings(state, context["facts"])
+    section = None
+    # Unparsed multi-line code/HTML can contain apparent headings and prose.
+    safe_prose = not re.search(
+        r"(?m)^[ \t]*(?:`{3}|~{3}|<|={3,}[ \t]*\r?$|-{3,}[ \t]*\r?$)", t
+    )
     for m in spans(t):
         target = m[0]
         previous_depth = heading_depth
         heading = re.match(r"^(#{1,6})\s", t[m.start() : m.start() + 7])
+        parent = section
         if heading:
             heading_depth = len(heading[1])
+            bound = bindings.get(m.start())
+            section = (*bound, m.end()) if bound else None
+        elif target.lstrip().startswith("#"):
+            section = None
+            parent = None
         anchor = digest(target, occurrences[target])[:12]
         occurrences[target] += 1
         if target.startswith("|"):
@@ -161,6 +191,14 @@ def choices(state, context, blocked):
             codes = ["05C", "06A", "07B", "07C", "08A", "08B", "09B"]
             if re.match(r"大家好|各位读者好|欢迎阅读|您好", target):
                 codes.append("01B")
+        if safe_prose:
+            if "%" in target:
+                codes.append("06C")
+            if parent:
+                if heading and heading_depth == 2 and previous_depth == 1:
+                    codes.append("09C")
+                elif not target.startswith(("#", "**", "|")):
+                    codes.extend(("09D", "15A", "15B", "15C"))
         if marker and marker.start() == m.start():
             codes.append("01A")
         for code in codes:
@@ -199,15 +237,46 @@ def choices(state, context, blocked):
                 continue
             seen.add(key)
             facts = []
+            dependencies = []
             if op in FACTS:
                 facts = [
                     {**f, "version": version}
                     for f in context["facts"]
                     if f["kind"] == FACTS[op] and f["subject"] in target
                 ]
+                if code in ("05C", "09A", "09B") and any(
+                    recall17.reserved(f) for f in facts
+                ):
+                    continue
+                if code in ("09C", "09D"):
+                    facts = [f for f in facts if f["subject"] == parent[0]]
                 if len(facts) != 1:
                     continue
                 f = facts[0]
+                if (code == "06C" or code in recall17.FOLLOW) and f.get("fragment"):
+                    omitted[op] = "INCOMPLETE_EVIDENCE"
+                    continue
+                if code == "06C":
+                    parsed = recall17.percentage(f, target)
+                    if parsed is None:
+                        omitted[op] = "PERCENT_EVIDENCE_MISMATCH"
+                        continue
+                    facts = [parsed]
+                if code in recall17.FOLLOW:
+                    owner, entity_id, section_start = parent
+                    dependencies = [entity_id]
+                    preceding = t[section_start : m.start()] if code == "15C" else ""
+                    following = ""
+                    if code in ("09C", "09D"):
+                        if not recall17.attribute_title(code, target, owner):
+                            continue
+                        following = re.split(r"(?m)^[ \t]*#", t[m.end() :], maxsplit=1)[
+                            0
+                        ]
+                    if not recall17.scoped(
+                        code, f, target, owner, preceding, following
+                    ):
+                        continue
                 if code == "06A" and (
                     f["value"] in target
                     or not re.search(r"\d+([.]\d+)?(?=[，。；！？,;.\s]|$)", target)
@@ -226,6 +295,8 @@ def choices(state, context, blocked):
                 data["entity_anchor"] = re.split("[：:，,]", target, maxsplit=1)[-1][:2]
             hits = []
             for q in queries:
+                if code == "09D" and f["value"] not in q:
+                    continue
                 result = execute(op, {**data, "query": q})
                 if result["changed"]:
                     hits.append(q)
@@ -248,7 +319,7 @@ def choices(state, context, blocked):
                 "queries": hits,
                 "target": target,
                 "start": m.start(),
-                "facts": [f["fact_id"] for f in facts],
+                "facts": [f["fact_id"] for f in facts] + dependencies,
                 "output": picked,
             }
             if len(found) >= 32:
@@ -359,7 +430,7 @@ def start(
         "experiment_id": str(uuid4()),
         "decision_time": now(),
     }
-    return ctx, {**doc, "edited": [], "done": []}
+    return ctx, {**doc, "edited": [], "done": [], "bindings": {}}
 
 
 def expose(picks):
@@ -446,6 +517,14 @@ def simulate(ctx, state, *, preview=False, skip=()):
             blocked.add(key)
             continue
         spent += 1
+        if pick["operation"] == "OP_09A":
+            state = {
+                **state,
+                "bindings": {
+                    **state.get("bindings", {}),
+                    len(r["details"]["edited"]) - 1: pick["facts"][0],
+                },
+            }
         state = {
             **state,
             "text": after,
