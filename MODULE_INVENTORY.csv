@@ -38,3 +38,4 @@
 009-01,工作台搜索、筛选导出、Markdown 编辑与精确冻结,PARTIAL,src/geo/studio/web/app.js,见 BUILD-009 阶段验收
 010-01,长文解析复用、实验批量复核和日志轮转,TESTED,src/geo/studio/flow.py,见 BUILD-010 阶段验收
 011-01,独立复核八项缺陷并保留失败证据,PARTIAL,tests/unit/test_independent11.py,见 BUILD-011 阶段验收
+012-01,锁定合成实验、重跑检索并独立复算九张表,TESTED,src/geo/studio/paper12.py,见 BUILD-012 阶段验收
