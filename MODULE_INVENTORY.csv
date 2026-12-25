@@ -71,3 +71,4 @@
 042-01,保护已有文章尚未复核的草稿,TESTED,src/geo/studio/api.py,见 BUILD-042 阶段验收
 043-01,按推荐结果打开优化对照并明确审批轮次,TESTED,src/geo/studio/web/flow.js,见 BUILD-043 阶段验收
 044-01,在恢复页核对中断导入的暂存状态,TESTED,src/geo/studio/objects27.py,见 BUILD-044 阶段验收
+045-01,合并复验并交付已有文章草稿修复,TESTED,docs/studio9.md,见 BUILD-045 阶段验收
