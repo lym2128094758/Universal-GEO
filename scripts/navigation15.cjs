@@ -41,6 +41,7 @@ async function suite(){
  function record(name,pass,detail={}){
    evidence.cases.push({name,pass,...detail});console.log(name,pass);
  }
+ const draftPosts=[];
  const flowWrites=[];
  const simulatedRun=id=>({execution_id:id,revision:baseDoc.revision,algorithm:"AUTO",original:"原稿",best:0,rejected:[],rounds:[],counts:{text_edits:0,simulated_nodes:1,replans:0,evaluated:0,model_calls:0}});
  p.on("pageerror",e=>errors.push(e.name));
@@ -103,6 +104,10 @@ async function suite(){
    if(verb==="GET")return gate?reply({response:await r.fetch()}):r.continue();
    if(verb==="POST"&&(url==="/api/diagnose"||realFixture&&["/api/plan","/api/verify","/api/research2/dsl"].includes(url)&&!post.save&&ids.includes(post.space)))return reply({response:await r.fetch()});
    if(verb==="POST"&&["/api/flow/draft","/api/save"].includes(url)){
+     if(url==="/api/flow/draft"){
+       draftPosts.push(post);
+       if(post.text.endsWith("新稿保存故障"))return reply({status:409,json:{detail:"合成冲突"}});
+     }
      writes.push({kind:url,project:ids.indexOf(post.space),source:ids.findIndex(x=>(post.text||post.body?.text||"").includes(marker(x))),base:post.base});
      return reply({json:post.space===a?44:8});
    }
@@ -155,6 +160,36 @@ async function suite(){
  const beforeSwitch=confirmations;
  await change(b);await ready(b);
  record("edit_during_save_keeps_dirty",laterVisible&&confirmations===beforeSwitch+1,{laterVisible,confirmations:confirmations-beforeSwitch});
+ await load();
+ for(const field of ["editor","query","format","failure"]){
+   await load();
+   const start=draftPosts.length;
+   await editor.fill("# "+marker(a)+"\n\n离页前快照");
+   gate=pause((u,s,v)=>u==="/api/flow/draft"&&v==="POST");
+   await go(0);await gate.hit.done;
+   if(field==="query")await p.locator("#query").fill("离页时改查询");
+   else if(field==="format")await p.selectOption("#format","text");
+   else await editor.fill("# "+marker(a)+"\n\n"+(field==="failure"?"新稿保存故障":"离页时追加"));
+   const expected=await p.evaluate(()=>({text:document.querySelector("#editor").value,query:document.querySelector("#query").value,format:document.querySelector("#format").value}));
+   await resume(gate);
+   const lastPost=draftPosts.at(-1),n=draftPosts.length-start;
+   const current=Object.keys(expected).every(k=>lastPost[k]===expected[k]);
+   const safe=field==="failure"?(await editor.count()===1&&(await editor.inputValue())===expected.text&&await p.locator(".error").count()===1):await p.locator('main[data-ready="0"]').count()===1;
+   record("leave_during_draft_"+field,current&&safe&&n===2&&lastPost.base===44,{current,safe,writes:n});
+ }
+ await load();
+ const together=draftPosts.length;
+ await editor.fill("# "+marker(a)+"同时存稿和离页");
+ gate=pause((u,s,v)=>u==="/api/flow/draft"&&v==="POST");
+ await click("keepDraft");await gate.hit.done;await go(0);await resume(gate);
+ record("coalesce_draft_and_departure",draftPosts.length===together+1&&await p.locator('main[data-ready="0"]').count()===1,{writes:draftPosts.length-together});
+ await load();
+ const pendingStart=draftPosts.length;
+ await editor.fill("# "+marker(a)+"\n\n手工保存");
+ gate=pause((u,s,v)=>u==="/api/flow/draft"&&v==="POST");
+ await click("keepDraft");await gate.hit.done;await editor.fill("手工保存期间输入");await resume(gate);
+ const misleading=(await p.locator("footer").innerText()).includes("草稿已保存");
+ record("draft_ack_matches_current",!misleading&&draftPosts.length===pendingStart+1,{misleading});
  await load();
  const submitted=()=>writes.filter(x=>x.kind==="/api/save").length;
  const startCount=submitted();

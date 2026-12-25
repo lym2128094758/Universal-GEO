@@ -256,7 +256,13 @@ function summary() {
 async function go(n) {
   if (switching) return;
   const ticket = ++serial;
-  if(page===1 && dirty && $("#editor") && act.keepDraft)await act.keepDraft();
+  // A save acknowledges its snapshot only. Typing during a slow write must
+  // also reach the draft store before the editor is detached.
+  while(ticket===serial && page===1 && dirty && $("#editor") && act.keepDraft){
+    const article=doc,snapshot=JSON.stringify(article);
+    await act.keepDraft();
+    if(article!==doc || snapshot===JSON.stringify(doc))break;
+  }
   if (ticket !== serial) return;
   page = Number(n);
   header();
@@ -2071,9 +2077,11 @@ function editorShelf(){
   clearTimeout(draftTimer);
   draftTimer=setTimeout(()=>{if(token===draftToken && dirty)act.keepDraft().catch(error)},1300)
  };
+ let pendingSnapshot=null;
  act.keepDraft=async()=>{
   clearTimeout(draftTimer);
-  const snap=structuredClone(doc);
+  const snap=structuredClone(doc), content=JSON.stringify(snap);
+  if(pendingSnapshot?.content===content)return pendingSnapshot.task;
   draftPending=draftPending.catch(()=>{}).then(async()=>{
    await saved;
    if(owner!==space||token!==draftToken||version!==rev)return;
@@ -2084,9 +2092,14 @@ function editorShelf(){
      const item={name:snap.name,revision:written,characters:[...snap.text].length,format:snap.format,created:new Date().toISOString()};
      project.new_drafts=[item,...(project.new_drafts||[]).filter(x=>x.name!==snap.name)];
    }
-   if(token===draftToken)status("草稿已保存　·　未提交为正式版本");
+   if(token===draftToken)status(content===JSON.stringify(doc)
+     ?"草稿已保存　·　未提交为正式版本"
+     :"已保存先前内容，最新修改待保存");
   });
-  return draftPending;
+  const pending={task:draftPending,content};
+  pendingSnapshot=pending;
+  try{return await pending.task}
+  finally{if(pendingSnapshot===pending)pendingSnapshot=null}
  };
  let last=orig.text;
  e.addEventListener("input",()=>{
