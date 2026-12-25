@@ -41,6 +41,8 @@ async function suite(){
  function record(name,pass,detail={}){
    evidence.cases.push({name,pass,...detail});console.log(name,pass);
  }
+ const flowWrites=[];
+ const simulatedRun=id=>({execution_id:id,revision:baseDoc.revision,algorithm:"AUTO",original:"原稿",best:0,rejected:[],rounds:[],counts:{text_edits:0,simulated_nodes:1,replans:0,evaluated:0,model_calls:0}});
  p.on("pageerror",e=>errors.push(e.name));
  p.on("dialog",d=>{confirmations++;return decline?d.dismiss():d.accept()});
  await p.addInitScript(s=>{
@@ -68,6 +70,15 @@ async function suite(){
    async function reply(args){
      if(gate){gate.hit.release();await gate.send.done}
      try{await r.fulfill(args)}finally{gate?.sent.release()}
+   }
+   if(!realFixture && url==="/api/flow/runs"&&verb==="GET")return reply({json:[simulatedRun("历史存档")]});
+   if(!realFixture && url==="/api/flow/plan"&&verb==="POST"){
+     const id=post.queries[0]+"-"+post.budget;
+     return reply({json:{execution_id:id,report:{operations:["one"],algorithm:"AUTO",nodes:1,cost:1},actions:[{id:"one",title:id,target:"示例",gain:1}],evidence:[],paused:[],excluded:[],model:"本机"}})
+   }
+   if(!realFixture && url==="/api/flow/run"&&verb==="POST"){
+     flowWrites.push(post.plan);
+     return reply({json:simulatedRun(post.plan)})
    }
    if(url==="/api/import"&&verb==="POST"){
      assert(ids.includes(post.space));imports++;
@@ -222,6 +233,41 @@ async function suite(){
    record("recover_only_"+key,!!offered&&restored);
  }
  draftPatch=null;
+ for(const field of ["focusQs","steps","history"]){
+   await load();await go(15);await p.waitForSelector("#focusQs");
+   await p.locator("#focusQs").fill("原先计划");
+   gate=pause(u=>u==="/api/flow/plan");
+   await click("flowPlan");await gate.hit.done;
+   if(field==="history")await click("oldRun");
+   else await p.locator("#"+field).fill(field==="steps"?"2":"后续查询");
+   await resume(gate);
+   const stale=await p.locator("[data-act=flowRun],[data-act=oneStep]").count();
+   if(stale) {await click("flowRun");await p.waitForFunction(()=>window.pending15===0)}
+   record("stale_plan_"+field,stale===0&&(field!=="history"||await p.locator("[data-act=runExport]").count()===1),{stale});
+ }
+ await p.locator("#focusQs").fill("新参数");
+ await click("flowPlan");await p.waitForSelector("[data-act=flowRun]");await click("flowRun");
+ await p.waitForSelector("[data-act=runExport]");
+ record("approval_only_for_fresh_plan",flowWrites.length===1&&flowWrites[0]==="新参数-7",{approvalCount:flowWrites.length});
+ await p.locator("#focusQs").fill("计划甲");
+ await click("flowPlan");await p.waitForSelector("[data-act=flowRun]");
+ await p.locator("#steps").evaluate(e=>e.value="3");
+ await click("oneStep");await p.waitForFunction(()=>window.pending15===0);
+ record("approval_rechecks_values",flowWrites.length===1&&await p.locator("[data-act=flowRun]").count()===0);
+ await load();await go(15);await p.waitForSelector("#focusQs");
+ await p.locator("#focusQs").fill("只执行一次");
+ await click("flowPlan");await p.waitForSelector("[data-act=flowRun]");
+ gate=pause(u=>u==="/api/flow/run");
+ await click("flowRun");await gate.hit.done;await click("oneStep");
+ await p.waitForFunction(()=>window.pending15===1);
+ await p.locator("#steps").fill("6");await resume(gate);
+ record("competing_approvals",flowWrites.length===2&&await p.locator("[data-act=runExport]").count()===0,{sent:flowWrites.length-1});
+ await click("flowPlan");await p.waitForSelector("[data-act=flowRun]");
+ gate=pause(u=>u==="/api/flow/plan");
+ await click("flowPlan");await gate.hit.done;
+ const retired=await p.locator("[data-act=flowRun]").count()===0;
+ await resume(gate);
+ record("retire_plan_during_replan",retired&&await p.locator("[data-act=flowRun]").count()===1);
  realFixture=true;fail=false;
  await p.goto(origin+"/");await p.waitForSelector('main[data-ready="1"]');
  const failedPages=[];

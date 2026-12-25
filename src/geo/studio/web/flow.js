@@ -14,12 +14,20 @@ export async function flowPage(c) {
  const out=$("#flowResult");
  const identity=()=>inspect("当前版本",kv({文章:doc.name,版本:rev,冻结片段:doc.frozen.length,知识记录:c.project.facts.length,模型:"未配置",发布:"关闭"})+hint("计划分用于局部搜索。业务收益及实际账单保持缺测。")+bar(btn("go","人工审核",19),btn("go","实验向导",20))+"<h2>历史运行</h2>"+history.map((r,i)=>btn("oldRun","v"+r.revision+" · "+r.algorithm+" · "+r.rounds.length+" 轮",i)).join(""));
  identity();
- let proposal,run,active,skip=[];
- $("#setup").oninput=()=>{proposal=run=null;out.innerHTML="";identity()};
+ let proposal,run,active,skip=[],generation=0,plannedInput,executing;
+ function invalidate(){
+  generation++;proposal=run=plannedInput=null;skip=[];out.innerHTML="";identity()
+ }
+ $("#setup").oninput=invalidate;
  act.flowPlan=async()=>{
   const input=config();
-  proposal=await api("flow/plan",input);
-  skip=[];
+  invalidate();
+  const ticket=generation,snapshot=JSON.stringify(input);
+  let result;
+  try{result=await api("flow/plan",input)}
+  catch(err){if(ticket===generation)throw err;return}
+  if(ticket!==generation||snapshot!==JSON.stringify(config()))return;
+  proposal=result;plannedInput=snapshot;
   const r=proposal.report, order=r.operations;
   out.innerHTML=title("审核计划",tag(r.algorithm))+
    hint(r.recommendation?.reasons.join(" ")||"按指定算法执行")+
@@ -32,15 +40,20 @@ export async function flowPage(c) {
  act.flowRun=async()=>execute("");
  async function execute(only){
   if(!proposal)throw Error("请重新生成计划");
+  if(plannedInput!==JSON.stringify(config())){invalidate();throw Error("参数已变更，请重新生成计划")}
   const ref=proposal;
-  const res=await api("flow/run",{space,plan:ref.execution_id,approve:true,only,skip});
-  if(ref!==proposal)return;
-  run=res;render(run.best||run.rounds.length)
+  if(executing===ref)return;
+  executing=ref;
+  try{
+   const res=await api("flow/run",{space,plan:ref.execution_id,approve:true,only,skip});
+   if(ref!==proposal)return;
+   run=res;render(run.best||run.rounds.length)
+  }finally{if(executing===ref)executing=null}
  }
- act.oldRun=i=>{proposal=null;run=history[i];render(run.best||run.rounds.length)};
+ act.oldRun=i=>{invalidate();run=history[i];render(run.best||run.rounds.length)};
  act.inspectRound=k=>render(+k);
  act.runExport=()=>c.download("article-"+run.execution_id+".json",run);
- act.skipChange=async()=>{skip.push(run.rounds[active-1].id);await execute("")};
+ act.skipChange=async()=>{if(executing===proposal)return;skip.push(run.rounds[active-1].id);await execute("")};
  act.flowAccept=async idx=>finish("accept",+idx);
  act.flowReject=async()=>finish("reject",active);
  async function finish(action,round){
