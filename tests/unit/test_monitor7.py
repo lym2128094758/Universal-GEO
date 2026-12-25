@@ -274,8 +274,15 @@ def test_off_policy_estimates_require_whole_authorized_and_supported_cohort():
 class Memory:
     def __init__(self):
         self.rows = {}
+        self.history = []
 
-    def read(self, space, kind, name=None):
+    def read(self, space, kind, name=None, history=False):
+        if history:
+            return [
+                deepcopy(row)
+                for (s, k, n), row in self.history
+                if s == space and k == kind and name in (None, n)
+            ]
         return [
             deepcopy(v)
             for (s, k, n), v in self.rows.items()
@@ -287,6 +294,7 @@ class Memory:
         if self.rows.get(key, {}).get("revision", 0) != base:
             raise Conflict("stale")
         self.rows[key] = {"name": name, "body": deepcopy(body), "revision": base + 1}
+        self.history.append((key, deepcopy(self.rows[key])))
         return base + 1
 
 
@@ -377,3 +385,15 @@ def test_sample_expiration_by_scope_and_unmatched_propensity_are_detected():
     assert score["low_support"] and "dr_contrast" not in score
     with pytest.raises(ValueError):
         estimate_policy([{**observed, "propensity": 0.3}], space="p", scope="s", at=T)
+
+
+def test_scheduler_cannot_resurrect_revoked_source_with_new_revision():
+    store = Memory()
+    key, body = seed()
+    monitor = create_monitor("p", key, body)
+    store.save("p", "monitor7", key, monitor, 0)
+    store.save("p", "knowledge", "item", {"source": "set-A", "revoked": True}, 0)
+    store.save("p", "knowledge", "item", {"source": "set-A", "revoked": False}, 1)
+    scheduled(store, "p", T + timedelta(hours=1))
+    row = store.read("p", "monitor7", key)[0]["body"]
+    assert "set-A" in row["revoked"] and row["profile"]["paused"]

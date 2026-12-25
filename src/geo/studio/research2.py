@@ -14,7 +14,7 @@ from geo.strategies.predicates import (
     field_registry,
     validate_predicates,
 )
-from geo.studio.article import analyze
+from geo.studio.article import analyze, timeline
 from geo.studio.flow import digest, document, now
 from geo.studio.service import OUT
 from geo.studio.store import Conflict
@@ -254,16 +254,38 @@ def install(app, store):
         action = p["action"]
         if action == "create":
             key, body = construct(s, p["strategy"], p["fields"])
-            body["sources"] = sorted(
-                {
-                    r["body"]["source"]
-                    for r in store.read(s, "knowledge")
-                    if not r["body"].get("revoked")
-                    and r["body"].get("authorized")
-                    and r["body"]["source"] in p.get("sources", [])
+            requested = p.get("sources", [])
+            if not isinstance(requested, list) or any(
+                not isinstance(x, str) for x in requested
+            ):
+                raise ValueError("请选择来源名称列表")
+            body["sources"] = sorted({x.strip() for x in requested if x.strip()})
+            if not body["sources"]:
+                return rescan(store, s, key, body, 0, {"type": "scan"})
+            # Keep source selection and the scope insert in one transaction.
+            from sqlalchemy import text as sql
+
+            with store.engine.begin() as db:
+                db.execute(
+                    sql("LOCK TABLE geo_studio.records IN SHARE ROW EXCLUSIVE MODE")
+                )
+                locked = store.bind(db)
+                today = date.today().isoformat()
+                history = sorted(
+                    locked.read(s, "knowledge", history=True),
+                    key=lambda r: r["created"],
+                )
+                sources = {
+                    e["source"]
+                    for slot in timeline([r["body"] for r in history], today)
+                    if slot["state"] == "REVIEWED_LOCAL"
+                    and slot["start"] <= today < slot["end"]
+                    and (not slot["key"][2] or slot["key"][2] == key)
+                    for e in slot["evidence"]
                 }
-            )
-            return rescan(store, s, key, body, 0, {"type": "scan"})
+                if not set(body["sources"]) <= sources:
+                    raise ValueError("含未授权、未审核、已撤销、冲突或不适用的来源")
+                return rescan(locked, s, key, body, 0, {"type": "scan"})
         key = p["key"]
         row = store.read(s, "scope2", key)[0]
         data = row["body"]

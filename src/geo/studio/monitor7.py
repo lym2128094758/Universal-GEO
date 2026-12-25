@@ -469,7 +469,7 @@ def scheduled(store, space, at, revoked=None):
         if sources:
             withdrawn = {
                 r["body"]["source"]
-                for r in store.read(space, "knowledge")
+                for r in store.read(space, "knowledge", history=True)
                 if r["body"].get("revoked") is True
             }
             for source in sorted(sources & withdrawn):

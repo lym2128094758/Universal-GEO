@@ -281,7 +281,7 @@ def analyze(text, query="", fmt="markdown", *, _ir=None):
     return graph
 
 
-def anchored_value(value, quote):
+def anchored_value(value, quote, *, source=None, offset=0):
     """A selected substring may not truncate a signed or grouped numeric token."""
     raw = str(value)
     if value is None or not raw.strip() or raw not in quote:
@@ -291,14 +291,34 @@ def anchored_value(value, quote):
     numbers = list(
         re.finditer(
             r"[+＋−﹣－-]?(?:\d{1,3}(?:[,，]\d{3})+|\d+)(?:[.．]\d+)?(?:[eE][+-]?\d+)?",
-            quote,
+            source if source is not None else quote,
         )
     )
     interior = {pos for n in numbers for pos in range(n.start() + 1, n.end())}
     return any(
-        m.start() not in interior and m.end() not in interior
+        offset + m.start() not in interior and offset + m.end() not in interior
         for m in re.finditer(re.escape(raw), quote)
     )
+
+
+def project_evidence(rows, cutoff):
+    """Project latest decisions by source/id without modifying historical bodies."""
+    as_of = date.fromisoformat(cutoff)
+    latest = {}
+    revoked = set()
+    for row in sorted(
+        rows, key=lambda x: (date.fromisoformat(x["body"]["recorded"]), x["created"])
+    ):
+        record = row["body"]
+        if date.fromisoformat(record["recorded"]) > as_of:
+            continue
+        if record.get("revoked"):
+            revoked.add(record["source"])
+        latest[record["source"], record["id"]] = record
+    return [
+        {**r, "revoked": True, "authorized": False} if r["source"] in revoked else r
+        for r in latest.values()
+    ]
 
 
 def timeline(records, cutoff):
@@ -332,7 +352,9 @@ def timeline(records, cutoff):
         if (
             not 0 <= a < b <= len(r["source_text"])
             or r["source_text"][a:b] != r["quote"]
-            or not anchored_value(r["value"], r["quote"])
+            or not anchored_value(
+                r["value"], r["quote"], source=r["source_text"], offset=a
+            )
         ):
             raise ValueError("bad source anchor")
         groups.setdefault((r["subject"], r["attribute"], r.get("scope")), []).append(r)

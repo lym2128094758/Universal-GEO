@@ -376,7 +376,7 @@ act.fact = (i) =>
   inspect(
     "资料详情",
     pre(project.facts[i]) +
-      bar(btn("revokefact", "撤销来源", i), btn("correct", "纠错", i)),
+      (project.facts[i].revoked ? hint("来源已撤销。历史版本仅供区间回放。") : bar(btn("revokefact", "撤销来源", i), btn("correct", "纠错", i))),
   );
 act.revokefact = async (i) => {
   const r = project.facts[i];

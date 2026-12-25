@@ -42,3 +42,4 @@
 013-01,按完整父本重建差异快照并在独立库验收,TESTED,src/geo/studio/increment13.py,见 BUILD-013 阶段验收
 014-01,本机模型取消、超时和缓存事务隔离,TESTED,src/geo/studio/models8.py,见 BUILD-014 阶段验收
 015-01,防止异步项目错位、草稿污染及保存中修改丢失,TESTED,src/geo/studio/web/app.js,见 BUILD-015 阶段验收
+016-01,统一撤权、原文数值边界与研究作用域绑定,TESTED,src/geo/studio/article.py,见 BUILD-016 阶段验收

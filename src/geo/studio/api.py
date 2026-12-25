@@ -5,7 +5,7 @@ import json
 import shutil
 import threading
 from contextlib import asynccontextmanager
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime
 from hashlib import sha256
 from pathlib import Path
 from time import monotonic
@@ -20,7 +20,7 @@ from geo.build_lifecycle import apply_event, profiles, scan_space, schedule
 from geo.build_planning import ALGORITHMS
 from geo.build_strategy import catalog, execute, fingerprint
 from geo.infrastructure.db.session import create_db_engine, database_url
-from geo.studio.article import analyze, read_document, timeline
+from geo.studio.article import analyze, project_evidence, read_document, timeline
 from geo.studio.gateway import catalogue
 from geo.studio.observe import MODES, PLATFORMS, PRODUCTS, load_answers, trend
 from geo.studio.service import (
@@ -224,7 +224,9 @@ def studio(engine=None, workers=2):
     def content(space: str):
         check(space)
         obs = [v["body"] for v in store.read(space, "observation")]
-        facts = [v["body"] for v in store.read(space, "knowledge")]
+        facts = project_evidence(
+            store.read(space, "knowledge", history=True), date.today().isoformat()
+        )
         return {
             "articles": store.read(space, "article"),
             "reviews": store.read(space, "review"),
