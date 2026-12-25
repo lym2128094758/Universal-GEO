@@ -693,15 +693,22 @@ async function saveEditor() {
 act.versions = async () => {
   const args = qs() + "&name=" + encodeURIComponent(doc.name);
   const [rows, drafts] = await Promise.all([api("versions"+args), api("flow/draft-history"+args)]);
+  const revisionList = (items, draft) => items.length
+    ? '<ol class="revision-list">' + items.map((r,i) =>
+      '<li><div><strong>' + (draft ? '草稿' : '正式版') + ' v' + r.revision + '</strong>' +
+      (draft ? '<span> · ' + r.characters + ' 字</span>' : '') +
+      '<time>' + h(new Date(r.created).toLocaleString()) + '</time></div>' +
+      btn(draft ? "copyDraft" : "restore", draft ? "另存副本" : "恢复", i) +
+      '</li>').join("") + '</ol>'
+    : hint(draft ? "暂无历史草稿" : "尚未保存正式版本");
+  document.body.classList.remove("wide");
   inspect(
     "版本记录",
-    hint("恢复正式版本后需要另行保存。历史草稿将作为新文章打开，保留原有版本。") +
-      rows.map((r,i)=>bar(btn("restore","恢复 v"+r.revision,i),h(new Date(r.created).toLocaleString()))).join("") +
-      "<h2>历史草稿</h2>" +
-      (drafts.length ? table("草稿|字数|保存时间|操作",drafts.map((r,i)=>[
-        "v"+r.revision,r.characters,h(new Date(r.created).toLocaleString()),btn("copyDraft","另存副本",i)
-      ])) : hint("暂无历史草稿")),
+    hint("恢复后需另行保存。历史草稿可另存为新文章。") +
+      revisionList(rows,false) +
+      "<h2>历史草稿</h2>" + revisionList(drafts,true),
   );
+  side.scrollTop=0;
   act.restore = (i) => {
     if (dirty && !confirm("恢复版本将替换当前修改，是否继续？")) return;
     doc = structuredClone(rows[i].body);
