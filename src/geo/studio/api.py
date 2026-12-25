@@ -2,6 +2,7 @@
 
 import base64
 import json
+import logging
 import shutil
 import threading
 from contextlib import asynccontextmanager
@@ -14,6 +15,8 @@ from uuid import UUID, uuid4
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
+from sqlalchemy.exc import DBAPIError
+from sqlalchemy.exc import TimeoutError as PoolTimeout
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from geo.build_lifecycle import apply_event, profiles, scan_space, schedule
@@ -33,7 +36,7 @@ from geo.studio.service import (
     snapshot_store,
     solve,
 )
-from geo.studio.store import Conflict, PendingWrite, Store
+from geo.studio.store import Conflict, PendingWrite, Store, transient
 
 WEB = Path(__file__).parent / "web"
 
@@ -93,13 +96,24 @@ def run_loop(store, stop, scheduler=False):
             job = {**job, "payload": guarded(store, job["space"], job["payload"])}
         return dispatch(job, pulse)
 
+    delay = 1
     while not stop.is_set():
-        if scheduler and monotonic() >= due:
-            for project in store.read("_", "project"):
-                schedule(store, project["name"], datetime.now(UTC))
-            due = monotonic() + 60
-        if not store.run_one(handle):
-            stop.wait(0.65)
+        try:
+            if scheduler and monotonic() >= due:
+                for project in store.read("_", "project"):
+                    schedule(store, project["name"], datetime.now(UTC))
+                due = monotonic() + 60
+            if not store.run_one(handle):
+                stop.wait(0.65)
+            delay = 1
+        except (DBAPIError, PoolTimeout) as error:
+            if not transient(error):
+                raise
+            logging.getLogger(__name__).warning(
+                "Studio database unavailable, retry in %d seconds", delay
+            )
+            stop.wait(delay)
+            delay = min(30, delay * 2)
 
 
 def studio(engine=None, workers=2):

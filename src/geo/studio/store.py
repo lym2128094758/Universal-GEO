@@ -1,13 +1,34 @@
 """Append-only project snapshots. PostgreSQL row locks fence expired workers."""
 
 import json
+import logging
 import threading
 from collections.abc import Callable
 from dataclasses import dataclass
 from uuid import uuid4
 
 from sqlalchemy import text
-from sqlalchemy.exc import IntegrityError
+from sqlalchemy.exc import DBAPIError, IntegrityError, OperationalError
+from sqlalchemy.exc import TimeoutError as PoolTimeout
+
+logger = logging.getLogger(__name__)
+
+
+def transient(error):
+    """Connection loss, temporary unavailability or pool starvation only."""
+    if isinstance(error, PoolTimeout):
+        return True
+    state = getattr(error.orig, "sqlstate", None)
+    return (
+        error.connection_invalidated
+        or (isinstance(error, OperationalError) and not state)
+        or bool(
+            state
+            and (
+                state.startswith("08") or state in {"53300", "57P01", "57P02", "57P03"}
+            )
+        )
+    )
 
 
 class Conflict(ValueError):
@@ -158,6 +179,10 @@ class Store:
                     self.pulse(job)
                 except Conflict:
                     break
+                except (DBAPIError, PoolTimeout) as error:
+                    if not transient(error):
+                        raise
+                    logger.warning("Studio heartbeat interrupted, retry on next beat")
 
         worker = threading.Thread(target=beat, daemon=True)
         worker.start()
