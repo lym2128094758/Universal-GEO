@@ -255,9 +255,23 @@ export async function labPage(c){
   act.lbRefresh=()=>labPage(c);
   act.lbHistory=()=>{
     const list=home.history;
-    c.$("#lbResult").innerHTML='<h2>只读历史回执</h2>'+hint("单击记录，在右栏申请查看已留存的可见输出。不会生成新文章。")+
+    if(!list.length){
+      c.$("#lbResult").innerHTML=hint("本机缺少历史索引或指纹不符，已停用回放。请核对 BUILD-001 的原始清单和审计表。");
+      return;
+    }
+    c.$("#lbResult").innerHTML=bar("<h2>只读历史回执</h2>",btn("lbReplay","逐稿核对回放"))+'<section id="replay18" aria-live="polite"></section>'+hint("单击记录，在右栏申请查看已留存的可见输出。不会生成新文章。")+
       table("文章族|查询|臂|核验|估算墨点",list.map(x=>[h(x.family),h(x.query),h(x.arm),h(x.recheck),h(x.estimated_ink)]),"lbOld");
     c.$("#lbResult").scrollIntoView();
+    act.lbReplay=async()=>{
+      const panel=c.$("#replay18");panel.innerHTML=hint("正在核对冻结账本和原始响应…");
+      try{
+        const r=await api("lab2/replay",{space,local_only:true});
+        if(!panel.isConnected)return;
+        panel.innerHTML=bar(tag("逐字一致 "+r.candidates+" 稿"),tag(r.requests+" 个相关请求"),btn("lbReplayExport","导出脱敏核对表"))+
+          hint("共核对 "+r.ledger_rows+" 条账本。"+r.method.PATCHES+" 稿由补丁重建，"+r.method.DIRECT+" 稿直接比对。仅核对历史结果，不复用到其他文章，不结算。");
+        act.lbReplayExport=()=>c.download("历史逐稿核对.json",r)
+      }catch(e){panel.innerHTML=hint("未能核对原始回执，禁止重用。");throw e}
+    };
     act.lbOld=i=>inspect("历史记录",c.pre(list[i])+btn("lbRaw","在本机查看留存输出",list[i].trace));
     act.lbRaw=async trace=>inspect("历史可见输出",c.pre(await api("lab2/visible",{space,local_only:true,trace})));
   };

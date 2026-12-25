@@ -24,9 +24,9 @@
 |014-01|本机推理取消和工件检查|P0|008|追加九、十四|八个独立反例全部符合预期|studio/models8.py · models14_eval|TESTED|见 014 交付/阶段验收.md|287974a|
 |015-01|异步工作台项目隔离|P0|009、011|追加十、十四|切换失败或响应乱序不跨项目写入|studio/web/app.js · navigation15.cjs|TESTED|见 015 交付/阶段验收.md|ace5511|
 |016-01|跨入口证据授权一致性|P0|011、015|追加三、十四|撤销后所有入口拒绝旧授权，截断数值不入库|studio/article.py、research2.py · test_evidence16_pg|TESTED|见 016 交付/阶段验收.md|b30af92|
-|017-01|正文动作和真实前导依赖|P1|002、004、016|原三、七与追加五|实库改稿、冻结、撤权、前导缺失与重复执行验证|studio/flow.py · test_recall17_pg|TESTED|见 017 交付/阶段验收.md|git log --grep=BUILD-017|
-|018-01|历史回放与逐稿核对|P0|001、002、015|原历史回执与追加十一|全量一致、篡改拒绝、导出无正文|studio/replay18.py · test_replay18.py|IN_PROGRESS|旧入口只按追踪号选取|—|
-|019-01|隔离的离线检索复现包|P1|012、018|追加十三、十四|56 份运行源码逐字节一致、解压独立复算与原实验重跑|scripts/package19.py · test_package19.py|READY|普通归档 37 份换行不同|—|
+|017-01|正文动作和真实前导依赖|P1|002、004、016|原三、七与追加五|实库改稿、冻结、撤权、前导缺失与重复执行验证|studio/flow.py · test_recall17_pg|TESTED|见 017 交付/阶段验收.md|3ab2154|
+|018-01|历史回放与逐稿核对|P0|001、002、015|原历史回执与追加十一|全量一致、篡改拒绝、导出无正文|studio/replay18.py · test_replay18.py|TESTED|见 018 交付/阶段验收.md|git log --grep=BUILD-018|
+|019-01|隔离的离线检索复现包|P1|012、018|追加十三、十四|56 份运行源码逐字节一致、解压独立复算与原实验重跑|scripts/package19.py · test_package19.py|IN_PROGRESS|普通归档 37 份换行不同|—|
 
 ### 缺口与验收依据
 

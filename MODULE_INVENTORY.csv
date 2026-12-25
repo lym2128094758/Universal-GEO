@@ -44,3 +44,4 @@
 015-01,防止异步项目错位、草稿污染及保存中修改丢失,TESTED,src/geo/studio/web/app.js,见 BUILD-015 阶段验收
 016-01,统一撤权、原文数值边界与研究作用域绑定,TESTED,src/geo/studio/article.py,见 BUILD-016 阶段验收
 017-01,接入带前导依赖与完整原文约束的六项正文操作,TESTED,src/geo/studio/recall17.py,见 BUILD-017 阶段验收
+018-01,按冻结指纹重建历史候选并提供只读核对表,TESTED,src/geo/studio/replay18.py,见 BUILD-018 阶段验收

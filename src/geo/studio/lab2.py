@@ -4,8 +4,6 @@ from collections import Counter
 from datetime import UTC, datetime
 from uuid import UUID, uuid4
 
-from geo.build_audit import DEFAULT, rows
-from geo.build_audit.ledger import reconcile
 from geo.build_learning.warehouse import checksum
 from geo.studio.lab2_design import (
     DESIGNS,
@@ -17,6 +15,7 @@ from geo.studio.lab2_design import (
     freeze,
 )
 from geo.studio.lab2_learning import feedback, run_learning, simulate
+from geo.studio.replay18 import PUBLIC, inspect_history, pinned
 from geo.studio.service import OUT
 
 
@@ -32,57 +31,21 @@ def archive():
     path = OUT / "01_历史审计/replay.csv"
     if not path.exists():
         return []
-    return [
-        {
-            k: r[k]
-            for k in (
-                "family",
-                "query",
-                "arm",
-                "trace",
-                "recheck",
-                "operations",
-                "estimated_ink",
-            )
-        }
-        for r in rows(path)
-    ]
+    try:
+        index, _ = pinned(OUT)
+        return [{k: r[k] for k in PUBLIC} for r in index]
+    except (OSError, ValueError, KeyError):
+        return []
 
 
 def raw_output(trace):
-    index = {r["trace"]: r for r in archive()}
-    if trace not in index:
-        raise ValueError("未归档的执行")
-    entries, replay = reconcile(DEFAULT)
-    record = index[trace]
-    matches = [r for r in entries if r["trace"] == trace]
-    if not matches or any(
-        [r["family"], r["query"], r["arm"]]
-        != [record[k] for k in ("family", "query", "arm")]
-        for r in matches
-    ):
-        raise ValueError("归档归属不一致")
-    responses = replay.get(trace, [])
-    visible = [r for r in matches if r["response_sha256"]]
-    if len(visible) != len(responses):
-        raise ValueError("回执不足")
+    report = inspect_history(trace, include_text=True)
+    record = report["records"][0]
     return {
-        "source": "HISTORICAL_REPLAY",
+        "source": report["source"],
         "visible_only": True,
-        "responses": [
-            {
-                k: r[k]
-                for k in (
-                    "request_sha256",
-                    "response_sha256",
-                    "model",
-                    "operation",
-                    "finish_reason",
-                )
-            }
-            | {"output": text}
-            for r, text in zip(visible, responses, strict=True)
-        ],
+        "responses": record.pop("responses"),
+        "verification": record,
     }
 
 
@@ -246,9 +209,20 @@ def install(app, store):
         check(p["space"])
         return selection(store, p["space"], p)
 
+    @app.post("/api/lab2/replay")
+    def replay(p: dict):
+        check(p.get("space"))
+        if p.get("local_only") is not True or set(p) != {"space", "local_only"}:
+            raise PermissionError()
+        return inspect_history()
+
     @app.post("/api/lab2/visible")
     def receipt(p: dict):
-        check(p["space"])
-        if p.get("local_only") is not True:
+        check(p.get("space"))
+        if p.get("local_only") is not True or set(p) != {
+            "space",
+            "local_only",
+            "trace",
+        }:
             raise PermissionError()
         return raw_output(p["trace"])

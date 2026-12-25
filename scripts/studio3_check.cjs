@@ -69,6 +69,16 @@ async function main(){
    await click("localRun");await p.getByText("COMPLETED",{exact:true}).waitFor({timeout:150000});
    await shot("本机语义相似度");await click("localFree");await p.getByText("本机推理缓存已清空").waitFor();
  }
+ if(stage==="18"){
+   await go(20);await click("lbHistory");await click("lbReplay");
+   await p.locator("[data-act=lbReplayExport]").waitFor({timeout:40000});
+   assert.match(await p.locator("#replay18").innerText(),/112/);
+   const dl=p.waitForEvent("download");await click("lbReplayExport");
+   const rec=JSON.parse(fs.readFileSync(await(await dl).path(),"utf8"));
+   assert.equal(rec.records.length,112);assert.equal(rec.requests,141);
+   assert(rec.records.every(x=>x.byte_match&&!x.responses&&!x.reuse_for_new_article));
+   await shot("历史逐稿回放");
+ }
  assert.deepEqual(errors,[]);
  console.log(JSON.stringify({ok:true,stage,browser:browser.version(),errors}));
  }finally{await browser.close()}
