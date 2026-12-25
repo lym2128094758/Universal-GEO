@@ -1,0 +1,156 @@
+// Chromium regression against two synthetic acceptance projects. All writes intercepted.
+const fs = require("node:fs");
+const path = require("node:path");
+const assert = require("node:assert/strict");
+const {chromium} = require("playwright");
+const origin = "http://127.0.0.1:8763";
+const [folder, label = "after"] = process.argv.slice(2);
+assert(folder && /^[a-z0-9_-]+$/i.test(label));
+const out = path.join(folder, label + ".json");
+assert(!fs.existsSync(out), "Choose a new run label");
+fs.mkdirSync(folder, {recursive:true});
+const evidence={engine:"Chromium", data:"Two local synthetic projects with distinct in-browser sentinel texts", backendWrites:0, cases:[]};
+function deferred(){
+ let release;
+ const done = new Promise(resolve=>release=resolve);
+ return {release,done};
+}
+async function suite(){
+ const browser = await chromium.launch({executablePath:process.env.GEO_CHROMIUM,headless:true});
+ try{
+ const p=await browser.newPage({viewport:{width:1460,height:950}});
+ p.setDefaultTimeout(7000);
+ const boot=await (await p.request.get(origin+"/api/bootstrap")).json();
+ const chosen=boot.projects.filter(x=>/^联合验收-\d+$/.test(x.name)).slice(-2);
+ assert.equal(chosen.length,2);
+ const [a,b]=chosen.map(x=>x.name);
+ const ids=[a,b];
+ const marker=s=>"图书馆 · 隔离测试 "+(s===a?"A":"B");
+ const writes=[], errors=[];
+ let confirmations=0, realFixture=false;
+ let hold=null, fail=false;
+ const pause=match=>{
+   const gate={match,hit:deferred(),send:deferred(),sent:deferred()};
+   hold=gate;return gate;
+ };
+ const resume=async gate=>{
+   gate.send.release();await gate.sent.done;
+   await p.waitForFunction(()=>window.pending15===0);
+   await p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
+ };
+ function record(name,pass,detail={}){
+   evidence.cases.push({name,pass,...detail});console.log(name,pass);
+ }
+ p.on("pageerror",e=>errors.push(e.name));
+ p.on("dialog",d=>{confirmations++;return d.accept()});
+ await p.addInitScript(s=>{
+   localStorage.setItem("geoProject",s);
+   window.pending15=0;
+   const client=window.fetch;
+   window.fetch=async(...args)=>{
+     window.pending15++;
+     try {
+       const res=await client(...args);
+       await res.clone().arrayBuffer();
+       return res;
+     } finally { window.pending15-- }
+   };
+ },a);
+ await p.route("**/*",async r=>{
+   const req=r.request(),u=new URL(req.url()),verb=req.method(),url=u.pathname;
+   if(u.origin!==origin)return r.abort();
+   if(verb==="GET"&&!url.startsWith("/api/"))return r.continue();
+   const s=u.searchParams.get("space");
+   if(s!==null&&!ids.includes(s))return r.abort();
+   const post=verb==="POST"?req.postDataJSON():{};
+   const gate=hold?.match(url,s,verb,post)?hold:null;
+   if(gate)hold=null;
+   async function reply(args){
+     if(gate){gate.hit.release();await gate.send.done}
+     try{await r.fulfill(args)}finally{gate?.sent.release()}
+   }
+   if(url==="/api/bootstrap"&&verb==="GET")return reply({json:{...boot,projects:chosen}});
+   if(url==="/api/project"&&verb==="GET"){
+     if(fail&&s===b)return reply({status:503,json:{detail:"临时读取失败"}});
+     const fixture=await (await r.fetch()).json();
+     assert(fixture.articles.length);
+     if(realFixture)return reply({json:fixture});
+     fixture.articles=fixture.articles.slice(0,1);
+     fixture.articles[0].body.text="# "+marker(s)+"\n\n仅供复测。";
+     fixture.articles[0].body.query=marker(s);
+     fixture.articles[0].body.frozen=[];
+     return reply({json:fixture});
+   }
+   if(url==="/api/flow/draft"&&verb==="GET")return reply({json:[{revision:s===a?2:7,body:{revision:-1}}]});
+   if(verb==="GET")return gate?reply({response:await r.fetch()}):r.continue();
+   if(verb==="POST"&&(url==="/api/diagnose"||realFixture&&["/api/plan","/api/verify","/api/research2/dsl"].includes(url)&&!post.save&&ids.includes(post.space)))return reply({response:await r.fetch()});
+   if(verb==="POST"&&["/api/flow/draft","/api/save"].includes(url)){
+     writes.push({kind:url,project:ids.indexOf(post.space),source:ids.findIndex(x=>(post.text||post.body?.text||"").includes(marker(x))),base:post.base});
+     return reply({json:post.space===a?44:8});
+   }
+   return r.abort();
+ });
+ const change=async s=>p.locator("#project").evaluate((el,s)=>{el.value=s;el.dispatchEvent(new Event("change"))},s);
+ const go=k=>p.locator('nav button[data-k="'+k+'"]').click();
+ const click=k=>p.locator('[data-act="'+k+'"]').first().click();
+ const editor=p.locator("#editor");
+ const ready=async s=>p.waitForFunction(({s,t})=>document.querySelector("footer")?.innerText.includes(s)&&document.querySelector("#editor")?.value.includes(t),{s,t:marker(s)});
+ async function load(){
+   fail=false;
+   await p.goto(origin+"/");await ready(a);await p.waitForFunction(()=>window.pending15===0);
+ }
+ await load();
+ let gate=pause((u,s)=>u==="/api/project"&&s===b);
+ await change(b);await gate.hit.done;
+ await change(a);await p.waitForFunction(()=>window.pending15<=1);
+ await resume(gate);
+ const selected=await p.inputValue("#project");
+ const text=await editor.inputValue();
+ record("out_of_order_project",selected===a&&text.includes(marker(a)),{selector:ids.indexOf(selected),article:ids.findIndex(s=>text.includes(marker(s)))});
+ await load();fail=true;await change(b);
+ await p.waitForSelector(".error");
+ const oldSelected=await p.inputValue("#project");
+ await click("save");await p.waitForFunction(()=>window.pending15===0);
+ const attempt=writes.at(-1);
+ record("failed_switch_keeps_owner",oldSelected===a&&attempt?.project===0&&attempt?.source===0,{selector:ids.indexOf(oldSelected),attempt});
+ await load();
+ gate=pause((u,s,v)=>u==="/api/flow/draft"&&v==="POST");
+ await editor.fill("# "+marker(a)+"\n\n草稿甲");await click("keepDraft");await gate.hit.done;
+ await change(b);await ready(b);await p.waitForFunction(()=>window.pending15<=1);
+ await resume(gate);
+ await editor.fill("# "+marker(b)+"\n\n草稿乙");await click("keepDraft");await p.waitForFunction(()=>window.pending15===0);
+ const draft=writes.at(-1);
+ record("old_draft_revision",draft?.project===1&&draft?.source===1&&draft?.base===7,{draft});
+ await load();
+ gate=pause(u=>u==="/api/research2");
+ await go(16);await gate.hit.done;await go(1);await ready(a);await resume(gate);
+ record("stale_async_page",await editor.count()===1&&await p.locator("#ast").count()===0);
+ await load();
+ gate=pause(u=>u==="/api/system");
+ await go(14);await gate.hit.done;await go(2);await p.waitForSelector('main[data-ready="2"]');await resume(gate);
+ record("stale_system_page",await p.locator("main h1").first().innerText()==="文章诊断");
+ await load();
+ gate=pause((u,s,v)=>u==="/api/save"&&v==="POST");
+ await editor.fill("# "+marker(a)+"\n\n新版本甲");await click("save");await gate.hit.done;
+ await editor.fill("# "+marker(a)+"\n\n新版本乙");await resume(gate);
+ const laterVisible=(await editor.inputValue()).endsWith("新版本乙");
+ const beforeSwitch=confirmations;
+ await change(b);await ready(b);
+ record("edit_during_save_keeps_dirty",laterVisible&&confirmations===beforeSwitch+1,{laterVisible,confirmations:confirmations-beforeSwitch});
+ realFixture=true;fail=false;
+ await p.goto(origin+"/");await p.waitForSelector('main[data-ready="1"]');
+ const failedPages=[];
+ for(let i=0;i<24;i++){
+   await go(i);
+   try {await p.waitForSelector('main[data-ready="'+i+'"]',{timeout:5000})}
+   catch {failedPages.push(i);continue}
+   if(await p.locator(".error").count())failedPages.push(i);
+ }
+ record("readonly_pages",failedPages.length===0,{visited:24,failedPages});
+ record("uncaught_errors",errors.length===0,{errors});
+ }finally{await browser.close()}
+ evidence.passed=evidence.cases.filter(x=>x.pass).length;
+ fs.writeFileSync(out,JSON.stringify(evidence,null,2),"utf8");
+ if(evidence.passed!==evidence.cases.length)process.exitCode=1;
+}
+suite().catch(e=>{console.error(e.stack.slice(0,380));process.exitCode=1});

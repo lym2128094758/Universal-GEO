@@ -87,7 +87,16 @@ const value = (id) => $("#" + id)?.value,
 const status = (m) =>
   ($("footer").innerHTML =
     `<b>● 本地离线</b><span>${h(m)}</span><span>外部调用关闭　 /　禁止发布</span>`);
+class Superseded extends Error {}
+function requireCurrent(alive) {
+  if (!alive()) throw new Superseded();
+}
+function viewOwner() {
+  const ticket = serial;
+  return () => ticket === serial;
+}
 function error(e) {
+  if (e instanceof Superseded) return;
   status("操作未完成");
   const host = $("dialog").open ? $("dialog") : main;
   host.querySelector(".error")?.remove();
@@ -97,22 +106,30 @@ function error(e) {
   );
   host.scrollTop = 0;
 }
-async function api(path, p) {
-  const res = await fetch(
-    "/api/" + path,
-    p === undefined
-      ? {}
-      : {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(p),
-        },
-  );
-  if (!res.ok) {
-    const r = await res.json().catch(() => ({}));
-    throw Error(r.detail || "请求失败 " + res.status);
+async function api(path, p, alive = viewOwner()) {
+  requireCurrent(alive);
+  try {
+    const res = await fetch(
+      "/api/" + path,
+      p === undefined
+        ? {}
+        : {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(p),
+          },
+    );
+    if (!res.ok) {
+      const r = await res.json().catch(() => ({}));
+      throw Error(r.detail || "请求失败 " + res.status);
+    }
+    const data = await res.json();
+    requireCurrent(alive);
+    return data;
+  } catch (cause) {
+    requireCurrent(alive);
+    throw cause;
   }
-  return res.json();
 }
 let boot,
   space,
@@ -132,7 +149,8 @@ let boot,
   verification,
   experiment,
   dirty = false,
-  serial = 0;
+  serial = 0,
+  switching = false;
 const qs = () => "?space=" + encodeURIComponent(space);
 const fetchProject = async () => (project = await api("project" + qs()));
 const save = (kind, name, body, base = 0) =>
@@ -183,10 +201,32 @@ async function switchSpace(s) {
     header();
     return;
   }
+  // Publish project identity, document and revision together, only for the newest request.
+  const ticket = ++serial;
+  switching = true;
+  main.inert = side.inert = $("nav").inert = true;
+  status("正在读取项目");
+  let next;
+  try {
+    next = await api("project?space=" + encodeURIComponent(s));
+    if (ticket !== serial) return;
+  } catch (err) {
+    if (ticket !== serial) return;
+    switching = false;
+    main.inert = side.inert = $("nav").inert = false;
+    if (project) {
+      header();
+      // Rebind async controls on the original page, retaining any local edits.
+      if (page !== 1 || !$("#editor")) await go(page);
+    }
+    throw err;
+  }
+  switching = false;
+  main.inert = side.inert = $("nav").inert = false;
+  project = next;
   space = s;
   lastJob = null;
   activeJobs = [];
-  await fetchProject();
   if (!location.search.includes("demo=1"))
     localStorage.setItem("geoProject", s);
   loadDoc(project.articles[0]);
@@ -214,8 +254,10 @@ function summary() {
   );
 }
 async function go(n) {
+  if (switching) return;
   const ticket = ++serial;
   if(page===1 && dirty && $("#editor") && act.keepDraft)await act.keepDraft();
+  if (ticket !== serial) return;
   page = Number(n);
   header();
   $("nav").innerHTML =
@@ -265,6 +307,7 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "Enter" && e.target.tagName === "TR") e.target.click();
   if (e.ctrlKey && e.key === "s" && page === 1) {
     e.preventDefault();
+    if (switching || !$("#editor")) return;
     act.save().catch(error);
   }
 });
@@ -499,7 +542,9 @@ function editor() {
       if (!file) return;
       const f = file.name.split(".").pop().toLowerCase(),
         format = { txt: "text", md: "markdown", htm: "html" }[f] || f;
+      const alive = viewOwner();
       const arr = new Uint8Array(await file.arrayBuffer());
+      requireCurrent(alive);
       let raw = "";
       for (let i = 0; i < arr.length; i += 8192)
         raw += String.fromCharCode(...arr.subarray(i, i + 8192));
@@ -580,12 +625,22 @@ act.unfreeze = () => {
   return go(1);
 };
 act.save = async () => {
+  const alive = viewOwner();
   clearTimeout(draftTimer);await draftPending.catch(()=>{});
-  rev = await save("article", doc.name, doc, rev);
-  dirty = false;
+  requireCurrent(alive);
+  const submitted = structuredClone(doc);
+  rev = await save("article", submitted.name, submitted, rev);
   await fetchProject();
+  requireCurrent(alive);
+  // An acknowledgement applies only to the submitted snapshot. Later typing stays editable.
+  dirty = JSON.stringify(doc) !== JSON.stringify(submitted);
   await go(1);
-  status("已保存 v" + rev);
+  if (dirty) {
+    await act.keepDraft();
+    status("已保存 v" + rev + " · 后续修改已另存草稿");
+  } else {
+    status("已保存 v" + rev);
+  }
 };
 act.versions = async () => {
   const rows = await api(
@@ -674,7 +729,7 @@ function diagnose() {
       d.recommendations.map((x) => tag(x.strategy) + hint(x.reason)).join("") +
       details("跨句关系", graph.Relation),
   );
-  act.deepOpen = async () => (await import("./deep3.js")).deepPage(context());
+  act.deepOpen = lazyPage(()=>import("./deep3.js"),"deepPage");
   act.feature = (i) => inspect(fs[i][1].name, pre(fs[i][1]));
 }
 act.locate = async (start) => {
@@ -1719,7 +1774,7 @@ act.importObs = () =>
     },
   );
 function models() {
-  act.localOpen=async()=> (await import("./local8.js")).localPage(context());
+  act.localOpen=lazyPage(()=>import("./local8.js"),"localPage");
   const l = historyData.ledger;
   main.innerHTML =
     title("模型管理", bar(primary("localOpen","本机推理"),btn("profile", "登记配置"))) +
@@ -1861,6 +1916,12 @@ async function system() {
 }
 act.backup = async () =>
   inspect("恢复演练", pre(await api("backup", { space })));
+const lazyPage = (load, name) => async () => {
+  const alive = viewOwner();
+  const module = await load();
+  requireCurrent(alive);
+  return module[name](context());
+};
 const pages = [
   projects,
   editor,
@@ -1877,22 +1938,24 @@ const pages = [
   models,
   learning,
   system,
-  async()=> (await import("./flow.js")).flowPage(context()),
-  async()=> (await import("./research2.js")).dslPage(context()),
-  async()=> (await import("./research2.js")).scopePage(context()),
-  async()=> (await import("./review2.js")).rewardPage(context()),
-  async()=> (await import("./review2.js")).reviewPage(context()),
-  async()=> (await import("./lab2.js")).labPage(context()),
-  async()=> (await import("./lab2.js")).learnPage(context()),
-  async()=> (await import("./obs2.js")).observePage(context()),
-  async()=> (await import("./dr2.js")).restorePage(context()),
+  lazyPage(()=>import("./flow.js"),"flowPage"),
+  lazyPage(()=>import("./research2.js"),"dslPage"),
+  lazyPage(()=>import("./research2.js"),"scopePage"),
+  lazyPage(()=>import("./review2.js"),"rewardPage"),
+  lazyPage(()=>import("./review2.js"),"reviewPage"),
+  lazyPage(()=>import("./lab2.js"),"labPage"),
+  lazyPage(()=>import("./lab2.js"),"learnPage"),
+  lazyPage(()=>import("./obs2.js"),"observePage"),
+  lazyPage(()=>import("./dr2.js"),"restorePage"),
 ];
 
 let draftTimer, draftPending=Promise.resolve(),draftToken=0, undoStack=[],redoStack=[], draftBase=0;
 function editorShelf(){
  const e=$("#editor"), orig=structuredClone(doc), owner=space, version=rev;
  const token=++draftToken;
- const saved=api("flow/draft"+qs()+"&name="+encodeURIComponent(doc.name));
+ // An autosave may cross a page transition. Its revision belongs only to this editor.
+ const ownsDraft=()=>token===draftToken && owner===space && rev===version;
+ const saved=api("flow/draft"+qs()+"&name="+encodeURIComponent(doc.name),undefined,ownsDraft);
  saved.then(rows=>{
   if(token!==draftToken || !$("#editor"))return;
   draftBase=rows[0]?.revision||0;
@@ -1936,7 +1999,9 @@ function editorShelf(){
   draftPending=draftPending.catch(()=>{}).then(async()=>{
    await saved;
    if(owner!==space||token!==draftToken||version!==rev)return;
-   draftBase=await api("flow/draft",{...snap,space:owner,revision:version,base:draftBase});
+   const written=await api("flow/draft",{...snap,space:owner,revision:version,base:draftBase},ownsDraft);
+   if(!ownsDraft())return;
+   draftBase=written;
    if(token===draftToken)status("草稿已保存　·　未提交为正式版本");
   });
   return draftPending;
@@ -1980,10 +2045,11 @@ act.exportDoc=()=>modal("导出已保存文章",select("fileType",["md","html","
  link.download=doc.name+"-v"+rev+"."+format;link.click();
  setTimeout(()=>URL.revokeObjectURL(link.href),2500)
 });
-act.toFlow=async()=>{if(dirty||!rev)await act.save();await go(15)};
+act.toFlow=async()=>{if(dirty||!rev)await act.save();if(!dirty)await go(15)};
 function context(){
- return {$,main,side,h,json,pre,btn,primary,tag,select,field,area,hint,bar,kv,numbers,details,table,value,act,title,status,error,api,space,project,doc,rev,boot,qs,inspect,modal,download,go,dirty,
- refresh:async()=>{await fetchProject();loadDoc(project.articles.find(a=>a.name===doc.name));await go(1)}}
+ const alive=viewOwner();
+ return {$:selector=>alive()?$(selector):null,main,side,h,json,pre,btn,primary,tag,select,field,area,hint,bar,kv,numbers,details,table,value,act,title,status,error,api:(path,p)=>api(path,p,alive),space,project,doc,rev,boot,qs,inspect,modal,download,go,dirty,
+ refresh:async()=>{requireCurrent(alive);await fetchProject();loadDoc(project.articles.find(a=>a.name===doc.name));await go(1)}}
 }
 
 async function start() {
@@ -1995,5 +2061,5 @@ async function start() {
           ?.name || "离线示例",
   );
 }
-tools9({download,go,sections});
+tools9({download,go:n=>go(n).catch(error),sections});
 start().catch(error);
