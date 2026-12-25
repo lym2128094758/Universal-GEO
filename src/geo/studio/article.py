@@ -9,7 +9,8 @@ from datetime import date
 from hashlib import sha256
 from uuid import NAMESPACE_URL, UUID, uuid5
 from xml.etree import ElementTree
-from zipfile import ZipFile
+from zipfile import BadZipFile, ZipFile
+from zlib import error as DeflateError
 
 from geo.document_processing.ax_audit import audit_ax
 from geo.document_processing.ir import PASTE_PARSER_VERSION, parse_document
@@ -39,11 +40,22 @@ RULES = {
 
 
 def unpack(raw, fmt):
+    if fmt not in (
+        "text",
+        "markdown",
+        "html",
+        "table",
+        "snapshot",
+        "rich",
+        "pdf",
+        "docx",
+    ):
+        raise ValueError("不支持此格式，请选择纯文本、Markdown、HTML、DOCX 或 PDF")
     if len(raw) > 12_000_000:
-        raise ValueError("oversize input")
+        raise ValueError("文件超过 12 MB，请拆分后导入")
     if fmt == "pdf":
         if not raw.startswith(b"%PDF-"):
-            raise ValueError("not PDF")
+            raise ValueError("文件不是有效的 PDF，请检查格式后重新导入")
         doc = subprocess.run(
             ["pdftotext", "-layout", "-enc", "UTF-8", "-", "-"],
             input=raw,
@@ -57,11 +69,13 @@ def unpack(raw, fmt):
         with ZipFile(io.BytesIO(raw)) as z:
             item = z.getinfo("word/document.xml")
             if item.file_size > 20_000_000:
-                raise ValueError("oversize XML")
+                raise ValueError("DOCX 正文结构超过 20 MB，请拆分后导入")
             xml = z.read(item)
         if b"<!DOCTYPE" in xml.upper():
-            raise ValueError("unsupported DTD")
+            raise ValueError("DOCX 包含不支持的文档类型定义，请重新另存")
         body = ElementTree.fromstring(xml).find("{*}body")
+        if body is None:
+            raise ValueError("DOCX 缺少正文节点，请重新另存")
         parts = []
         for element in body:
 
@@ -98,15 +112,40 @@ def unpack(raw, fmt):
 
 
 def read_document(raw, fmt):
-    pieces, kind, unit = unpack(raw, fmt)
+    try:
+        pieces, kind, unit = unpack(raw, fmt)
+    except subprocess.TimeoutExpired as exc:
+        raise ValueError("PDF 提取超时，请拆分后重试") from exc
+    except subprocess.CalledProcessError as exc:
+        raise ValueError("PDF 无法提取正文，请检查文件是否损坏或加密") from exc
+    except UnicodeDecodeError as exc:
+        raise ValueError("无法按 UTF-8 读取正文，请转换编码后重试") from exc
+    except (
+        BadZipFile,
+        KeyError,
+        ElementTree.ParseError,
+        DeflateError,
+        RuntimeError,
+        EOFError,
+        LookupError,
+    ) as exc:
+        raise ValueError("DOCX 容器或正文损坏，请用编辑器重新另存") from exc
+    except OSError as exc:
+        if fmt == "pdf":
+            raise ValueError("本机 PDF 提取工具不可用，请先将内容另存为文本") from exc
+        raise ValueError("无法读取本机文件，请确认文件可用") from exc
     spans = []
     offset = 0
     for n, p in enumerate(pieces, 1):
         spans.append([unit, n, offset, offset + len(p)])
         offset += len(p) + 2
     text = "\n\n".join(pieces)
-    if not text.strip() or len(text) > 500000:
-        raise ValueError("empty, scanned or oversize document")
+    if not text.strip():
+        raise ValueError("没有可提取的正文。扫描件请先进行文字识别")
+    if "\x00" in text:
+        raise ValueError("正文含空字符，请检查编码并另存为 UTF-8")
+    if len(text) > 500000:
+        raise ValueError("正文超过 50 万字，请拆分后导入")
     return {
         "text": text,
         "format": kind,
