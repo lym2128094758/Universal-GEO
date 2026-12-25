@@ -25,6 +25,8 @@ from geo.build_planning import ALGORITHMS
 from geo.build_strategy import catalog, execute, fingerprint
 from geo.infrastructure.db.session import create_db_engine, database_url
 from geo.studio.article import (
+    IMPORT_TOO_LARGE,
+    MAX_ARTICLE_IMPORT_BYTES,
     analyze,
     check_frozen,
     checked_span,
@@ -226,6 +228,7 @@ def studio(engine=None, workers=2):
         return {
             "projects": store.read("_", "project"),
             "algorithms": ALGORITHMS,
+            "import_max_bytes": MAX_ARTICLE_IMPORT_BYTES,
             "platforms": PLATFORMS,
             "modes": MODES,
             "products": PRODUCTS,
@@ -365,7 +368,15 @@ def studio(engine=None, workers=2):
     @app.post("/api/import")
     def ingest(p: dict):
         check(p["space"])
-        raw = base64.b64decode(p["data"], validate=True)
+        encoded_data = p["data"]
+        if not isinstance(encoded_data, str):
+            raise HTTPException(422, "导入数据编码无效")
+        if len(encoded_data) > 4 * ((MAX_ARTICLE_IMPORT_BYTES + 2) // 3):
+            raise ValueError(IMPORT_TOO_LARGE)
+        try:
+            raw = base64.b64decode(encoded_data, validate=True)
+        except ValueError as exc:
+            raise ValueError("导入数据编码无效") from exc
         doc = read_document(raw, p["format"])
         from geo.studio.objects27 import persist
 

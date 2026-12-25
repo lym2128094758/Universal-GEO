@@ -130,7 +130,7 @@ def _stamp(origin):
 
 def checked_origin(root, space, origin):
     """Derive provenance from the project object. The draft may have been edited."""
-    from geo.studio.article import read_document
+    from geo.studio.article import MAX_ARTICLE_IMPORT_BYTES, read_document
 
     require(
         isinstance(origin, dict) and set(origin) == {"format", "positions", "sha256"},
@@ -147,7 +147,7 @@ def checked_origin(root, space, origin):
     try:
         path = under(root, f"objects/{folder}/{key}")
         require(
-            path.is_file() and path.stat().st_size <= 12_000_000,
+            path.is_file() and path.stat().st_size <= MAX_ARTICLE_IMPORT_BYTES,
             "本项目中未找到有效原件",
         )
         raw = path.read_bytes()

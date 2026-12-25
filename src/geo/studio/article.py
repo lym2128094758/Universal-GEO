@@ -17,6 +17,9 @@ from geo.document_processing.ir import PASTE_PARSER_VERSION, parse_document
 from geo.features.extractors import Context, extract_features
 from geo.features.manifest import manifest
 
+MAX_ARTICLE_IMPORT_BYTES = 12_000_000
+IMPORT_TOO_LARGE = "文件超过 12 MB，请拆分后导入"
+
 TAGS = {
     "副标题": "SUBTITLE",
     "作者": "AUTHOR",
@@ -51,8 +54,8 @@ def unpack(raw, fmt):
         "docx",
     ):
         raise ValueError("不支持此格式，请选择纯文本、Markdown、HTML、DOCX 或 PDF")
-    if len(raw) > 12_000_000:
-        raise ValueError("文件超过 12 MB，请拆分后导入")
+    if len(raw) > MAX_ARTICLE_IMPORT_BYTES:
+        raise ValueError(IMPORT_TOO_LARGE)
     if fmt == "pdf":
         if not raw.startswith(b"%PDF-"):
             raise ValueError("文件不是有效的 PDF，请检查格式后重新导入")

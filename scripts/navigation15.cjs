@@ -62,6 +62,12 @@ async function suite(){
  await p.addInitScript(s=>{
    localStorage.setItem("geoProject",s);
    window.pending15=0;
+   window.importReadSizes=[];
+   const readBuffer=File.prototype.arrayBuffer;
+   File.prototype.arrayBuffer=function(...args){
+     window.importReadSizes.push(this.size);
+     return readBuffer.apply(this,args);
+   };
    const client=window.fetch;
    window.fetch=async(...args)=>{
      window.pending15++;
@@ -96,6 +102,8 @@ async function suite(){
    }
    if(url==="/api/import"&&verb==="POST"){
      assert(ids.includes(post.space));imports++;
+     if(post.data.length>16000000) return reply({status:422,json:{detail:"文件超过 12 MB，请拆分后导入"}});
+
      return reply({json:{text:Buffer.from(post.data,"base64").toString("utf8"),format:post.format}});
    }
    if(url==="/api/bootstrap"&&verb==="GET")return reply({json:{...boot,projects:chosen}});
@@ -334,6 +342,13 @@ async function suite(){
    record("historical_recommendation_"+best,(await current()).trim()===expected);
  }
  recommendation=null;
+ await load();
+ const countBeforeLarge=imports;
+ const original=await editor.inputValue();
+ await choose(Buffer.alloc(12000001,65),"文件超限.md");
+ await p.locator("main .error").waitFor();
+ const largeReads=await p.evaluate(()=>window.importReadSizes.filter(n=>n>12000000).length);
+ record("large_file_rejected_before_read",largeReads===0&&imports===countBeforeLarge&&await editor.inputValue()===original,{largeReads,requests:imports-countBeforeLarge});
  realFixture=true;fail=false;
  await p.goto(origin+"/");await p.waitForSelector('main[data-ready="1"]');
  const failedPages=[];

@@ -579,6 +579,8 @@ function editor() {
     const sameView = viewOwner();
     const alive = () => request === importSequence && sameView();
     try {
+      if(file.size>(boot.import_max_bytes ?? 12_000_000))
+        throw Error("文件超过 12 MB，请拆分后导入");
       if (dirty && !confirm("导入会替换尚未保存的修改。要继续导入吗？")) {
         status("已取消导入，当前稿件已保留");
         return;
