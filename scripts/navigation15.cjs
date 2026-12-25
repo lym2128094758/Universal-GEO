@@ -344,6 +344,10 @@ async function suite(){
    if(await p.locator(".error").count())failedPages.push(i);
  }
  record("readonly_pages",failedPages.length===0,{visited:24,failedPages});
+ const staging=await (await p.request.get(origin+"/api/dr2")).json();
+ const panel=p.locator("#stagingStatus");
+ const review=staging.import_staging;
+ record("staging_count_visible",review?.status==="OK" && await panel.getByText("超过 24 小时",{exact:true}).count()===1, {review});
  record("uncaught_errors",errors.length===0,{errors});
  }finally{await browser.close()}
  evidence.passed=evidence.cases.filter(x=>x.pass).length;

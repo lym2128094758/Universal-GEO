@@ -378,7 +378,10 @@ def install(app, store):
                     results.append(
                         {"id": p.parent.name, "created": "", "error": "备份清单损坏"}
                     )
+        from geo.studio.objects27 import staging_status
+
         return {
+            "import_staging": staging_status(ROOT),
             "copies": sorted(results, key=lambda row: row["created"], reverse=True),
             "free_mib": shutil.disk_usage(ROOT).free // 1048576,
         }

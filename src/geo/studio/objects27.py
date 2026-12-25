@@ -3,11 +3,13 @@
 import json
 import os
 import re
+import stat
 from collections import OrderedDict
 from hashlib import sha256
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 from threading import Lock
+from time import time
 
 from geo.studio.dr2 import fingerprint, require, safe, under
 
@@ -59,6 +61,54 @@ def persist(root: Path, space: str, raw: bytes, expected: str):
     finally:
         if temp is not None:
             temp.unlink(missing_ok=True)
+
+
+STAGING_REVIEW_AGE = 24 * 60 * 60
+STAGING_NAME = re.compile(r"article-[a-zA-Z0-9_]+\.part")
+
+
+def staging_status(root: Path, *, now=None):
+    """Count probable import temporaries without opening, moving or deleting them."""
+    current_time = time() if now is None else now
+    counters = {
+        "files": 0,
+        "bytes": 0,
+        "review_files": 0,
+        "review_bytes": 0,
+        "age_seconds": STAGING_REVIEW_AGE,
+        "skipped": 0,
+        "evidence": "LOCAL_METADATA",
+    }
+    try:
+        folder = under(root, "incoming")
+        with os.scandir(folder) as entries:
+            for entry in entries:
+                if not STAGING_NAME.fullmatch(entry.name):
+                    continue
+                try:
+                    info = entry.stat(follow_symlinks=False)
+                except FileNotFoundError:
+                    # Successful import may publish while staging is inspected.
+                    continue
+                except OSError:
+                    counters["skipped"] += 1
+                    continue
+                if not stat.S_ISREG(info.st_mode) or (
+                    getattr(info, "st_file_attributes", 0)
+                    & stat.FILE_ATTRIBUTE_REPARSE_POINT
+                ):
+                    counters["skipped"] += 1
+                    continue
+                counters["files"] += 1
+                counters["bytes"] += info.st_size
+                if current_time - info.st_mtime >= STAGING_REVIEW_AGE:
+                    counters["review_files"] += 1
+                    counters["review_bytes"] += info.st_size
+    except FileNotFoundError:
+        return {"status": "OK", **counters}
+    except (OSError, ValueError):
+        return {"status": "UNAVAILABLE"}
+    return {"status": "OK", **counters}
 
 
 # Only verified digests are retained, never uploaded bytes, names or draft text.
