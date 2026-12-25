@@ -536,25 +536,47 @@ function editor() {
     dirty = true;
     reset();
   };
-  $("#file").onchange = async () => {
+  let importSequence = 0;
+  $("#file").onchange = async (event) => {
+    const input = event.currentTarget;
+    const file = input.files[0];
+    if (!file) return;
+    input.value = "";
+    const request = ++importSequence;
+    const sameView = viewOwner();
+    const alive = () => request === importSequence && sameView();
     try {
-      const file = $("#file").files[0];
-      if (!file) return;
+      if (dirty && !confirm("导入会替换尚未保存的修改。要继续导入吗？")) {
+        status("已取消导入，当前稿件已保留");
+        return;
+      }
+      const previous = JSON.stringify(doc);
+      const version = rev;
+      const changed = () => version !== rev || previous !== JSON.stringify(doc);
+      const keepEdits = () => status("导入期间稿件已修改，已保留当前编辑。保存后可重新导入。");
       const f = file.name.split(".").pop().toLowerCase(),
         format = { txt: "text", md: "markdown", htm: "html" }[f] || f;
-      const alive = viewOwner();
+      status("正在读取导入文件…");
       const arr = new Uint8Array(await file.arrayBuffer());
       requireCurrent(alive);
+      if (changed()) return keepEdits();
       let raw = "";
       for (let i = 0; i < arr.length; i += 8192)
         raw += String.fromCharCode(...arr.subarray(i, i + 8192));
-      const data = await api("import", { space, format, data: btoa(raw) });
+      const data = await api("import", { space, format, data: btoa(raw) }, alive);
+      requireCurrent(alive);
+      if (changed()) return keepEdits();
+      const existing = new Set(project.articles.map(a=>a.name));
+      let name = file.name;
+      for (let n=2; existing.has(name); n++) name = file.name+" ("+n+")";
       loadDoc();
-      Object.assign(doc, data, { name: file.name });
+      Object.assign(doc, data, { name });
       dirty = true;
       await go(1);
+      if (doc.name===name && $("#editor")?.value===data.text.replace(/\r\n?/g,"\n"))
+        status(name===file.name ? "已导入，请核对后保存版本" : "已按新名称导入，同名旧稿已保留");
     } catch (e) {
-      error(e);
+      if (alive()) error(e);
     }
   };
   const roles = {
@@ -586,7 +608,7 @@ function editor() {
 }
 act.index = () => go(1);
 act.upload = () => {
-  if (!dirty || confirm("放弃尚未保存的修改？")) $("#file").click();
+  $("#file").click();
 };
 act.jump = (i) => {
   const b = graph.Block[i],

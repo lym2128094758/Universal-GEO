@@ -54,3 +54,4 @@
 025-01,恢复实验前复算预注册分组并拒绝清单错配,TESTED,src/geo/build_lab/runner.py,见 BUILD-025 阶段验收
 026-01,统一校验冻结选区与原文证据的整数位置,TESTED,src/geo/studio/article.py,见 BUILD-026 阶段验收
 027-01,原件校验与并发导入的不可覆盖写入,TESTED,src/geo/studio/objects27.py,见 BUILD-027 阶段验收
+028-01,保护文件导入期间的新输入和后选文件,TESTED,src/geo/studio/web/app.js,见 BUILD-028 阶段验收

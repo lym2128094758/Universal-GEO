@@ -27,7 +27,7 @@ async function suite(){
  const ids=[a,b];
  const marker=s=>"图书馆 · 隔离测试 "+(s===a?"A":"B");
  const writes=[], errors=[];
- let confirmations=0, realFixture=false;
+ let confirmations=0, realFixture=false, decline=false, imports=0, articleName="";
  let hold=null, fail=false;
  const pause=match=>{
    const gate={match,hit:deferred(),send:deferred(),sent:deferred()};
@@ -42,7 +42,7 @@ async function suite(){
    evidence.cases.push({name,pass,...detail});console.log(name,pass);
  }
  p.on("pageerror",e=>errors.push(e.name));
- p.on("dialog",d=>{confirmations++;return d.accept()});
+ p.on("dialog",d=>{confirmations++;return decline?d.dismiss():d.accept()});
  await p.addInitScript(s=>{
    localStorage.setItem("geoProject",s);
    window.pending15=0;
@@ -69,6 +69,10 @@ async function suite(){
      if(gate){gate.hit.release();await gate.send.done}
      try{await r.fulfill(args)}finally{gate?.sent.release()}
    }
+   if(url==="/api/import"&&verb==="POST"){
+     assert(ids.includes(post.space));imports++;
+     return reply({json:{text:Buffer.from(post.data,"base64").toString("utf8"),format:post.format}});
+   }
    if(url==="/api/bootstrap"&&verb==="GET")return reply({json:{...boot,projects:chosen}});
    if(url==="/api/project"&&verb==="GET"){
      if(fail&&s===b)return reply({status:503,json:{detail:"临时读取失败"}});
@@ -76,6 +80,7 @@ async function suite(){
      assert(fixture.articles.length);
      if(realFixture)return reply({json:fixture});
      fixture.articles=fixture.articles.slice(0,1);
+     articleName=fixture.articles[0].name;
      fixture.articles[0].body.text="# "+marker(s)+"\n\n仅供复测。";
      fixture.articles[0].body.query=marker(s);
      fixture.articles[0].body.frozen=[];
@@ -137,6 +142,48 @@ async function suite(){
  const beforeSwitch=confirmations;
  await change(b);await ready(b);
  record("edit_during_save_keeps_dirty",laterVisible&&confirmations===beforeSwitch+1,{laterVisible,confirmations:confirmations-beforeSwitch});
+ const choose=async (text,name="导入.md")=>p.locator("#file").setInputFiles({name,mimeType:"text/markdown",buffer:Buffer.from(text)});
+ await load();
+ gate=pause(u=>u==="/api/import");
+ await choose("第一份导入");await gate.hit.done;
+ await editor.fill("导入等待期间新写的稿件");await resume(gate);
+ record("edit_during_import",(await editor.inputValue())==="导入等待期间新写的稿件");
+ await load();await editor.fill("已修改待保存");decline=true;
+ const asked=confirmations,prior=imports;
+ await choose("放弃导入");
+ await p.waitForFunction(n=>window.pending15===0&&(!document.querySelector("#file")?.value||document.querySelector("#editor")?.value!==n),"已修改待保存");
+ decline=false;
+ record("decline_import",confirmations===asked+1&&prior===imports&&(await editor.inputValue())==="已修改待保存");
+ await load();gate=pause(u=>u==="/api/import");
+ await choose("先选文件");await gate.hit.done;
+ await choose("后选文件","后选.md");
+ await p.waitForFunction(()=>document.querySelector("#editor")?.value==="后选文件");
+ await resume(gate);
+ record("later_file_wins",(await editor.inputValue())==="后选文件");
+ await load();
+ gate=pause(u=>u==="/api/import");
+ await choose("先选先到");await gate.hit.done;
+ const second=pause(u=>u==="/api/import");
+ await choose("后选后到","后到.md");await second.hit.done;
+ gate.send.release();await gate.sent.done;await p.waitForFunction(()=>window.pending15===1);
+ await resume(second);
+ record("later_file_wins_in_order",(await editor.inputValue())==="后选后到");
+ await load();
+ gate=pause(u=>u==="/api/import");
+ await choose("导入覆盖查询");await gate.hit.done;
+ await p.locator("#query").fill("刚输入的查询");await resume(gate);
+ record("query_during_import",(await p.inputValue("#query"))==="刚输入的查询"&&(await editor.inputValue()).includes(marker(a)));
+ await load();
+ await editor.fill("确认前的原稿");
+ const count=confirmations;
+ const pick=p.waitForEvent("filechooser");await click("upload");
+ await (await pick).setFiles({name:"正式导入.md",mimeType:"text/markdown",buffer:Buffer.from("确认后选取的材料")});
+ await p.waitForFunction(()=>document.querySelector("#editor")?.value==="确认后选取的材料");
+ record("ask_once_at_selection",confirmations===count+1);
+ await load();
+ await choose("同名文件另存",articleName);
+ await p.waitForFunction(()=>document.querySelector("#editor")?.value==="同名文件另存");
+ record("same_name_preserves_old", (await p.locator("main h1").first().innerText()).includes(articleName+" (2)"));
  realFixture=true;fail=false;
  await p.goto(origin+"/");await p.waitForSelector('main[data-ready="1"]');
  const failedPages=[];
