@@ -126,8 +126,8 @@ def run_loop(store, stop, scheduler=False):
             delay = min(30, delay * 2)
 
 
-def first_article(store, space, name, body, payload):
-    """Serialize the first local article version with new-draft writes."""
+def save_article_and_check_draft(store, space, name, body, payload, base):
+    """Keep the draft revision check and article write in the same transaction."""
     expected = payload.get("draft_base")
     if "draft_base" in payload and (type(expected) is not int or expected < 0):
         raise ValueError("无效草稿序号")
@@ -138,7 +138,7 @@ def first_article(store, space, name, body, payload):
         revision = rows[0]["revision"] if rows else 0
         if expected is not None:
             if expected != revision:
-                raise Conflict("new draft changed before first save")
+                raise Conflict("draft changed before article save")
         elif rows:
             # A legacy client can submit a verbatim copy, never hide later edits.
             draft = rows[0]["body"]
@@ -147,7 +147,7 @@ def first_article(store, space, name, body, payload):
                 body.get(k) != draft.get(k) for k in fields
             ):
                 raise Conflict("new draft version required")
-        return writer.save(space, "article", name, body, 0)
+        return writer.save(space, "article", name, body, base)
 
 
 def studio(engine=None, workers=2):
@@ -351,8 +351,8 @@ def studio(engine=None, workers=2):
             base = p.get("base", 0)
             if type(base) is not int or base < 0:
                 raise ValueError("无效文章版本")
-            if base == 0:
-                return first_article(store, s, p["name"], body, p)
+            if base == 0 or "draft_base" in p:
+                return save_article_and_check_draft(store, s, p["name"], body, p, base)
         revision = store.save(s, kind, p["name"], body, p.get("base", 0))
         if kind == "knowledge" and body.get("revoked"):
             from geo.studio.monitor7 import scheduled

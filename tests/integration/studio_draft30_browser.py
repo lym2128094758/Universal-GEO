@@ -203,3 +203,43 @@ def test_conflict_copy_in_two_windows(db, tmp_path, monkeypatch):
             assert saved["frozen"] == ([[0, 3]] if name == names[0] else [])
             assert saved["origin"] == source["origin"]
             assert saved["revision"] == 0
+
+
+def test_existing_article_preserves_unreviewed_drafts(db, tmp_path, monkeypatch):
+    with isolated_studio(db, tmp_path, monkeypatch) as origin:
+        store = Store(db)
+        space = "研究草稿"
+        for name in ("已有草稿", "另一窗口更新"):
+            body = {
+                "name": name,
+                "format": "text",
+                "query": "预约",
+                "text": "已有正式文章",
+                "frozen": [],
+            }
+            store.save(space, "article", name, body)
+            if name == "已有草稿":
+                store.save(
+                    space, "draft", name, {**body, "text": "待恢复草稿", "revision": 1}
+                )
+        subprocess.run(
+            [
+                os.environ["GEO_BROWSER_NODE"],
+                "scripts/studio_existing42.cjs",
+                origin,
+                os.environ["GEO_BROWSER_EVIDENCE"],
+            ],
+            timeout=65,
+            check=True,
+        )
+        drafts = store.read(space, "draft", "已有草稿", history=True)
+        assert [x["body"]["text"] for x in drafts] == [
+            "已恢复并编辑",
+            "待恢复草稿",
+            "待恢复草稿",
+        ]
+        assert len(store.read(space, "article", "另一窗口更新", history=True)) == 1
+        assert (
+            store.read(space, "draft", "另一窗口更新")[0]["body"]["text"]
+            == "另一窗口新稿"
+        )

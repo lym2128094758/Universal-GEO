@@ -106,7 +106,9 @@ function error(e) {
   );
   if(host===main && page===1 && $("#editor") && e.editorConflict){
     const alert=host.querySelector(".error");
-    alert.textContent="另一处已保存更新。本页修改仍在，请先另存副本，再打开最新版本。";
+    alert.textContent=draftNeedsReview
+      ?"这篇文章还有一份待恢复的草稿。本页修改仍在，可以先另存副本。"
+      :"另一处已保存更新。本页修改仍在，请先另存副本，再打开最新版本。";
     alert.insertAdjacentHTML("beforeend"," "+btn("forkLocal","另存本地副本"));
   }
   host.scrollTop = 0;
@@ -162,7 +164,7 @@ let boot,
 const qs = () => "?space=" + encodeURIComponent(space);
 const fetchProject = async () => (project = await api("project" + qs()));
 const save = (kind, name, body, base = 0) =>
-  api("save", { kind, name, body, base, space, ...(kind==="article" && base===0 ? {draft_base:draftBase} : {}) });
+  api("save", { kind, name, body, base, space, ...(kind==="article" ? {draft_base:draftBase} : {}) });
 function modal(t, body, ok, action) {
   const d = $("dialog");
   d.innerHTML =
@@ -181,6 +183,7 @@ function loadDoc(entry) {
   clearTimeout(draftTimer); draftToken++; undoStack=[];redoStack=[];
   rev = entry?.revision || 0;
   draftBase = entry?.draftRevision ?? 0;
+  draftNeedsReview = false;
   doc = structuredClone(
     entry?.body || {
       name: "新文章",
@@ -689,8 +692,11 @@ act.save = async () => {
 };
 async function saveEditor() {
   const alive = viewOwner();
-  clearTimeout(draftTimer);await draftPending.catch(()=>{});
+  clearTimeout(draftTimer);
+  await draftPending.catch(()=>{});
+  await draftReady;
   requireCurrent(alive);
+  requireReviewedDraft();
   const submitted = structuredClone(doc);
   rev = await save("article", submitted.name, submitted, rev);
   await fetchProject();
@@ -2032,6 +2038,13 @@ const pages = [
 ];
 
 let draftTimer, draftPending=Promise.resolve(),draftToken=0, undoStack=[],redoStack=[], draftBase=0;
+let draftReady=Promise.resolve(), draftNeedsReview=false;
+function requireReviewedDraft(){
+  if(!draftNeedsReview)return;
+  const issue=Error("请先核对待恢复的草稿");
+  issue.editorConflict=true;
+  throw issue;
+}
 function rememberDraft(snap,revision){
  const item={name:snap.name,revision,characters:[...snap.text].length,format:snap.format,created:new Date().toISOString()};
  project.new_drafts=[item,...(project.new_drafts||[]).filter(x=>x.name!==snap.name)];
@@ -2076,7 +2089,7 @@ function editorShelf(){
  // An autosave may cross a page transition. Its revision belongs only to this editor.
  const ownsDraft=()=>token===draftToken && owner===space && rev===version;
  const saved=api("flow/draft"+qs()+"&name="+encodeURIComponent(doc.name),undefined,ownsDraft);
- saved.then(rows=>{
+ draftReady=saved.then(rows=>{
   if(token!==draftToken || !$("#editor"))return;
   const observed=rows[0]?.revision||0;
   // An editor with an unsaved article owns only the revision it actually opened.
@@ -2096,20 +2109,31 @@ function editorShelf(){
     }
     return;
   }
-  draftBase=observed;
   const pending=rows[0]?.body;
-  if(pending?.revision!==rev)return;
+  if(pending?.revision!==rev){
+    draftNeedsReview=false;
+    draftBase=observed;
+    return;
+  }
   const content=d=>JSON.stringify([d.text,d.query,d.format,d.frozen,d.queries??[d.query].filter(Boolean)]);
   const candidate={...doc,...pending};
   if(!pending.queries && pending.query!==doc.query){
     candidate.queries=[...new Set([pending.query,...(doc.queries||[]).slice(1)].filter(Boolean))];
   }
-  if(content(candidate)!==content(doc)){
+  const differs=content(candidate)!==content(doc);
+  draftNeedsReview=version>0&&observed!==draftBase&&differs;
+  if(!draftNeedsReview)draftBase=observed;
+  if(differs){
    $("#draftHint").innerHTML=btn("loadDraft","恢复未提交草稿");
    act.loadDraft=()=>{
      if(!ownsDraft() || (dirty&&!confirm("恢复草稿将替换当前修改，是否继续？")))return;
      const {text,query,format,frozen,queries}=candidate;
-     Object.assign(doc,{text,query,format,frozen,queries});dirty=true;reset();return go(1);
+     draftBase=observed;
+     draftNeedsReview=false;
+     Object.assign(doc,{text,query,format,frozen,queries});
+     dirty=true;
+     reset();
+     return go(1);
    };
   }
  }).catch(error);
@@ -2150,6 +2174,7 @@ function editorShelf(){
   draftPending=draftPending.catch(()=>{}).then(async()=>{
    await saved;
    if(owner!==space||token!==draftToken||version!==rev)return;
+   requireReviewedDraft();
    const written=await api("flow/draft",{...snap,space:owner,revision:version,base:draftBase},ownsDraft);
    if(!ownsDraft())return;
    draftBase=written;
