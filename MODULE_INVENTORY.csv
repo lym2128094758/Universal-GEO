@@ -46,3 +46,4 @@
 017-01,接入带前导依赖与完整原文约束的六项正文操作,TESTED,src/geo/studio/recall17.py,见 BUILD-017 阶段验收
 018-01,按冻结指纹重建历史候选并提供只读核对表,TESTED,src/geo/studio/replay18.py,见 BUILD-018 阶段验收
 019-01,从新目录独立重跑冻结检索并核验源码和统计,TESTED,scripts/package19.py,见 BUILD-019 阶段验收
+020-01,让生命周期扫描和任务完成在同一事务内提交,TESTED,src/geo/studio/store.py,见 BUILD-020 阶段验收

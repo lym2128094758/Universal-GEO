@@ -2,6 +2,8 @@
 
 import json
 import threading
+from collections.abc import Callable
+from dataclasses import dataclass
 from uuid import uuid4
 
 from sqlalchemy import text
@@ -14,6 +16,13 @@ class Conflict(ValueError):
 
 def encoded(obj):
     return json.dumps(obj, ensure_ascii=False, allow_nan=False)
+
+
+@dataclass(frozen=True)
+class PendingWrite:
+    """Short database-only work committed together with the final lease check."""
+
+    apply: Callable[["Store"], object]
 
 
 class Store:
@@ -155,7 +164,13 @@ class Store:
         try:
             try:
                 value = dispatch(job, lambda point: self.pulse(job, point))
-                self.pulse(job, status="done", result=value)
+                if isinstance(value, PendingWrite):
+                    with self.engine.begin() as db:
+                        writer = self.bind(db)
+                        result = value.apply(writer)
+                        writer.pulse(job, status="done", result=result)
+                else:
+                    self.pulse(job, status="done", result=value)
             except Exception as exc:  # noqa: BLE001 - isolate task errors at the worker boundary
                 self.pulse(job, status="failed", error=type(exc).__name__)
         except Conflict:

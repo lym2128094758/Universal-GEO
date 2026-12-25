@@ -33,7 +33,7 @@ from geo.studio.service import (
     snapshot_store,
     solve,
 )
-from geo.studio.store import Conflict, Store
+from geo.studio.store import Conflict, PendingWrite, Store
 
 WEB = Path(__file__).parent / "web"
 
@@ -82,9 +82,13 @@ def run_loop(store, stop, scheduler=False):
             from geo.studio.monitor7 import scheduled
             from geo.studio.research2 import refresh_scopes
 
-            scheduled(store, job["space"], datetime.now(UTC))
-            refresh_scopes(store, job["space"])
-            return scan_space(store, job["space"])
+            def scan(writer):
+                space = job["space"]
+                scheduled(writer, space, datetime.now(UTC))
+                refresh_scopes(writer, space)
+                return scan_space(writer, space)
+
+            return PendingWrite(scan)
         if job["kind"] == "optimize":
             job = {**job, "payload": guarded(store, job["space"], job["payload"])}
         return dispatch(job, pulse)
