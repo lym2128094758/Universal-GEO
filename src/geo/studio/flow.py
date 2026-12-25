@@ -21,6 +21,7 @@ from geo.build_strategy.engine import CONCLUSION, FACTS
 from geo.build_verify import verify
 from geo.studio import recall17
 from geo.studio.article import analyze, check_frozen, timeline
+from geo.studio.metrics37 import adjacent, with_steps
 from geo.studio.store import Conflict, encoded
 
 OPS = {o["operation_id"]: o for o in catalog()["operations"]}
@@ -545,6 +546,9 @@ def simulate(ctx, state, *, preview=False, skip=()):
             "edited": r["details"]["edited"],
             "done": [*state["done"], pick["operation"]],
         }
+        row["step_change"] = adjacent(
+            ctx["queries"], gain, rounds[-1]["reward"] if rounds else None
+        )
         selected.append(pick["strategy"])
         current = analyze(after, ctx["queries"][0], state["format"])
         row["diagnosis"] = current["diagnosis"]
@@ -788,7 +792,7 @@ def install(app, store, *, root=None):
     @app.get("/api/flow/runs")
     def runs(space: str, name: str):
         return [
-            r["body"]
+            with_steps(r["body"])
             for r in store.read(space, "flow_run")
             if r["body"]["name"] == name
         ]

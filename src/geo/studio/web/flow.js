@@ -1,4 +1,18 @@
 import {rewardHTML} from "./review2.js";
+const change=x=>x==null?"—":(x>0?"+":"")+x.toFixed(4);
+function stepPanel(c,step,index){
+ const {h,hint,table,tag,bar}=c;
+ const r=step.step_change;
+ if(!r)return hint("缺少相邻轮次的配对记录");
+ const labels={quality:"重复控制",query:"查询匹配",completeness:"原句保留",extractability:"可抽取性",budget_coverage:"窗口覆盖"};
+ const rows=Object.entries(labels).map(([k,label])=>[label,change(r.delta[k]),r.paired[k]+" / "+r.total_queries]);
+ const pairs=r.by_query.map(a=>[h(a.query),change(a.delta.query),change(a.delta.extractability),change(a.delta.budget_coverage),a.query_dimensions+" / 3",change(a.query_gain)]);
+ return '<section id="stepChange"><h2>本轮相对'+(index===1?"原稿":"第 "+(index-1)+" 轮")+'</h2>'+
+  bar(tag("本轮变化 "+change(r.local_gain)),tag("相对原稿 "+change(step.reward.local_gain)),tag("消耗 "+r.budget_steps+" 步"),tag("实际费用未观测","warn"))+
+  table("局部指标|本轮变化|配对查询数",rows)+
+  table("目标查询|匹配|可抽取性|窗口覆盖|可比维度|查询均值",pairs)+
+  hint("每项先在同一批可比查询上取差值均值，再对有观测的指标求平均。查询均值只含匹配、可抽取性和窗口覆盖。— 表示缺少配对，0 表示实测无变化。")+'</section>';
+}
 export async function flowPage(c) {
  const {main,act,api,h,btn,primary,details,hint,tag,table,field,area,bar,kv,select,inspect,value,qs,boot,title,doc,space,rev,dirty,go,$}=c;
  if(!rev||dirty){main.innerHTML=title("组合优化")+hint("请先保存文章，冻结范围与授权证据将在每轮重新检查。")+primary("go","返回编辑器",1);return}
@@ -34,7 +48,7 @@ export async function flowPage(c) {
    table("顺序|操作|目标片段|代理分|选择",proposal.actions.map(a=>[order.includes(a.id)?order.indexOf(a.id)+1:"—",h(a.title),h(a.target.slice(0,28)),a.gain,btn("oneStep","仅此项",a.id)]))+
    (order.length?bar(primary("flowRun","批准并逐轮核验"),btn("go","调整原文",1)):hint("无适用动作，保留原文。可检查冻结、证据、策略范围和查询。"))+
    details("排除与未匹配原因",proposal.excluded)+details("规划轨迹与边界",r);
-  inspect("计划约束",kv({可执行:proposal.actions.length,搜索节点:r.nodes,计划成本:r.cost,已绑定证据:proposal.evidence.length})+details("证据清单",proposal.evidence)+details("已暂停策略",proposal.paused)+hint(proposal.model));
+  inspect("计划约束",kv({可执行:proposal.actions.length,搜索节点:r.nodes,计划步数:r.cost,已绑定证据:proposal.evidence.length})+details("证据清单",proposal.evidence)+details("已暂停策略",proposal.paused)+hint(proposal.model));
  };
  act.oneStep=async id=>execute(id);
  act.flowRun=async()=>execute("");
@@ -71,13 +85,13 @@ export async function flowPage(c) {
    hint("实际改文 "+x.text_edits+" 次　搜索节点 "+x.simulated_nodes+"　重新规划 "+x.replans+"　评估 "+x.evaluated+"　外部模型 "+x.model_calls)+
    (step?bar(tag(step.name),tag(step.verdict),tag("剩余 "+step.remaining+" 步")):hint("保留原始版本"))+
    '<div class="compare2"><section><small>上一步输入</small><div>'+side(1)+'</div></section><section><small>候选正文</small><div>'+side(2)+'</div></section></div>'+
-   (step?'<h2>局部指标与查询变化</h2>'+rewardHTML(c,step.reward)+details("本轮独立核验与重新切片",{issues:step.issues,blocks:step.blocks,diagnosis:step.diagnosis})+details("顺序与约束",step.plan):"")+
+   (step?stepPanel(c,step,index)+'<h2>局部指标与查询变化</h2>'+hint("下表以最初原稿为基准，展示累计变化。")+rewardHTML(c,step.reward)+details("本轮独立核验与重新切片",{issues:step.issues,blocks:step.blocks,diagnosis:step.diagnosis})+details("顺序与约束",step.plan):"")+
    "<h2>未进入安全版本的候选</h2>"+run.rejected.map(r=>details(r.name+" · "+r.verdict,{issues:r.issues,patches:r.patches})).join("")+
-   details("所有轮次与损益",run.rounds.map((a,i)=>({round:i+1,title:a.name,delta:a.reward.local_gain,loss:a.reward.local_gain==null?null:Math.min(0,a.reward.local_gain),cost:1})));
+   details("各轮指标与步数明细",run.rounds.map((a,i)=>({round:i+1,title:a.name,from_original:a.reward.local_gain,step_change:a.step_change})));
   inspect("审核与反馈",kv({原始版本:run.revision,安全轮次:run.rounds.length,保留建议:run.best?"第 "+run.best+" 轮":"原文",未通过:run.rejected.length})+
    hint("每轮依赖上轮。接受第 N 轮会保留之前的安全修改。可排除当前项后重新计算。")+
    (same?area("flowNote","",3)+bar(step?primary("flowAccept","接受至本轮",index):"",run.rounds.length?btn("flowAccept","接受全部安全修改",run.rounds.length):"",step&&proposal?btn("skipChange","拒绝此项并重算"):"",btn("flowReject","拒绝本次运行")):hint("历史版本只读"))+
-   "<h2>逐轮局部变化</h2>"+table("轮次|指标差|余量",run.rounds.map((r,i)=>[i+1,r.reward.local_gain?.toFixed(4)??"—",r.remaining]))+bar(btn("go","实验对照",20),btn("go","学习资格",21)));
+   "<h2>逐轮局部变化</h2>"+table("轮次|本轮|累计|剩余步数",run.rounds.map((r,i)=>[i+1,change(r.step_change?.local_gain),change(r.reward.local_gain),r.remaining]))+bar(btn("go","实验对照",20),btn("go","学习资格",21)));
   out.scrollIntoView({block:"start"})
  }
 }

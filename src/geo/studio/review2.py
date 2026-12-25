@@ -7,6 +7,7 @@ from statistics import fmean
 
 from geo.build_planning.reward import DIMENSIONS
 from geo.experiments.r1_gain import planning_cues
+from geo.studio.metrics37 import PROXIES
 from geo.studio.store import Conflict
 
 # Project names are limited to 80 characters. Do not expose review records via projects.
@@ -75,16 +76,7 @@ def _pair(base, current):
         "base": base,
         "current": current,
         "delta": delta,
-        "local_gain": _average(
-            delta[k]
-            for k in (
-                "quality",
-                "query",
-                "extractability",
-                "completeness",
-                "budget_coverage",
-            )
-        ),
+        "local_gain": _average(delta[k] for k in PROXIES),
     }
 
 
