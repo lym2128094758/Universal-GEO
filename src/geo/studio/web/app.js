@@ -680,26 +680,38 @@ act.save = async () => {
   }
 };
 act.versions = async () => {
-  const rows = await api(
-    "versions" + qs() + "&name=" + encodeURIComponent(doc.name),
-  );
+  const args = qs() + "&name=" + encodeURIComponent(doc.name);
+  const [rows, drafts] = await Promise.all([api("versions"+args), api("flow/draft-history"+args)]);
   inspect(
     "版本记录",
-    hint("恢复后保存为新版本，保留现有历史。") +
-      rows
-        .map((r, i) =>
-          bar(
-            btn("restore", "恢复 v" + r.revision, i),
-            h(new Date(r.created).toLocaleDateString()),
-          ),
-        )
-        .join(""),
+    hint("恢复正式版本后需要另行保存。历史草稿将作为新文章打开，保留原有版本。") +
+      rows.map((r,i)=>bar(btn("restore","恢复 v"+r.revision,i),h(new Date(r.created).toLocaleString()))).join("") +
+      "<h2>历史草稿</h2>" +
+      (drafts.length ? table("草稿|字数|保存时间|操作",drafts.map((r,i)=>[
+        "v"+r.revision,r.characters,h(new Date(r.created).toLocaleString()),btn("copyDraft","另存副本",i)
+      ])) : hint("暂无历史草稿")),
   );
   act.restore = (i) => {
+    if (dirty && !confirm("恢复版本将替换当前修改，是否继续？")) return;
     doc = structuredClone(rows[i].body);
     reset();
     dirty = true;
     return go(1);
+  };
+  act.copyDraft = async i => {
+    const selected=drafts[i];
+    const existing=new Set([...project.articles,...(project.new_drafts||[])].map(a=>a.name));
+    const base=doc.name+" · 草稿 v"+selected.revision;
+    let name=base;
+    for(let n=2;existing.has(name);n++)name=base+" ("+n+")";
+    const source=JSON.stringify(doc);
+    if(dirty)await act.keepDraft();
+    const copy=await api("flow/draft-copy"+args+"&revision="+selected.revision);
+    if(source!==JSON.stringify(doc))throw Error("稿件已变动，已保留当前修改。请重新选择要另存的草稿。");
+    loadDoc({revision:0,body:{...copy,name}});
+    dirty=true;
+    await go(1);
+    await act.keepDraft();
   };
 };
 act.read = async () => {

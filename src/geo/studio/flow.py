@@ -721,7 +721,14 @@ def save_flow(store, ctx, kind, body):
         return locked.save(space, kind, ctx["execution_id"], body)
 
 
-def install(app, store):
+def install(app, store, *, root=None):
+    def validate_origin(space, body):
+        if "origin" in body:
+            from geo.studio.objects27 import checked_origin
+            from geo.studio.service import ROOT
+
+            body["origin"] = checked_origin(root or ROOT, space, body["origin"])
+
     @app.post("/api/flow/plan")
     def propose(p: dict):
         args = {
@@ -807,6 +814,9 @@ def install(app, store):
             raise ValueError("无效草稿")
         check_frozen(p["text"], p["frozen"])
         body = {k: p[k] for k in ("text", "query", "revision", "format", "frozen")}
+        if "origin" in p:
+            body["origin"] = p["origin"]
+            validate_origin(s, body)
         if "queries" in p:
             if not isinstance(p["queries"], list) or not all(
                 isinstance(q, str) for q in p["queries"]
@@ -835,4 +845,35 @@ def install(app, store):
                 raise Conflict("new draft has changed")
             body = rows[0]["body"]
             check_frozen(body["text"], body["frozen"])
+            validate_origin(space, body)
         return rows
+
+    @app.get("/api/flow/draft-history")
+    def draft_history(space: str, name: str):
+        return store.rows(
+            """SELECT revision, created, body->>'format' AS format, length(body->>'text') AS characters,
+                body->'revision' AS article_revision FROM geo_studio.records
+                WHERE space=:s AND kind='draft' AND name=:n ORDER BY revision DESC""",
+            s=space,
+            n=name,
+        )
+
+    @app.get("/api/flow/draft-copy")
+    def copy_draft(space: str, name: str, revision: int):
+        rows = store.rows(
+            """SELECT body FROM geo_studio.records
+            WHERE space=:s AND kind='draft' AND name=:n AND revision=:r""",
+            s=space,
+            n=name,
+            r=revision,
+        )
+        if not rows:
+            raise Conflict("draft unavailable")
+        body = rows[0]["body"]
+        check_frozen(body["text"], body["frozen"])
+        validate_origin(space, body)
+        return {
+            k: body[k]
+            for k in ("text", "format", "query", "queries", "frozen", "origin")
+            if k in body
+        }

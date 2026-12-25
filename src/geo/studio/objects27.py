@@ -1,6 +1,7 @@
 """Durable publication of immutable article originals in each local project."""
 
 import os
+import re
 from hashlib import sha256
 from pathlib import Path
 from tempfile import NamedTemporaryFile
@@ -55,3 +56,34 @@ def persist(root: Path, space: str, raw: bytes, expected: str):
     finally:
         if temp is not None:
             temp.unlink(missing_ok=True)
+
+
+def checked_origin(root, space, origin):
+    """Derive provenance from the project object. The draft may have been edited."""
+    from geo.studio.article import read_document
+
+    require(
+        isinstance(origin, dict) and set(origin) == {"format", "positions", "sha256"},
+        "原件信息不完整",
+    )
+    key = origin["sha256"]
+    require(isinstance(key, str) and re.fullmatch("[0-9a-f]{64}", key), "原件编号无效")
+    fmt = origin["format"]
+    require(
+        fmt in ("markdown", "text", "html", "pdf", "docx", "table", "snapshot", "rich"),
+        "原件格式无效",
+    )
+    folder = sha256(space.encode()).hexdigest()
+    try:
+        path = under(root, f"objects/{folder}/{key}")
+        require(
+            path.is_file() and path.stat().st_size <= 12_000_000,
+            "本项目中未找到有效原件",
+        )
+        raw = path.read_bytes()
+    except OSError as exc:
+        raise ValueError("本机原件无法读取") from exc
+    require(sha256(raw).hexdigest() == key, "原件摘要不符")
+    actual = read_document(raw, fmt)["origin"]
+    require(actual == origin, "原件位置与导入记录不一致")
+    return actual

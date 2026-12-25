@@ -40,10 +40,20 @@ async function run(){
     assert.equal(await p.locator("[data-act=openNewDraft]").count(),0);
     assert.equal(await p.locator("[data-act=article]").filter({hasText:name}).count(),1);
     await p.screenshot({path:path.join(out,"首版已保存.png")});
+    await click("article");await p.waitForSelector("#editor");
+    await click("versions");await p.locator("[data-act=copyDraft]").first().waitFor();
+    await p.screenshot({path:path.join(out,"历史草稿.png")});
+    await click("copyDraft");
+    await p.waitForFunction(()=>document.querySelector("main h1")?.innerText.includes("草稿 v") && document.querySelector("footer")?.innerText.includes("草稿已保存"));
+    assert.equal(await p.inputValue("#editor"),text);
+    assert.equal(await p.inputValue("#query"),"如何预约");
+    const result=await (await p.request.get(origin+"/api/project?space="+encodeURIComponent("研究草稿"))).json();
+    assert.equal(result.articles.length,1);assert.equal(result.new_drafts.length,1);
+    assert(result.new_drafts[0].name.includes("草稿 v"));
    }
   }finally{await browser.close()}
  }
  assert.deepEqual(errors,[]);
- fs.writeFileSync(path.join(out,"重启恢复.json"),JSON.stringify({browserStarts:2,fixture:"synthetic",draftOnlyBeforeRestart:true,queries:2,articleVersions:1,errors},null,2));
+ fs.writeFileSync(path.join(out,"重启恢复.json"),JSON.stringify({browserStarts:2,fixture:"synthetic",draftOnlyBeforeRestart:true,queries:2,articleVersions:1,separateDraftCopy:true,errors},null,2));
 }
 run().catch(e=>{console.error(e.stack.slice(0,560));process.exitCode=1});

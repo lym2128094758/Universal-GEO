@@ -298,6 +298,10 @@ def studio(engine=None, workers=2):
             if not body["text"].strip() or len(body["text"]) > 500000:
                 raise ValueError("请输入文章正文")
             check_frozen(body["text"], body["frozen"])
+            if "origin" in body:
+                from geo.studio.objects27 import checked_origin
+
+                body["origin"] = checked_origin(ROOT, s, body["origin"])
         if kind == "knowledge":
             for field in (
                 "source",
@@ -528,6 +532,7 @@ def studio(engine=None, workers=2):
 
     from geo.studio import dr2, flow, lab2, local8, monitor7, obs2, research2, review2
 
-    for module in (flow, research2, review2, lab2, obs2, dr2, monitor7, local8):
+    flow.install(app, store, root=ROOT)
+    for module in (research2, review2, lab2, obs2, dr2, monitor7, local8):
         module.install(app, store)
     return app
