@@ -74,3 +74,4 @@
 045-01,合并复验并交付已有文章草稿修复,TESTED,docs/studio9.md,见 BUILD-045 阶段验收
 046-01,完整复验 12 项受约束操作的本机模型链路,TESTED,src/geo/studio/models8.py,见 BUILD-046 阶段验收
 047-01,实测提示补充授权事实对候选核验的影响,TESTED,scripts/constrained47_compare.py,见 BUILD-047 阶段验收
+048-01,复算限定条件与原数字主张的独立裁决,TESTED,scripts/check_condition48.py,见 BUILD-048 阶段验收
