@@ -157,3 +157,49 @@ def test_first_version_fences_newer_draft_in_second_window(db, tmp_path, monkeyp
             drafts = store.read(space, "draft", name, history=True)
             assert len(drafts) == 2
             assert drafts[0]["body"]["text"] == "第二窗口更新"
+
+
+def test_conflict_copy_in_two_windows(db, tmp_path, monkeypatch):
+    from geo.studio.article import read_document
+    from geo.studio.objects27 import persist
+
+    with isolated_studio(db, tmp_path, monkeypatch) as origin:
+        store = Store(db)
+        space = "研究草稿"
+        raw = "图书馆预约，凭借阅证登记。".encode()
+        source = read_document(raw, "text")
+        persist(tmp_path, space, raw, source["origin"]["sha256"])
+        names = ["冲突转存keepDraft", "冲突转存save"]
+        for name in [*names, "已占用的名称"]:
+            body = {
+                **source,
+                "revision": 0,
+                "query": "预约",
+                "queries": ["预约", "如何取消"],
+                "frozen": [[0, 3]] if name == names[0] else [],
+            }
+            store.save(space, "draft", name, body)
+        subprocess.run(
+            [
+                os.environ["GEO_BROWSER_NODE"],
+                "scripts/studio_conflict40.cjs",
+                origin,
+                os.environ["GEO_BROWSER_EVIDENCE"],
+            ],
+            timeout=75,
+            check=True,
+        )
+        assert not store.read(space, "article")
+        assert len(store.read(space, "draft", "已占用的名称", history=True)) == 1
+        for name in names:
+            rows = store.read(space, "draft", name, history=True)
+            assert len(rows) == 2 and rows[0]["body"]["query"] == "第二窗口查询"
+            (copy,) = store.read(space, "draft", name + " · 本地副本", history=True)
+            saved = copy["body"]
+            assert saved["text"] == (
+                raw.decode() if name == names[0] else "本地追加的独立正文"
+            )
+            assert saved["queries"] == ["第一窗口查询", "如何取消"]
+            assert saved["frozen"] == ([[0, 3]] if name == names[0] else [])
+            assert saved["origin"] == source["origin"]
+            assert saved["revision"] == 0

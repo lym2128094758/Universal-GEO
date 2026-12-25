@@ -104,6 +104,11 @@ function error(e) {
     "afterbegin",
     `<div role="alert" class="error">${h(e.message)}</div>`,
   );
+  if(host===main && page===1 && $("#editor") && e.editorConflict){
+    const alert=host.querySelector(".error");
+    alert.textContent="另一处已保存更新。本页修改仍在，请先另存副本，再打开最新版本。";
+    alert.insertAdjacentHTML("beforeend"," "+btn("forkLocal","另存本地副本"));
+  }
   host.scrollTop = 0;
 }
 async function api(path, p, alive = viewOwner()) {
@@ -121,7 +126,10 @@ async function api(path, p, alive = viewOwner()) {
     );
     if (!res.ok) {
       const r = await res.json().catch(() => ({}));
-      throw Error(r.detail || "请求失败 " + res.status);
+      const issue=Error(r.detail || "请求失败 " + res.status);
+      issue.status=res.status;
+      issue.editorConflict=res.status===409 && (path==="flow/draft" || (path==="save" && p?.kind==="article"));
+      throw issue;
     }
     const data = await res.json();
     requireCurrent(alive);
@@ -2024,6 +2032,44 @@ const pages = [
 ];
 
 let draftTimer, draftPending=Promise.resolve(),draftToken=0, undoStack=[],redoStack=[], draftBase=0;
+function rememberDraft(snap,revision){
+ const item={name:snap.name,revision,characters:[...snap.text].length,format:snap.format,created:new Date().toISOString()};
+ project.new_drafts=[item,...(project.new_drafts||[]).filter(x=>x.name!==snap.name)];
+}
+act.forkLocal=()=>{
+  if(page!==1 || !$("#editor") || switching)return;
+  const current=doc,owner=space,token=draftToken;
+  const valid=()=>owner===space&&current===doc&&token===draftToken&&!switching;
+  const existing=new Set([...project.articles,...(project.new_drafts||[])].map(x=>x.name));
+  const base=current.name+" · 本地副本";
+  let suggested=base;
+  for(let i=2;existing.has(suggested);i++)suggested=base+" ("+i+")";
+  modal("保留本地修改",field("forkName","副本名称",suggested)+hint("另存为未提交的新稿。原稿与另一窗口的修改都会保留。"),"保存副本",async()=>{
+    requireCurrent(valid);
+    const name=value("forkName").trim();
+    if(!name||name===current.name)throw Error("请填写与原稿不同的副本名称");
+    clearTimeout(draftTimer);
+    const source=JSON.stringify(current);
+    const copy={...structuredClone(current),name};
+    const dialog=$("dialog");
+    let written;
+    try{
+      written=await api("flow/draft",{...copy,space:owner,revision:0,base:0},valid);
+    }catch(err){
+      if(err.status===409)throw Error("该名称已有稿件，请更换名称。现有内容已保留。");
+      throw err;
+    }
+    rememberDraft(copy,written);
+    if(!dialog.open||source!==JSON.stringify(current)){
+      status("副本已保存，当前输入仍在编辑器中");
+      return;
+    }
+    loadDoc({revision:0,draftRevision:written,body:copy});
+    dirty=true;
+    await go(1);
+    status("已另存本地副本，原稿保持不变");
+  });
+};
 function editorShelf(){
  const e=$("#editor"), orig=structuredClone(doc), owner=space, version=rev;
  const token=++draftToken;
@@ -2107,10 +2153,7 @@ function editorShelf(){
    const written=await api("flow/draft",{...snap,space:owner,revision:version,base:draftBase},ownsDraft);
    if(!ownsDraft())return;
    draftBase=written;
-   if(version===0){
-     const item={name:snap.name,revision:written,characters:[...snap.text].length,format:snap.format,created:new Date().toISOString()};
-     project.new_drafts=[item,...(project.new_drafts||[]).filter(x=>x.name!==snap.name)];
-   }
+   if(version===0)rememberDraft(snap,written);
    if(token===draftToken)status(content===JSON.stringify(doc)
      ?"草稿已保存　·　未提交为正式版本"
      :"已保存先前内容，最新修改待保存");
