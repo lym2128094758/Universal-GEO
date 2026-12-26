@@ -797,7 +797,7 @@ def simulate(ctx, state, *, preview=False, skip=()):
         decision = {
             "at": now(),
             "input_sha256": fingerprint(state["text"]),
-            "authorized_snapshot": ctx["stamp"],
+            "authorized_snapshot": ctx.get("stamp"),
             "remaining_steps": remaining,
             "completed": list(state["done"]),
             "excluded": dict(omitted),
