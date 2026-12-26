@@ -1039,11 +1039,30 @@
       "id": "BUILD-122",
       "priority": "P0",
       "title": "接入可核验的匿名用户搜索查询",
-      "status": "READY",
+      "status": "TESTED",
       "scope": "GEO-REAL-002",
       "acceptance": "接入可核验的匿名用户搜索查询",
       "dependencies": [
         "BUILD-121"
+      ],
+      "evidence": [
+        "research/results/nq-open-build122.json",
+        "REAL_DATASET_STATUS.md"
+      ],
+      "blockers": [
+        "中文用户搜索日志待接入。"
+      ],
+      "commit_ref": "git log --grep=BUILD-122"
+    },
+    {
+      "id": "BUILD-123",
+      "priority": "P0",
+      "title": "冻结全链诊断及动态规划重跑",
+      "status": "READY",
+      "scope": "GEO-REAL-V2",
+      "acceptance": "冻结全链诊断及动态规划重跑",
+      "dependencies": [
+        "BUILD-122"
       ],
       "evidence": [],
       "blockers": []

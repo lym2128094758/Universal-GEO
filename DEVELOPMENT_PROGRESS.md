@@ -1,6 +1,6 @@
 # 研发进度
 
-当前本机部署 BUILD-086，研发进度至 BUILD-121。指定私有仓库已完成首次同步。局部任务、待验收项目与历史日志分别在 [核心队列](CORE_DEVELOPMENT_QUEUE.md)、[执行状态](ACTIVE_WORK_PACKAGE.md) 和 [历史进度](SYSTEM_BUILD_PROGRESS.md)。
+当前本机部署 BUILD-086，研发进度至 BUILD-122。指定私有仓库已完成首次同步。局部任务、待验收项目与历史日志分别在 [核心队列](CORE_DEVELOPMENT_QUEUE.md)、[执行状态](ACTIVE_WORK_PACKAGE.md) 和 [历史进度](SYSTEM_BUILD_PROGRESS.md)。
 
 |阶段|已完成内容|主要证据|
 |---|---|---|
@@ -70,3 +70,5 @@ BUILD-119 · 12 族实测 432 条检索观察、48 次本机生成。RRF/256 覆
 BUILD-120 · 独立预览运行全量验收稳定源码，DR2 在临时库逐表核对旧库 80 张表，隔离迁移回退和 Chromium 六行业合成演示已通过。 [独立工作台预览](docs/real-preview-build120.md)
 
 BUILD-121 · 隔离实库对 12 个中文维基文章族完成 216 次筛查。18 项注册策略在这组窄文章样本均无可执行计划，效果缺测。 [注册策略适用性筛查](STRATEGY_EFFECTS.md)
+
+BUILD-122 · 按发布修订和哈希回读 3,610 条英文匿名真实搜索问题，全部带简答。该批没有正文关联、相关性或查询时间。 [真实搜索日志来源补充](REAL_DATASET_STATUS.md)
