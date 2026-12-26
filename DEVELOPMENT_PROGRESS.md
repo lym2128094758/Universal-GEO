@@ -1,0 +1,16 @@
+# 研发进度
+
+当前已交付工程 BUILD-086。同步任务使用独立编号 GEO-GITHUB-001。局部任务、待验收项目与历史日志分别在 [核心队列](CORE_DEVELOPMENT_QUEUE.md)、[执行状态](ACTIVE_WORK_PACKAGE.md) 和 [历史进度](SYSTEM_BUILD_PROGRESS.md)。
+
+|阶段|已完成内容|主要证据|
+|---|---|---|
+|WP01–WP13|框架、数据库、对象保留、知识、模型接口、特征、策略、决策、计划、生成、独立核验|[工程手册](docs/wp-engineering-guide.md)|
+|BUILD-001–064|离线工作台、独立复算、浏览器、草稿、历史回放及单页 OCR|[历史进度](SYSTEM_BUILD_PROGRESS.md)|
+|BUILD-065–070|精确回归、冻结架构矩阵、版本化局部收益、62 项审计、真实五问、实际两步规划|[架构和证据](ARCHITECTURE.md)|
+|BUILD-071–077|Qwen 对照、受权实验、影子资格、真实原稿联验、固定检索、独家量化与生成采用|[实验状态](EXPERIMENT_STATUS.md)|
+|BUILD-078–083|跨段数值单位冲突、评价 v2、文章族统计、策略归因与长文竞争|[复现索引](research/README.md)|
+|BUILD-084–086|共同时间预算、真实负收益前置、先行词分歧、完整脱敏案例|[总设计师报告](MASTER_REPORT.md)|
+|BUILD-087|表格衔接已完成首次独立阻断复现|[在途记录](ACTIVE_WORK_PACKAGE.md)|
+|GEO-GITHUB-001|仓库入口、历史清查、版本脱敏和可重复同步|[同步规范](docs/github-sync.md)|
+
+每个独立任务以真实能力、运行证据和缺测范围更新此表、总报告、实验和操作矩阵。更新时间和提交可由 Git 核对。

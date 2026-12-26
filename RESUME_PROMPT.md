@@ -1,9 +1,9 @@
 # Universal GEO 持续研发恢复说明
 
-在 D:/gpt/projects/universal-geo 读取 ACTIVE_WORK_PACKAGE.md、AUTONOMOUS_ROADMAP.md、KNOWN_ISSUES.md，检查 `git status --short` 和 `git log -6 --oneline`。先复用 D:/gpt/outputs/GEO-SYSTEM-BUILD-编号 的已有证据，按在途任务继续，保留初次失败和修复复验。
+1. 在正式本机工程目录读取 [总设计师报告](MASTER_REPORT.md)，再核对 [核心队列](CORE_DEVELOPMENT_QUEUE.md)、`CORE_DEVELOPMENT_QUEUE.json`、[在途任务](ACTIVE_WORK_PACKAGE.md) 与 Git 状态。优先继续已有真实证据的在途任务。
+2. 使用现有本机工作台与隔离 PostgreSQL。启动脚本和复现实验从 [README](README.md) 与 [研究索引](research/README.md) 进入。测试管理员地址通过环境变量传入，记录测试对应的精确版本。
+3. 每个独立任务在正式本机仓库保存提交前，更新总报告、进度、实验和能力矩阵。保留失败复现、已验证的差异、下一步和缺测。
+4. 提交后执行 [GitHub 同步规范](docs/github-sync.md) 的发布入口，传入真实相关测试路径。自动同步机制只向指定 Private 仓库发送通过历史检查的独立脱敏版本，以重新读取的远程 main SHA 判定成功。
+5. 远程失败时保留当前本地提交和同步回执，修复后重试。继续不依赖远程的任务。原始档案和归档不受影响。
 
-从项目目录运行 `.\Start-GEO.ps1 -NoBrowser`，访问 http://127.0.0.1:8763/ 。迁移 0026_studio。只对隔离库执行集成测试，先运行 `. ./scripts/Geo-Database.ps1` 配置本机环境，设置仅供本机隔离测试的 `$env:GEO_TEST_ADMIN_DATABASE_URL='postgresql+psycopg://geo_studio@127.0.0.1:55631/postgres'`，再执行 `.venv/Scripts/python -m pytest tests -q`。新建的 geo_test_ 临时库由测试夹具管理，不覆盖工作台库。复现实验见 019/独立复现.zip 的 README.md，统计脚本可在无第三方依赖环境运行。交付归档先预览，仅在核对保护项和摘要后应用。
-
-不读取或输出明文凭据，不外发、不计费、不发布、不升级生产策略、不下载大型模型、不推送远程。缺数据保留缺测，真实授权和科研裁决另列。
-
-自 BUILD-065 起先读取 CORE_DEVELOPMENT_QUEUE.md 及 CORE_DEVELOPMENT_QUEUE.json。当前 Git 与 ACTIVE_WORK_PACKAGE.md 优先于旧摘要。查看任务 evidence 保存的隔离回归、裁决和业务实测，再领取未完成的核心模块。
+仅工作范围内使用凭据且保持在本机凭据管理器。真实客户材料、未脱敏请求响应、数据库、本机浏览器资料、权重和缓存保持在授权本机范围内。生产发布、计费和正式晋级须有对应的独立授权与证据。

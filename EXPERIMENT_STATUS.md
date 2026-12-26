@@ -1,0 +1,17 @@
+# 实验状态
+
+正式收益与本机研究结果分列。实际成本、生产运行和真实平台结算尚缺授权观测。
+
+|范围|已有证据|复现入口|
+|---|---|---|
+|GEO-EXP-001/002、Phase 13|事实级证据去重、五档预算、合成与真实本机检索、指标和来源审查|[研究索引](research/README.md)|
+|GEO-EXEC 与 PLAN|冻结、版本化 Patch、撤权后重新规划、等分保留原稿、失败回执|[架构](ARCHITECTURE.md)|
+|GEO-VERIFY 与 BUILD-069/074|真实五问的三加六条原文定位；正式与工作台均保留原稿|隔离测试 `tests/integration/studio_case069_pg.py`；真实输入另行提供|
+|GEO-MODEL 历史|留存历史请求 460 条，候选 112 份；实际扣费缺测|[保留与复现范围](research/README.md)|
+|BUILD-075|固定文章与证据，BM25、BGE-M3+pgvector、RRF 可回读；另有相同原稿零差对照| `tests/integration/test_retrieval075_pg.py`|
+|BUILD-077/085|本机 Qwen 两次回答采用复测及歧义诊断。原始请求与响应留在本机| `scripts/probe_answer077.py`、`scripts/probe_coreference085.py` |
+|BUILD-080|六行业 24 族；12 族主比较差值 0.1667，族聚类区间 0.0833–0.2813| `scripts/replay_split080.py` |
+|BUILD-081–084|真实执行路径归因、可达分支枚举、万字符长文与共同预算| `tests/integration/test_policy_attribution081_pg.py`、`studio_planning082_pg.py`、`studio_planning084_pg.py` |
+|BUILD-086|完整独家匿名案例接入与八类负例| `tests/integration/test_redacted086_pg.py` |
+
+已登记的历史合成语料可做复算。未见测试集、跨行业正式外推、独立人工标签与平台因果验证继续等待相应观测。

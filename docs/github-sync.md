@@ -1,0 +1,25 @@
+# GEO-GITHUB-001 私有同步规范
+
+指定仓库为 [Universal-GEO](https://github.com/lym2128094758/Universal-GEO)。允许发送目标为 `main`。发布前与远程回读时核对仓库 ID、归属、Private、默认分支和推送权限。
+
+## 每个独立任务的交付入口
+
+1. 在正式本机工程完成相关测试、提交成果，更新总报告、研发进度、实验状态和策略矩阵。保留精确测试版本及缺测。
+2. 在干净的 `main` 运行同步命令，替换示例中的测试路径。
+
+   ```powershell
+   python scripts/geo_github_sync.py publish tests/unit/test_geo_github_sync.py
+   python scripts/geo_github_sync.py status
+   ```
+
+   发布入口会再次运行所选测试与 Ruff，检查所有待同步历史，核对已知本机私有原稿的正文片段，再生成独立目录中的脱敏历史。测试过程中的修改会阻止推送。
+3. 读取本地 `.git/geo-github-sync.json`。状态 `VERIFIED` 附本地 SHA、脱敏远程 SHA、文件数、测试与检查结果。中断或失败状态 `PENDING` 保留本地继续开发的依据。后续重试须从正式仓库执行同一命令。
+4. 已验证回执生成后继续核心队列。源 Git 的直接推送钩子保护原始身份元数据。只允许在针对性的任务检查完成后执行发布。
+
+## 版本和安全范围
+
+本机正式仓库保留原提交。独立目录 `universal-geo-github-sync.git` 使用固定的中性 Git 身份重建完整历史，逐提交比对父链、文件树、消息、日期与历史数量。同步版本与本地原始提交的 SHA 通过回执关联。普通 Fast-forward 推送将拒绝覆盖并行变更。
+
+GitHub CLI 可使用已认证会话，或从 Git Credential Manager 获取凭据。临时凭据仅传给当前核对进程。浏览器资料、配置、权重、私有客户文章、未脱敏模型原始回执、数据库及缓存留在本机。独立再分发许可未确认的第三方全文以引用及来源登记。
+
+附加私有输入使用 `--private-source` 指定本机文件，位于子命令之前。该选项仅参与本机扫描。遇到未处置匹配时保留原始成果，审查镜像后再同步。

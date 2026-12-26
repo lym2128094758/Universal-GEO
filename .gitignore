@@ -13,3 +13,12 @@ data/
 *.key
 dist/
 build/
+*.dpapi
+*.gguf
+*.safetensors
+*.onnx
+*.sqlite
+*.sqlite3
+browser-profile/
+raw-responses/
+raw-requests/

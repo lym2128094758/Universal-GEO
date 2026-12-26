@@ -1,0 +1,26 @@
+# 历史研究与复现入口
+
+[一览表](source-index.csv) 记录本机原件定位、字节数、SHA-256、同步范围及已纳入仓库的路径。同一内容按哈希去重。[第三方文献索引](literature.csv) 只登记题名、标识、来源链接及已有许可记录。
+
+|阶段或系列|库内工程与交付|保留范围|
+|---|---|---|
+|第九阶段|冻结架构、策略编译和最小可运行面，见 [工程手册](../docs/wp-engineering-guide.md) 与 [架构](../ARCHITECTURE.md)|阶段全书和原始支持材料按索引留本机|
+|第十阶段|文章特征、取证边界与 [工程对齐](../docs/phase10_engineering_alignment.md)|两处同内容的全文按摘要去重|
+|第十一阶段 A、A-R1、C、D|冻结契约及 [历史执行矩阵](historical/phase11c-operation-mapping.csv)、[核验清单](historical/phase11c-wp13-checklist.md)|版本正文及修订有索引，B 独立原文待定位|
+|第十二阶段 R1|文章冻结、前置、动态规划与 [决策契约](../docs/optimization_plan_contract.md)|原研究全文及回放留本机|
+|第十三阶段|三层证据、E0–E6、按事实检索及生命周期，见实验代码和文献索引|整编版、初始实验产物与统计源数据有索引|
+|第十四阶段|已有研究权重与 [未校准记录](historical/plan002-baseline-crosswalk.md)|正式原文与修订出处未定位|
+|WP01–WP13|接口、Alembic、词法上下文、策略与独立核验在仓库源码和测试中|运行数据库与对象保留于本机|
+|GEO-EXP|[事实级指标定义](historical/exp002-metric-definitions.md)、[工程映射](historical/exp002-implementation-crosswalk.md) 与实验脚本|原始标签与大结果包留本机|
+|GEO-EXEC、GEO-PLAN、GEO-VERIFY|已实现执行器、规划、版本化安全门与相应测试，历史交付按索引查找|真实原稿、私有授权、原始候选均留本机|
+|GEO-MODEL 与 BUILD|[实验状态](../EXPERIMENT_STATUS.md)、[进度](../DEVELOPMENT_PROGRESS.md) 与聚合结果|原始请求响应、个人配置、凭据、权重和 ZIP 交接包留本机|
+
+## 可直接复现
+
+- 六行业切分与预算的历史回放。运行 `python scripts/replay_split080.py 检验输出目录`。使用仓库冻结的 Pilot-002／003 输入，输出目录须事先创建。
+- 固定收益、安全反例及回退。运行 `python scripts/probe_reward079.py 本机输出.json`。
+- 共同预算、负收益前置和四臂策略配对。使用隔离 PostgreSQL 运行 `tests/integration/studio_planning084_pg.py` 与 `test_policy_attribution081_pg.py`。万字共同时间对照使用 `GEO_PLAN_SHARED_MS=1800` 与 `studio_planning082_pg.py`。
+- 本机 Qwen 回答采用及先行词验证。只有在现有通过校验的本机权重和运行器可用时执行对应脚本。此类实验写入本机输出，仓库保留配对统计。
+- 匿名案例与全文核验。通过隔离数据库运行 `tests/integration/test_redacted086_pg.py` 与 `test_exclusive076_pg.py`。逐项能力的登记点在 [BUILD-086 操作矩阵](results/operations-build086.csv)。
+
+项目账号、个人 Git 身份、真实客户正文、原始模型回执、浏览器数据、数据库、权重、虚拟环境及缓存均不在同步目录。外部论文仅保留出处。验收报告中的统计用于工程和科研复核，生产决策须使用充分的独立证据。

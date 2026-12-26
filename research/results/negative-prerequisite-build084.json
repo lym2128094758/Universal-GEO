@@ -1,0 +1,75 @@
+{
+  "1": {
+    "execution_id": "b3ef3573-d3c9-443d-ac7a-594b43868846",
+    "source_hash": "cfb336e465002af3bab9cb815755d10ba42454c21afcd7bb489bb0f59cd5a9c7",
+    "score": 0.0,
+    "checkpoint": 0,
+    "path": [],
+    "round_scores": [],
+    "probes": [
+      {
+        "path": [
+          "OP_09A-7c1a4a05a972"
+        ],
+        "source": "cfb336e465002af3bab9cb815755d10ba42454c21afcd7bb489bb0f59cd5a9c7",
+        "candidate": "f9528fdafa26e3c3b279a3e65f4768219d95a0474190c95dc06b4a98b5d91061",
+        "evaluation_status": "COMPARABLE",
+        "score": -0.125,
+        "verification": "PASS",
+        "edit_characters": 2
+      }
+    ]
+  },
+  "2": {
+    "execution_id": "b5234289-6377-411e-b01f-e774bc28eaa6",
+    "source_hash": "cfb336e465002af3bab9cb815755d10ba42454c21afcd7bb489bb0f59cd5a9c7",
+    "score": 0.125,
+    "checkpoint": 2,
+    "path": [
+      "OP_09A",
+      "OP_15E"
+    ],
+    "round_scores": [
+      -0.125,
+      0.125
+    ],
+    "probes": [
+      {
+        "path": [
+          "OP_09A-7c1a4a05a972"
+        ],
+        "source": "cfb336e465002af3bab9cb815755d10ba42454c21afcd7bb489bb0f59cd5a9c7",
+        "candidate": "f9528fdafa26e3c3b279a3e65f4768219d95a0474190c95dc06b4a98b5d91061",
+        "evaluation_status": "COMPARABLE",
+        "score": -0.125,
+        "verification": "PASS",
+        "edit_characters": 2
+      },
+      {
+        "path": [
+          "OP_09A-7c1a4a05a972",
+          "OP_15E-9a7bf68bee11"
+        ],
+        "source": "f9528fdafa26e3c3b279a3e65f4768219d95a0474190c95dc06b4a98b5d91061",
+        "candidate": "e73c1244863bff1f2629c2e0044497d58208c568d895402b429567189dc04b33",
+        "evaluation_status": "COMPARABLE",
+        "score": 0.125,
+        "verification": "PASS",
+        "edit_characters": 25
+      }
+    ]
+  },
+  "forced_budget_overrun": {
+    "runtime": {
+      "limit_ms": 1000,
+      "elapsed_ms": 2000.0,
+      "expired": true
+    },
+    "checkpoint": 0,
+    "safe_steps": 1,
+    "rejected_operations": [
+      "OP_15E"
+    ],
+    "attempted_edit_characters": 25
+  }
+}

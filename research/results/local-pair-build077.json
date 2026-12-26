@@ -1,0 +1,40 @@
+{
+  "runs": [
+    {
+      "fixed_parsed_arms": 4,
+      "fixed_complete_pairs": 1,
+      "fixed_paired_changes": [
+        0
+      ],
+      "retrieved_adoption": [
+        false,
+        true
+      ],
+      "retrieved_unsupported_citations": [
+        1,
+        0
+      ],
+      "observed_platform": null,
+      "causal_gain": null
+    },
+    {
+      "fixed_parsed_arms": 4,
+      "fixed_complete_pairs": 1,
+      "fixed_paired_changes": [
+        0
+      ],
+      "retrieved_adoption": [
+        false,
+        true
+      ],
+      "retrieved_unsupported_citations": [
+        1,
+        0
+      ],
+      "observed_platform": null,
+      "causal_gain": null
+    }
+  ],
+  "same_classification_count": 8,
+  "classifications": 8
+}

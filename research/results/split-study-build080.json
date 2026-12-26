@@ -1,0 +1,16 @@
+{
+  "test_family_count": 12,
+  "paired_queries": 48,
+  "pair_delta": 0.16666666666666666,
+  "p_exact_recomputed": 0.0078125,
+  "confidence_interval_family_bootstrap": [
+    0.08333333333333333,
+    0.28125
+  ],
+  "holm_5_contrasts": 0.03125,
+  "han_range": [
+    89,
+    10058
+  ],
+  "independent_replay": "MATCH"
+}

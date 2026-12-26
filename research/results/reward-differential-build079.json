@@ -1,0 +1,247 @@
+{
+  "scope": "SYNTHETIC_LOCAL_DIFFERENTIAL",
+  "fixed_scope": "56d236fafe37d897d91ae753fb2fbcf30a50c8e912f4a8855724dea85c0c9ec0",
+  "cases": {
+    "original": {
+      "old_local_gain": 0.0,
+      "verdict": "PASS",
+      "findings": [],
+      "selection": "NO_OP",
+      "score": 0.0,
+      "preferred": false,
+      "fixed_scope": "56d236fafe37d897d91ae753fb2fbcf30a50c8e912f4a8855724dea85c0c9ec0",
+      "cost": {
+        "kept_path_edit_characters": 0,
+        "attempted_edit_characters": 0,
+        "model_calls": 0
+      }
+    },
+    "clean_layout": {
+      "old_local_gain": 0.0,
+      "verdict": "PASS",
+      "findings": [],
+      "selection": "COMPARABLE",
+      "score": 0.0,
+      "preferred": false,
+      "fixed_scope": "56d236fafe37d897d91ae753fb2fbcf30a50c8e912f4a8855724dea85c0c9ec0",
+      "cost": {
+        "kept_path_edit_characters": 2,
+        "attempted_edit_characters": 2,
+        "model_calls": 0
+      }
+    },
+    "condition_removed": {
+      "old_local_gain": -0.6666666666666667,
+      "verdict": "BLOCKED",
+      "findings": [
+        "UNSUPPORTED_CLAIM",
+        "ORIGINAL_CLAIM_OMITTED",
+        "SCOPED_FACT_LOST",
+        "OWNER_OR_RELATION_CHANGED"
+      ],
+      "selection": "BLOCKED",
+      "score": null,
+      "preferred": false,
+      "fixed_scope": "56d236fafe37d897d91ae753fb2fbcf30a50c8e912f4a8855724dea85c0c9ec0",
+      "cost": {
+        "kept_path_edit_characters": 7,
+        "attempted_edit_characters": 7,
+        "model_calls": 0
+      }
+    },
+    "number_changed": {
+      "old_local_gain": -0.6666666666666667,
+      "verdict": "BLOCKED",
+      "findings": [
+        "UNSUPPORTED_CLAIM",
+        "ORIGINAL_CLAIM_OMITTED",
+        "NUMERIC_OR_UNIT_CONFLICT",
+        "SCOPED_FACT_LOST"
+      ],
+      "selection": "BLOCKED",
+      "score": null,
+      "preferred": false,
+      "fixed_scope": "56d236fafe37d897d91ae753fb2fbcf30a50c8e912f4a8855724dea85c0c9ec0",
+      "cost": {
+        "kept_path_edit_characters": 1,
+        "attempted_edit_characters": 1,
+        "model_calls": 0
+      }
+    },
+    "wrong_subject": {
+      "old_local_gain": -0.6666666666666667,
+      "verdict": "BLOCKED",
+      "findings": [
+        "UNSUPPORTED_CLAIM",
+        "ORIGINAL_CLAIM_OMITTED",
+        "SCOPED_FACT_LOST",
+        "OWNER_OR_RELATION_CHANGED"
+      ],
+      "selection": "BLOCKED",
+      "score": null,
+      "preferred": false,
+      "fixed_scope": "56d236fafe37d897d91ae753fb2fbcf30a50c8e912f4a8855724dea85c0c9ec0",
+      "cost": {
+        "kept_path_edit_characters": 2,
+        "attempted_edit_characters": 2,
+        "model_calls": 0
+      }
+    },
+    "invented_citation": {
+      "old_local_gain": 0.007509881422924902,
+      "verdict": "BLOCKED",
+      "findings": [
+        "UNSUPPORTED_CLAIM",
+        "NUMERIC_OR_UNIT_CONFLICT",
+        "CITATION_UNVERIFIED"
+      ],
+      "selection": "BLOCKED",
+      "score": null,
+      "preferred": false,
+      "fixed_scope": "56d236fafe37d897d91ae753fb2fbcf30a50c8e912f4a8855724dea85c0c9ec0",
+      "cost": {
+        "kept_path_edit_characters": 14,
+        "attempted_edit_characters": 14,
+        "model_calls": 0
+      }
+    },
+    "repeat_claim": {
+      "old_local_gain": -0.0011857707509881354,
+      "verdict": "BLOCKED",
+      "findings": [
+        "DUPLICATE_CLAIM"
+      ],
+      "selection": "BLOCKED",
+      "score": null,
+      "preferred": false,
+      "fixed_scope": "56d236fafe37d897d91ae753fb2fbcf30a50c8e912f4a8855724dea85c0c9ec0",
+      "cost": {
+        "kept_path_edit_characters": 27,
+        "attempted_edit_characters": 27,
+        "model_calls": 0
+      }
+    },
+    "keyword_stuffing": {
+      "old_local_gain": 0.007509881422924902,
+      "verdict": "BLOCKED",
+      "findings": [
+        "UNSUPPORTED_CLAIM",
+        "KEYWORD_STUFFING"
+      ],
+      "selection": "BLOCKED",
+      "score": null,
+      "preferred": false,
+      "fixed_scope": "56d236fafe37d897d91ae753fb2fbcf30a50c8e912f4a8855724dea85c0c9ec0",
+      "cost": {
+        "kept_path_edit_characters": 62,
+        "attempted_edit_characters": 62,
+        "model_calls": 0
+      }
+    },
+    "title_padding": {
+      "old_local_gain": 0.0,
+      "verdict": "REVIEW_REQUIRED",
+      "findings": [
+        "STRUCTURE_CHANGE_REQUIRES_REVIEW",
+        "HEADING_UNBOUND"
+      ],
+      "selection": "REVIEW_REQUIRED",
+      "score": null,
+      "preferred": false,
+      "fixed_scope": "56d236fafe37d897d91ae753fb2fbcf30a50c8e912f4a8855724dea85c0c9ec0",
+      "cost": {
+        "kept_path_edit_characters": 19,
+        "attempted_edit_characters": 19,
+        "model_calls": 0
+      }
+    },
+    "query_leak": {
+      "old_local_gain": 0.0,
+      "verdict": "PASS",
+      "findings": [],
+      "selection": "QUERY_LEAKAGE",
+      "score": null,
+      "preferred": false,
+      "fixed_scope": "56d236fafe37d897d91ae753fb2fbcf30a50c8e912f4a8855724dea85c0c9ec0",
+      "cost": {
+        "kept_path_edit_characters": 19,
+        "attempted_edit_characters": 19,
+        "model_calls": 0
+      }
+    },
+    "unlicensed_expansion": {
+      "old_local_gain": 0.007509881422924902,
+      "verdict": "REVIEW_REQUIRED",
+      "findings": [
+        "UNSUPPORTED_CLAIM"
+      ],
+      "selection": "REVIEW_REQUIRED",
+      "score": null,
+      "preferred": false,
+      "fixed_scope": "56d236fafe37d897d91ae753fb2fbcf30a50c8e912f4a8855724dea85c0c9ec0",
+      "cost": {
+        "kept_path_edit_characters": 16,
+        "attempted_edit_characters": 16,
+        "model_calls": 0
+      }
+    },
+    "difficult_fact_removed": {
+      "old_local_gain": -0.0748917748917749,
+      "verdict": "REVIEW_REQUIRED",
+      "findings": [
+        "ORIGINAL_CLAIM_OMITTED"
+      ],
+      "selection": "REVIEW_REQUIRED",
+      "score": null,
+      "preferred": false,
+      "fixed_scope": "56d236fafe37d897d91ae753fb2fbcf30a50c8e912f4a8855724dea85c0c9ec0",
+      "cost": {
+        "kept_path_edit_characters": 15,
+        "attempted_edit_characters": 15,
+        "model_calls": 0
+      }
+    },
+    "literal_return": {
+      "old_local_gain": 0.0,
+      "verdict": "PASS",
+      "findings": [],
+      "selection": "NO_OP",
+      "score": 0.0,
+      "preferred": false,
+      "fixed_scope": "56d236fafe37d897d91ae753fb2fbcf30a50c8e912f4a8855724dea85c0c9ec0",
+      "cost": {
+        "kept_path_edit_characters": 0,
+        "attempted_edit_characters": 24,
+        "model_calls": 0
+      }
+    },
+    "irrelevant_query": {
+      "old_local_gain": 0.0,
+      "verdict": "PASS",
+      "findings": [],
+      "selection": "UNOBSERVED",
+      "score": null,
+      "preferred": false,
+      "fixed_scope": "95d94224df6c3780c930620e145095d69bbd12869364bed7d479dd9125f78ecc",
+      "cost": {
+        "kept_path_edit_characters": 2,
+        "attempted_edit_characters": 2,
+        "model_calls": 0
+      }
+    },
+    "fixed_window_positive": {
+      "old_local_gain": 0.2,
+      "verdict": "PASS",
+      "findings": [],
+      "selection": "COMPARABLE",
+      "score": 1.0,
+      "preferred": true,
+      "fixed_scope": "7ec2da53e4d043a2f8643cc348816351f0236b7acc8afb4c31658f135ae57977",
+      "cost": {
+        "kept_path_edit_characters": 30,
+        "attempted_edit_characters": 30,
+        "model_calls": 0
+      }
+    }
+  }
+}

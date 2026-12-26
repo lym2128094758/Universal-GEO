@@ -1,0 +1,17 @@
+source_id,title,year,venue,identifier,paper_url,repo_url,license
+SRC01,中文生成式引擎优化,2026,软件学报 37(12):4351-4376,10.13328/j.cnki.jos.007771,https://www.jos.org.cn/jos/article/html/7771,https://github.com/litonglab/CNGEO,MIT(代码)
+SRC02,GEO: Generative Engine Optimization,2024,KDD 2024,arXiv:2311.09735,https://arxiv.org/abs/2311.09735,https://github.com/GEO-optim/GEO,Apache-2.0(代码)
+SRC03,C-SEO Bench: Does Conversational SEO Work?,2025,NeurIPS 2025 D&B,arXiv:2506.11097,https://arxiv.org/abs/2506.11097,https://github.com/parameterlab/c-seo-bench,MIT(代码)
+SRC04,What Generative Search Engines Like and How to Optimize Web Content Cooperatively,2026,ICLR 2026,arXiv:2510.11438,https://arxiv.org/abs/2510.11438,https://github.com/cxcscmu/AutoGEO,LicenseRef-MITNC-1.0(禁用入库)
+SRC05,SAGEO Arena: A Realistic Environment for Evaluating Search-Augmented Generative Engine Optimization,2026,arXiv Preprint,arXiv:2602.12187,https://arxiv.org/abs/2602.12187,https://github.com/happysnail06/SAGEO_Arena,Zenodo CC BY 4.0(元数据)
+SRC06,AgentGEO: Diagnosing and Repairing Citation Failures in Generative Engine Optimization,2026,arXiv Preprint,arXiv:2603.09296,https://arxiv.org/abs/2603.09296,https://github.com/zhihuat/AgentGEO_Code,未验证根LICENSE(fork)
+SRC07,Do GEO Gains Survive the Live Web? Evaluating In-the-Wild Visibility Gains of Generative Engine Optimization via LIVE-GEO,2026,arXiv Preprint,arXiv:2611.01126,https://arxiv.org/abs/2611.01126,https://github.com/zack-kong/live-geo-bench,待单审仓库许可
+SRC08,AI Answer Engine Citation Behavior: An Empirical Analysis of the GEO-16 Framework,2025,arXiv Preprint,arXiv:2509.10762,https://arxiv.org/abs/2509.10762,,未公布
+SRC09,What Do Chinese-Language Generative Search Engines Cite and Surface? A Large-Scale Empirical Study,2026,arXiv Preprint,arXiv:2607.15771,https://arxiv.org/abs/2607.15771,,未公布
+SRC10,Ask Again: Answer-List Instability in Generative Engines,2026,arXiv Preprint,arXiv:2611.30819,https://arxiv.org/abs/2611.30819,,未核实
+SRC11,Counter-GEO-Bench: Evaluating Defenses Against Information-Distorting Generative Engine Optimization,2026,EMNLP 2026 Main,arXiv:2609.02316,https://arxiv.org/abs/2609.02316,https://huggingface.co/datasets/counter-geo/counter-geo-bench,门控数据集
+SRC12,E-GEO: A Testbed for GEO in E-Commerce,2025,arXiv Preprint,arXiv:2511.20867,https://arxiv.org/abs/2511.20867,https://github.com/psbagga17/E-GEO,CC BY 4.0(代码/标注)
+SRC13,Multi-Agent Generative Engine Optimization via Reusable Strategy Skills,2026,ACL 2026 Findings,arXiv:2604.19516,https://arxiv.org/abs/2604.19516,https://github.com/Wu-beining/MAGEO,未确认统一再分发许可
+SRC14,AgenticGEO: Self-Evolving Generative Engine Optimization,2026,arXiv Preprint,arXiv:2603.20213,https://arxiv.org/abs/2603.20213,https://github.com/AIcling/agentic_geo,Apache-2.0(源码)
+SRC15,CC-GSEO-Bench: Source Influence Evaluation,2025,arXiv Preprint,见GitHub仓库,https://github.com/qychen2001/CC-GSEO-Bench,https://github.com/qychen2001/CC-GSEO-Bench,待单审
+SRC16,A Common Evaluation Standard for Generative Engine Optimization,2026,arXiv Preprint,arXiv:2610.23541,https://arxiv.org/abs/2610.23541,,未核实

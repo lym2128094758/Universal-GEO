@@ -8,6 +8,21 @@
   ],
   "tasks": [
     {
+      "id": "GEO-GITHUB-001",
+      "priority": "P0",
+      "title": "私有 GitHub 安全同步与可复现研究入口",
+      "status": "SYNC_RECEIPT",
+      "scope": "私有归属、全历史审查、独立身份投影、统一入口、回读远程",
+      "acceptance": "源历史与独立镜像一致，目标 Private，普通推送，远程 main 回读",
+      "dependencies": [],
+      "evidence": [
+        "docs/github-sync.md",
+        "research/README.md",
+        "本地同步回执"
+      ],
+      "blockers": []
+    },
+    {
       "id": "BUILD-065",
       "priority": "P0",
       "title": "最新源码基线验收",

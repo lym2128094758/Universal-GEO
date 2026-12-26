@@ -1,0 +1,3 @@
+#!/bin/sh
+printf '%s\n' '请从本仓库运行 python scripts/geo_github_sync.py publish tests/...。GitHub 只接收独立目录中核验过的脱敏版本。' >&2
+exit 1

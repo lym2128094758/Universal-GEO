@@ -1,0 +1,218 @@
+"""Read-only inspection of all file versions and messages reachable from a ref."""
+
+import re
+import subprocess
+from collections import Counter
+from pathlib import Path
+
+from detect_secrets.core.scan import _process_line_based_plugins
+from detect_secrets.settings import default_settings
+
+NEUTRAL_EMAIL = "history@universal-geo.invalid"
+SYNTHETIC_REVISIONS = {
+    ("scripts/run_geo_exp002_extension.py", "574e18a8156497689f151fa3c2c42cc9b2b83c8c"),
+    ("scripts/run_sem002_r1.py", "a52ccb47231c13ce73a052798579df726e554654"),
+}
+DIGEST_FIELD = re.compile(
+    r'^\s*"(?:[a-z_]+_sha256|sha256|preregistration_hash)"\s*:\s*"[a-f0-9]{64}"\s*,?\s*$'
+)
+HARD_MARKERS = {
+    "credential-token-shape": re.compile(
+        r"(?i)(?:gh[pousr]_[a-z0-9]{30,}|github_pat_[a-z0-9_]{35,}"
+        r"|sk-(?:proj-|ant-)?[a-z0-9_-]{24,}|(?:AKIA|ASIA)[A-Z0-9]{16}"
+        r"|xox[baprs]-[a-z0-9-]{10,}|AIza[a-z0-9_-]{30,})"
+    ),
+    "credential-url": re.compile(
+        r"(?i)(?:https?|postgres(?:ql)?(?:\+[a-z]+)?|mongodb(?:\+srv)?|redis)"
+        r"://[^/\s@<>]{1,100}:[^/\s@<>]{2,150}@"
+    ),
+    "private-key": re.compile(
+        r"-----BEGIN (?:RSA |EC |OPENSSH |DSA )?PRIVATE KEY-----"
+    ),
+}
+SENSITIVE_SUFFIX = {
+    ".pem",
+    ".key",
+    ".pfx",
+    ".dpapi",
+    ".dump",
+    ".backup",
+    ".bak",
+    ".sqlite",
+    ".sqlite3",
+    ".db",
+    ".gguf",
+    ".onnx",
+    ".safetensors",
+    ".pt",
+    ".zip",
+    ".7z",
+    ".rar",
+}
+SENSITIVE_FOLDERS = {
+    ".venv",
+    "node_modules",
+    ".cache",
+    ".pytest_cache",
+    ".ruff_cache",
+    "__pycache__",
+    "browser_data",
+    "browser-profile",
+    "raw-responses",
+    "raw-requests",
+}
+
+
+def git(repo, *args, data=None):
+    return subprocess.run(
+        ["git", "-C", str(repo), *args],
+        input=data,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.DEVNULL,
+        check=True,
+    ).stdout
+
+
+def excluded_path(path):
+    relative = Path(path.lower().replace("\\", "/"))
+    return bool(
+        set(relative.parts) & SENSITIVE_FOLDERS
+        or relative.suffix in SENSITIVE_SUFFIX
+        or relative.name.startswith(".env")
+        and relative.name != ".env.example"
+        or relative.name in {"credentials.json", "local state", "login data", "cookies"}
+    )
+
+
+def protected_sentences(paths):
+    return {
+        sentence.strip()
+        for path in paths
+        for sentence in re.split(
+            r"[。；！？\r\n]", Path(path).read_text(encoding="utf-8-sig")
+        )
+        if len(sentence.strip()) >= 34
+    }
+
+
+def checked_digest(secret, path, lines):
+    line = lines[secret.line_number - 1]
+    if (
+        path == "scripts/geo_github_sync.py"
+        and line
+        == 'SLUG = "lym2128094758/Universal-GEO"'  # pragma: allowlist secret - public repository identifier
+    ):
+        return secret.type == "Base64 High Entropy String"
+    if path == ".secrets.baseline" and re.fullmatch(
+        r'\s*"hashed_secret": "[a-f0-9]{40}",?', line
+    ):
+        return secret.type == "Hex High Entropy String"
+    if secret.type != "Hex High Entropy String":
+        return False
+    if path == "scripts/geo_sync_audit.py" and re.fullmatch(
+        r'\s*\("scripts/(?:run_geo_exp002_extension|run_sem002_r1)\.py", "[a-f0-9]{40}"\),',
+        line,
+    ):
+        return True
+    if path.startswith("research/results/") and re.fullmatch(
+        r'\s*"(?:body_hash|source_hash|candidate|fixed_scope|scope_id)": "[a-f0-9]{64}",?',
+        line,
+    ):
+        return True
+    if (path, secret.secret_hash) in SYNTHETIC_REVISIONS:
+        return True
+    return bool(DIGEST_FIELD.fullmatch(lines[secret.line_number - 1]))
+
+
+def inspect_history(repo, ref, *, private_files=()):
+    markers = protected_sentences(private_files)
+    commits = git(repo, "rev-list", "--count", ref).decode().strip()
+    objects = git(repo, "rev-list", "--objects", ref)
+    catalog = git(
+        repo,
+        "cat-file",
+        "--batch-check=%(objecttype) %(objectname) %(objectsize) %(rest)",
+        data=objects,
+    )
+    paths = git(
+        repo, "log", ref, "--name-only", "--no-renames", "--format=", "-z"
+    ).decode("utf8")
+    candidates = [
+        (x[0], x[1], int(x[2]), x[3].decode("utf8") if len(x) > 3 else "commit")
+        for line in catalog.splitlines()
+        if (x := line.split(b" ", 3))[0] in (b"blob", b"commit")
+    ]
+    identities = set()
+    findings = [
+        {"path": path, "type": "excluded-path"}
+        for path in sorted(set(paths.split("\0")))
+        if path and excluded_path(path)
+    ]
+    modes = git(repo, "log", ref, "--raw", "--no-renames", "--format=", "-z")
+    if re.search(
+        rb"(?:^|\x00|\n):(?:120000|160000) |:(?:\d{6}) (?:120000|160000) ", modes
+    ):
+        findings.append({"path": "history", "type": "symlink-or-submodule"})
+    reviewed_digests = 0
+    counts = Counter()
+    with (
+        subprocess.Popen(
+            ["git", "-C", str(repo), "cat-file", "--batch"],
+            stdin=subprocess.PIPE,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.DEVNULL,
+        ) as stream,
+        default_settings(),
+    ):
+        for kind, object_id, size, path in candidates:
+            stream.stdin.write(object_id + b"\n")
+            stream.stdin.flush()
+            header = stream.stdout.readline().split()
+            if header != [object_id, kind, str(size).encode()]:
+                raise ValueError("Incomplete Git object scan")
+            raw = stream.stdout.read(size)
+            if len(raw) != size or stream.stdout.read(1) != b"\n":
+                raise ValueError("Incomplete Git object")
+            counts[kind.decode()] += 1
+            try:
+                content = raw.decode("utf-8-sig")
+            except UnicodeDecodeError:
+                findings.append({"path": path, "type": "binary-review"})
+                continue
+            if kind == b"commit":
+                headers, _, content = content.partition("\n\n")
+                identities.update(
+                    re.findall(
+                        r"^(?:author|committer) (.+) \d+ [+-]\d+$",
+                        headers,
+                        re.MULTILINE,
+                    )
+                )
+            if any(fragment in content for fragment in markers):
+                findings.append({"path": path, "type": "retained-private-source-match"})
+            lines = content.splitlines()
+            for number, line in enumerate(lines, 1):
+                for reason, needle in HARD_MARKERS.items():
+                    if needle.search(line):
+                        findings.append({"path": path, "line": number, "type": reason})
+            if path == "uv.lock":
+                continue
+            for secret in _process_line_based_plugins(list(enumerate(lines, 1)), path):
+                if checked_digest(secret, path, lines):
+                    reviewed_digests += 1
+                else:
+                    findings.append(
+                        {"path": path, "line": secret.line_number, "type": secret.type}
+                    )
+        stream.stdin.close()
+    return {
+        "ref": ref,
+        "commit_count": int(commits),
+        "objects": dict(counts),
+        "known_private_sources_checked": len(private_files),
+        "reviewed_digest_markers": reviewed_digests,
+        "identity_projection_required": any(
+            not value.endswith(f"<{NEUTRAL_EMAIL}>") for value in identities
+        ),
+        "findings": findings,
+    }
