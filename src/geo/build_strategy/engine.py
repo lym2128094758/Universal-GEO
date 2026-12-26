@@ -11,6 +11,7 @@ from math import ceil, isfinite
 from pathlib import Path
 
 from geo.strategies.loader import load_seed
+from geo.verification.numeric_normalizer import normalize as normalize_units
 
 VERSION = "offline-ops-1.2.0"
 ROUTES = {
@@ -394,9 +395,26 @@ def _read(code, p, facts):
         for f in facts:
             subject = f["subject"]
             require(subject in t, "SUBJECT_MISMATCH")
+            metric = ""
+            if code == "13D" and "metric" in p:
+                label = p["metric"]
+                require(
+                    isinstance(label, str)
+                    and f["value"].startswith(subject + label)
+                    and NUMBER.match(f["value"][len(subject) + len(label) :]),
+                    "INVALID_METRIC",
+                )
+                metric = re.sub(r"^(?:本期|本月|本年|本季度|今年)", "", label)
+                require(len(metric) >= 2, "INVALID_METRIC")
+                quantity = normalize_units(
+                    f["value"][len(subject) + len(label) :].rstrip("。！？")
+                )
+                same_quantity = re.compile(
+                    rf"(?<![\d.]){re.escape(quantity)}(?=$|[，,；;、：:\s])"
+                )
             for match in re.finditer(r"[^。！？\r\n]+", t):
                 sentence = match[0]
-                if subject not in sentence:
+                if subject not in sentence or metric and metric not in sentence:
                     continue
                 if code == "08C":
                     if f["value"] not in sentence or f["source_id"] not in sentence:
@@ -408,7 +426,15 @@ def _read(code, p, facts):
                             ]
                         )
                 elif (
-                    set(NUMBER.findall(sentence)) - set(NUMBER.findall(f["value"]))
+                    (
+                        bool(NUMBER.search(sentence.split(metric, 1)[1]))
+                        and not same_quantity.search(
+                            normalize_units(sentence.split(metric, 1)[1])
+                        )
+                        if metric
+                        else set(NUMBER.findall(sentence))
+                        - set(NUMBER.findall(f["value"]))
+                    )
                     or (f.get("condition") and f["condition"] not in sentence)
                     or bool(re.search("不|未|无", sentence))
                     != bool(re.search("不|未|无", f["value"]))

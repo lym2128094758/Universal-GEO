@@ -44,6 +44,9 @@ def test_only_current_complete_exclusive_fact_can_be_inserted(db):
             "expired",
             "revoked",
             "corrected",
+            "cross-paragraph-conflict",
+            "cross-paragraph-unit-mismatch",
+            "same-owner-unrelated-quantity",
             "frozen",
             "revoked-after-plan",
             "revoked-after-run",
@@ -57,6 +60,12 @@ def test_only_current_complete_exclusive_fact_can_be_inserted(db):
                 section += "\n\n" + OWNER + "设有阅览区。"
             if space == "number-present":
                 section += "\n\n" + METRIC + "105册。"
+            if space == "cross-paragraph-conflict":
+                section += "\n\n馆藏简报写明" + OWNER + "新增馆藏本期为105册。"
+            if space == "cross-paragraph-unit-mismatch":
+                section += "\n\n馆藏简报写明" + OWNER + "新增馆藏本期为120份。"
+            if space == "same-owner-unrelated-quantity":
+                section += "\n\n馆藏简报写明" + OWNER + "有15位文献管理员。"
             raw = heading + section + TAIL + EXTRA
             query = METRIC + "多少？" if space != "wrong-query" else OWNER + "开放时间"
             source = {
@@ -158,7 +167,21 @@ def test_only_current_complete_exclusive_fact_can_be_inserted(db):
                     "issues": [x["issues"] for x in run["rejected"]],
                 }
             )
-            if space != "complete":
+            if space.startswith("cross-paragraph-"):
+                assert len(plan["actions"]) == 1
+                assert run["verdict"] == "NO_OP" and run["text"] == raw
+                (declined,) = run["rejected"]
+                assert not run["rounds"]
+                assert declined["postcheck"]["status"] == "REVIEW_REQUIRED"
+                assert declined["postcheck"]["operation"] == "OP_13D"
+                assert declined["postcheck"]["candidate_sha256"] == fingerprint(
+                    declined["text"]
+                )
+                assert any(f["code"] == "CASCADE_MISMATCH" for f in declined["issues"])
+                assert store.read(space, "article", "指南")[0]["revision"] == 1
+                records[-1]["postcheck"] = declined["postcheck"]
+                continue
+            if space not in ("complete", "same-owner-unrelated-quantity"):
                 assert not plan["actions"] and run["verdict"] == "NO_OP", records[-1]
                 assert run["text"] == raw
                 continue
@@ -167,6 +190,9 @@ def test_only_current_complete_exclusive_fact_can_be_inserted(db):
             assert len(run["rounds"]) == 1, records[-1]
             row = run["rounds"][0]
             assert row["verdict"] == "PASS" and row["operation"] == "OP_13B"
+            assert row["postcheck"]["status"] == "DIAGNOSED"
+            assert row["postcheck"]["operation"] == "OP_13D"
+            assert row["postcheck"]["candidate_sha256"] == fingerprint(row["text"])
             assert (
                 row["prerequisite"]
                 == plan["actions"][0]["prerequisite"]
@@ -205,6 +231,7 @@ def test_only_current_complete_exclusive_fact_can_be_inserted(db):
                 actual_patch=row["patches"],
                 new_revision=done["result_revision"],
                 independent_verdict=row["verdict"],
+                postcheck=row["postcheck"],
             )
     if destination := os.getenv("GEO_OPS076_EVIDENCE"):
         Path(destination).write_text(

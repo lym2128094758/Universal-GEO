@@ -248,12 +248,31 @@
       "id": "BUILD-078",
       "priority": "P0",
       "title": "独家事实写入后的全文冲突核查",
-      "status": "IN_PROGRESS",
+      "status": "TESTED",
       "scope": "把 OP_13D 接到 OP_13B 的真实候选，并区分同主体不同指标与待确认冲突",
       "acceptance": "同版回执、跨段冲突、冻结与撤权；有歧义的候选交人工",
       "dependencies": [
         "BUILD-076",
         "BUILD-071"
+      ],
+      "evidence": [
+        "D:/gpt/outputs/GEO-SYSTEM-BUILD-078"
+      ],
+      "blockers": [],
+      "commit_ref": "git log --grep=BUILD-078"
+    },
+    {
+      "id": "BUILD-079",
+      "priority": "P0",
+      "title": "复核难反例与观测收益的硬门",
+      "status": "IN_PROGRESS",
+      "scope": "现有安全核验、固定分母、排除查询泄漏、冻发布权重",
+      "acceptance": "配对回放原稿及未授权扩写、数值、限定、重复、循环，记录真缺测与拒绝差异",
+      "dependencies": [
+        "BUILD-067",
+        "BUILD-070",
+        "BUILD-077",
+        "BUILD-078"
       ],
       "evidence": [],
       "blockers": []

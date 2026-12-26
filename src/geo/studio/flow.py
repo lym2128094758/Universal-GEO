@@ -57,7 +57,7 @@ EXECUTION_CONTRACT = {
     "executor": EXECUTOR_VERSION,
     "evaluation": EVALUATION_VERSION,
     "prediction": PREDICTION_VERSION,
-    "studio_routes": "070-h2",
+    "studio_routes": "078",
 }
 MODES = (
     "自动推荐",
@@ -405,7 +405,14 @@ def choices(state, context, blocked):
                 "start": m.start(),
                 "facts": [f["fact_id"] for f in facts] + dependencies,
                 "output": picked,
-                **({"prerequisite": prerequisite} if prerequisite else {}),
+                **(
+                    {
+                        "prerequisite": prerequisite,
+                        "metric": metric[len(f["subject"]) :],
+                    }
+                    if prerequisite
+                    else {}
+                ),
             }
             if len(found) >= 32:
                 return found, omitted
@@ -464,7 +471,7 @@ DOCUMENT_SECONDS = 1.5
 DECISION_TRACE_VERSION = "geo-local-decision-trace-v1"
 
 
-def audit_candidate(state, original, allowed, pick):
+def audit_candidate(state, original, ctx, allowed, pick):
     r = pick["output"]
     after, before = r["text"], state["text"]
     patches = [
@@ -484,7 +491,52 @@ def audit_candidate(state, original, allowed, pick):
         (audit["status"], full["status"]),
         key=("PASS", "REVIEW_REQUIRED", "BLOCKED").index,
     )
-    return verdict, patches, audit["findings"] + full["findings"]
+    issues = audit["findings"] + full["findings"]
+    postcheck = None
+    if pick["operation"] == "OP_13B":
+        version = r["details"]["version"]
+        operation = "OP_13D"
+        result = execute(
+            operation,
+            {
+                "text": after,
+                "tenant": ctx["space"],
+                "version": version,
+                "frozen": r["details"]["frozen"],
+                "completed": [*state["done"], pick["operation"]],
+                "metric": pick["metric"],
+                "facts": [
+                    f | {"version": version}
+                    for f in ctx["facts"]
+                    if f["fact_id"] in pick["facts"]
+                ],
+            },
+        )
+        status = result["status"]
+        postcheck = {
+            "operation": operation,
+            "status": status,
+            "candidate_sha256": version,
+            "fact_ids": pick["facts"],
+            "semantic_equivalence": result["details"].get("semantic_equivalence"),
+        }
+        found = result["details"].get("findings", [])
+        if status != "DIAGNOSED":
+            postcheck["reason"] = result["reason"] or "CASCADE_MISMATCH"
+            if verdict == "PASS":
+                verdict = "REVIEW_REQUIRED"
+            issues.extend(
+                {
+                    "code": code,
+                    "detail": "同一主体与指标存在需复核的跨段差异",
+                    "start": start,
+                    "end": end,
+                    "severity": "REVIEW_REQUIRED",
+                    "document": "candidate",
+                }
+                for start, end, code in (found or [(None, None, "OP_13D_NOT_READY")])
+            )
+    return verdict, patches, issues, postcheck
 
 
 def advance_article(state, pick):
@@ -545,7 +597,11 @@ def document_plan(state, ctx, remaining, blocked, evaluator, incumbent, hashes, 
             probes.append(probe)
             if v in versions:
                 continue
-            verdict, _, _ = audit_candidate(parent, evaluator.source, allowed, pick)
+            verdict, _, _, postcheck = audit_candidate(
+                parent, evaluator.source, ctx, allowed, pick
+            )
+            if postcheck:
+                probe["postcheck"] = postcheck
             probe["evaluation_status"] = verdict
             if verdict != "PASS":
                 continue
@@ -751,7 +807,9 @@ def simulate(ctx, state, *, preview=False, skip=()):
         r = pick["output"]
         after = r["text"]
         before = state["text"]
-        verdict, patches, issues = audit_candidate(state, original, allowed, pick)
+        verdict, patches, issues, postcheck = audit_candidate(
+            state, original, ctx, allowed, pick
+        )
         gain = local_reward(original, after, ctx["queries"])
         edit_chars = r["details"]["edit_cost_chars"]
         attempted_chars += edit_chars
@@ -789,6 +847,7 @@ def simulate(ctx, state, *, preview=False, skip=()):
             },
             "verdict": verdict,
             "issues": issues,
+            **({"postcheck": postcheck} if postcheck else {}),
             "plan": report,
             "fact_ids": pick["facts"],
             **(
@@ -804,6 +863,7 @@ def simulate(ctx, state, *, preview=False, skip=()):
             "local_score_from_original": evaluation["score"],
             "edit_characters": edit_chars,
             "issues": list(dict.fromkeys(issue["code"] for issue in issues)),
+            **({"postcheck": postcheck} if postcheck else {}),
         }
         checks.append(row)
         if verdict != "PASS":
