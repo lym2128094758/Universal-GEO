@@ -26,3 +26,4 @@
 项目账号、个人 Git 身份、真实客户正文、原始模型回执、浏览器数据、数据库、权重、虚拟环境及缓存均不在同步目录。外部论文仅保留出处。验收报告中的统计用于工程和科研复核，生产决策须使用充分的独立证据。
 
 - BUILD-087 单次真实执行器复现。运行 `python -m scripts.probe_table087 本机输出.json`，核对独立表格逐行原文与默认整稿门。
+- BUILD-088 用隔离 PostgreSQL 运行 `python -m pytest -q tests/integration/test_table_write088_pg.py`，从 API 复验计划、核验、人工接受和历史版本。[合成实库结果](results/table-write-build088.json)

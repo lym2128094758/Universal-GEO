@@ -424,7 +424,7 @@
       "id": "BUILD-087",
       "priority": "P0",
       "title": "表格与正文参数绑定和受控改写",
-      "status": "IN_PROGRESS",
+      "status": "TESTED",
       "scope": "优先定位 OP_04A 及条件表注的真实主张、单位、限定与位置",
       "acceptance": "小样本查明真实可核验证据和安全最小编辑，保留受保护结构与历史版本",
       "dependencies": [
@@ -436,9 +436,38 @@
         "research/results/table-projection-build087.json",
         "tests/unit/test_table_projection087.py"
       ],
-      "blockers": [
-        "整稿 WP13 门对新增表结构及单元格仍需独立复核"
-      ]
+      "blockers": [],
+      "commit_ref": "git log --grep=BUILD-087"
+    },
+    {
+      "id": "BUILD-088",
+      "priority": "P0",
+      "title": "工作台接入参数表的独立整稿核验",
+      "status": "TESTED",
+      "scope": "单段、同源同版、同指标同单位的授权 GFM 参数表，保留原文和默认核验",
+      "acceptance": "真实规划、绑定、独立核验、人工保存、撤权、冻结和单位负例",
+      "dependencies": [
+        "BUILD-087"
+      ],
+      "evidence": [
+        "research/results/table-write-build088.json",
+        "tests/integration/test_table_write088_pg.py"
+      ],
+      "blockers": [],
+      "commit_ref": "git log --grep=BUILD-088"
+    },
+    {
+      "id": "BUILD-089",
+      "priority": "P0",
+      "title": "参数表候选的逐行来源追溯",
+      "status": "READY",
+      "scope": "在工作台现有候选审查界面展示可对照的逐行原文，保持证据区间与候选版本血缘",
+      "acceptance": "独立 Chromium 回读逐行来源、必要的版本绑定与人工接受，不改变核验或自动推荐",
+      "dependencies": [
+        "BUILD-088"
+      ],
+      "evidence": [],
+      "blockers": []
     }
   ],
   "instruction_record": "D:/gpt/outputs/GEO-SYSTEM-BUILD-065/指令和源码标识.json"

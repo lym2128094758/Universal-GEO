@@ -1,5 +1,5 @@
-# BUILD-087 · IN_PROGRESS
+# BUILD-089 · READY
 
-完成第一次私有仓库同步后继续表格与正文参数证据衔接。已在合成输入上执行 OP_13A 与 OP_04A、独立证明逐行原文，拒绝更换主体、单位、删条件、插新行与缺失授权。整稿安全门仍阻断该候选。下一次核验先对齐新增结构和所有单元格，再决定能否接入正式正文入口。
+BUILD-088 已在工作台实库链路验证同源同版参数表、独立整稿核验和人工保存。下一项在现有候选审查视图呈现每行参数所对应的原文，并以 Chromium 核对人工选择、历史打开以及证据一致性。
 
-见 [表格投影回执](research/results/table-projection-build087.json)；其他工作见 [核心队列](CORE_DEVELOPMENT_QUEUE.md)。
+[BUILD-088 实库结果](research/results/table-write-build088.json) · [核心队列](CORE_DEVELOPMENT_QUEUE.md)

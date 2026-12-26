@@ -6,6 +6,7 @@ from dataclasses import asdict
 from datetime import UTC, datetime
 from hashlib import sha256
 
+from geo.build_verify.table_projection import independently_project
 from geo.verification.evidence_alignment import (
     compare_evidence,
     lexical_form,
@@ -137,6 +138,7 @@ def verify(
     patches=None,
     as_of=None,
     nli=None,
+    allow_parameter_table=False,
 ):
     """Evaluate authorized claims only. Caller supplies server-resolved evidence.
 
@@ -184,15 +186,50 @@ def verify(
         failure = _edits(original, candidate, locks, patches)
     if failure:
         finding(failure, "冻结位置或补丁无法按原文精确复原")
-    audit = compare_evidence(
-        original, candidate, evidence=evidence, as_of=now, frozen_intact=not failure
+    projection = None
+    if allow_parameter_table and not items and source_sha256 == actual and patches:
+        projection = independently_project(
+            original,
+            candidate,
+            [
+                item.data.decode()
+                for item in evidence
+                if item.approved
+                and item.valid_from <= now
+                and (item.valid_until is None or now < item.valid_until)
+            ],
+        )
+        if projection is not None:
+            start = projection.source_spans[0][0]
+            end = projection.start
+            if not (
+                len(patches) == 1
+                and patches[0]["start"] == start
+                and patches[0]["end"] == end
+                and patches[0]["after"] == candidate[start : projection.end]
+            ):
+                projection = None
+    # Only the independently proven insertion is removed from the prose view.
+    # The original candidate has already undergone byte binding and freeze replay.
+    audited_prose = (
+        candidate[: projection.start] + candidate[projection.end :]
+        if projection
+        else candidate
     )
-    offsets = _index(candidate)
+    audit = compare_evidence(
+        original, audited_prose, evidence=evidence, as_of=now, frozen_intact=not failure
+    )
+    offsets = _index(audited_prose)
     for raw in audit["findings"]:
         if audit["status"] == "PASS" and raw["verdict"] != "BLOCKED":
             continue
         span = raw.get("candidate_span")
         start, end = (offsets[v] for v in span) if span else (None, None)
+        if projection and start is not None:
+            if start >= projection.start:
+                start += projection.end - projection.start
+            if end > projection.start:
+                end += projection.end - projection.start
         finding(
             raw["code"], "原文与授权证据比对发现差异", start, end, str(raw["verdict"])
         )
@@ -202,7 +239,7 @@ def verify(
         finding("TABLE_OR_CITATION_CHANGED", "表格、引用、图片或代码等受保护内容变化")
     if audit["unsupported_quantities"] or audit["explicit_numeric_conflict"]:
         finding("NUMERIC_OR_UNIT_CONFLICT", "数值、日期、单位或适用对象缺少相符证据")
-    before, after = propositions(original), propositions(candidate)
+    before, after = propositions(original), propositions(audited_prose)
     old = [lexical_form(s) for s in before]
     new = [lexical_form(s) for s in after]
     added = Counter(new) - Counter(old)
@@ -281,7 +318,8 @@ def verify(
         "findings": items,
         "nli": nli_result,
         "source_sha256": actual,
-        "candidate_sha256": audit["candidate_sha256"],
+        "candidate_sha256": sha256(candidate.encode()).hexdigest(),
+        **({"table_projection": asdict(projection)} if projection is not None else {}),
         "source_facts": _facts(original, "SOURCE"),
         "candidate_facts": _facts(candidate, "CANDIDATE"),
         "alignment": audit["alignments"],

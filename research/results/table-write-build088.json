@@ -1,0 +1,43 @@
+[
+  {
+    "scenario": "verified",
+    "queued_for_review": 1,
+    "verdict": "PASS",
+    "retained_revision": 2,
+    "recommended_round": 0
+  },
+  {
+    "scenario": "no-summary",
+    "queued_for_review": 0
+  },
+  {
+    "scenario": "no-authorization",
+    "queued_for_review": 0
+  },
+  {
+    "scenario": "mixed-source-version",
+    "queued_for_review": 0
+  },
+  {
+    "scenario": "wrong-query",
+    "queued_for_review": 0
+  },
+  {
+    "scenario": "unlike-units",
+    "queued_for_review": 1,
+    "verdict": "BLOCKED"
+  },
+  {
+    "scenario": "frozen-parameter",
+    "queued_for_review": 0
+  },
+  {
+    "scenario": "automatic-mode",
+    "queued_for_review": 0
+  },
+  {
+    "scenario": "stale-receipt",
+    "queued_for_review": 1,
+    "receipt_revoked": true
+  }
+]

@@ -39,6 +39,7 @@ OPS = {o["operation_id"]: o for o in catalog()["operations"]}
 ALLOWED = [
     "01A",
     "01B",
+    "04A",
     "04B",
     "04D",
     "05C",
@@ -60,7 +61,7 @@ EXECUTION_CONTRACT = {
     "executor": EXECUTOR_VERSION,
     "evaluation": EVALUATION_VERSION,
     "prediction": PREDICTION_VERSION,
-    "studio_routes": "086",
+    "studio_routes": "088",
 }
 MODES = (
     "自动推荐",
@@ -130,6 +131,7 @@ def resources(store, space, scope):
                 facts.append(
                     {
                         "source_id": e["source"],
+                        "source_version": e["version"],
                         "fact_id": digest(e, slot["key"]),
                         "kind": kind,
                         "subject": subject,
@@ -163,7 +165,8 @@ def resources(store, space, scope):
             or not group["fields"]["start"] <= today < group["fields"]["end"]
         ):
             paused.add(group["profile"]["strategy_id"])
-    return facts, paused, digest(today, facts, sorted(paused), scope)
+    snapshot = [{k: v for k, v in f.items() if k != "source_version"} for f in facts]
+    return facts, paused, digest(today, snapshot, sorted(paused), scope)
 
 
 def spans(body):
@@ -222,6 +225,43 @@ def exclusive_focus(code, fact, target, text, paragraph_counts):
     return focus if paragraph_counts[subject] == 1 else None
 
 
+def parameter_source(facts, paragraph, version):
+    """Resolve the full opening paragraph and its approved comparison record."""
+    numeric = [
+        fact
+        for fact in facts
+        if fact["kind"] == "numeric_spec"
+        and not fact.get("fragment")
+        and fact["quote"] == fact["subject"] + fact["value"]
+        and fact["quote"] in paragraph
+    ]
+    ordered = sorted(numeric, key=lambda fact: paragraph.index(fact["quote"]))
+    if (
+        not 2 <= len(ordered) <= 6
+        or "".join(f["quote"] for f in ordered) != paragraph
+        or len({f["subject"] for f in ordered}) != len(ordered)
+    ):
+        return [], []
+    provenance = {(f["source_id"], f.get("source_version")) for f in ordered}
+    if len(provenance) != 1:
+        return [], []
+    summaries = [
+        f
+        for f in facts
+        if f["kind"] == "tier_AB_unique_fact"
+        and f.get("exclusive") is True
+        and not f.get("fragment")
+        and f["value"] == f["quote"] == f["subject"] + "参数对比：" + paragraph
+        and f.get("source_version") is not None
+        and (f["source_id"], f.get("source_version")) in provenance
+    ]
+    if len(summaries) != 1:
+        return [], []
+    return [f | {"version": version} for f in ordered], [
+        summaries[0] | {"version": version}
+    ]
+
+
 def choices(state, context, blocked):
     t = state["text"]
     version = fingerprint(t)
@@ -273,6 +313,13 @@ def choices(state, context, blocked):
                 codes.append("06C")
             if not target.startswith(("#", "**", "|")):
                 codes.extend(("13B", "13C"))
+                if (
+                    context.get("mode") in ("人工指定", "单策略实验")
+                    and state["format"] == "markdown"
+                    and not state["done"]
+                    and len(NUMBER.findall(target)) >= 2
+                ):
+                    codes.append("04A")
             if parent:
                 if heading and heading_depth == 2 and previous_depth == 1:
                     codes.append("09C")
@@ -316,8 +363,20 @@ def choices(state, context, blocked):
                 continue
             seen.add(key)
             facts = []
+            prerequisites = []
             dependencies = []
-            if op in FACTS:
+            if code == "04A":
+                if t[m.end() :].startswith("\n\n| 对象 | 参数与条件 |"):
+                    omitted[op] = "PARAMETER_TABLE_ALREADY_PRESENT"
+                    continue
+                facts, prerequisites = parameter_source(
+                    context["facts"], target, version
+                )
+                if not facts:
+                    omitted[op] = "MISSING_SAME_VERSION_PARAMETER_SOURCE"
+                    continue
+                dependencies = [p["fact_id"] for p in prerequisites]
+            elif op in FACTS:
                 facts = [
                     {**f, "version": version}
                     for f in context["facts"]
@@ -336,6 +395,7 @@ def choices(state, context, blocked):
                     omitted[op] = "INCOMPLETE_EVIDENCE"
                     continue
                 if code in ("13B", "13C"):
+                    prerequisites = facts
                     focus = exclusive_focus(code, f, target, t, paragraph_counts)
                     if not focus:
                         omitted[op] = "EXCLUSIVE_FACT_UNBOUND_OR_ALREADY_PRESENT"
@@ -379,10 +439,10 @@ def choices(state, context, blocked):
                 data["entity_anchor"] = re.split("[：:，,]", target, maxsplit=1)[-1][:2]
             hits = []
             prerequisite = None
-            if code in ("13B", "13C"):
-                binding = execute("OP_13A", data)
+            if prerequisites:
+                binding = execute("OP_13A", data | {"facts": prerequisites})
                 if binding["status"] != "BOUND" or binding["details"]["fact_ids"] != [
-                    f["fact_id"]
+                    f["fact_id"] for f in prerequisites
                 ]:
                     omitted[op] = binding["reason"] or "EXCLUSIVE_FACT_UNBOUND"
                     continue
@@ -394,6 +454,9 @@ def choices(state, context, blocked):
                     "fact_ids": binding["details"]["fact_ids"],
                 }
             for q in queries:
+                if code == "04A" and not all(f["subject"] in q for f in facts):
+                    omitted[op] = "PARAMETER_QUERY_SUBJECTS_MISSING"
+                    continue
                 if code in ("13B", "13C") and focus not in q:
                     omitted[op] = "EXCLUSIVE_FACT_QUERY_MISMATCH"
                     continue
@@ -528,13 +591,16 @@ def audit_candidate(state, original, ctx, allowed, pick):
         frozen=state["frozen"],
         source_sha256=fingerprint(before),
         patches=patches,
+        allow_parameter_table=pick["operation"] == "OP_04A" and before == original,
     )
-    full = verify(original, after, authorized=allowed)
-    verdict = max(
-        (audit["status"], full["status"]),
-        key=("PASS", "REVIEW_REQUIRED", "BLOCKED").index,
-    )
-    issues = audit["findings"] + full["findings"]
+    verdict = audit["status"]
+    issues = list(audit["findings"])
+    if not audit.get("table_projection"):
+        full = verify(original, after, authorized=allowed)
+        verdict = max(
+            (verdict, full["status"]), key=("PASS", "REVIEW_REQUIRED", "BLOCKED").index
+        )
+        issues.extend(full["findings"])
     if verdict == "PASS" and unbound_query_insertions(
         original, after, ctx["queries"], allowed
     ):
@@ -550,7 +616,14 @@ def audit_candidate(state, original, ctx, allowed, pick):
             }
         )
     postcheck = None
-    if pick["operation"] == "OP_13B":
+    if projection := audit.get("table_projection"):
+        postcheck = {
+            "operation": "WP13_PARAMETER_TABLE",
+            "status": verdict,
+            "candidate_sha256": audit["candidate_sha256"],
+            **projection,
+        }
+    elif pick["operation"] == "OP_13B":
         version = r["details"]["version"]
         operation = "OP_13D"
         result = execute(

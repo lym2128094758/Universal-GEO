@@ -20,13 +20,20 @@ class TableProjection:
 def independently_project(original, candidate, authorized_quotes):
     """Require a single appended table, exact source order and like-for-like rows."""
     extra = len(candidate) - len(original)
-    if extra <= len(_HEADER):
+    if (
+        extra <= len(_HEADER)
+        or original.startswith("---\n")
+        or re.search(r"(?m)^[ \t]*(?:`{3}|~{3}|<)", original)
+    ):
         return None
     allowed = set(authorized_quotes)
     for occurrence in re.finditer(re.escape(_HEADER), candidate):
         start = occurrence.start()
         end = start + extra
-        if candidate[:start] + candidate[end:] != original:
+        if (
+            candidate[:start] + candidate[end:] != original
+            or candidate[occurrence.start() : end] in original
+        ):
             continue
         if end < len(candidate) and not candidate.startswith("\n\n", end):
             continue
