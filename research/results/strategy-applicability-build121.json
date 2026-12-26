@@ -1,0 +1,290 @@
+{
+  "work_package": "BUILD-121",
+  "scope": "REAL_SOURCE_INITIAL_APPLICABILITY",
+  "families": 12,
+  "screen_records": 216,
+  "sources": "CMRC 2018 Wikipedia excerpt",
+  "provided_knowledge_grants": 0,
+  "strategies": {
+    "STR_CORE_0001": {
+      "assigned_documents": 12,
+      "frozen_negative_count": 6,
+      "applicable": 0,
+      "frozen_negative_actions": 0,
+      "verified_candidate_count": 0,
+      "distinct_verified_candidate_count": 0,
+      "rejected_candidate_count": 0,
+      "exclusion_reasons": {},
+      "registered_operations": [
+        "OP_01A",
+        "OP_01B",
+        "OP_01C"
+      ]
+    },
+    "STR_CORE_0002": {
+      "assigned_documents": 12,
+      "frozen_negative_count": 6,
+      "applicable": 0,
+      "frozen_negative_actions": 0,
+      "verified_candidate_count": 0,
+      "distinct_verified_candidate_count": 0,
+      "rejected_candidate_count": 0,
+      "exclusion_reasons": {},
+      "registered_operations": [
+        "OP_02A",
+        "OP_02B",
+        "OP_02C",
+        "OP_02D"
+      ]
+    },
+    "STR_CORE_0003": {
+      "assigned_documents": 12,
+      "frozen_negative_count": 6,
+      "applicable": 0,
+      "frozen_negative_actions": 0,
+      "verified_candidate_count": 0,
+      "distinct_verified_candidate_count": 0,
+      "rejected_candidate_count": 0,
+      "exclusion_reasons": {},
+      "registered_operations": [
+        "OP_03A",
+        "OP_03B",
+        "OP_03C"
+      ]
+    },
+    "STR_CORE_0004": {
+      "assigned_documents": 12,
+      "frozen_negative_count": 6,
+      "applicable": 0,
+      "frozen_negative_actions": 0,
+      "verified_candidate_count": 0,
+      "distinct_verified_candidate_count": 0,
+      "rejected_candidate_count": 0,
+      "exclusion_reasons": {
+        "MISSING_SAME_VERSION_PARAMETER_SOURCE": 12
+      },
+      "registered_operations": [
+        "OP_04A",
+        "OP_04B",
+        "OP_04C",
+        "OP_04D"
+      ]
+    },
+    "STR_CORE_0005": {
+      "assigned_documents": 12,
+      "frozen_negative_count": 6,
+      "applicable": 0,
+      "frozen_negative_actions": 0,
+      "verified_candidate_count": 0,
+      "distinct_verified_candidate_count": 0,
+      "rejected_candidate_count": 0,
+      "exclusion_reasons": {},
+      "registered_operations": [
+        "OP_05A",
+        "OP_05B",
+        "OP_05C"
+      ]
+    },
+    "STR_CORE_0006": {
+      "assigned_documents": 12,
+      "frozen_negative_count": 6,
+      "applicable": 0,
+      "frozen_negative_actions": 0,
+      "verified_candidate_count": 0,
+      "distinct_verified_candidate_count": 0,
+      "rejected_candidate_count": 0,
+      "exclusion_reasons": {},
+      "registered_operations": [
+        "OP_06A",
+        "OP_06B",
+        "OP_06C"
+      ]
+    },
+    "STR_CORE_0007": {
+      "assigned_documents": 12,
+      "frozen_negative_count": 6,
+      "applicable": 0,
+      "frozen_negative_actions": 0,
+      "verified_candidate_count": 0,
+      "distinct_verified_candidate_count": 0,
+      "rejected_candidate_count": 0,
+      "exclusion_reasons": {},
+      "registered_operations": [
+        "OP_07A",
+        "OP_07B",
+        "OP_07C"
+      ]
+    },
+    "STR_CORE_0008": {
+      "assigned_documents": 12,
+      "frozen_negative_count": 6,
+      "applicable": 0,
+      "frozen_negative_actions": 0,
+      "verified_candidate_count": 0,
+      "distinct_verified_candidate_count": 0,
+      "rejected_candidate_count": 0,
+      "exclusion_reasons": {},
+      "registered_operations": [
+        "OP_08A",
+        "OP_08B",
+        "OP_08C"
+      ]
+    },
+    "STR_CORE_0009": {
+      "assigned_documents": 12,
+      "frozen_negative_count": 6,
+      "applicable": 0,
+      "frozen_negative_actions": 0,
+      "verified_candidate_count": 0,
+      "distinct_verified_candidate_count": 0,
+      "rejected_candidate_count": 0,
+      "exclusion_reasons": {},
+      "registered_operations": [
+        "OP_09A",
+        "OP_09B",
+        "OP_09C",
+        "OP_09D",
+        "OP_09E"
+      ]
+    },
+    "STR_CORE_0010": {
+      "assigned_documents": 12,
+      "frozen_negative_count": 6,
+      "applicable": 0,
+      "frozen_negative_actions": 0,
+      "verified_candidate_count": 0,
+      "distinct_verified_candidate_count": 0,
+      "rejected_candidate_count": 0,
+      "exclusion_reasons": {},
+      "registered_operations": [
+        "OP_10A",
+        "OP_10B",
+        "OP_10C"
+      ]
+    },
+    "STR_CORE_0011": {
+      "assigned_documents": 12,
+      "frozen_negative_count": 6,
+      "applicable": 0,
+      "frozen_negative_actions": 0,
+      "verified_candidate_count": 0,
+      "distinct_verified_candidate_count": 0,
+      "rejected_candidate_count": 0,
+      "exclusion_reasons": {},
+      "registered_operations": [
+        "OP_11A",
+        "OP_11B",
+        "OP_11C"
+      ]
+    },
+    "STR_CORE_0012": {
+      "assigned_documents": 12,
+      "frozen_negative_count": 6,
+      "applicable": 0,
+      "frozen_negative_actions": 0,
+      "verified_candidate_count": 0,
+      "distinct_verified_candidate_count": 0,
+      "rejected_candidate_count": 0,
+      "exclusion_reasons": {},
+      "registered_operations": [
+        "OP_12A",
+        "OP_12B",
+        "OP_12C"
+      ]
+    },
+    "STR_CORE_0013": {
+      "assigned_documents": 12,
+      "frozen_negative_count": 6,
+      "applicable": 0,
+      "frozen_negative_actions": 0,
+      "verified_candidate_count": 0,
+      "distinct_verified_candidate_count": 0,
+      "rejected_candidate_count": 0,
+      "exclusion_reasons": {},
+      "registered_operations": [
+        "OP_13A",
+        "OP_13B",
+        "OP_13C",
+        "OP_13D"
+      ]
+    },
+    "STR_CORE_0014": {
+      "assigned_documents": 12,
+      "frozen_negative_count": 6,
+      "applicable": 0,
+      "frozen_negative_actions": 0,
+      "verified_candidate_count": 0,
+      "distinct_verified_candidate_count": 0,
+      "rejected_candidate_count": 0,
+      "exclusion_reasons": {},
+      "registered_operations": [
+        "OP_14A",
+        "OP_14B",
+        "OP_14C"
+      ]
+    },
+    "STR_CORE_0015": {
+      "assigned_documents": 12,
+      "frozen_negative_count": 6,
+      "applicable": 0,
+      "frozen_negative_actions": 0,
+      "verified_candidate_count": 0,
+      "distinct_verified_candidate_count": 0,
+      "rejected_candidate_count": 0,
+      "exclusion_reasons": {},
+      "registered_operations": [
+        "OP_15A",
+        "OP_15B",
+        "OP_15C",
+        "OP_15D",
+        "OP_15E"
+      ]
+    },
+    "STR_CORE_0016": {
+      "assigned_documents": 12,
+      "frozen_negative_count": 6,
+      "applicable": 0,
+      "frozen_negative_actions": 0,
+      "verified_candidate_count": 0,
+      "distinct_verified_candidate_count": 0,
+      "rejected_candidate_count": 0,
+      "exclusion_reasons": {},
+      "registered_operations": [
+        "OP_16A",
+        "OP_16B",
+        "OP_16C",
+        "OP_16D"
+      ]
+    },
+    "STR_CORE_0017": {
+      "assigned_documents": 12,
+      "frozen_negative_count": 6,
+      "applicable": 0,
+      "frozen_negative_actions": 0,
+      "verified_candidate_count": 0,
+      "distinct_verified_candidate_count": 0,
+      "rejected_candidate_count": 0,
+      "exclusion_reasons": {},
+      "registered_operations": [
+        "OP_17A",
+        "OP_17B",
+        "OP_17C"
+      ]
+    },
+    "STR_CORE_0018": {
+      "assigned_documents": 12,
+      "frozen_negative_count": 6,
+      "applicable": 0,
+      "frozen_negative_actions": 0,
+      "verified_candidate_count": 0,
+      "distinct_verified_candidate_count": 0,
+      "rejected_candidate_count": 0,
+      "exclusion_reasons": {},
+      "registered_operations": [
+        "OP_18A",
+        "OP_18B",
+        "OP_18C"
+      ]
+    }
+  }
+}
