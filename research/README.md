@@ -72,3 +72,5 @@
 - BUILD-114 用 `python -m scripts.audit_headroom114 本机数据目录 本机汇总.json` 复算全部 45 个检索窗口。[覆盖饱和与可辨识区间](results/headroom-build114.json)
 
 - BUILD-116 从冻结 BUILD-105 回放逐题排名和上下文。 [结果](results/zero-gain-build116.json)
+
+- BUILD-117 正式导入可复现的公开持有数据。 [数据及许可](../REAL_DATASET_STATUS.md)
