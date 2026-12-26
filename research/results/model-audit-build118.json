@@ -1,0 +1,148 @@
+{
+  "historical_qwen": {
+    "G05": {
+      "states": {
+        "GENERATED": 12
+      },
+      "verdicts": {
+        "BLOCKED": 12
+      }
+    },
+    "G06": {
+      "states": {
+        "GENERATED": 12
+      },
+      "verdicts": {
+        "BLOCKED": 12
+      }
+    },
+    "G07": {
+      "states": {
+        "GENERATED": 10,
+        "VERIFIED_NO_SELECTION_GAIN": 2
+      },
+      "verdicts": {
+        "BLOCKED": 4,
+        "REVIEW_REQUIRED": 6,
+        "PASS": 2
+      }
+    }
+  },
+  "qwen_context_tokens_configured": 1024,
+  "qwen_generation_token_cap_requested": 896,
+  "model_rule_categories": {
+    "SCOPED_CLAIM_CHANGE": 30,
+    "UNALIGNED_CLAIM": 29,
+    "OWNER_OR_RELATION_RULE": 27,
+    "PROTECTED_MARKUP_RULE": 12,
+    "NUMERIC_OR_UNIT_RULE": 1
+  },
+  "deepseek_historical_attempt_rows": 460,
+  "deepseek_row_status": [
+    {
+      "status": "released",
+      "outcome": "ERR_PROVIDER_HTTP_429",
+      "verification": "FAILED",
+      "n": 235
+    },
+    {
+      "status": "released",
+      "outcome": "ERR_PROVIDER_HTTP_429",
+      "verification": "UNKNOWN",
+      "n": 1
+    },
+    {
+      "status": "settled",
+      "outcome": "completed",
+      "verification": "BLOCKED",
+      "n": 76
+    },
+    {
+      "status": "settled",
+      "outcome": "completed",
+      "verification": "FAILED",
+      "n": 80
+    },
+    {
+      "status": "settled",
+      "outcome": "completed",
+      "verification": "PASS",
+      "n": 2
+    },
+    {
+      "status": "settled",
+      "outcome": "completed",
+      "verification": "REVIEW_REQUIRED",
+      "n": 63
+    },
+    {
+      "status": "settled",
+      "outcome": "completed",
+      "verification": "UNKNOWN",
+      "n": 3
+    }
+  ],
+  "deepseek_attempts_with_explicit_actual_ink": 0,
+  "verified_human_false_blocks": null,
+  "actual_fit_and_selection": "Historical responses only. No provider call.",
+  "real_article_contrast": {
+    "work_package": "BUILD-118",
+    "model": "Qwen3 8B Q4_K_M",
+    "device": "CUDA",
+    "family_count": 12,
+    "arms": {
+      "NO_OP": {
+        "assigned": 12,
+        "request_outcome": {
+          "LOCAL_RULE": 12
+        },
+        "verdict": {
+          "PASS": 12
+        },
+        "changed_and_passed": 0,
+        "verification_ms": 32.467,
+        "generation_ms": 0,
+        "completion_tokens": 0
+      },
+      "DETERMINISTIC_SPLIT": {
+        "assigned": 12,
+        "request_outcome": {
+          "LOCAL_RULE": 12
+        },
+        "verdict": {
+          "PASS": 12
+        },
+        "changed_and_passed": 12,
+        "verification_ms": 35.092,
+        "generation_ms": 0,
+        "completion_tokens": 0
+      },
+      "QWEN_FULL": {
+        "assigned": 12,
+        "request_outcome": {
+          "VERIFIED": 12
+        },
+        "verdict": {
+          "BLOCKED": 12
+        },
+        "changed_and_passed": 0,
+        "verification_ms": 116.745,
+        "generation_ms": 117630.807,
+        "completion_tokens": 3881
+      },
+      "QWEN_BOUNDARY": {
+        "assigned": 12,
+        "request_outcome": {
+          "VERIFIED": 12
+        },
+        "verdict": {
+          "PASS": 12
+        },
+        "changed_and_passed": 12,
+        "verification_ms": 65.217,
+        "generation_ms": 11785.16,
+        "completion_tokens": 84
+      }
+    }
+  }
+}

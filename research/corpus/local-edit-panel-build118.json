@@ -1,0 +1,99 @@
+{
+  "scope": "CMRC_DEV_SOURCE_FAMILY_HOLDOUT",
+  "work_package": "BUILD-118",
+  "arms": [
+    "NO_OP",
+    "DETERMINISTIC_SPLIT",
+    "QWEN_FULL",
+    "QWEN_BOUNDARY"
+  ],
+  "context_tokens": 4096,
+  "selection_seed": 118117,
+  "sample_count": 12,
+  "samples": [
+    {
+      "query_id": "cmrc:dev:DEV_10_QUERY_1",
+      "document_id": "cmrc:dev:DEV_10",
+      "family": "cmrc:dev:DEV_10",
+      "source_sha256": "995d211830ac1026bec792467c0a04e3e6612ccf58cd877e392da6c5bd8e92e2",
+      "option_count": 3
+    },
+    {
+      "query_id": "cmrc:dev:DEV_560_QUERY_2",
+      "document_id": "cmrc:dev:DEV_560",
+      "family": "cmrc:dev:DEV_560",
+      "source_sha256": "c6b5715b1aca6c0c3dec30e15d00e285acc4ad6c0a0a19cdce9c97b8584b9142",
+      "option_count": 3
+    },
+    {
+      "query_id": "cmrc:dev:DEV_1042_QUERY_3",
+      "document_id": "cmrc:dev:DEV_1042",
+      "family": "cmrc:dev:DEV_1042",
+      "source_sha256": "4da3a5c1c2c09eb32088610fa2a0825d558205933224678b9a51a034268de483",
+      "option_count": 1
+    },
+    {
+      "query_id": "cmrc:dev:DEV_481_QUERY_0",
+      "document_id": "cmrc:dev:DEV_481",
+      "family": "cmrc:dev:DEV_481",
+      "source_sha256": "192486de61b89b19ef5617033237d88dff669d0e9881549a17b1f9a05b9d033c",
+      "option_count": 2
+    },
+    {
+      "query_id": "cmrc:dev:DEV_1853_QUERY_2",
+      "document_id": "cmrc:dev:DEV_1853",
+      "family": "cmrc:dev:DEV_1853",
+      "source_sha256": "ad41d4f5ea5ded7f05166eb4eb57181af2cc8ab30ec6adf8edce113a7087c6d5",
+      "option_count": 3
+    },
+    {
+      "query_id": "cmrc:dev:DEV_569_QUERY_2",
+      "document_id": "cmrc:dev:DEV_569",
+      "family": "cmrc:dev:DEV_569",
+      "source_sha256": "1d0b02c4fd581af0bea0c3860179cda7d1e86968f8134b038224282d92c44286",
+      "option_count": 3
+    },
+    {
+      "query_id": "cmrc:dev:DEV_375_QUERY_1",
+      "document_id": "cmrc:dev:DEV_375",
+      "family": "cmrc:dev:DEV_375",
+      "source_sha256": "68d34e2a7c2f02e781e523f21b2a4ea01df83fd7c8dd2442eb7c0aaf091a649e",
+      "option_count": 3
+    },
+    {
+      "query_id": "cmrc:dev:DEV_405_QUERY_2",
+      "document_id": "cmrc:dev:DEV_405",
+      "family": "cmrc:dev:DEV_405",
+      "source_sha256": "93237d3031b0441b3f296d634a0388de3e35481b58b8b23f175705b16d73e500",
+      "option_count": 3
+    },
+    {
+      "query_id": "cmrc:dev:DEV_526_QUERY_1",
+      "document_id": "cmrc:dev:DEV_526",
+      "family": "cmrc:dev:DEV_526",
+      "source_sha256": "bbcceb5f6da6eb9d40daac44839be75e353b89ad98e723e2eb6ba434903555a6",
+      "option_count": 3
+    },
+    {
+      "query_id": "cmrc:dev:DEV_47_QUERY_3",
+      "document_id": "cmrc:dev:DEV_47",
+      "family": "cmrc:dev:DEV_47",
+      "source_sha256": "1068aa6312742dcad657bb68cdc975d062feae538d26c990bc8bbe3f99ca94c5",
+      "option_count": 2
+    },
+    {
+      "query_id": "cmrc:dev:DEV_1167_QUERY_3",
+      "document_id": "cmrc:dev:DEV_1167",
+      "family": "cmrc:dev:DEV_1167",
+      "source_sha256": "b3130adbe0af2005a18b328d10092057bb8eeebcdfdefad74a0d27d0fb588c94",
+      "option_count": 1
+    },
+    {
+      "query_id": "cmrc:dev:DEV_610_QUERY_4",
+      "document_id": "cmrc:dev:DEV_610",
+      "family": "cmrc:dev:DEV_610",
+      "source_sha256": "3e72a199082a81a71f196d19f9fd658bc9a1e36c8cc42b9a0a1c0a650710ed33",
+      "option_count": 2
+    }
+  ]
+}

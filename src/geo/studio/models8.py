@@ -549,7 +549,9 @@ def _parse(task, answer, query, text):
 
 
 @contextmanager
-def _local_chat_session(deadline, cancel):
+def _local_chat_session(deadline, cancel, *, context_size=1024):
+    if context_size not in (1024, 4096):
+        raise ValueError("Unsupported local context size")
     _verify(GGUF, QWEN_PIN, deadline, cancel)
     device = _device(deadline=deadline, cancel=cancel)
     before = _gpus(deadline=deadline, cancel=cancel)
@@ -580,7 +582,7 @@ def _local_chat_session(deadline, cancel):
             "--port",
             str(port),
             "--ctx-size",
-            "1024",
+            str(context_size),
             "--parallel",
             "1",
             "--threads",
