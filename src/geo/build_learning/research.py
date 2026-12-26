@@ -6,13 +6,14 @@ from copy import deepcopy
 from itertools import combinations, pairwise
 
 import numpy as np
+from sqlalchemy import text
 
 from geo.domain.state_machines import StrategyLifecycle
 from geo.strategies.dsl_validator import schema_validate, validate_definition
 from geo.strategies.loader import load_seed
 
 from .methods import gbdt, linear, logistic, predict_gbdt, ranker, sigmoid
-from .warehouse import _check, checksum, training_rows
+from .warehouse import Repository, _check, checksum, training_rows
 
 
 def _tokens(text):
@@ -309,7 +310,7 @@ class ResearchRegistry:
         )
 
     def select(self, identifier, signatures, resolve, *, rollback=False):
-        self._run(identifier)
+        model = self._run(identifier)
         space, store = self.repo.space, self.repo.store
         rows = store.read(space, "research_request", identifier)
         _check(rows, "Missing application")
@@ -340,15 +341,32 @@ class ResearchRegistry:
             ),
             "Incorrect approval",
         )
-        return store.save(
-            space,
-            "research_selection",
-            "active",
-            {
-                "run_id": identifier,
-                "rollback": rollback,
-                "signatures": signatures,
-                "production": False,
-            },
-            base=rev,
-        )
+        # The trusted resolver may be slow. Fence revocation and competing
+        # selections only after it returns, then recheck all bound records.
+        with store.engine.begin() as connection:
+            connection.execute(
+                text("LOCK TABLE geo_studio.records IN SHARE ROW EXCLUSIVE MODE")
+            )
+            writer = store.bind(connection)
+            current = ResearchRegistry(Repository(writer, space))
+            _check(current._run(identifier) == model, "Run changed during approval")
+            requests = writer.read(space, "research_request", identifier)
+            _check(
+                requests and requests[0]["body"] == request,
+                "Request changed during approval",
+            )
+            selections = writer.read(space, "research_selection", "active")
+            latest = selections[0]["revision"] if selections else 0
+            _check(latest == rev, "Selection changed during approval")
+            return writer.save(
+                space,
+                "research_selection",
+                "active",
+                {
+                    "run_id": identifier,
+                    "rollback": rollback,
+                    "signatures": signatures,
+                    "production": False,
+                },
+                base=rev,
+            )

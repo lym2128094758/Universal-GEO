@@ -1,0 +1,28 @@
+{
+  "work_package": "BUILD-112",
+  "scope": "ISOLATED_POSTGRESQL_RESEARCH_APPROVAL",
+  "run_scenarios": [
+    "revocation_during_resolution",
+    "concurrent_selection"
+  ],
+  "old_selection_preserved": true,
+  "stale_approval_write_blocked": true,
+  "baseline_replay": {
+    "selection_revisions": [
+      1,
+      2,
+      3
+    ],
+    "sequence": [
+      "LINEAR",
+      "GBDT",
+      "LINEAR"
+    ],
+    "rollback": true,
+    "stale_runs_blocked": 2,
+    "production": false
+  },
+  "source": "SYNTHETIC_TEST_RESOLVER",
+  "targeted_tests": 19,
+  "production_changes": false
+}
