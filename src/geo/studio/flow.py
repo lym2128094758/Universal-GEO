@@ -797,6 +797,47 @@ def install(app, store, *, root=None):
             if r["body"]["name"] == name
         ]
 
+    @app.get("/api/flow/run-history")
+    def run_history(space: str, name: str, after: str = "", limit: int = 12):
+        if not 1 <= limit <= 50:
+            raise ValueError("历史页大小须介于 1 与 50")
+        params = {"s": space, "article": name, "size": limit + 1}
+        restriction = ""
+        if after:
+            anchor = store.rows(
+                """SELECT created FROM geo_studio.records
+                WHERE space=:s AND kind='flow_run' AND name=:key AND body->>'name'=:article""",
+                s=space,
+                key=after,
+                article=name,
+            )
+            if not anchor:
+                raise PermissionError()
+            params.update({"key": after, "created": anchor[0]["created"]})
+            restriction = " AND (created, name) < (:created, :key)"
+        rows = store.rows(
+            """SELECT name AS execution_id, created,
+                      body->>'revision' AS revision, body->>'algorithm' AS algorithm,
+                      CASE WHEN jsonb_typeof(body->'rounds')='array'
+                      THEN jsonb_array_length(body->'rounds') ELSE 0 END AS rounds
+               FROM geo_studio.records
+               WHERE space=:s AND kind='flow_run' AND body->>'name'=:article"""
+            + restriction
+            + " ORDER BY created DESC, name DESC LIMIT :size",
+            **params,
+        )
+        return {
+            "items": rows[:limit],
+            "next": rows[limit - 1]["execution_id"] if len(rows) > limit else None,
+        }
+
+    @app.get("/api/flow/run")
+    def read_run(space: str, name: str, execution_id: str):
+        rows = store.read(space, "flow_run", execution_id)
+        if not rows or rows[0]["body"]["name"] != name:
+            raise PermissionError()
+        return with_steps(rows[0]["body"])
+
     @app.post("/api/flow/export")
     def download(p: dict):
         doc = document(store, p["space"], p["name"], p["revision"])

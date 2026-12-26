@@ -16,7 +16,10 @@ function stepPanel(c,step,index){
 export async function flowPage(c) {
  const {main,act,api,h,btn,primary,details,hint,tag,table,field,area,bar,kv,select,inspect,value,qs,boot,title,doc,space,rev,dirty,go,$}=c;
  if(!rev||dirty){main.innerHTML=title("组合优化")+hint("请先保存文章，冻结范围与授权证据将在每轮重新检查。")+primary("go","返回编辑器",1);return}
- const [model,history]=await Promise.all([api("research2"+qs()),api("flow/runs"+qs()+"&name="+encodeURIComponent(doc.name))]);
+ const articleArgs=qs()+"&name="+encodeURIComponent(doc.name);
+ const historyURL="flow/run-history"+articleArgs;
+ const [model,firstPage]=await Promise.all([api("research2"+qs()),api(historyURL)]);
+ let history=firstPage.items,nextHistory=firstPage.next,loadingHistory=false;
  const scopes=model.scopes;
  const modes=["自动推荐","半自动选择","人工指定","单策略实验","多策略组合","多轮动态优化"];
  const config=()=>({space,name:doc.name,revision:rev,queries:value("focusQs").split("\n").map(q=>q.trim()).filter(Boolean),algorithm:value("flowAlgo"),mode:value("flowMode"),budget:Number(value("steps")),scope:value("flowScope"),strategies:value("flowMode")===modes[0]?[]:[...document.querySelectorAll("#flowCards input:checked")].map(i=>i.value)});
@@ -26,7 +29,7 @@ export async function flowPage(c) {
  bar('<select id="flowScope"><option value="">项目通用范围</option>'+scopes.map(s=>'<option value="'+h(s.name)+'">'+h(s.body.fields.platform+" · "+s.body.fields.product+" · "+s.body.profile.name)+'</option>').join("")+'</select>',primary("flowPlan","生成待审计划"))+
  '<details id="flowCards"><summary>限制候选策略 · 自动推荐使用全部适用项</summary><div class="choices">'+boot.catalog.strategies.map(s=>'<label><input type="checkbox" value="'+h(s.strategy_id)+'">'+h(s.strategy_id.slice(-4)+" "+s.name)+'</label>').join("")+'</div></details></section><div id="flowResult"></div>';
  const out=$("#flowResult");
- const identity=()=>inspect("当前版本",kv({文章:doc.name,版本:rev,冻结片段:doc.frozen.length,知识记录:c.project.facts.length,模型:"未配置",发布:"关闭"})+hint("计划分用于局部搜索。业务收益及实际账单保持缺测。")+bar(btn("go","人工审核",19),btn("go","实验向导",20))+"<h2>历史运行</h2>"+history.map((r,i)=>btn("oldRun","v"+r.revision+" · "+r.algorithm+" · "+r.rounds.length+" 轮",i)).join(""));
+ const identity=()=>inspect("当前版本",kv({文章:doc.name,版本:rev,冻结片段:doc.frozen.length,知识记录:c.project.facts.length,模型:"未配置",发布:"关闭"})+hint("计划分用于局部搜索。业务收益及实际账单保持缺测。")+bar(btn("go","人工审核",19),btn("go","实验向导",20))+"<h2>历史运行</h2>"+history.map((r,i)=>btn("oldRun","v"+r.revision+" · "+r.algorithm+" · "+r.rounds+" 轮",i)).join("")+(nextHistory?btn("moreHistory","加载更多"):""));
  identity();
  let proposal,run,active,skip=[],generation=0,plannedInput,executing;
  function invalidate(){
@@ -64,7 +67,35 @@ export async function flowPage(c) {
    run=res;render(run.best ?? 0)
   }finally{if(executing===ref)executing=null}
  }
- act.oldRun=i=>{invalidate();run=history[i];render(run.best ?? 0)};
+ act.oldRun=async i=>{
+  const entry=history[i];
+  if(!entry)return;
+  invalidate();
+  const ticket=generation;
+  let archived;
+  try{
+   archived=await api("flow/run"+articleArgs+"&execution_id="+encodeURIComponent(entry.execution_id));
+  }catch(err){
+   if(ticket===generation)throw err;
+   return;
+  }
+  if(ticket!==generation)return;
+  run=archived;
+  render(run.best ?? 0);
+ };
+ act.moreHistory=async()=>{
+  if(!nextHistory||loadingHistory)return;
+  const ticket=generation;
+  loadingHistory=true;
+  try{
+   const more=await api(historyURL+"&after="+encodeURIComponent(nextHistory));
+   history=history.concat(more.items);
+   nextHistory=more.next;
+   if(ticket===generation)identity();
+  }finally{
+   loadingHistory=false;
+  }
+ };
  act.inspectRound=k=>render(+k);
  act.runExport=()=>c.download("article-"+run.execution_id+".json",run);
  act.skipChange=async()=>{if(executing===proposal)return;skip.push(run.rounds[active-1].id);await execute("")};

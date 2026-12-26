@@ -41,6 +41,7 @@ async function suite(){
  function record(name,pass,detail={}){
    evidence.cases.push({name,pass,...detail});console.log(name,pass);
  }
+ let historyReads=0,historyLists=0,paginateHistory=false;
  const draftPosts=[];
  const flowWrites=[];
  const simulatedRun=id=>({execution_id:id,revision:baseDoc.revision,algorithm:"AUTO",original:"原稿",best:0,rejected:[],rounds:[],counts:{text_edits:0,simulated_nodes:1,replans:0,evaluated:0,model_calls:0}});
@@ -91,7 +92,16 @@ async function suite(){
      if(gate){gate.hit.release();await gate.send.done}
      try{await r.fulfill(args)}finally{gate?.sent.release()}
    }
-   if(!realFixture && url==="/api/flow/runs"&&verb==="GET")return reply({json:[testRun("历史存档")]});
+   if(!realFixture && url==="/api/flow/run-history"&&verb==="GET"){
+     historyLists++;
+     const after=u.searchParams.get("after");
+     const row=testRun(after?"后续存档":"历史存档");
+     return reply({json:{items:[{execution_id:row.execution_id,revision:row.revision,algorithm:row.algorithm,rounds:row.rounds.length}],next:paginateHistory&&!after?row.execution_id:null}});
+   }
+   if(!realFixture && url==="/api/flow/run"&&verb==="GET"){
+     historyReads++;
+     return reply({json:testRun(u.searchParams.get("execution_id"))});
+   }
    if(!realFixture && url==="/api/flow/plan"&&verb==="POST"){
      const id=post.queries[0]+"-"+post.budget;
      return reply({json:{execution_id:id,report:{operations:["one"],algorithm:"AUTO",nodes:1,cost:1},actions:[{id:"one",title:id,target:"示例",gain:1}],evidence:[],paused:[],excluded:[],model:"本机"}})
@@ -343,6 +353,21 @@ async function suite(){
  }
  recommendation=null;
  await load();
+ paginateHistory=true;
+ const readsBeforeHistory=historyReads,listsBefore=historyLists;
+ await go(15);await p.waitForSelector("#focusQs");
+ const lazy=historyReads===readsBeforeHistory;
+ await click("moreHistory");await p.waitForFunction(()=>document.querySelectorAll("[data-act=oldRun]").length===2);
+ const later=historyLists===listsBefore+2&&historyReads===readsBeforeHistory&&await p.locator("[data-act=moreHistory]").count()===0;
+ await p.locator("[data-act=oldRun]").last().click();await p.waitForSelector("[data-act=runExport]");
+ record("history_paged_and_lazy",lazy&&later&&historyReads===readsBeforeHistory+1,{listCalls:historyLists-listsBefore,detailCalls:historyReads-readsBeforeHistory});
+ await load();await go(15);await p.waitForSelector("#focusQs");
+ gate=pause((u,s,v)=>u==="/api/flow/run"&&v==="GET");
+ await click("oldRun");await gate.hit.done;
+ await click("flowPlan");await p.waitForSelector("[data-act=flowRun]");
+ await resume(gate);
+ record("stale_history_cannot_replace_plan",await p.locator("[data-act=flowRun]").count()===1&&await p.locator("[data-act=runExport]").count()===0);
+ paginateHistory=false;await load();
  const countBeforeLarge=imports;
  const original=await editor.inputValue();
  await choose(Buffer.alloc(12000001,65),"文件超限.md");

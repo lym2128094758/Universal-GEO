@@ -81,3 +81,4 @@
 052-01,合并验收模型运行时与有界文件导入,TESTED,AUTONOMOUS_ROADMAP.md,见 BUILD-052 阶段验收
 053-01,分块复核已缓存的原件,TESTED,src/geo/studio/objects27.py,见 BUILD-053 阶段验收
 055-01,合并多查询局部评估的重复解析,TESTED,src/geo/experiments/r1_gain.py,见 BUILD-055 阶段验收
+056-01,组合优化历史按页浏览和按需读取,TESTED,src/geo/studio/flow.py,见 BUILD-056 阶段验收
