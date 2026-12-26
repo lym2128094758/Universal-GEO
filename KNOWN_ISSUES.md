@@ -1,5 +1,7 @@
 # 当前已知问题
 
+- **影子导出**　已验证同主机中断、并发与索引检查。跨主机文件系统和持久化备份复验待开展。[影子快照复验](research/results/shadow-export-build109.json)
+
 - **影子漂移**　缺测恢复边界已修复，漂移效能来自合成注入，待验证真实业务序列及迟到观测。[漂移窗口复验](research/results/drift-window-build108.json)
 
 - **查询回声**　有可信查询时，工作台和独立核验已接入同一判定。无查询上下文时继续进行原有事实核验。明确地点问句已加入主体和事项核对。改写、多意图、同义问句及其他问型的语义范围仍待标注。[地点问答复验](research/results/qa-location-build106.json)[查询回声复验](research/results/query-grounding-build101.json)

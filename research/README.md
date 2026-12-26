@@ -58,3 +58,5 @@
 - BUILD-107 固定批次、双审缺测与一致性可复验。[独立评审输入](panel-build105-protocol.md)
 
 - BUILD-108 独立复算影子假阳性、检测延迟和连续恢复。[漂移窗口复验](results/drift-window-build108.json)
+
+- BUILD-109 双格式影子快照、损坏检查和中断恢复。[影子快照复验](results/shadow-export-build109.json)

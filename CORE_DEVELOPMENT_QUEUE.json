@@ -812,11 +812,28 @@
       "id": "BUILD-109",
       "priority": "P1",
       "title": "影子数据快照导出与中断恢复",
-      "status": "READY",
+      "status": "TESTED",
       "scope": "GEO-CORE-ADVANCE-001",
       "acceptance": "验证同一哈希的双格式导出、中断重试、并发和损坏拒绝",
       "dependencies": [
         "BUILD-108"
+      ],
+      "evidence": [
+        "research/results/shadow-export-build109.json",
+        "tests/unit/test_warehouse_export109.py"
+      ],
+      "blockers": [],
+      "commit_ref": "git log --grep=BUILD-109"
+    },
+    {
+      "id": "BUILD-110",
+      "priority": "P2",
+      "title": "精确源码全量与持续工作台负载",
+      "status": "READY",
+      "scope": "GEO-CORE-ADVANCE-001",
+      "acceptance": "隔离实库较长负载、断连恢复、连接归还及最新源码全量",
+      "dependencies": [
+        "BUILD-109"
       ],
       "evidence": [],
       "blockers": []
