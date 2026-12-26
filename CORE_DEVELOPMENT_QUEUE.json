@@ -113,20 +113,23 @@
       "id": "BUILD-071",
       "priority": "P1",
       "title": "独立核验与已有本机模型",
-      "status": "IN_PROGRESS",
+      "status": "TESTED",
       "scope": "命题双向、数字/极性/主体、联合证据与分歧处理",
       "acceptance": "本机已装权重实测，规则、语义和人工各出结论，下载或外发按权限转待授权",
       "dependencies": [
         "BUILD-069"
       ],
-      "evidence": [],
-      "blockers": []
+      "evidence": [
+        "D:/gpt/outputs/GEO-SYSTEM-BUILD-071"
+      ],
+      "blockers": [],
+      "commit_ref": "git log --grep=BUILD-071"
     },
     {
       "id": "BUILD-072",
       "priority": "P1",
       "title": "统一实验入口与统计",
-      "status": "READY",
+      "status": "IN_PROGRESS",
       "scope": "GEO-EXP-001/002、Pilot-002/003 的研究归并，基线与消融、六行业数据",
       "acceptance": "BM25、向量、RRF、重排、回答和引用；120/256/512/1024/2048，文章族拆分与统计冻结",
       "dependencies": [
