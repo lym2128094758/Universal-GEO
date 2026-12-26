@@ -3,7 +3,7 @@ const { chromium } = require("playwright");
 const { writeFileSync } = require("node:fs");
 const { join } = require("node:path");
 
-const [origin, out, title, owner, fact] = process.argv.slice(2);
+const [origin, out, title, owner, fact, algorithm] = process.argv.slice(2);
 assert(/^http:\/\/127\.0\.0\.1:\d+$/.test(origin) && new URL(origin).port !== "8763");
 
 async function main() {
@@ -41,6 +41,7 @@ async function main() {
     await page.locator('main [data-act="article"]').filter({ hasText: title }).click();
     await page.locator('nav [data-k="15"]').click();
     await page.selectOption("#flowMode", "单策略实验");
+    if (algorithm) await page.selectOption("#flowAlgo", algorithm);
     await page.locator("#flowCards summary").click();
     await page.locator('#flowCards input[value="STR_CORE_0013"]').check();
     await action("flowPlan").click();
@@ -51,6 +52,12 @@ async function main() {
     assert.equal(response.status(), 200);
     const run = await response.json();
     assert.equal(run.rounds.length, 1);
+    if (algorithm) {
+      assert.equal(run.rounds[0].plan.algorithm, algorithm);
+      assert.equal(run.rounds[0].plan.status, "FEASIBLE");
+      assert(run.rounds[0].plan.checkpoint_score > 0);
+      assert.equal(run.last_document_plan.operations.length, 0);
+    }
     assert.equal(run.rounds[0].verdict, "PASS");
     await page.locator('[data-act="inspectRound"][data-k="1"]').click();
     await page.getByText("授权前置 · OP_13A", { exact: true }).waitFor();
@@ -69,6 +76,7 @@ async function main() {
       evidence: run.rounds[0].prerequisite,
       execution_id: run.execution_id,
       independent_verdict: run.rounds[0].verdict,
+      algorithm: run.rounds[0].plan.algorithm,
       revision: 2,
       errors
     }, null, 2), { flag: "wx" });

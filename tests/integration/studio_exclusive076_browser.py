@@ -37,6 +37,7 @@ def test_exclusive_fact_intake_and_approval(db, tmp_path, monkeypatch):
                 name,
                 OWNER,
                 FACT,
+                os.getenv("GEO_DOCUMENT_BROWSER_ALGORITHM", ""),
             ],
             timeout=60,
             check=True,

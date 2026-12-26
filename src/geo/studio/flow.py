@@ -9,6 +9,7 @@ from collections import Counter
 from datetime import UTC, date, datetime
 from difflib import SequenceMatcher
 from html import escape
+from time import monotonic
 from uuid import uuid4
 
 from fastapi import HTTPException
@@ -56,7 +57,7 @@ EXECUTION_CONTRACT = {
     "executor": EXECUTOR_VERSION,
     "evaluation": EVALUATION_VERSION,
     "prediction": PREDICTION_VERSION,
-    "studio_routes": "076",
+    "studio_routes": "070-h2",
 }
 MODES = (
     "自动推荐",
@@ -456,6 +457,136 @@ def decide(state, ctx, remaining, blocked):
     return report, picks, omitted
 
 
+DOCUMENT_POLICY = "DOCUMENT_H2"
+DOCUMENT_PREDICTION = "geo-document-lookahead-v1"
+DOCUMENT_PROBES = 16
+DOCUMENT_SECONDS = 1.5
+
+
+def audit_candidate(state, original, allowed, pick):
+    r = pick["output"]
+    after, before = r["text"], state["text"]
+    patches = [
+        {"start": a, "end": b, "before": before[a:b], "after": c}
+        for a, b, c in r["details"]["edits"]
+    ]
+    audit = verify(
+        before,
+        after,
+        authorized=allowed,
+        frozen=state["frozen"],
+        source_sha256=fingerprint(before),
+        patches=patches,
+    )
+    full = verify(original, after, authorized=allowed)
+    verdict = max(
+        (audit["status"], full["status"]),
+        key=("PASS", "REVIEW_REQUIRED", "BLOCKED").index,
+    )
+    return verdict, patches, audit["findings"] + full["findings"]
+
+
+def advance_article(state, pick):
+    r = pick["output"]
+    bindings = state.get("bindings", {})
+    if pick["operation"] == "OP_09A":
+        bindings = {
+            **bindings,
+            len(r["details"]["edited"]) - 1: pick["facts"][0],
+        }
+    return {
+        **state,
+        "bindings": bindings,
+        "text": r["text"],
+        "frozen": r["details"]["frozen"],
+        "edited": r["details"]["edited"],
+        "done": [*state["done"], pick["operation"]],
+    }
+
+
+def document_plan(state, ctx, remaining, blocked, evaluator, incumbent, hashes, cost):
+    """Re-run the real executor on each candidate state before probing the second step."""
+    allowed = [f["quote"] for f in ctx["facts"]]
+    deadline = monotonic() + DOCUMENT_SECONDS
+    picks, omitted = choices(state, ctx, blocked)
+    horizon = min(2, remaining)
+    probes = []
+    stop = "HORIZON_EXHAUSTED"
+    best, path = incumbent, ()
+    trace = []
+
+    # Visit each first action before spending the remaining probes on combinations.
+    frontier = [(state, (), hashes, cost, picks)]
+    while frontier:
+        if monotonic() >= deadline or len(probes) >= DOCUMENT_PROBES:
+            stop = "TIME_BUDGET" if monotonic() >= deadline else "PROBE_BUDGET"
+            break
+        parent, prefix, versions, used, candidates = frontier.pop(0)
+        if candidates is None:
+            candidates, _ = choices(parent, ctx, blocked | set(prefix))
+        for key, pick in sorted(
+            candidates.items(), key=lambda row: (-row[1]["gain"], row[0])
+        ):
+            if monotonic() >= deadline or len(probes) >= DOCUMENT_PROBES:
+                stop = "TIME_BUDGET" if monotonic() >= deadline else "PROBE_BUDGET"
+                frontier.clear()
+                break
+            result = pick["output"]
+            v = result["details"]["version"]
+            route = (*prefix, key)
+            probe = {
+                "path": list(route),
+                "source": result["details"]["source_sha256"],
+                "candidate": v,
+                "evaluation_status": "DOCUMENT_CYCLE",
+                "score": None,
+            }
+            probes.append(probe)
+            if v in versions:
+                continue
+            verdict, _, _ = audit_candidate(parent, evaluator.source, allowed, pick)
+            probe["evaluation_status"] = verdict
+            if verdict != "PASS":
+                continue
+            candidate_cost = used + result["details"]["edit_cost_chars"]
+            scoring = evaluator.compare(
+                result["text"], verdict=verdict, edit_characters=candidate_cost
+            )
+            probe.update(
+                verification=verdict,
+                evaluation_status=scoring["status"],
+                edit_characters=candidate_cost,
+                score=scoring["score"],
+            )
+            if better_checkpoint(scoring, best):
+                best, path = scoring, route
+                trace = [{"base": picks[path[0]]["gain"]}]
+            if len(route) < horizon:
+                updated = advance_article(parent, pick)
+                frontier.append((updated, route, versions | {v}, candidate_cost, None))
+    report = {
+        "algorithm": DOCUMENT_POLICY,
+        "source": "LOCAL_TEXT",
+        "operations": list(path),
+        "status": "FEASIBLE",
+        "optimal": False,
+        "nodes": len(probes),
+        "cost": len(path),
+        "stop_reason": stop,
+        "horizon": horizon,
+        "trace": trace,
+        "probes": probes,
+        "probe_limit": DOCUMENT_PROBES,
+        "selection_metric": incumbent["selection_metric"],
+        "incumbent_score": incumbent["score"],
+        "checkpoint_score": best["score"],
+        "scope_id": incumbent["scope_id"],
+        "fallback": [] if path else ["BEST_VERIFIED_CHECKPOINT"],
+        "platform_gain": None,
+    }
+    return report, picks, omitted
+
+
 def start(
     store,
     space,
@@ -535,12 +666,33 @@ def simulate(ctx, state, *, preview=False, skip=()):
     attempted_chars = 0
     selected = []
     allowed = [f["quote"] for f in ctx["facts"]]
-    evaluator = None if preview else LocalEvidence(original, ctx["queries"], allowed)
+    document_policy = ctx["algorithm"] == DOCUMENT_POLICY
+    evaluator = (
+        LocalEvidence(original, ctx["queries"], allowed)
+        if document_policy or not preview
+        else None
+    )
     kept_eval = evaluator.compare(original, verdict="PASS") if evaluator else None
     first = analyze(original, ctx["queries"][0], state["format"])
     current = first
+    versions = {fingerprint(original)}
+    last_plan = None
     while spent < ctx["budget"] and len(checks) < 32:
-        report, picks, omitted = decide(state, ctx, ctx["budget"] - spent, blocked)
+        remaining = ctx["budget"] - spent
+        if document_policy:
+            report, picks, omitted = document_plan(
+                state,
+                ctx,
+                remaining,
+                blocked,
+                evaluator,
+                kept_eval,
+                versions,
+                path_chars,
+            )
+        else:
+            report, picks, omitted = decide(state, ctx, remaining, blocked)
+        last_plan = report
         if preview:
             return {
                 "report": report,
@@ -556,8 +708,12 @@ def simulate(ctx, state, *, preview=False, skip=()):
                 "stamp": ctx["stamp"],
                 "model": "未配置 · 仅执行确定性操作",
                 "prediction": {
-                    "version": PREDICTION_VERSION,
-                    "unit": "QUERY_ACTION_PRIORITY",
+                    "version": DOCUMENT_PREDICTION
+                    if document_policy
+                    else PREDICTION_VERSION,
+                    "unit": "LOCAL_EVIDENCE_COVERAGE_DELTA"
+                    if document_policy
+                    else "QUERY_ACTION_PRIORITY",
                     "budget_unit": "STEP",
                     "currency_cost": None,
                     "platform_gain": None,
@@ -571,23 +727,7 @@ def simulate(ctx, state, *, preview=False, skip=()):
         r = pick["output"]
         after = r["text"]
         before = state["text"]
-        patches = [
-            {"start": a, "end": b, "before": before[a:b], "after": c}
-            for a, b, c in r["details"]["edits"]
-        ]
-        audit = verify(
-            before,
-            after,
-            authorized=allowed,
-            frozen=state["frozen"],
-            source_sha256=fingerprint(before),
-            patches=patches,
-        )
-        full = verify(original, after, authorized=allowed)
-        verdict = max(
-            [audit["status"], full["status"]],
-            key=["PASS", "REVIEW_REQUIRED", "BLOCKED"].index,
-        )
+        verdict, patches, issues = audit_candidate(state, original, allowed, pick)
         gain = local_reward(original, after, ctx["queries"])
         edit_chars = r["details"]["edit_cost_chars"]
         attempted_chars += edit_chars
@@ -611,13 +751,20 @@ def simulate(ctx, state, *, preview=False, skip=()):
             "reward": gain,
             "evaluation": evaluation,
             "prediction": {
-                "version": PREDICTION_VERSION,
+                "version": DOCUMENT_PREDICTION
+                if document_policy
+                else PREDICTION_VERSION,
                 "priority": pick["gain"],
+                **(
+                    {"projected_checkpoint_score": report["checkpoint_score"]}
+                    if document_policy
+                    else {}
+                ),
                 "budget_steps": 1,
                 "currency_cost": None,
             },
             "verdict": verdict,
-            "issues": audit["findings"] + full["findings"],
+            "issues": issues,
             "plan": report,
             "fact_ids": pick["facts"],
             **(
@@ -631,21 +778,8 @@ def simulate(ctx, state, *, preview=False, skip=()):
             continue
         path_chars += edit_chars
         spent += 1
-        if pick["operation"] == "OP_09A":
-            state = {
-                **state,
-                "bindings": {
-                    **state.get("bindings", {}),
-                    len(r["details"]["edited"]) - 1: pick["facts"][0],
-                },
-            }
-        state = {
-            **state,
-            "text": after,
-            "frozen": r["details"]["frozen"],
-            "edited": r["details"]["edited"],
-            "done": [*state["done"], pick["operation"]],
-        }
+        state = advance_article(state, pick)
+        versions.add(r["details"]["version"])
         previous_eval = (
             rounds[-1]["evaluation"]
             if rounds
@@ -692,6 +826,7 @@ def simulate(ctx, state, *, preview=False, skip=()):
             "evaluated": len(checks),
             "model_calls": 0,
         },
+        **({"last_document_plan": last_plan} if document_policy else {}),
         "publication": False,
     }
 

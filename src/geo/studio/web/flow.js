@@ -23,7 +23,7 @@ export async function flowPage(c) {
  const modes=["自动推荐","半自动选择","人工指定","单策略实验","多策略组合","多轮动态优化"];
  const config=()=>({space,name:doc.name,revision:rev,queries:value("focusQs").split("\n").map(q=>q.trim()).filter(Boolean),algorithm:value("flowAlgo"),mode:value("flowMode"),budget:Number(value("steps")),scope:value("flowScope"),strategies:value("flowMode")===modes[0]?[]:[...document.querySelectorAll("#flowCards input:checked")].map(i=>i.value)});
  main.innerHTML=title("组合优化",bar(tag("本地研究"),btn("go","返回原文",1)))+
- '<section id="setup">'+bar(select("flowMode",modes,modes[5]),select("flowAlgo",["AUTO",...boot.algorithms]),'<label>步数 <input id="steps" type="number" min="1" max="10" value="7" style="width:65px"></label>')+
+ '<section id="setup">'+bar(select("flowMode",modes,modes[5]),select("flowAlgo",["AUTO",...boot.algorithms,"DOCUMENT_H2"]),'<label>步数 <input id="steps" type="number" min="1" max="10" value="7" style="width:65px"></label>')+
  '<label>目标查询 · 每行一条</label>'+area("focusQs",(doc.queries||[doc.query]).join("\n"),2)+
  bar('<select id="flowScope"><option value="">项目通用范围</option>'+scopes.map(s=>'<option value="'+h(s.key)+'">'+h([s.platform,s.product,s.label].filter(Boolean).join(" · ")||s.key)+'</option>').join("")+'</select>',primary("flowPlan","生成待审计划"))+
  '<details id="flowCards"><summary>限制候选策略 · 自动推荐使用全部适用项</summary><div class="choices">'+boot.catalog.strategies.map(s=>'<label><input type="checkbox" value="'+h(s.strategy_id)+'">'+h(s.strategy_id.slice(-4)+" "+s.name)+'</label>').join("")+'</div></details></section><div id="flowResult"></div>';
@@ -46,7 +46,7 @@ export async function flowPage(c) {
   proposal=result;plannedInput=snapshot;
   const r=proposal.report, order=r.operations;
   out.innerHTML=title("审核计划",tag(r.algorithm))+
-   hint(r.recommendation?.reasons.join(" ")||"按指定算法执行")+
+   hint(r.recommendation?.reasons.join(" ")||(r.algorithm==="DOCUMENT_H2"?"先核验候选正文，再用固定证据覆盖率比较两步以内的安全路径。":"按指定算法执行"))+
    table("顺序|操作|目标片段|代理分|选择",proposal.actions.map(a=>[order.includes(a.id)?order.indexOf(a.id)+1:"—",h(a.title),h(a.target.slice(0,28)),a.gain,btn("oneStep","仅此项",a.id)]))+
    (order.length?bar(primary("flowRun","批准并逐轮核验"),btn("go","调整原文",1)):hint("无适用动作，保留原文。可检查冻结、证据、策略范围和查询。"))+
    proposal.actions.filter(a=>a.prerequisite).map(a=>details("授权前置 · "+a.prerequisite.operation,a.prerequisite)).join("")+details("排除与未匹配原因",proposal.excluded)+details("规划轨迹与边界",r);
