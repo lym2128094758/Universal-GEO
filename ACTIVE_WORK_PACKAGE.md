@@ -1,5 +1,5 @@
-# BUILD-101 · READY
+# BUILD-102 · READY
 
-BUILD-100 已完成全系统离线验收。冻结源码 `e5cfcca` 全量通过 1,241 项。下一项先按同一可信查询和原件版本复验查询回声，并保护有授权、可定位的问答。
+BUILD-101 将查询回声纳入独立 WP13。工作台使用规划任务或保存版本的查询。六族裸问句都从 PASS 转为人工复核，24 条原有对照结论一致。精确摘要、授权时效、冻结与补丁相关回归共 19 项通过。 下一项复验带多列工况的参数表、表注及同版来源。
 
-[综合验收记录](research/results/system-acceptance-build100.json) · [核心队列](CORE_DEVELOPMENT_QUEUE.md)
+[查询回声复验](research/results/query-grounding-build101.json) · [核心队列](CORE_DEVELOPMENT_QUEUE.md)

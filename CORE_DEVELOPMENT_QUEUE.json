@@ -671,20 +671,24 @@
       "id": "BUILD-101",
       "priority": "P0",
       "title": "独立查询回声硬门",
-      "status": "READY",
+      "status": "TESTED",
       "scope": "GEO-CORE-ADVANCE-001",
       "acceptance": "同版查询、授权答句、无查询上下文及工作台选稿复验",
       "dependencies": [
         "BUILD-100"
       ],
-      "evidence": [],
-      "blockers": []
+      "evidence": [
+        "research/results/query-grounding-build101.json",
+        "tests/integration/test_verify_query101_pg.py"
+      ],
+      "blockers": [],
+      "commit_ref": "git log --grep=BUILD-101"
     },
     {
       "id": "BUILD-102",
       "priority": "P0",
       "title": "复杂表格及授权一致性",
-      "status": "PENDING",
+      "status": "READY",
       "scope": "GEO-CORE-ADVANCE-001",
       "acceptance": "多指标表注、混合工况、同版来源和撤权事务的实库回放",
       "dependencies": [

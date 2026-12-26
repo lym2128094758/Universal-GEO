@@ -40,3 +40,5 @@
 - BUILD-099 用 `python -m scripts.run_pipeline099 本机目录`、`python -m scripts.retrieval_compare099 本机目录`（另一次加 `--verified-candidate`）和 `python -m scripts.summarize_pipeline099 本机目录` 复算。模型及检索后端必须是已验的本地版本。[脱敏统计](results/pipeline-build099-summary.json)
 
 - BUILD-100 系统综合验收及复现基线。[综合验收记录](results/system-acceptance-build100.json)
+
+- BUILD-101 用 `controls(families, bind_queries=True)` 对六行业未见组复算可信查询。[查询回声复验](results/query-grounding-build101.json)
