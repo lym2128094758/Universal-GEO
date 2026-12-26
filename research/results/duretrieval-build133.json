@@ -1,0 +1,33 @@
+{
+  "work_package": "BUILD-133",
+  "scope": "MTEB_REPACKAGED_DURETRIEVAL_DEV_OFFLINE",
+  "search_log_queries": 2000,
+  "exact_normalized_query_groups": 2000,
+  "passage_records": 100001,
+  "distinct_exact_texts": 100001,
+  "qrels": 9839,
+  "judged_passages": 9792,
+  "judged_passage_families": 9746,
+  "relevance_histogram": {
+    "1": 9839
+  },
+  "queries_without_positive_qrels": 0,
+  "judged_subset_duplicates": {
+    "exact_duplicate_records": 20,
+    "near_duplicate_candidate_pairs": 26
+  },
+  "connected_original_benchmark_splits": [
+    "dev"
+  ],
+  "domain_time_isolation_status": "UNAVAILABLE",
+  "official_train_test_imported": false,
+  "raw_corpus_redistributed": false,
+  "independent_human_answer_labels": false,
+  "local_retrieval_probe": {
+    "queries": 48,
+    "positive_recall_at_10_mean": 0.8113613816738816,
+    "hit_at_10_fraction": 1.0,
+    "mrr": 0.8253472222222222,
+    "scheme": "LABEL_POSITIVES_PLUS_LEXICAL_UNJUDGED_RIVALS_RECEIPT"
+  }
+}

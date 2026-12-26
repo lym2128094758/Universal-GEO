@@ -1,0 +1,41 @@
+{
+  "work_package": "BUILD-133",
+  "dataset": "https://huggingface.co/datasets/mteb/DuRetrieval",
+  "published_benchmark": "https://leaderboard.mteb.org/tasks/DuRetrieval",
+  "license_record": "Apache-2.0 benchmark distribution per MTEB metadata; upstream third-party texts withheld from repository",
+  "upstream_revision_short": "8d9b3d6",
+  "roles": [
+    "query",
+    "passage",
+    "judgment"
+  ],
+  "files": [
+    {
+      "name": "corpus.parquet",
+      "path": "corpus/dev-00000-of-00001.parquet",
+      "bytes": 64442871,
+      "sha256": "dc60d5f9b5a642371c19602c94e79b4a6df2e1a667b0642d0980f4e47f072df2"
+    },
+    {
+      "name": "data.parquet",
+      "path": "data/dev-00000-of-00001.parquet",
+      "bytes": 420717,
+      "sha256": "e310a25c8cfe7164fc4bed6e115dc9b43b02a8399c44e61ca28cadda93ae2ad4"
+    },
+    {
+      "name": "queries.parquet",
+      "path": "queries/dev-00000-of-00001.parquet",
+      "bytes": 118467,
+      "sha256": "bfb7b9433ab3ccbb1f18d1ded6f6ce8f3988f2bf65f374735714a26ba09089ea"
+    }
+  ],
+  "benchmark_registry": {
+    "task": "Chinese real logged-query passage ranking",
+    "official_split": "dev",
+    "data_source": "Baidu Search logs and retrieved web passages",
+    "gold": "Human passage relevance",
+    "article_publication_dates": "UNAVAILABLE",
+    "source_web_domain": "UNAVAILABLE",
+    "search_query_timestamps": "UNAVAILABLE"
+  }
+}
