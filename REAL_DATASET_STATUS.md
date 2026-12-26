@@ -15,7 +15,7 @@ BUILD-117 将文档、问题、相关性和答案区间分别导入本机。实�
 |C-MTEB|多个中文检索子集具有独立来源与许可。T2Ranking 数据用作者入口核对。[C-MTEB](https://github.com/FlagOpen/FlagEmbedding/tree/master/FlagEmbedding/research/C_MTEB) · [T2Ranking](https://github.com/THUIR/T2Ranking)|保留候选。逐库许可通过后纳入下一版。|
 |DuReader|Baidu 仓库列出真实搜索数据及各子版入口，源码许可与数据发布条款分开核查。[作者入口](https://github.com/baidu/DuReader)|当前未完成下载授权核对。|
 |WebCPM|包含联网检索轨迹、模型辅助生成并经人工过滤的样本，另有知乎来源补充。[作者仓库](https://github.com/thunlp/webcpm)|样本来源分层，未计入真实用户查询或独立人审。|
-|Natural Questions|作者确认问题来自匿名 Google 搜索，数据 CC BY-SA 3.0。本机测试的官方对象返回 HTTP 403。[作者下载页](https://ai.google.com/research/NaturalQuestions/download)|当前未导入，保留公开来源候选。|
+|Natural Questions|作者确认问题来自匿名 Google 搜索，数据 CC BY-SA 3.0。本机测试的官方对象返回 HTTP 403。[作者下载页](https://ai.google.com/research/NaturalQuestions/download)|完整包保留候选。BUILD-122 使用独立的 NQ Open 公开发布，导入 3,610 个经过匿名化和聚合的实际英文搜索问题，附答案字符串。来源正文、相关性和查询时间在该发布中缺测。[作者发行](https://github.com/google-research-datasets/natural-questions/blob/master/nq_open/README.md) · [验证回执](research/results/nq-open-build122.json)|
 
 数据快照时间与单篇发表时间分开。中文两库同属维基百科域名，本轮按文章族、精确和近重复组切分，同源全文的正式跨域与跨时间验证仍需带来源和时间字段的独立样本。真实来源文档分为维基上下文、检索段落与科学摘要。人工撰写的研究问题、公开题库与实际用户查询日志分别计数。
 
@@ -25,3 +25,5 @@ BUILD-117 将文档、问题、相关性和答案区间分别导入本机。实�
 python -m scripts.fetch_real117 <本机原始数据目录>
 python -m scripts.import_real117 <本机原始数据目录> <新建本机输出目录>
 ```
+
+独立复现 NQ Open 验证分割可运行 python -m scripts.import_nq_open122 <本机输出目录>。该分割用于英文闭卷答案对照，独立于 BUILD-117 检索库。中文搜索日志仍无授权接入。

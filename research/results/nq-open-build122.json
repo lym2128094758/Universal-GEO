@@ -1,0 +1,14 @@
+{
+  "work_package": "BUILD-122",
+  "source_url": "https://huggingface.co/datasets/google-research-datasets/nq_open/resolve/5dd9790a83002ad084ddeb7c420dc716852c6f28/nq_open/validation-00000-of-00001.parquet",
+  "license": "CC-BY-SA-3.0",
+  "sha256": "b074bed0bccb56fa1551a8ac1c9c51ce89bc11c7fbb6a9c713b2c33a98531e12",
+  "records": 3610,
+  "distinct_question_strings": 3610,
+  "document_count": 0,
+  "qrel_count": 0,
+  "source_language": "en",
+  "pub_timestamp": null,
+  "confirmed_user_query_origin": "ANONYMIZED_AND_AGGREGATED_GOOGLE_SEARCH",
+  "evaluation_scope": "CLOSED_BOOK_ANSWER_LABELS_NO_DOCUMENT_EVIDENCE"
+}
