@@ -1,0 +1,32 @@
+{
+  "work_package": "BUILD-102",
+  "scope": "OFFLINE_EXACT_CELL_BINDING",
+  "backend": "ISOLATED_POSTGRESQL",
+  "workbench_scenarios": 10,
+  "accepted_versions": [
+    3,
+    3
+  ],
+  "columns_tested": [
+    2,
+    3
+  ],
+  "distinct_column_conditions": 2,
+  "negative": [
+    "wrong_condition",
+    "wrong_unit",
+    "wrong_source",
+    "wrong_version",
+    "undisclosed_cell",
+    "revoked_comparison_before_plan",
+    "revoked_comparison_before_run",
+    "revoked_note_before_accept"
+  ],
+  "independent_cross_checks": [
+    "changed_condition_with_supplied_text",
+    "changed_amount_with_supplied_text"
+  ],
+  "previous_single_column_browser_replay": "PASS",
+  "targeted_tests": 28,
+  "external_publication": false
+}

@@ -3,7 +3,7 @@
 import re
 from dataclasses import dataclass
 
-from geo.build_strategy.parameter_matrix import parse_matrix
+from geo.build_strategy.parameter_matrix import conditioned_headings, parse_matrix
 
 _HEADER = "\n\n| 对象 | 参数与条件 |\n|---|---|\n"
 _ROW = re.compile(r"\| ([一-鿿A-Za-z0-9-]{2,32}) \| ([^|\r\n]+) \|")
@@ -162,18 +162,34 @@ def independently_match_note(original, patch, binding):
         return None
 
     def parse(line):
-        return re.fullmatch(r"\|[ \t]*([^|\r\n]+)\|[ \t]*([^|\r\n]+)\|\n?", line)
+        raw = line.removesuffix("\n")
+        if not raw.startswith("|") or not raw.endswith("|") or "\r" in raw:
+            return ()
+        return tuple(part.strip() for part in raw[1:-1].split("|"))
 
     header, delimiter = map(parse, lines[:2])
-    if not header or not delimiter or header[1].strip() not in ("对象", "场地"):
+    if not 2 <= len(header) <= 5 or header[0] not in ("对象", "场地"):
         return None
-    if any(
-        not re.fullmatch(r":?-{3,}:?", field.strip()) for field in delimiter.groups()
+    if len(delimiter) != len(header) or any(
+        not re.fullmatch(r":?-{3,}:?", field) for field in delimiter
     ):
         return None
     expected_owner, metric = binding
-    projected = header[2].strip() == "参数与条件"
-    if not projected and header[2].strip() != metric:
+    projected = len(header) == 2 and header[1] == "参数与条件"
+    matrix = len(header) > 2
+    column = 1
+    bounds = None
+    if matrix:
+        fields = conditioned_headings(header[1:])
+        matching = [
+            (i, condition)
+            for i, (field, condition) in enumerate(fields, 1)
+            if field == metric
+        ]
+        if header[0] != "对象" or len(matching) != 1:
+            return None
+        [(column, bounds)] = matching
+    elif not projected and header[1] != metric:
         return None
     claim = note["claim"]
     subjects = set()
@@ -181,9 +197,9 @@ def independently_match_note(original, patch, binding):
     offset = start + len(lines[0]) + len(lines[1])
     for line in lines[2:]:
         row = parse(line)
-        if row is None:
+        if len(row) != len(header) or not all(row):
             return None
-        owner, reading = map(str.strip, row.groups())
+        owner, reading = row[0], row[column]
         if owner in subjects:
             return None
         subjects.add(owner)
@@ -201,6 +217,13 @@ def independently_match_note(original, patch, binding):
                     )
                     for prefix in ("仅限", "适用于")
                 )
+            elif matrix:
+                matched = re.fullmatch(
+                    r"[+-]?[0-9]+(?:\.[0-9]+)?[一-鿿A-Za-z%]{1,8}", reading
+                ) and any(
+                    claim.startswith(f"{owner}{metric}为{reading}，{prefix}{bounds}，")
+                    for prefix in ("仅限", "适用于")
+                )
             else:
                 matched = claim.startswith(f"{owner}{metric}为{reading}，")
             if matched:
@@ -212,4 +235,5 @@ def independently_match_note(original, patch, binding):
         "original_row": matches[0],
         "candidate_note": [end + 2, end + len(addition)],
         "authorized_claim": claim,
+        **({"table_column": column + 1, "metric": metric} if matrix else {}),
     }

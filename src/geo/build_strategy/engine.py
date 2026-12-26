@@ -10,11 +10,15 @@ from hashlib import sha256
 from math import ceil, isfinite
 from pathlib import Path
 
-from geo.build_strategy.parameter_matrix import parse_matrix, render_matrix
+from geo.build_strategy.parameter_matrix import (
+    conditioned_headings,
+    parse_matrix,
+    render_matrix,
+)
 from geo.strategies.loader import load_seed
 from geo.verification.numeric_normalizer import normalize as normalize_units
 
-VERSION = "offline-ops-1.2.0"
+VERSION = "offline-ops-1.2.1"
 ROUTES = {
     "MOVE": "01A 01B",
     "CONSTRAINED": "01C 02B 02C 03B 03C 05A 05B 06B 11B 11C 12C 14A",
@@ -593,8 +597,10 @@ def _table_note(text, table, end, fact):
     for line in table_lines:
         require(line.startswith("|") and line.endswith("|"), "INVALID_TABLE")
         cells.append([cell.strip() for cell in line[1:-1].split("|")])
+    width = len(cells[0])
     require(
-        all(len(row) == 2 and all(row) for row in cells)
+        2 <= width <= 5
+        and all(len(row) == width and all(row) for row in cells)
         and all(re.fullmatch(r":?-{3,}:?", cell) for cell in cells[1])
         and cells[0][0] in ("对象", "场地"),
         "INVALID_TABLE",
@@ -602,9 +608,26 @@ def _table_note(text, table, end, fact):
     metric = cells[0][1]
     owner, value = fact["subject"], fact["value"]
     condition, source = fact.get("condition", ""), fact["source_id"]
-    rows = [reading for subject, reading in cells[2:] if subject == owner]
+    rows = [row for row in cells[2:] if row[0] == owner]
     require(len(rows) == 1, "FOOTNOTE_ROW_MISMATCH")
-    reading = rows[0]
+    column = 1
+    if width > 2:
+        fields = conditioned_headings(cells[0][1:])
+        require(
+            fields
+            and cells[0][0] == "对象"
+            and len({row[0] for row in cells[2:]}) == len(cells[2:]),
+            "INVALID_TABLE",
+        )
+        matched = [
+            (i, field)
+            for i, (field, bounds) in enumerate(fields, 1)
+            if field == fact.get("metric")
+            and condition in ("仅限" + bounds, "适用于" + bounds)
+        ]
+        require(len(matched) == 1, "FOOTNOTE_ROW_MISMATCH")
+        [(column, metric)] = matched
+    reading = rows[0][column]
     if metric == "参数与条件":
         parsed = conditioned_reading(reading)
         require(

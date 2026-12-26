@@ -2,8 +2,11 @@
 
 from geo.build_strategy import fingerprint
 from geo.build_strategy.engine import conditioned_reading
-from geo.build_strategy.parameter_matrix import parse_matrix
-from geo.build_verify.table_projection import independently_project
+from geo.build_strategy.parameter_matrix import conditioned_headings, parse_matrix
+from geo.build_verify.table_projection import (
+    independently_project,
+    independently_project_matrix,
+)
 
 
 def parameter_source(facts, paragraph, version):
@@ -110,22 +113,51 @@ def accepted_table(store, space, name, revision, doc, scope, facts):
     source_sha = fingerprint(source)
     if source != run["original"] or binding.get("source_sha256") != source_sha:
         return None
-    projection = independently_project(
-        source, current, (f["quote"] for f in facts if f["kind"] == "numeric_spec")
-    )
+    matrix = bool(proof.get("dimensions"))
+    if matrix:
+        patches = step.get("patches", [])
+        if len(patches) != 1:
+            return None
+        (patch,) = patches
+        start, end = patch["start"], patch["end"]
+        if not (
+            0 <= start < end <= len(source)
+            and patch["before"] == source[start:end]
+            and source[:start] + patch["after"] + source[end:] == current
+        ):
+            return None
+        resolved = matrix_source(facts, source[start:end], source_sha)
+        if resolved is None:
+            return None
+        summary, _ = resolved
+        projection = independently_project_matrix(source, patch, (summary["quote"],))
+        if (
+            projection is None
+            or list(projection.dimensions) != proof["dimensions"]
+            or projection.unspecified_count != proof.get("unspecified_count")
+        ):
+            return None
+        summary_ids = ids = [summary["fact_id"]]
+    else:
+        projection = independently_project(
+            source, current, (f["quote"] for f in facts if f["kind"] == "numeric_spec")
+        )
+        if projection is None:
+            return None
+        left = projection.source_spans[0][0]
+        numeric, summaries = parameter_source(
+            facts, source[left : projection.start], source_sha
+        )
+        if not numeric:
+            return None
+        summary_ids = [f["fact_id"] for f in summaries]
+        ids = [f["fact_id"] for f in numeric] + summary_ids
     if (
-        projection is None
-        or (projection.start, projection.end) != (proof.get("start"), proof.get("end"))
+        (projection.start, projection.end) != (proof.get("start"), proof.get("end"))
         or [list(span) for span in projection.source_spans] != proof.get("source_spans")
+        or binding.get("fact_ids") != summary_ids
+        or step["fact_ids"] != ids
     ):
-        return None
-    left = projection.source_spans[0][0]
-    numeric, summaries = parameter_source(
-        facts, source[left : projection.start], source_sha
-    )
-    summary_ids = [f["fact_id"] for f in summaries]
-    ids = [f["fact_id"] for f in numeric] + summary_ids
-    if not numeric or binding.get("fact_ids") != summary_ids or step["fact_ids"] != ids:
         return None
     return {
         "operation": "OP_04A",
@@ -135,6 +167,7 @@ def accepted_table(store, space, name, revision, doc, scope, facts):
         "accepted_revision": revision,
         "candidate_sha256": proof["candidate_sha256"],
         "fact_ids": ids,
+        **({"matrix": True} if matrix else {}),
         "start": projection.start + 2,
         "end": projection.end,
     }
@@ -144,9 +177,35 @@ def note_query(query, owner, metric):
     return query.startswith((owner + metric, owner + "的" + metric))
 
 
-def authorized_note(facts, origin, queries, version):
-    """A complete active note must restate one exact row from the same source version."""
+def _note_readings(facts, origin):
     by_id = {fact["fact_id"]: fact for fact in facts}
+    for key in origin["fact_ids"]:
+        row = by_id[key]
+        if origin.get("matrix"):
+            paragraph = row["quote"].removeprefix(row["subject"] + "参数对比：")
+            matrix = parse_matrix(paragraph)
+            if matrix is None:
+                return
+            for owner, cells in zip(matrix.owners, matrix.cells, strict=True):
+                for (metric, condition), reading in zip(
+                    conditioned_headings(matrix.headings), cells, strict=True
+                ):
+                    if reading and reading not in ("未提供", "不适用"):
+                        yield owner, metric, condition, reading, row
+        elif row["kind"] == "numeric_spec":
+            field = conditioned_reading(row["value"])
+            if field:
+                yield (
+                    row["subject"],
+                    field["metric"],
+                    field["condition"],
+                    field["reading"],
+                    row,
+                )
+
+
+def authorized_note(facts, origin, queries, version):
+    """Resolve one exact note against the same active comparison source."""
     notes = [
         fact
         for fact in facts
@@ -155,38 +214,21 @@ def authorized_note(facts, origin, queries, version):
         and fact["value"] == fact["quote"]
     ]
     matches = []
-    for key in origin["fact_ids"]:
-        row = by_id[key]
-        if row["kind"] != "numeric_spec":
-            continue
-        owner = row["subject"]
-        field = conditioned_reading(row["value"])
-        if field is None or not any(
-            note_query(q, owner, field["metric"]) for q in queries
-        ):
+    for owner, metric, bounds, reading, source in _note_readings(facts, origin):
+        if not any(note_query(q, owner, metric) for q in queries):
             continue
         for fact in notes:
             if (fact["subject"], fact["source_id"], fact["source_version"]) != (
                 owner,
-                row["source_id"],
-                row["source_version"],
+                source["source_id"],
+                source["source_version"],
             ):
                 continue
-            for condition in (
-                "仅限" + field["condition"],
-                "适用于" + field["condition"],
-            ):
-                expected = (
-                    f"{owner}{field['metric']}为{field['reading']}，"
-                    f"{condition}，来源：{row['source_id']}。"
-                )
+            for condition in ("仅限" + bounds, "适用于" + bounds):
+                expected = f"{owner}{metric}为{reading}，{condition}，来源：{source['source_id']}。"
                 if fact["quote"] == expected:
                     matches.append(
                         fact
-                        | {
-                            "metric": field["metric"],
-                            "condition": condition,
-                            "version": version,
-                        }
+                        | {"metric": metric, "condition": condition, "version": version}
                     )
     return matches[0] if len(matches) == 1 else None

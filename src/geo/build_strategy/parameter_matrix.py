@@ -12,6 +12,9 @@ _CLAUSE = re.compile(
 )
 
 
+_HEADING = re.compile(r"([一-鿿]{2,22})（([一-鿿A-Za-z0-9 -]{2,32})）")
+
+
 _UNITS = frozenset(
     [
         "元",
@@ -98,6 +101,15 @@ def parse_matrix(paragraph):
         tuple(spans),
         len(owners) * len(metrics) - len(observed),
     )
+
+
+def conditioned_headings(headings):
+    """Read canonical matrix headings, in column order, with no duplicate metrics."""
+    fields = tuple(_HEADING.fullmatch(heading) for heading in headings)
+    if not 2 <= len(fields) <= 4 or any(field is None for field in fields):
+        return ()
+    result = tuple(field.groups() for field in fields)
+    return result if len({metric for metric, _ in result}) == len(fields) else ()
 
 
 def render_matrix(matrix):

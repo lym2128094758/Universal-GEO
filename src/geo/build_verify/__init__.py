@@ -19,7 +19,7 @@ from geo.verification.evidence_alignment import (
 )
 from geo.verification.independent_shadow import ClaimExtractor, Evidence
 
-VERSION = "geo-verify-build-101"
+VERSION = "geo-verify-build-102"
 SCOPE = re.compile(
     r"仅限|只限|仅|前提|如果|必须|否则|不得|不含|不提供|未|不|除外|例外|除非|禁止|须|限于|适用|截至|有效至|到期|撤销"
 )

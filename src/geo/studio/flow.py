@@ -73,7 +73,7 @@ EXECUTION_CONTRACT = {
     "executor": EXECUTOR_VERSION,
     "evaluation": EVALUATION_VERSION,
     "prediction": PREDICTION_VERSION,
-    "studio_routes": "101",
+    "studio_routes": "102",
 }
 MODES = (
     "自动推荐",
