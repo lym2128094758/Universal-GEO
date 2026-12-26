@@ -17,7 +17,7 @@ from geo.build_planning import ALGORITHMS
 from geo.build_strategy import catalog
 from geo.build_verify import verify
 from geo.experiments.registration import Protocol
-from geo.studio.flow import DOCUMENT_POLICY
+from geo.studio.flow import DOCUMENT_POLICIES
 
 DESIGNS = (
     "单因素",
@@ -38,7 +38,7 @@ SPLITS = ("sentence", "paragraph", "fixed")
 METRICS = ("evidence_coverage", "target_rr", "tokens", "safe_rate", "local_gain")
 FLOW = {"策略消融", "多轮对照", "算法对照", "查询联合优化"}
 FLOW_EXECUTOR = "lab2-flow-v2"
-ARTICLE_PLANNERS = (*ALGORITHMS, DOCUMENT_POLICY)
+ARTICLE_PLANNERS = (*ALGORITHMS, *DOCUMENT_POLICIES)
 
 
 class Study(BaseModel):

@@ -583,20 +583,24 @@
       "id": "BUILD-096",
       "priority": "P1",
       "title": "真实文章状态的三至五步搜索",
-      "status": "READY",
+      "status": "TESTED",
       "scope": "GEO-CORE-ADVANCE-001",
       "acceptance": "12 类方法审计，同时间、节点及执行成本比较；独立核验、超时及授权回退",
       "dependencies": [
         "BUILD-095"
       ],
-      "evidence": [],
-      "blockers": []
+      "evidence": [
+        "research/results/document-planning-build096.json",
+        "tests/integration/test_document_horizons096_pg.py"
+      ],
+      "blockers": [],
+      "commit_ref": "git log --grep=BUILD-096"
     },
     {
       "id": "BUILD-097",
       "priority": "P0",
       "title": "收益评价审计与反操纵",
-      "status": "PENDING",
+      "status": "READY",
       "scope": "GEO-CORE-ADVANCE-001",
       "acceptance": "六类收益登记，原稿和 NO_OP、改写成本、配对覆盖与反操纵消融",
       "dependencies": [

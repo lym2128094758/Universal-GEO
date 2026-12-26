@@ -186,7 +186,7 @@ function wizard(c,home,v={}){
     '<label>查询列表 · 每行一个，留空使用数据集已有查询'+c.area("lbQueries",(v.queries||[]).join("\n"),2)+'</label>'+
     '<details id="lbStratPanel"><summary>指定策略 · 正文实验留空时自动选择</summary><div id="lbStrategies">'+group(
       boot.catalog.strategies.map(s=>box(s.strategy_id,s.strategy_id.slice(-4)+" "+s.name,v.strategies?.includes(s.strategy_id))).join(""))+'</div></details>'+
-    group(select("lbAlgo","正文规划器",[...boot.algorithms,"DOCUMENT_H2"],v.algorithm||"ROLLING_H2")+select("lbAlt","对照规划器",[...boot.algorithms,"DOCUMENT_H2"],v.alternative||"GREEDY")+
+    group(select("lbAlgo","正文规划器",[...boot.algorithms,"DOCUMENT_H2","DOCUMENT_H3","DOCUMENT_H5"],v.algorithm||"ROLLING_H2")+select("lbAlt","对照规划器",[...boot.algorithms,"DOCUMENT_H2","DOCUMENT_H3","DOCUMENT_H5"],v.alternative||"GREEDY")+
     count("lbRounds","正文预算 · 最多 10 步",v.rounds??3)+
     select("lbModel","本地检索模型",home.models,v.model)+select("lbChallenger","对照检索模型",home.models,v.challenger||"bge_m3_pgvector")+
     count("lbBudget","检索预算 · Token",v.budget??64)+

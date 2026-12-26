@@ -5,7 +5,7 @@ import io
 import json
 import re
 import zipfile
-from collections import Counter
+from collections import Counter, deque
 from datetime import UTC, date, datetime
 from difflib import SequenceMatcher
 from html import escape
@@ -26,12 +26,15 @@ from geo.build_planning.local_evaluation import (
     unbound_query_insertions,
 )
 from geo.build_planning.local_evaluation import VERSION as EVALUATION_VERSION
+from geo.build_planning.search import ALGORITHMS
 from geo.build_strategy import catalog, execute, fingerprint
 from geo.build_strategy.engine import CONCLUSION, FACTS, NUMBER
 from geo.build_strategy.engine import VERSION as EXECUTOR_VERSION
 from geo.build_verify import verify
 from geo.studio import recall17
-from geo.studio.article import analyze, check_frozen, timeline
+from geo.studio.article import analyze, check_frozen, parse_snapshot, timeline
+from geo.studio.docgraph3 import build_graph
+from geo.studio.fact_relations import project as relate_facts
 from geo.studio.metrics37 import adjacent, with_steps
 from geo.studio.store import Conflict, encoded
 from geo.studio.table_note import (
@@ -71,7 +74,7 @@ EXECUTION_CONTRACT = {
     "executor": EXECUTOR_VERSION,
     "evaluation": EVALUATION_VERSION,
     "prediction": PREDICTION_VERSION,
-    "studio_routes": "095",
+    "studio_routes": "096",
 }
 MODES = (
     "自动推荐",
@@ -538,8 +541,19 @@ def choices(state, context, blocked):
     return found, omitted
 
 
-def decide(state, ctx, remaining, blocked, deadline=None):
+def budgeted_choices(state, ctx, blocked, used):
     picks, omitted = choices(state, ctx, blocked)
+    chars = ctx.get("edit_budget", 0)
+    if chars:
+        for key, pick in list(picks.items()):
+            if used + pick["output"]["details"]["edit_cost_chars"] > chars:
+                omitted[pick["operation"]] = "SHARED_EDIT_BUDGET"
+                del picks[key]
+    return picks, omitted
+
+
+def decide(state, ctx, remaining, blocked, deadline=None, node_limit=1000, used=0):
+    picks, omitted = budgeted_choices(state, ctx, blocked, used)
     actions = []
     for key, a in picks.items():
         conflicts = set(OPS[a["operation"]]["conflicts"])
@@ -587,16 +601,21 @@ def decide(state, ctx, remaining, blocked, deadline=None):
         else 250
     )
     report = (
-        adaptive_plan(payload, time_ms=solver_ms)
+        adaptive_plan(payload, time_ms=solver_ms, node_limit=node_limit)
         if algo == "AUTO"
-        else plan(payload, algo, time_ms=solver_ms)
+        else plan(payload, algo, time_ms=solver_ms, node_limit=node_limit)
     )
     return report, picks, omitted
 
 
 DOCUMENT_POLICY = "DOCUMENT_H2"
-DOCUMENT_PREDICTION = "geo-document-lookahead-v1"
 DOCUMENT_PROBES = 16
+DOCUMENT_POLICIES = {
+    DOCUMENT_POLICY: (2, DOCUMENT_PROBES),
+    "DOCUMENT_H3": (3, 48),
+    "DOCUMENT_H5": (5, 96),
+}
+DOCUMENT_PREDICTION = "geo-document-lookahead-v1"
 DOCUMENT_SECONDS = 1.5
 DECISION_TRACE_VERSION = "geo-local-decision-trace-v1"
 
@@ -605,7 +624,7 @@ def budget_expired(deadline):
     return deadline is not None and monotonic() >= deadline
 
 
-def timed_stop(algorithm, previous=None):
+def timed_stop(algorithm, previous=None, *, reason="SHARED_TIME_BUDGET"):
     return {
         "algorithm": algorithm,
         "nodes": 0,
@@ -616,7 +635,7 @@ def timed_stop(algorithm, previous=None):
         "cost": 0,
         "gain": 0,
         "trace": [],
-        "stop_reason": "SHARED_TIME_BUDGET",
+        "stop_reason": reason,
         "fallback": ["BEST_VERIFIED_CHECKPOINT"],
     }
 
@@ -771,6 +790,22 @@ def advance_article(state, pick):
     }
 
 
+def state_measurements(document, fmt, query, score, *, snapshot=None, view=None):
+    snapshot = snapshot or parse_snapshot(document, fmt)
+    view = view or analyze(document, query, fmt, _ir=snapshot)
+    graph = build_graph(document, fmt=fmt, _ir=snapshot)
+    facts = relate_facts(document, graph)
+    return {
+        "blocks": len(view["Block"]),
+        "features": {key: field["value"] for key, field in view["features"].items()},
+        "facts": len(facts["facts"]),
+        "fact_relations": len(facts["relationships"]),
+        "fact_snapshot_sha256": digest(facts["facts"], facts["relationships"]),
+        "query_coverage": [q["coverage"] for q in score["queries"]],
+        "query_scope_id": score["scope_id"],
+    }
+
+
 def document_plan(
     state,
     ctx,
@@ -781,32 +816,40 @@ def document_plan(
     hashes,
     cost,
     outer_deadline=None,
+    probe_limit=None,
 ):
-    """Re-run the real executor on each candidate state before probing the second step."""
+    """Search independently checked document states within the active bounds."""
     allowed = [f["quote"] for f in ctx["facts"]]
-    deadline = monotonic() + DOCUMENT_SECONDS
+    algorithm = ctx["algorithm"]
+    configured_horizon, configured_limit = DOCUMENT_POLICIES[algorithm]
+    deadline = monotonic() + DOCUMENT_SECONDS * (
+        1 if algorithm == DOCUMENT_POLICY else configured_horizon
+    )
     if outer_deadline is not None:
         deadline = min(deadline, outer_deadline)
-    picks, omitted = choices(state, ctx, blocked)
-    horizon = min(2, remaining)
+    picks, omitted = budgeted_choices(state, ctx, blocked, cost)
+    horizon = min(configured_horizon, remaining)
+    limit = (
+        configured_limit if probe_limit is None else min(configured_limit, probe_limit)
+    )
     probes = []
     stop = "HORIZON_EXHAUSTED"
     best, path = incumbent, ()
     trace = []
 
     # Visit each first action before spending the remaining probes on combinations.
-    frontier = [(state, (), hashes, cost, picks)]
+    frontier = deque([(state, (), hashes, cost, picks)])
     while frontier:
-        if monotonic() >= deadline or len(probes) >= DOCUMENT_PROBES:
+        if monotonic() >= deadline or len(probes) >= limit:
             stop = "TIME_BUDGET" if monotonic() >= deadline else "PROBE_BUDGET"
             break
-        parent, prefix, versions, used, candidates = frontier.pop(0)
+        parent, prefix, versions, used, candidates = frontier.popleft()
         if candidates is None:
-            candidates, _ = choices(parent, ctx, blocked | set(prefix))
+            candidates, _ = budgeted_choices(parent, ctx, blocked | set(prefix), used)
         for key, pick in sorted(
             candidates.items(), key=lambda row: (-row[1]["gain"], row[0])
         ):
-            if monotonic() >= deadline or len(probes) >= DOCUMENT_PROBES:
+            if monotonic() >= deadline or len(probes) >= limit:
                 stop = "TIME_BUDGET" if monotonic() >= deadline else "PROBE_BUDGET"
                 frontier.clear()
                 break
@@ -841,6 +884,15 @@ def document_plan(
                 edit_characters=candidate_cost,
                 score=scoring["score"],
             )
+            if algorithm != DOCUMENT_POLICY:
+                probe["state"] = state_measurements(
+                    result["text"], parent["format"], ctx["queries"][0], scoring
+                )
+            if monotonic() >= deadline:
+                probe["completed_after_deadline"] = True
+                stop = "TIME_BUDGET"
+                frontier.clear()
+                break
             if better_checkpoint(scoring, best):
                 best, path = scoring, route
                 trace = [{"base": picks[path[0]]["gain"]}]
@@ -848,7 +900,7 @@ def document_plan(
                 updated = advance_article(parent, pick)
                 frontier.append((updated, route, versions | {v}, candidate_cost, None))
     report = {
-        "algorithm": DOCUMENT_POLICY,
+        "algorithm": algorithm,
         "source": "LOCAL_TEXT",
         "operations": list(path),
         "status": "FEASIBLE",
@@ -859,7 +911,7 @@ def document_plan(
         "horizon": horizon,
         "trace": trace,
         "probes": probes,
-        "probe_limit": DOCUMENT_PROBES,
+        "probe_limit": limit,
         "selection_metric": incumbent["selection_metric"],
         "incumbent_score": incumbent["score"],
         "checkpoint_score": best["score"],
@@ -882,6 +934,8 @@ def start(
     scope="",
     mode=MODES[0],
     runtime_ms=0,
+    node_budget=0,
+    edit_budget=0,
 ):
     doc = document(store, space, name, revision)
     if doc["format"] not in ("markdown", "text"):
@@ -900,6 +954,11 @@ def start(
         or not 1 <= budget <= 10
         or type(runtime_ms) is not int
         or not 0 <= runtime_ms <= 60000
+        or type(node_budget) is not int
+        or not 0 <= node_budget <= 5000
+        or type(edit_budget) is not int
+        or not 0 <= edit_budget <= 200000
+        or algorithm not in (*ALGORITHMS, "AUTO", *DOCUMENT_POLICIES)
         or mode not in MODES
     ):
         raise ValueError("策略或预算无效")
@@ -922,6 +981,8 @@ def start(
         "algorithm": algorithm,
         "budget": budget,
         "runtime_ms": runtime_ms,
+        "node_budget": node_budget,
+        "edit_budget": edit_budget,
         "stamp": stamp,
         "facts": facts,
         "paused": sorted(paused),
@@ -966,7 +1027,10 @@ def simulate(ctx, state, *, preview=False, skip=()):
     attempted_chars = 0
     selected = []
     allowed = [f["quote"] for f in ctx["facts"]]
-    document_policy = ctx["algorithm"] == DOCUMENT_POLICY
+    algorithm = ctx["algorithm"]
+    document_policy = algorithm in DOCUMENT_POLICIES
+    node_budget = ctx.get("node_budget", 0)
+    cached_path = deque()
     evaluator = (
         LocalEvidence(original, ctx["queries"], allowed)
         if document_policy or not preview
@@ -979,8 +1043,30 @@ def simulate(ctx, state, *, preview=False, skip=()):
     last_plan = None
     while spent < ctx["budget"] and len(checks) < 32:
         remaining = ctx["budget"] - spent
+        remaining_nodes = node_budget - nodes if node_budget else None
         if budget_expired(deadline):
-            report, picks, omitted = timed_stop(ctx["algorithm"]), {}, {}
+            report, picks, omitted = timed_stop(algorithm), {}, {}
+        elif cached_path:
+            key, source_sha, candidate_sha, forecast = cached_path[0]
+            picks, omitted = budgeted_choices(state, ctx, blocked, path_chars)
+            if key in picks and (
+                picks[key]["output"]["details"]["source_sha256"],
+                picks[key]["output"]["details"]["version"],
+            ) == (source_sha, candidate_sha):
+                report = timed_stop(algorithm, reason="VERIFIED_PATH_REPLAY") | {
+                    "operations": [key],
+                    "trace": [{"base": picks[key]["gain"]}],
+                    "fallback": [],
+                    "checkpoint_score": forecast,
+                }
+            else:
+                report = timed_stop(algorithm, reason="VERIFIED_PATH_CHANGED")
+        elif remaining_nodes == 0:
+            report, picks, omitted = (
+                timed_stop(algorithm, reason="SHARED_NODE_BUDGET"),
+                {},
+                {},
+            )
         elif document_policy:
             report, picks, omitted = document_plan(
                 state,
@@ -992,9 +1078,30 @@ def simulate(ctx, state, *, preview=False, skip=()):
                 versions,
                 path_chars,
                 deadline,
+                remaining_nodes,
             )
+            if (algorithm != DOCUMENT_POLICY or node_budget) and report["operations"]:
+                selected_path = tuple(report["operations"])
+                proofs = {tuple(p["path"]): p for p in report["probes"]}
+                cached_path.extend(
+                    (
+                        key,
+                        proofs[selected_path[:i]]["source"],
+                        proofs[selected_path[:i]]["candidate"],
+                        report["checkpoint_score"],
+                    )
+                    for i, key in enumerate(selected_path, 1)
+                )
         else:
-            report, picks, omitted = decide(state, ctx, remaining, blocked, deadline)
+            report, picks, omitted = decide(
+                state,
+                ctx,
+                remaining,
+                blocked,
+                deadline,
+                node_limit=remaining_nodes or 1000,
+                used=path_chars,
+            )
         if budget_expired(deadline):
             report = timed_stop(ctx["algorithm"], report)
         last_plan = report
@@ -1032,6 +1139,10 @@ def simulate(ctx, state, *, preview=False, skip=()):
             "input_sha256": fingerprint(state["text"]),
             "authorized_snapshot": ctx.get("stamp"),
             "remaining_steps": remaining,
+            "remaining_nodes": remaining_nodes,
+            "available_edit_characters": ctx["edit_budget"] - path_chars
+            if ctx.get("edit_budget")
+            else None,
             "completed": list(state["done"]),
             "excluded": dict(omitted),
             "blocked": sorted(blocked),
@@ -1058,6 +1169,18 @@ def simulate(ctx, state, *, preview=False, skip=()):
         verdict, patches, issues, postcheck = audit_candidate(
             state, original, ctx, allowed, pick
         )
+        if verdict == "PASS" and r["details"]["version"] in versions:
+            verdict = "BLOCKED"
+            issues.append(
+                {
+                    "code": "DOCUMENT_CYCLE",
+                    "detail": "候选与当前路径中的既有版本重复",
+                    "start": None,
+                    "end": None,
+                    "severity": verdict,
+                    "document": "candidate",
+                }
+            )
         gain = local_reward(original, after, ctx["queries"])
         edit_chars = r["details"]["edit_cost_chars"]
         attempted_chars += edit_chars
@@ -1067,6 +1190,20 @@ def simulate(ctx, state, *, preview=False, skip=()):
             edit_characters=path_chars + edit_chars,
             attempted_edit_characters=attempted_chars,
         )
+        measured_state = measured_view = None
+        if verdict == "PASS" and algorithm in ("DOCUMENT_H3", "DOCUMENT_H5"):
+            parsed = parse_snapshot(after, state["format"])
+            measured_view = analyze(
+                after, ctx["queries"][0], state["format"], _ir=parsed
+            )
+            measured_state = state_measurements(
+                after,
+                state["format"],
+                ctx["queries"][0],
+                evaluation,
+                snapshot=parsed,
+                view=measured_view,
+            )
         if verdict == "PASS" and budget_expired(deadline):
             verdict = "REVIEW_REQUIRED"
             issues.append(
@@ -1125,6 +1262,7 @@ def simulate(ctx, state, *, preview=False, skip=()):
                 {"prerequisite": pick["prerequisite"]} if "prerequisite" in pick else {}
             ),
             "remaining": ctx["budget"] - spent - 1,
+            **({"state_measurements": measured_state} if measured_state else {}),
         }
         decision["observation"] = {
             "verdict": verdict,
@@ -1139,7 +1277,10 @@ def simulate(ctx, state, *, preview=False, skip=()):
         checks.append(row)
         if verdict != "PASS":
             blocked.add(key)
+            cached_path.clear()
             continue
+        if cached_path:
+            cached_path.popleft()
         path_chars += edit_chars
         spent += 1
         state = advance_article(state, pick)
@@ -1160,7 +1301,7 @@ def simulate(ctx, state, *, preview=False, skip=()):
             ctx["queries"], gain, rounds[-1]["reward"] if rounds else None
         )
         selected.append(pick["strategy"])
-        current = analyze(after, ctx["queries"][0], state["format"])
+        current = measured_view or analyze(after, ctx["queries"][0], state["format"])
         row["diagnosis"] = current["diagnosis"]
         row["blocks"] = len(current["Block"])
         row["version_id"] = digest(ctx["article_id"], ctx["execution_id"], spent, after)
@@ -1439,6 +1580,8 @@ def install(app, store, *, root=None):
         }
         args["scope"] = p.get("scope", "")
         args["runtime_ms"] = p.get("runtime_ms", 0)
+        args["node_budget"] = p.get("node_budget", 0)
+        args["edit_budget"] = p.get("edit_budget", 0)
         ctx, state = start(store, **args)
         proposal = simulate(ctx, state, preview=True)
         save_flow(

@@ -34,3 +34,4 @@
 - BUILD-093 用 `python -m pytest -q tests/integration/test_parameter_matrix093_pg.py tests/unit/test_parameter_matrix093.py` 复验六行业、单元格原句、单位工况和缺项。[结果](results/parameter-matrix-build093.json)
 - BUILD-094 用 `python -m pytest -q tests/integration/test_article_facts094_pg.py` 复验合成事实图。真实五问沿用隔离本机复现入口，仓库留汇总状态和证据计数。[脱敏复验](results/article-facts-build094.json)
 - BUILD-095 运行 `python -m scripts.audit_operations095 本机输出目录` 复算 62 项执行器、独立核验、工作台通用夹具和历史证据。[操作矩阵](results/operations-build095.csv)
+- BUILD-096 用 `python -m pytest -q tests/integration/test_document_horizons096_pg.py` 复验 12 类代理、三种正文探查和三个单独预算对照。[预算结果](results/document-planning-build096.json)
