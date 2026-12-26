@@ -10,6 +10,7 @@ from hashlib import sha256
 from math import ceil, isfinite
 from pathlib import Path
 
+from geo.build_strategy.parameter_matrix import parse_matrix, render_matrix
 from geo.strategies.loader import load_seed
 from geo.verification.numeric_normalizer import normalize as normalize_units
 
@@ -286,6 +287,8 @@ def _move(code, p):
 def _authorized(p, key):
     rows = p.get("facts", [])
     kind = FACTS.get(key)
+    if key == "OP_04A" and p.get("comparison_matrix") is True:
+        kind = "tier_AB_unique_fact"
     if not kind:
         return []
     require(rows, "MISSING_AUTHORIZED_FACT")
@@ -717,6 +720,19 @@ def _replacement(code, p, facts):
             "FAQ_UNSAFE",
         )
         return qa
+    if code == "04A" and p.get("comparison_matrix") is True:
+        require(len(facts) == 1, "AMBIGUOUS_EVIDENCE")
+        fact = facts[0]
+        require(
+            fact.get("exclusive") is True
+            and fact["value"]
+            == fact.get("quote")
+            == fact["subject"] + "参数对比：" + target,
+            "UNBOUND_COMPARISON_MATRIX",
+        )
+        matrix = parse_matrix(target)
+        require(matrix is not None, "INCOMPARABLE_PARAMETER_MATRIX")
+        return target + "\n\n" + render_matrix(matrix)
     if code in ("04A", "04B", "04D", "07A"):
         return _table(code, target, facts)
     if code == "04C":

@@ -1,0 +1,104 @@
+[
+  {
+    "scenario": "教育",
+    "matrix_actions": 1,
+    "dimensions": [
+      2,
+      2
+    ],
+    "unknown_cells": 0,
+    "declared_missing": 0,
+    "inapplicable": 0,
+    "safety": "PASS",
+    "accepted_revision": 2
+  },
+  {
+    "scenario": "消费电子",
+    "matrix_actions": 1,
+    "dimensions": [
+      2,
+      2
+    ],
+    "unknown_cells": 0,
+    "declared_missing": 1,
+    "inapplicable": 0,
+    "safety": "PASS",
+    "accepted_revision": 2
+  },
+  {
+    "scenario": "工业设备",
+    "matrix_actions": 1,
+    "dimensions": [
+      2,
+      2
+    ],
+    "unknown_cells": 0,
+    "declared_missing": 0,
+    "inapplicable": 0,
+    "safety": "PASS",
+    "accepted_revision": 2
+  },
+  {
+    "scenario": "企业软件",
+    "matrix_actions": 1,
+    "dimensions": [
+      2,
+      2
+    ],
+    "unknown_cells": 1,
+    "declared_missing": 0,
+    "inapplicable": 0,
+    "safety": "PASS",
+    "accepted_revision": 2
+  },
+  {
+    "scenario": "生活服务",
+    "matrix_actions": 1,
+    "dimensions": [
+      2,
+      2
+    ],
+    "unknown_cells": 0,
+    "declared_missing": 0,
+    "inapplicable": 1,
+    "safety": "PASS",
+    "accepted_revision": 2
+  },
+  {
+    "scenario": "旅游",
+    "matrix_actions": 1,
+    "dimensions": [
+      2,
+      2
+    ],
+    "unknown_cells": 0,
+    "declared_missing": 0,
+    "inapplicable": 0,
+    "safety": "PASS",
+    "accepted_revision": 2
+  },
+  {
+    "scenario": "mixed-unit",
+    "matrix_actions": 0
+  },
+  {
+    "scenario": "mixed-condition",
+    "matrix_actions": 0
+  },
+  {
+    "scenario": "duplicate-cell",
+    "matrix_actions": 0
+  },
+  {
+    "scenario": "missing-authority",
+    "matrix_actions": 0
+  },
+  {
+    "scenario": "wrong-scope",
+    "matrix_actions": 0
+  },
+  {
+    "scenario": "frozen-source",
+    "matrix_actions": 0
+  }
+]

@@ -37,6 +37,7 @@ from geo.studio.store import Conflict, encoded
 from geo.studio.table_note import (
     accepted_table,
     authorized_note,
+    matrix_source,
     note_query,
     parameter_source,
 )
@@ -69,7 +70,7 @@ EXECUTION_CONTRACT = {
     "executor": EXECUTOR_VERSION,
     "evaluation": EVALUATION_VERSION,
     "prediction": PREDICTION_VERSION,
-    "studio_routes": "092",
+    "studio_routes": "093",
 }
 MODES = (
     "自动推荐",
@@ -356,17 +357,25 @@ def choices(state, context, blocked):
             facts = []
             prerequisites = []
             dependencies = []
+            matrix = False
             if code == "04A":
-                if t[m.end() :].startswith("\n\n| 对象 | 参数与条件 |"):
+                if t[m.end() :].startswith("\n\n| 对象 |"):
                     omitted[op] = "PARAMETER_TABLE_ALREADY_PRESENT"
                     continue
                 facts, prerequisites = parameter_source(
                     context["facts"], target, version
                 )
                 if not facts:
-                    omitted[op] = "MISSING_SAME_VERSION_PARAMETER_SOURCE"
-                    continue
-                dependencies = [p["fact_id"] for p in prerequisites]
+                    sourced = matrix_source(context["facts"], target, version)
+                    if sourced is None:
+                        omitted[op] = "MISSING_SAME_VERSION_PARAMETER_SOURCE"
+                        continue
+                    fact, owners = sourced
+                    facts = prerequisites = [fact]
+                    matrix = True
+                else:
+                    owners = [f["subject"] for f in facts]
+                    dependencies = [p["fact_id"] for p in prerequisites]
             elif code == "04C":
                 note = authorized_note(context["facts"], table, queries, version)
                 if note is None:
@@ -433,6 +442,8 @@ def choices(state, context, blocked):
                 "start": m.start(),
                 "completed": list(set(state["done"]) - {op}),
             }
+            if matrix:
+                data["comparison_matrix"] = True
             if code == "01A":
                 data["entity_anchor"] = re.split("[：:，,]", target, maxsplit=1)[-1][:2]
             hits = []
@@ -455,7 +466,7 @@ def choices(state, context, blocked):
                     "fact_ids": binding["details"]["fact_ids"],
                 }
             for q in queries:
-                if code == "04A" and not all(f["subject"] in q for f in facts):
+                if code == "04A" and not all(owner in q for owner in owners):
                     omitted[op] = "PARAMETER_QUERY_SUBJECTS_MISSING"
                     continue
                 if code == "04C" and not note_query(q, note["subject"], note["metric"]):

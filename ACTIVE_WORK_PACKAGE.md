@@ -1,5 +1,5 @@
-# BUILD-093 · READY
+# BUILD-094 · READY
 
-BUILD-092 已完成 OP_13A、OP_04A、WP13、两轮人工裁决与 OP_04C 的实库和 Chromium 联验。下一项从六行业案例复现多指标、缺项和不适用项，优先完成可由独立证据逐格核验的工作台路径。
+BUILD-093 完成六行业单段多指标表格的隔离实库验收，支持缺项和确切不适用。下一项基于 WP08 图和双时态证据增加文章事实关系，并复跑 GEO-CASE-001 五问。
 
-[BUILD-092 实测](research/results/table-note-flow-build092.json) · [核心队列](CORE_DEVELOPMENT_QUEUE.md)
+[多指标结果](research/results/parameter-matrix-build093.json) · [核心队列](CORE_DEVELOPMENT_QUEUE.md)

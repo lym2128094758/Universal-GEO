@@ -531,20 +531,24 @@
       "id": "BUILD-093",
       "priority": "P0",
       "title": "六行业参数表与复杂结构",
-      "status": "READY",
+      "status": "TESTED",
       "scope": "GEO-CORE-ADVANCE-001",
       "acceptance": "六行业逐格来源、多指标、单位和工况匹配；缺项及不适用显式保留，异常拒绝",
       "dependencies": [
         "BUILD-092"
       ],
-      "evidence": [],
-      "blockers": []
+      "evidence": [
+        "research/results/parameter-matrix-build093.json",
+        "tests/integration/test_parameter_matrix093_pg.py"
+      ],
+      "blockers": [],
+      "commit_ref": "git log --grep=BUILD-093"
     },
     {
       "id": "BUILD-094",
       "priority": "P0",
       "title": "文章级事实关系图与真实五问",
-      "status": "PENDING",
+      "status": "READY",
       "scope": "GEO-CORE-ADVANCE-001",
       "acceptance": "跨段主体、属性、有效期、撤销与冲突可追溯；本机最新版本重跑真实五问",
       "dependencies": [

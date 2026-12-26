@@ -3,6 +3,8 @@
 import re
 from dataclasses import dataclass
 
+from geo.build_strategy.parameter_matrix import parse_matrix
+
 _HEADER = "\n\n| 对象 | 参数与条件 |\n|---|---|\n"
 _ROW = re.compile(r"\| ([一-鿿A-Za-z0-9-]{2,32}) \| ([^|\r\n]+) \|")
 _FIELD = re.compile(
@@ -16,6 +18,59 @@ class TableProjection:
     start: int
     end: int
     source_spans: tuple[tuple[int, int], ...]
+
+
+@dataclass(frozen=True)
+class MatrixProjection(TableProjection):
+    dimensions: tuple[int, int]
+    unspecified_count: int
+
+
+def independently_project_matrix(original, patch, authorized_quotes):
+    """Independently compare the candidate's cells to authorized source coordinates."""
+    start, end = patch["start"], patch["end"]
+    paragraph = original[start:end]
+    prefix = paragraph + "\n\n"
+    if (
+        not patch["after"].startswith(prefix)
+        or (start and not original[:start].endswith("\n\n"))
+        or (end < len(original) and not original[end:].startswith("\n\n"))
+        or original.startswith("---\n")
+        or re.search(r"(?m)^[ \t]*(?:\x60{3}|~{3}|<)", original)
+        or not any(
+            quote.endswith("参数对比：" + paragraph)
+            and quote.split("参数对比：", 1)[0].isalnum()
+            for quote in authorized_quotes
+        )
+    ):
+        return None
+    matrix = parse_matrix(paragraph)
+    if matrix is None:
+        return None
+    addition = patch["after"][len(prefix) :]
+    if addition in original:
+        return None
+    rows = []
+    for line in addition.split("\n"):
+        if not line.startswith("| ") or not line.endswith(" |"):
+            return None
+        rows.append(tuple(line[2:-2].split(" | ")))
+    if (
+        len(rows) != len(matrix.owners) + 2
+        or rows[0] != ("对象", *matrix.headings)
+        or rows[1] != ("---",) * len(rows[0])
+    ):
+        return None
+    for row, owner, observed in zip(rows[2:], matrix.owners, matrix.cells, strict=True):
+        if row != (owner, *(value or "—" for value in observed)):
+            return None
+    return MatrixProjection(
+        end,
+        end + len(addition) + 2,
+        tuple((start + a, start + b) for a, b in matrix.claims),
+        (len(matrix.owners), len(matrix.headings)),
+        matrix.unspecified_count,
+    )
 
 
 def independently_project(original, candidate, authorized_quotes):

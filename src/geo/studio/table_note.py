@@ -2,6 +2,7 @@
 
 from geo.build_strategy import fingerprint
 from geo.build_strategy.engine import conditioned_reading
+from geo.build_strategy.parameter_matrix import parse_matrix
 from geo.build_verify.table_projection import independently_project
 
 
@@ -40,6 +41,24 @@ def parameter_source(facts, paragraph, version):
     return [f | {"version": version} for f in ordered], [
         summaries[0] | {"version": version}
     ]
+
+
+def matrix_source(facts, paragraph, version):
+    matrix = parse_matrix(paragraph)
+    if matrix is None:
+        return None
+    found = [
+        fact
+        for fact in facts
+        if fact["kind"] == "tier_AB_unique_fact"
+        and fact.get("exclusive") is True
+        and not fact.get("fragment")
+        and fact.get("source_version") is not None
+        and fact["value"] == fact["quote"] == fact["subject"] + "参数对比：" + paragraph
+    ]
+    if len(found) != 1:
+        return None
+    return found[0] | {"version": version}, matrix.owners
 
 
 def accepted_table(store, space, name, revision, doc, scope, facts):

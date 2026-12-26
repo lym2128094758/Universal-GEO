@@ -9,6 +9,7 @@ from hashlib import sha256
 from geo.build_verify.table_projection import (
     independently_match_note,
     independently_project,
+    independently_project_matrix,
 )
 from geo.verification.evidence_alignment import (
     compare_evidence,
@@ -193,17 +194,16 @@ def verify(
         finding(failure, "冻结位置或补丁无法按原文精确复原")
     projection = None
     if allow_parameter_table and not items and source_sha256 == actual and patches:
-        projection = independently_project(
-            original,
-            candidate,
-            [
-                item.data.decode()
-                for item in evidence
-                if item.approved
-                and item.valid_from <= now
-                and (item.valid_until is None or now < item.valid_until)
-            ],
-        )
+        quotes = [
+            item.data.decode()
+            for item in evidence
+            if item.approved
+            and item.valid_from <= now
+            and (item.valid_until is None or now < item.valid_until)
+        ]
+        projection = independently_project(original, candidate, quotes)
+        if projection is None and len(patches) == 1:
+            projection = independently_project_matrix(original, patches[0], quotes)
         if projection is not None:
             start = projection.source_spans[0][0]
             end = projection.start
