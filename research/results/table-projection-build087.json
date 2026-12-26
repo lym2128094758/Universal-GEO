@@ -1,0 +1,28 @@
+{
+  "scope": "SYNTHETIC_LOCAL",
+  "operation": "OP_04A",
+  "prerequisite": "BOUND",
+  "source_sha256": "fb66aead674e906b799b254eb5c04727a2cdb6839a59d929a7d98613e04551a7",
+  "candidate_sha256": "f89481c6ab678a93c761bef39135c4a405022fb209a6418cce94bdc0d394b4e6",
+  "source_spans": [
+    [
+      12,
+      33
+    ],
+    [
+      33,
+      54
+    ]
+  ],
+  "table_span": [
+    54,
+    138
+  ],
+  "row_projection": "EXACT",
+  "document_gate": "BLOCKED",
+  "findings": [
+    "TABLE_OR_CITATION_CHANGED",
+    "UNSUPPORTED_CLAIM"
+  ],
+  "publication": false
+}

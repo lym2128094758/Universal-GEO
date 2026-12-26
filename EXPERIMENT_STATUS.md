@@ -14,4 +14,6 @@
 |BUILD-081–084|真实执行路径归因、可达分支枚举、万字符长文与共同预算| `tests/integration/test_policy_attribution081_pg.py`、`studio_planning082_pg.py`、`studio_planning084_pg.py` |
 |BUILD-086|完整独家匿名案例接入与八类负例| `tests/integration/test_redacted086_pg.py` |
 
+BUILD-087 合成参数表的独立投影逐字复核表头、每行指标条件与原文跨度。默认整稿写入门判定保持 BLOCKED。[合成回执](research/results/table-projection-build087.json)
+
 已登记的历史合成语料可做复算。未见测试集、跨行业正式外推、独立人工标签与平台因果验证继续等待相应观测。

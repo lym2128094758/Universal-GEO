@@ -24,3 +24,5 @@
 - 匿名案例与全文核验。通过隔离数据库运行 `tests/integration/test_redacted086_pg.py` 与 `test_exclusive076_pg.py`。逐项能力的登记点在 [BUILD-086 操作矩阵](results/operations-build086.csv)。
 
 项目账号、个人 Git 身份、真实客户正文、原始模型回执、浏览器数据、数据库、权重、虚拟环境及缓存均不在同步目录。外部论文仅保留出处。验收报告中的统计用于工程和科研复核，生产决策须使用充分的独立证据。
+
+- BUILD-087 单次真实执行器复现。运行 `python -m scripts.probe_table087 本机输出.json`，核对独立表格逐行原文与默认整稿门。

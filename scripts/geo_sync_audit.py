@@ -2,6 +2,7 @@
 
 import re
 import subprocess
+import sys
 from collections import Counter
 from pathlib import Path
 
@@ -128,9 +129,61 @@ def checked_digest(secret, path, lines):
     return bool(DIGEST_FIELD.fullmatch(lines[secret.line_number - 1]))
 
 
+def inspect_text(path, content):
+    lines = content.splitlines()
+    findings = [
+        {"path": path, "line": number, "type": reason}
+        for number, line in enumerate(lines, 1)
+        for reason, needle in HARD_MARKERS.items()
+        if needle.search(line)
+    ]
+    reviewed = 0
+    if path != "uv.lock":
+        for secret in _process_line_based_plugins(list(enumerate(lines, 1)), path):
+            if checked_digest(secret, path, lines):
+                reviewed += 1
+            else:
+                findings.append(
+                    {"path": path, "line": secret.line_number, "type": secret.type}
+                )
+    return findings, reviewed
+
+
+def inspect_worktree(repo, paths):
+    root = repo.resolve()
+    findings = []
+    with default_settings():
+        for path in paths:
+            name = Path(path).as_posix()
+            file = repo / path
+            if (
+                excluded_path(name)
+                or file.is_symlink()
+                or not file.resolve().is_relative_to(root)
+            ):
+                findings.append({"path": name, "type": "excluded-path"})
+                continue
+            try:
+                text = file.read_text(encoding="utf-8-sig")
+            except (OSError, UnicodeDecodeError):
+                findings.append({"path": name, "type": "unreadable-or-binary"})
+                continue
+            detected, _reviewed = inspect_text(name, text)
+            findings.extend(detected)
+    return findings
+
+
 def inspect_history(repo, ref, *, private_files=()):
     markers = protected_sentences(private_files)
     commits = git(repo, "rev-list", "--count", ref).decode().strip()
+    local_contacts = {
+        address.lower()
+        for address in git(repo, "log", "--format=%ae%n%ce", ref).splitlines()
+        if b"@" in address
+        and not address.lower().endswith(
+            (b".local", b".invalid", b"@users.noreply.github.com")
+        )
+    }
     objects = git(repo, "rev-list", "--objects", ref)
     catalog = git(
         repo,
@@ -192,22 +245,13 @@ def inspect_history(repo, ref, *, private_files=()):
                         re.MULTILINE,
                     )
                 )
+            if any(address in content.lower().encode() for address in local_contacts):
+                findings.append({"path": path, "type": "local-git-identity-in-content"})
             if any(fragment in content for fragment in markers):
                 findings.append({"path": path, "type": "retained-private-source-match"})
-            lines = content.splitlines()
-            for number, line in enumerate(lines, 1):
-                for reason, needle in HARD_MARKERS.items():
-                    if needle.search(line):
-                        findings.append({"path": path, "line": number, "type": reason})
-            if path == "uv.lock":
-                continue
-            for secret in _process_line_based_plugins(list(enumerate(lines, 1)), path):
-                if checked_digest(secret, path, lines):
-                    reviewed_digests += 1
-                else:
-                    findings.append(
-                        {"path": path, "line": secret.line_number, "type": secret.type}
-                    )
+            detected, reviewed = inspect_text(path, content)
+            findings.extend(detected)
+            reviewed_digests += reviewed
         stream.stdin.close()
     return {
         "ref": ref,
@@ -220,3 +264,10 @@ def inspect_history(repo, ref, *, private_files=()):
         ),
         "findings": findings,
     }
+
+
+if __name__ == "__main__":
+    alerts = inspect_worktree(Path.cwd(), sys.argv[1:])
+    for alert in alerts:
+        print(f"{alert['path']}:{alert.get('line', 0)} {alert['type']}")
+    raise SystemExit(1 if alerts else 0)

@@ -41,6 +41,11 @@ def test_detached_projection_preserves_commit_graph_and_file_bytes(tmp_path):
         git(mirror, "log", "--format=%ae").decode().splitlines() == [NEUTRAL_EMAIL] * 2
     )
     assert project_history(repo, mirror, second) == projected
+    page.write_text("reviewed follow-up\n", encoding="utf8")
+    third = commit(repo, "verified follow-up")
+    follow_up = project_history(repo, mirror, third)
+    assert follow_up != projected
+    git(mirror, "merge-base", "--is-ancestor", projected, follow_up)
 
 
 def test_audit_checks_deleted_paths_and_local_source_matches(tmp_path):

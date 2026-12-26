@@ -11,13 +11,14 @@
       "id": "GEO-GITHUB-001",
       "priority": "P0",
       "title": "私有 GitHub 安全同步与可复现研究入口",
-      "status": "SYNC_RECEIPT",
+      "status": "TESTED",
       "scope": "私有归属、全历史审查、独立身份投影、统一入口、回读远程",
       "acceptance": "源历史与独立镜像一致，目标 Private，普通推送，远程 main 回读",
       "dependencies": [],
       "evidence": [
         "docs/github-sync.md",
-        "research/README.md",
+        "research/source-index.csv",
+        "首次远程提交 3a5c198",
         "本地同步回执"
       ],
       "blockers": []
@@ -431,8 +432,13 @@
         "BUILD-078",
         "BUILD-086"
       ],
-      "evidence": [],
-      "blockers": []
+      "evidence": [
+        "research/results/table-projection-build087.json",
+        "tests/unit/test_table_projection087.py"
+      ],
+      "blockers": [
+        "整稿 WP13 门对新增表结构及单元格仍需独立复核"
+      ]
     }
   ],
   "instruction_record": "D:/gpt/outputs/GEO-SYSTEM-BUILD-065/指令和源码标识.json"

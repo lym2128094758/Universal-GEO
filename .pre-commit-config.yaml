@@ -9,5 +9,4 @@ repos:
       - id: detect-secrets
         name: Detect secrets
         language: system
-        entry: uv run --locked detect-secrets-hook --baseline .secrets.baseline
-        exclude: ^uv\.lock$
+        entry: uv run --locked python scripts/geo_sync_audit.py
