@@ -1,0 +1,38 @@
+{
+  "work_package": "BUILD-134",
+  "blinded_panels": 36,
+  "paired_rule_assessments": 72,
+  "review_status": "WAITING_FOR_HUMAN_REVIEW",
+  "received_human_files": 0,
+  "rule_decisions": {
+    "PASS": 38,
+    "BLOCKED": 28,
+    "REVIEW_REQUIRED": 6
+  },
+  "review_fraction": 0.08333333333333333,
+  "automatic_pass_fraction": 0.5277777777777778,
+  "false_block_fraction": null,
+  "unsafe_pass_fraction": null,
+  "human_reviewed_arm_counts": {},
+  "label_resolution": {
+    "UNOBSERVED": 72
+  },
+  "rule_level_support": {
+    "OWNER_OR_RELATION_CHANGED": 27,
+    "SCOPED_FACT_LOST": 27,
+    "TABLE_OR_CITATION_CHANGED": 12,
+    "ORIGINAL_CLAIM_OMITTED": 3,
+    "NUMERIC_OR_UNIT_CONFLICT": 1,
+    "CROSS_PARAGRAPH_ORDER": 3,
+    "UNSUPPORTED_CLAIM": 1,
+    "HEADING_UNBOUND": 1,
+    "CITATION_UNVERIFIED": 3
+  },
+  "single_decisive_rule_count_lower_bound": {
+    "ORIGINAL_CLAIM_OMITTED": 2,
+    "NUMERIC_OR_UNIT_CONFLICT": 1,
+    "CROSS_PARAGRAPH_ORDER": 3
+  },
+  "rerun_verification_seconds": 0.26313,
+  "raw_labels_redistributed": false
+}
