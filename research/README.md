@@ -38,3 +38,5 @@
 - BUILD-097 用 `python -m scripts.audit_reward097 本机结果.json` 复算六类收益登记、六种评分及切分差异。[收益审计](results/reward-audit-build097.json)
 - BUILD-098 用 `python -m scripts.build_corpus098 本机目录` 重建六行业的全文、逐问原句与来源区间，生成结果与冻结清单可直接比对。[冻结清单](corpus/manifest-build098.json)
 - BUILD-099 用 `python -m scripts.run_pipeline099 本机目录`、`python -m scripts.retrieval_compare099 本机目录`（另一次加 `--verified-candidate`）和 `python -m scripts.summarize_pipeline099 本机目录` 复算。模型及检索后端必须是已验的本地版本。[脱敏统计](results/pipeline-build099-summary.json)
+
+- BUILD-100 系统综合验收及复现基线。[综合验收记录](results/system-acceptance-build100.json)

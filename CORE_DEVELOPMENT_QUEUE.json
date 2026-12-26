@@ -654,11 +654,80 @@
       "id": "BUILD-100",
       "priority": "P0",
       "title": "第一次全系统综合验收",
-      "status": "READY",
+      "status": "TESTED",
       "scope": "GEO-CORE-ADVANCE-001",
       "acceptance": "精确源码、全量与独立实库、六篇逐轮全文、二十项交付并生成后续队列",
       "dependencies": [
         "BUILD-099"
+      ],
+      "evidence": [
+        "research/results/system-acceptance-build100.json",
+        "tests/integration/test_ops2_pg.py"
+      ],
+      "blockers": [],
+      "commit_ref": "git log --grep=BUILD-100"
+    },
+    {
+      "id": "BUILD-101",
+      "priority": "P0",
+      "title": "独立查询回声硬门",
+      "status": "READY",
+      "scope": "GEO-CORE-ADVANCE-001",
+      "acceptance": "同版查询、授权答句、无查询上下文及工作台选稿复验",
+      "dependencies": [
+        "BUILD-100"
+      ],
+      "evidence": [],
+      "blockers": []
+    },
+    {
+      "id": "BUILD-102",
+      "priority": "P0",
+      "title": "复杂表格及授权一致性",
+      "status": "PENDING",
+      "scope": "GEO-CORE-ADVANCE-001",
+      "acceptance": "多指标表注、混合工况、同版来源和撤权事务的实库回放",
+      "dependencies": [
+        "BUILD-101"
+      ],
+      "evidence": [],
+      "blockers": []
+    },
+    {
+      "id": "BUILD-103",
+      "priority": "P1",
+      "title": "结构化摘要与独立问答正文",
+      "status": "PENDING",
+      "scope": "GEO-CORE-ADVANCE-001",
+      "acceptance": "授权事实最小编辑，独立核验及人工裁决回放",
+      "dependencies": [
+        "BUILD-102"
+      ],
+      "evidence": [],
+      "blockers": []
+    },
+    {
+      "id": "BUILD-104",
+      "priority": "P1",
+      "title": "多轮状态与候选替代提供者",
+      "status": "PENDING",
+      "scope": "GEO-CORE-ADVANCE-001",
+      "acceptance": "同预算实作三至五轮，覆盖联合依赖及替代方案",
+      "dependencies": [
+        "BUILD-103"
+      ],
+      "evidence": [],
+      "blockers": []
+    },
+    {
+      "id": "BUILD-105",
+      "priority": "P1",
+      "title": "未见组模型实验与独立审核",
+      "status": "PENDING",
+      "scope": "GEO-CORE-ADVANCE-001",
+      "acceptance": "扩大分层未见样本，冻结独立标签与配对统计",
+      "dependencies": [
+        "BUILD-104"
       ],
       "evidence": [],
       "blockers": []

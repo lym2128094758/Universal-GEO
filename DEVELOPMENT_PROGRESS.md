@@ -1,6 +1,6 @@
 # 研发进度
 
-当前本机部署 BUILD-086，研发进度至 BUILD-099。指定私有仓库已完成首次同步。局部任务、待验收项目与历史日志分别在 [核心队列](CORE_DEVELOPMENT_QUEUE.md)、[执行状态](ACTIVE_WORK_PACKAGE.md) 和 [历史进度](SYSTEM_BUILD_PROGRESS.md)。
+当前本机部署 BUILD-086，研发进度至 BUILD-100。指定私有仓库已完成首次同步。局部任务、待验收项目与历史日志分别在 [核心队列](CORE_DEVELOPMENT_QUEUE.md)、[执行状态](ACTIVE_WORK_PACKAGE.md) 和 [历史进度](SYSTEM_BUILD_PROGRESS.md)。
 
 |阶段|已完成内容|主要证据|
 |---|---|---|
@@ -26,3 +26,5 @@
 |GEO-GITHUB-001|仓库入口、历史清查、版本脱敏和可重复同步|[同步规范](docs/github-sync.md)|
 
 每个独立任务以真实能力、运行证据和缺测范围更新此表、总报告、实验和操作矩阵。更新时间和提交可由 Git 核对。
+
+BUILD-100 完成综合离线验收。BUILD-100 精确冻结源码 `e5cfcca` 全量通过 1,241 项，独立工作台通过 6 项，独立解压通过 16 项。正文应用与 BUILD-099 一致，引文集成夹具复验只含书目信息的拒绝、完整授权成功和撤销。数据库迁移从 0026 到空再回到 0026，三线程短时恢复完成 24 次诊断。 [综合验收记录](research/results/system-acceptance-build100.json)
