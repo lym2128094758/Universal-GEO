@@ -1,0 +1,35 @@
+{
+  "work_package": "BUILD-130",
+  "upstream": "BUILD-118/119",
+  "paired_descriptive_ledger_records": 12,
+  "replayed_at": "2026-12-26T16:37:46.456686+00:00",
+  "unique_families": 12,
+  "linked_generation_runs": 48,
+  "positive_equal_negative": [
+    2,
+    10,
+    0
+  ],
+  "state_distribution_existing_registry": {
+    "S2_CANDIDATE_DSL": 18
+  },
+  "test_drift_eligibility": "INSUFFICIENT_INDEPENDENT_REAL_FAMILIES",
+  "policy_projection_alerts": [
+    "NEVER_VERIFIED",
+    "OBSERVATION_SUSPENDED"
+  ],
+  "training_snapshot_quality": {
+    "input": 12,
+    "retained": 0,
+    "rejected": {
+      "CONSENT_BLOCKED": 12
+    },
+    "splits": {},
+    "usage": {},
+    "labels": {},
+    "families": 0
+  },
+  "propensity_identified": false,
+  "trained_models": 0,
+  "formal_weights_changed": false
+}
