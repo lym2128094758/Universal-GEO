@@ -302,7 +302,7 @@
       "id": "BUILD-081",
       "priority": "P1",
       "title": "正文操作配对边际和顺序归因",
-      "status": "IN_PROGRESS",
+      "status": "TESTED",
       "scope": "复用同版本正文与真实执行器建立操作有无及可行顺序比较，区分观察与因果",
       "acceptance": "固定查询、授权、过程与结果口径；不可到达的臂记缺测，核对前置和成本",
       "dependencies": [
@@ -310,6 +310,24 @@
         "BUILD-078",
         "BUILD-079",
         "BUILD-080"
+      ],
+      "evidence": [
+        "D:/gpt/outputs/GEO-SYSTEM-BUILD-081"
+      ],
+      "blockers": [],
+      "commit_ref": "git log --grep=BUILD-081"
+    },
+    {
+      "id": "BUILD-082",
+      "priority": "P1",
+      "title": "真实长文编辑下的规划预算对照",
+      "status": "IN_PROGRESS",
+      "scope": "冻结同一长文、授权、查询和文本编辑步数，比较实际改文、核验及安全回退",
+      "acceptance": "列出证据窗口、运行时间、求解状态、节点单位、最终覆盖和缺测，不混报最优性",
+      "dependencies": [
+        "BUILD-070",
+        "BUILD-080",
+        "BUILD-081"
       ],
       "evidence": [],
       "blockers": []
