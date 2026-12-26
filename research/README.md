@@ -52,3 +52,5 @@
 - BUILD-104 复验同预算的多源规划、历史撤权回退和冲突控制。[多源规划复验](results/term-providers-build104.json)
 
 - BUILD-105 扩大分层未见组，留存样本摘要、独立核验、检索主比较及[复现协议](panel-build105-protocol.md)。[未见组扩展复验](results/panel-summary-build105.json)
+
+- BUILD-106 用准确授权、其他主体与同主体无关答句复验事实和问答范围。[地点问答复验](results/qa-location-build106.json)

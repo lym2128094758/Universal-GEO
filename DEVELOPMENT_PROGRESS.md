@@ -1,6 +1,6 @@
 # 研发进度
 
-当前本机部署 BUILD-086，研发进度至 BUILD-105。指定私有仓库已完成首次同步。局部任务、待验收项目与历史日志分别在 [核心队列](CORE_DEVELOPMENT_QUEUE.md)、[执行状态](ACTIVE_WORK_PACKAGE.md) 和 [历史进度](SYSTEM_BUILD_PROGRESS.md)。
+当前本机部署 BUILD-086，研发进度至 BUILD-106。指定私有仓库已完成首次同步。局部任务、待验收项目与历史日志分别在 [核心队列](CORE_DEVELOPMENT_QUEUE.md)、[执行状态](ACTIVE_WORK_PACKAGE.md) 和 [历史进度](SYSTEM_BUILD_PROGRESS.md)。
 
 |阶段|已完成内容|主要证据|
 |---|---|---|
@@ -40,3 +40,5 @@ BUILD-103 的 OP_02B 在隔离实库从 OP_02A 读取封闭格式要点，独立
 BUILD-104 在隔离实库复验同一标题实体前置与多条等价术语证据。四类方法在五步与共同预算下均达到 0.50 局部覆盖增益，各保留 94 个编辑字符。撤权后原计划返回 409，重新规划可使用仍有效的同义证据。相反术语关系被阻断。35 项关联回归通过。 [多源规划复验](research/results/term-providers-build104.json)
 
 BUILD-105 冻结了六行业 12 篇常规页和表格页，共 108 问。Qwen 完成 36 次本机响应，2 个候选通过独立核验。两类检索视图共 77,760 条观测。RRF 自然段 256 Token 主比较 G04 对原稿覆盖差为 0.0000，共 96 个配对问。已生成 36 组方法匿名的人工评审材料，独立人工标签待回收。 [未见组扩展复验](research/results/panel-summary-build105.json)
+
+BUILD-106 复验问答字面有据但答非所问的情形。可信地点问句新增同主体、同事项和明确地点检查。授权答句无地点、答错事项、涉及其他主体或用途不明确时转人工复核。实际工作台保留原稿，第 1 版未增加新版本。49 项关联回归通过。 [地点问答复验](research/results/qa-location-build106.json)

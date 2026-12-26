@@ -761,11 +761,28 @@
       "id": "BUILD-106",
       "priority": "P0",
       "title": "独立检查地点问答的主体及事项",
-      "status": "READY",
+      "status": "TESTED",
       "scope": "GEO-CORE-ADVANCE-001",
       "acceptance": "同版可信查询、原文或有效证据，以及同主体和事项的明确地点；关联错误转复核",
       "dependencies": [
         "BUILD-103"
+      ],
+      "evidence": [
+        "research/results/qa-location-build106.json",
+        "tests/unit/test_qa_location106.py"
+      ],
+      "blockers": [],
+      "commit_ref": "git log --grep=BUILD-106"
+    },
+    {
+      "id": "BUILD-107",
+      "priority": "P1",
+      "title": "人工评审输入与一致性核对",
+      "status": "READY",
+      "scope": "GEO-CORE-ADVANCE-001",
+      "acceptance": "固定方法匿名批次、核对两个完整回执、登记缺失和分歧，输出独立一致性",
+      "dependencies": [
+        "BUILD-106"
       ],
       "evidence": [],
       "blockers": []

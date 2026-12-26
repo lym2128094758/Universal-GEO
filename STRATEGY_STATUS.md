@@ -21,6 +21,7 @@
 |参数摘要|OP_02B 在限定人工入口对同一主体的完整工况句逐字摘录。OP_02A 与 WP13 分别给出原文坐标。[摘要实库复验](research/results/extractive-summary-build103.json)|
 |替代证据|OP_15E 仍须同版标题实体和可定位术语关系。逐字一致的多份有效来源可选一份绑定，替代来源另行登记。[多源规划复验](research/results/term-providers-build104.json)|
 |扩大实验|BUILD-105 追加六行业各一篇常规页和表格页，28 项正文路由的冻结覆盖口径继续沿用。[未见组扩展复验](research/results/panel-summary-build105.json)|
+|地点问答|OP_03C 仍走独立核验。完整授权还须匹配已知地点问句的主体、事项与地点。[地点问答复验](research/results/qa-location-build106.json)|
 |已知工程缺口|OP_10A 的候选涉及原命题遗漏，保持人工复核。复杂表格、跨段或跨指标表格仍待实证。|
 |正式生命周期|S0–S13 的变化有审核流程；合成影子与生产样本资格分开。|
 
