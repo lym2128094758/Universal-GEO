@@ -1,0 +1,3018 @@
+{
+  "work_package": "BUILD-127",
+  "scope": "GEO_REAL_V2_FROZEN_OFFLINE_RETRIEVAL",
+  "families": 12,
+  "assigned_rows": 2160,
+  "variants": {
+    "fixed/bm25/120": {
+      "DETERMINISTIC_SPLIT": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "headroom": 3,
+        "ceiling": 9,
+        "checked_changed": 12,
+        "candidate_missing": 0,
+        "original_fallback": 0,
+        "changed_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "rule_verdicts": {
+          "PASS": 12
+        }
+      },
+      "QWEN_BOUNDARY": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "headroom": 3,
+        "ceiling": 9,
+        "checked_changed": 12,
+        "candidate_missing": 0,
+        "original_fallback": 0,
+        "changed_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "rule_verdicts": {
+          "PASS": 12
+        }
+      },
+      "QWEN_FULL": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "headroom": 3,
+        "ceiling": 9,
+        "checked_changed": 0,
+        "candidate_missing": 12,
+        "original_fallback": 12,
+        "changed_up_equal_down": [
+          0,
+          0,
+          0
+        ],
+        "rule_verdicts": {
+          "BLOCKED": 12
+        }
+      }
+    },
+    "fixed/bm25/256": {
+      "DETERMINISTIC_SPLIT": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "headroom": 3,
+        "ceiling": 9,
+        "checked_changed": 12,
+        "candidate_missing": 0,
+        "original_fallback": 0,
+        "changed_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "rule_verdicts": {
+          "PASS": 12
+        }
+      },
+      "QWEN_BOUNDARY": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "headroom": 3,
+        "ceiling": 9,
+        "checked_changed": 12,
+        "candidate_missing": 0,
+        "original_fallback": 0,
+        "changed_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "rule_verdicts": {
+          "PASS": 12
+        }
+      },
+      "QWEN_FULL": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "headroom": 3,
+        "ceiling": 9,
+        "checked_changed": 0,
+        "candidate_missing": 12,
+        "original_fallback": 12,
+        "changed_up_equal_down": [
+          0,
+          0,
+          0
+        ],
+        "rule_verdicts": {
+          "BLOCKED": 12
+        }
+      }
+    },
+    "fixed/bm25/512": {
+      "DETERMINISTIC_SPLIT": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "headroom": 2,
+        "ceiling": 10,
+        "checked_changed": 12,
+        "candidate_missing": 0,
+        "original_fallback": 0,
+        "changed_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "rule_verdicts": {
+          "PASS": 12
+        }
+      },
+      "QWEN_BOUNDARY": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "headroom": 2,
+        "ceiling": 10,
+        "checked_changed": 12,
+        "candidate_missing": 0,
+        "original_fallback": 0,
+        "changed_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "rule_verdicts": {
+          "PASS": 12
+        }
+      },
+      "QWEN_FULL": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "headroom": 2,
+        "ceiling": 10,
+        "checked_changed": 0,
+        "candidate_missing": 12,
+        "original_fallback": 12,
+        "changed_up_equal_down": [
+          0,
+          0,
+          0
+        ],
+        "rule_verdicts": {
+          "BLOCKED": 12
+        }
+      }
+    },
+    "fixed/bm25/1024": {
+      "DETERMINISTIC_SPLIT": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "headroom": 2,
+        "ceiling": 10,
+        "checked_changed": 12,
+        "candidate_missing": 0,
+        "original_fallback": 0,
+        "changed_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "rule_verdicts": {
+          "PASS": 12
+        }
+      },
+      "QWEN_BOUNDARY": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "headroom": 2,
+        "ceiling": 10,
+        "checked_changed": 12,
+        "candidate_missing": 0,
+        "original_fallback": 0,
+        "changed_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "rule_verdicts": {
+          "PASS": 12
+        }
+      },
+      "QWEN_FULL": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "headroom": 2,
+        "ceiling": 10,
+        "checked_changed": 0,
+        "candidate_missing": 12,
+        "original_fallback": 12,
+        "changed_up_equal_down": [
+          0,
+          0,
+          0
+        ],
+        "rule_verdicts": {
+          "BLOCKED": 12
+        }
+      }
+    },
+    "fixed/bm25/2048": {
+      "DETERMINISTIC_SPLIT": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "headroom": 2,
+        "ceiling": 10,
+        "checked_changed": 12,
+        "candidate_missing": 0,
+        "original_fallback": 0,
+        "changed_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "rule_verdicts": {
+          "PASS": 12
+        }
+      },
+      "QWEN_BOUNDARY": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "headroom": 2,
+        "ceiling": 10,
+        "checked_changed": 12,
+        "candidate_missing": 0,
+        "original_fallback": 0,
+        "changed_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "rule_verdicts": {
+          "PASS": 12
+        }
+      },
+      "QWEN_FULL": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "headroom": 2,
+        "ceiling": 10,
+        "checked_changed": 0,
+        "candidate_missing": 12,
+        "original_fallback": 12,
+        "changed_up_equal_down": [
+          0,
+          0,
+          0
+        ],
+        "rule_verdicts": {
+          "BLOCKED": 12
+        }
+      }
+    },
+    "fixed/bge_m3_pgvector/120": {
+      "DETERMINISTIC_SPLIT": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          1,
+          11,
+          0
+        ],
+        "headroom": 9,
+        "ceiling": 3,
+        "checked_changed": 12,
+        "candidate_missing": 0,
+        "original_fallback": 0,
+        "changed_up_equal_down": [
+          1,
+          11,
+          0
+        ],
+        "rule_verdicts": {
+          "PASS": 12
+        }
+      },
+      "QWEN_BOUNDARY": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          1,
+          11,
+          0
+        ],
+        "headroom": 9,
+        "ceiling": 3,
+        "checked_changed": 12,
+        "candidate_missing": 0,
+        "original_fallback": 0,
+        "changed_up_equal_down": [
+          1,
+          11,
+          0
+        ],
+        "rule_verdicts": {
+          "PASS": 12
+        }
+      },
+      "QWEN_FULL": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "headroom": 9,
+        "ceiling": 3,
+        "checked_changed": 0,
+        "candidate_missing": 12,
+        "original_fallback": 12,
+        "changed_up_equal_down": [
+          0,
+          0,
+          0
+        ],
+        "rule_verdicts": {
+          "BLOCKED": 12
+        }
+      }
+    },
+    "fixed/bge_m3_pgvector/256": {
+      "DETERMINISTIC_SPLIT": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          0,
+          10,
+          2
+        ],
+        "headroom": 3,
+        "ceiling": 9,
+        "checked_changed": 12,
+        "candidate_missing": 0,
+        "original_fallback": 0,
+        "changed_up_equal_down": [
+          0,
+          10,
+          2
+        ],
+        "rule_verdicts": {
+          "PASS": 12
+        }
+      },
+      "QWEN_BOUNDARY": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          0,
+          10,
+          2
+        ],
+        "headroom": 3,
+        "ceiling": 9,
+        "checked_changed": 12,
+        "candidate_missing": 0,
+        "original_fallback": 0,
+        "changed_up_equal_down": [
+          0,
+          10,
+          2
+        ],
+        "rule_verdicts": {
+          "PASS": 12
+        }
+      },
+      "QWEN_FULL": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "headroom": 3,
+        "ceiling": 9,
+        "checked_changed": 0,
+        "candidate_missing": 12,
+        "original_fallback": 12,
+        "changed_up_equal_down": [
+          0,
+          0,
+          0
+        ],
+        "rule_verdicts": {
+          "BLOCKED": 12
+        }
+      }
+    },
+    "fixed/bge_m3_pgvector/512": {
+      "DETERMINISTIC_SPLIT": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "headroom": 1,
+        "ceiling": 11,
+        "checked_changed": 12,
+        "candidate_missing": 0,
+        "original_fallback": 0,
+        "changed_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "rule_verdicts": {
+          "PASS": 12
+        }
+      },
+      "QWEN_BOUNDARY": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "headroom": 1,
+        "ceiling": 11,
+        "checked_changed": 12,
+        "candidate_missing": 0,
+        "original_fallback": 0,
+        "changed_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "rule_verdicts": {
+          "PASS": 12
+        }
+      },
+      "QWEN_FULL": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "headroom": 1,
+        "ceiling": 11,
+        "checked_changed": 0,
+        "candidate_missing": 12,
+        "original_fallback": 12,
+        "changed_up_equal_down": [
+          0,
+          0,
+          0
+        ],
+        "rule_verdicts": {
+          "BLOCKED": 12
+        }
+      }
+    },
+    "fixed/bge_m3_pgvector/1024": {
+      "DETERMINISTIC_SPLIT": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "headroom": 1,
+        "ceiling": 11,
+        "checked_changed": 12,
+        "candidate_missing": 0,
+        "original_fallback": 0,
+        "changed_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "rule_verdicts": {
+          "PASS": 12
+        }
+      },
+      "QWEN_BOUNDARY": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "headroom": 1,
+        "ceiling": 11,
+        "checked_changed": 12,
+        "candidate_missing": 0,
+        "original_fallback": 0,
+        "changed_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "rule_verdicts": {
+          "PASS": 12
+        }
+      },
+      "QWEN_FULL": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "headroom": 1,
+        "ceiling": 11,
+        "checked_changed": 0,
+        "candidate_missing": 12,
+        "original_fallback": 12,
+        "changed_up_equal_down": [
+          0,
+          0,
+          0
+        ],
+        "rule_verdicts": {
+          "BLOCKED": 12
+        }
+      }
+    },
+    "fixed/bge_m3_pgvector/2048": {
+      "DETERMINISTIC_SPLIT": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "headroom": 1,
+        "ceiling": 11,
+        "checked_changed": 12,
+        "candidate_missing": 0,
+        "original_fallback": 0,
+        "changed_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "rule_verdicts": {
+          "PASS": 12
+        }
+      },
+      "QWEN_BOUNDARY": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "headroom": 1,
+        "ceiling": 11,
+        "checked_changed": 12,
+        "candidate_missing": 0,
+        "original_fallback": 0,
+        "changed_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "rule_verdicts": {
+          "PASS": 12
+        }
+      },
+      "QWEN_FULL": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "headroom": 1,
+        "ceiling": 11,
+        "checked_changed": 0,
+        "candidate_missing": 12,
+        "original_fallback": 12,
+        "changed_up_equal_down": [
+          0,
+          0,
+          0
+        ],
+        "rule_verdicts": {
+          "BLOCKED": 12
+        }
+      }
+    },
+    "fixed/rrf/120": {
+      "DETERMINISTIC_SPLIT": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          1,
+          11,
+          0
+        ],
+        "headroom": 5,
+        "ceiling": 7,
+        "checked_changed": 12,
+        "candidate_missing": 0,
+        "original_fallback": 0,
+        "changed_up_equal_down": [
+          1,
+          11,
+          0
+        ],
+        "rule_verdicts": {
+          "PASS": 12
+        }
+      },
+      "QWEN_BOUNDARY": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          1,
+          11,
+          0
+        ],
+        "headroom": 5,
+        "ceiling": 7,
+        "checked_changed": 12,
+        "candidate_missing": 0,
+        "original_fallback": 0,
+        "changed_up_equal_down": [
+          1,
+          11,
+          0
+        ],
+        "rule_verdicts": {
+          "PASS": 12
+        }
+      },
+      "QWEN_FULL": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "headroom": 5,
+        "ceiling": 7,
+        "checked_changed": 0,
+        "candidate_missing": 12,
+        "original_fallback": 12,
+        "changed_up_equal_down": [
+          0,
+          0,
+          0
+        ],
+        "rule_verdicts": {
+          "BLOCKED": 12
+        }
+      }
+    },
+    "fixed/rrf/256": {
+      "DETERMINISTIC_SPLIT": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "headroom": 2,
+        "ceiling": 10,
+        "checked_changed": 12,
+        "candidate_missing": 0,
+        "original_fallback": 0,
+        "changed_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "rule_verdicts": {
+          "PASS": 12
+        }
+      },
+      "QWEN_BOUNDARY": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "headroom": 2,
+        "ceiling": 10,
+        "checked_changed": 12,
+        "candidate_missing": 0,
+        "original_fallback": 0,
+        "changed_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "rule_verdicts": {
+          "PASS": 12
+        }
+      },
+      "QWEN_FULL": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "headroom": 2,
+        "ceiling": 10,
+        "checked_changed": 0,
+        "candidate_missing": 12,
+        "original_fallback": 12,
+        "changed_up_equal_down": [
+          0,
+          0,
+          0
+        ],
+        "rule_verdicts": {
+          "BLOCKED": 12
+        }
+      }
+    },
+    "fixed/rrf/512": {
+      "DETERMINISTIC_SPLIT": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "headroom": 1,
+        "ceiling": 11,
+        "checked_changed": 12,
+        "candidate_missing": 0,
+        "original_fallback": 0,
+        "changed_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "rule_verdicts": {
+          "PASS": 12
+        }
+      },
+      "QWEN_BOUNDARY": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "headroom": 1,
+        "ceiling": 11,
+        "checked_changed": 12,
+        "candidate_missing": 0,
+        "original_fallback": 0,
+        "changed_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "rule_verdicts": {
+          "PASS": 12
+        }
+      },
+      "QWEN_FULL": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "headroom": 1,
+        "ceiling": 11,
+        "checked_changed": 0,
+        "candidate_missing": 12,
+        "original_fallback": 12,
+        "changed_up_equal_down": [
+          0,
+          0,
+          0
+        ],
+        "rule_verdicts": {
+          "BLOCKED": 12
+        }
+      }
+    },
+    "fixed/rrf/1024": {
+      "DETERMINISTIC_SPLIT": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "headroom": 1,
+        "ceiling": 11,
+        "checked_changed": 12,
+        "candidate_missing": 0,
+        "original_fallback": 0,
+        "changed_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "rule_verdicts": {
+          "PASS": 12
+        }
+      },
+      "QWEN_BOUNDARY": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "headroom": 1,
+        "ceiling": 11,
+        "checked_changed": 12,
+        "candidate_missing": 0,
+        "original_fallback": 0,
+        "changed_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "rule_verdicts": {
+          "PASS": 12
+        }
+      },
+      "QWEN_FULL": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "headroom": 1,
+        "ceiling": 11,
+        "checked_changed": 0,
+        "candidate_missing": 12,
+        "original_fallback": 12,
+        "changed_up_equal_down": [
+          0,
+          0,
+          0
+        ],
+        "rule_verdicts": {
+          "BLOCKED": 12
+        }
+      }
+    },
+    "fixed/rrf/2048": {
+      "DETERMINISTIC_SPLIT": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "headroom": 1,
+        "ceiling": 11,
+        "checked_changed": 12,
+        "candidate_missing": 0,
+        "original_fallback": 0,
+        "changed_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "rule_verdicts": {
+          "PASS": 12
+        }
+      },
+      "QWEN_BOUNDARY": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "headroom": 1,
+        "ceiling": 11,
+        "checked_changed": 12,
+        "candidate_missing": 0,
+        "original_fallback": 0,
+        "changed_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "rule_verdicts": {
+          "PASS": 12
+        }
+      },
+      "QWEN_FULL": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "headroom": 1,
+        "ceiling": 11,
+        "checked_changed": 0,
+        "candidate_missing": 12,
+        "original_fallback": 12,
+        "changed_up_equal_down": [
+          0,
+          0,
+          0
+        ],
+        "rule_verdicts": {
+          "BLOCKED": 12
+        }
+      }
+    },
+    "paragraph/bm25/120": {
+      "DETERMINISTIC_SPLIT": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          6,
+          6,
+          0
+        ],
+        "headroom": 8,
+        "ceiling": 4,
+        "checked_changed": 12,
+        "candidate_missing": 0,
+        "original_fallback": 0,
+        "changed_up_equal_down": [
+          6,
+          6,
+          0
+        ],
+        "rule_verdicts": {
+          "PASS": 12
+        }
+      },
+      "QWEN_BOUNDARY": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          6,
+          6,
+          0
+        ],
+        "headroom": 8,
+        "ceiling": 4,
+        "checked_changed": 12,
+        "candidate_missing": 0,
+        "original_fallback": 0,
+        "changed_up_equal_down": [
+          6,
+          6,
+          0
+        ],
+        "rule_verdicts": {
+          "PASS": 12
+        }
+      },
+      "QWEN_FULL": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "headroom": 8,
+        "ceiling": 4,
+        "checked_changed": 0,
+        "candidate_missing": 12,
+        "original_fallback": 12,
+        "changed_up_equal_down": [
+          0,
+          0,
+          0
+        ],
+        "rule_verdicts": {
+          "BLOCKED": 12
+        }
+      }
+    },
+    "paragraph/bm25/256": {
+      "DETERMINISTIC_SPLIT": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          3,
+          9,
+          0
+        ],
+        "headroom": 5,
+        "ceiling": 7,
+        "checked_changed": 12,
+        "candidate_missing": 0,
+        "original_fallback": 0,
+        "changed_up_equal_down": [
+          3,
+          9,
+          0
+        ],
+        "rule_verdicts": {
+          "PASS": 12
+        }
+      },
+      "QWEN_BOUNDARY": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          3,
+          9,
+          0
+        ],
+        "headroom": 5,
+        "ceiling": 7,
+        "checked_changed": 12,
+        "candidate_missing": 0,
+        "original_fallback": 0,
+        "changed_up_equal_down": [
+          3,
+          9,
+          0
+        ],
+        "rule_verdicts": {
+          "PASS": 12
+        }
+      },
+      "QWEN_FULL": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "headroom": 5,
+        "ceiling": 7,
+        "checked_changed": 0,
+        "candidate_missing": 12,
+        "original_fallback": 12,
+        "changed_up_equal_down": [
+          0,
+          0,
+          0
+        ],
+        "rule_verdicts": {
+          "BLOCKED": 12
+        }
+      }
+    },
+    "paragraph/bm25/512": {
+      "DETERMINISTIC_SPLIT": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          0,
+          10,
+          2
+        ],
+        "headroom": 0,
+        "ceiling": 12,
+        "checked_changed": 12,
+        "candidate_missing": 0,
+        "original_fallback": 0,
+        "changed_up_equal_down": [
+          0,
+          10,
+          2
+        ],
+        "rule_verdicts": {
+          "PASS": 12
+        }
+      },
+      "QWEN_BOUNDARY": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          0,
+          10,
+          2
+        ],
+        "headroom": 0,
+        "ceiling": 12,
+        "checked_changed": 12,
+        "candidate_missing": 0,
+        "original_fallback": 0,
+        "changed_up_equal_down": [
+          0,
+          10,
+          2
+        ],
+        "rule_verdicts": {
+          "PASS": 12
+        }
+      },
+      "QWEN_FULL": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "headroom": 0,
+        "ceiling": 12,
+        "checked_changed": 0,
+        "candidate_missing": 12,
+        "original_fallback": 12,
+        "changed_up_equal_down": [
+          0,
+          0,
+          0
+        ],
+        "rule_verdicts": {
+          "BLOCKED": 12
+        }
+      }
+    },
+    "paragraph/bm25/1024": {
+      "DETERMINISTIC_SPLIT": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          0,
+          10,
+          2
+        ],
+        "headroom": 0,
+        "ceiling": 12,
+        "checked_changed": 12,
+        "candidate_missing": 0,
+        "original_fallback": 0,
+        "changed_up_equal_down": [
+          0,
+          10,
+          2
+        ],
+        "rule_verdicts": {
+          "PASS": 12
+        }
+      },
+      "QWEN_BOUNDARY": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          0,
+          10,
+          2
+        ],
+        "headroom": 0,
+        "ceiling": 12,
+        "checked_changed": 12,
+        "candidate_missing": 0,
+        "original_fallback": 0,
+        "changed_up_equal_down": [
+          0,
+          10,
+          2
+        ],
+        "rule_verdicts": {
+          "PASS": 12
+        }
+      },
+      "QWEN_FULL": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "headroom": 0,
+        "ceiling": 12,
+        "checked_changed": 0,
+        "candidate_missing": 12,
+        "original_fallback": 12,
+        "changed_up_equal_down": [
+          0,
+          0,
+          0
+        ],
+        "rule_verdicts": {
+          "BLOCKED": 12
+        }
+      }
+    },
+    "paragraph/bm25/2048": {
+      "DETERMINISTIC_SPLIT": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          0,
+          10,
+          2
+        ],
+        "headroom": 0,
+        "ceiling": 12,
+        "checked_changed": 12,
+        "candidate_missing": 0,
+        "original_fallback": 0,
+        "changed_up_equal_down": [
+          0,
+          10,
+          2
+        ],
+        "rule_verdicts": {
+          "PASS": 12
+        }
+      },
+      "QWEN_BOUNDARY": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          0,
+          10,
+          2
+        ],
+        "headroom": 0,
+        "ceiling": 12,
+        "checked_changed": 12,
+        "candidate_missing": 0,
+        "original_fallback": 0,
+        "changed_up_equal_down": [
+          0,
+          10,
+          2
+        ],
+        "rule_verdicts": {
+          "PASS": 12
+        }
+      },
+      "QWEN_FULL": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "headroom": 0,
+        "ceiling": 12,
+        "checked_changed": 0,
+        "candidate_missing": 12,
+        "original_fallback": 12,
+        "changed_up_equal_down": [
+          0,
+          0,
+          0
+        ],
+        "rule_verdicts": {
+          "BLOCKED": 12
+        }
+      }
+    },
+    "paragraph/bge_m3_pgvector/120": {
+      "DETERMINISTIC_SPLIT": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          3,
+          9,
+          0
+        ],
+        "headroom": 8,
+        "ceiling": 4,
+        "checked_changed": 12,
+        "candidate_missing": 0,
+        "original_fallback": 0,
+        "changed_up_equal_down": [
+          3,
+          9,
+          0
+        ],
+        "rule_verdicts": {
+          "PASS": 12
+        }
+      },
+      "QWEN_BOUNDARY": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          3,
+          9,
+          0
+        ],
+        "headroom": 8,
+        "ceiling": 4,
+        "checked_changed": 12,
+        "candidate_missing": 0,
+        "original_fallback": 0,
+        "changed_up_equal_down": [
+          3,
+          9,
+          0
+        ],
+        "rule_verdicts": {
+          "PASS": 12
+        }
+      },
+      "QWEN_FULL": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "headroom": 8,
+        "ceiling": 4,
+        "checked_changed": 0,
+        "candidate_missing": 12,
+        "original_fallback": 12,
+        "changed_up_equal_down": [
+          0,
+          0,
+          0
+        ],
+        "rule_verdicts": {
+          "BLOCKED": 12
+        }
+      }
+    },
+    "paragraph/bge_m3_pgvector/256": {
+      "DETERMINISTIC_SPLIT": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          2,
+          10,
+          0
+        ],
+        "headroom": 5,
+        "ceiling": 7,
+        "checked_changed": 12,
+        "candidate_missing": 0,
+        "original_fallback": 0,
+        "changed_up_equal_down": [
+          2,
+          10,
+          0
+        ],
+        "rule_verdicts": {
+          "PASS": 12
+        }
+      },
+      "QWEN_BOUNDARY": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          2,
+          10,
+          0
+        ],
+        "headroom": 5,
+        "ceiling": 7,
+        "checked_changed": 12,
+        "candidate_missing": 0,
+        "original_fallback": 0,
+        "changed_up_equal_down": [
+          2,
+          10,
+          0
+        ],
+        "rule_verdicts": {
+          "PASS": 12
+        }
+      },
+      "QWEN_FULL": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "headroom": 5,
+        "ceiling": 7,
+        "checked_changed": 0,
+        "candidate_missing": 12,
+        "original_fallback": 12,
+        "changed_up_equal_down": [
+          0,
+          0,
+          0
+        ],
+        "rule_verdicts": {
+          "BLOCKED": 12
+        }
+      }
+    },
+    "paragraph/bge_m3_pgvector/512": {
+      "DETERMINISTIC_SPLIT": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "headroom": 0,
+        "ceiling": 12,
+        "checked_changed": 12,
+        "candidate_missing": 0,
+        "original_fallback": 0,
+        "changed_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "rule_verdicts": {
+          "PASS": 12
+        }
+      },
+      "QWEN_BOUNDARY": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "headroom": 0,
+        "ceiling": 12,
+        "checked_changed": 12,
+        "candidate_missing": 0,
+        "original_fallback": 0,
+        "changed_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "rule_verdicts": {
+          "PASS": 12
+        }
+      },
+      "QWEN_FULL": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "headroom": 0,
+        "ceiling": 12,
+        "checked_changed": 0,
+        "candidate_missing": 12,
+        "original_fallback": 12,
+        "changed_up_equal_down": [
+          0,
+          0,
+          0
+        ],
+        "rule_verdicts": {
+          "BLOCKED": 12
+        }
+      }
+    },
+    "paragraph/bge_m3_pgvector/1024": {
+      "DETERMINISTIC_SPLIT": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "headroom": 0,
+        "ceiling": 12,
+        "checked_changed": 12,
+        "candidate_missing": 0,
+        "original_fallback": 0,
+        "changed_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "rule_verdicts": {
+          "PASS": 12
+        }
+      },
+      "QWEN_BOUNDARY": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "headroom": 0,
+        "ceiling": 12,
+        "checked_changed": 12,
+        "candidate_missing": 0,
+        "original_fallback": 0,
+        "changed_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "rule_verdicts": {
+          "PASS": 12
+        }
+      },
+      "QWEN_FULL": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "headroom": 0,
+        "ceiling": 12,
+        "checked_changed": 0,
+        "candidate_missing": 12,
+        "original_fallback": 12,
+        "changed_up_equal_down": [
+          0,
+          0,
+          0
+        ],
+        "rule_verdicts": {
+          "BLOCKED": 12
+        }
+      }
+    },
+    "paragraph/bge_m3_pgvector/2048": {
+      "DETERMINISTIC_SPLIT": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "headroom": 0,
+        "ceiling": 12,
+        "checked_changed": 12,
+        "candidate_missing": 0,
+        "original_fallback": 0,
+        "changed_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "rule_verdicts": {
+          "PASS": 12
+        }
+      },
+      "QWEN_BOUNDARY": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "headroom": 0,
+        "ceiling": 12,
+        "checked_changed": 12,
+        "candidate_missing": 0,
+        "original_fallback": 0,
+        "changed_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "rule_verdicts": {
+          "PASS": 12
+        }
+      },
+      "QWEN_FULL": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "headroom": 0,
+        "ceiling": 12,
+        "checked_changed": 0,
+        "candidate_missing": 12,
+        "original_fallback": 12,
+        "changed_up_equal_down": [
+          0,
+          0,
+          0
+        ],
+        "rule_verdicts": {
+          "BLOCKED": 12
+        }
+      }
+    },
+    "paragraph/rrf/120": {
+      "DETERMINISTIC_SPLIT": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          3,
+          9,
+          0
+        ],
+        "headroom": 8,
+        "ceiling": 4,
+        "checked_changed": 12,
+        "candidate_missing": 0,
+        "original_fallback": 0,
+        "changed_up_equal_down": [
+          3,
+          9,
+          0
+        ],
+        "rule_verdicts": {
+          "PASS": 12
+        }
+      },
+      "QWEN_BOUNDARY": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          3,
+          9,
+          0
+        ],
+        "headroom": 8,
+        "ceiling": 4,
+        "checked_changed": 12,
+        "candidate_missing": 0,
+        "original_fallback": 0,
+        "changed_up_equal_down": [
+          3,
+          9,
+          0
+        ],
+        "rule_verdicts": {
+          "PASS": 12
+        }
+      },
+      "QWEN_FULL": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "headroom": 8,
+        "ceiling": 4,
+        "checked_changed": 0,
+        "candidate_missing": 12,
+        "original_fallback": 12,
+        "changed_up_equal_down": [
+          0,
+          0,
+          0
+        ],
+        "rule_verdicts": {
+          "BLOCKED": 12
+        }
+      }
+    },
+    "paragraph/rrf/256": {
+      "DETERMINISTIC_SPLIT": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          2,
+          10,
+          0
+        ],
+        "headroom": 5,
+        "ceiling": 7,
+        "checked_changed": 12,
+        "candidate_missing": 0,
+        "original_fallback": 0,
+        "changed_up_equal_down": [
+          2,
+          10,
+          0
+        ],
+        "rule_verdicts": {
+          "PASS": 12
+        }
+      },
+      "QWEN_BOUNDARY": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          2,
+          10,
+          0
+        ],
+        "headroom": 5,
+        "ceiling": 7,
+        "checked_changed": 12,
+        "candidate_missing": 0,
+        "original_fallback": 0,
+        "changed_up_equal_down": [
+          2,
+          10,
+          0
+        ],
+        "rule_verdicts": {
+          "PASS": 12
+        }
+      },
+      "QWEN_FULL": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "headroom": 5,
+        "ceiling": 7,
+        "checked_changed": 0,
+        "candidate_missing": 12,
+        "original_fallback": 12,
+        "changed_up_equal_down": [
+          0,
+          0,
+          0
+        ],
+        "rule_verdicts": {
+          "BLOCKED": 12
+        }
+      }
+    },
+    "paragraph/rrf/512": {
+      "DETERMINISTIC_SPLIT": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          0,
+          10,
+          2
+        ],
+        "headroom": 0,
+        "ceiling": 12,
+        "checked_changed": 12,
+        "candidate_missing": 0,
+        "original_fallback": 0,
+        "changed_up_equal_down": [
+          0,
+          10,
+          2
+        ],
+        "rule_verdicts": {
+          "PASS": 12
+        }
+      },
+      "QWEN_BOUNDARY": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          0,
+          10,
+          2
+        ],
+        "headroom": 0,
+        "ceiling": 12,
+        "checked_changed": 12,
+        "candidate_missing": 0,
+        "original_fallback": 0,
+        "changed_up_equal_down": [
+          0,
+          10,
+          2
+        ],
+        "rule_verdicts": {
+          "PASS": 12
+        }
+      },
+      "QWEN_FULL": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "headroom": 0,
+        "ceiling": 12,
+        "checked_changed": 0,
+        "candidate_missing": 12,
+        "original_fallback": 12,
+        "changed_up_equal_down": [
+          0,
+          0,
+          0
+        ],
+        "rule_verdicts": {
+          "BLOCKED": 12
+        }
+      }
+    },
+    "paragraph/rrf/1024": {
+      "DETERMINISTIC_SPLIT": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          0,
+          10,
+          2
+        ],
+        "headroom": 0,
+        "ceiling": 12,
+        "checked_changed": 12,
+        "candidate_missing": 0,
+        "original_fallback": 0,
+        "changed_up_equal_down": [
+          0,
+          10,
+          2
+        ],
+        "rule_verdicts": {
+          "PASS": 12
+        }
+      },
+      "QWEN_BOUNDARY": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          0,
+          10,
+          2
+        ],
+        "headroom": 0,
+        "ceiling": 12,
+        "checked_changed": 12,
+        "candidate_missing": 0,
+        "original_fallback": 0,
+        "changed_up_equal_down": [
+          0,
+          10,
+          2
+        ],
+        "rule_verdicts": {
+          "PASS": 12
+        }
+      },
+      "QWEN_FULL": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "headroom": 0,
+        "ceiling": 12,
+        "checked_changed": 0,
+        "candidate_missing": 12,
+        "original_fallback": 12,
+        "changed_up_equal_down": [
+          0,
+          0,
+          0
+        ],
+        "rule_verdicts": {
+          "BLOCKED": 12
+        }
+      }
+    },
+    "paragraph/rrf/2048": {
+      "DETERMINISTIC_SPLIT": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "headroom": 0,
+        "ceiling": 12,
+        "checked_changed": 12,
+        "candidate_missing": 0,
+        "original_fallback": 0,
+        "changed_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "rule_verdicts": {
+          "PASS": 12
+        }
+      },
+      "QWEN_BOUNDARY": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "headroom": 0,
+        "ceiling": 12,
+        "checked_changed": 12,
+        "candidate_missing": 0,
+        "original_fallback": 0,
+        "changed_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "rule_verdicts": {
+          "PASS": 12
+        }
+      },
+      "QWEN_FULL": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "headroom": 0,
+        "ceiling": 12,
+        "checked_changed": 0,
+        "candidate_missing": 12,
+        "original_fallback": 12,
+        "changed_up_equal_down": [
+          0,
+          0,
+          0
+        ],
+        "rule_verdicts": {
+          "BLOCKED": 12
+        }
+      }
+    },
+    "section/bm25/120": {
+      "DETERMINISTIC_SPLIT": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "headroom": 8,
+        "ceiling": 4,
+        "checked_changed": 12,
+        "candidate_missing": 0,
+        "original_fallback": 0,
+        "changed_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "rule_verdicts": {
+          "PASS": 12
+        }
+      },
+      "QWEN_BOUNDARY": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "headroom": 8,
+        "ceiling": 4,
+        "checked_changed": 12,
+        "candidate_missing": 0,
+        "original_fallback": 0,
+        "changed_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "rule_verdicts": {
+          "PASS": 12
+        }
+      },
+      "QWEN_FULL": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "headroom": 8,
+        "ceiling": 4,
+        "checked_changed": 0,
+        "candidate_missing": 12,
+        "original_fallback": 12,
+        "changed_up_equal_down": [
+          0,
+          0,
+          0
+        ],
+        "rule_verdicts": {
+          "BLOCKED": 12
+        }
+      }
+    },
+    "section/bm25/256": {
+      "DETERMINISTIC_SPLIT": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "headroom": 5,
+        "ceiling": 7,
+        "checked_changed": 12,
+        "candidate_missing": 0,
+        "original_fallback": 0,
+        "changed_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "rule_verdicts": {
+          "PASS": 12
+        }
+      },
+      "QWEN_BOUNDARY": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "headroom": 5,
+        "ceiling": 7,
+        "checked_changed": 12,
+        "candidate_missing": 0,
+        "original_fallback": 0,
+        "changed_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "rule_verdicts": {
+          "PASS": 12
+        }
+      },
+      "QWEN_FULL": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "headroom": 5,
+        "ceiling": 7,
+        "checked_changed": 0,
+        "candidate_missing": 12,
+        "original_fallback": 12,
+        "changed_up_equal_down": [
+          0,
+          0,
+          0
+        ],
+        "rule_verdicts": {
+          "BLOCKED": 12
+        }
+      }
+    },
+    "section/bm25/512": {
+      "DETERMINISTIC_SPLIT": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "headroom": 0,
+        "ceiling": 12,
+        "checked_changed": 12,
+        "candidate_missing": 0,
+        "original_fallback": 0,
+        "changed_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "rule_verdicts": {
+          "PASS": 12
+        }
+      },
+      "QWEN_BOUNDARY": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "headroom": 0,
+        "ceiling": 12,
+        "checked_changed": 12,
+        "candidate_missing": 0,
+        "original_fallback": 0,
+        "changed_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "rule_verdicts": {
+          "PASS": 12
+        }
+      },
+      "QWEN_FULL": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "headroom": 0,
+        "ceiling": 12,
+        "checked_changed": 0,
+        "candidate_missing": 12,
+        "original_fallback": 12,
+        "changed_up_equal_down": [
+          0,
+          0,
+          0
+        ],
+        "rule_verdicts": {
+          "BLOCKED": 12
+        }
+      }
+    },
+    "section/bm25/1024": {
+      "DETERMINISTIC_SPLIT": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "headroom": 0,
+        "ceiling": 12,
+        "checked_changed": 12,
+        "candidate_missing": 0,
+        "original_fallback": 0,
+        "changed_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "rule_verdicts": {
+          "PASS": 12
+        }
+      },
+      "QWEN_BOUNDARY": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "headroom": 0,
+        "ceiling": 12,
+        "checked_changed": 12,
+        "candidate_missing": 0,
+        "original_fallback": 0,
+        "changed_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "rule_verdicts": {
+          "PASS": 12
+        }
+      },
+      "QWEN_FULL": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "headroom": 0,
+        "ceiling": 12,
+        "checked_changed": 0,
+        "candidate_missing": 12,
+        "original_fallback": 12,
+        "changed_up_equal_down": [
+          0,
+          0,
+          0
+        ],
+        "rule_verdicts": {
+          "BLOCKED": 12
+        }
+      }
+    },
+    "section/bm25/2048": {
+      "DETERMINISTIC_SPLIT": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "headroom": 0,
+        "ceiling": 12,
+        "checked_changed": 12,
+        "candidate_missing": 0,
+        "original_fallback": 0,
+        "changed_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "rule_verdicts": {
+          "PASS": 12
+        }
+      },
+      "QWEN_BOUNDARY": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "headroom": 0,
+        "ceiling": 12,
+        "checked_changed": 12,
+        "candidate_missing": 0,
+        "original_fallback": 0,
+        "changed_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "rule_verdicts": {
+          "PASS": 12
+        }
+      },
+      "QWEN_FULL": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "headroom": 0,
+        "ceiling": 12,
+        "checked_changed": 0,
+        "candidate_missing": 12,
+        "original_fallback": 12,
+        "changed_up_equal_down": [
+          0,
+          0,
+          0
+        ],
+        "rule_verdicts": {
+          "BLOCKED": 12
+        }
+      }
+    },
+    "section/bge_m3_pgvector/120": {
+      "DETERMINISTIC_SPLIT": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "headroom": 8,
+        "ceiling": 4,
+        "checked_changed": 12,
+        "candidate_missing": 0,
+        "original_fallback": 0,
+        "changed_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "rule_verdicts": {
+          "PASS": 12
+        }
+      },
+      "QWEN_BOUNDARY": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "headroom": 8,
+        "ceiling": 4,
+        "checked_changed": 12,
+        "candidate_missing": 0,
+        "original_fallback": 0,
+        "changed_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "rule_verdicts": {
+          "PASS": 12
+        }
+      },
+      "QWEN_FULL": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "headroom": 8,
+        "ceiling": 4,
+        "checked_changed": 0,
+        "candidate_missing": 12,
+        "original_fallback": 12,
+        "changed_up_equal_down": [
+          0,
+          0,
+          0
+        ],
+        "rule_verdicts": {
+          "BLOCKED": 12
+        }
+      }
+    },
+    "section/bge_m3_pgvector/256": {
+      "DETERMINISTIC_SPLIT": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "headroom": 5,
+        "ceiling": 7,
+        "checked_changed": 12,
+        "candidate_missing": 0,
+        "original_fallback": 0,
+        "changed_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "rule_verdicts": {
+          "PASS": 12
+        }
+      },
+      "QWEN_BOUNDARY": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "headroom": 5,
+        "ceiling": 7,
+        "checked_changed": 12,
+        "candidate_missing": 0,
+        "original_fallback": 0,
+        "changed_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "rule_verdicts": {
+          "PASS": 12
+        }
+      },
+      "QWEN_FULL": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "headroom": 5,
+        "ceiling": 7,
+        "checked_changed": 0,
+        "candidate_missing": 12,
+        "original_fallback": 12,
+        "changed_up_equal_down": [
+          0,
+          0,
+          0
+        ],
+        "rule_verdicts": {
+          "BLOCKED": 12
+        }
+      }
+    },
+    "section/bge_m3_pgvector/512": {
+      "DETERMINISTIC_SPLIT": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "headroom": 0,
+        "ceiling": 12,
+        "checked_changed": 12,
+        "candidate_missing": 0,
+        "original_fallback": 0,
+        "changed_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "rule_verdicts": {
+          "PASS": 12
+        }
+      },
+      "QWEN_BOUNDARY": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "headroom": 0,
+        "ceiling": 12,
+        "checked_changed": 12,
+        "candidate_missing": 0,
+        "original_fallback": 0,
+        "changed_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "rule_verdicts": {
+          "PASS": 12
+        }
+      },
+      "QWEN_FULL": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "headroom": 0,
+        "ceiling": 12,
+        "checked_changed": 0,
+        "candidate_missing": 12,
+        "original_fallback": 12,
+        "changed_up_equal_down": [
+          0,
+          0,
+          0
+        ],
+        "rule_verdicts": {
+          "BLOCKED": 12
+        }
+      }
+    },
+    "section/bge_m3_pgvector/1024": {
+      "DETERMINISTIC_SPLIT": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "headroom": 0,
+        "ceiling": 12,
+        "checked_changed": 12,
+        "candidate_missing": 0,
+        "original_fallback": 0,
+        "changed_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "rule_verdicts": {
+          "PASS": 12
+        }
+      },
+      "QWEN_BOUNDARY": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "headroom": 0,
+        "ceiling": 12,
+        "checked_changed": 12,
+        "candidate_missing": 0,
+        "original_fallback": 0,
+        "changed_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "rule_verdicts": {
+          "PASS": 12
+        }
+      },
+      "QWEN_FULL": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "headroom": 0,
+        "ceiling": 12,
+        "checked_changed": 0,
+        "candidate_missing": 12,
+        "original_fallback": 12,
+        "changed_up_equal_down": [
+          0,
+          0,
+          0
+        ],
+        "rule_verdicts": {
+          "BLOCKED": 12
+        }
+      }
+    },
+    "section/bge_m3_pgvector/2048": {
+      "DETERMINISTIC_SPLIT": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "headroom": 0,
+        "ceiling": 12,
+        "checked_changed": 12,
+        "candidate_missing": 0,
+        "original_fallback": 0,
+        "changed_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "rule_verdicts": {
+          "PASS": 12
+        }
+      },
+      "QWEN_BOUNDARY": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "headroom": 0,
+        "ceiling": 12,
+        "checked_changed": 12,
+        "candidate_missing": 0,
+        "original_fallback": 0,
+        "changed_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "rule_verdicts": {
+          "PASS": 12
+        }
+      },
+      "QWEN_FULL": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "headroom": 0,
+        "ceiling": 12,
+        "checked_changed": 0,
+        "candidate_missing": 12,
+        "original_fallback": 12,
+        "changed_up_equal_down": [
+          0,
+          0,
+          0
+        ],
+        "rule_verdicts": {
+          "BLOCKED": 12
+        }
+      }
+    },
+    "section/rrf/120": {
+      "DETERMINISTIC_SPLIT": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "headroom": 8,
+        "ceiling": 4,
+        "checked_changed": 12,
+        "candidate_missing": 0,
+        "original_fallback": 0,
+        "changed_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "rule_verdicts": {
+          "PASS": 12
+        }
+      },
+      "QWEN_BOUNDARY": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "headroom": 8,
+        "ceiling": 4,
+        "checked_changed": 12,
+        "candidate_missing": 0,
+        "original_fallback": 0,
+        "changed_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "rule_verdicts": {
+          "PASS": 12
+        }
+      },
+      "QWEN_FULL": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "headroom": 8,
+        "ceiling": 4,
+        "checked_changed": 0,
+        "candidate_missing": 12,
+        "original_fallback": 12,
+        "changed_up_equal_down": [
+          0,
+          0,
+          0
+        ],
+        "rule_verdicts": {
+          "BLOCKED": 12
+        }
+      }
+    },
+    "section/rrf/256": {
+      "DETERMINISTIC_SPLIT": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "headroom": 5,
+        "ceiling": 7,
+        "checked_changed": 12,
+        "candidate_missing": 0,
+        "original_fallback": 0,
+        "changed_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "rule_verdicts": {
+          "PASS": 12
+        }
+      },
+      "QWEN_BOUNDARY": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "headroom": 5,
+        "ceiling": 7,
+        "checked_changed": 12,
+        "candidate_missing": 0,
+        "original_fallback": 0,
+        "changed_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "rule_verdicts": {
+          "PASS": 12
+        }
+      },
+      "QWEN_FULL": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "headroom": 5,
+        "ceiling": 7,
+        "checked_changed": 0,
+        "candidate_missing": 12,
+        "original_fallback": 12,
+        "changed_up_equal_down": [
+          0,
+          0,
+          0
+        ],
+        "rule_verdicts": {
+          "BLOCKED": 12
+        }
+      }
+    },
+    "section/rrf/512": {
+      "DETERMINISTIC_SPLIT": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "headroom": 0,
+        "ceiling": 12,
+        "checked_changed": 12,
+        "candidate_missing": 0,
+        "original_fallback": 0,
+        "changed_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "rule_verdicts": {
+          "PASS": 12
+        }
+      },
+      "QWEN_BOUNDARY": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "headroom": 0,
+        "ceiling": 12,
+        "checked_changed": 12,
+        "candidate_missing": 0,
+        "original_fallback": 0,
+        "changed_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "rule_verdicts": {
+          "PASS": 12
+        }
+      },
+      "QWEN_FULL": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "headroom": 0,
+        "ceiling": 12,
+        "checked_changed": 0,
+        "candidate_missing": 12,
+        "original_fallback": 12,
+        "changed_up_equal_down": [
+          0,
+          0,
+          0
+        ],
+        "rule_verdicts": {
+          "BLOCKED": 12
+        }
+      }
+    },
+    "section/rrf/1024": {
+      "DETERMINISTIC_SPLIT": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "headroom": 0,
+        "ceiling": 12,
+        "checked_changed": 12,
+        "candidate_missing": 0,
+        "original_fallback": 0,
+        "changed_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "rule_verdicts": {
+          "PASS": 12
+        }
+      },
+      "QWEN_BOUNDARY": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "headroom": 0,
+        "ceiling": 12,
+        "checked_changed": 12,
+        "candidate_missing": 0,
+        "original_fallback": 0,
+        "changed_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "rule_verdicts": {
+          "PASS": 12
+        }
+      },
+      "QWEN_FULL": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "headroom": 0,
+        "ceiling": 12,
+        "checked_changed": 0,
+        "candidate_missing": 12,
+        "original_fallback": 12,
+        "changed_up_equal_down": [
+          0,
+          0,
+          0
+        ],
+        "rule_verdicts": {
+          "BLOCKED": 12
+        }
+      }
+    },
+    "section/rrf/2048": {
+      "DETERMINISTIC_SPLIT": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "headroom": 0,
+        "ceiling": 12,
+        "checked_changed": 12,
+        "candidate_missing": 0,
+        "original_fallback": 0,
+        "changed_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "rule_verdicts": {
+          "PASS": 12
+        }
+      },
+      "QWEN_BOUNDARY": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "headroom": 0,
+        "ceiling": 12,
+        "checked_changed": 12,
+        "candidate_missing": 0,
+        "original_fallback": 0,
+        "changed_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "rule_verdicts": {
+          "PASS": 12
+        }
+      },
+      "QWEN_FULL": {
+        "assigned": 12,
+        "assigned_up_equal_down": [
+          0,
+          12,
+          0
+        ],
+        "headroom": 0,
+        "ceiling": 12,
+        "checked_changed": 0,
+        "candidate_missing": 12,
+        "original_fallback": 12,
+        "changed_up_equal_down": [
+          0,
+          0,
+          0
+        ],
+        "rule_verdicts": {
+          "BLOCKED": 12
+        }
+      }
+    }
+  },
+  "snapshot_receipts": {
+    "NO_OP/fixed": {
+      "snapshot_sha256": "59e35a958d5f65c4f7675ccca6497f81fd50d34e38bdcabda5f21681b9c6f5de",
+      "vectors": 552,
+      "index_seconds": 42.620598
+    },
+    "NO_OP/paragraph": {
+      "snapshot_sha256": "26d67cd26a132c9bf3628730188559976d47c7685f61c37e62be70d1bbb49185",
+      "vectors": 111,
+      "index_seconds": 62.163544
+    },
+    "NO_OP/section": {
+      "snapshot_sha256": "26d67cd26a132c9bf3628730188559976d47c7685f61c37e62be70d1bbb49185",
+      "vectors": 111,
+      "index_seconds": 63.715171
+    },
+    "DETERMINISTIC_SPLIT/fixed": {
+      "snapshot_sha256": "680817d6bd154ba99715163009374fc622afd02a017b89dd9cd7f949e2f270b0",
+      "vectors": 552,
+      "index_seconds": 42.346857
+    },
+    "DETERMINISTIC_SPLIT/paragraph": {
+      "snapshot_sha256": "72404ccb01b860ac916df3efe71c781d42e642f164612c53abea96e3609816c4",
+      "vectors": 123,
+      "index_seconds": 66.212963
+    },
+    "DETERMINISTIC_SPLIT/section": {
+      "snapshot_sha256": "dcacd2866939a2a0935e094810eef54072c5bd58b82887740d2e526ef9e683cf",
+      "vectors": 111,
+      "index_seconds": 59.864674
+    },
+    "QWEN_BOUNDARY/fixed": {
+      "snapshot_sha256": "680817d6bd154ba99715163009374fc622afd02a017b89dd9cd7f949e2f270b0",
+      "vectors": 552,
+      "index_seconds": 41.339955
+    },
+    "QWEN_BOUNDARY/paragraph": {
+      "snapshot_sha256": "72404ccb01b860ac916df3efe71c781d42e642f164612c53abea96e3609816c4",
+      "vectors": 123,
+      "index_seconds": 66.905894
+    },
+    "QWEN_BOUNDARY/section": {
+      "snapshot_sha256": "dcacd2866939a2a0935e094810eef54072c5bd58b82887740d2e526ef9e683cf",
+      "vectors": 111,
+      "index_seconds": 61.243178
+    },
+    "QWEN_FULL/fixed": {
+      "shared_no_op_index": true,
+      "source_commitment": {
+        "snapshot_sha256": "59e35a958d5f65c4f7675ccca6497f81fd50d34e38bdcabda5f21681b9c6f5de",
+        "vectors": 552,
+        "index_seconds": 42.620598
+      }
+    },
+    "QWEN_FULL/paragraph": {
+      "shared_no_op_index": true,
+      "source_commitment": {
+        "snapshot_sha256": "26d67cd26a132c9bf3628730188559976d47c7685f61c37e62be70d1bbb49185",
+        "vectors": 111,
+        "index_seconds": 62.163544
+      }
+    },
+    "QWEN_FULL/section": {
+      "shared_no_op_index": true,
+      "source_commitment": {
+        "snapshot_sha256": "26d67cd26a132c9bf3628730188559976d47c7685f61c37e62be70d1bbb49185",
+        "vectors": 111,
+        "index_seconds": 63.715171
+      }
+    }
+  },
+  "isolated_seconds": 510.2032,
+  "metrics_unobserved_in_this_run": {
+    "independent_rerank": null,
+    "semantic_complete_answer_support": null,
+    "independent_fact_accuracy": null,
+    "qualifier_retention_human": null,
+    "B_reindex_target_adoption": null,
+    "citation_correctness_human": null,
+    "platform_entity_visibility": null,
+    "human_answer_quality": null,
+    "currency_cost": null,
+    "longterm_stability": null
+  },
+  "E4_and_E5_evidence": "BUILD-119"
+}
