@@ -10,6 +10,7 @@ from hashlib import sha256
 from math import ceil, isfinite
 from pathlib import Path
 
+from geo.build_strategy.faq_repair import PLACEHOLDER, source_pair
 from geo.build_strategy.parameter_matrix import (
     conditioned_headings,
     parse_matrix,
@@ -18,7 +19,7 @@ from geo.build_strategy.parameter_matrix import (
 from geo.strategies.loader import load_seed
 from geo.verification.numeric_normalizer import normalize as normalize_units
 
-VERSION = "offline-ops-1.2.1"
+VERSION = "offline-ops-1.2.2"
 ROUTES = {
     "MOVE": "01A 01B",
     "CONSTRAINED": "01C 02B 02C 03B 03C 05A 05B 06B 11B 11C 12C 14A",
@@ -735,6 +736,15 @@ def _replacement(code, p, facts):
         if code == "03B":
             require(q not in t and not t[b:].strip(), "FAQ_EXISTS_OR_NOT_TAIL")
             return target + "\n\n" + qa
+        if p.get("literal_faq_repair") is True:
+            question, _, answer = target.partition("\n")
+            require(
+                len(facts) == 1
+                and question == "问：" + q
+                and bool(PLACEHOLDER.fullmatch(answer))
+                and source_pair(facts[0]) == q,
+                "UNBOUND_LITERAL_FAQ_REPAIR",
+            )
         require(
             target.startswith("问：" + q)
             and "答：" in target
@@ -1138,7 +1148,12 @@ def execute(operation_id: str, payload: dict) -> dict:
         result, details = _plan(operation_id, payload)
         if ROUTE[operation_id] not in EDIT:
             return {**out, "status": result, "details": details}
-        if operation_id == "OP_05A" and payload.get("literal_definition") is True:
+        if (
+            operation_id == "OP_05A"
+            and payload.get("literal_definition") is True
+            or operation_id == "OP_03C"
+            and payload.get("literal_faq_repair") is True
+        ):
             details["source"] = "AUTHORIZED_LITERAL"
         elif ROUTE[operation_id] == "CONSTRAINED":
             require(

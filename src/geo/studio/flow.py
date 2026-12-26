@@ -29,6 +29,7 @@ from geo.build_planning.search import ALGORITHMS
 from geo.build_strategy import catalog, execute, fingerprint
 from geo.build_strategy.engine import CONCLUSION, FACTS, NUMBER
 from geo.build_strategy.engine import VERSION as EXECUTOR_VERSION
+from geo.build_strategy.faq_repair import FAQ_ITEM, source_pair
 from geo.build_verify import verify
 from geo.studio import recall17
 from geo.studio.article import analyze, check_frozen, parse_snapshot, timeline
@@ -49,6 +50,7 @@ OPS = {o["operation_id"]: o for o in catalog()["operations"]}
 ALLOWED = [
     "01A",
     "01B",
+    "03C",
     "04A",
     "04B",
     "04C",
@@ -73,7 +75,7 @@ EXECUTION_CONTRACT = {
     "executor": EXECUTOR_VERSION,
     "evaluation": EVALUATION_VERSION,
     "prediction": PREDICTION_VERSION,
-    "studio_routes": "102",
+    "studio_routes": "103",
 }
 MODES = (
     "自动推荐",
@@ -273,7 +275,22 @@ def choices(state, context, blocked):
     safe_prose = not re.search(
         r"(?m)^[ \t]*(?:`{3}|~{3}|<|={3,}[ \t]*\r?$|-{3,}[ \t]*\r?$)", t
     )
-    for m in spans(t):
+    faq_matches = (
+        list(FAQ_ITEM.finditer(t))
+        if safe_prose
+        and state["format"] == "markdown"
+        and not state["done"]
+        and context.get("mode") in ("人工指定", "单策略实验")
+        and OPS["OP_03C"]["parent_strategy_id"] in context["strategies"]
+        else []
+    )
+    faq_offsets = {(match.start(), match.end()) for match in faq_matches}
+    targets = (
+        sorted([*spans(t), *faq_matches], key=lambda match: match.span())
+        if faq_matches
+        else spans(t)
+    )
+    for m in targets:
         target = m[0]
         previous_depth = heading_depth
         heading = re.match(r"^(#{1,6})\s", t[m.start() : m.start() + 7])
@@ -287,7 +304,10 @@ def choices(state, context, blocked):
             parent = None
         anchor = digest(target, occurrences[target])[:12]
         occurrences[target] += 1
-        if target.startswith("|"):
+        faq_item = m.span() in faq_offsets
+        if faq_item:
+            codes = ["03C"]
+        elif target.startswith("|"):
             codes = ["04B", "04D", "07A"]
             table = state.get("accepted_parameter_table")
             if (
@@ -303,7 +323,7 @@ def choices(state, context, blocked):
             codes = ["05C", "06A", "07B", "07C", "08A", "08B", "09B"]
             if re.match(r"大家好|各位读者好|欢迎阅读|您好", target):
                 codes.append("01B")
-        if safe_prose:
+        if safe_prose and not faq_item:
             if "%" in target:
                 codes.append("06C")
             if not target.startswith(("#", "**", "|")):
@@ -384,6 +404,41 @@ def choices(state, context, blocked):
                 else:
                     owners = [f["subject"] for f in facts]
                     dependencies = [p["fact_id"] for p in prerequisites]
+            elif code == "03C":
+                question = target.split("\n", 1)[0].removeprefix("问：")
+                if (
+                    question not in queries
+                    or t.count("问：" + question) != 1
+                    or (m.start() and not t[: m.start()].endswith("\n\n"))
+                    or (m.end() < len(t) and not t[m.end() :].startswith("\n\n"))
+                ):
+                    continue
+                pairs = [
+                    f
+                    for f in context["facts"]
+                    if f["kind"] == "verified_qa_fact"
+                    and source_pair(f) == question
+                    and f["subject"] in t[: m.start()]
+                ]
+                if len(pairs) != 1:
+                    omitted[op] = "MISSING_EXACT_FAQ_SOURCE"
+                    continue
+                pair = pairs[0]
+                prerequisites = [
+                    f | {"version": version}
+                    for f in context["facts"]
+                    if f["kind"] == "tier_AB_unique_fact"
+                    and f.get("exclusive") is True
+                    and not f.get("fragment")
+                    and f["quote"] == f["value"] == pair["value"]
+                    and (f["source_id"], f["source_version"], f["subject"])
+                    == (pair["source_id"], pair["source_version"], pair["subject"])
+                ]
+                if len(prerequisites) != 1:
+                    omitted[op] = "MISSING_SAME_VERSION_FAQ_BINDING"
+                    continue
+                facts = [pair | {"version": version, "question": question}]
+                dependencies = [prerequisites[0]["fact_id"]]
             elif code == "04C":
                 note = authorized_note(context["facts"], table, queries, version)
                 if note is None:
@@ -467,6 +522,8 @@ def choices(state, context, blocked):
             }
             if matrix:
                 data["comparison_matrix"] = True
+            if code == "03C":
+                data["literal_faq_repair"] = True
             if code == "05A":
                 data["literal_definition"] = True
             if code == "01A":
@@ -491,6 +548,8 @@ def choices(state, context, blocked):
                     "fact_ids": binding["details"]["fact_ids"],
                 }
             for q in queries:
+                if code == "03C" and q != question:
+                    continue
                 if code == "04A" and not all(owner in q for owner in owners):
                     omitted[op] = "PARAMETER_QUERY_SUBJECTS_MISSING"
                     continue

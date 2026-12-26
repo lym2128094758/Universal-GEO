@@ -1,0 +1,29 @@
+{
+  "work_package": "BUILD-103",
+  "scope": "SAVED_FAQ_PLACEHOLDER_REPAIR_AND_SUMMARY_GAP_REPLAY",
+  "backend": "ISOLATED_POSTGRESQL",
+  "workbench_scenarios": 11,
+  "human_accepted_versions": [
+    2
+  ],
+  "presented_candidates": 2,
+  "blocked_or_unavailable_workbench_scenarios": 9,
+  "candidate_revocation_before_accept_http": 409,
+  "registered_operations": 62,
+  "studio_routes": 27,
+  "model_calls": 0,
+  "publication": false,
+  "summary_control": {
+    "operation": "OP_02B",
+    "executor_status": "CANDIDATE",
+    "verifier_status": "BLOCKED",
+    "findings": [
+      "UNSUPPORTED_CLAIM",
+      "DUPLICATE_LEAD",
+      "DUPLICATE_CLAIM"
+    ],
+    "fixture": "scripts.ops2_acceptance.specimen",
+    "studio_route": false
+  },
+  "targeted_tests": 41
+}
