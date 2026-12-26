@@ -1,0 +1,152 @@
+{
+  "work_package": "BUILD-113",
+  "scope": "RETROSPECTIVE_LINEAGE_AUDIT_FROZEN_BUILD105",
+  "paired_comparisons_identical": true,
+  "retained_retrieval_rows": 38880,
+  "verified_view_retrieval_rows": 38880,
+  "candidate_selection_ledger": {
+    "G00": [
+      {
+        "selection": "NO_CANDIDATE_FALLBACK",
+        "assigned_families": 12,
+        "retrieval_rows": 4860,
+        "primary_observed_queries": 96
+      }
+    ],
+    "G01": [
+      {
+        "selection": "VERIFIED_CHANGED",
+        "assigned_families": 12,
+        "retrieval_rows": 4860,
+        "primary_observed_queries": 96
+      }
+    ],
+    "G02": [
+      {
+        "selection": "VERIFIED_CHANGED",
+        "assigned_families": 12,
+        "retrieval_rows": 4860,
+        "primary_observed_queries": 96
+      }
+    ],
+    "G03": [
+      {
+        "selection": "VERIFIED_CHANGED",
+        "assigned_families": 12,
+        "retrieval_rows": 4860,
+        "primary_observed_queries": 96
+      }
+    ],
+    "G04": [
+      {
+        "selection": "NO_CANDIDATE_FALLBACK",
+        "assigned_families": 12,
+        "retrieval_rows": 4860,
+        "primary_observed_queries": 96
+      }
+    ],
+    "G05": [
+      {
+        "selection": "UNVERIFIED_FALLBACK",
+        "assigned_families": 12,
+        "retrieval_rows": 4860,
+        "primary_observed_queries": 96
+      }
+    ],
+    "G06": [
+      {
+        "selection": "UNVERIFIED_FALLBACK",
+        "assigned_families": 12,
+        "retrieval_rows": 4860,
+        "primary_observed_queries": 96
+      }
+    ],
+    "G07": [
+      {
+        "selection": "UNVERIFIED_FALLBACK",
+        "assigned_families": 10,
+        "retrieval_rows": 4050,
+        "primary_observed_queries": 80
+      },
+      {
+        "selection": "VERIFIED_CHANGED",
+        "assigned_families": 2,
+        "retrieval_rows": 810,
+        "primary_observed_queries": 16
+      }
+    ]
+  },
+  "retained_selection_ledger": {
+    "G00": [
+      {
+        "selection": "RETAINED",
+        "assigned_families": 12,
+        "retrieval_rows": 4860,
+        "primary_observed_queries": 96
+      }
+    ],
+    "G01": [
+      {
+        "selection": "RETAINED",
+        "assigned_families": 12,
+        "retrieval_rows": 4860,
+        "primary_observed_queries": 96
+      }
+    ],
+    "G02": [
+      {
+        "selection": "RETAINED",
+        "assigned_families": 12,
+        "retrieval_rows": 4860,
+        "primary_observed_queries": 96
+      }
+    ],
+    "G03": [
+      {
+        "selection": "RETAINED",
+        "assigned_families": 12,
+        "retrieval_rows": 4860,
+        "primary_observed_queries": 96
+      }
+    ],
+    "G04": [
+      {
+        "selection": "RETAINED",
+        "assigned_families": 12,
+        "retrieval_rows": 4860,
+        "primary_observed_queries": 96
+      }
+    ],
+    "G05": [
+      {
+        "selection": "RETAINED",
+        "assigned_families": 12,
+        "retrieval_rows": 4860,
+        "primary_observed_queries": 96
+      }
+    ],
+    "G06": [
+      {
+        "selection": "RETAINED",
+        "assigned_families": 12,
+        "retrieval_rows": 4860,
+        "primary_observed_queries": 96
+      }
+    ],
+    "G07": [
+      {
+        "selection": "RETAINED",
+        "assigned_families": 12,
+        "retrieval_rows": 4860,
+        "primary_observed_queries": 96
+      }
+    ]
+  },
+  "tested_missing_scenarios": [
+    "not_run",
+    "http_failure",
+    "unfinished",
+    "no_eligible_candidate"
+  ],
+  "targeted_tests": 19
+}

@@ -104,20 +104,42 @@ def observe(family, group, split, query, docs, index):
             }
 
 
-def article_for(family, group, verified_candidate):
+def selected_article(family, group, verified_candidate):
     receipt = family["arms"][group]
     verdict = receipt.get("independent") or receipt.get("verdict")
-    if verified_candidate and verdict == "PASS" and receipt.get("candidate"):
-        return receipt["candidate"]
-    return receipt["retained"]
+    if not verified_candidate:
+        return receipt["retained"], "RETAINED"
+    candidate = receipt.get("candidate")
+    if candidate and verdict == "PASS":
+        status = (
+            "VERIFIED_UNCHANGED"
+            if candidate == family["original"]
+            else "VERIFIED_CHANGED"
+        )
+        return candidate, status
+    if candidate:
+        status = (
+            "UNFINISHED_FALLBACK"
+            if receipt["status"] == "UNFINISHED"
+            else "UNVERIFIED_FALLBACK"
+        )
+        return receipt["retained"], status
+    if receipt["status"] in ("NOT_RUN", "MODEL_HTTP_FAILURE", "UNFINISHED"):
+        return receipt["retained"], "EXECUTION_MISSING_FALLBACK"
+    return receipt["retained"], "NO_CANDIDATE_FALLBACK"
+
+
+def article_for(family, group, verified_candidate):
+    return selected_article(family, group, verified_candidate)[0]
 
 
 def retrieval(families, index=None, *, verified_candidate=False):
     for family, group, split in product(families, ARMS, SPLITS):
-        article = article_for(family, group, verified_candidate)
+        article, provenance = selected_article(family, group, verified_candidate)
         docs = pool(family, article, split)
         for query in family["queries"]:
-            yield from observe(family, group, split, query, docs, index)
+            for row in observe(family, group, split, query, docs, index):
+                yield row | {"selection_provenance": provenance}
 
 
 def dense_index(db, families, *, verified_candidate=False):
@@ -152,7 +174,7 @@ def dense_index(db, families, *, verified_candidate=False):
             provider.close()
 
 
-def comparison(rows, families):
+def comparison(rows, families, *, verified_candidate=False):
     groups = {}
     for method, split in product(METHODS, SPLITS):
         primary = [
@@ -170,8 +192,13 @@ def comparison(rows, families):
         state = Counter(
             x.get("independent", x.get("verdict")) or "NOT_RUN" for x in receipts
         )
+        selected = Counter(
+            selected_article(family, group, verified_candidate)[1]
+            for family in families
+        )
         arms[group] = {
             "assigned": len(receipts),
+            "selection_provenance": dict(selected),
             "generated": sum(bool(x.get("candidate")) for x in receipts),
             "recommended_research": sum(
                 x.get("accepted_research", False) for x in receipts
@@ -240,7 +267,7 @@ def main():
             if args.verified_candidate
             else "paired-comparison-summary.json"
         ),
-        comparison(rows, families)
+        comparison(rows, families, verified_candidate=args.verified_candidate)
         | {
             "dense": dense,
             "python_peak_bytes": peak,
