@@ -1020,11 +1020,30 @@
       "id": "BUILD-121",
       "priority": "P0",
       "title": "18 条注册策略真实来源适用性筛查",
-      "status": "READY",
+      "status": "TESTED",
       "scope": "GEO-REAL-004",
       "acceptance": "18 条注册策略真实来源适用性筛查",
       "dependencies": [
         "BUILD-120"
+      ],
+      "evidence": [
+        "research/results/strategy-applicability-build121.json",
+        "STRATEGY_EFFECTS.md"
+      ],
+      "blockers": [
+        "需具备实际可编辑状态、真实授权段落及更多文体的独立语料。"
+      ],
+      "commit_ref": "git log --grep=BUILD-121"
+    },
+    {
+      "id": "BUILD-122",
+      "priority": "P0",
+      "title": "接入可核验的匿名用户搜索查询",
+      "status": "READY",
+      "scope": "GEO-REAL-002",
+      "acceptance": "接入可核验的匿名用户搜索查询",
+      "dependencies": [
+        "BUILD-121"
       ],
       "evidence": [],
       "blockers": []
