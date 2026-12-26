@@ -1003,11 +1003,28 @@
       "id": "BUILD-120",
       "priority": "P0",
       "title": "独立工作台预览和回退验证",
-      "status": "READY",
+      "status": "TESTED",
       "scope": "GEO-REAL-008",
       "acceptance": "独立工作台预览和回退验证",
       "dependencies": [
         "BUILD-119"
+      ],
+      "evidence": [
+        "research/results/preview-build120.json",
+        "docs/real-preview-build120.md"
+      ],
+      "blockers": [],
+      "commit_ref": "git log --grep=BUILD-120"
+    },
+    {
+      "id": "BUILD-121",
+      "priority": "P0",
+      "title": "18 条注册策略真实来源适用性筛查",
+      "status": "READY",
+      "scope": "GEO-REAL-004",
+      "acceptance": "18 条注册策略真实来源适用性筛查",
+      "dependencies": [
+        "BUILD-120"
       ],
       "evidence": [],
       "blockers": []
