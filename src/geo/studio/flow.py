@@ -860,7 +860,15 @@ def install(app, store, *, root=None):
         rows = store.read(space, "flow_run", execution_id)
         if not rows or rows[0]["body"]["name"] != name:
             raise PermissionError()
-        return with_steps(rows[0]["body"])
+        result = with_steps(rows[0]["body"])
+        decisions = store.read(space, "flow_feedback", execution_id)
+        if decisions:
+            body = decisions[0]["body"]
+            result["review"] = {
+                k: body[k]
+                for k in ("action", "round", "result_revision", "feedback_time")
+            }
+        return result
 
     @app.post("/api/flow/export")
     def download(p: dict):

@@ -67,6 +67,26 @@ def test_plan_snapshot_review_feedback_and_scoped_approval(db):
         )
 
         post("flow/draft", base=1, **(second_window | {"queries": [doc["query"]]}))
+        discarded = post("flow/run", plan=p["execution_id"], approve=True)
+        rejected = post(
+            "flow/feedback",
+            execution_id=discarded["execution_id"],
+            round=0,
+            action="reject",
+        )
+        detail = c.get(
+            "/api/flow/run",
+            params={
+                "space": s,
+                "name": name,
+                "execution_id": discarded["execution_id"],
+            },
+        )
+        assert detail.status_code == 200
+        assert detail.json().get("review") == {
+            k: rejected[k]
+            for k in ("action", "round", "result_revision", "feedback_time")
+        }
         f = post(
             "flow/feedback", execution_id=run["execution_id"], round=2, action="accept"
         )

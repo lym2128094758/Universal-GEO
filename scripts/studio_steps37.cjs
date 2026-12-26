@@ -55,7 +55,30 @@ async function run(){
   assert.equal(refused.status(),409);
   assert.match(await p.locator("main .error").innerText(),/核对待恢复的草稿/);
   await other.close();
-  fs.writeFileSync(path.join(out,"逐轮复核.json"),JSON.stringify({rounds,unmatched:row,historyMatches:true,competingDraftStatus:refused.status(),errors},null,2),{flag:"wx"});
+  let releaseReview, observeReview;
+  const readyReview=new Promise(resolve=>observeReview=resolve);
+  const delayedReview=new Promise(resolve=>releaseReview=resolve);
+  let reviewCalls=0;
+  await p.route("**/api/flow/feedback",async route=>{
+   reviewCalls++;
+   observeReview();
+   await delayedReview;
+   return route.continue();
+  });
+  await click("flowReject");
+  await readyReview;
+  await click("flowAccept");
+  releaseReview();
+  await p.getByText("已拒绝本次运行",{exact:true}).waitFor();
+  assert.equal(reviewCalls,1);
+  assert.equal(await p.locator("[data-act=flowAccept],[data-act=flowReject]").count(),0);
+  await p.locator('nav [data-k="1"]').click();
+  await p.waitForSelector("#editor");
+  await go();
+  await click("oldRun");
+  await p.getByText("已拒绝本次运行",{exact:true}).waitFor();
+  assert.equal(await p.locator("[data-act=flowAccept],[data-act=flowReject]").count(),0);
+  fs.writeFileSync(path.join(out,"逐轮复核.json"),JSON.stringify({rounds,unmatched:row,historyMatches:true,competingDraftStatus:refused.status(),reviewCalls,rejectedHistory:true,errors},null,2),{flag:"wx"});
  }finally{await browser.close()}
 }
 run().catch(e=>{console.error(e.stack.slice(0,600));process.exitCode=1});

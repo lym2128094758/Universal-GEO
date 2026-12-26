@@ -30,7 +30,7 @@ export async function flowPage(c) {
  const out=$("#flowResult");
  const identity=()=>inspect("当前版本",kv({文章:doc.name,版本:rev,冻结片段:doc.frozen.length,知识记录:c.project.facts.length,模型:"未配置",发布:"关闭"})+hint("计划分用于局部搜索。业务收益及实际账单保持缺测。")+bar(btn("go","人工审核",19),btn("go","实验向导",20))+"<h2>历史运行</h2>"+history.map((r,i)=>btn("oldRun","v"+r.revision+" · "+r.algorithm+" · "+r.rounds+" 轮"+(r.created?" · "+new Date(r.created).toLocaleString("zh-CN"):""),i)).join("")+(nextHistory?btn("moreHistory","加载更多"):""));
  identity();
- let proposal,run,active,skip=[],generation=0,plannedInput,executing;
+ let proposal,run,active,skip=[],generation=0,plannedInput,executing,reviewing;
  function invalidate(){
   generation++;proposal=run=plannedInput=null;skip=[];out.innerHTML="";identity()
  }
@@ -101,8 +101,23 @@ export async function flowPage(c) {
  act.flowAccept=async idx=>finish("accept",+idx);
  act.flowReject=async()=>finish("reject",active);
  async function finish(action,round){
-  await api("flow/feedback",{space,execution_id:run.execution_id,action,round,feedback:value("flowNote")});
-  await c.refresh();c.status(action==="accept"?"已另存审核版本 · 可从版本记录回退":"已记录拒绝，原文保留")
+  const selected=run;
+  if(!selected||selected.review||reviewing)return;
+  reviewing=selected;
+  try{
+   const result=await api("flow/feedback",{space,execution_id:selected.execution_id,action,round,feedback:value("flowNote")});
+   if(selected!==run)return;
+   selected.review=result;
+   if(action==="accept"){
+    await c.refresh();
+    c.status("已另存审核版本 · 可从版本记录回退");
+   }else{
+    render(active);
+    c.status("已记录拒绝，原文保留");
+   }
+  }finally{
+   reviewing=null;
+  }
  }
  function render(index){
   active=index;
@@ -124,7 +139,9 @@ export async function flowPage(c) {
   inspect("审核与反馈",kv({原始版本:run.revision,安全轮次:run.rounds.length,保留建议:run.best?"第 "+run.best+" 轮":"原文",未通过:run.rejected.length})+
    hint("接受当前轮次会一并保留它依赖的前序修改。")+
    (step&&index!==run.best?hint("当前查看的是第 "+index+" 轮。推荐保留"+(run.best?"第 "+run.best+" 轮":"原稿")+"。"):"")+
-   (same?area("flowNote","",3)+bar(step?primary("flowAccept","接受至第 "+index+" 轮",index):"",step&&proposal?btn("skipChange","拒绝此项并重算"):"",btn("flowReject","拒绝本次运行")):hint("历史版本只读"))+
+   (run.review
+    ?hint(run.review.action==="accept"?"已接受至第 "+run.review.round+" 轮 · 文章 v"+run.review.result_revision:"已拒绝本次运行")
+    :same?area("flowNote","",3)+bar(step?primary("flowAccept","接受至第 "+index+" 轮",index):"",step&&proposal?btn("skipChange","拒绝此项并重算"):"",btn("flowReject","拒绝本次运行")):hint("历史版本只读"))+
    "<h2>逐轮局部变化</h2>"+table("轮次|本轮|累计|剩余步数",run.rounds.map((r,i)=>[i+1,change(r.step_change?.local_gain),change(r.reward.local_gain),r.remaining]))+bar(btn("go","实验对照",20),btn("go","学习资格",21)));
   out.querySelector('[data-act="inspectRound"][data-k="'+index+'"]')?.setAttribute("aria-pressed","true");
   out.scrollIntoView({block:"start"})
