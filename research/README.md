@@ -46,3 +46,5 @@
 - BUILD-102 重放同版多指标表与表注链路。[多指标表注实库复验](results/matrix-note-build102.json)
 
 - BUILD-103 授权问答修订、出处范围和摘要阻断复现。[问答实库复验](results/faq-repair-build103.json)
+
+- BUILD-103 封闭条件下的参数摘要、冻结和原件复验。[摘要实库复验](results/extractive-summary-build103.json)

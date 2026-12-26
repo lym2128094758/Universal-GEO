@@ -705,7 +705,7 @@
       "id": "BUILD-103",
       "priority": "P1",
       "title": "结构化摘要与独立问答正文",
-      "status": "PARTIAL",
+      "status": "TESTED",
       "scope": "GEO-CORE-ADVANCE-001",
       "acceptance": "授权事实最小编辑，独立核验及人工裁决回放",
       "dependencies": [
@@ -713,18 +713,18 @@
       ],
       "evidence": [
         "research/results/faq-repair-build103.json",
-        "tests/integration/test_literal_faq103_pg.py"
+        "tests/integration/test_literal_faq103_pg.py",
+        "research/results/extractive-summary-build103.json",
+        "tests/integration/test_extractive_summary103_pg.py"
       ],
-      "blockers": [
-        "OP_02B extractive summary remains blocked by independent duplicate and claim checks"
-      ],
+      "blockers": [],
       "commit_ref": "git log --grep=BUILD-103"
     },
     {
       "id": "BUILD-104",
       "priority": "P1",
       "title": "多轮状态与候选替代提供者",
-      "status": "PENDING",
+      "status": "READY",
       "scope": "GEO-CORE-ADVANCE-001",
       "acceptance": "同预算实作三至五轮，覆盖联合依赖及替代方案",
       "dependencies": [

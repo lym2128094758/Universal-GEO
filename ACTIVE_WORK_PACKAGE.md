@@ -1,5 +1,5 @@
-# BUILD-103 · PARTIAL
+# BUILD-104 · READY
 
-BUILD-103 已接入同源同版的 OP_03C。已有问句的纯宣传占位答句可由完整授权原答替换，经独立核验、人工接受后保存 v2。工作台正文路由增至 27 项，41 项关联回归通过。OP_02B 已复现抽取式摘要候选，独立核验因新增断言及重复断言阻断。摘要尚未接入保存。 正在复核同版要点坐标、冻结范围及重复记功条件。
+BUILD-103 的 OP_02B 在隔离实库从 OP_02A 读取封闭格式要点，独立核验逐句绑定原文和完整工况。人工接受后保存第 2 版。实际正文路由为 28 项。已复验错量值、错单位、删工况、异常上下文和冻结，摘要及联动回归 51 项通过。 下一项对实际正文路径复验联合前置、多个替代动作、最优安全检查点与授权变更。
 
-[问答实库复验](research/results/faq-repair-build103.json) · [核心队列](CORE_DEVELOPMENT_QUEUE.md)
+[摘要实库复验](research/results/extractive-summary-build103.json) · [核心队列](CORE_DEVELOPMENT_QUEUE.md)
