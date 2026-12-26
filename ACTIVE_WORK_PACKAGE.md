@@ -1,5 +1,5 @@
-# BUILD-111 · READY
+# BUILD-112 · READY
 
-BUILD-110 验收精确源码 `7148d30`，全量 1,299 项和独立端到端 15 项通过。持续 180.0 秒，3 个工作线程完成 105 个诊断。两次受控断连后队列排空，连接全部归还。入队至完成的 P95 为 423 毫秒。 下一项复验冲突观测 ID 和训练、验证跨族来源。
+BUILD-111 修正影子快照中冲突标识的输入顺序依赖。所有有效冲突版本的文章族和源版本均参与切分检查，冲突版本本身全数排除。720 种排列产出同一快照，保留唯一与冲突无关的样本。10 项关联测试通过。 下一项继续隔离模型重放、撤权和历史回执交易。
 
-[最新源码回归与负载](research/results/system-regression-build110.json) · [核心队列](CORE_DEVELOPMENT_QUEUE.md)
+[观测冲突复验](research/results/snapshot-collision-build111.json) · [核心队列](CORE_DEVELOPMENT_QUEUE.md)

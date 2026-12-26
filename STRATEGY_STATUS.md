@@ -26,6 +26,7 @@
 |影子漂移|BUILD-108 对五个连续有效配对执行恢复判断。真实晋级仍需要批准。[漂移窗口复验](research/results/drift-window-build108.json)|
 |影子快照|BUILD-109 双格式导出已核对，中断重试及旧文件修复保持已有授权与血缘。[影子快照复验](research/results/shadow-export-build109.json)|
 |系统稳定性|BUILD-110 已独立回归策略、工作台和 PostgreSQL 诊断队列。[最新源码回归与负载](research/results/system-regression-build110.json)|
+|影子样本切分|BUILD-111 复验冲突观测和其关联证据的训练验证边界。[观测冲突复验](research/results/snapshot-collision-build111.json)|
 |已知工程缺口|OP_10A 的候选涉及原命题遗漏，保持人工复核。复杂表格、跨段或跨指标表格仍待实证。|
 |正式生命周期|S0–S13 的变化有审核流程；合成影子与生产样本资格分开。|
 

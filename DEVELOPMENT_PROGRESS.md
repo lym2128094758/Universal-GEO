@@ -1,6 +1,6 @@
 # 研发进度
 
-当前本机部署 BUILD-086，研发进度至 BUILD-110。指定私有仓库已完成首次同步。局部任务、待验收项目与历史日志分别在 [核心队列](CORE_DEVELOPMENT_QUEUE.md)、[执行状态](ACTIVE_WORK_PACKAGE.md) 和 [历史进度](SYSTEM_BUILD_PROGRESS.md)。
+当前本机部署 BUILD-086，研发进度至 BUILD-111。指定私有仓库已完成首次同步。局部任务、待验收项目与历史日志分别在 [核心队列](CORE_DEVELOPMENT_QUEUE.md)、[执行状态](ACTIVE_WORK_PACKAGE.md) 和 [历史进度](SYSTEM_BUILD_PROGRESS.md)。
 
 |阶段|已完成内容|主要证据|
 |---|---|---|
@@ -50,3 +50,5 @@ BUILD-108 复验影子漂移的缺测和恢复边界。交替缺测、末尾缺�
 BUILD-109 将影子快照的 DuckDB 与 Parquet 在同一暂存区核对后发布。144 条合成回执复验中断重试、两个并发导出、旧单文件修复和索引损坏拒绝。行负载、索引列及冻结快照摘要均复验，29 项关联测试通过。 [影子快照复验](research/results/shadow-export-build109.json)
 
 BUILD-110 验收精确源码 `7148d30`，全量 1,299 项和独立端到端 15 项通过。持续 180.0 秒，3 个工作线程完成 105 个诊断。两次受控断连后队列排空，连接全部归还。入队至完成的 P95 为 423 毫秒。 [最新源码回归与负载](research/results/system-regression-build110.json)
+
+BUILD-111 修正影子快照中冲突标识的输入顺序依赖。所有有效冲突版本的文章族和源版本均参与切分检查，冲突版本本身全数排除。720 种排列产出同一快照，保留唯一与冲突无关的样本。10 项关联测试通过。 [观测冲突复验](research/results/snapshot-collision-build111.json)

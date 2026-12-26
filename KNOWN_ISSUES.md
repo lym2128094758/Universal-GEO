@@ -1,5 +1,7 @@
 # 当前已知问题
 
+- **影子样本身份**　冲突 ID 的输入顺序依赖已修正。已撤权模型和重放回执在并行情况下的精细资格待进一步复验。[观测冲突复验](research/results/snapshot-collision-build111.json)
+
 - **影子导出**　已验证同主机中断、并发与索引检查。跨主机文件系统和持久化备份复验待开展。[影子快照复验](research/results/shadow-export-build109.json)
 
 - **影子漂移**　缺测恢复边界已修复，漂移效能来自合成注入，待验证真实业务序列及迟到观测。[漂移窗口复验](research/results/drift-window-build108.json)

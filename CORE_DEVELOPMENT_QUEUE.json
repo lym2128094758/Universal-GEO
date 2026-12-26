@@ -846,11 +846,28 @@
       "id": "BUILD-111",
       "priority": "P0",
       "title": "影子快照观测标识碰撞与切分",
-      "status": "READY",
+      "status": "TESTED",
       "scope": "GEO-CORE-ADVANCE-001",
       "acceptance": "同样输入任意排列得相同输出，观测碰撞及相互关联的训练验证边界保持隔离",
       "dependencies": [
         "BUILD-110"
+      ],
+      "evidence": [
+        "research/results/snapshot-collision-build111.json",
+        "tests/unit/test_snapshot_collision111.py"
+      ],
+      "blockers": [],
+      "commit_ref": "git log --grep=BUILD-111"
+    },
+    {
+      "id": "BUILD-112",
+      "priority": "P0",
+      "title": "影子模型授权重放与撤权竞争",
+      "status": "READY",
+      "scope": "GEO-CORE-ADVANCE-001",
+      "acceptance": "跨项目、过期或已撤权数据不得进入影子重放，检查精确快照及存储隔离",
+      "dependencies": [
+        "BUILD-111"
       ],
       "evidence": [],
       "blockers": []
