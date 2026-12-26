@@ -68,3 +68,5 @@
 - BUILD-112 使用 `python -m scripts.monitor7_eval 回执目录 --temporary-db` 复算影子审批和回退。[影子审批复验](results/research-approval-build112.json)
 
 - BUILD-113 使用冻结 BUILD-105 本机回执运行 `python -m scripts.summarize_panel105 输出目录` 重算候选分母。[候选与回退清点](results/retrieval-provenance-build113.json)
+
+- BUILD-114 用 `python -m scripts.audit_headroom114 本机数据目录 本机汇总.json` 复算全部 45 个检索窗口。[覆盖饱和与可辨识区间](results/headroom-build114.json)

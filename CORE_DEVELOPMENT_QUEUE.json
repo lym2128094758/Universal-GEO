@@ -897,14 +897,36 @@
       "id": "BUILD-114",
       "priority": "P1",
       "title": "检索收益可辨识区间与缺测",
-      "status": "READY",
+      "status": "TESTED",
       "scope": "GEO-CORE-ADVANCE-001",
       "acceptance": "独立复验天花板、原稿回退与真实候选可比性，给出分层收益与无法估计原因",
       "dependencies": [
         "BUILD-113"
       ],
-      "evidence": [],
-      "blockers": []
+      "evidence": [
+        "research/results/headroom-build114.json",
+        "tests/unit/test_headroom114.py"
+      ],
+      "blockers": [],
+      "commit_ref": "git log --grep=BUILD-114"
+    },
+    {
+      "id": "BUILD-115",
+      "priority": "P1",
+      "title": "独立人审事实错误与可用性",
+      "status": "PENDING",
+      "scope": "GEO-CORE-ADVANCE-001",
+      "acceptance": "两名独立评审提交固定匿名批次，复核分歧、可用性和规则门实误判",
+      "dependencies": [
+        "BUILD-107",
+        "BUILD-114"
+      ],
+      "evidence": [
+        "research/panel-build105-protocol.md"
+      ],
+      "blockers": [
+        "独立人工回执为零，等待两份本机批次回执。"
+      ]
     }
   ],
   "instruction_record": "D:/gpt/outputs/GEO-SYSTEM-BUILD-065/指令和源码标识.json"

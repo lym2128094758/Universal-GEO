@@ -29,6 +29,7 @@
 |影子样本切分|BUILD-111 复验冲突观测和其关联证据的训练验证边界。[观测冲突复验](research/results/snapshot-collision-build111.json)|
 |影子审批|BUILD-112 同一写入事务重新检查模型资格与选择修订，独立授权来自合成回执。[影子审批复验](research/results/research-approval-build112.json)|
 |检索候选血缘|工作台决策后，实验回执区分真实候选、原稿回退及执行缺测。[候选与回退清点](research/results/retrieval-provenance-build113.json)|
+|检索收益区间|BUILD-114 分别报告原稿满覆盖、缺测与实际改稿可估范围。[覆盖饱和与可辨识区间](research/results/headroom-build114.json)|
 |已知工程缺口|OP_10A 的候选涉及原命题遗漏，保持人工复核。复杂表格、跨段或跨指标表格仍待实证。|
 |正式生命周期|S0–S13 的变化有审核流程；合成影子与生产样本资格分开。|
 
