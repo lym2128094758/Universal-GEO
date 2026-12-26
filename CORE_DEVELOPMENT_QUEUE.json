@@ -983,11 +983,31 @@
       "id": "BUILD-119",
       "priority": "P0",
       "title": "真实来源 A/B 实验协议",
-      "status": "READY",
+      "status": "TESTED",
       "scope": "GEO-REAL-003",
       "acceptance": "固定来源与全链路重建索引和实际回答",
       "dependencies": [
         "BUILD-118"
+      ],
+      "evidence": [
+        "research/results/protocol-build119.json",
+        "RESEARCH_EXPERIMENTS.md",
+        "EXPERIMENT_PREREGISTRATION.md"
+      ],
+      "blockers": [
+        "缺独立重排及人工语义标注。"
+      ],
+      "commit_ref": "git log --grep=BUILD-119"
+    },
+    {
+      "id": "BUILD-120",
+      "priority": "P0",
+      "title": "独立工作台预览和回退验证",
+      "status": "READY",
+      "scope": "GEO-REAL-008",
+      "acceptance": "独立工作台预览和回退验证",
+      "dependencies": [
+        "BUILD-119"
       ],
       "evidence": [],
       "blockers": []
