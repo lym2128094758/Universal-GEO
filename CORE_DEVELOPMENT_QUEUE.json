@@ -1224,11 +1224,30 @@
       "id": "BUILD-129",
       "priority": "P0",
       "title": "真实正文多轮规划对照",
-      "status": "READY",
+      "status": "TESTED",
       "scope": "GEO-REAL-005",
       "acceptance": "真实正文多轮规划对照",
       "dependencies": [
         "BUILD-128"
+      ],
+      "evidence": [
+        "research/results/real-state-planning-build129.json",
+        "research/real-state-planning-build129.md"
+      ],
+      "blockers": [
+        "本组仅验证局部换段，非交换的正式策略组合另验。"
+      ],
+      "commit_ref": "git log --grep=BUILD-129"
+    },
+    {
+      "id": "BUILD-130",
+      "priority": "P0",
+      "title": "影子血缘和学习资格回放",
+      "status": "READY",
+      "scope": "GEO-REAL-007",
+      "acceptance": "影子血缘和学习资格回放",
+      "dependencies": [
+        "BUILD-129"
       ],
       "evidence": [],
       "blockers": []
