@@ -109,8 +109,22 @@ def test_frozen_project_choices_against_real_plans_and_saved_feedback(db):
                     "body": fixture,
                 }
                 assert post("save", knowledge) == 1
+                if op in {"OP_08A", "OP_08B"}:
+                    # A bibliography fragment does not authorize attribution of a claim.
+                    fragment_only = post("flow/plan", params)
+                    assert all(a["operation"] != op for a in fragment_only["actions"])
+                    quote = p["target"] + "（来源：" + fixture["value"] + "）"
+                    fixture = fixture | {
+                        "quote": quote,
+                        "source_text": quote,
+                        "span": [0, len(quote)],
+                    }
+                    knowledge = knowledge | {"body": fixture, "base": 1}
+                    assert post("save", knowledge) == 2
             plan = post("flow/plan", params)
-            pick = next(a for a in plan["actions"] if a["operation"] == op)
+            matches = [a for a in plan["actions"] if a["operation"] == op]
+            assert matches, (op, plan["excluded"])
+            pick = matches[0]
             request = {
                 "space": space,
                 "plan": plan["execution_id"],
@@ -156,8 +170,12 @@ def test_frozen_project_choices_against_real_plans_and_saved_feedback(db):
                 current = post(
                     "flow/plan", params | {"revision": response["result_revision"]}
                 )
-                revoked = knowledge | {"body": fixture | {"revoked": True}, "base": 1}
-                assert post("save", revoked) == 2
+                grant_revision = knowledge.get("base", 0) + 1
+                revoked = knowledge | {
+                    "body": fixture | {"revoked": True},
+                    "base": grant_revision,
+                }
+                assert post("save", revoked) == grant_revision + 1
                 post(
                     "flow/run",
                     {"space": space, "plan": current["execution_id"], "approve": True},
