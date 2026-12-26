@@ -1,0 +1,120 @@
+{
+  "postgresql": [
+    {
+      "case": "verified",
+      "note_actions": 1,
+      "revision": 3,
+      "verifier": "PASS",
+      "historical_replay": true
+    },
+    {
+      "case": "time-qualified",
+      "note_actions": 1,
+      "revision": 3,
+      "verifier": "PASS",
+      "historical_replay": true
+    },
+    {
+      "case": "missing-note",
+      "note_actions": 0,
+      "revision": 2
+    },
+    {
+      "case": "wrong-version",
+      "note_actions": 0,
+      "revision": 2
+    },
+    {
+      "case": "wrong-source",
+      "note_actions": 0,
+      "revision": 2
+    },
+    {
+      "case": "wrong-condition",
+      "note_actions": 0,
+      "revision": 2
+    },
+    {
+      "case": "expired",
+      "note_actions": 0,
+      "revision": 2
+    },
+    {
+      "case": "ambiguous-owner",
+      "note_actions": 0,
+      "revision": 2
+    },
+    {
+      "case": "different-query",
+      "note_actions": 0,
+      "revision": 2
+    },
+    {
+      "case": "similar-query",
+      "note_actions": 0,
+      "revision": 2
+    },
+    {
+      "case": "automatic",
+      "note_actions": 0,
+      "revision": 2
+    },
+    {
+      "case": "rejected-table",
+      "note_actions": 0,
+      "revision": 1
+    },
+    {
+      "case": "edited-order",
+      "note_actions": 0,
+      "revision": 3
+    },
+    {
+      "case": "frozen-table",
+      "note_actions": 0,
+      "revision": 3
+    },
+    {
+      "case": "revoked-before-run",
+      "note_actions": 1,
+      "revision": 2,
+      "blocked_on_revocation": "run"
+    },
+    {
+      "case": "revoked-before-accept",
+      "note_actions": 1,
+      "revision": 2,
+      "blocked_on_revocation": "accept"
+    }
+  ],
+  "chromium": {
+    "accepted_revisions": [
+      2,
+      3
+    ],
+    "accepted_operations": [
+      "OP_04A",
+      "OP_04C"
+    ],
+    "history_reopened": true,
+    "table_note_verdict": "PASS"
+  },
+  "research_hash_recheck": {
+    "09": {
+      "matched": 2
+    },
+    "10": {
+      "matched": 2
+    },
+    "11": {
+      "matched": 4
+    },
+    "12": {
+      "matched": 1
+    },
+    "13": {
+      "matched": 4
+    },
+    "14": {}
+  }
+}

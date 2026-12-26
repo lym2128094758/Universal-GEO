@@ -34,6 +34,13 @@ from geo.studio import recall17
 from geo.studio.article import analyze, check_frozen, timeline
 from geo.studio.metrics37 import adjacent, with_steps
 from geo.studio.store import Conflict, encoded
+from geo.studio.table_note import (
+    accepted_table,
+    authorized_note,
+    note_query,
+    parameter_source,
+)
+from geo.verification.independent_shadow import Evidence
 
 OPS = {o["operation_id"]: o for o in catalog()["operations"]}
 ALLOWED = [
@@ -41,6 +48,7 @@ ALLOWED = [
     "01B",
     "04A",
     "04B",
+    "04C",
     "04D",
     "05C",
     "06A",
@@ -61,7 +69,7 @@ EXECUTION_CONTRACT = {
     "executor": EXECUTOR_VERSION,
     "evaluation": EVALUATION_VERSION,
     "prediction": PREDICTION_VERSION,
-    "studio_routes": "088",
+    "studio_routes": "092",
 }
 MODES = (
     "自动推荐",
@@ -132,6 +140,11 @@ def resources(store, space, scope):
                     {
                         "source_id": e["source"],
                         "source_version": e["version"],
+                        **(
+                            {"valid_from": slot["start"], "valid_until": slot["end"]}
+                            if kind == "condition_spec"
+                            else {}
+                        ),
                         "fact_id": digest(e, slot["key"]),
                         "kind": kind,
                         "subject": subject,
@@ -165,7 +178,14 @@ def resources(store, space, scope):
             or not group["fields"]["start"] <= today < group["fields"]["end"]
         ):
             paused.add(group["profile"]["strategy_id"])
-    snapshot = [{k: v for k, v in f.items() if k != "source_version"} for f in facts]
+    snapshot = [
+        {
+            k: v
+            for k, v in f.items()
+            if k not in ("source_version", "valid_from", "valid_until")
+        }
+        for f in facts
+    ]
     return facts, paused, digest(today, snapshot, sorted(paused), scope)
 
 
@@ -225,43 +245,6 @@ def exclusive_focus(code, fact, target, text, paragraph_counts):
     return focus if paragraph_counts[subject] == 1 else None
 
 
-def parameter_source(facts, paragraph, version):
-    """Resolve the full opening paragraph and its approved comparison record."""
-    numeric = [
-        fact
-        for fact in facts
-        if fact["kind"] == "numeric_spec"
-        and not fact.get("fragment")
-        and fact["quote"] == fact["subject"] + fact["value"]
-        and fact["quote"] in paragraph
-    ]
-    ordered = sorted(numeric, key=lambda fact: paragraph.index(fact["quote"]))
-    if (
-        not 2 <= len(ordered) <= 6
-        or "".join(f["quote"] for f in ordered) != paragraph
-        or len({f["subject"] for f in ordered}) != len(ordered)
-    ):
-        return [], []
-    provenance = {(f["source_id"], f.get("source_version")) for f in ordered}
-    if len(provenance) != 1:
-        return [], []
-    summaries = [
-        f
-        for f in facts
-        if f["kind"] == "tier_AB_unique_fact"
-        and f.get("exclusive") is True
-        and not f.get("fragment")
-        and f["value"] == f["quote"] == f["subject"] + "参数对比：" + paragraph
-        and f.get("source_version") is not None
-        and (f["source_id"], f.get("source_version")) in provenance
-    ]
-    if len(summaries) != 1:
-        return [], []
-    return [f | {"version": version} for f in ordered], [
-        summaries[0] | {"version": version}
-    ]
-
-
 def choices(state, context, blocked):
     t = state["text"]
     version = fingerprint(t)
@@ -302,6 +285,14 @@ def choices(state, context, blocked):
         occurrences[target] += 1
         if target.startswith("|"):
             codes = ["04B", "04D", "07A"]
+            table = state.get("accepted_parameter_table")
+            if (
+                table
+                and not state["done"]
+                and (m.start(), m.end(), version)
+                == (table["start"], table["end"], table["candidate_sha256"])
+            ):
+                codes.append("04C")
         elif target.startswith(("#", "**")):
             codes = ["11A", "09A"]
         else:
@@ -376,6 +367,13 @@ def choices(state, context, blocked):
                     omitted[op] = "MISSING_SAME_VERSION_PARAMETER_SOURCE"
                     continue
                 dependencies = [p["fact_id"] for p in prerequisites]
+            elif code == "04C":
+                note = authorized_note(context["facts"], table, queries, version)
+                if note is None:
+                    omitted[op] = "MISSING_EXACT_PARAMETER_NOTE"
+                    continue
+                facts = [note]
+                dependencies = table["fact_ids"]
             elif op in FACTS:
                 facts = [
                     {**f, "version": version}
@@ -439,6 +437,9 @@ def choices(state, context, blocked):
                 data["entity_anchor"] = re.split("[：:，,]", target, maxsplit=1)[-1][:2]
             hits = []
             prerequisite = None
+            if code == "04C":
+                data["completed"].append("OP_04A")
+                prerequisite = table
             if prerequisites:
                 binding = execute("OP_13A", data | {"facts": prerequisites})
                 if binding["status"] != "BOUND" or binding["details"]["fact_ids"] != [
@@ -456,6 +457,8 @@ def choices(state, context, blocked):
             for q in queries:
                 if code == "04A" and not all(f["subject"] in q for f in facts):
                     omitted[op] = "PARAMETER_QUERY_SUBJECTS_MISSING"
+                    continue
+                if code == "04C" and not note_query(q, note["subject"], note["metric"]):
                     continue
                 if code in ("13B", "13C") and focus not in q:
                     omitted[op] = "EXCLUSIVE_FACT_QUERY_MISMATCH"
@@ -488,6 +491,7 @@ def choices(state, context, blocked):
                 "output": picked,
                 **({"prerequisite": prerequisite} if prerequisite else {}),
                 **({"metric": focus[len(f["subject"]) :]} if code == "13B" else {}),
+                **({"note_metric": note["metric"]} if code == "04C" else {}),
             }
             if len(found) >= 32:
                 return found, omitted
@@ -584,23 +588,56 @@ def audit_candidate(state, original, ctx, allowed, pick):
         {"start": a, "end": b, "before": before[a:b], "after": c}
         for a, b, c in r["details"]["edits"]
     ]
+    note_options = {}
+    evidence = allowed
+    if pick["operation"] == "OP_04C":
+        note = next(f for f in ctx["facts"] if f["fact_id"] == pick["facts"][0])
+        reference = Evidence(
+            note["quote"].encode(),
+            note["fact_id"],
+            True,
+            datetime.fromisoformat(note["valid_from"]).astimezone(),
+            datetime.fromisoformat(note["valid_until"]).astimezone(),
+        )
+        evidence = [q for q in allowed if q != note["quote"]] + [reference]
+        note_options = {
+            "as_of": datetime.fromisoformat(ctx["decision_time"]),
+            "parameter_note_binding": (note["subject"], pick["note_metric"]),
+        }
     audit = verify(
         before,
         after,
-        authorized=allowed,
+        authorized=evidence,
         frozen=state["frozen"],
         source_sha256=fingerprint(before),
         patches=patches,
         allow_parameter_table=pick["operation"] == "OP_04A" and before == original,
+        **note_options,
     )
     verdict = audit["status"]
     issues = list(audit["findings"])
-    if not audit.get("table_projection"):
+    if not (
+        audit.get("table_projection")
+        or audit.get("parameter_note")
+        and before == original
+    ):
         full = verify(original, after, authorized=allowed)
         verdict = max(
             (verdict, full["status"]), key=("PASS", "REVIEW_REQUIRED", "BLOCKED").index
         )
         issues.extend(full["findings"])
+    if pick["operation"] == "OP_04C" and not audit.get("parameter_note"):
+        verdict = "BLOCKED"
+        issues.append(
+            {
+                "code": "UNVERIFIED_PARAMETER_NOTE",
+                "detail": "表注缺少独立原表行、版本或有效授权",
+                "start": None,
+                "end": None,
+                "severity": verdict,
+                "document": "candidate",
+            }
+        )
     if verdict == "PASS" and unbound_query_insertions(
         original, after, ctx["queries"], allowed
     ):
@@ -622,6 +659,13 @@ def audit_candidate(state, original, ctx, allowed, pick):
             "status": verdict,
             "candidate_sha256": audit["candidate_sha256"],
             **projection,
+        }
+    elif proof := audit.get("parameter_note"):
+        postcheck = {
+            "operation": "WP13_PARAMETER_NOTE",
+            "status": verdict,
+            "candidate_sha256": audit["candidate_sha256"],
+            **proof,
         }
     elif pick["operation"] == "OP_13B":
         version = r["details"]["version"]
@@ -848,7 +892,16 @@ def start(
         "experiment_id": str(uuid4()),
         "decision_time": now(),
     }
-    return ctx, {**doc, "edited": [], "done": [], "bindings": {}}
+    state = {**doc, "edited": [], "done": [], "bindings": {}}
+    if (
+        mode in ("人工指定", "单策略实验")
+        and doc["format"] == "markdown"
+        and OPS["OP_04C"]["parent_strategy_id"] in strategies
+    ):
+        state["accepted_parameter_table"] = accepted_table(
+            store, space, name, revision, doc, scope, facts
+        )
+    return ctx, state
 
 
 def expose(picks):

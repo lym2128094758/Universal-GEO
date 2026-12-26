@@ -38,6 +38,18 @@ function parameterTableReview(c,run,step){
  return '<section id="parameterTableProof"><h2>参数表逐行来源</h2>'+
   c.hint("对应原稿 v"+run.revision)+c.table("表内对象|参数与条件|原稿对应句|原文区间",rows)+'</section>';
 }
+function parameterNoteReview(c,run,step){
+ const proof=step.postcheck, prerequisite=step.prerequisite;
+ if(proof?.operation!=="WP13_PARAMETER_NOTE"||proof.status!=="PASS"||
+    prerequisite?.operation!=="OP_04A"||prerequisite.accepted_revision!==run.revision)return "";
+ const original=Array.from(run.original), candidate=Array.from(step.text);
+ const slice=(chars,span)=>Array.isArray(span)&&span.length===2&&span.every(Number.isInteger)&&
+  span[0]>=0&&span[0]<span[1]&&span[1]<=chars.length?chars.slice(...span).join(""):"";
+ const row=slice(original,proof.original_row), note=slice(candidate,proof.candidate_note);
+ if(!row||note!=="注："+proof.authorized_claim)return "";
+ return '<section id="parameterNoteProof"><h2>工况表注来源</h2>'+
+  c.hint("对应已审核参数表 v"+run.revision)+c.table("原表行|表注",[[c.h(row),c.h(note)]])+'</section>';
+}
 export async function flowPage(c) {
  const {main,act,api,h,btn,primary,details,hint,tag,table,field,area,bar,kv,select,inspect,value,qs,boot,title,doc,space,rev,dirty,go,$}=c;
  if(!rev||dirty){main.innerHTML=title("组合优化")+hint("请先保存文章，冻结范围与授权证据将在每轮重新检查。")+primary("go","返回编辑器",1);return}
@@ -219,7 +231,7 @@ export async function flowPage(c) {
    (run.runtime?hint("决策与核验 "+run.runtime.elapsed_ms+" / "+run.runtime.limit_ms+" 毫秒"+(run.runtime.expired?" · 已达到预算":"")):"")+(step?bar(tag(step.name),tag(step.verdict),tag("剩余 "+step.remaining+" 步")):hint("保留原始版本"+(run.evaluation?" · 本机证据覆盖变化 0":"")))+
    '<div class="compare2"><section><small>上一步输入</small><div>'+side(1)+'</div></section><section><small>'+(step?"候选正文":"原稿")+'</small><div>'+side(2)+'</div></section></div>'+
    (step?(step.evaluation?bar(tag("证据覆盖变化 "+change(step.evaluation.score)),tag("该轮证据覆盖变化 "+change(step.evaluation.step_score)),tag("累计编辑量 "+step.evaluation.cost.kept_path_edit_characters+" 字符")):"")+
-     stepPanel(c,step,index)+parameterTableReview(c,run,step)+'<h2>局部指标与查询变化</h2>'+hint("下表以最初原稿为基准，展示累计变化。")+rewardHTML(c,step.reward)+details("本轮独立核验与重新切片",{issues:step.issues,blocks:step.blocks,diagnosis:step.diagnosis})+(step.prerequisite?details("授权前置 · "+step.prerequisite.operation,step.prerequisite):"")+(step.postcheck?details("独立复核 · "+step.postcheck.operation,step.postcheck):"")+details("顺序与约束",step.plan):"")+
+     stepPanel(c,step,index)+parameterTableReview(c,run,step)+parameterNoteReview(c,run,step)+'<h2>局部指标与查询变化</h2>'+hint("下表以最初原稿为基准，展示累计变化。")+rewardHTML(c,step.reward)+details("本轮独立核验与重新切片",{issues:step.issues,blocks:step.blocks,diagnosis:step.diagnosis})+(step.prerequisite?details("授权前置 · "+step.prerequisite.operation,step.prerequisite):"")+(step.postcheck?details("独立复核 · "+step.postcheck.operation,step.postcheck):"")+details("顺序与约束",step.plan):"")+
    "<h2>未进入安全版本的候选</h2>"+run.rejected.map(r=>details(r.name+" · "+r.verdict,{issues:r.issues,patches:r.patches,postcheck:r.postcheck})).join("")+
    retrievalPanel(run,index)+(run.decision_trace?'<details><summary>逐步决策轨迹</summary>'+
       table("状态|候选数量|所选操作|核验|局部覆盖变化",run.decision_trace.decisions.map(d=>[

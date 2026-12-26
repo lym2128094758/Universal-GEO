@@ -572,6 +572,16 @@ def _table(code, target, facts):
     return "\n".join("| " + " | ".join(row) + " |" for row in rows)
 
 
+def conditioned_reading(value):
+    """Read the complete condition, metric and amount of an OP_04A row."""
+    return re.fullmatch(
+        r"在(?P<condition>[一-鿿A-Za-z0-9 -]{2,48}?)下"
+        r"(?P<metric>[一-鿿]{2,30}?)为"
+        r"(?P<reading>[+-]?[0-9]+(?:\.[0-9]+)?[一-鿿A-Za-z%]{1,8})。",
+        value,
+    )
+
+
 def _table_note(text, table, end, fact):
     """Require an identified row and full authorized condition and source."""
     table_lines = table.splitlines()
@@ -589,6 +599,18 @@ def _table_note(text, table, end, fact):
     metric = cells[0][1]
     owner, value = fact["subject"], fact["value"]
     condition, source = fact.get("condition", ""), fact["source_id"]
+    rows = [reading for subject, reading in cells[2:] if subject == owner]
+    require(len(rows) == 1, "FOOTNOTE_ROW_MISMATCH")
+    reading = rows[0]
+    if metric == "参数与条件":
+        parsed = conditioned_reading(reading)
+        require(
+            parsed
+            and condition
+            in ("仅限" + parsed["condition"], "适用于" + parsed["condition"]),
+            "FOOTNOTE_ROW_MISMATCH",
+        )
+        metric, reading = parsed["metric"], parsed["reading"]
     labels = (owner, metric, source)
     require(
         fact.get("quote") == value
@@ -596,11 +618,9 @@ def _table_note(text, table, end, fact):
         and re.fullmatch(r"(?:仅限|适用于)[一-鿿A-Za-z0-9 -]{2,48}", condition),
         "MISSING_FOOTNOTE",
     )
-    rows = [reading for subject, reading in cells[2:] if subject == owner]
     require(
-        len(rows) == 1
-        and re.fullmatch(r"[+-]?[0-9]+(?:\.[0-9]+)?[一-鿿A-Za-z%]{1,8}", rows[0])
-        and value == f"{owner}{metric}为{rows[0]}，{condition}，来源：{source}。",
+        re.fullmatch(r"[+-]?[0-9]+(?:\.[0-9]+)?[一-鿿A-Za-z%]{1,8}", reading)
+        and value == f"{owner}{metric}为{reading}，{condition}，来源：{source}。",
         "FOOTNOTE_ROW_MISMATCH",
     )
     require(

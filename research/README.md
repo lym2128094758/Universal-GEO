@@ -30,3 +30,4 @@
 - BUILD-089 配置本机 Chromium 后运行 `python -m pytest -q tests/integration/studio_table089_browser.py`，复验候选逐行原句、人工保存与历史回读。[浏览器结果](results/table-review-build089.json)
 - BUILD-090 运行 `python -m pytest -q tests/unit/test_table_note090.py`，复现表注的逐行证据、十三种负例和整稿回执。[表注结果](results/table-note-build090.json)
 - BUILD-091 用 `python -m pytest -q tests/unit/test_table_note091.py` 复验整稿、原表行、原始证据有效期和表注位置。
+- BUILD-092 重新读取研究索引中第九至第十三阶段的 13 条本机原件记录，SHA-256 全部一致；第十四阶段正式原文仍缺定位。用 `python -m pytest -q tests/integration/test_table_note092_pg.py tests/integration/studio_table_note092_browser.py` 复验表注接线及历史。[实测](results/table-note-flow-build092.json)

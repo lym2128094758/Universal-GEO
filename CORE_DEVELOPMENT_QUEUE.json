@@ -514,11 +514,119 @@
       "id": "BUILD-092",
       "priority": "P0",
       "title": "工作台接线表注的前置血缘与人工审核",
-      "status": "READY",
+      "status": "TESTED",
       "scope": "对已保存参数表核对 OP_04A 的真实历史回执与同版授权工况",
       "acceptance": "真实 PostgreSQL 复测授权变更、冻结和人工接受后的版本链，保留默认推荐规则",
       "dependencies": [
         "BUILD-091"
+      ],
+      "evidence": [
+        "research/results/table-note-flow-build092.json",
+        "tests/integration/studio_table_note092_browser.py"
+      ],
+      "blockers": [],
+      "commit_ref": "git log --grep=BUILD-092"
+    },
+    {
+      "id": "BUILD-093",
+      "priority": "P0",
+      "title": "六行业参数表与复杂结构",
+      "status": "READY",
+      "scope": "GEO-CORE-ADVANCE-001",
+      "acceptance": "六行业逐格来源、多指标、单位和工况匹配；缺项及不适用显式保留，异常拒绝",
+      "dependencies": [
+        "BUILD-092"
+      ],
+      "evidence": [],
+      "blockers": []
+    },
+    {
+      "id": "BUILD-094",
+      "priority": "P0",
+      "title": "文章级事实关系图与真实五问",
+      "status": "PENDING",
+      "scope": "GEO-CORE-ADVANCE-001",
+      "acceptance": "跨段主体、属性、有效期、撤销与冲突可追溯；本机最新版本重跑真实五问",
+      "dependencies": [
+        "BUILD-093"
+      ],
+      "evidence": [],
+      "blockers": []
+    },
+    {
+      "id": "BUILD-095",
+      "priority": "P0",
+      "title": "62 项原子操作工程矩阵及正文接线",
+      "status": "PENDING",
+      "scope": "GEO-CORE-ADVANCE-001",
+      "acceptance": "逐项源码和实测，优先补齐可安全修改的正文路由；只读、人工和技术单列",
+      "dependencies": [
+        "BUILD-094"
+      ],
+      "evidence": [],
+      "blockers": []
+    },
+    {
+      "id": "BUILD-096",
+      "priority": "P1",
+      "title": "真实文章状态的三至五步搜索",
+      "status": "PENDING",
+      "scope": "GEO-CORE-ADVANCE-001",
+      "acceptance": "12 类方法审计，同时间、节点及执行成本比较；独立核验、超时及授权回退",
+      "dependencies": [
+        "BUILD-095"
+      ],
+      "evidence": [],
+      "blockers": []
+    },
+    {
+      "id": "BUILD-097",
+      "priority": "P0",
+      "title": "收益评价审计与反操纵",
+      "status": "PENDING",
+      "scope": "GEO-CORE-ADVANCE-001",
+      "acceptance": "六类收益登记，原稿和 NO_OP、改写成本、配对覆盖与反操纵消融",
+      "dependencies": [
+        "BUILD-096"
+      ],
+      "evidence": [],
+      "blockers": []
+    },
+    {
+      "id": "BUILD-098",
+      "priority": "P1",
+      "title": "六行业冻结实验基准",
+      "status": "PENDING",
+      "scope": "GEO-CORE-ADVANCE-001",
+      "acceptance": "每行业至少 20 篇独立合成文章，族和模板分组，问题证据及哈希",
+      "dependencies": [
+        "BUILD-097"
+      ],
+      "evidence": [],
+      "blockers": []
+    },
+    {
+      "id": "BUILD-099",
+      "priority": "P1",
+      "title": "八组文章优化与三类检索对照",
+      "status": "PENDING",
+      "scope": "GEO-CORE-ADVANCE-001",
+      "acceptance": "固定输入、五预算、三切分、真实本机模型、统计和缺测",
+      "dependencies": [
+        "BUILD-098"
+      ],
+      "evidence": [],
+      "blockers": []
+    },
+    {
+      "id": "BUILD-100",
+      "priority": "P0",
+      "title": "第一次全系统综合验收",
+      "status": "PENDING",
+      "scope": "GEO-CORE-ADVANCE-001",
+      "acceptance": "精确源码、全量与独立实库、六篇逐轮全文、二十项交付并生成后续队列",
+      "dependencies": [
+        "BUILD-099"
       ],
       "evidence": [],
       "blockers": []

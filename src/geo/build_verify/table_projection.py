@@ -6,6 +6,7 @@ from dataclasses import dataclass
 _HEADER = "\n\n| 对象 | 参数与条件 |\n|---|---|\n"
 _ROW = re.compile(r"\| ([一-鿿A-Za-z0-9-]{2,32}) \| ([^|\r\n]+) \|")
 _FIELD = re.compile(
+    r"(?:在(?P<condition>[一-鿿A-Za-z0-9 -]{2,48}?)下)?"
     r"(?P<metric>[一-鿿]{4,40})为[+-]?[0-9]+(?:\.[0-9]+)?(?P<unit>[一-鿿A-Za-z%]{1,8})。"
 )
 
@@ -46,7 +47,15 @@ def independently_project(original, candidate, authorized_quotes):
             if not match or not (field := _FIELD.fullmatch(match[2])):
                 break
             owner, value = match.groups()
-            rows.append((owner, owner + value, field["metric"], field["unit"]))
+            rows.append(
+                (
+                    owner,
+                    owner + value,
+                    field["condition"],
+                    field["metric"],
+                    field["unit"],
+                )
+            )
         if (
             len(rows) != len(lines)
             or len({row[0] for row in rows}) != len(rows)
@@ -59,7 +68,7 @@ def independently_project(original, candidate, authorized_quotes):
         if original[left:start] != "".join(row[1] for row in rows):
             continue
         spans = []
-        for _, claim, _, _ in rows:
+        for _, claim, *_ in rows:
             right = left + len(claim)
             spans.append((left, right))
             left = right
@@ -108,7 +117,8 @@ def independently_match_note(original, patch, binding):
     ):
         return None
     expected_owner, metric = binding
-    if header[2].strip() != metric:
+    projected = header[2].strip() == "参数与条件"
+    if not projected and header[2].strip() != metric:
         return None
     claim = note["claim"]
     subjects = set()
@@ -122,10 +132,24 @@ def independently_match_note(original, patch, binding):
         if owner in subjects:
             return None
         subjects.add(owner)
-        if owner == expected_owner and claim.startswith(
-            f"{owner}{metric}为{reading}，"
-        ):
-            matches.append([offset, offset + len(line.rstrip("\n"))])
+        if owner == expected_owner:
+            if projected:
+                field = re.fullmatch(
+                    r"在([一-鿿A-Za-z0-9 -]{2,48}?)下"
+                    + re.escape(metric)
+                    + r"为([+-]?[0-9]+(?:\.[0-9]+)?[一-鿿A-Za-z%]{1,8})。",
+                    reading,
+                )
+                matched = field and any(
+                    claim.startswith(
+                        f"{owner}{metric}为{field[2]}，{prefix}{field[1]}，"
+                    )
+                    for prefix in ("仅限", "适用于")
+                )
+            else:
+                matched = claim.startswith(f"{owner}{metric}为{reading}，")
+            if matched:
+                matches.append([offset, offset + len(line.rstrip("\n"))])
         offset += len(line)
     if len(matches) != 1:
         return None
