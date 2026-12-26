@@ -86,3 +86,4 @@
 058-01,接纳优化结果前保护待恢复草稿,TESTED,src/geo/studio/flow.py,见 BUILD-058 阶段验收
 054-01,合并验收与更新导入及审批交付,TESTED,AUTONOMOUS_ROADMAP.md,见 BUILD-054 阶段验收
 059-01,历史运行回显既有裁决并防止重复提交,TESTED,src/geo/studio/flow.py,见 BUILD-059 阶段验收
+060-01,复核最新交付的完整工程基线,TESTED,AUTONOMOUS_ROADMAP.md,见 BUILD-060 阶段验收
