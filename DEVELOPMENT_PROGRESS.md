@@ -1,6 +1,6 @@
 # 研发进度
 
-当前本机部署 BUILD-086，研发进度至 BUILD-117。指定私有仓库已完成首次同步。局部任务、待验收项目与历史日志分别在 [核心队列](CORE_DEVELOPMENT_QUEUE.md)、[执行状态](ACTIVE_WORK_PACKAGE.md) 和 [历史进度](SYSTEM_BUILD_PROGRESS.md)。
+当前本机部署 BUILD-086，研发进度至 BUILD-118。指定私有仓库已完成首次同步。局部任务、待验收项目与历史日志分别在 [核心队列](CORE_DEVELOPMENT_QUEUE.md)、[执行状态](ACTIVE_WORK_PACKAGE.md) 和 [历史进度](SYSTEM_BUILD_PROGRESS.md)。
 
 |阶段|已完成内容|主要证据|
 |---|---|---|
@@ -62,3 +62,5 @@ BUILD-114 复算 45 个检索窗口。主比较的 96 个原稿可观测问中�
 BUILD-116 复算 43 个问题和 344 个臂内观测。43 条缺失证据均排在前五之外，G01/G02 逐题选择同一修改稿，G03 的标题调整未补足覆盖。[逐题根因审计](research/results/zero-gain-build116.json)
 
 BUILD-117 核对并导入 CMRC 2018、MIRACL 中文和 BEIR SciFact 共 15,255 条真实来源文档记录，另纳入 CNGEO 的 600 条发布题。总计 17,777 条可追溯问题或主张，已验证真实用户日志数为零，文章域名及发表时间缺口保留。[导入及许可](REAL_DATASET_STATUS.md)
+
+BUILD-118 对齐 36 条历史 Qwen 响应与端砚 460 条尝试记录。本机新对照使用 12 个真实来源文章族。Qwen 整篇改写 12 个候选均被独立核验阻断，Qwen 局部选边界与确定性换段各 12 个实际改稿通过。独立人工错误标签待回收。[模型分析](MODEL_FAILURE_ANALYSIS.md)

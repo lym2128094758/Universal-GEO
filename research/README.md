@@ -74,3 +74,5 @@
 - BUILD-116 从冻结 BUILD-105 回放逐题排名和上下文。 [结果](results/zero-gain-build116.json)
 
 - BUILD-117 正式导入可复现的公开持有数据。 [数据及许可](../REAL_DATASET_STATUS.md)
+
+- BUILD-118 实测严格局部补丁和历史模型失败。 [分析](../MODEL_FAILURE_ANALYSIS.md)

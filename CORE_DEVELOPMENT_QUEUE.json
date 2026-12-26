@@ -966,11 +966,28 @@
       "id": "BUILD-118",
       "priority": "P0",
       "title": "模型失败审计与受限真实编辑",
-      "status": "READY",
+      "status": "TESTED",
       "scope": "GEO-REAL-001-B",
       "acceptance": "逐响应诊断和真实本机完整改写对照",
       "dependencies": [
         "BUILD-117"
+      ],
+      "evidence": [
+        "research/results/model-audit-build118.json",
+        "MODEL_FAILURE_ANALYSIS.md"
+      ],
+      "blockers": [],
+      "commit_ref": "git log --grep=BUILD-118"
+    },
+    {
+      "id": "BUILD-119",
+      "priority": "P0",
+      "title": "真实来源 A/B 实验协议",
+      "status": "READY",
+      "scope": "GEO-REAL-003",
+      "acceptance": "固定来源与全链路重建索引和实际回答",
+      "dependencies": [
+        "BUILD-118"
       ],
       "evidence": [],
       "blockers": []

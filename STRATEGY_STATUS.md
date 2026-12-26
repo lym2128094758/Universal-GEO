@@ -40,3 +40,5 @@
 BUILD-116 分析 OP_01B 与 OP_11A 的实际修改，未补足主比较中缺失的证据。[逐题根因审计](research/results/zero-gain-build116.json)
 
 真实来源实验层已接入带证据区间和相关性标签的文档池，策略效果仍需独立验证。[导入及许可](REAL_DATASET_STATUS.md)
+
+既有正文路由仍为 28 项。局部换段是在实验程序中独立执行，效果按检索与回答协议验证。[模型分析](MODEL_FAILURE_ANALYSIS.md)
