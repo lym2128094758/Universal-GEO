@@ -6,7 +6,7 @@ from collections import Counter
 from statistics import fmean
 
 from geo.build_planning.reward import DIMENSIONS
-from geo.experiments.r1_gain import planning_cues
+from geo.experiments.r1_gain import planning_cues_many
 from geo.studio.metrics37 import PROXIES
 from geo.studio.store import Conflict
 
@@ -83,8 +83,7 @@ def _pair(base, current):
 def local_reward(before: str, after: str, queries: list[str]) -> dict:
     """Read-time proxy only. Compare each metric on the same observed query set."""
 
-    def measure(text, q):
-        cue = planning_cues(before, text, q)
+    def measure(cue):
         duplicate = cue["duplicate_ratio"]
         return dict.fromkeys(DIMENSIONS) | {
             "quality": None if duplicate is None else 1 - duplicate,
@@ -96,12 +95,12 @@ def local_reward(before: str, after: str, queries: list[str]) -> dict:
 
     if not before.strip() or not after.strip():
         raise ValueError("请提供原稿与候选稿")
+    targets = list(dict.fromkeys(q.strip() for q in queries if q.strip())) or [""]
+    bases, candidates = planning_cues_many(before, [before, after], targets)
     reports = [
-        dict(query=q, **_pair(measure(before, q), measure(after, q)))
-        for q in dict.fromkeys(q.strip() for q in queries if q.strip())
+        dict(query=q, **_pair(measure(base), measure(candidate)))
+        for q, base, candidate in zip(targets, bases, candidates, strict=True)
     ]
-    if not reports:
-        reports = [dict(query="", **_pair(measure(before, ""), measure(after, "")))]
 
     def aggregate(side):
         return {

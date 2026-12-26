@@ -80,3 +80,4 @@
 051-01,在 PDF 提取期间限定正文大小,TESTED,src/geo/studio/article.py,见 BUILD-051 阶段验收
 052-01,合并验收模型运行时与有界文件导入,TESTED,AUTONOMOUS_ROADMAP.md,见 BUILD-052 阶段验收
 053-01,分块复核已缓存的原件,TESTED,src/geo/studio/objects27.py,见 BUILD-053 阶段验收
+055-01,合并多查询局部评估的重复解析,TESTED,src/geo/experiments/r1_gain.py,见 BUILD-055 阶段验收

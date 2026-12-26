@@ -146,48 +146,85 @@ def terms(value: str) -> set[str]:
 
 def planning_cues(source: str, current: str, query: str, approved=()) -> dict:
     """Read-time query evidence proxy with a fixed original claim denominator."""
-    queries = terms(query)
-    origin = {lexical_form(line) for line in propositions(source)}
+    return planning_cues_many(source, [current], [query], approved)[0][0]
+
+
+def planning_cues_many(source, currents, queries, approved=()):
+    """Prepare each text and reference once for one group of local comparisons."""
+    source_lines = propositions(source)
+    source_keys = Counter(map(lexical_form, source_lines))
+    origin = source_keys.keys()
+    query_terms = [terms(query) for query in queries]
     if not origin:
-        return dict.fromkeys(RESEARCH_WEIGHTS)
-    lines = propositions(current)
-    keys = Counter(map(lexical_form, lines))
-    reference = {clause for clause in origin if len(terms(clause) & queries) >= 2}
-    relevant = reference & keys.keys()
+        return [
+            [dict.fromkeys(RESEARCH_WEIGHTS) for _ in query_terms] for _ in currents
+        ]
+    references = [set() for _ in query_terms]
+    if any(len(q) >= 2 for q in query_terms):
+        for clause in origin:
+            words = terms(clause)
+            for q, reference in zip(query_terms, references, strict=True):
+                if len(words & q) >= 2:
+                    reference.add(clause)
+    guards = {clause for clause in origin if GUARD.search(clause)}
+    approved_keys = set(map(lexical_form, approved))
+    results = []
+    for text in currents:
+        if text == source:
+            lines, keys = source_lines, source_keys
+        else:
+            lines = propositions(text)
+            keys = Counter(map(lexical_form, lines))
+        results.append(
+            _query_cues(lines, keys, origin, references, guards, approved_keys)
+        )
+    return results
+
+
+def _query_cues(lines, keys, origin, references, guards, approved_keys):
     # Ordered source-derived clauses that fit within a small reading window.
-    readable = {}
+    readable = set()
     cursor = 0
     for line in lines:
         size = len(line)
         if cursor + size > 256:
             break
-        readable[lexical_form(line)] = None
+        readable.add(lexical_form(line))
         cursor += size
-    guards = {clause for clause in origin if GUARD.search(clause)}
-    approved_keys = set(map(lexical_form, approved))
-    return {
-        "fidelity": len(origin & keys.keys()) / len(origin),
-        "condition_retention": len(guards & keys.keys()) / len(guards)
-        if guards
-        else 1.0,
-        "approved_coverage": len(approved_keys & keys.keys()) / len(approved_keys)
-        if approved_keys
-        else None,
-        "query_match": len(relevant) / len(reference) if reference else None,
-        "extractability": mean(
-            min(1.0, 115 / max(1, len(clause))) * (0 if PRONOUN.search(clause) else 1)
-            for clause in relevant
+    retained = len(origin & keys.keys()) / len(origin)
+    guarded = len(guards & keys.keys()) / len(guards) if guards else 1.0
+    approved = (
+        len(approved_keys & keys.keys()) / len(approved_keys) if approved_keys else None
+    )
+    duplicates = (len(lines) - len(keys)) / max(1, len(lines))
+    unsupported = len(keys.keys() - origin - approved_keys) / max(1, len(keys))
+    results = []
+    for reference in references:
+        relevant = reference & keys.keys()
+        results.append(
+            {
+                "fidelity": retained,
+                "condition_retention": guarded,
+                "approved_coverage": approved,
+                "query_match": len(relevant) / len(reference) if reference else None,
+                "extractability": mean(
+                    min(1.0, 115 / max(1, len(clause)))
+                    * (0 if PRONOUN.search(clause) else 1)
+                    for clause in relevant
+                )
+                if relevant
+                else (0.0 if reference else None),
+                "budget_evidence": len(reference & readable) / len(reference)
+                if reference
+                else None,
+                "rank_quality": None,
+                "self_contained": mean(
+                    float(not PRONOUN.search(clause)) for clause in relevant
+                )
+                if relevant
+                else (0.0 if reference else None),
+                "duplicate_ratio": duplicates,
+                "unsupported_expansion": unsupported,
+            }
         )
-        if relevant
-        else (0.0 if reference else None),
-        "budget_evidence": len(reference & readable.keys()) / len(reference)
-        if reference
-        else None,
-        "rank_quality": None,
-        "self_contained": mean(float(not PRONOUN.search(clause)) for clause in relevant)
-        if relevant
-        else (0.0 if reference else None),
-        "duplicate_ratio": (len(lines) - len(keys)) / max(1, len(lines)),
-        "unsupported_expansion": len(keys.keys() - origin - approved_keys)
-        / max(1, len(keys)),
-    }
+    return results
