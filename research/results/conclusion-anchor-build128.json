@@ -1,0 +1,30 @@
+{
+  "work_package": "BUILD-128",
+  "families": 30,
+  "baseline_formal": {
+    "guided_present": 0,
+    "guided_op_01a_exclusions": {
+      "INVALID_ENTITY_ANCHOR": 30
+    },
+    "guided_verified_actual_move": 0,
+    "matches_reference_bytes": 0,
+    "autonomous_nonempty_plan": 0,
+    "autonomous_available_op_01a": 0
+  },
+  "updated_formal": {
+    "guided_present": 30,
+    "guided_op_01a_exclusions": {
+      "UNRECORDED": 30
+    },
+    "guided_verified_actual_move": 0,
+    "matches_reference_bytes": 0,
+    "autonomous_nonempty_plan": 0,
+    "autonomous_available_op_01a": 30
+  },
+  "guided_article_rule_verdicts": {
+    "REVIEW_REQUIRED": 29,
+    "BLOCKED": 1
+  },
+  "production_release": false,
+  "human_label_receipts": 0
+}

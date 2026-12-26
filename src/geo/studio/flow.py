@@ -77,7 +77,7 @@ EXECUTION_CONTRACT = {
     "executor": EXECUTOR_VERSION,
     "evaluation": EVALUATION_VERSION,
     "prediction": PREDICTION_VERSION,
-    "studio_routes": "106",
+    "studio_routes": "128",
 }
 MODES = (
     "自动推荐",
@@ -251,6 +251,16 @@ def exclusive_focus(code, fact, target, text, paragraph_counts):
             re.findall(r"(?m)^" + re.escape(subject) + r"[^\r\n]*。\r?$", text)
         )
     return focus if paragraph_counts[subject] == 1 else None
+
+
+def conclusion_entity_anchor(text, start, conclusion):
+    """Bind a conclusion to an explicit heading entity when its lead is a qualifier."""
+    mark = re.match(r"^# ([一-鿿A-Za-z0-9 -]{2,120})\r?\n\r?\n", text)
+    if mark is not None and mark.end() <= start:
+        heading = mark[1].strip()
+        if len(heading) >= 2 and heading in conclusion:
+            return heading
+    return re.split("[：:，,]", conclusion, maxsplit=1)[-1][:2]
 
 
 def choices(state, context, blocked):
@@ -570,7 +580,7 @@ def choices(state, context, blocked):
             if code == "05A":
                 data["literal_definition"] = True
             if code == "01A":
-                data["entity_anchor"] = re.split("[：:，,]", target, maxsplit=1)[-1][:2]
+                data["entity_anchor"] = conclusion_entity_anchor(t, m.start(), target)
             hits = []
             prerequisite = None
             if code == "02B":
