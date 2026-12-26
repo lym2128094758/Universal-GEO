@@ -8,7 +8,7 @@ from uuid import UUID
 from alembic import command
 from alembic.config import Config
 from fastapi.testclient import TestClient
-from sqlalchemy import text
+from sqlalchemy import event, text
 
 from geo.studio.api import studio
 from geo.studio.store import Store
@@ -41,7 +41,43 @@ def test_flow_history_cursor_scope_size_and_full_detail(db):
                 "UPDATE geo_studio.records SET created='2026-12-25T00:00:00Z' WHERE kind='flow_run'"
             )
         )
+    statements = []
+
+    def record(_conn, _cursor, query, *_args):
+        statements.append(query)
+
+    scope = {
+        "fields": {"platform": "合成平台", "product": "合成产品"},
+        "profile": {"name": "测试范围"},
+        "sources": ["not-in-picker"],
+    }
+    shop.save(owner, "scope2", "owned", scope)
+    shop.save(owner, "scope2", "owned", scope | {"profile": {"name": "新版本范围"}}, 1)
+    shop.save("离线示例", "scope2", "elsewhere", scope)
     with TestClient(studio(db, workers=0), base_url="http://localhost") as client:
+        event.listen(db, "before_cursor_execute", record)
+        try:
+            picker = client.get("/api/research2/scope-options", params={"space": owner})
+        finally:
+            event.remove(db, "before_cursor_execute", record)
+        assert picker.status_code == 200
+        assert picker.json() == [
+            {
+                "key": "owned",
+                "platform": "合成平台",
+                "product": "合成产品",
+                "label": "新版本范围",
+            }
+        ]
+        assert len(statements) == 2
+        assert all("flow_run" not in sql for sql in statements)
+        assert (
+            client.get(
+                "/api/research2/scope-options", params={"space": "不存在"}
+            ).status_code
+            == 403
+        )
+
         params = {"space": owner, "name": name}
         first = client.get("/api/flow/run-history", params=params)
         assert first.status_code == 200
@@ -107,6 +143,9 @@ def test_flow_history_cursor_scope_size_and_full_detail(db):
                         "runs": 25,
                         "page_sizes": batches,
                         "metadata_initial_bytes": len(first.content),
+                        "scope_picker_bytes": len(picker.content),
+                        "initial_bytes": len(first.content) + len(picker.content),
+                        "scope_picker_sql_count": len(statements),
                         "one_selected_run_bytes": len(detail.content),
                         "full_legacy_bytes": len(previous.content),
                         "scoped_cursor_and_detail": True,

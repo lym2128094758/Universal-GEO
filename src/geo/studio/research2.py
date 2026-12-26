@@ -188,6 +188,20 @@ def refresh_scopes(store, space, revoked=None):
 
 
 def install(app, store):
+    @app.get("/api/research2/scope-options")
+    def scope_options(space: str):
+        if not store.read("_", "project", space):
+            raise PermissionError()
+        return store.rows(
+            """SELECT DISTINCT ON (name) name AS key,
+                      body->'fields'->>'platform' AS platform,
+                      body->'fields'->>'product' AS product,
+                      body->'profile'->>'name' AS label
+               FROM geo_studio.records WHERE space=:space AND kind='scope2'
+               ORDER BY name, revision DESC""",
+            space=space,
+        )
+
     @app.get("/api/research2")
     def research(space: str):
         if not store.read("_", "project", space):

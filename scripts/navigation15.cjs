@@ -41,7 +41,7 @@ async function suite(){
  function record(name,pass,detail={}){
    evidence.cases.push({name,pass,...detail});console.log(name,pass);
  }
- let historyReads=0,historyLists=0,paginateHistory=false;
+ let historyReads=0,historyLists=0,paginateHistory=false,scopeCalls=0,broadResearchCalls=0;
  const draftPosts=[];
  const flowWrites=[];
  const simulatedRun=id=>({execution_id:id,revision:baseDoc.revision,algorithm:"AUTO",original:"原稿",best:0,rejected:[],rounds:[],counts:{text_edits:0,simulated_nodes:1,replans:0,evaluated:0,model_calls:0}});
@@ -91,6 +91,11 @@ async function suite(){
    async function reply(args){
      if(gate){gate.hit.release();await gate.send.done}
      try{await r.fulfill(args)}finally{gate?.sent.release()}
+   }
+   if(url==="/api/research2"&&verb==="GET")broadResearchCalls++;
+   if(!realFixture && url==="/api/research2/scope-options"&&verb==="GET"){
+     scopeCalls++;
+     return reply({json:[{key:"range-demo",platform:"测试平台",product:"测试产品",label:"测试范围"}]});
    }
    if(!realFixture && url==="/api/flow/run-history"&&verb==="GET"){
      historyLists++;
@@ -355,8 +360,11 @@ async function suite(){
  await load();
  paginateHistory=true;
  const readsBeforeHistory=historyReads,listsBefore=historyLists;
+ const beforePicker=scopeCalls,beforeResearch=broadResearchCalls;
  await go(15);await p.waitForSelector("#focusQs");
  const lazy=historyReads===readsBeforeHistory;
+ const optionText=await p.locator('#flowScope option[value="range-demo"]').textContent({timeout:2500}).catch(()=>null);
+ record("flow_scope_picker_is_lightweight",scopeCalls===beforePicker+1&&broadResearchCalls===beforeResearch&&optionText==="测试平台 · 测试产品 · 测试范围",{picker:scopeCalls-beforePicker,broad:broadResearchCalls-beforeResearch});
  await click("moreHistory");await p.waitForFunction(()=>document.querySelectorAll("[data-act=oldRun]").length===2);
  const later=historyLists===listsBefore+2&&historyReads===readsBeforeHistory&&await p.locator("[data-act=moreHistory]").count()===0;
  await p.locator("[data-act=oldRun]").last().click();await p.waitForSelector("[data-act=runExport]");

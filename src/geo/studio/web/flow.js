@@ -18,18 +18,17 @@ export async function flowPage(c) {
  if(!rev||dirty){main.innerHTML=title("组合优化")+hint("请先保存文章，冻结范围与授权证据将在每轮重新检查。")+primary("go","返回编辑器",1);return}
  const articleArgs=qs()+"&name="+encodeURIComponent(doc.name);
  const historyURL="flow/run-history"+articleArgs;
- const [model,firstPage]=await Promise.all([api("research2"+qs()),api(historyURL)]);
+ const [scopes,firstPage]=await Promise.all([api("research2/scope-options"+qs()),api(historyURL)]);
  let history=firstPage.items,nextHistory=firstPage.next,loadingHistory=false;
- const scopes=model.scopes;
  const modes=["自动推荐","半自动选择","人工指定","单策略实验","多策略组合","多轮动态优化"];
  const config=()=>({space,name:doc.name,revision:rev,queries:value("focusQs").split("\n").map(q=>q.trim()).filter(Boolean),algorithm:value("flowAlgo"),mode:value("flowMode"),budget:Number(value("steps")),scope:value("flowScope"),strategies:value("flowMode")===modes[0]?[]:[...document.querySelectorAll("#flowCards input:checked")].map(i=>i.value)});
  main.innerHTML=title("组合优化",bar(tag("本地研究"),btn("go","返回原文",1)))+
  '<section id="setup">'+bar(select("flowMode",modes,modes[5]),select("flowAlgo",["AUTO",...boot.algorithms]),'<label>步数 <input id="steps" type="number" min="1" max="10" value="7" style="width:65px"></label>')+
  '<label>目标查询 · 每行一条</label>'+area("focusQs",(doc.queries||[doc.query]).join("\n"),2)+
- bar('<select id="flowScope"><option value="">项目通用范围</option>'+scopes.map(s=>'<option value="'+h(s.name)+'">'+h(s.body.fields.platform+" · "+s.body.fields.product+" · "+s.body.profile.name)+'</option>').join("")+'</select>',primary("flowPlan","生成待审计划"))+
+ bar('<select id="flowScope"><option value="">项目通用范围</option>'+scopes.map(s=>'<option value="'+h(s.key)+'">'+h([s.platform,s.product,s.label].filter(Boolean).join(" · ")||s.key)+'</option>').join("")+'</select>',primary("flowPlan","生成待审计划"))+
  '<details id="flowCards"><summary>限制候选策略 · 自动推荐使用全部适用项</summary><div class="choices">'+boot.catalog.strategies.map(s=>'<label><input type="checkbox" value="'+h(s.strategy_id)+'">'+h(s.strategy_id.slice(-4)+" "+s.name)+'</label>').join("")+'</div></details></section><div id="flowResult"></div>';
  const out=$("#flowResult");
- const identity=()=>inspect("当前版本",kv({文章:doc.name,版本:rev,冻结片段:doc.frozen.length,知识记录:c.project.facts.length,模型:"未配置",发布:"关闭"})+hint("计划分用于局部搜索。业务收益及实际账单保持缺测。")+bar(btn("go","人工审核",19),btn("go","实验向导",20))+"<h2>历史运行</h2>"+history.map((r,i)=>btn("oldRun","v"+r.revision+" · "+r.algorithm+" · "+r.rounds+" 轮",i)).join("")+(nextHistory?btn("moreHistory","加载更多"):""));
+ const identity=()=>inspect("当前版本",kv({文章:doc.name,版本:rev,冻结片段:doc.frozen.length,知识记录:c.project.facts.length,模型:"未配置",发布:"关闭"})+hint("计划分用于局部搜索。业务收益及实际账单保持缺测。")+bar(btn("go","人工审核",19),btn("go","实验向导",20))+"<h2>历史运行</h2>"+history.map((r,i)=>btn("oldRun","v"+r.revision+" · "+r.algorithm+" · "+r.rounds+" 轮"+(r.created?" · "+new Date(r.created).toLocaleString("zh-CN"):""),i)).join("")+(nextHistory?btn("moreHistory","加载更多"):""));
  identity();
  let proposal,run,active,skip=[],generation=0,plannedInput,executing;
  function invalidate(){
