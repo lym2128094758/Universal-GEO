@@ -79,14 +79,17 @@
       "id": "BUILD-069",
       "priority": "P0",
       "title": "事实、证据与 GEO-CASE-001 五问",
-      "status": "IN_PROGRESS",
+      "status": "TESTED",
       "scope": "连通句、命题、人的类别及服务项，保持原件受控",
       "acceptance": "真实文章五问本机复验；特别核对 Q3 三类人群和 Q4 六项服务，不硬编码案例",
       "dependencies": [
         "BUILD-066"
       ],
-      "evidence": [],
-      "blockers": []
+      "evidence": [
+        "D:/gpt/outputs/GEO-SYSTEM-BUILD-069"
+      ],
+      "blockers": [],
+      "commit_ref": "git log --grep=BUILD-069"
     },
     {
       "id": "BUILD-070",
@@ -172,7 +175,7 @@
       "id": "BUILD-075",
       "priority": "P0",
       "title": "将检索和质量观测接入版本化收益对照",
-      "status": "READY",
+      "status": "IN_PROGRESS",
       "scope": "现有 BM25、BGE-M3、RRF 与具备权重的重排接入固定对照。整理可读性、回答采用、引用、品牌、稳定性及实际模型成本来源",
       "acceptance": "同一测试语料与查询、同一观测指纹和遮盖；量化检索变化，有模型与来源的指标才赋值；用独立消融验证拟议权重、阈值和变换",
       "dependencies": [

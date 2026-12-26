@@ -7,6 +7,7 @@ from statistics import mean
 
 from geo.studio.article import analyze, parse_snapshot
 from geo.studio.docgraph3 import build_graph
+from geo.studio.source_support069 import source_support
 
 VERSION = "research/3.1"
 INDUSTRIES = {
@@ -364,6 +365,7 @@ def diagnose(text, queries, *, industry="通用", glossary=None, fmt="markdown")
         "industry": industry,
         "graph": g,
         "queries": matches,
+        "source_support": source_support(text, snapshot, queries),
         "candidate_features": features,
         "frozen_features": frozen,
         "conflicts": risk,

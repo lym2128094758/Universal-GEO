@@ -23,11 +23,21 @@ export async function deepPage(c) {
       if(!box.isConnected)return;
       result=r;save.disabled=false;
       const g=r.graph,byId=new Map(g.sentences.map(s=>[s.id,s]));
+      const source=r.source_support?.queries||[];
+      const supportLabel={
+        SUPPORTED:"原文支持",PARTIAL_SUPPORT:"部分支持",EXTERNAL_FACT_REQUIRED:"需外部资料",
+        CONTRADICTED:"存在矛盾",IRRELEVANT:"主题不符",UNKNOWN:"无法判断",
+      };
       const status={UNKNOWN:"未匹配",TEXT_ONLY:"仅正文",CITED_CANDIDATE:"有来源线索"};
       const show=s=>s?hint(s.text)+bar(btn("locate","定位原文",s.start),tag(s.id))+details("主体、限定及引文",s):hint("未定位到匹配的原文句子。");
       act.deepQuestion=i=>{
-        const q=r.queries[i];
+        const q=r.queries[i], checked=source[i];
+        const spans=checked?.support||[];
+        const links=spans.map((s,n)=>btn("locate","定位第 "+(n+1)+" 条原文",s.start));
+
         inspect(q.intent+" · "+q.answer_type,hint(q.question)+hint(q.gap)+show(byId.get(q.sentence_id))+
+          (checked?hint(supportLabel[checked.status]+" · "+spans.length+" 条原文定位")+bar(...links)+
+          details("原文支持判定",checked)+hint("原文中的说法需经授权和事实复核后才可作写入证据。"):"")+
           details("需求与改写候选",q)+details("定位到的来源",g.evidence.filter(e=>q.evidence_ids.includes(e.id))));
       };
       act.deepClaim=i=>{
@@ -36,7 +46,7 @@ export async function deepPage(c) {
       };
       box.innerHTML=numbers({句子:g.counts.sentences,候选主张:g.counts.claims,来源线索:g.counts.evidence,冲突待核:r.conflicts.length})+
         "<h2>子问题与证据缺口</h2>"+hint("点选行查看右侧原文。匹配度按查询词片段计算，不能视作事实正确率。")+
-        table("问题|类型|词面匹配|证据|仍需核对",r.queries.map(q=>[h(q.question),h(q.intent)+" · "+h(q.purpose),Math.round(q.score*100)+"%",tag(status[q.status]),h(q.gap)]),"deepQuestion")+
+        table("问题|类型|词面匹配|原文支持|仍需核对",r.queries.map((q,i)=>[h(q.question),h(q.intent)+" · "+h(q.purpose),Math.round(q.score*100)+"%",tag(supportLabel[source[i]?.status]||status[q.status]),h(q.gap)]),"deepQuestion")+
         "<h2>研究特征 · "+h(r.version)+"</h2>"+table("指标|数值|单位",Object.values(r.candidate_features).map(f=>[h(f.name),f.value??"未知",h(f.unit)]))+
         details("重复与冲突",{重复:r.repeats,冲突:r.conflicts})+
         "<h2>主张与证据</h2>"+table("编号|主体|原句|可定位来源",g.claims.slice(0,200).map(x=>[h(x.id),h(x.subjects.join("、")||"待确认"),h(x.text.slice(0,180)),x.locator_ids.length]),"deepClaim")+
