@@ -51,6 +51,7 @@ ALLOWED = [
     "04B",
     "04C",
     "04D",
+    "05A",
     "05C",
     "06A",
     "06C",
@@ -70,7 +71,7 @@ EXECUTION_CONTRACT = {
     "executor": EXECUTOR_VERSION,
     "evaluation": EVALUATION_VERSION,
     "prediction": PREDICTION_VERSION,
-    "studio_routes": "093",
+    "studio_routes": "095",
 }
 MODES = (
     "自动推荐",
@@ -312,6 +313,11 @@ def choices(state, context, blocked):
                     and len(NUMBER.findall(target)) >= 2
                 ):
                     codes.append("04A")
+                if (
+                    context.get("mode") in ("人工指定", "单策略实验")
+                    and not state["done"]
+                ):
+                    codes.append("05A")
             if parent:
                 if heading and heading_depth == 2 and previous_depth == 1:
                     codes.append("09C")
@@ -389,6 +395,19 @@ def choices(state, context, blocked):
                     for f in context["facts"]
                     if f["kind"] == FACTS[op] and f["subject"] in target
                 ]
+                if code in ("08A", "08B"):
+                    facts = [
+                        f
+                        for f in facts
+                        if not f.get("fragment")
+                        and target.startswith(f["subject"])
+                        and f["quote"] == target + "（来源：" + f["value"] + "）"
+                        and re.fullmatch(
+                            re.escape(f["source_id"])
+                            + r"(?:，[一-鿿A-Za-z0-9 -]{2,32})?，(?:19|20)[0-9]{2}年",
+                            f["value"],
+                        )
+                    ]
                 if code in ("05C", "09A", "09B") and any(
                     recall17.reserved(f) for f in facts
                 ):
@@ -398,7 +417,9 @@ def choices(state, context, blocked):
                 if len(facts) != 1:
                     continue
                 f = facts[0]
-                if (code == "06C" or code in recall17.FOLLOW) and f.get("fragment"):
+                if (code in ("05A", "06C") or code in recall17.FOLLOW) and f.get(
+                    "fragment"
+                ):
                     omitted[op] = "INCOMPLETE_EVIDENCE"
                     continue
                 if code in ("13B", "13C"):
@@ -444,6 +465,8 @@ def choices(state, context, blocked):
             }
             if matrix:
                 data["comparison_matrix"] = True
+            if code == "05A":
+                data["literal_definition"] = True
             if code == "01A":
                 data["entity_anchor"] = re.split("[：:，,]", target, maxsplit=1)[-1][:2]
             hits = []
@@ -470,6 +493,12 @@ def choices(state, context, blocked):
                     omitted[op] = "PARAMETER_QUERY_SUBJECTS_MISSING"
                     continue
                 if code == "04C" and not note_query(q, note["subject"], note["metric"]):
+                    continue
+                if code == "05A" and q not in (
+                    f["subject"] + "是什么",
+                    f["subject"] + "是什么？",
+                    f["subject"] + "的定义是什么？",
+                ):
                     continue
                 if code in ("13B", "13C") and focus not in q:
                     omitted[op] = "EXCLUSIVE_FACT_QUERY_MISMATCH"
@@ -1061,6 +1090,11 @@ def simulate(ctx, state, *, preview=False, skip=()):
             "name": pick["title"],
             "strategy": pick["strategy"],
             "operation": pick["operation"],
+            **(
+                {"generation_source": r["details"]["source"]}
+                if "source" in r["details"]
+                else {}
+            ),
             "query_hits": pick["queries"],
             "before": before,
             "text": after,

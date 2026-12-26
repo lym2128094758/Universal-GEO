@@ -738,6 +738,24 @@ def _replacement(code, p, facts):
     if code == "04C":
         return _table_note(t, target, b, facts[0])
     if code in ("05A", "05B"):
+        if code == "05A" and p.get("literal_definition") is True:
+            require(
+                facts[0].get("quote") == value
+                and re.fullmatch(r"[一-鿿A-Za-z0-9-]{2,24}", subject)
+                and re.fullmatch(
+                    re.escape(subject) + r"是一种[一-鿿A-Za-z0-9，、 -]{4,70}。", value
+                )
+                and re.match(
+                    re.escape(subject) + r"(?:暂存|用于|处理|提供|保存|记录|支持|存放)",
+                    target,
+                )
+                and value not in t
+                and not NUMBER.search(target)
+                and not QUALIFIER.search(target)
+                and not QUALIFIER.search(value),
+                "UNBOUND_LITERAL_DEFINITION",
+            )
+            return value + "\n\n" + target
         require(
             value.startswith(subject + "是") and value not in t, "DEFINITION_REQUIRED"
         )
@@ -1097,7 +1115,9 @@ def execute(operation_id: str, payload: dict) -> dict:
         result, details = _plan(operation_id, payload)
         if ROUTE[operation_id] not in EDIT:
             return {**out, "status": result, "details": details}
-        if ROUTE[operation_id] == "CONSTRAINED":
+        if operation_id == "OP_05A" and payload.get("literal_definition") is True:
+            details["source"] = "AUTHORIZED_LITERAL"
+        elif ROUTE[operation_id] == "CONSTRAINED":
             require(
                 _parse(payload.get("response"))
                 == _proposal(operation_id, payload, details),

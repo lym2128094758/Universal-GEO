@@ -1,0 +1,77 @@
+{
+  "strategies": 18,
+  "operations": 62,
+  "body_routes": 26,
+  "frozen_routes": {
+    "MOVE": 2,
+    "CONSTRAINED": 12,
+    "DIAGNOSIS": 3,
+    "SUPPLEMENT": 5,
+    "DETERMINISTIC": 23,
+    "FACT_REVIEW": 3,
+    "QUALITY": 1,
+    "KNOWLEDGE": 2,
+    "HUMAN": 4,
+    "TECHNICAL": 4,
+    "PRESERVE": 3
+  },
+  "direct_fixture_candidates_including_simulated_responses": 42,
+  "generic_fixture_recalled": 12,
+  "generic_fixture_passed": 3,
+  "independent_executor_fixture_passed": 5,
+  "synthetic_controls": 407,
+  "studio_scenarios": [
+    {
+      "case": "definition",
+      "operation": "OP_05A",
+      "planned": 1,
+      "write": "ACCEPTED",
+      "verdict": "PASS",
+      "revision": 2
+    },
+    {
+      "case": "fragment",
+      "operation": "OP_05A",
+      "planned": 0
+    },
+    {
+      "case": "different-owner",
+      "operation": "OP_05A",
+      "planned": 0
+    },
+    {
+      "case": "similar-target",
+      "operation": "OP_05A",
+      "planned": 0
+    },
+    {
+      "case": "automatic",
+      "operation": "OP_05A",
+      "planned": 0
+    },
+    {
+      "case": "frozen",
+      "operation": "OP_05A",
+      "planned": 0
+    },
+    {
+      "case": "revoke-before-feedback",
+      "operation": "OP_05A",
+      "planned": 1,
+      "write": "BLOCKED_REVOKED"
+    },
+    {
+      "case": "citation",
+      "operation": "OP_08B",
+      "planned": 1,
+      "write": "ACCEPTED",
+      "verdict": "PASS",
+      "revision": 2
+    },
+    {
+      "case": "misattributed-citation",
+      "operation": "OP_08B",
+      "planned": 0
+    }
+  ]
+}

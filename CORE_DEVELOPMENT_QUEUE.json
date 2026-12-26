@@ -565,20 +565,25 @@
       "id": "BUILD-095",
       "priority": "P0",
       "title": "62 项原子操作工程矩阵及正文接线",
-      "status": "READY",
+      "status": "TESTED",
       "scope": "GEO-CORE-ADVANCE-001",
       "acceptance": "逐项源码和实测，优先补齐可安全修改的正文路由；只读、人工和技术单列",
       "dependencies": [
         "BUILD-094"
       ],
-      "evidence": [],
-      "blockers": []
+      "evidence": [
+        "research/results/operations-build095.csv",
+        "research/results/operation-audit-build095.json",
+        "tests/integration/test_literal_operations095_pg.py"
+      ],
+      "blockers": [],
+      "commit_ref": "git log --grep=BUILD-095"
     },
     {
       "id": "BUILD-096",
       "priority": "P1",
       "title": "真实文章状态的三至五步搜索",
-      "status": "PENDING",
+      "status": "READY",
       "scope": "GEO-CORE-ADVANCE-001",
       "acceptance": "12 类方法审计，同时间、节点及执行成本比较；独立核验、超时及授权回退",
       "dependencies": [
