@@ -48,3 +48,5 @@
 - BUILD-103 授权问答修订、出处范围和摘要阻断复现。[问答实库复验](results/faq-repair-build103.json)
 
 - BUILD-103 封闭条件下的参数摘要、冻结和原件复验。[摘要实库复验](results/extractive-summary-build103.json)
+
+- BUILD-104 复验同预算的多源规划、历史撤权回退和冲突控制。[多源规划复验](results/term-providers-build104.json)

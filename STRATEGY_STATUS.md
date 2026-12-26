@@ -19,6 +19,7 @@
 |多指标表注|BUILD-102 扩展现有 OP_04A→OP_04C，在同版同源表格中定位唯一工况列并保存第 3 版。[多指标表注实库复验](research/results/matrix-note-build102.json)|
 |已有问答修订|OP_03C 已在限定人工入口保存 v2。完整问答证据与单独的原答授权同源同版。[问答实库复验](research/results/faq-repair-build103.json)|
 |参数摘要|OP_02B 在限定人工入口对同一主体的完整工况句逐字摘录。OP_02A 与 WP13 分别给出原文坐标。[摘要实库复验](research/results/extractive-summary-build103.json)|
+|替代证据|OP_15E 仍须同版标题实体和可定位术语关系。逐字一致的多份有效来源可选一份绑定，替代来源另行登记。[多源规划复验](research/results/term-providers-build104.json)|
 |已知工程缺口|OP_10A 的候选涉及原命题遗漏，保持人工复核。复杂表格、跨段或跨指标表格仍待实证。|
 |正式生命周期|S0–S13 的变化有审核流程；合成影子与生产样本资格分开。|
 
