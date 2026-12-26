@@ -22,8 +22,10 @@ from geo.build_planning.local_evaluation import (
     LocalEvidence,
     better_checkpoint,
 )
+from geo.build_planning.local_evaluation import VERSION as EVALUATION_VERSION
 from geo.build_strategy import catalog, execute, fingerprint
 from geo.build_strategy.engine import CONCLUSION, FACTS
+from geo.build_strategy.engine import VERSION as EXECUTOR_VERSION
 from geo.build_verify import verify
 from geo.studio import recall17
 from geo.studio.article import analyze, check_frozen, timeline
@@ -49,6 +51,11 @@ ALLOWED = [
     "11A",
     *recall17.FOLLOW,
 ]
+EXECUTION_CONTRACT = {
+    "executor": EXECUTOR_VERSION,
+    "evaluation": EVALUATION_VERSION,
+    "prediction": PREDICTION_VERSION,
+}
 MODES = (
     "自动推荐",
     "半自动选择",
@@ -218,7 +225,7 @@ def choices(state, context, blocked):
                 if heading and heading_depth == 2 and previous_depth == 1:
                     codes.append("09C")
                 elif not target.startswith(("#", "**", "|")):
-                    codes.extend(("09D", "15A", "15B", "15C"))
+                    codes.extend(("09D", "15A", "15B", "15C", "15E"))
         if marker and marker.start() == m.start():
             codes.append("01A")
         for code in codes:
@@ -488,6 +495,7 @@ def simulate(ctx, state, *, preview=False, skip=()):
                 "paused": ctx["paused"],
                 "diagnosis": first["diagnosis"],
                 "execution_id": ctx["execution_id"],
+                "execution_contract": EXECUTION_CONTRACT,
                 "stamp": ctx["stamp"],
                 "model": "未配置 · 仅执行确定性操作",
                 "prediction": {
@@ -834,6 +842,8 @@ def install(app, store, *, root=None):
         if not rows or p.get("approve") is not True:
             raise PermissionError()
         proposal = rows[0]["body"]
+        if proposal["plan"].get("execution_contract") != EXECUTION_CONTRACT:
+            raise HTTPException(409, "执行版本已更新，请重新生成计划")
         ctx, state = start(store, **proposal["params"])
         if ctx["stamp"] != proposal["plan"]["stamp"]:
             raise Conflict("authority changed")

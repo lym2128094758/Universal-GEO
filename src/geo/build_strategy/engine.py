@@ -12,7 +12,7 @@ from pathlib import Path
 
 from geo.strategies.loader import load_seed
 
-VERSION = "offline-ops-1.1.0"
+VERSION = "offline-ops-1.2.0"
 ROUTES = {
     "MOVE": "01A 01B",
     "CONSTRAINED": "01C 02B 02C 03B 03C 05A 05B 06B 11B 11C 12C 14A",
@@ -655,6 +655,24 @@ def _replacement(code, p, facts):
             )
             return value
         return value + "\n" + target
+    if code == "15E" and facts[0].get("quote"):
+        quote = facts[0]["quote"]
+        owner = quote.partition("：")[0]
+        require(
+            re.fullmatch(r"[一-鿿]{2,24}", owner)
+            and value != subject
+            and target.startswith(owner)
+            and quote
+            in (
+                f"{owner}：术语{subject}的上位概念为{value}。",
+                f"{owner}：术语{subject}的下位概念为{value}。",
+            )
+            and subject not in t[:a]
+            and value not in target
+            and quote not in t,
+            "MISSING_EXPLICIT_TAXONOMY",
+        )
+        return target + "\n\n" + quote
     if code in ("05C", "09B", "15A", "15B", "15E"):
         require(subject not in t[:a] and value not in target, "ALREADY_BOUND")
         return target.replace(subject, subject + "（" + value + "）", 1)

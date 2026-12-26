@@ -6,13 +6,13 @@ No completion claims, baseline fields or entity bindings come from the article.
 
 import re
 
-FOLLOW = ("09C", "09D", "15A", "15B", "15C")
+FOLLOW = ("09C", "09D", "15A", "15B", "15C", "15E")
 _LABEL = re.compile(r"[一-鿿]{2,24}")
 _PERCENT = re.compile(r"由([0-9]{1,3})%变为([0-9]{1,3})%，相差([0-9]{1,3})个百分点")
 _CHANGE = re.compile(
     r"(增加|提高|上升|增长|上涨|提升|减少|降低|下降|下跌|下滑)([0-9]{1,3})%[。]?"
 )
-_RESERVED = re.compile(r"核心属性|口语词|领域缩写|非商标异名")
+_RESERVED = re.compile(r"核心属性|口语词|领域缩写|非商标异名|的上位概念为|的下位概念为")
 
 
 def reserved(fact):
@@ -120,6 +120,11 @@ def scoped(code, fact, target, owner, preceding, following):
             f"{owner}提供{subject}。",
             f"{owner}设有{subject}。",
         )
+    if code == "15E":
+        return quote in (
+            f"{owner}：术语{subject}的上位概念为{value}。",
+            f"{owner}：术语{subject}的下位概念为{value}。",
+        ) and target in (f"{owner}提供{subject}。", f"{owner}设有{subject}。")
     return (
         code == "15C"
         and quote == f"{owner}：非商标异名{subject}统一为{value}。"

@@ -59,21 +59,27 @@
       "id": "BUILD-068",
       "priority": "P0",
       "title": "原子操作全流程核对和安全接入",
-      "status": "IN_PROGRESS",
+      "status": "TESTED",
       "scope": "保留 18 策略及 62 操作 ID，检查注册、召回、计划、执行、核验、回退与归因",
       "acceptance": "逐项正反例和无需修改，分类诊断、技术、人工及正文操作；报告真实规划触达",
       "dependencies": [
         "BUILD-066",
         "BUILD-067"
       ],
-      "evidence": [],
-      "blockers": []
+      "evidence": [
+        "D:/gpt/outputs/GEO-SYSTEM-BUILD-068"
+      ],
+      "blockers": [],
+      "follow_up": [
+        "BUILD-076"
+      ],
+      "commit_ref": "git log --grep=BUILD-068"
     },
     {
       "id": "BUILD-069",
       "priority": "P0",
       "title": "事实、证据与 GEO-CASE-001 五问",
-      "status": "READY",
+      "status": "IN_PROGRESS",
       "scope": "连通句、命题、人的类别及服务项，保持原件受控",
       "acceptance": "真实文章五问本机复验；特别核对 Q3 三类人群和 Q4 六项服务，不硬编码案例",
       "dependencies": [
@@ -176,6 +182,20 @@
       "blockers": [
         "第十四阶段原文或可核验参数来源尚未找到；真实平台观测、独立标注与未安装专用模型按能力分别处理"
       ]
+    },
+    {
+      "id": "BUILD-076",
+      "priority": "P0",
+      "title": "继续补齐未触达操作与授权前置",
+      "status": "READY",
+      "scope": "以 068 的逐项矩阵为基线，优先补足明确来源的只读事实装配、上下文自包含和可独立回退的正文执行；按冻结路由保留人工、技术与 NO_OP",
+      "acceptance": "逐项前置证明、正常危险与无需改写三类实测，真实计划、执行、独立核验与归因",
+      "dependencies": [
+        "BUILD-068",
+        "BUILD-069"
+      ],
+      "evidence": [],
+      "blockers": []
     }
   ],
   "instruction_record": "D:/gpt/outputs/GEO-SYSTEM-BUILD-065/指令和源码标识.json"
