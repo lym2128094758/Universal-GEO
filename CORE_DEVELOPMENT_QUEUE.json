@@ -1133,10 +1133,16 @@
       "title": "五档预算三种检索和切分的分层结算",
       "scope": "GEO-REAL-V2",
       "acceptance": "结果状态、候选、全量、改善空间及平台缺测分开",
-      "status": "READY",
+      "status": "TESTED",
       "dependencies": [],
-      "evidence": [],
-      "blockers": []
+      "evidence": [
+        "research/results/joint-metrics-build127.json",
+        "RESEARCH_EXPERIMENTS.md"
+      ],
+      "blockers": [
+        "独立重排、人工语义准确性和真实平台数据缺测。"
+      ],
+      "commit_ref": "git log --grep=BUILD-127"
     },
     {
       "id": "REAL-005",
@@ -1194,6 +1200,19 @@
       "blockers": [
         "WAITING_FOR_HUMAN_REVIEW：独立人工回执为零。"
       ]
+    },
+    {
+      "id": "BUILD-128",
+      "priority": "P0",
+      "title": "结论前置实体锚点修复",
+      "status": "READY",
+      "scope": "GEO-REAL-V2",
+      "acceptance": "结论前置实体锚点修复",
+      "dependencies": [
+        "BUILD-127"
+      ],
+      "evidence": [],
+      "blockers": []
     }
   ],
   "instruction_record": "D:/gpt/outputs/GEO-SYSTEM-BUILD-065/指令和源码标识.json"
