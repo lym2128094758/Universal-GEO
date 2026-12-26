@@ -1,0 +1,24 @@
+{
+  "source": "https://github.com/litonglab/CNGEO",
+  "git_commit_short": "afa5604",
+  "source_file": "07_compute_visibility_metrics.py",
+  "source_sha256": "4c7577ad60db87cb2c6a7a9c600a6eaed6039d7f8acdb903ab71f67193297cc5",
+  "patterns": {
+    "CITATION_RE": "【来源\\s*([1-5])】",
+    "SENTENCE_RE": "[^。！？；!?;\\n]+[。！？；!?;]?"
+  },
+  "bootstrap_metrics": {
+    "citation_share": [
+      "baseline_citation_share",
+      "citation_share_gain"
+    ],
+    "position_word_share": [
+      "baseline_position_word_share",
+      "position_word_share_gain"
+    ],
+    "visibility": [
+      "baseline_visibility",
+      "absolute_gain"
+    ]
+  }
+}

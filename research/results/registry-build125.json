@@ -1,0 +1,22 @@
+{
+  "work_package": "BUILD-125",
+  "datasets": 5,
+  "benchmarks": 5,
+  "documents": 15255,
+  "questions_claims": 17777,
+  "judgments": 21468,
+  "logged_queries_independent": 3610,
+  "families": 11102,
+  "family_distribution": {
+    "dev": 7770,
+    "test": 3332
+  },
+  "known_document_domains": {
+    "zh.wikipedia.org": 10072,
+    "UNOBSERVED": 5183
+  },
+  "verified_publication_dates": 0,
+  "complete_time_separation": false,
+  "complete_domain_separation": false,
+  "raw_sources_redistributed": false
+}

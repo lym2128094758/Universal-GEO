@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "datasets": {
+    "cmrc": {
+      "source": "https://ymcui.com/cmrc2018/",
+      "release": "BUILD-117",
+      "license": "CC-BY-SA-4.0",
+      "roles": [
+        "document",
+        "query",
+        "judgment",
+        "answer_span"
+      ]
+    },
+    "miracl": {
+      "source": "https://github.com/project-miracl/miracl",
+      "release": "BUILD-117",
+      "license": "Apache-2.0 labels; underlying Wikipedia terms",
+      "roles": [
+        "document",
+        "query",
+        "judgment"
+      ]
+    },
+    "scifact": {
+      "source": "https://github.com/allenai/scifact",
+      "release": "BUILD-117",
+      "license": "CC-BY-SA-4.0 BEIR distribution",
+      "roles": [
+        "document",
+        "query",
+        "judgment"
+      ]
+    },
+    "cngeo": {
+      "source": "https://github.com/litonglab/CNGEO",
+      "release": "BUILD-117",
+      "license": "MIT released questions",
+      "roles": [
+        "query"
+      ]
+    },
+    "nq_open": {
+      "source": "https://github.com/google-research-datasets/natural-questions/tree/master/nq_open",
+      "release": "BUILD-122",
+      "license": "CC-BY-SA-3.0",
+      "roles": [
+        "query",
+        "answer_text"
+      ]
+    }
+  },
+  "benchmarks": {
+    "cn_retrieval": {
+      "datasets": [
+        "cmrc",
+        "miracl"
+      ],
+      "required_roles": [
+        "document",
+        "query",
+        "judgment"
+      ],
+      "purpose": "Chinese local retrieval"
+    },
+    "exact_chinese_source_coverage": {
+      "datasets": [
+        "cmrc"
+      ],
+      "required_roles": [
+        "document",
+        "query",
+        "answer_span"
+      ],
+      "purpose": "literal Chinese answer evidence in packed context"
+    },
+    "en_science_retrieval": {
+      "datasets": [
+        "scifact"
+      ],
+      "required_roles": [
+        "document",
+        "query",
+        "judgment"
+      ],
+      "purpose": "retrieval of scientific abstracts"
+    },
+    "geo_query_catalog": {
+      "datasets": [
+        "cngeo"
+      ],
+      "required_roles": [
+        "query"
+      ],
+      "purpose": "Chinese research query catalog"
+    },
+    "anonymized_logged_closed_book": {
+      "datasets": [
+        "nq_open"
+      ],
+      "required_roles": [
+        "query",
+        "answer_text"
+      ],
+      "purpose": "English closed-book answer strings"
+    }
+  }
+}

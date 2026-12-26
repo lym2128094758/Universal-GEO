@@ -1,0 +1,24 @@
+{
+  "work_package": "BUILD-125",
+  "python": "3.12.14",
+  "execution": "ISOLATED_REVIEWED_FUNCTIONS_ONLY",
+  "upstream_functions": [
+    "bootstrap_confidence_intervals",
+    "build_cluster_contributions",
+    "citation_numbers",
+    "content_length",
+    "parse_answer_metrics",
+    "percentile",
+    "split_sentences"
+  ],
+  "local_synthetic_checks": 3,
+  "citation_target1_share": 0.666667,
+  "content_target1_share": 0.75,
+  "paired_cluster_fixture_ci": [
+    0.25,
+    0.25
+  ],
+  "zero_baseline_interval": null,
+  "network_model_calls": 0,
+  "paper_results_reproduced": false
+}
