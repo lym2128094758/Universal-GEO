@@ -129,7 +129,7 @@
       "id": "BUILD-072",
       "priority": "P1",
       "title": "统一实验入口与统计",
-      "status": "IN_PROGRESS",
+      "status": "TESTED",
       "scope": "GEO-EXP-001/002、Pilot-002/003 的研究归并，基线与消融、六行业数据",
       "acceptance": "BM25、向量、RRF、重排、回答和引用；120/256/512/1024/2048，文章族拆分与统计冻结",
       "dependencies": [
@@ -137,14 +137,17 @@
         "BUILD-069",
         "BUILD-071"
       ],
-      "evidence": [],
-      "blockers": []
+      "evidence": [
+        "D:/gpt/outputs/GEO-SYSTEM-BUILD-072"
+      ],
+      "blockers": [],
+      "commit_ref": "git log --grep=BUILD-072"
     },
     {
       "id": "BUILD-073",
       "priority": "P1",
       "title": "收益归因与影子学习",
-      "status": "READY",
+      "status": "IN_PROGRESS",
       "scope": "挂接决策前状态、候选、成本、反馈、观测和因果数据",
       "acceptance": "边际、组合、顺序、Shapley、分层估计、Bandit 与 IPS/SNIPS/DR；严格复用 S0–S13",
       "dependencies": [

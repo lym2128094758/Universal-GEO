@@ -1,8 +1,15 @@
+import json
+import os
+from pathlib import Path
+
 from alembic import command
 from alembic.config import Config
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 from sqlalchemy import text
+from test_exclusive076_pg import FACT, METRIC, OWNER, TARGET
+from test_recall17_pg import TAIL, grant
+from test_scope_operations068_pg import EXTRA
 
 from geo.studio.lab2 import dispatch2, install
 from geo.studio.service import DEMO, seed
@@ -13,7 +20,7 @@ def test_study_postgres_real_article_and_shadow_review(db):
     command.upgrade(Config("alembic.ini"), "head")
     store = Store(db)
     seed(store)
-    # A skipped heading level is actionable, the unmodified sample is a negative control.
+    # A safe heading adjustment with zero measured gain is retained as a candidate.
     source = {**DEMO, "text": DEMO["text"].replace("## 开放", "##### 开放")}
     store.save("离线示例", "article", DEMO["name"], source, 1)
     app = FastAPI()
@@ -47,7 +54,12 @@ def test_study_postgres_real_article_and_shadow_review(db):
         assert len(row["result"]["rows"]) == 2
         assert len(store.read(space, "flow_run")) == 2
         assert all(
-            r["execution_id"] and r["actual_text_changed"]
+            r["execution_id"]
+            and r["safe_checkpoints"] > 0
+            and r["selected_checkpoint"] == 0
+            and r["flow_verdict"] == "NO_OP"
+            and not r["actual_text_changed"]
+            and r["local_evaluation"]["score"] == 0
             for r in row["result"]["rows"]
         )
         assert len(store.read(space, "article", history=True)) == 2
@@ -56,7 +68,63 @@ def test_study_postgres_real_article_and_shadow_review(db):
         store.save(space, "article", DEMO["name"], DEMO, 2)
         assert run(job)["status"] == "failed"
         negative = run(post("run", config=cfg))
-        assert all(not r["actual_text_changed"] for r in negative["result"]["rows"])
+        assert all(
+            not r["actual_text_changed"] and r["safe_checkpoints"] == 0
+            for r in negative["result"]["rows"]
+        )
+        fact = grant(("tier_AB_unique_fact", OWNER, FACT, FACT)) | {"exclusive": True}
+        text_with_gap = "# 馆藏查阅手册\n\n" + TARGET + TAIL + EXTRA
+        cust = DEMO | {"text": text_with_gap, "query": METRIC + "多少？"}
+        store.save(space, "article", DEMO["name"], cust, 3)
+        store.save(space, "knowledge", fact["id"], fact)
+        controls = cfg | {
+            "queries": [cust["query"]],
+            "strategies": ["STR_CORE_0013"],
+            "alternative": "DOCUMENT_H2",
+        }
+        positive = run(post("run", config=controls))
+        assert positive["status"] == "done", positive["error"]
+        assert all(
+            r["actual_text_changed"]
+            and r["selected_checkpoint"] == 1
+            and r["verification"]["status"] == "PASS"
+            and r["safe_rate"] == 1
+            and r["local_evaluation"]["score"] > 0
+            for r in positive["result"]["rows"]
+        )
+        assert (
+            store.read(space, "article", DEMO["name"])[0]["body"]["text"]
+            == text_with_gap
+        )
+        audit = post("audit", job=str(positive["id"]))
+        assert not audit["design_errors"] and audit["status"] in ("MATCH", "PARTIAL")
+        revoked_job = post("run", config=controls)
+        store.save(space, "knowledge", fact["id"], fact | {"revoked": True}, 1)
+        assert run(revoked_job)["status"] == "failed"
+        if evidence_file := os.getenv("GEO_LAB072_EVIDENCE"):
+            rows = {
+                "zero_gain": row["result"]["rows"],
+                "no_candidate": negative["result"]["rows"],
+                "positive": positive["result"]["rows"],
+            }
+            fields = (
+                "arm",
+                "execution_id",
+                "selected_checkpoint",
+                "safe_checkpoints",
+                "flow_verdict",
+                "actual_text_changed",
+                "local_evaluation",
+                "safe_rate",
+            )
+            summary = {
+                case: [{key: entry[key] for key in fields} for entry in arms]
+                for case, arms in rows.items()
+            }
+            summary.update(audit=audit["status"], retracted="failed")
+            Path(evidence_file).write_text(
+                json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8"
+            )
         store.save(
             space,
             "flow_feedback",

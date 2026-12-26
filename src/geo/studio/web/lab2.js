@@ -94,7 +94,15 @@ function report(c,job){
     if(type==="pdf")return blob(name,await chartPDF(figure.canvas),"application/pdf");
     return blob(name,await new Promise(ok=>figure.canvas.toBlob(ok)),"image/png");
   };
-  act.lbRow=i=>inspect("逐样本轨迹",details("核验结论",rows[i].verification)+c.pre(rows[i]));
+  act.lbRow=i=>{
+    const row=rows[i];
+    const checkpoint=row.selected_checkpoint==null?"":bar(
+      c.tag(row.selected_checkpoint?"选第 "+row.selected_checkpoint+" 轮":"保留原稿"),
+      c.tag("通过核验 "+row.safe_checkpoints+" 轮"),
+      c.tag("证据覆盖变化 "+num(row.local_evaluation.score))
+    );
+    inspect("逐样本轨迹",checkpoint+details("核验结论",row.verification)+c.pre(row));
+  };
   return '<h2>配对结果</h2>'+figure.svg+table("实验臂|文章族|均值|配对差|95% 区间|校正 p|缺失",series)+
     hint("按文章族配对。查询在族内平均。少于两对时不推断区间或显著性。未观测值显示为 —。")+
     bar(btn("lbAudit","独立复算"),...["csv","json","md","tex","png","svg","pdf"].map(x=>btn("lbOut",x.toUpperCase(),x)))+
@@ -178,7 +186,7 @@ function wizard(c,home,v={}){
     '<label>查询列表 · 每行一个，留空使用数据集已有查询'+c.area("lbQueries",(v.queries||[]).join("\n"),2)+'</label>'+
     '<details id="lbStratPanel"><summary>指定策略 · 正文实验留空时自动选择</summary><div id="lbStrategies">'+group(
       boot.catalog.strategies.map(s=>box(s.strategy_id,s.strategy_id.slice(-4)+" "+s.name,v.strategies?.includes(s.strategy_id))).join(""))+'</div></details>'+
-    group(select("lbAlgo","正文规划器",boot.algorithms,v.algorithm||"ROLLING_H2")+select("lbAlt","对照规划器",boot.algorithms,v.alternative||"GREEDY")+
+    group(select("lbAlgo","正文规划器",[...boot.algorithms,"DOCUMENT_H2"],v.algorithm||"ROLLING_H2")+select("lbAlt","对照规划器",[...boot.algorithms,"DOCUMENT_H2"],v.alternative||"GREEDY")+
     count("lbRounds","正文预算 · 最多 10 步",v.rounds??3)+
     select("lbModel","本地检索模型",home.models,v.model)+select("lbChallenger","对照检索模型",home.models,v.challenger||"bge_m3_pgvector")+
     count("lbBudget","检索预算 · Token",v.budget??64)+

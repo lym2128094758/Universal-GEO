@@ -99,3 +99,4 @@
 076-01,接入独家量化事实及版本化只读授权前置,TESTED,src/geo/studio/api.py,见 BUILD-076 阶段验收
 070-01,让两步规划根据实际候选正文重新召回,TESTED,docs/core_document070.md,见 BUILD-070 阶段验收
 071-01,用本机模型复核双向命题并留存语义分歧,TESTED,scripts/probe_semantic071.py,见 BUILD-071 阶段验收
+072-01,让正文对照实验保留零增益与授权终态,TESTED,src/geo/studio/lab2_design.py,见 BUILD-072 阶段验收

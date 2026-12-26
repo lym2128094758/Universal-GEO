@@ -17,6 +17,7 @@ from geo.build_planning import ALGORITHMS
 from geo.build_strategy import catalog
 from geo.build_verify import verify
 from geo.experiments.registration import Protocol
+from geo.studio.flow import DOCUMENT_POLICY
 
 DESIGNS = (
     "单因素",
@@ -36,6 +37,8 @@ MODELS = ("bm25", "bge_m3_pgvector", "rrf")
 SPLITS = ("sentence", "paragraph", "fixed")
 METRICS = ("evidence_coverage", "target_rr", "tokens", "safe_rate", "local_gain")
 FLOW = {"策略消融", "多轮对照", "算法对照", "查询联合优化"}
+FLOW_EXECUTOR = "lab2-flow-v2"
+ARTICLE_PLANNERS = (*ALGORITHMS, DOCUMENT_POLICY)
 
 
 class Study(BaseModel):
@@ -70,8 +73,8 @@ class Study(BaseModel):
         if (
             self.design not in DESIGNS
             or self.primary not in METRICS
-            or self.algorithm not in ALGORITHMS
-            or self.alternative not in ALGORITHMS
+            or self.algorithm not in ARTICLE_PLANNERS
+            or self.alternative not in ARTICLE_PLANNERS
             or self.model not in MODELS
             or self.challenger not in MODELS
             or self.split not in SPLITS
@@ -299,7 +302,7 @@ def freeze(store, space, config):
             "primary": [c.primary],
             "secondary": [k for k in METRICS if k != c.primary],
             "manifest_artifact_hash": manifest,
-            "executor_version": "lab2-v1",
+            "executor_version": FLOW_EXECUTOR if c.design in FLOW else "lab2-v1",
         }
     )
     return {
@@ -317,6 +320,8 @@ def execute_study(store, job, pulse):
     c = Study.model_validate(p["config"])
     exp, links = prepare(store, s, c)
     protocol = Protocol.model_validate(p["protocol"])
+    if c.design in FLOW and protocol.executor_version != FLOW_EXECUTOR:
+        raise ValueError("正文实验执行器版本已变化，请重新预注册")
 
     def check():
         expected = checksum(
@@ -373,10 +378,11 @@ def execute_study(store, job, pulse):
                     continue
                 current_articles = check()
                 flow = None
+                authorized = []
                 target = f
                 link = links.get(f.id, {})
                 if c.design in FLOW:
-                    from geo.studio.flow import run_article
+                    from geo.studio.flow import resources, run_article
 
                     flow = run_article(
                         store,
@@ -388,12 +394,16 @@ def execute_study(store, job, pulse):
                         a.planner,
                         a.round,
                     )
+                    facts, _, stamp = resources(store, s, flow["scope"])
+                    if stamp != flow["stamp"]:
+                        raise PermissionError("候选来源授权已变化，须重新审核")
+                    authorized = [fact["quote"] for fact in facts]
                     target = f.model_copy(update={"versions": {a.id: flow["text"]}})
                 body = target.versions.get(a.id, f.article)
                 frozen = (
                     current_articles[link["name"]]["body"]["frozen"] if link else []
                 )
-                report = verify(f.article, body, frozen=frozen)
+                report = verify(f.article, body, frozen=frozen, authorized=authorized)
                 local = exp.model_copy(update={"arms": (a,), "families": (target,)})
                 with (
                     index_for(local)
@@ -427,6 +437,23 @@ def execute_study(store, job, pulse):
                             },
                             "local_gain": flow["local_gain"] if flow else None,
                             "flow_verdict": flow["verdict"] if flow else None,
+                            **(
+                                {
+                                    "selected_checkpoint": flow["best"],
+                                    "safe_checkpoints": len(flow["rounds"]),
+                                    "local_evaluation": {
+                                        key: flow["evaluation"][key]
+                                        for key in (
+                                            "version",
+                                            "scope_id",
+                                            "status",
+                                            "score",
+                                        )
+                                    },
+                                }
+                                if flow
+                                else {}
+                            ),
                             "execution_id": flow["execution_id"] if flow else None,
                             "actual_text_changed": body != f.article,
                             "model_output": None,

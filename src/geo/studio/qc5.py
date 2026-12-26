@@ -598,7 +598,13 @@ def audit_export(bundle, *, space=None, store=None, policy=None):
     """Inspect an actual Studio export. No remote reads or implicit database selection."""
     from geo.build_learning.warehouse import checksum
     from geo.experiments.registration import Protocol
-    from geo.studio.lab2_design import Study, content_stamp, prepare
+    from geo.studio.lab2_design import (
+        FLOW,
+        FLOW_EXECUTOR,
+        Study,
+        content_stamp,
+        prepare,
+    )
 
     frozen, result = bundle["registration"], bundle["result"]
     c = Study.model_validate(frozen["config"])
@@ -620,7 +626,11 @@ def audit_export(bundle, *, space=None, store=None, policy=None):
     )
     expect(frozen["id"] == result.get("id"), "EXPERIMENT_ID")
     expect(
-        protocol.primary == (c.primary,) and protocol.executor_version == "lab2-v1",
+        protocol.primary == (c.primary,)
+        and (
+            protocol.executor_version == "lab2-v1"
+            or (c.design in FLOW and protocol.executor_version == FLOW_EXECUTOR)
+        ),
         "PRIMARY_OR_EXECUTOR",
     )
     expect(links == frozen["links"], "ARTICLE_REVISION")
