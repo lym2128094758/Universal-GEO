@@ -1,5 +1,5 @@
-# BUILD-134 · READY
+# BUILD-135 · READY
 
-BUILD-133 · DuRetrieval 公开 dev 本机核对 2,000 条百度搜索问题、9,839 条判断、100,001 条段落记录。48 问 BM25 小候选池实测已留回执。 [真实中文搜索与检索判断](research/duretrieval-build133.md)
+BUILD-134 · 回读 36 个冻结盲评组和 72 个规则裁决，为双审补充风险误放、误阻断及规则计数。两份独立人审仍待回执。阶段验收逐题公布。 [科研验收与独立审核](research/real-v2-acceptance.md)
 
-接续 GEO-REAL-009，科研验收与独立审核校准。
+接续 GEO-REAL-004，真实中文 Markdown 使用产品正式标题策略。

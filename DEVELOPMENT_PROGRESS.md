@@ -1,6 +1,6 @@
 # 研发进度
 
-当前本机部署 BUILD-086，研发进度至 BUILD-133。指定私有仓库已完成首次同步。局部任务、待验收项目与历史日志分别在 [核心队列](CORE_DEVELOPMENT_QUEUE.md)、[执行状态](ACTIVE_WORK_PACKAGE.md) 和 [历史进度](SYSTEM_BUILD_PROGRESS.md)。
+当前本机部署 BUILD-086，研发进度至 BUILD-134。指定私有仓库已完成首次同步。局部任务、待验收项目与历史日志分别在 [核心队列](CORE_DEVELOPMENT_QUEUE.md)、[执行状态](ACTIVE_WORK_PACKAGE.md) 和 [历史进度](SYSTEM_BUILD_PROGRESS.md)。
 
 |阶段|已完成内容|主要证据|
 |---|---|---|
@@ -94,3 +94,5 @@ BUILD-131 · 24 个开发族拟合，冻结 12 族验证，家族无交集。BM2
 BUILD-132 · 12 族×七组合×两额度×五个顺序臂共 840 个隔离实库分配。672 个实编分配在第一操作前止步，正式策略协同和顺序收益暂不可估。 [七组正式策略组合可执行性](research/factorial-build132.md)
 
 BUILD-133 · DuRetrieval 公开 dev 本机核对 2,000 条百度搜索问题、9,839 条判断、100,001 条段落记录。48 问 BM25 小候选池实测已留回执。 [真实中文搜索与检索判断](research/duretrieval-build133.md)
+
+BUILD-134 · 回读 36 个冻结盲评组和 72 个规则裁决，为双审补充风险误放、误阻断及规则计数。两份独立人审仍待回执。阶段验收逐题公布。 [科研验收与独立审核](research/real-v2-acceptance.md)

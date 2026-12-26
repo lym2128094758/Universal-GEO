@@ -1319,11 +1319,30 @@
       "id": "BUILD-134",
       "priority": "P0",
       "title": "科研验收与独立审核校准",
-      "status": "READY",
+      "status": "TESTED",
       "scope": "GEO-REAL-009",
       "acceptance": "科研验收与独立审核校准",
       "dependencies": [
         "BUILD-133"
+      ],
+      "evidence": [
+        "research/results/verification-calibration-build134.json",
+        "research/real-v2-acceptance.md"
+      ],
+      "blockers": [
+        "WAITING_FOR_HUMAN_REVIEW；平台、独立重排与语义金标未就绪。"
+      ],
+      "commit_ref": "git log --grep=BUILD-134"
+    },
+    {
+      "id": "BUILD-135",
+      "priority": "P0",
+      "title": "真实中文 Markdown 使用产品正式标题策略",
+      "status": "READY",
+      "scope": "GEO-REAL-004",
+      "acceptance": "真实中文 Markdown 使用产品正式标题策略",
+      "dependencies": [
+        "BUILD-134"
       ],
       "evidence": [],
       "blockers": []
