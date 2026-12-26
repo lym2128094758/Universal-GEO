@@ -1,0 +1,68 @@
+{
+  "work_package": "BUILD-131",
+  "scope": "SHADOW_LOCAL_BM25_COVERAGE",
+  "dev_families": 24,
+  "test_families": 12,
+  "overlap": 0,
+  "test_up_equal_down": [
+    3,
+    9,
+    0
+  ],
+  "dev_up_equal_down": [
+    3,
+    19,
+    2
+  ],
+  "dimensions": [
+    "document_hit",
+    "document_rank",
+    "independent_rerank",
+    "necessary_evidence_literal",
+    "semantic_complete_answer_support",
+    "independent_fact_accuracy",
+    "condition_retention",
+    "answer_content_adoption",
+    "source_citation",
+    "citation_accuracy",
+    "effective_brand_visibility",
+    "edit_cost_characters",
+    "inference_cost_ms",
+    "long_term_stability"
+  ],
+  "observed_dimensions": [
+    "document_hit",
+    "document_rank",
+    "edit_cost_characters",
+    "necessary_evidence_literal"
+  ],
+  "prediction_ablations": {
+    "global": {
+      "families": 12,
+      "mean_absolute_error": 0.26851851851851855,
+      "conservative_positive_recommendations": 0,
+      "lower_bound_positive_before_gate": 0
+    },
+    "length_shrunk": {
+      "families": 12,
+      "mean_absolute_error": 0.2647058823529412,
+      "conservative_positive_recommendations": 0,
+      "lower_bound_positive_before_gate": 0
+    },
+    "nearest_query": {
+      "families": 12,
+      "mean_absolute_error": 0.25925925925925924,
+      "conservative_positive_recommendations": 0,
+      "lower_bound_positive_before_gate": 0
+    }
+  },
+  "observed_shadow_pareto": {
+    "linear_positive_net": 3,
+    "concave_positive_net": 3,
+    "edited_pareto_eligible": 3,
+    "baseline_pareto_eligible": 12
+  },
+  "pareto_cost_scale": "2 newline characters / fixed 20 character diagnostic normalization",
+  "formal_weights_changed": false,
+  "model_type": "DIRICHLET_PAIRED_OUTCOMES_FIXED_PRIOR"
+}
