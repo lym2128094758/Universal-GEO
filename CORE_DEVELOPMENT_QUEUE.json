@@ -795,11 +795,28 @@
       "id": "BUILD-108",
       "priority": "P1",
       "title": "漂移窗口缺失与恢复边界",
-      "status": "READY",
+      "status": "TESTED",
       "scope": "GEO-CORE-ADVANCE-001",
       "acceptance": "校准窗口起止点，缺测不冒充连续恢复，正式生命周期不自动变更",
       "dependencies": [
         "BUILD-107"
+      ],
+      "evidence": [
+        "research/results/drift-window-build108.json",
+        "tests/unit/test_drift_shadow.py"
+      ],
+      "blockers": [],
+      "commit_ref": "git log --grep=BUILD-108"
+    },
+    {
+      "id": "BUILD-109",
+      "priority": "P1",
+      "title": "影子数据快照导出与中断恢复",
+      "status": "READY",
+      "scope": "GEO-CORE-ADVANCE-001",
+      "acceptance": "验证同一哈希的双格式导出、中断重试、并发和损坏拒绝",
+      "dependencies": [
+        "BUILD-108"
       ],
       "evidence": [],
       "blockers": []

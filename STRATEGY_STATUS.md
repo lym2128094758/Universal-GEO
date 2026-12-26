@@ -23,6 +23,7 @@
 |扩大实验|BUILD-105 追加六行业各一篇常规页和表格页，28 项正文路由的冻结覆盖口径继续沿用。[未见组扩展复验](research/results/panel-summary-build105.json)|
 |地点问答|OP_03C 仍走独立核验。完整授权还须匹配已知地点问句的主体、事项与地点。[地点问答复验](research/results/qa-location-build106.json)|
 |人工评审|BUILD-107 已接入方法匿名的双审回执校验和一致性，生产资格仍取决于实际独立人工结果。[独立评审输入](research/panel-build105-protocol.md)|
+|影子漂移|BUILD-108 对五个连续有效配对执行恢复判断。真实晋级仍需要批准。[漂移窗口复验](research/results/drift-window-build108.json)|
 |已知工程缺口|OP_10A 的候选涉及原命题遗漏，保持人工复核。复杂表格、跨段或跨指标表格仍待实证。|
 |正式生命周期|S0–S13 的变化有审核流程；合成影子与生产样本资格分开。|
 

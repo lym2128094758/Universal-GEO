@@ -56,3 +56,5 @@
 - BUILD-106 用准确授权、其他主体与同主体无关答句复验事实和问答范围。[地点问答复验](results/qa-location-build106.json)
 
 - BUILD-107 固定批次、双审缺测与一致性可复验。[独立评审输入](panel-build105-protocol.md)
+
+- BUILD-108 独立复算影子假阳性、检测延迟和连续恢复。[漂移窗口复验](results/drift-window-build108.json)
