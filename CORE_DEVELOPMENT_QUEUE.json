@@ -1243,11 +1243,30 @@
       "id": "BUILD-130",
       "priority": "P0",
       "title": "影子血缘和学习资格回放",
-      "status": "READY",
+      "status": "TESTED",
       "scope": "GEO-REAL-007",
       "acceptance": "影子血缘和学习资格回放",
       "dependencies": [
         "BUILD-129"
+      ],
+      "evidence": [
+        "research/results/feedback-build130.json",
+        "research/feedback-build130.md"
+      ],
+      "blockers": [
+        "当前真实族数不足做长序列漂移；无正式入训或晋级。"
+      ],
+      "commit_ref": "git log --grep=BUILD-130"
+    },
+    {
+      "id": "BUILD-131",
+      "priority": "P0",
+      "title": "独立开发与冻结测试的保守收益校准",
+      "status": "READY",
+      "scope": "GEO-REAL-006",
+      "acceptance": "独立开发与冻结测试的保守收益校准",
+      "dependencies": [
+        "BUILD-130"
       ],
       "evidence": [],
       "blockers": []

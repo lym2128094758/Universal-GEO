@@ -1,6 +1,6 @@
 # 研发进度
 
-当前本机部署 BUILD-086，研发进度至 BUILD-129。指定私有仓库已完成首次同步。局部任务、待验收项目与历史日志分别在 [核心队列](CORE_DEVELOPMENT_QUEUE.md)、[执行状态](ACTIVE_WORK_PACKAGE.md) 和 [历史进度](SYSTEM_BUILD_PROGRESS.md)。
+当前本机部署 BUILD-086，研发进度至 BUILD-130。指定私有仓库已完成首次同步。局部任务、待验收项目与历史日志分别在 [核心队列](CORE_DEVELOPMENT_QUEUE.md)、[执行状态](ACTIVE_WORK_PACKAGE.md) 和 [历史进度](SYSTEM_BUILD_PROGRESS.md)。
 
 |阶段|已完成内容|主要证据|
 |---|---|---|
@@ -86,3 +86,5 @@ BUILD-127 · 12 个真实来源文章族，在三切分、三检索和五档预�
 BUILD-128 · 优先使用原一级标题与完整结论中逐字共有的实体。30 族实库复跑均能生成正式候选，29 份需跨段复核、1 份阻断，自动选稿仍保留原文。 [结论前置实体锚点修复](research/conclusion-anchor-build128.md)
 
 BUILD-129 · 冻结 12 族、288 次规划分配。单步、静态组合、滚动、Beam、有界分支和小规模穷举对主观察同得两族改善，暂无多轮优势。 [真实正文同预算规划](research/real-state-planning-build129.md)
+
+BUILD-130 · 12 条公开数据编辑血缘实际关联 48 次本机生成。仓库同意守卫排除全部正式训练样本，确定性倾向概率为空。S0–S13 执行暂停观察回放。 [真实来源影子血缘](research/feedback-build130.md)
