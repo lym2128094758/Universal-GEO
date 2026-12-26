@@ -1,0 +1,373 @@
+{
+  "work_package": "BUILD-129",
+  "source": "FROZEN_CMRC_2018_12_FAMILIES",
+  "assignments": 288,
+  "selection_metric": "VISIBLE_TARGET_QUERY_TOKEN_OVERLAP",
+  "observed_metric": "REQUIRED_ANSWER_STRING_IN_TARGET_CONTEXT",
+  "node_cap": 12,
+  "seconds_per_trial": 0.8,
+  "visible_token_budget": 256,
+  "result": {
+    "1/NO_OP": {
+      "families": 12,
+      "different_final_documents": 0,
+      "positive_tied_negative": [
+        0,
+        12,
+        0
+      ],
+      "elapsed_ms_total": 180.36,
+      "peak_python_bytes_max": 578132,
+      "stop_reasons": {
+        "COMPLETE": 12
+      },
+      "probes": 0
+    },
+    "1/SINGLE": {
+      "families": 12,
+      "different_final_documents": 2,
+      "positive_tied_negative": [
+        2,
+        10,
+        0
+      ],
+      "elapsed_ms_total": 981.822,
+      "peak_python_bytes_max": 594770,
+      "stop_reasons": {
+        "COMPLETE": 12
+      },
+      "probes": 29
+    },
+    "1/GREEDY": {
+      "families": 12,
+      "different_final_documents": 2,
+      "positive_tied_negative": [
+        2,
+        10,
+        0
+      ],
+      "elapsed_ms_total": 978.348,
+      "peak_python_bytes_max": 593062,
+      "stop_reasons": {
+        "COMPLETE": 12
+      },
+      "probes": 29
+    },
+    "1/STATIC_CP_SAT": {
+      "families": 12,
+      "different_final_documents": 2,
+      "positive_tied_negative": [
+        2,
+        10,
+        0
+      ],
+      "elapsed_ms_total": 1068.555,
+      "peak_python_bytes_max": 594090,
+      "stop_reasons": {
+        "COMPLETE": 12
+      },
+      "probes": 29
+    },
+    "1/ROLLING_H2": {
+      "families": 12,
+      "different_final_documents": 2,
+      "positive_tied_negative": [
+        2,
+        10,
+        0
+      ],
+      "elapsed_ms_total": 955.148,
+      "peak_python_bytes_max": 593579,
+      "stop_reasons": {
+        "COMPLETE": 12
+      },
+      "probes": 29
+    },
+    "1/BEAM": {
+      "families": 12,
+      "different_final_documents": 2,
+      "positive_tied_negative": [
+        2,
+        10,
+        0
+      ],
+      "elapsed_ms_total": 935.762,
+      "peak_python_bytes_max": 593452,
+      "stop_reasons": {
+        "COMPLETE": 12
+      },
+      "probes": 29
+    },
+    "1/BOUNDED_BRANCH": {
+      "families": 12,
+      "different_final_documents": 2,
+      "positive_tied_negative": [
+        2,
+        10,
+        0
+      ],
+      "elapsed_ms_total": 1058.121,
+      "peak_python_bytes_max": 593308,
+      "stop_reasons": {
+        "COMPLETE": 12
+      },
+      "probes": 29
+    },
+    "1/EXACT_SMALL": {
+      "families": 12,
+      "different_final_documents": 2,
+      "positive_tied_negative": [
+        2,
+        10,
+        0
+      ],
+      "elapsed_ms_total": 929.758,
+      "peak_python_bytes_max": 593449,
+      "stop_reasons": {
+        "COMPLETE": 12
+      },
+      "probes": 29
+    },
+    "2/NO_OP": {
+      "families": 12,
+      "different_final_documents": 0,
+      "positive_tied_negative": [
+        0,
+        12,
+        0
+      ],
+      "elapsed_ms_total": 177.225,
+      "peak_python_bytes_max": 577756,
+      "stop_reasons": {
+        "COMPLETE": 12
+      },
+      "probes": 0
+    },
+    "2/SINGLE": {
+      "families": 12,
+      "different_final_documents": 2,
+      "positive_tied_negative": [
+        2,
+        10,
+        0
+      ],
+      "elapsed_ms_total": 973.724,
+      "peak_python_bytes_max": 593711,
+      "stop_reasons": {
+        "COMPLETE": 12
+      },
+      "probes": 29
+    },
+    "2/GREEDY": {
+      "families": 12,
+      "different_final_documents": 2,
+      "positive_tied_negative": [
+        2,
+        10,
+        0
+      ],
+      "elapsed_ms_total": 1399.857,
+      "peak_python_bytes_max": 593438,
+      "stop_reasons": {
+        "COMPLETE": 12
+      },
+      "probes": 46
+    },
+    "2/STATIC_CP_SAT": {
+      "families": 12,
+      "different_final_documents": 2,
+      "positive_tied_negative": [
+        2,
+        10,
+        0
+      ],
+      "elapsed_ms_total": 1094.111,
+      "peak_python_bytes_max": 593946,
+      "stop_reasons": {
+        "COMPLETE": 12
+      },
+      "probes": 31
+    },
+    "2/ROLLING_H2": {
+      "families": 12,
+      "different_final_documents": 2,
+      "positive_tied_negative": [
+        2,
+        10,
+        0
+      ],
+      "elapsed_ms_total": 1612.616,
+      "peak_python_bytes_max": 593673,
+      "stop_reasons": {
+        "COMPLETE": 12
+      },
+      "probes": 53
+    },
+    "2/BEAM": {
+      "families": 12,
+      "different_final_documents": 2,
+      "positive_tied_negative": [
+        2,
+        10,
+        0
+      ],
+      "elapsed_ms_total": 1577.117,
+      "peak_python_bytes_max": 593687,
+      "stop_reasons": {
+        "COMPLETE": 12
+      },
+      "probes": 53
+    },
+    "2/BOUNDED_BRANCH": {
+      "families": 12,
+      "different_final_documents": 2,
+      "positive_tied_negative": [
+        2,
+        10,
+        0
+      ],
+      "elapsed_ms_total": 1594.009,
+      "peak_python_bytes_max": 593358,
+      "stop_reasons": {
+        "COMPLETE": 12
+      },
+      "probes": 53
+    },
+    "2/EXACT_SMALL": {
+      "families": 12,
+      "different_final_documents": 2,
+      "positive_tied_negative": [
+        2,
+        10,
+        0
+      ],
+      "elapsed_ms_total": 1598.36,
+      "peak_python_bytes_max": 593452,
+      "stop_reasons": {
+        "COMPLETE": 12
+      },
+      "probes": 53
+    },
+    "3/NO_OP": {
+      "families": 12,
+      "different_final_documents": 0,
+      "positive_tied_negative": [
+        0,
+        12,
+        0
+      ],
+      "elapsed_ms_total": 239.812,
+      "peak_python_bytes_max": 578085,
+      "stop_reasons": {
+        "COMPLETE": 12
+      },
+      "probes": 0
+    },
+    "3/SINGLE": {
+      "families": 12,
+      "different_final_documents": 2,
+      "positive_tied_negative": [
+        2,
+        10,
+        0
+      ],
+      "elapsed_ms_total": 958.014,
+      "peak_python_bytes_max": 593429,
+      "stop_reasons": {
+        "COMPLETE": 12
+      },
+      "probes": 29
+    },
+    "3/GREEDY": {
+      "families": 12,
+      "different_final_documents": 2,
+      "positive_tied_negative": [
+        2,
+        10,
+        0
+      ],
+      "elapsed_ms_total": 1597.767,
+      "peak_python_bytes_max": 593485,
+      "stop_reasons": {
+        "COMPLETE": 12
+      },
+      "probes": 53
+    },
+    "3/STATIC_CP_SAT": {
+      "families": 12,
+      "different_final_documents": 2,
+      "positive_tied_negative": [
+        2,
+        10,
+        0
+      ],
+      "elapsed_ms_total": 1126.855,
+      "peak_python_bytes_max": 594040,
+      "stop_reasons": {
+        "COMPLETE": 12
+      },
+      "probes": 31
+    },
+    "3/ROLLING_H2": {
+      "families": 12,
+      "different_final_documents": 2,
+      "positive_tied_negative": [
+        2,
+        10,
+        0
+      ],
+      "elapsed_ms_total": 1790.701,
+      "peak_python_bytes_max": 593532,
+      "stop_reasons": {
+        "COMPLETE": 12
+      },
+      "probes": 60
+    },
+    "3/BEAM": {
+      "families": 12,
+      "different_final_documents": 2,
+      "positive_tied_negative": [
+        2,
+        10,
+        0
+      ],
+      "elapsed_ms_total": 1786.902,
+      "peak_python_bytes_max": 593355,
+      "stop_reasons": {
+        "COMPLETE": 12
+      },
+      "probes": 60
+    },
+    "3/BOUNDED_BRANCH": {
+      "families": 12,
+      "different_final_documents": 2,
+      "positive_tied_negative": [
+        2,
+        10,
+        0
+      ],
+      "elapsed_ms_total": 1839.132,
+      "peak_python_bytes_max": 593261,
+      "stop_reasons": {
+        "COMPLETE": 12
+      },
+      "probes": 60
+    },
+    "3/EXACT_SMALL": {
+      "families": 12,
+      "different_final_documents": 2,
+      "positive_tied_negative": [
+        2,
+        10,
+        0
+      ],
+      "elapsed_ms_total": 1770.882,
+      "peak_python_bytes_max": 593684,
+      "stop_reasons": {
+        "COMPLETE": 12
+      },
+      "probes": 60
+    }
+  },
+  "meaning": "EXACT_SOURCE_LAYOUT_ACTIONS_ONLY"
+}
