@@ -1098,10 +1098,17 @@
       "title": "数据与基准登记及作者实现审计",
       "scope": "GEO-REAL-V2",
       "acceptance": "官方源码提交、许可、任务与分割；实测独立的已审查算法子程序",
-      "status": "READY",
+      "status": "TESTED",
       "dependencies": [],
-      "evidence": [],
-      "blockers": []
+      "evidence": [
+        "research/corpus/dataset-registry125.json",
+        "research/results/registry-build125.json",
+        "research/results/cngeo-reproduction-build125.json"
+      ],
+      "blockers": [
+        "第十五阶段原文和 Gemini 原型未定位；跨域及跨时间未验收。"
+      ],
+      "commit_ref": "git log --grep=BUILD-125"
     },
     {
       "id": "BUILD-126",
