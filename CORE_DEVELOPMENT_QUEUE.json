@@ -741,11 +741,31 @@
       "id": "BUILD-105",
       "priority": "P1",
       "title": "未见组模型实验与独立审核",
-      "status": "READY",
+      "status": "PARTIAL",
       "scope": "GEO-CORE-ADVANCE-001",
       "acceptance": "扩大分层未见样本，冻结独立标签与配对统计",
       "dependencies": [
         "BUILD-104"
+      ],
+      "evidence": [
+        "research/corpus/panel-build105.json",
+        "research/results/panel-summary-build105.json",
+        "research/panel-build105-protocol.md"
+      ],
+      "blockers": [
+        "待独立人工核验回执。合成层与模型、检索路径已完成。"
+      ],
+      "commit_ref": "git log --grep=BUILD-105"
+    },
+    {
+      "id": "BUILD-106",
+      "priority": "P0",
+      "title": "独立检查地点问答的主体及事项",
+      "status": "READY",
+      "scope": "GEO-CORE-ADVANCE-001",
+      "acceptance": "同版可信查询、原文或有效证据，以及同主体和事项的明确地点；关联错误转复核",
+      "dependencies": [
+        "BUILD-103"
       ],
       "evidence": [],
       "blockers": []
