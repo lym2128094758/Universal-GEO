@@ -284,13 +284,32 @@
       "id": "BUILD-080",
       "priority": "P1",
       "title": "六行业文章族的固定预算切分对照",
-      "status": "IN_PROGRESS",
+      "status": "TESTED",
       "scope": "使用冻结的 Pilot-003 六行业长短文、缺证及授权补料；先做本机 BM25 固定宽度与自然段配对",
       "acceptance": "按族拆分与预注册；同查询同竞争材料，五档预算；保留缺测、文章族聚类及实际长度",
       "dependencies": [
         "BUILD-072",
         "BUILD-075",
         "BUILD-077"
+      ],
+      "evidence": [
+        "D:/gpt/outputs/GEO-SYSTEM-BUILD-080"
+      ],
+      "blockers": [],
+      "commit_ref": "git log --grep=BUILD-080"
+    },
+    {
+      "id": "BUILD-081",
+      "priority": "P1",
+      "title": "正文操作配对边际和顺序归因",
+      "status": "IN_PROGRESS",
+      "scope": "复用同版本正文与真实执行器建立操作有无及可行顺序比较，区分观察与因果",
+      "acceptance": "固定查询、授权、过程与结果口径；不可到达的臂记缺测，核对前置和成本",
+      "dependencies": [
+        "BUILD-073",
+        "BUILD-078",
+        "BUILD-079",
+        "BUILD-080"
       ],
       "evidence": [],
       "blockers": []

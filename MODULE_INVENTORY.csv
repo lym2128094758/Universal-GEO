@@ -105,3 +105,4 @@
 077-01,实测本机回答的来源引用及证据采用,TESTED,scripts/probe_answer077.py,见 BUILD-077 阶段验收
 078-01,核对独家事实写入后的全文数值与单位冲突,TESTED,CORE_DEVELOPMENT_QUEUE.md,见 BUILD-078 阶段验收
 079-01,封住无据目标问句并复核固定收益反例,TESTED,CORE_DEVELOPMENT_QUEUE.md,见 BUILD-079 阶段验收
+080-01,冻结六行业文章族的五档预算切分对照,TESTED,CORE_DEVELOPMENT_QUEUE.md,见 BUILD-080 阶段验收
