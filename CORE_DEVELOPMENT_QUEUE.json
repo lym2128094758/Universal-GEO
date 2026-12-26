@@ -372,13 +372,31 @@
       "id": "BUILD-085",
       "priority": "P0",
       "title": "段首先行词的独立语义与事实保真",
-      "status": "IN_PROGRESS",
+      "status": "TESTED",
       "scope": "针对 OP_10A 的已知原命题遗漏失败建立可核对的同主体同条件语义证明",
       "acceptance": "唯一先行词、并列主体、跨段条件、无改动对照，保持独立安全结论",
       "dependencies": [
         "BUILD-069",
         "BUILD-071",
         "BUILD-078"
+      ],
+      "evidence": [
+        "D:/gpt/outputs/GEO-SYSTEM-BUILD-085"
+      ],
+      "blockers": [],
+      "commit_ref": "git log --grep=BUILD-085"
+    },
+    {
+      "id": "BUILD-086",
+      "priority": "P0",
+      "title": "授权匿名实证案例的正文接线",
+      "status": "IN_PROGRESS",
+      "scope": "OP_13C 仅使用人工核验、独家、明确脱敏且逐句完整的同主体来源，沿用 OP_13A",
+      "acceptance": "同一租户、同版回执、已脱敏正例；片段、撤权、重复及无脱敏等反例",
+      "dependencies": [
+        "BUILD-076",
+        "BUILD-078",
+        "BUILD-085"
       ],
       "evidence": [],
       "blockers": []
