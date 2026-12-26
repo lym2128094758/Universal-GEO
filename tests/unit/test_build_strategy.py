@@ -73,7 +73,8 @@ def example(key):
             subject = "人数"
             value = "人" if code == "04B" else "2026年"
         if code == "04C":
-            value = "仅限白天，来源文档甲"
+            target = target.replace("↑", "金杉")
+            value = "青松人数为10人，仅限白天，来源：文档甲。"
     if code in ("05A", "05B"):
         value = "青松是一种树木。"
         if code == "05B":
@@ -172,6 +173,8 @@ def example(key):
         }
         if code in ("04C", "06B"):
             fact["condition"] = "仅限白天"
+        if code == "04C":
+            fact["quote"] = value
         if code == "06C":
             fact.update(baseline=20, post=30)
         payload["facts"] = [fact]

@@ -477,12 +477,31 @@
       "id": "BUILD-090",
       "priority": "P0",
       "title": "现有参数表的授权工况与表注",
-      "status": "READY",
+      "status": "TESTED",
       "scope": "核对冻结 OP_04C 的真实表注执行、适用工况、授权版本和表格对应",
       "acceptance": "逐行主体与条件有完整证据；未经授权、错绑、重复、冻结及撤权不得改写",
       "dependencies": [
         "BUILD-088",
         "BUILD-089"
+      ],
+      "evidence": [
+        "research/results/table-note-build090.json",
+        "tests/unit/test_table_note090.py"
+      ],
+      "blockers": [
+        "表注正例的独立整稿结论为 REVIEW_REQUIRED，工作台接入待复核"
+      ],
+      "commit_ref": "git log --grep=BUILD-090"
+    },
+    {
+      "id": "BUILD-091",
+      "priority": "P0",
+      "title": "独立整稿核验对齐表注与授权工况",
+      "status": "READY",
+      "scope": "定位整稿核验中无法对应的表注断言，复核同版完整工况和 OP_04A 血缘",
+      "acceptance": "正例有可回放证据；错绑、缺项、冻结、撤权或旧版本始终挡在写入前",
+      "dependencies": [
+        "BUILD-090"
       ],
       "evidence": [],
       "blockers": []

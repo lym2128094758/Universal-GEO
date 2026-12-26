@@ -572,6 +572,45 @@ def _table(code, target, facts):
     return "\n".join("| " + " | ".join(row) + " |" for row in rows)
 
 
+def _table_note(text, table, end, fact):
+    """Require an identified row and full authorized condition and source."""
+    table_lines = table.splitlines()
+    require(len(table_lines) >= 3, "INVALID_TABLE")
+    cells = []
+    for line in table_lines:
+        require(line.startswith("|") and line.endswith("|"), "INVALID_TABLE")
+        cells.append([cell.strip() for cell in line[1:-1].split("|")])
+    require(
+        all(len(row) == 2 and all(row) for row in cells)
+        and all(re.fullmatch(r":?-{3,}:?", cell) for cell in cells[1])
+        and cells[0][0] in ("对象", "场地"),
+        "INVALID_TABLE",
+    )
+    metric = cells[0][1]
+    owner, value = fact["subject"], fact["value"]
+    condition, source = fact.get("condition", ""), fact["source_id"]
+    labels = (owner, metric, source)
+    require(
+        fact.get("quote") == value
+        and all(re.fullmatch(r"[一-鿿A-Za-z0-9 -]{2,40}", label) for label in labels)
+        and re.fullmatch(r"(?:仅限|适用于)[一-鿿A-Za-z0-9 -]{2,48}", condition),
+        "MISSING_FOOTNOTE",
+    )
+    rows = [reading for subject, reading in cells[2:] if subject == owner]
+    require(
+        len(rows) == 1
+        and re.fullmatch(r"[+-]?[0-9]+(?:\.[0-9]+)?[一-鿿A-Za-z%]{1,8}", rows[0])
+        and value == f"{owner}{metric}为{rows[0]}，{condition}，来源：{source}。",
+        "FOOTNOTE_ROW_MISMATCH",
+    )
+    require(
+        ("注：" + value) not in text
+        and not re.match(r"(?:\r?\n)+[ \t]*(?:表注|注)[：:]", text[end:]),
+        "DUPLICATE",
+    )
+    return table + "\n\n注：" + value
+
+
 def _replacement(code, p, facts):
     """Construct the only permitted candidate from bound evidence and exact spans."""
     t, q = p["text"], p.get("query", "")
@@ -661,13 +700,7 @@ def _replacement(code, p, facts):
     if code in ("04A", "04B", "04D", "07A"):
         return _table(code, target, facts)
     if code == "04C":
-        require(
-            target.startswith("|")
-            and facts[0]["source_id"] in value
-            and facts[0].get("condition"),
-            "MISSING_FOOTNOTE",
-        )
-        return target + "\n\n注：" + value
+        return _table_note(t, target, b, facts[0])
     if code in ("05A", "05B"):
         require(
             value.startswith(subject + "是") and value not in t, "DEFINITION_REQUIRED"

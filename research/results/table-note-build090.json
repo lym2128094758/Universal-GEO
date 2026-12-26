@@ -1,0 +1,75 @@
+[
+  {
+    "case": "matched",
+    "executor": "CANDIDATE",
+    "document_gate": "REVIEW_REQUIRED",
+    "findings": [
+      "UNSUPPORTED_CLAIM"
+    ]
+  },
+  {
+    "case": "partial-subject",
+    "executor": "BLOCKED",
+    "reason": "FOOTNOTE_ROW_MISMATCH"
+  },
+  {
+    "case": "other-value",
+    "executor": "BLOCKED",
+    "reason": "FOOTNOTE_ROW_MISMATCH"
+  },
+  {
+    "case": "other-unit",
+    "executor": "BLOCKED",
+    "reason": "FOOTNOTE_ROW_MISMATCH"
+  },
+  {
+    "case": "duplicate-subject",
+    "executor": "BLOCKED",
+    "reason": "FOOTNOTE_ROW_MISMATCH"
+  },
+  {
+    "case": "missing-evidence",
+    "executor": "BLOCKED",
+    "reason": "MISSING_AUTHORIZED_FACT"
+  },
+  {
+    "case": "revoked",
+    "executor": "BLOCKED",
+    "reason": "MISSING_AUTHORIZED_FACT"
+  },
+  {
+    "case": "stale-evidence",
+    "executor": "BLOCKED",
+    "reason": "MISSING_AUTHORIZED_FACT"
+  },
+  {
+    "case": "partial-source",
+    "executor": "BLOCKED",
+    "reason": "MISSING_FOOTNOTE"
+  },
+  {
+    "case": "fake-reference",
+    "executor": "BLOCKED",
+    "reason": "FOOTNOTE_ROW_MISMATCH"
+  },
+  {
+    "case": "other-condition",
+    "executor": "BLOCKED",
+    "reason": "CONDITION_LOST"
+  },
+  {
+    "case": "needs-predecessor",
+    "executor": "BLOCKED",
+    "reason": "MISSING_PREDECESSOR"
+  },
+  {
+    "case": "already-annotated",
+    "executor": "BLOCKED",
+    "reason": "DUPLICATE"
+  },
+  {
+    "case": "frozen",
+    "executor": "BLOCKED",
+    "reason": "FROZEN_RANGE"
+  }
+]

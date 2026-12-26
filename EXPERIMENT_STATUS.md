@@ -20,4 +20,6 @@ BUILD-088 按真实工作台接口执行九个合成场景。正例通过独立�
 
 BUILD-089 用 Chromium 在隔离 PostgreSQL 上从实际规划进入候选审查。含非 BMP 字符的 v1 原稿逐行区间与 WP13 回执一致，人工另存 v2。随后打开历史，逐行证据仍对应 v1。[浏览器结果](research/results/table-review-build089.json)
 
+BUILD-090 用已授权的完整表注复现执行器。正例生成候选并可逆回退，整稿核验回执为 REVIEW_REQUIRED；主体子串、数值、单位、未授权等 13 种控制均不改变原文。[表注结果](research/results/table-note-build090.json)
+
 已登记的历史合成语料可做复算。未见测试集、跨行业正式外推、独立人工标签与平台因果验证继续等待相应观测。

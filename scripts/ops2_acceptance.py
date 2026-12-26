@@ -120,7 +120,8 @@ def specimen(key):
             subject = "座位"
             value = "个" if code == "04B" else "2026年"
         if code == "04C":
-            value = "仅限白天，见导览册"
+            target = target.replace("↑", "北苑")
+            value = "南坪座位为16个，仅限白天，来源：导览册。"
     if code in ("05A", "05B"):
         value = "南坪是园区的公共阅览空间。"
         if code == "05B":
@@ -230,6 +231,8 @@ def specimen(key):
             fact["question"] = QUESTION
         if code in ("04C", "06B"):
             fact["condition"] = "仅限白天"
+        if code == "04C":
+            fact["quote"] = value
         if code == "06C":
             fact.update(baseline=45, post=55)
         payload["facts"] = [fact]
