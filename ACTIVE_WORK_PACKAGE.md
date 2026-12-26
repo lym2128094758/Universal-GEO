@@ -1,5 +1,5 @@
-# BUILD-126 · READY
+# BUILD-127 · READY
 
-BUILD-125 · 核对 11 个官方 Git HEAD。隔离执行 CNGEO 七个作者度量函数，复验引文度量、整问聚类及零分母缺测。五套本机数据用途校验和 11,102 文章族隔离通过。 [第十五阶段作者复核与语料登记](research/phase15-source-audit.md)
+BUILD-126 · 30 个六行业合成族。移动完整证据使 BM25/256 有 25 族改善，重复证据也能取得同样覆盖收益但全部被 WP13 阻断。首轮 30 族正式编辑入口均因实体锚点未通过。 [阳性及反操纵诊断](research/controls-build126.md)
 
-接续 GEO-REAL-V2，阳性和反操纵批次。
+接续 GEO-REAL-V2，三种切片检索和五档预算联验。

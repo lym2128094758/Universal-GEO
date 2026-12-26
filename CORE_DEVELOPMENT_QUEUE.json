@@ -1116,10 +1116,16 @@
       "title": "30 文章族阳性和反操纵对照",
       "scope": "GEO-REAL-V2",
       "acceptance": "指标、可检索证据、正式编辑与机会发现各自验收",
-      "status": "READY",
+      "status": "TESTED",
       "dependencies": [],
-      "evidence": [],
-      "blockers": []
+      "evidence": [
+        "research/results/control-baseline-build126.json",
+        "research/controls-build126.md"
+      ],
+      "blockers": [
+        "已知证据前置在 WP13 中仍需跨段限定人工复核。"
+      ],
+      "commit_ref": "git log --grep=BUILD-126"
     },
     {
       "id": "BUILD-127",
