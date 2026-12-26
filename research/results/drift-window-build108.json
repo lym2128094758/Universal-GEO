@@ -1,0 +1,292 @@
+{
+  "work_package": "BUILD-108",
+  "scope": "ISOLATED_SHADOW_DRIFT",
+  "quiet_pairs_required": 5,
+  "scenarios": {
+    "alternating_missing": {
+      "status": "REVIEW_SUGGESTED",
+      "observed_pairs": 55,
+      "recovered": false
+    },
+    "trailing_missing": {
+      "status": "REVIEW_SUGGESTED",
+      "observed_pairs": 55,
+      "recovered": false
+    },
+    "four_complete_after_gap": {
+      "status": "REVIEW_SUGGESTED",
+      "observed_pairs": 59,
+      "recovered": false
+    },
+    "five_complete_after_gap": {
+      "status": "REVIEW_SUGGESTED",
+      "observed_pairs": 60,
+      "recovered": true
+    }
+  },
+  "benchmark_trials_per_shift": 60,
+  "injected_zero_based_range": [
+    20,
+    60
+  ],
+  "included_one_based_alert_range": [
+    21,
+    60
+  ],
+  "detector_metrics": [
+    {
+      "algorithm": "EWMA",
+      "shift_sd": 0,
+      "trials": 60,
+      "false_positive_rate": 0.016666666666666666,
+      "miss_rate": null,
+      "delay_mean": null,
+      "recovered_given_detection": null
+    },
+    {
+      "algorithm": "CUSUM",
+      "shift_sd": 0,
+      "trials": 60,
+      "false_positive_rate": 0.0,
+      "miss_rate": null,
+      "delay_mean": null,
+      "recovered_given_detection": null
+    },
+    {
+      "algorithm": "WINDOW",
+      "shift_sd": 0,
+      "trials": 60,
+      "false_positive_rate": 0.0,
+      "miss_rate": null,
+      "delay_mean": null,
+      "recovered_given_detection": null
+    },
+    {
+      "algorithm": "CHANGE_POINT",
+      "shift_sd": 0,
+      "trials": 60,
+      "false_positive_rate": 0.0,
+      "miss_rate": null,
+      "delay_mean": null,
+      "recovered_given_detection": null
+    },
+    {
+      "algorithm": "PSI",
+      "shift_sd": 0,
+      "trials": 60,
+      "false_positive_rate": 0.0,
+      "miss_rate": null,
+      "delay_mean": null,
+      "recovered_given_detection": null
+    },
+    {
+      "algorithm": "KS",
+      "shift_sd": 0,
+      "trials": 60,
+      "false_positive_rate": 0.0,
+      "miss_rate": null,
+      "delay_mean": null,
+      "recovered_given_detection": null
+    },
+    {
+      "algorithm": "BAYES",
+      "shift_sd": 0,
+      "trials": 60,
+      "false_positive_rate": 0.0,
+      "miss_rate": null,
+      "delay_mean": null,
+      "recovered_given_detection": null
+    },
+    {
+      "algorithm": "EWMA",
+      "shift_sd": 0.5,
+      "trials": 60,
+      "false_positive_rate": null,
+      "miss_rate": 0.65,
+      "delay_mean": 18.238095238095237,
+      "recovered_given_detection": 1.0
+    },
+    {
+      "algorithm": "CUSUM",
+      "shift_sd": 0.5,
+      "trials": 60,
+      "false_positive_rate": null,
+      "miss_rate": 0.5,
+      "delay_mean": 15.9,
+      "recovered_given_detection": 1.0
+    },
+    {
+      "algorithm": "WINDOW",
+      "shift_sd": 0.5,
+      "trials": 60,
+      "false_positive_rate": null,
+      "miss_rate": 0.6,
+      "delay_mean": 16.041666666666668,
+      "recovered_given_detection": 1.0
+    },
+    {
+      "algorithm": "CHANGE_POINT",
+      "shift_sd": 0.5,
+      "trials": 60,
+      "false_positive_rate": null,
+      "miss_rate": 0.95,
+      "delay_mean": 9.333333333333334,
+      "recovered_given_detection": 1.0
+    },
+    {
+      "algorithm": "PSI",
+      "shift_sd": 0.5,
+      "trials": 60,
+      "false_positive_rate": null,
+      "miss_rate": 0.8833333333333333,
+      "delay_mean": 21.571428571428573,
+      "recovered_given_detection": 1.0
+    },
+    {
+      "algorithm": "KS",
+      "shift_sd": 0.5,
+      "trials": 60,
+      "false_positive_rate": null,
+      "miss_rate": 0.6166666666666667,
+      "delay_mean": 19.391304347826086,
+      "recovered_given_detection": 1.0
+    },
+    {
+      "algorithm": "BAYES",
+      "shift_sd": 0.5,
+      "trials": 60,
+      "false_positive_rate": null,
+      "miss_rate": 0.44999999999999996,
+      "delay_mean": 18.575757575757574,
+      "recovered_given_detection": 1.0
+    },
+    {
+      "algorithm": "EWMA",
+      "shift_sd": 1.0,
+      "trials": 60,
+      "false_positive_rate": null,
+      "miss_rate": 0.06666666666666665,
+      "delay_mean": 10.857142857142858,
+      "recovered_given_detection": 1.0
+    },
+    {
+      "algorithm": "CUSUM",
+      "shift_sd": 1.0,
+      "trials": 60,
+      "false_positive_rate": null,
+      "miss_rate": 0.0,
+      "delay_mean": 9.233333333333333,
+      "recovered_given_detection": 1.0
+    },
+    {
+      "algorithm": "WINDOW",
+      "shift_sd": 1.0,
+      "trials": 60,
+      "false_positive_rate": null,
+      "miss_rate": 0.033333333333333326,
+      "delay_mean": 9.913793103448276,
+      "recovered_given_detection": 1.0
+    },
+    {
+      "algorithm": "CHANGE_POINT",
+      "shift_sd": 1.0,
+      "trials": 60,
+      "false_positive_rate": null,
+      "miss_rate": 0.4666666666666667,
+      "delay_mean": 12.90625,
+      "recovered_given_detection": 1.0
+    },
+    {
+      "algorithm": "PSI",
+      "shift_sd": 1.0,
+      "trials": 60,
+      "false_positive_rate": null,
+      "miss_rate": 0.23333333333333328,
+      "delay_mean": 20.891304347826086,
+      "recovered_given_detection": 1.0
+    },
+    {
+      "algorithm": "KS",
+      "shift_sd": 1.0,
+      "trials": 60,
+      "false_positive_rate": null,
+      "miss_rate": 0.050000000000000044,
+      "delay_mean": 15.105263157894736,
+      "recovered_given_detection": 1.0
+    },
+    {
+      "algorithm": "BAYES",
+      "shift_sd": 1.0,
+      "trials": 60,
+      "false_positive_rate": null,
+      "miss_rate": 0.0,
+      "delay_mean": 12.0,
+      "recovered_given_detection": 1.0
+    },
+    {
+      "algorithm": "EWMA",
+      "shift_sd": 2.0,
+      "trials": 60,
+      "false_positive_rate": null,
+      "miss_rate": 0.0,
+      "delay_mean": 2.2333333333333334,
+      "recovered_given_detection": 1.0
+    },
+    {
+      "algorithm": "CUSUM",
+      "shift_sd": 2.0,
+      "trials": 60,
+      "false_positive_rate": null,
+      "miss_rate": 0.0,
+      "delay_mean": 1.9833333333333334,
+      "recovered_given_detection": 1.0
+    },
+    {
+      "algorithm": "WINDOW",
+      "shift_sd": 2.0,
+      "trials": 60,
+      "false_positive_rate": null,
+      "miss_rate": 0.0,
+      "delay_mean": 3.35,
+      "recovered_given_detection": 1.0
+    },
+    {
+      "algorithm": "CHANGE_POINT",
+      "shift_sd": 2.0,
+      "trials": 60,
+      "false_positive_rate": null,
+      "miss_rate": 0.0,
+      "delay_mean": 3.466666666666667,
+      "recovered_given_detection": 1.0
+    },
+    {
+      "algorithm": "PSI",
+      "shift_sd": 2.0,
+      "trials": 60,
+      "false_positive_rate": null,
+      "miss_rate": 0.0,
+      "delay_mean": 12.416666666666666,
+      "recovered_given_detection": 0.9833333333333333
+    },
+    {
+      "algorithm": "KS",
+      "shift_sd": 2.0,
+      "trials": 60,
+      "false_positive_rate": null,
+      "miss_rate": 0.0,
+      "delay_mean": 8.383333333333333,
+      "recovered_given_detection": 0.9833333333333333
+    },
+    {
+      "algorithm": "BAYES",
+      "shift_sd": 2.0,
+      "trials": 60,
+      "false_positive_rate": null,
+      "miss_rate": 0.0,
+      "delay_mean": 5.633333333333334,
+      "recovered_given_detection": 1.0
+    }
+  ],
+  "targeted_tests": 34,
+  "production_changes": false
+}

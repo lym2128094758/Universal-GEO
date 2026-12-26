@@ -35,7 +35,11 @@ def assess_drift(loss: list[float | None], control: list[float | None]) -> Drift
     first = None
     quiet = 0
     recovered = False
+    previous = -1
     for n, (index, u) in enumerate(pairs, 1):
+        if index != previous + 1:
+            quiet = 0
+        previous = index
         recent.append(u)
         cusum = max(0.0, cusum + u - 0.4)
         ewma = 0.8 * ewma + 0.2 * u
@@ -69,5 +73,5 @@ def assess_drift(loss: list[float | None], control: list[float | None]) -> Drift
         len(pairs),
         tuple(sorted(signals)),
         first,
-        recovered,
+        recovered and previous == len(loss) - 1,
     )

@@ -109,15 +109,25 @@ def benchmark(seed=20261224, trials=60):
         raise ValueError("trials")
     rng = Random(seed)
     samples = {d: {k: [] for k in THRESHOLDS} for d in (0, 0.5, 1.0, 2.0)}
+    shift_start, shift_end = 20, 60
     for _ in range(trials):
         baseline = [rng.gauss(0, 1) for _ in range(100)]
         noise = [rng.gauss(0, 1) for _ in range(100)]
         for d, rows in samples.items():
             trace = monitor(
-                baseline, [x + (d if 20 <= i < 60 else 0) for i, x in enumerate(noise)]
+                baseline,
+                [
+                    x + (d if shift_start <= i < shift_end else 0)
+                    for i, x in enumerate(noise)
+                ],
             )
             for k, r in trace.items():
-                alarms = [i - 20 for i in r["alerts"] if 20 <= i < 60]
+                # Detector alerts use one-based observations. The injection uses zero-based indices.
+                alarms = [
+                    i - shift_start - 1
+                    for i in r["alerts"]
+                    if shift_start < i <= shift_end
+                ]
                 rows[k].append((alarms[0] if alarms else None, r["recovered"]))
     scores = []
     for d, rows in samples.items():

@@ -311,3 +311,22 @@ def test_scheduler_uses_bucket_and_scope():
         Queue(), "test", "2026-01-02T00:30:00Z"
     )
     assert schedule(Queue(), "test", DAY) != schedule(Queue(), "other", DAY)
+
+
+def test_drift_benchmark_counts_last_shifted_observation_and_excludes_neighbours(
+    monkeypatch,
+):
+    from geo.build_lifecycle import drift
+
+    def edges(reference, observed):
+        return {
+            key: {"alerts": [20, 60, 61], "recovered": False}
+            for key in drift.THRESHOLDS
+        }
+
+    monkeypatch.setattr(drift, "monitor", edges)
+    result = drift.benchmark(trials=1)
+    shifted = [row for row in result if row["shift_sd"]]
+    assert shifted and all(
+        row["delay_mean"] == 39 and row["miss_rate"] == 0 for row in shifted
+    )
