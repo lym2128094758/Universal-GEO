@@ -801,6 +801,10 @@ def save_flow(store, ctx, kind, body):
 
 
 def install(app, store, *, root=None):
+    from geo.studio import retrieval075
+
+    retrieval075.install(app, store)
+
     def validate_origin(space, body):
         if "origin" in body:
             from geo.studio.objects27 import checked_origin

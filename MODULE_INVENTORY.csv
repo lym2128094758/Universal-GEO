@@ -95,3 +95,4 @@
 067-01,在实际工作台运行中保存版本化局部收益,TESTED,docs/core_reward067.md,见 BUILD-067 阶段验收
 068-01,接入显式术语层级并固化操作覆盖矩阵,TESTED,src/geo/build_strategy/engine.py,见 BUILD-068 阶段验收
 069-01,把正式句级绑定接入工作台并重跑真实五问,TESTED,src/geo/studio/source_support069.py,见 BUILD-069 阶段验收
+075-01,把固定证据检索差分接入工作台与运行记录,TESTED,src/geo/experiments/paired_retrieval075.py,见 BUILD-075 阶段验收

@@ -119,6 +119,66 @@ export async function flowPage(c) {
    reviewing=null;
   }
  }
+ function retrievalPanel(target,index){
+  const options=c.project.articles.filter(item=>item.name!==doc.name);
+  if(!target.queries?.length || !options.length)return "";
+  return '<details id="retrievalPanel"><summary>本机配对检索 · '+(index?"第 "+index+" 轮":"原稿对照")+'</summary>'+
+   hint("选择固定的竞争文稿，再逐行填写原稿中的必要证据句。比较覆盖率，结果保存到本次运行。")+
+   '<label for="retrievalQuery">已冻结查询</label>'+select("retrievalQuery",target.queries,target.queries[0])+
+   '<fieldset><legend>竞争文稿 · 选择 1 至 12 篇</legend>'+
+   options.map((item,i)=>'<label><input type="checkbox" data-study-peer="'+i+'"> '+h(item.name)+" · v"+item.revision+'</label>').join("")+'</fieldset>'+
+   '<label for="retrievalRequired">原稿必要证据句 · 每行一条</label>'+area("retrievalRequired","",2)+
+   '<label><input type="checkbox" id="retrievalDense"> 使用本机 BGE-M3 与 RRF</label>'+
+   bar(primary("runRetrieval","运行固定配对"),btn("retrievalHistory","查看已保存对照"))+
+   '<div id="retrievalResult" aria-live="polite"></div></details>';
+ }
+ function retrievalRoute(target){
+  return "flow/retrieval-study"+articleArgs+"&execution_id="+encodeURIComponent(target.execution_id);
+ }
+ function retrievalTable(r){
+  const labels={bm25:"BM25",bge_m3_pgvector:"BGE-M3",rrf:"RRF",reranker:"专用重排"};
+  const rows=Object.entries(labels).map(([key,label])=>[
+   label,...[120,256,512,1024,2048].map(b=>change(r.delta_context_budget[key]?.[b]))
+  ]);
+  return hint("候选相对原稿的必要证据覆盖变化。横线表示该方法未运行。")+
+   table("方法|120|256|512|1024|2048",rows)+details("证据分母与运行记录",r);
+ }
+ act.runRetrieval=async()=>{
+  const selected=run,round=active,box=$("#retrievalResult");
+  if(!selected||!box)return;
+  const options=c.project.articles.filter(item=>item.name!==doc.name);
+  const peers=[...$("#retrievalPanel").querySelectorAll("[data-study-peer]:checked")].map(
+   el=>options[Number(el.dataset.studyPeer)]
+  );
+  const required=value("retrievalRequired").split("\n").map(s=>s.trim()).filter(Boolean);
+  if(!peers.length||peers.length>12||!required.length||required.length>20)
+   throw Error("请指定 1 至 12 篇竞争文稿和 1 至 20 条必要证据句");
+  box.textContent="正在执行配对检索…";
+  try{
+   const result=await api("flow/retrieval-study",{
+    space,name:doc.name,execution_id:selected.execution_id,round,query:value("retrievalQuery"),required,
+    competitors:Object.fromEntries(peers.map(item=>[item.name,item.revision])),
+    dense:$("#retrievalDense").checked
+   });
+   if(box.isConnected)box.innerHTML=retrievalTable(result);
+  }catch(err){
+   if(box.isConnected)box.textContent=err.message;
+  }
+ };
+ act.retrievalHistory=async()=>{
+  const box=$("#retrievalResult"),selected=run;
+  if(!selected||!box)return;
+  const records=await api(retrievalRoute(selected));
+  if(box.isConnected)box.innerHTML=table("轮次|查询|BM25 · 256|完整结果",records.map(r=>[
+   r.round,h(r.query),change(r.delta_context_budget.bm25?.[256]),btn("openRetrieval","打开",r.study_id)
+  ]));
+ };
+ act.openRetrieval=async id=>{
+  const box=$("#retrievalResult"),selected=run;
+  if(!selected||!box)return;
+  const result=await api(retrievalRoute(selected)+"&study_id="+encodeURIComponent(id));
+  if(box.isConnected)box.innerHTML=retrievalTable(result);
+ };
  function render(index){
   active=index;
   const step=run.rounds[index-1], same=run.revision===rev;
@@ -136,7 +196,7 @@ export async function flowPage(c) {
    (step?(step.evaluation?bar(tag("证据覆盖变化 "+change(step.evaluation.score)),tag("该轮证据覆盖变化 "+change(step.evaluation.step_score)),tag("累计编辑量 "+step.evaluation.cost.kept_path_edit_characters+" 字符")):"")+
      stepPanel(c,step,index)+'<h2>局部指标与查询变化</h2>'+hint("下表以最初原稿为基准，展示累计变化。")+rewardHTML(c,step.reward)+details("本轮独立核验与重新切片",{issues:step.issues,blocks:step.blocks,diagnosis:step.diagnosis})+details("顺序与约束",step.plan):"")+
    "<h2>未进入安全版本的候选</h2>"+run.rejected.map(r=>details(r.name+" · "+r.verdict,{issues:r.issues,patches:r.patches})).join("")+
-   details("各轮指标与步数明细",run.rounds.map((a,i)=>({round:i+1,title:a.name,from_original:a.reward.local_gain,step_change:a.step_change,evaluation:a.evaluation})));
+   retrievalPanel(run,index)+details("各轮指标与步数明细",run.rounds.map((a,i)=>({round:i+1,title:a.name,from_original:a.reward.local_gain,step_change:a.step_change,evaluation:a.evaluation})));
   inspect("审核与反馈",kv({原始版本:run.revision,安全轮次:run.rounds.length,保留建议:run.best?"第 "+run.best+" 轮":"原文",未通过:run.rejected.length})+
    hint("接受当前轮次会一并保留它依赖的前序修改。")+
    (step&&index!==run.best?hint("当前查看的是第 "+index+" 轮。推荐保留"+(run.best?"第 "+run.best+" 轮":"原稿")+"。"):"")+

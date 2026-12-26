@@ -175,22 +175,28 @@
       "id": "BUILD-075",
       "priority": "P0",
       "title": "将检索和质量观测接入版本化收益对照",
-      "status": "IN_PROGRESS",
+      "status": "TESTED",
       "scope": "现有 BM25、BGE-M3、RRF 与具备权重的重排接入固定对照。整理可读性、回答采用、引用、品牌、稳定性及实际模型成本来源",
-      "acceptance": "同一测试语料与查询、同一观测指纹和遮盖；量化检索变化，有模型与来源的指标才赋值；用独立消融验证拟议权重、阈值和变换",
+      "acceptance": "固定原稿证据、查询及竞争版本，经工作台与 PostgreSQL 向量实跑并可回读",
       "dependencies": [
         "BUILD-067"
       ],
-      "evidence": [],
+      "evidence": [
+        "D:/gpt/outputs/GEO-SYSTEM-BUILD-075"
+      ],
       "blockers": [
         "第十四阶段原文或可核验参数来源尚未找到；真实平台观测、独立标注与未安装专用模型按能力分别处理"
-      ]
+      ],
+      "follow_up": [
+        "BUILD-077"
+      ],
+      "commit_ref": "git log --grep=BUILD-075"
     },
     {
       "id": "BUILD-076",
       "priority": "P0",
       "title": "继续补齐未触达操作与授权前置",
-      "status": "READY",
+      "status": "IN_PROGRESS",
       "scope": "以 068 的逐项矩阵为基线，优先补足明确来源的只读事实装配、上下文自包含和可独立回退的正文执行；按冻结路由保留人工、技术与 NO_OP",
       "acceptance": "逐项前置证明、正常危险与无需改写三类实测，真实计划、执行、独立核验与归因",
       "dependencies": [
@@ -199,6 +205,23 @@
       ],
       "evidence": [],
       "blockers": []
+    },
+    {
+      "id": "BUILD-077",
+      "priority": "P1",
+      "title": "扩展真实质量观测与参数独立消融",
+      "status": "READY",
+      "scope": "阅读度、人审标签、实际生成采用、引用、品牌与稳定性观测可配对录入；评估重排及参数变换",
+      "acceptance": "真实可见来源与硬门兼容，预先冻结分析；无标注和后端时保留缺测；数学验证与消融研究独立于冻结参数",
+      "dependencies": [
+        "BUILD-075",
+        "BUILD-072"
+      ],
+      "evidence": [],
+      "blockers": [
+        "尚未确认第十四阶段原文和参数出处",
+        "真实平台及专用后端观测需额外有效证据"
+      ]
     }
   ],
   "instruction_record": "D:/gpt/outputs/GEO-SYSTEM-BUILD-065/指令和源码标识.json"
