@@ -1,0 +1,109 @@
+{
+  "work_package": "BUILD-114",
+  "scope": "OFFLINE_FROZEN_BUILD105_DESCRIPTIVE",
+  "families": 12,
+  "interval_minimum_family_count": 6,
+  "platform_effect": null,
+  "window_count": 45,
+  "fixed_primary": {
+    "method": "rrf",
+    "split": "paragraph",
+    "budget": 256,
+    "assigned_queries": 108,
+    "baseline_missing": 12,
+    "baseline_coverage_mass": {
+      "INTERIOR": 43,
+      "CEILING": 53
+    },
+    "baseline_positive_headroom_queries": 43,
+    "changed_candidate_only": {
+      "G01": {
+        "families": 12,
+        "queries": 96,
+        "positive_headroom_queries": 43,
+        "zero_headroom_queries": 53,
+        "upward_pairs": 0,
+        "downward_pairs": 0,
+        "family_mean": 0.0,
+        "ci_95": [
+          0.0,
+          0.0
+        ],
+        "interval_scope": "DESCRIPTIVE_SELECTED_CANDIDATES"
+      },
+      "G02": {
+        "families": 12,
+        "queries": 96,
+        "positive_headroom_queries": 43,
+        "zero_headroom_queries": 53,
+        "upward_pairs": 0,
+        "downward_pairs": 0,
+        "family_mean": 0.0,
+        "ci_95": [
+          0.0,
+          0.0
+        ],
+        "interval_scope": "DESCRIPTIVE_SELECTED_CANDIDATES"
+      },
+      "G03": {
+        "families": 12,
+        "queries": 96,
+        "positive_headroom_queries": 43,
+        "zero_headroom_queries": 53,
+        "upward_pairs": 0,
+        "downward_pairs": 0,
+        "family_mean": 0.0,
+        "ci_95": [
+          0.0,
+          0.0
+        ],
+        "interval_scope": "DESCRIPTIVE_SELECTED_CANDIDATES"
+      },
+      "G04": {
+        "families": 0,
+        "queries": 0,
+        "positive_headroom_queries": 0,
+        "zero_headroom_queries": 0,
+        "upward_pairs": 0,
+        "downward_pairs": 0,
+        "family_mean": null,
+        "ci_95": null,
+        "interval_scope": "TOO_FEW_VERIFIED_CHANGED_FAMILIES"
+      },
+      "G05": {
+        "families": 0,
+        "queries": 0,
+        "positive_headroom_queries": 0,
+        "zero_headroom_queries": 0,
+        "upward_pairs": 0,
+        "downward_pairs": 0,
+        "family_mean": null,
+        "ci_95": null,
+        "interval_scope": "TOO_FEW_VERIFIED_CHANGED_FAMILIES"
+      },
+      "G06": {
+        "families": 0,
+        "queries": 0,
+        "positive_headroom_queries": 0,
+        "zero_headroom_queries": 0,
+        "upward_pairs": 0,
+        "downward_pairs": 0,
+        "family_mean": null,
+        "ci_95": null,
+        "interval_scope": "TOO_FEW_VERIFIED_CHANGED_FAMILIES"
+      },
+      "G07": {
+        "families": 2,
+        "queries": 16,
+        "positive_headroom_queries": 7,
+        "zero_headroom_queries": 9,
+        "upward_pairs": 0,
+        "downward_pairs": 0,
+        "family_mean": 0.0,
+        "ci_95": null,
+        "interval_scope": "TOO_FEW_VERIFIED_CHANGED_FAMILIES"
+      }
+    }
+  },
+  "targeted_tests": 20
+}
