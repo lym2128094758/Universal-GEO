@@ -2,7 +2,12 @@
 
 from geo.build_strategy import fingerprint
 from geo.build_strategy.engine import conditioned_reading
-from geo.build_strategy.parameter_matrix import conditioned_headings, parse_matrix
+from geo.build_strategy.parameter_matrix import (
+    PUBLIC_COMPARISON_SPEC,
+    conditioned_headings,
+    matches_comparison_source,
+    parse_matrix,
+)
 from geo.build_verify.table_projection import (
     independently_project,
     independently_project_matrix,
@@ -53,11 +58,7 @@ def matrix_source(facts, paragraph, version):
     found = [
         fact
         for fact in facts
-        if fact["kind"] == "tier_AB_unique_fact"
-        and fact.get("exclusive") is True
-        and not fact.get("fragment")
-        and fact.get("source_version") is not None
-        and fact["value"] == fact["quote"] == fact["subject"] + "参数对比：" + paragraph
+        if fact.get("source_version") and matches_comparison_source(fact, paragraph)
     ]
     if len(found) != 1:
         return None
@@ -96,7 +97,7 @@ def accepted_table(store, space, name, revision, doc, scope, facts):
         or proof.get("operation") != "WP13_PARAMETER_TABLE"
         or proof.get("status") != "PASS"
         or proof.get("candidate_sha256") != fingerprint(current)
-        or binding.get("operation") != "OP_13A"
+        or binding.get("operation") not in ("OP_13A", "PUBLIC_COMPARISON_SOURCE")
         or binding.get("status") != "BOUND"
     ):
         return None
@@ -114,6 +115,7 @@ def accepted_table(store, space, name, revision, doc, scope, facts):
     if source != run["original"] or binding.get("source_sha256") != source_sha:
         return None
     matrix = bool(proof.get("dimensions"))
+    expected_binding = "OP_13A"
     if matrix:
         patches = step.get("patches", [])
         if len(patches) != 1:
@@ -130,6 +132,8 @@ def accepted_table(store, space, name, revision, doc, scope, facts):
         if resolved is None:
             return None
         summary, _ = resolved
+        if summary["kind"] == PUBLIC_COMPARISON_SPEC:
+            expected_binding = "PUBLIC_COMPARISON_SOURCE"
         projection = independently_project_matrix(source, patch, (summary["quote"],))
         if (
             projection is None
@@ -155,6 +159,7 @@ def accepted_table(store, space, name, revision, doc, scope, facts):
     if (
         (projection.start, projection.end) != (proof.get("start"), proof.get("end"))
         or [list(span) for span in projection.source_spans] != proof.get("source_spans")
+        or binding.get("operation") != expected_binding
         or binding.get("fact_ids") != summary_ids
         or step["fact_ids"] != ids
     ):

@@ -3,6 +3,8 @@
 import re
 from dataclasses import dataclass
 
+PUBLIC_COMPARISON_SPEC = "public_comparison_spec"
+
 _CLAUSE = re.compile(
     r"(?P<owner>[一-鿿A-Za-z0-9-]{2,24}?)在"
     r"(?P<condition>[一-鿿A-Za-z0-9 -]{2,32}?)下"
@@ -42,6 +44,7 @@ _UNITS = frozenset(
         "Gbps",
         "Mbps",
         "%",
+        "MPG",
     ]
 )
 
@@ -53,6 +56,21 @@ class ParameterMatrix:
     cells: tuple[tuple[str, ...], ...]
     claims: tuple[tuple[int, int], ...]
     unspecified_count: int
+
+
+def matches_comparison_source(fact, paragraph):
+    """Match a complete projection grant without changing exclusive-fact semantics."""
+    if fact.get("kind") == PUBLIC_COMPARISON_SPEC:
+        if fact.get("exclusive") or not fact.get("source_version"):
+            return False
+    elif fact.get("kind") != "tier_AB_unique_fact" or fact.get("exclusive") is not True:
+        return False
+    subject = fact.get("subject", "")
+    return (
+        bool(subject and subject.isalnum())
+        and not fact.get("fragment")
+        and fact.get("value") == fact.get("quote") == subject + "参数对比：" + paragraph
+    )
 
 
 def parse_matrix(paragraph):

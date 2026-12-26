@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "publisher": "U.S. EPA",
+  "page": "https://www.epa.gov/automotive-trends/explore-automotive-trends-data",
+  "access_policy": "https://catalog.data.gov/dataset/fuel-economy-label-and-cafe-data",
+  "source_url": "https://www.epa.gov/system/files/other-files/2026-05/model-year-2024-fuel-economy-and-technology-data.csv",
+  "sha256": "7064184ae464d2ff6b1bfdaa27a1c95b40ce9eaf7bfcb07e92a866e74a68cf10",
+  "bytes": 1870791,
+  "rows": 1978,
+  "edition": "2025 EPA Automotive Trends Report, 2024 model-year public vehicle-specific data",
+  "use": "Offline research facts only, no raw redistribution",
+  "columns": [
+    "MFR_CITY_FE_LABEL",
+    "MFR_HWY_FE_LABEL",
+    "FE_UNIT",
+    "MODEL_TYPE_INDEX",
+    "BASIC_FUEL_METER1",
+    "DRIVE_SYSTEM",
+    "FUEL_USAGE",
+    "MODEL_YEAR"
+  ]
+}

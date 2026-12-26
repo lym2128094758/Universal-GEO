@@ -1,0 +1,498 @@
+{
+  "work_package": "BUILD-138",
+  "backend": "Qwen3 8B Q4_K_M",
+  "frozen": {
+    "screening": {
+      "input_rows": 1978,
+      "eligible_groups": 122,
+      "eligible_manufacturers": 15,
+      "alternative_candidates": 3
+    },
+    "assigned_family_ids": [
+      "TKX",
+      "CRX",
+      "HNX",
+      "GMX",
+      "TYX",
+      "FMX",
+      "VGA",
+      "KMX",
+      "HYX",
+      "BMX",
+      "FJX",
+      "JLX"
+    ],
+    "frozen_order_sha256": "cd730fdcb9d56debf062b58972dbb42636612e7d9965ede2b6c8163ec6ffebbb"
+  },
+  "generation_families": 6,
+  "generation_assignments": 96,
+  "public_evidence_readbacks": {
+    "TABLE": {
+      "assigned": 12,
+      "independent_wp13_pass": 12,
+      "added_characters_total": 1462,
+      "executor_and_verification_ms": 321.737
+    },
+    "NOTE": {
+      "assigned": 12,
+      "independent_wp13_pass": 12,
+      "added_characters_total": 587,
+      "executor_and_verification_ms": 369.21
+    }
+  },
+  "controls": {
+    "no_grant": {
+      "table": "UNAVAILABLE",
+      "note": "MISSING_PREREQUISITE"
+    },
+    "altered_reading": {
+      "table": "UNAVAILABLE",
+      "note": "MISSING_PREREQUISITE"
+    },
+    "wrong_note_version": {
+      "table": "PASS",
+      "note": "UNAVAILABLE"
+    }
+  },
+  "repeated_table_recalled": 0,
+  "generic_actual_edits": 0,
+  "generic_rule_verdict": {
+    "BLOCKED": 6
+  },
+  "generic_model_calls": 6,
+  "generic_model_ms": 136720.06,
+  "generic_completion_tokens": 4916,
+  "generation": {
+    "A_FIXED/ORIGINAL": {
+      "assignments": 12,
+      "actual_changed_assignments": 0,
+      "exact_evidence_available": 12,
+      "supported_citations": 12,
+      "supported_citation_forms": {
+        "ORIGINAL_PROSE": 12
+      },
+      "correct_conditioned_answers": 12,
+      "target_literal_citations": 12,
+      "conditions_present_in_answers": 12,
+      "wrong_or_misbound_answers": 0,
+      "completion_state": {
+        "ANSWER": 12
+      },
+      "elapsed_ms": 23695.625
+    },
+    "A_FIXED/TABLE": {
+      "assignments": 12,
+      "actual_changed_assignments": 12,
+      "exact_evidence_available": 12,
+      "supported_citations": 12,
+      "supported_citation_forms": {
+        "ORIGINAL_PROSE": 12
+      },
+      "correct_conditioned_answers": 12,
+      "target_literal_citations": 12,
+      "conditions_present_in_answers": 12,
+      "wrong_or_misbound_answers": 0,
+      "completion_state": {
+        "ANSWER": 12
+      },
+      "elapsed_ms": 23911.449
+    },
+    "A_FIXED/NOTE": {
+      "assignments": 12,
+      "actual_changed_assignments": 12,
+      "exact_evidence_available": 12,
+      "supported_citations": 12,
+      "supported_citation_forms": {
+        "ORIGINAL_PROSE": 12
+      },
+      "correct_conditioned_answers": 12,
+      "target_literal_citations": 12,
+      "conditions_present_in_answers": 12,
+      "wrong_or_misbound_answers": 0,
+      "completion_state": {
+        "ANSWER": 12
+      },
+      "elapsed_ms": 29209.264
+    },
+    "A_FIXED/GENERAL_GEO": {
+      "assignments": 12,
+      "actual_changed_assignments": 0,
+      "exact_evidence_available": 12,
+      "supported_citations": 12,
+      "supported_citation_forms": {
+        "ORIGINAL_PROSE": 12
+      },
+      "correct_conditioned_answers": 12,
+      "target_literal_citations": 12,
+      "conditions_present_in_answers": 12,
+      "wrong_or_misbound_answers": 0,
+      "completion_state": {
+        "ANSWER": 12
+      },
+      "elapsed_ms": 23702.623
+    },
+    "B_REINDEX/ORIGINAL": {
+      "assignments": 12,
+      "actual_changed_assignments": 0,
+      "exact_evidence_available": 12,
+      "supported_citations": 12,
+      "supported_citation_forms": {
+        "ORIGINAL_PROSE": 12
+      },
+      "correct_conditioned_answers": 12,
+      "target_literal_citations": 12,
+      "conditions_present_in_answers": 12,
+      "wrong_or_misbound_answers": 0,
+      "completion_state": {
+        "ANSWER": 12
+      },
+      "elapsed_ms": 30955.83
+    },
+    "B_REINDEX/TABLE": {
+      "assignments": 12,
+      "actual_changed_assignments": 12,
+      "exact_evidence_available": 12,
+      "supported_citations": 12,
+      "supported_citation_forms": {
+        "ORIGINAL_PROSE": 12
+      },
+      "correct_conditioned_answers": 12,
+      "target_literal_citations": 12,
+      "conditions_present_in_answers": 12,
+      "wrong_or_misbound_answers": 0,
+      "completion_state": {
+        "ANSWER": 12
+      },
+      "elapsed_ms": 23184.078
+    },
+    "B_REINDEX/NOTE": {
+      "assignments": 12,
+      "actual_changed_assignments": 12,
+      "exact_evidence_available": 12,
+      "supported_citations": 12,
+      "supported_citation_forms": {
+        "ORIGINAL_PROSE": 12
+      },
+      "correct_conditioned_answers": 12,
+      "target_literal_citations": 12,
+      "conditions_present_in_answers": 12,
+      "wrong_or_misbound_answers": 0,
+      "completion_state": {
+        "ANSWER": 12
+      },
+      "elapsed_ms": 23150.907
+    },
+    "B_REINDEX/GENERAL_GEO": {
+      "assignments": 12,
+      "actual_changed_assignments": 0,
+      "exact_evidence_available": 12,
+      "supported_citations": 12,
+      "supported_citation_forms": {
+        "ORIGINAL_PROSE": 12
+      },
+      "correct_conditioned_answers": 12,
+      "target_literal_citations": 12,
+      "conditions_present_in_answers": 12,
+      "wrong_or_misbound_answers": 0,
+      "completion_state": {
+        "ANSWER": 12
+      },
+      "elapsed_ms": 23190.339
+    }
+  },
+  "all_families_reindexed_bm25": {
+    "384/ORIGINAL": {
+      "families": 12,
+      "evidence_available": 12,
+      "up_equal_down": [
+        0,
+        12,
+        0
+      ]
+    },
+    "384/TABLE": {
+      "families": 12,
+      "evidence_available": 12,
+      "up_equal_down": [
+        0,
+        12,
+        0
+      ]
+    },
+    "384/NOTE": {
+      "families": 12,
+      "evidence_available": 12,
+      "up_equal_down": [
+        0,
+        12,
+        0
+      ]
+    },
+    "768/ORIGINAL": {
+      "families": 12,
+      "evidence_available": 12,
+      "up_equal_down": [
+        0,
+        12,
+        0
+      ]
+    },
+    "768/TABLE": {
+      "families": 12,
+      "evidence_available": 12,
+      "up_equal_down": [
+        0,
+        12,
+        0
+      ]
+    },
+    "768/NOTE": {
+      "families": 12,
+      "evidence_available": 12,
+      "up_equal_down": [
+        0,
+        12,
+        0
+      ]
+    }
+  },
+  "all_families_retrieval_rows": 72,
+  "b_reindex_384_family_contrasts": {
+    "TABLE": {
+      "query_rows": 6,
+      "dispositions": {
+        "VERIFIED_EDIT": 6
+      },
+      "assigned": {
+        "families": 6,
+        "mean": 0.0,
+        "interval_95": null,
+        "p": null,
+        "dz": null,
+        "sign": {
+          "positive": 0,
+          "negative": 0,
+          "zero": 6,
+          "p": null
+        },
+        "equivalence_interval_inside_margin": null,
+        "status": "ZERO_VARIANCE",
+        "query_rows": 6,
+        "missing_comparisons": 0,
+        "full_cohort_mean_identified": true
+      },
+      "verified_edit": {
+        "families": 6,
+        "mean": 0.0,
+        "interval_95": null,
+        "p": null,
+        "dz": null,
+        "sign": {
+          "positive": 0,
+          "negative": 0,
+          "zero": 6,
+          "p": null
+        },
+        "equivalence_interval_inside_margin": null,
+        "status": "ZERO_VARIANCE",
+        "query_rows": 6,
+        "missing_comparisons": 0,
+        "full_cohort_mean_identified": true
+      },
+      "headroom": {
+        "families": 0,
+        "mean": null,
+        "interval_95": null,
+        "p": null,
+        "dz": null,
+        "sign": {
+          "positive": 0,
+          "negative": 0,
+          "zero": 0,
+          "p": null
+        },
+        "equivalence_interval_inside_margin": null,
+        "status": "INSUFFICIENT_FAMILIES",
+        "query_rows": 0,
+        "missing_comparisons": 0,
+        "full_cohort_mean_identified": false
+      },
+      "ceiling": {
+        "families": 6,
+        "mean": 0.0,
+        "interval_95": null,
+        "p": null,
+        "dz": null,
+        "sign": {
+          "positive": 0,
+          "negative": 0,
+          "zero": 6,
+          "p": null
+        },
+        "equivalence_interval_inside_margin": null,
+        "status": "ZERO_VARIANCE",
+        "query_rows": 6,
+        "missing_comparisons": 0,
+        "full_cohort_mean_identified": true
+      }
+    },
+    "NOTE": {
+      "query_rows": 6,
+      "dispositions": {
+        "VERIFIED_EDIT": 6
+      },
+      "assigned": {
+        "families": 6,
+        "mean": 0.0,
+        "interval_95": null,
+        "p": null,
+        "dz": null,
+        "sign": {
+          "positive": 0,
+          "negative": 0,
+          "zero": 6,
+          "p": null
+        },
+        "equivalence_interval_inside_margin": null,
+        "status": "ZERO_VARIANCE",
+        "query_rows": 6,
+        "missing_comparisons": 0,
+        "full_cohort_mean_identified": true
+      },
+      "verified_edit": {
+        "families": 6,
+        "mean": 0.0,
+        "interval_95": null,
+        "p": null,
+        "dz": null,
+        "sign": {
+          "positive": 0,
+          "negative": 0,
+          "zero": 6,
+          "p": null
+        },
+        "equivalence_interval_inside_margin": null,
+        "status": "ZERO_VARIANCE",
+        "query_rows": 6,
+        "missing_comparisons": 0,
+        "full_cohort_mean_identified": true
+      },
+      "headroom": {
+        "families": 0,
+        "mean": null,
+        "interval_95": null,
+        "p": null,
+        "dz": null,
+        "sign": {
+          "positive": 0,
+          "negative": 0,
+          "zero": 0,
+          "p": null
+        },
+        "equivalence_interval_inside_margin": null,
+        "status": "INSUFFICIENT_FAMILIES",
+        "query_rows": 0,
+        "missing_comparisons": 0,
+        "full_cohort_mean_identified": false
+      },
+      "ceiling": {
+        "families": 6,
+        "mean": 0.0,
+        "interval_95": null,
+        "p": null,
+        "dz": null,
+        "sign": {
+          "positive": 0,
+          "negative": 0,
+          "zero": 6,
+          "p": null
+        },
+        "equivalence_interval_inside_margin": null,
+        "status": "ZERO_VARIANCE",
+        "query_rows": 6,
+        "missing_comparisons": 0,
+        "full_cohort_mean_identified": true
+      }
+    },
+    "GENERAL_GEO": {
+      "query_rows": 6,
+      "dispositions": {
+        "FALLBACK": 6
+      },
+      "assigned": {
+        "families": 6,
+        "mean": 0.0,
+        "interval_95": null,
+        "p": null,
+        "dz": null,
+        "sign": {
+          "positive": 0,
+          "negative": 0,
+          "zero": 6,
+          "p": null
+        },
+        "equivalence_interval_inside_margin": null,
+        "status": "ZERO_VARIANCE",
+        "query_rows": 6,
+        "missing_comparisons": 0,
+        "full_cohort_mean_identified": true
+      },
+      "verified_edit": {
+        "families": 0,
+        "mean": null,
+        "interval_95": null,
+        "p": null,
+        "dz": null,
+        "sign": {
+          "positive": 0,
+          "negative": 0,
+          "zero": 0,
+          "p": null
+        },
+        "equivalence_interval_inside_margin": null,
+        "status": "INSUFFICIENT_FAMILIES",
+        "query_rows": 0,
+        "missing_comparisons": 0,
+        "full_cohort_mean_identified": false
+      },
+      "headroom": {
+        "families": 0,
+        "mean": null,
+        "interval_95": null,
+        "p": null,
+        "dz": null,
+        "sign": {
+          "positive": 0,
+          "negative": 0,
+          "zero": 0,
+          "p": null
+        },
+        "equivalence_interval_inside_margin": null,
+        "status": "INSUFFICIENT_FAMILIES",
+        "query_rows": 0,
+        "missing_comparisons": 0,
+        "full_cohort_mean_identified": false
+      },
+      "ceiling": {
+        "families": 6,
+        "mean": 0.0,
+        "interval_95": null,
+        "p": null,
+        "dz": null,
+        "sign": {
+          "positive": 0,
+          "negative": 0,
+          "zero": 6,
+          "p": null
+        },
+        "equivalence_interval_inside_margin": null,
+        "status": "ZERO_VARIANCE",
+        "query_rows": 6,
+        "missing_comparisons": 0,
+        "full_cohort_mean_identified": true
+      }
+    }
+  },
+  "independent_human_answer_labels": null,
+  "live_platform": null
+}

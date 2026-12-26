@@ -13,14 +13,16 @@ from pathlib import Path
 from geo.build_strategy.extractive_summary import TITLE, summary_points
 from geo.build_strategy.faq_repair import PLACEHOLDER, source_pair
 from geo.build_strategy.parameter_matrix import (
+    PUBLIC_COMPARISON_SPEC,
     conditioned_headings,
+    matches_comparison_source,
     parse_matrix,
     render_matrix,
 )
 from geo.strategies.loader import load_seed
 from geo.verification.numeric_normalizer import normalize as normalize_units
 
-VERSION = "offline-ops-1.2.3"
+VERSION = "offline-ops-1.2.4"
 ROUTES = {
     "MOVE": "01A 01B",
     "CONSTRAINED": "01C 02B 02C 03B 03C 05A 05B 06B 11B 11C 12C 14A",
@@ -294,7 +296,9 @@ def _authorized(p, key):
     rows = p.get("facts", [])
     kind = FACTS.get(key)
     if key == "OP_04A" and p.get("comparison_matrix") is True:
-        kind = "tier_AB_unique_fact"
+        accepted = {"tier_AB_unique_fact", PUBLIC_COMPARISON_SPEC}
+    else:
+        accepted = {kind}
     if not kind:
         return []
     require(rows, "MISSING_AUTHORIZED_FACT")
@@ -307,7 +311,7 @@ def _authorized(p, key):
             and row.get("tier") in ("A", "B")
             and row.get("tenant") == p["tenant"]
             and row.get("version") == p["version"]
-            and row.get("kind") == kind
+            and row.get("kind") in accepted
             and row.get("source_id")
             and row.get("fact_id")
             and row["fact_id"] not in identifiers
@@ -764,12 +768,8 @@ def _replacement(code, p, facts):
         return qa
     if code == "04A" and p.get("comparison_matrix") is True:
         require(len(facts) == 1, "AMBIGUOUS_EVIDENCE")
-        fact = facts[0]
         require(
-            fact.get("exclusive") is True
-            and fact["value"]
-            == fact.get("quote")
-            == fact["subject"] + "参数对比：" + target,
+            matches_comparison_source(facts[0], target),
             "UNBOUND_COMPARISON_MATRIX",
         )
         matrix = parse_matrix(target)
@@ -974,6 +974,15 @@ def _validate(key, p):
             "INVALID_ENTITY_ANCHOR",
         )
         bindings.add("OP_09A")
+    if key == "OP_04A" and p.get("comparison_matrix") is True:
+        grants = p.get("facts", ())
+        if len(grants) == 1 and grants[0].get("kind") == PUBLIC_COMPARISON_SPEC:
+            # A literal public projection supplies an alternate provenance check.
+            require(
+                matches_comparison_source(grants[0], _target(p)[2]),
+                "UNBOUND_COMPARISON_MATRIX",
+            )
+            bindings.add("OP_13A")
     require(set(op["predecessors"]) <= prior | bindings, "MISSING_PREDECESSOR")
     require(
         not set(op["conflicts"]) & prior

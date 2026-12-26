@@ -1410,16 +1410,36 @@
     {
       "id": "BUILD-138",
       "priority": "P0",
-      "title": "具备独立人审和受权证据的可编辑扩展",
-      "status": "PENDING",
+      "title": "公开真实参数的表与工况注引用对照",
+      "status": "TESTED",
       "scope": "GEO-REAL-V2",
-      "acceptance": "具备独立人审和受权证据的可编辑扩展",
+      "acceptance": "公开同版参数的实库改稿及两协议正确引文，保留回退分母、安全边界和独立人审缺测",
       "dependencies": [
         "BUILD-137"
       ],
+      "evidence": [
+        "research/results/epa-comparison-build138.json",
+        "research/epa-comparison-build138.md",
+        "research/corpus/epa-label-build138.json"
+      ],
+      "blockers": [
+        "当前批次原稿证据覆盖及正确引用已满分；独立人审回执和真实平台观察缺测。"
+      ],
+      "commit_ref": "git log --grep=BUILD-138"
+    },
+    {
+      "id": "BUILD-139",
+      "priority": "P0",
+      "title": "自然证据不足的可编辑参数对照和双审复核",
+      "status": "READY",
+      "scope": "GEO-REAL-V2",
+      "acceptance": "自然证据不足的可编辑参数对照和双审复核",
+      "dependencies": [
+        "BUILD-138"
+      ],
       "evidence": [],
       "blockers": [
-        "须有独立双审、可执行注册策略且来源明确的真实长文或获准真实平台与模型观察。"
+        "独立人审仍等待双回执。难样本延续无需外部调用的路径。"
       ]
     }
   ],

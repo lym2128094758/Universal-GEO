@@ -31,3 +31,5 @@ python -m scripts.import_real117 <本机原始数据目录> <新建本机输出�
 BUILD-133 接入 MTEB 托管 DuRetrieval dev。2,000 条百度真实搜索问题、100,001 条候选段落、9,839 条独立相关性判断保留本机。英文 NQ Open 用闭卷回答，中文 DuRetrieval 用段落检索。重新分发原始网页保留在研究范围之外。[来源与试验](research/duretrieval-build133.md)
 
 当前统一的数据与任务登记见 [Dataset Registry 与 Benchmark Registry](research/corpus/dataset-benchmark-registry.json)。历史 BUILD-125 清单保持原版本。 [跨库核对](research/registry-leakage-build137.md)
+
+BUILD-138 将 EPA 报告的 1,978 条公开车型记录纳入本机参数核验。筛查 122 组、15 个制造商代码，实验原稿按真实数据行派生。公开版本的完整文本和 CSV 不随私有 GitHub 发布。[来源与口径](research/epa-comparison-build138.md)

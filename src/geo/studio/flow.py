@@ -31,6 +31,7 @@ from geo.build_strategy.engine import CONCLUSION, FACTS, NUMBER
 from geo.build_strategy.engine import VERSION as EXECUTOR_VERSION
 from geo.build_strategy.extractive_summary import TITLE, summary_points
 from geo.build_strategy.faq_repair import FAQ_ITEM, source_pair
+from geo.build_strategy.parameter_matrix import PUBLIC_COMPARISON_SPEC
 from geo.build_verify import verify
 from geo.studio import recall17
 from geo.studio.article import analyze, check_frozen, parse_snapshot, timeline
@@ -77,7 +78,7 @@ EXECUTION_CONTRACT = {
     "executor": EXECUTOR_VERSION,
     "evaluation": EVALUATION_VERSION,
     "prediction": PREDICTION_VERSION,
-    "studio_routes": "128",
+    "studio_routes": "138",
 }
 MODES = (
     "自动推荐",
@@ -423,7 +424,9 @@ def choices(state, context, blocked):
                         omitted[op] = "MISSING_SAME_VERSION_PARAMETER_SOURCE"
                         continue
                     fact, owners = sourced
-                    facts = prerequisites = [fact]
+                    facts = [fact]
+                    if fact["kind"] != PUBLIC_COMPARISON_SPEC:
+                        prerequisites = facts
                     matrix = True
                 else:
                     owners = [f["subject"] for f in facts]
@@ -593,6 +596,13 @@ def choices(state, context, blocked):
             if code == "04C":
                 data["completed"].append("OP_04A")
                 prerequisite = table
+            if matrix and facts[0]["kind"] == PUBLIC_COMPARISON_SPEC:
+                prerequisite = {
+                    "operation": "PUBLIC_COMPARISON_SOURCE",
+                    "status": "BOUND",
+                    "source_sha256": version,
+                    "fact_ids": [facts[0]["fact_id"]],
+                }
             if prerequisites:
                 binding = execute("OP_13A", data | {"facts": prerequisites})
                 if binding["status"] != "BOUND" or binding["details"]["fact_ids"] != [
