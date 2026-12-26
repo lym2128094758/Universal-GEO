@@ -1,5 +1,5 @@
-# BUILD-098 · READY
+# BUILD-099 · READY
 
-BUILD-097 已复核六类收益、同分、观测掩码及切分消融。下一项冻结六行业各 20 篇文章，隔离题材与模板，逐问留存源证据及禁止新增事实。
+BUILD-098 已通过冻结语料、来源字节、文章族及模板隔离检查。下一项统一 G00–G07 的原稿和查询，运行可用的真实本地模型、三种检索、三切分、五预算并测量独立核验和接纳率。
 
-[收益审计](research/results/reward-audit-build097.json) · [核心队列](CORE_DEVELOPMENT_QUEUE.md)
+[冻结基准](research/corpus/manifest-build098.json) · [核心队列](CORE_DEVELOPMENT_QUEUE.md)

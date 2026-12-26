@@ -36,3 +36,4 @@
 - BUILD-095 运行 `python -m scripts.audit_operations095 本机输出目录` 复算 62 项执行器、独立核验、工作台通用夹具和历史证据。[操作矩阵](results/operations-build095.csv)
 - BUILD-096 用 `python -m pytest -q tests/integration/test_document_horizons096_pg.py` 复验 12 类代理、三种正文探查和三个单独预算对照。[预算结果](results/document-planning-build096.json)
 - BUILD-097 用 `python -m scripts.audit_reward097 本机结果.json` 复算六类收益登记、六种评分及切分差异。[收益审计](results/reward-audit-build097.json)
+- BUILD-098 用 `python -m scripts.build_corpus098 本机目录` 重建六行业的全文、逐问原句与来源区间，生成结果与冻结清单可直接比对。[冻结清单](corpus/manifest-build098.json)

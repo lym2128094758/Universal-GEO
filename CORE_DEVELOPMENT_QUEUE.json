@@ -617,20 +617,25 @@
       "id": "BUILD-098",
       "priority": "P1",
       "title": "六行业冻结实验基准",
-      "status": "READY",
+      "status": "TESTED",
       "scope": "GEO-CORE-ADVANCE-001",
       "acceptance": "每行业至少 20 篇独立合成文章，族和模板分组，问题证据及哈希",
       "dependencies": [
         "BUILD-097"
       ],
-      "evidence": [],
-      "blockers": []
+      "evidence": [
+        "research/corpus/manifest-build098.json",
+        "research/corpus/build098-scenarios.tsv",
+        "tests/unit/test_corpus098.py"
+      ],
+      "blockers": [],
+      "commit_ref": "git log --grep=BUILD-098"
     },
     {
       "id": "BUILD-099",
       "priority": "P1",
       "title": "八组文章优化与三类检索对照",
-      "status": "PENDING",
+      "status": "READY",
       "scope": "GEO-CORE-ADVANCE-001",
       "acceptance": "固定输入、五预算、三切分、真实本机模型、统计和缺测",
       "dependencies": [
