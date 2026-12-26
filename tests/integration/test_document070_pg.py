@@ -2,6 +2,7 @@
 
 import json
 import os
+from base64 import b64encode
 from pathlib import Path
 
 from alembic import command
@@ -12,14 +13,18 @@ from test_recall17_pg import ALIAS, TAIL, grant
 from test_scope_operations068_pg import EXTRA, RELATION
 
 from geo.build_strategy import fingerprint
+from geo.studio import api
 from geo.studio.api import studio
+from geo.studio.lab2 import dispatch2
 from geo.studio.store import Store
 
 
-def test_document_lookahead_observes_real_successors(db):
+def test_document_lookahead_observes_real_successors(db, tmp_path, monkeypatch):
+    monkeypatch.setattr(api, "ROOT", tmp_path)
     command.upgrade(Config("alembic.ini"), "head")
     store = Store(db)
     records = []
+    learning = None
     with TestClient(studio(db, workers=0), base_url="http://localhost") as client:
 
         def post(path, data):
@@ -67,6 +72,19 @@ def test_document_lookahead_observes_real_successors(db):
             ),
         ):
             post("projects", {"name": space})
+            origin = {}
+            if space == "one-action":
+                imported = post(
+                    "import",
+                    {
+                        "space": space,
+                        "format": "markdown",
+                        "data": b64encode(text.encode()).decode("ascii"),
+                    },
+                )
+                assert imported["text"] == text
+                assert imported["origin"]["sha256"] == fingerprint(text)
+                origin["origin"] = imported["origin"]
             post(
                 "save",
                 {
@@ -79,6 +97,7 @@ def test_document_lookahead_observes_real_successors(db):
                         "text": text,
                         "query": queries[0],
                         "frozen": [],
+                        **origin,
                     },
                 },
             )
@@ -126,6 +145,96 @@ def test_document_lookahead_observes_real_successors(db):
             (saved,) = store.read(space, "flow_run")
             assert saved["body"]["last_document_plan"] == outcome["last_document_plan"]
             assert store.read(space, "article", "手册")[0]["body"]["text"] == text
+            trace = saved["body"]["decision_trace"]
+            assert trace["mechanism"] == "deterministic_rule"
+            assert trace["propensity"] is None and trace["causal_gain"] is None
+            assert trace["recommended_checkpoint"] == outcome["best"]
+            attempts = [d for d in trace["decisions"] if d["selected"]]
+            assert [d["selected"] for d in attempts] == [
+                r["id"] for r in outcome["rounds"]
+            ]
+            if space == "one-action":
+                assert len(attempts) == 1
+                decision = attempts[0]
+                round_one = outcome["rounds"][0]
+                assert decision["input_sha256"] == fingerprint(round_one["before"])
+                assert (
+                    decision["observation"]["local_step_score"]
+                    == round_one["evaluation"]["step_score"]
+                )
+                assert decision["observation"]["edit_characters"] > 0
+                assert decision["authorized_snapshot"] == outcome["stamp"]
+                assert any(c["id"] == round_one["id"] for c in decision["candidates"])
+                store.save(
+                    space,
+                    "article",
+                    "固定对照",
+                    {
+                        "name": "固定对照",
+                        "format": "markdown",
+                        "query": queries[0],
+                        "frozen": [],
+                        "text": "南泉馆提供旧报纸浏览。",
+                    },
+                )
+                study = post(
+                    "flow/retrieval-study",
+                    {
+                        "name": "手册",
+                        "space": space,
+                        "execution_id": outcome["execution_id"],
+                        "query": queries[0],
+                        "round": 1,
+                        "competitors": {"固定对照": 1},
+                        "required": [TARGET],
+                    },
+                )
+                accepted = post(
+                    "flow/feedback",
+                    {
+                        "space": space,
+                        "execution_id": outcome["execution_id"],
+                        "action": "accept",
+                        "round": 1,
+                    },
+                )
+                shadow = client.get("/api/lab2/home", params={"space": space})
+                assert shadow.status_code == 200
+                (learning,) = shadow.json()["feedback"]
+                assert learning["execution_id"] == outcome["execution_id"]
+                assert learning["local_decision"] == accepted["local_decision"]
+                assert learning["local_decision"]["observed_candidate_score"] > 0
+                assert learning["local_decision"]["retrieval_study_ids"] == [
+                    study["study_id"]
+                ]
+                assert learning["propensity"] is None and learning["actual"] is None
+                assert not learning["causal"] and not learning["training"]
+                assert "NO_PROPENSITY" in learning["causal_screen"]
+                latest = store.read(space, "article", "手册")[0]
+                assert (
+                    latest["revision"] == 2
+                    and latest["body"]["origin"] == origin["origin"]
+                )
+                training = post("lab2/train", {"space": space, "seed": 42})
+                assert store.run_one(lambda rec, pulse: dispatch2(store, rec, pulse))
+                (job,) = store.rows(
+                    "SELECT status,result FROM geo_studio.jobs WHERE id=:id",
+                    id=training,
+                )
+                assert job["status"] == "done"
+                assert job["result"]["business_training_rows"] == 0
+                assert len(job["result"]["shadow"]["predictions"]) == 48
+                assert not job["result"]["production"]
+                learning |= {
+                    "shadow_training": {
+                        "job": training,
+                        "dataset": job["result"]["shadow"]["set"],
+                        "business_training_rows": job["result"][
+                            "business_training_rows"
+                        ],
+                        "production": False,
+                    }
+                }
             if space == "enough":
                 first, second = outcome["rounds"]
                 assert first["evaluation"]["score"] == 0
@@ -164,6 +273,11 @@ def test_document_lookahead_observes_real_successors(db):
                     "execution_id": outcome["execution_id"],
                 }
             )
+    if target := os.getenv("GEO_SHADOW073_EVIDENCE"):
+        assert learning is not None
+        Path(target).write_text(
+            json.dumps(learning, ensure_ascii=False, indent=2), encoding="utf-8"
+        )
     if target := os.getenv("GEO_DOC070_EVIDENCE"):
         Path(target).write_text(
             json.dumps(records, ensure_ascii=False, indent=2), encoding="utf-8"

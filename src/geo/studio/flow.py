@@ -461,6 +461,7 @@ DOCUMENT_POLICY = "DOCUMENT_H2"
 DOCUMENT_PREDICTION = "geo-document-lookahead-v1"
 DOCUMENT_PROBES = 16
 DOCUMENT_SECONDS = 1.5
+DECISION_TRACE_VERSION = "geo-local-decision-trace-v1"
 
 
 def audit_candidate(state, original, allowed, pick):
@@ -658,6 +659,7 @@ def simulate(ctx, state, *, preview=False, skip=()):
     original = state["text"]
     checks = []
     rounds = []
+    decisions = []
     blocked = set(skip)
     spent = 0
     nodes = 0
@@ -720,9 +722,31 @@ def simulate(ctx, state, *, preview=False, skip=()):
                 },
             }
         nodes += report["nodes"]
-        if not report["operations"]:
+        key = next(iter(report["operations"]), None)
+        decision = {
+            "at": now(),
+            "input_sha256": fingerprint(state["text"]),
+            "authorized_snapshot": ctx["stamp"],
+            "remaining_steps": remaining,
+            "completed": list(state["done"]),
+            "excluded": dict(omitted),
+            "blocked": sorted(blocked),
+            "candidates": [
+                {
+                    "id": candidate_id,
+                    "operation": candidate["operation"],
+                    "query_priority": candidate["gain"],
+                    "fact_ids": candidate["facts"],
+                }
+                for candidate_id, candidate in picks.items()
+            ],
+            "selected": key,
+            "planner": report["algorithm"],
+            "stop_reason": report["stop_reason"],
+        }
+        decisions.append(decision)
+        if key is None:
             break
-        key = report["operations"][0]
         pick = picks[key]
         r = pick["output"]
         after = r["text"]
@@ -772,6 +796,15 @@ def simulate(ctx, state, *, preview=False, skip=()):
             ),
             "remaining": ctx["budget"] - spent - 1,
         }
+        decision["observation"] = {
+            "verdict": verdict,
+            "candidate_sha256": evaluation["candidate_sha256"],
+            "scope_id": evaluation["scope_id"],
+            "evaluation_version": evaluation["version"],
+            "local_score_from_original": evaluation["score"],
+            "edit_characters": edit_chars,
+            "issues": list(dict.fromkeys(issue["code"] for issue in issues)),
+        }
         checks.append(row)
         if verdict != "PASS":
             blocked.add(key)
@@ -791,6 +824,7 @@ def simulate(ctx, state, *, preview=False, skip=()):
             if current_score is not None and prior_score is not None
             else None
         )
+        decision["observation"]["local_step_score"] = row["evaluation"]["step_score"]
         row["step_change"] = adjacent(
             ctx["queries"], gain, rounds[-1]["reward"] if rounds else None
         )
@@ -819,6 +853,14 @@ def simulate(ctx, state, *, preview=False, skip=()):
         "rounds": rounds,
         "best": best,
         "rejected": [c for c in checks if c["verdict"] != "PASS"],
+        "decision_trace": {
+            "version": DECISION_TRACE_VERSION,
+            "mechanism": "deterministic_rule",
+            "propensity": None,
+            "decisions": decisions,
+            "recommended_checkpoint": best,
+            "causal_gain": None,
+        },
         "counts": {
             "text_edits": spent,
             "simulated_nodes": nodes,
@@ -965,6 +1007,37 @@ def feedback(store, p):
             round=idx,
             result_revision=revision,
         )
+        if trace := r.get("decision_trace"):
+            studies = locked.rows(
+                """SELECT name AS study_id FROM geo_studio.records
+                WHERE space=:space AND kind='retrieval_study'
+                  AND body->>'execution_id'=:execution
+                  AND body->>'round'=:checkpoint
+                  AND body->>'source_revision'=:source_revision
+                ORDER BY created DESC, name DESC LIMIT 12""",
+                space=s,
+                execution=key,
+                checkpoint=str(idx),
+                source_revision=str(r["revision"]),
+            )
+            sample["local_decision"] = {
+                "trace_version": trace["version"],
+                "trace_sha256": digest(trace),
+                "mechanism": trace["mechanism"],
+                "recommended_checkpoint": trace["recommended_checkpoint"],
+                "accepted_checkpoint": idx if accepted else 0,
+                "observed_candidate_score": step["evaluation"]["score"]
+                if step
+                else None,
+                "observation_scope_id": (
+                    step["evaluation"]["scope_id"]
+                    if step
+                    else r["evaluation"]["scope_id"]
+                ),
+                "evaluation_version": r["evaluation"]["version"],
+                "retrieval_study_ids": [x["study_id"] for x in studies],
+                "causal_gain": None,
+            }
         writes = [("flow_feedback", key, 1, sample)]
         if accepted:
             writes.append(("article", r["name"], revision, doc))

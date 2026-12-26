@@ -325,7 +325,15 @@ export async function learnPage(c){
     hint("选择训练记录查看指标、候选策略与反例。"));
   c.side.insertAdjacentHTML("beforeend","<h2>复核记录</h2>"+(home.reviews.map(x=>details(x.body.action+" · v"+x.revision,x.body)).join("")||hint("尚无复核记录")));
   jobTable(c,home,true);
-  act.lbFeedback=i=>inspect("反馈血缘",c.pre(f[i]));
+  act.lbFeedback=i=>{
+    const event=f[i], receipt=event.local_decision;
+    inspect("反馈血缘",(receipt?c.kv({
+      建议检查点:receipt.recommended_checkpoint||"原稿",
+      接受检查点:receipt.accepted_checkpoint||"原稿",
+      证据覆盖变化:num(receipt.observed_candidate_score),
+      关联检索对照:receipt.retrieval_study_ids.length
+    }):"")+c.pre(event));
+  };
   act.lbRefresh=()=>learnPage(c);
   act.lbTrain=async()=>act.lbStart(await api("lab2/train",{space,seed:Number(value("lbSeed"))}));
 }

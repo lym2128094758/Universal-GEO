@@ -101,6 +101,11 @@ def feedback(store, space):
         result.append(
             {k: event.get(k) for k in keys}
             | check
+            | (
+                {"local_decision": event["local_decision"]}
+                if "local_decision" in event
+                else {}
+            )
             | {
                 "source_hash": checksum(event),
                 "feature_snapshot": checksum(event.get("features")),

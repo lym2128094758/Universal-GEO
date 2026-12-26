@@ -196,7 +196,12 @@ export async function flowPage(c) {
    (step?(step.evaluation?bar(tag("证据覆盖变化 "+change(step.evaluation.score)),tag("该轮证据覆盖变化 "+change(step.evaluation.step_score)),tag("累计编辑量 "+step.evaluation.cost.kept_path_edit_characters+" 字符")):"")+
      stepPanel(c,step,index)+'<h2>局部指标与查询变化</h2>'+hint("下表以最初原稿为基准，展示累计变化。")+rewardHTML(c,step.reward)+details("本轮独立核验与重新切片",{issues:step.issues,blocks:step.blocks,diagnosis:step.diagnosis})+(step.prerequisite?details("授权前置 · "+step.prerequisite.operation,step.prerequisite):"")+details("顺序与约束",step.plan):"")+
    "<h2>未进入安全版本的候选</h2>"+run.rejected.map(r=>details(r.name+" · "+r.verdict,{issues:r.issues,patches:r.patches})).join("")+
-   retrievalPanel(run,index)+details("各轮指标与步数明细",run.rounds.map((a,i)=>({round:i+1,title:a.name,from_original:a.reward.local_gain,step_change:a.step_change,evaluation:a.evaluation})));
+   retrievalPanel(run,index)+(run.decision_trace?'<details><summary>逐步决策轨迹</summary>'+
+      table("状态|候选数量|所选操作|核验|局部覆盖变化",run.decision_trace.decisions.map(d=>[
+        h(d.input_sha256.slice(0,10)),d.candidates.length,
+        h(d.candidates.find(a=>a.id===d.selected)?.operation||"保留检查点"),
+        h(d.observation?.verdict??"—"),change(d.observation?.local_step_score)
+      ]))+'</details>':"")+details("各轮指标与步数明细",run.rounds.map((a,i)=>({round:i+1,title:a.name,from_original:a.reward.local_gain,step_change:a.step_change,evaluation:a.evaluation})));
   inspect("审核与反馈",kv({原始版本:run.revision,安全轮次:run.rounds.length,保留建议:run.best?"第 "+run.best+" 轮":"原文",未通过:run.rejected.length})+
    hint("接受当前轮次会一并保留它依赖的前序修改。")+
    (step&&index!==run.best?hint("当前查看的是第 "+index+" 轮。推荐保留"+(run.best?"第 "+run.best+" 轮":"原稿")+"。"):"")+

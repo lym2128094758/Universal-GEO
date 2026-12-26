@@ -147,7 +147,7 @@
       "id": "BUILD-073",
       "priority": "P1",
       "title": "收益归因与影子学习",
-      "status": "IN_PROGRESS",
+      "status": "TESTED",
       "scope": "挂接决策前状态、候选、成本、反馈、观测和因果数据",
       "acceptance": "边际、组合、顺序、Shapley、分层估计、Bandit 与 IPS/SNIPS/DR；严格复用 S0–S13",
       "dependencies": [
@@ -156,14 +156,17 @@
         "BUILD-070",
         "BUILD-072"
       ],
-      "evidence": [],
-      "blockers": []
+      "evidence": [
+        "D:/gpt/outputs/GEO-SYSTEM-BUILD-073"
+      ],
+      "blockers": [],
+      "commit_ref": "git log --grep=BUILD-073"
     },
     {
       "id": "BUILD-074",
       "priority": "P2",
       "title": "真实文章六模块端到端验收",
-      "status": "READY",
+      "status": "IN_PROGRESS",
       "scope": "同一文章、血缘与运行 ID 联通工作台到影子学习和反馈",
       "acceptance": "保留原文、逐轮候选与 Diff、证据定位、收益变化、失败与选择；回读最新三份桌面交付",
       "dependencies": [

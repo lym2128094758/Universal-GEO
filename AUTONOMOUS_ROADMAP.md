@@ -80,8 +80,8 @@
 |070-01|动态规划和最佳安全检查点|P1|核心研发新方向|核心队列|独立穷举、AND/OR、前置亏损和非交换顺序；验证 1 至 5 轮、预算与回退|CORE_DEVELOPMENT_QUEUE.json|TESTED|见 070 交付/阶段验收.md|git log --grep=BUILD-070|
 |071-01|独立核验与已有本机模型|P1|核心研发新方向|核心队列|本机已装权重实测，规则、语义和人工各出结论，下载或外发按权限转待授权|CORE_DEVELOPMENT_QUEUE.json|TESTED|见 071 交付/阶段验收.md|git log --grep=BUILD-071|
 |072-01|统一实验入口与统计|P1|核心研发新方向|核心队列|BM25、向量、RRF、重排、回答和引用；120/256/512/1024/2048，文章族拆分与统计冻结|CORE_DEVELOPMENT_QUEUE.json|TESTED|见 072 交付/阶段验收.md|git log --grep=BUILD-072|
-|073-01|收益归因与影子学习|P1|核心研发新方向|核心队列|边际、组合、顺序、Shapley、分层估计、Bandit 与 IPS/SNIPS/DR；严格复用 S0–S13|CORE_DEVELOPMENT_QUEUE.json|IN_PROGRESS|见核心研发队列|—|
-|074-01|真实文章六模块端到端验收|P2|核心研发新方向|核心队列|保留原文、逐轮候选与 Diff、证据定位、收益变化、失败与选择；回读最新三份桌面交付|CORE_DEVELOPMENT_QUEUE.json|READY|见核心研发队列|—|
+|073-01|收益归因与影子学习|P1|核心研发新方向|核心队列|边际、组合、顺序、Shapley、分层估计、Bandit 与 IPS/SNIPS/DR；严格复用 S0–S13|CORE_DEVELOPMENT_QUEUE.json|TESTED|见 073 交付/阶段验收.md|git log --grep=BUILD-073|
+|074-01|真实文章六模块端到端验收|P2|核心研发新方向|核心队列|保留原文、逐轮候选与 Diff、证据定位、收益变化、失败与选择；回读最新三份桌面交付|CORE_DEVELOPMENT_QUEUE.json|IN_PROGRESS|见核心研发队列|—|
 |075-01|将检索与质量观测接入收益对照|P0|067、072|核心队列|固定语料、查询、标签、匹配各观测范围。独立复算并验证拟议参数|CORE_DEVELOPMENT_QUEUE.json|TESTED|见 075 交付/阶段验收.md|git log --grep=BUILD-075|
 |076-01|继续补齐未触达操作与授权前置|P0|068、069|核心队列|正常、危险及无需编辑场景逐项通过，保留核验及归因|CORE_DEVELOPMENT_QUEUE.json|TESTED|见 076 交付/阶段验收.md|git log --grep=BUILD-076|
 |077-01|扩展真实质量观测与参数独立消融|P1|072、075|核心队列|指标来源、参数和消融都可复算|CORE_DEVELOPMENT_QUEUE.json|READY|075 仅核验本机检索配对，尚缺重排、人工与外部证据|—|
