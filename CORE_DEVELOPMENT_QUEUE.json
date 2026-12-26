@@ -705,14 +705,20 @@
       "id": "BUILD-103",
       "priority": "P1",
       "title": "结构化摘要与独立问答正文",
-      "status": "READY",
+      "status": "PARTIAL",
       "scope": "GEO-CORE-ADVANCE-001",
       "acceptance": "授权事实最小编辑，独立核验及人工裁决回放",
       "dependencies": [
         "BUILD-102"
       ],
-      "evidence": [],
-      "blockers": []
+      "evidence": [
+        "research/results/faq-repair-build103.json",
+        "tests/integration/test_literal_faq103_pg.py"
+      ],
+      "blockers": [
+        "OP_02B extractive summary remains blocked by independent duplicate and claim checks"
+      ],
+      "commit_ref": "git log --grep=BUILD-103"
     },
     {
       "id": "BUILD-104",

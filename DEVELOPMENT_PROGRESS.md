@@ -1,6 +1,6 @@
 # 研发进度
 
-当前本机部署 BUILD-086，研发进度至 BUILD-102。指定私有仓库已完成首次同步。局部任务、待验收项目与历史日志分别在 [核心队列](CORE_DEVELOPMENT_QUEUE.md)、[执行状态](ACTIVE_WORK_PACKAGE.md) 和 [历史进度](SYSTEM_BUILD_PROGRESS.md)。
+当前本机部署 BUILD-086，研发进度至 BUILD-103。指定私有仓库已完成首次同步。局部任务、待验收项目与历史日志分别在 [核心队列](CORE_DEVELOPMENT_QUEUE.md)、[执行状态](ACTIVE_WORK_PACKAGE.md) 和 [历史进度](SYSTEM_BUILD_PROGRESS.md)。
 
 |阶段|已完成内容|主要证据|
 |---|---|---|
@@ -32,3 +32,5 @@ BUILD-100 完成综合离线验收。BUILD-100 精确冻结源码 `e5cfcca` 全�
 BUILD-101 将查询回声纳入独立 WP13。工作台使用规划任务或保存版本的查询。六族裸问句都从 PASS 转为人工复核，24 条原有对照结论一致。精确摘要、授权时效、冻结与补丁相关回归共 19 项通过。 [查询回声复验](research/results/query-grounding-build101.json)
 
 BUILD-102 在隔离 PostgreSQL 完成多指标表 v2 到同版表注 v3。两个不同指标和工况经人工保存，独立核验回指表格行和对应列。另有八个权限、条件和数据反例，相关回归 28 项通过，含原表注 Chromium 流程。 [多指标表注实库复验](research/results/matrix-note-build102.json)
+
+BUILD-103 已接入同源同版的 OP_03C。已有问句的纯宣传占位答句可由完整授权原答替换，经独立核验、人工接受后保存 v2。工作台正文路由增至 27 项，41 项关联回归通过。OP_02B 已复现抽取式摘要候选，独立核验因新增断言及重复断言阻断。摘要尚未接入保存。 [问答实库复验](research/results/faq-repair-build103.json)
