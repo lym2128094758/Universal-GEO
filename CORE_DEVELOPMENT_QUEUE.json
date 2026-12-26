@@ -339,12 +339,28 @@
       "id": "BUILD-083",
       "priority": "P1",
       "title": "长期规划的候选竞争与公平预算",
-      "status": "IN_PROGRESS",
+      "status": "TESTED",
       "scope": "构造同一长文上的互斥、零/负前置和真实多分支；统一端到端时间与安全检查点",
       "acceptance": "与独立可行路径穷举核对，明确缺失备选、实际达到的预算与求解状态",
       "dependencies": [
         "BUILD-082",
         "BUILD-079"
+      ],
+      "evidence": [
+        "D:/gpt/outputs/GEO-SYSTEM-BUILD-083"
+      ],
+      "blockers": [],
+      "commit_ref": "git log --grep=BUILD-083"
+    },
+    {
+      "id": "BUILD-084",
+      "priority": "P1",
+      "title": "端到端相同时限及真实负收益前置",
+      "status": "IN_PROGRESS",
+      "scope": "共享端到端截止点，区分原子核验完成与已超时回退；增加真实负收益与互斥路径",
+      "acceptance": "同一时限、相同查询授权和独立穷举。记录已尝试回执，不提前宣称最优",
+      "dependencies": [
+        "BUILD-083"
       ],
       "evidence": [],
       "blockers": []
