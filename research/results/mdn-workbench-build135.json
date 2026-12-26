@@ -1,0 +1,217 @@
+{
+  "work_package": "BUILD-135",
+  "upstream_revision_short": "958911e",
+  "source": "MDN Chinese translation HTML/CSS snapshot",
+  "independent_articles_examined": {
+    "html": 242,
+    "css": 821
+  },
+  "selection": "CONTENT_MARKDOWN_HEADINGS_BEFORE_EVALUATION",
+  "provenance": [
+    {
+      "source_path": "files/zh-cn/web/html/reference/elements/input/range/index.md",
+      "local_article_sha256": "e2c7e1c4a585819a18ef58b6d84622f0d9862f31f29a5ab704f9e8110c3f094c"
+    },
+    {
+      "source_path": "files/zh-cn/web/html/reference/global_attributes/data-_star_/index.md",
+      "local_article_sha256": "685e8d3f4740fab6a38af8a8e7aaccce1a0bf3d782d18c0520a10d7b7618f9ca"
+    },
+    {
+      "source_path": "files/zh-cn/web/html/reference/attributes/crossorigin/index.md",
+      "local_article_sha256": "f877a777e928c26fabc09f6cb344df5e4891bfb6dab5e262a3461b205367d882"
+    },
+    {
+      "source_path": "files/zh-cn/web/html/reference/attributes/required/index.md",
+      "local_article_sha256": "3d683f70e164456ce2a9a45bd6f697d8f198df82ebb7bb78b2b4188bb24969d9"
+    },
+    {
+      "source_path": "files/zh-cn/web/html/reference/global_attributes/itemscope/index.md",
+      "local_article_sha256": "ea2cf3ee7549845629a268f8dce8cb526bc5a9e7a3dc64d37a0416f3e9daf443"
+    },
+    {
+      "source_path": "files/zh-cn/web/html/reference/global_attributes/itemtype/index.md",
+      "local_article_sha256": "549b270834be5e915cc6e3bf4cfd177e6561deb81153dfe5dedcb8c832f8c201"
+    },
+    {
+      "source_path": "files/zh-cn/web/html/reference/attributes/maxlength/index.md",
+      "local_article_sha256": "96c198f6bb2d6e9eeba788e0bd044fe51d9fd51454786cd14e5e9f3c09fdc100"
+    },
+    {
+      "source_path": "files/zh-cn/web/html/reference/attributes/rel/preconnect/index.md",
+      "local_article_sha256": "016f51dbdd38c88f642e95ad02eefdf9e5988e3532514806d9591d1313fa0c86"
+    },
+    {
+      "source_path": "files/zh-cn/web/html/guides/quirks_mode_and_standards_mode/index.md",
+      "local_article_sha256": "20100e1cf72dbd98ccd4b6f65077bcb965341229d3f396b0c597334cecdfa179"
+    },
+    {
+      "source_path": "files/zh-cn/web/html/reference/elements/menu/index.md",
+      "local_article_sha256": "b6370f6659b1cd581c627a37009c99156a1a45acc4c85a0a71d7971988310890"
+    },
+    {
+      "source_path": "files/zh-cn/web/html/reference/elements/fencedframe/index.md",
+      "local_article_sha256": "03c59616e11f7498db9d15d2929ef30534685538b77b7f18b0061b054afbd18b"
+    },
+    {
+      "source_path": "files/zh-cn/web/html/how_to/add_a_hit_map_on_top_of_an_image/index.md",
+      "local_article_sha256": "b8041dd4f6e473d05c8a2dba720a5e00f8516c103c712294a7ef321ceffaa37c"
+    },
+    {
+      "source_path": "files/zh-cn/web/html/reference/elements/kbd/index.md",
+      "local_article_sha256": "5a2890089e93f2c10e5d3794bf44ed4bdb8724695c048fd75c1f8785ca4ee4b9"
+    },
+    {
+      "source_path": "files/zh-cn/web/html/reference/elements/nav/index.md",
+      "local_article_sha256": "4b2c5a9206081740df34526d3af8dcdccdcb059a3fa5b002878dda4c8afaac51"
+    },
+    {
+      "source_path": "files/zh-cn/web/html/reference/attributes/placeholder/index.md",
+      "local_article_sha256": "c23cac5de0bff100ebb861bb7cf6b42c0bce1b67490b50ba13e9380991154e6d"
+    },
+    {
+      "source_path": "files/zh-cn/web/html/reference/elements/input/checkbox/index.md",
+      "local_article_sha256": "8e786805db43abb42e4600506ddfd5a6c97f5f6bf06c5f273b0bf6d0ea436069"
+    },
+    {
+      "source_path": "files/zh-cn/web/html/reference/elements/dfn/index.md",
+      "local_article_sha256": "225abe719a1c989425b195429f4284deb436501062f173ad0952af8638962fc9"
+    },
+    {
+      "source_path": "files/zh-cn/web/html/reference/global_attributes/writingsuggestions/index.md",
+      "local_article_sha256": "ef0f91f055edacc845d800270f010a5b1c8cb8cb1bcc854be9a9c951cf65fdae"
+    },
+    {
+      "source_path": "files/zh-cn/web/html/reference/global_attributes/spellcheck/index.md",
+      "local_article_sha256": "24dd3adb687dca65f1f339ff20dc07df26c0a649e36810019aaf2e049f80711a"
+    },
+    {
+      "source_path": "files/zh-cn/web/css/guides/logical_properties_and_values/index.md",
+      "local_article_sha256": "c61fd00cb2c3665e4bef006e456878abd52c542d55550cbb298309319b5828c6"
+    },
+    {
+      "source_path": "files/zh-cn/web/css/guides/animations/index.md",
+      "local_article_sha256": "970f88ab99f6bcd0a6f36b20bf1f0b85fc54fc7ae4a7dee436c531b2c9ac5b7d"
+    },
+    {
+      "source_path": "files/zh-cn/web/css/guides/positioned_layout/using_z-index/index.md",
+      "local_article_sha256": "61ef4f7903d1d83e84f14d0a3ddee0f58b612bd6a021a7f3bcc15b8666a657f0"
+    },
+    {
+      "source_path": "files/zh-cn/web/css/reference/selectors/_colon_is/index.md",
+      "local_article_sha256": "96aaa13ee2c991e088c9d237ce3ccd9f44483329c3db189b5d540e1b61fc4b3e"
+    },
+    {
+      "source_path": "files/zh-cn/web/css/reference/properties/aspect-ratio/index.md",
+      "local_article_sha256": "850bbeb7194c137f6023f6d9925ee9275ef76cc79e52346a758226e257d7fbb2"
+    },
+    {
+      "source_path": "files/zh-cn/web/css/reference/properties/visibility/index.md",
+      "local_article_sha256": "b90f6b5458f1700e005bd4821cb818128309af20220b2ebf3571e2bdd03539b0"
+    },
+    {
+      "source_path": "files/zh-cn/web/css/guides/media_queries/index.md",
+      "local_article_sha256": "384564e0981f772af7ba499ea715e2984f1860ec141502007203eba3f2027bc2"
+    },
+    {
+      "source_path": "files/zh-cn/web/css/guides/positioned_layout/stacking_context/example_3/index.md",
+      "local_article_sha256": "80520e6d1efb913701a6394a6bd9df90b2c4b588d1f0167cb08d7fac05858aab"
+    },
+    {
+      "source_path": "files/zh-cn/web/css/reference/properties/border/index.md",
+      "local_article_sha256": "f8a53c0389989d763be8102d8eb4a7d20af1a87f73c6f7d216ff0be49299049d"
+    },
+    {
+      "source_path": "files/zh-cn/web/css/guides/positioned_layout/stacking_context/example_1/index.md",
+      "local_article_sha256": "b384ed98f06e90e3fb304dead4f05cf7e6cf8e7fb640b93d7590a3673e690c25"
+    },
+    {
+      "source_path": "files/zh-cn/web/css/reference/properties/background-clip/index.md",
+      "local_article_sha256": "41c123ee25e1e9ff445dd24779e1a23503c93eaa83874317984fdc4a33d975d0"
+    },
+    {
+      "source_path": "files/zh-cn/web/css/guides/positioned_layout/stacking_floating_elements/index.md",
+      "local_article_sha256": "94ae8748cf58ee31e5183429033bf535fb362b7ced80ee376ae7c48efcf0f6f7"
+    },
+    {
+      "source_path": "files/zh-cn/web/css/reference/selectors/_colon_host-context/index.md",
+      "local_article_sha256": "0d22ad6fd4826b5fb75ca8abdd821499efbfa3034766de15ad8a36e040b1912f"
+    },
+    {
+      "source_path": "files/zh-cn/web/css/reference/values/filter-function/contrast/index.md",
+      "local_article_sha256": "d390b452942c9c7c720c0aae7ce4e5913ef2da90ae2ffb997d0640c949325116"
+    },
+    {
+      "source_path": "files/zh-cn/web/css/reference/at-rules/index.md",
+      "local_article_sha256": "d4d090f92cd8f8d833f2b98638987207569fe7f30d4f60ccb48f46a903115b56"
+    },
+    {
+      "source_path": "files/zh-cn/web/css/reference/properties/grid-auto-flow/index.md",
+      "local_article_sha256": "c2d5d04099d51ad8027d2677e4cd36cc2977828a7bdb7e9fcd1828e8bbebe8cf"
+    },
+    {
+      "source_path": "files/zh-cn/web/css/reference/properties/background-size/index.md",
+      "local_article_sha256": "63409a0040c9f53031615a599a78bee5d3bb6854a9b31f82988e7480b7cb95f4"
+    },
+    {
+      "source_path": "files/zh-cn/web/css/reference/properties/transition/index.md",
+      "local_article_sha256": "cda738b5d52c63e11bd3ac571f07a34d4abd85e0d9187f797c7ae78b24d046eb"
+    },
+    {
+      "source_path": "files/zh-cn/web/css/reference/values/display-legacy/index.md",
+      "local_article_sha256": "553d055431d6dc7df219f50607bf3971d2529ae3548795603b76845ce0e427a2"
+    },
+    {
+      "source_path": "files/zh-cn/web/css/reference/selectors/class_selectors/index.md",
+      "local_article_sha256": "4b864249ca2e88aab7dab61d08062da2808c24cc7b3c0f55f46120b495628ab9"
+    },
+    {
+      "source_path": "files/zh-cn/web/css/reference/values/easing-function/index.md",
+      "local_article_sha256": "ea33bdc9ea3e48e3b55d27f520f3ac34da4532cd0a544ba3046918d6a51ab91a"
+    },
+    {
+      "source_path": "files/zh-cn/web/css/reference/properties/break-inside/index.md",
+      "local_article_sha256": "dd2c7e19cce03d8f859744b0c09d46974479c9a9e908ff4329c56eeaec979a99"
+    },
+    {
+      "source_path": "files/zh-cn/web/css/guides/flexible_box_layout/ordering_items/index.md",
+      "local_article_sha256": "e5a8d424f2c20e20eb92b0b3352fa4c09ee7cbf795e4e517a3fdfb42f704b125"
+    },
+    {
+      "source_path": "files/zh-cn/web/css/reference/properties/border-left-style/index.md",
+      "local_article_sha256": "153f01ad27d87140f02dd5f4f595be925505f78198dd712df72e377cd43b1334"
+    }
+  ],
+  "scope": "REAL_PUBLIC_DOCUMENTS_RESEARCH_ONLY",
+  "results": {
+    "GAP": {
+      "families": 19,
+      "approved_exact_candidates": 19,
+      "isolated_saved_v2": 19,
+      "paired_coverage_delta_counts": {
+        "-1": 0,
+        "0": 19,
+        "1": 0
+      },
+      "review_findings": {},
+      "editor_exclusions": {
+        "NOT_A_HEADING_GAP": 19
+      }
+    },
+    "CONTROL": {
+      "families": 24,
+      "approved_exact_candidates": 0,
+      "isolated_saved_v2": 0,
+      "paired_coverage_delta_counts": {
+        "-1": 0,
+        "0": 24,
+        "1": 0
+      },
+      "review_findings": {},
+      "editor_exclusions": {
+        "NOT_A_HEADING_GAP": 24
+      }
+    }
+  },
+  "production_publication": false,
+  "actual_user_query_in_this_run": false
+}
