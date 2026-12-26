@@ -25,18 +25,21 @@
       "id": "BUILD-066",
       "priority": "P0",
       "title": "冻结 WP 与 BUILD 调用链及六模块能力核对",
-      "status": "IN_PROGRESS",
+      "status": "TESTED",
       "scope": "追查 API、工作台、写库以及独立评审路径，核实历史研究原文",
       "acceptance": "建立带源码定位和实际证据的六模块矩阵、依赖图及最小兼容接入",
       "dependencies": [],
-      "evidence": [],
-      "blockers": []
+      "evidence": [
+        "D:/gpt/outputs/GEO-SYSTEM-BUILD-066"
+      ],
+      "blockers": [],
+      "commit_ref": "git log --grep=BUILD-066"
     },
     {
       "id": "BUILD-067",
       "priority": "P0",
       "title": "版本化收益、同分保留和预约束",
-      "status": "READY",
+      "status": "IN_PROGRESS",
       "scope": "复现近似指标的缺失与无效改写，接入实际计划、核验和 PostgreSQL",
       "acceptance": "固定原稿、NO_OP、同分保留、共同观测、硬门、预测/观察/平台分开；记录每项公式与对照",
       "dependencies": [
