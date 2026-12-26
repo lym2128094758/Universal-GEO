@@ -1,7 +1,7 @@
-# BUILD-064 · BLOCKED
+# BUILD-065 · RUNNING
 
-BUILD-063 · 复算扫描 OCR 对数字与限定语的影响 · TESTED。中英文四条合成句子各生成三种图像，12 页全部实际运行本机 OCR。清晰与较小黑字各 4 页匹配。小字低对比组 1/4 页匹配，3/4 页出现关键字段误识，平均单页字符错误率 9.11%。独立复算一致，明确样本边界并补充校核提示。
+BUILD-064 的扫描 OCR 研究暂停，保留原阻塞与成果。核心研发新方向从 BUILD-065 开始，由 CORE_DEVELOPMENT_QUEUE.json 和其 Markdown 说明管理。
 
-继续查阅 AUTONOMOUS_ROADMAP.md。工作台使用 .\Start-GEO.ps1 -NoBrowser 启动，集成测试使用独立库。
+固定源码 d6f9174 的验收在 D:/gpt/projects/universal-geo-baseline-065 独立检出中运行，证据目录 D:/gpt/outputs/GEO-SYSTEM-BUILD-065。工作台为单独的本机进程，测试仅使用隔离 PostgreSQL。BUILD-066 正在核查源码与研究索引，BUILD-067 可先固化已发现的同分与缺测反例。
 
-BUILD-063 桌面审查包已回读，218 项文件及独立复算记录见 D:/gpt/outputs/GEO-SYSTEM-BUILD-063。真实扫描质量复验需授权样本和逐字人工标签。真实平台收益和人工终审依赖见 DECISIONS_PENDING.md。
+先读队列、Git 状态及对应阶段输出。恢复时检查全量日志、JUnit 和 Chromium 记录。若运行中断，使用同一源码提交在独立检出恢复，不将此前全量结果归入本次。

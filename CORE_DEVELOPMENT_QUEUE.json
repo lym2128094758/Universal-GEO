@@ -1,0 +1,156 @@
+{
+  "schema_version": 1,
+  "direction": "CORE_MODULES",
+  "baseline_commit": "d6f9174",
+  "postponed": [
+    "BUILD-064 真实扫描研究",
+    "外围格式、OCR 扩展和非必要视觉微调"
+  ],
+  "tasks": [
+    {
+      "id": "BUILD-065",
+      "priority": "P0",
+      "title": "最新源码基线验收",
+      "status": "RUNNING",
+      "scope": "独立检出 d6f9174，全量测试逐 ID、实库 Chromium、冻结迁移与静态检查",
+      "acceptance": "以 JUnit 清点全部用例及异常，核对可运行工作台路径",
+      "dependencies": [],
+      "evidence": [
+        "D:/gpt/outputs/GEO-SYSTEM-BUILD-065"
+      ],
+      "blockers": []
+    },
+    {
+      "id": "BUILD-066",
+      "priority": "P0",
+      "title": "冻结 WP 与 BUILD 调用链及六模块能力核对",
+      "status": "IN_PROGRESS",
+      "scope": "追查 API、工作台、写库以及独立评审路径，核实历史研究原文",
+      "acceptance": "建立带源码定位和实际证据的六模块矩阵、依赖图及最小兼容接入",
+      "dependencies": [],
+      "evidence": [],
+      "blockers": []
+    },
+    {
+      "id": "BUILD-067",
+      "priority": "P0",
+      "title": "版本化收益、同分保留和预约束",
+      "status": "READY",
+      "scope": "复现近似指标的缺失与无效改写，接入实际计划、核验和 PostgreSQL",
+      "acceptance": "固定原稿、NO_OP、同分保留、共同观测、硬门、预测/观察/平台分开；记录每项公式与对照",
+      "dependencies": [
+        "BUILD-066"
+      ],
+      "evidence": [],
+      "blockers": []
+    },
+    {
+      "id": "BUILD-068",
+      "priority": "P0",
+      "title": "原子操作全流程核对和安全接入",
+      "status": "READY",
+      "scope": "保留 18 策略及 62 操作 ID，检查注册、召回、计划、执行、核验、回退与归因",
+      "acceptance": "逐项正反例和无需修改，分类诊断、技术、人工及正文操作；报告真实规划触达",
+      "dependencies": [
+        "BUILD-066",
+        "BUILD-067"
+      ],
+      "evidence": [],
+      "blockers": []
+    },
+    {
+      "id": "BUILD-069",
+      "priority": "P0",
+      "title": "事实、证据与 GEO-CASE-001 五问",
+      "status": "READY",
+      "scope": "连通句、命题、人的类别及服务项，保持原件受控",
+      "acceptance": "真实文章五问本机复验；特别核对 Q3 三类人群和 Q4 六项服务，不硬编码案例",
+      "dependencies": [
+        "BUILD-066"
+      ],
+      "evidence": [],
+      "blockers": []
+    },
+    {
+      "id": "BUILD-070",
+      "priority": "P1",
+      "title": "动态规划和最佳安全检查点",
+      "status": "READY",
+      "scope": "共享实际文章状态，比较既有 Greedy、CP-SAT、Rolling、Beam、DP、A* 等",
+      "acceptance": "独立穷举、AND/OR、前置亏损和非交换顺序；验证 1 至 5 轮、预算与回退",
+      "dependencies": [
+        "BUILD-067",
+        "BUILD-068",
+        "BUILD-069"
+      ],
+      "evidence": [],
+      "blockers": []
+    },
+    {
+      "id": "BUILD-071",
+      "priority": "P1",
+      "title": "独立核验与已有本机模型",
+      "status": "READY",
+      "scope": "命题双向、数字/极性/主体、联合证据与分歧处理",
+      "acceptance": "本机已装权重实测，规则、语义和人工各出结论，下载或外发按权限转待授权",
+      "dependencies": [
+        "BUILD-069"
+      ],
+      "evidence": [],
+      "blockers": []
+    },
+    {
+      "id": "BUILD-072",
+      "priority": "P1",
+      "title": "统一实验入口与统计",
+      "status": "READY",
+      "scope": "GEO-EXP-001/002、Pilot-002/003 的研究归并，基线与消融、六行业数据",
+      "acceptance": "BM25、向量、RRF、重排、回答和引用；120/256/512/1024/2048，文章族拆分与统计冻结",
+      "dependencies": [
+        "BUILD-067",
+        "BUILD-069",
+        "BUILD-071"
+      ],
+      "evidence": [],
+      "blockers": []
+    },
+    {
+      "id": "BUILD-073",
+      "priority": "P1",
+      "title": "收益归因与影子学习",
+      "status": "READY",
+      "scope": "挂接决策前状态、候选、成本、反馈、观测和因果数据",
+      "acceptance": "边际、组合、顺序、Shapley、分层估计、Bandit 与 IPS/SNIPS/DR；严格复用 S0–S13",
+      "dependencies": [
+        "BUILD-067",
+        "BUILD-068",
+        "BUILD-070",
+        "BUILD-072"
+      ],
+      "evidence": [],
+      "blockers": []
+    },
+    {
+      "id": "BUILD-074",
+      "priority": "P2",
+      "title": "真实文章六模块端到端验收",
+      "status": "READY",
+      "scope": "同一文章、血缘与运行 ID 联通工作台到影子学习和反馈",
+      "acceptance": "保留原文、逐轮候选与 Diff、证据定位、收益变化、失败与选择；回读最新三份桌面交付",
+      "dependencies": [
+        "BUILD-065",
+        "BUILD-066",
+        "BUILD-067",
+        "BUILD-068",
+        "BUILD-069",
+        "BUILD-070",
+        "BUILD-071",
+        "BUILD-072",
+        "BUILD-073"
+      ],
+      "evidence": [],
+      "blockers": []
+    }
+  ],
+  "instruction_record": "D:/gpt/outputs/GEO-SYSTEM-BUILD-065/指令和源码标识.json"
+}
