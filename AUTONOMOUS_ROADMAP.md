@@ -72,7 +72,7 @@
 |062-01|本机工作台提供扫描 PDF 单页识别|P1|051、061|追加七、十、十一、十四|在已有 OCR 界面选择 PDF 页和语言，核对页码与来源摘要，识别输出保持人工复核|studio/local8.py · web/local8.js|TESTED|见 062 交付/阶段验收.md|git log --grep=BUILD-062|
 |063-01|评估本机扫描 OCR 的质量边界|P2|008、061、062|追加七、十一、十二、十四|在中英文数字、时效和限定语的合成图像变体上复核字级差异，保留初次拒绝和需人工审核的结果|probe_scan61.py · scan62.py|TESTED|见 063 交付/阶段验收.md|git log --grep=BUILD-063|
 |064-01|用独立标注评估真实扫描质量|P2|061 至 063|追加七、十一、十二、十四|有授权的真实扫描页与人工逐字标签，按语言和关键字段复算|RESEARCH_BACKLOG.md · DECISIONS_PENDING.md|BLOCKED|当前只有合成双页与固定句子对照，缺少获授权的真实扫描件与逐字标注|—|
-|065-01|最新源码基线验收|P0|核心研发新方向|核心队列|以 JUnit 清点全部用例及异常，核对可运行工作台路径|CORE_DEVELOPMENT_QUEUE.json|RUNNING|见核心研发队列|—|
+|065-01|最新源码基线验收|P0|核心研发新方向|核心队列|以 JUnit 清点全部用例及异常，核对可运行工作台路径|CORE_DEVELOPMENT_QUEUE.json|TESTED|见 065 交付/阶段验收.md|git log --grep=BUILD-065|
 |066-01|冻结 WP 与 BUILD 调用链及六模块能力核对|P0|核心研发新方向|核心队列|建立带源码定位和实际证据的六模块矩阵、依赖图及最小兼容接入|CORE_DEVELOPMENT_QUEUE.json|IN_PROGRESS|见核心研发队列|—|
 |067-01|版本化收益、同分保留和预约束|P0|核心研发新方向|核心队列|固定原稿、NO_OP、同分保留、共同观测、硬门、预测/观察/平台分开；记录每项公式与对照|CORE_DEVELOPMENT_QUEUE.json|READY|见核心研发队列|—|
 |068-01|原子操作全流程核对和安全接入|P0|核心研发新方向|核心队列|逐项正反例和无需修改，分类诊断、技术、人工及正文操作；报告真实规划触达|CORE_DEVELOPMENT_QUEUE.json|READY|见核心研发队列|—|

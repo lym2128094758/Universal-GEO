@@ -11,14 +11,15 @@
       "id": "BUILD-065",
       "priority": "P0",
       "title": "最新源码基线验收",
-      "status": "RUNNING",
+      "status": "TESTED",
       "scope": "独立检出 d6f9174，全量测试逐 ID、实库 Chromium、冻结迁移与静态检查",
       "acceptance": "以 JUnit 清点全部用例及异常，核对可运行工作台路径",
       "dependencies": [],
       "evidence": [
         "D:/gpt/outputs/GEO-SYSTEM-BUILD-065"
       ],
-      "blockers": []
+      "blockers": [],
+      "commit_ref": "git log --grep=BUILD-065"
     },
     {
       "id": "BUILD-066",
