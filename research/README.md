@@ -27,3 +27,4 @@
 
 - BUILD-087 单次真实执行器复现。运行 `python -m scripts.probe_table087 本机输出.json`，核对独立表格逐行原文与默认整稿门。
 - BUILD-088 用隔离 PostgreSQL 运行 `python -m pytest -q tests/integration/test_table_write088_pg.py`，从 API 复验计划、核验、人工接受和历史版本。[合成实库结果](results/table-write-build088.json)
+- BUILD-089 配置本机 Chromium 后运行 `python -m pytest -q tests/integration/studio_table089_browser.py`，复验候选逐行原句、人工保存与历史回读。[浏览器结果](results/table-review-build089.json)

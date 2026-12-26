@@ -13,6 +13,31 @@ function stepPanel(c,step,index){
   table("目标查询|匹配|可抽取性|窗口覆盖|可比维度|查询均值",pairs)+
   hint("每项先在同一批可比查询上取差值均值，再对有观测的指标求平均。查询均值只含匹配、可抽取性和窗口覆盖。— 表示缺少配对，0 表示实测无变化。")+'</section>';
 }
+function parameterTableReview(c,run,step){
+ const proof=step.postcheck;
+ if(proof?.operation!=="WP13_PARAMETER_TABLE"||proof.status!=="PASS")return "";
+ const {start,end,source_spans:spans}=proof;
+ const original=Array.from(run.original), candidate=Array.from(step.text);
+ if(!Number.isInteger(start)||!Number.isInteger(end)||start<0||end<=start||
+    end>candidate.length||!Array.isArray(spans)||spans.length<2||spans.length>6||
+    candidate.slice(0,start).join("")+candidate.slice(end).join("")!==run.original)return "";
+ const lines=candidate.slice(start,end).join("").split("\n").slice(4);
+ if(lines.length!==spans.length)return "";
+ const rows=[];
+ for(const [index,span] of spans.entries()){
+  if(!Array.isArray(span)||span.length!==2||!span.every(Number.isInteger))return "";
+  const [left,right]=span;
+  const row=/^\| ([^|]+) \| ([^|]+) \|$/.exec(lines[index]);
+  if(!row||left<0||right<=left||right>start||
+     (index>0&&left!==spans[index-1][1]))return "";
+  const quote=original.slice(left,right).join("");
+  if(row[1]+row[2]!==quote)return "";
+  rows.push([c.h(row[1]),c.h(row[2]),c.h(quote),left+"–"+right]);
+ }
+ if(spans.at(-1)[1]!==start)return "";
+ return '<section id="parameterTableProof"><h2>参数表逐行来源</h2>'+
+  c.hint("对应原稿 v"+run.revision)+c.table("表内对象|参数与条件|原稿对应句|原文区间",rows)+'</section>';
+}
 export async function flowPage(c) {
  const {main,act,api,h,btn,primary,details,hint,tag,table,field,area,bar,kv,select,inspect,value,qs,boot,title,doc,space,rev,dirty,go,$}=c;
  if(!rev||dirty){main.innerHTML=title("组合优化")+hint("请先保存文章，冻结范围与授权证据将在每轮重新检查。")+primary("go","返回编辑器",1);return}
@@ -194,7 +219,7 @@ export async function flowPage(c) {
    (run.runtime?hint("决策与核验 "+run.runtime.elapsed_ms+" / "+run.runtime.limit_ms+" 毫秒"+(run.runtime.expired?" · 已达到预算":"")):"")+(step?bar(tag(step.name),tag(step.verdict),tag("剩余 "+step.remaining+" 步")):hint("保留原始版本"+(run.evaluation?" · 本机证据覆盖变化 0":"")))+
    '<div class="compare2"><section><small>上一步输入</small><div>'+side(1)+'</div></section><section><small>'+(step?"候选正文":"原稿")+'</small><div>'+side(2)+'</div></section></div>'+
    (step?(step.evaluation?bar(tag("证据覆盖变化 "+change(step.evaluation.score)),tag("该轮证据覆盖变化 "+change(step.evaluation.step_score)),tag("累计编辑量 "+step.evaluation.cost.kept_path_edit_characters+" 字符")):"")+
-     stepPanel(c,step,index)+'<h2>局部指标与查询变化</h2>'+hint("下表以最初原稿为基准，展示累计变化。")+rewardHTML(c,step.reward)+details("本轮独立核验与重新切片",{issues:step.issues,blocks:step.blocks,diagnosis:step.diagnosis})+(step.prerequisite?details("授权前置 · "+step.prerequisite.operation,step.prerequisite):"")+(step.postcheck?details("独立复核 · "+step.postcheck.operation,step.postcheck):"")+details("顺序与约束",step.plan):"")+
+     stepPanel(c,step,index)+parameterTableReview(c,run,step)+'<h2>局部指标与查询变化</h2>'+hint("下表以最初原稿为基准，展示累计变化。")+rewardHTML(c,step.reward)+details("本轮独立核验与重新切片",{issues:step.issues,blocks:step.blocks,diagnosis:step.diagnosis})+(step.prerequisite?details("授权前置 · "+step.prerequisite.operation,step.prerequisite):"")+(step.postcheck?details("独立复核 · "+step.postcheck.operation,step.postcheck):"")+details("顺序与约束",step.plan):"")+
    "<h2>未进入安全版本的候选</h2>"+run.rejected.map(r=>details(r.name+" · "+r.verdict,{issues:r.issues,patches:r.patches,postcheck:r.postcheck})).join("")+
    retrievalPanel(run,index)+(run.decision_trace?'<details><summary>逐步决策轨迹</summary>'+
       table("状态|候选数量|所选操作|核验|局部覆盖变化",run.decision_trace.decisions.map(d=>[

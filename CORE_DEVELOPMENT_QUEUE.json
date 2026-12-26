@@ -460,11 +460,29 @@
       "id": "BUILD-089",
       "priority": "P0",
       "title": "参数表候选的逐行来源追溯",
-      "status": "READY",
+      "status": "TESTED",
       "scope": "在工作台现有候选审查界面展示可对照的逐行原文，保持证据区间与候选版本血缘",
       "acceptance": "独立 Chromium 回读逐行来源、必要的版本绑定与人工接受，不改变核验或自动推荐",
       "dependencies": [
         "BUILD-088"
+      ],
+      "evidence": [
+        "research/results/table-review-build089.json",
+        "tests/integration/studio_table089_browser.py"
+      ],
+      "blockers": [],
+      "commit_ref": "git log --grep=BUILD-089"
+    },
+    {
+      "id": "BUILD-090",
+      "priority": "P0",
+      "title": "现有参数表的授权工况与表注",
+      "status": "READY",
+      "scope": "核对冻结 OP_04C 的真实表注执行、适用工况、授权版本和表格对应",
+      "acceptance": "逐行主体与条件有完整证据；未经授权、错绑、重复、冻结及撤权不得改写",
+      "dependencies": [
+        "BUILD-088",
+        "BUILD-089"
       ],
       "evidence": [],
       "blockers": []

@@ -1,0 +1,18 @@
+{
+  "row_count": 2,
+  "ranges": [
+    [
+      17,
+      38
+    ],
+    [
+      38,
+      59
+    ]
+  ],
+  "source_revision": 1,
+  "accepted_revision": 2,
+  "recommended_round": 0,
+  "historical_rows_match": true,
+  "unicode_offsets_checked": true
+}

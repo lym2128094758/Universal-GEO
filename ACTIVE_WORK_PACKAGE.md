@@ -1,5 +1,5 @@
-# BUILD-089 · READY
+# BUILD-090 · READY
 
-BUILD-088 已在工作台实库链路验证同源同版参数表、独立整稿核验和人工保存。下一项在现有候选审查视图呈现每行参数所对应的原文，并以 Chromium 核对人工选择、历史打开以及证据一致性。
+BUILD-089 已在 Chromium 核对参数表的逐行原句和历史回读。下一项复现 OP_04C 表注执行器，检验工况、主体、授权版本和表格原件的关系。优先验收工况错绑、授权撤回、注释重复及冻结范围等反例。
 
-[BUILD-088 实库结果](research/results/table-write-build088.json) · [核心队列](CORE_DEVELOPMENT_QUEUE.md)
+[BUILD-089 浏览器结果](research/results/table-review-build089.json) · [核心队列](CORE_DEVELOPMENT_QUEUE.md)

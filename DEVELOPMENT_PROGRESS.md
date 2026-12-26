@@ -1,6 +1,6 @@
 # 研发进度
 
-当前本机部署 BUILD-086，研发进度至 BUILD-088。指定私有仓库已完成首次同步。局部任务、待验收项目与历史日志分别在 [核心队列](CORE_DEVELOPMENT_QUEUE.md)、[执行状态](ACTIVE_WORK_PACKAGE.md) 和 [历史进度](SYSTEM_BUILD_PROGRESS.md)。
+当前本机部署 BUILD-086，研发进度至 BUILD-089。指定私有仓库已完成首次同步。局部任务、待验收项目与历史日志分别在 [核心队列](CORE_DEVELOPMENT_QUEUE.md)、[执行状态](ACTIVE_WORK_PACKAGE.md) 和 [历史进度](SYSTEM_BUILD_PROGRESS.md)。
 
 |阶段|已完成内容|主要证据|
 |---|---|---|
@@ -12,6 +12,7 @@
 |BUILD-084–086|共同时间预算、真实负收益前置、先行词分歧、完整脱敏案例|[总设计师报告](MASTER_REPORT.md)|
 |BUILD-087|严格校验表格逐行来源；单位、条件和主体反例拒绝；整稿写入门仍阻断|[表格投影回执](research/results/table-projection-build087.json)|
 |BUILD-088|单段同源同版参数表通过独立整稿核验，实库人工保存 v2，保留自动推荐限制与撤权保护|[实库结果](research/results/table-write-build088.json)|
+|BUILD-089|候选审核呈现逐行原文，真实浏览器验证版本、码点位置与历史回读|[浏览器结果](research/results/table-review-build089.json)|
 |GEO-GITHUB-001|仓库入口、历史清查、版本脱敏和可重复同步|[同步规范](docs/github-sync.md)|
 
 每个独立任务以真实能力、运行证据和缺测范围更新此表、总报告、实验和操作矩阵。更新时间和提交可由 Git 核对。
