@@ -1,7 +1,6 @@
 """Versioned local evidence evaluation for the isolated workbench."""
 
 import json
-import re
 from collections import Counter
 from hashlib import sha256
 from statistics import fmean
@@ -9,9 +8,13 @@ from statistics import fmean
 from geo.application.hybrid_retrieval import TOKENIZER_VERSION, tokenize
 from geo.build_planning.metric_registry import VERSION as METRIC_REGISTRY_VERSION
 from geo.experiments.r1_gain import GUARD, PRONOUN, terms
-from geo.verification.evidence_alignment import lexical_form, propositions
+from geo.verification.evidence_alignment import (
+    lexical_form,
+    propositions,
+    unbound_query_insertions,
+)
 
-VERSION = "geo-local-evidence-v2"
+VERSION = "geo-local-evidence-v3"
 PREDICTION_VERSION = "geo-query-action-heuristic-v1"
 BUDGETS = (120, 256, 512, 1024, 2048)
 SELECTION_BUDGET = 256
@@ -36,40 +39,6 @@ def _claims(document):
         for clause in propositions(document)
         if (key := lexical_form(clause))
     ]
-
-
-def unbound_query_insertions(original, candidate, queries, approved=()):
-    """Detect new literal questions that are not a grounded question/answer pair."""
-
-    def unbound(document, allowed):
-        hits = Counter()
-        lines = document.splitlines()
-        for index, line in enumerate(lines):
-            clean = re.sub(r"^#{1,6}[ \t]+", "", line.strip())
-            question = clean.removeprefix("问：").strip()
-            if question not in interrogatives:
-                continue
-            next_line = lines[index + 1].strip() if index + 1 < len(lines) else ""
-            answer = next_line.removeprefix("答：").strip()
-            claims = {key for _, key in _claims(answer)}
-            if not (
-                clean.startswith("问：")
-                and next_line.startswith("答：")
-                and claims
-                and claims <= allowed
-            ):
-                hits[question] += 1
-        return hits
-
-    if candidate == original:
-        return 0
-    interrogatives = {
-        query for query in queries if query.endswith(("？", "?")) and query in candidate
-    }
-    if not interrogatives:
-        return 0
-    supported = {key for body in (original, *approved) for _, key in _claims(body)}
-    return sum((unbound(candidate, supported) - unbound(original, supported)).values())
 
 
 class LocalEvidence:

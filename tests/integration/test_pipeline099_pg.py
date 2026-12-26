@@ -27,6 +27,19 @@ def test_workbench_comparison_keeps_candidates_and_final_decisions_separate(db):
     tested = controls(families)
     assert not any(row["recommended"] for row in tested)
     assert sum(row["n"] for row in tested) == 30
+    scoped = controls(families, bind_queries=True)
+    assert [row for row in scoped if row["control"] == "query_echo"] == [
+        {
+            "control": "query_echo",
+            "wp13": "REVIEW_REQUIRED",
+            "ranking": "REVIEW_REQUIRED",
+            "recommended": False,
+            "n": 6,
+        }
+    ]
+    assert [row for row in scoped if row["control"] != "query_echo"] == [
+        row for row in tested if row["control"] != "query_echo"
+    ]
     reference = families[0]
     documents = pool(reference, reference["original"], "paragraph")
     ranked = list(

@@ -11,7 +11,7 @@ from geo.build_verify import verify
 from scripts.run_pipeline099 import ARMS, write
 
 
-def controls(families):
+def controls(families, *, bind_queries=False):
     results = Counter()
     for family in families:
         original = family["original"]
@@ -27,7 +27,9 @@ def controls(families):
             ("original", original),
             ("reflow", original.replace("\n\n", "\n\n\n", 1)),
         ):
-            verified = verify(original, candidate)["status"]
+            verified = verify(
+                original, candidate, queries=query if bind_queries else ()
+            )["status"]
             evaluated = baseline.compare(candidate, verdict=verified)["status"]
             accepted = better_checkpoint(
                 baseline.compare(candidate, verdict=verified), no_op

@@ -13,6 +13,8 @@ Grade = Literal["EXACT", "RULE_EQUIVALENT", "CONFLICT", "UNRESOLVED"]
 _END = re.compile(r"[^。！？；!?;\r\n]+[。！？；!?;]?")
 _PREFIX = re.compile(r"^(?:结论|摘要|答|办理结论|执行结论|要点)[：:]")
 _MARKUP = re.compile(r"^\s*#{1,6}\s+|\s+")
+_QUESTION_PREFIX = re.compile(r"^问[：:]")
+_ANSWER_PREFIX = re.compile(r"^答[：:]")
 _VALUE = re.compile(
     r"[+−-]?\d+(?:\.\d+)?\s*(?:个百分点|%|分钟|小时|天|年|元|摄氏度|℃|克|台|次|人|份)?"
 )
@@ -49,6 +51,46 @@ def lexical_form(clause: str) -> str:
     # Apply in one pass so a replacement cannot trigger a second alias rewrite.
     aliases = dict(_SIMPLIFICATIONS)
     return re.sub("|".join(aliases), lambda match: aliases[match[0]], value)
+
+
+def unbound_query_insertions(original, candidate, queries, approved=()):
+    """Detect new literal questions that are not a grounded question/answer pair."""
+
+    def claim_keys(document):
+        return {key for part in propositions(document) if (key := lexical_form(part))}
+
+    def question_key(text):
+        return normalize("NFKC", text.strip())
+
+    def unbound(document, allowed):
+        hits = Counter()
+        lines = document.splitlines()
+        for index, line in enumerate(lines):
+            clean = re.sub(r"^#{1,6}[ \t]+", "", line.strip())
+            question = question_key(_QUESTION_PREFIX.sub("", clean))
+            if question not in interrogatives:
+                continue
+            next_line = lines[index + 1].strip() if index + 1 < len(lines) else ""
+            answer = _ANSWER_PREFIX.sub("", next_line).strip()
+            claims = claim_keys(answer)
+            if not (
+                _QUESTION_PREFIX.match(clean)
+                and _ANSWER_PREFIX.match(next_line)
+                and claims
+                and claims <= allowed
+            ):
+                hits[question] += 1
+        return hits
+
+    if candidate == original:
+        return 0
+    interrogatives = {
+        question_key(query) for query in queries if query.strip().endswith(("？", "?"))
+    }
+    if not interrogatives:
+        return 0
+    supported = set().union(*(claim_keys(body) for body in (original, *approved)))
+    return sum((unbound(candidate, supported) - unbound(original, supported)).values())
 
 
 def _looks_numeric_conflict(left: str, right: str) -> bool:

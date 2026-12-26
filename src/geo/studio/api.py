@@ -469,6 +469,7 @@ def studio(engine=None, workers=2):
         source = p["text"]
         frozen = p.get("frozen", [])
         digest = p.get("source_sha256")
+        queries = ()
         if p.get("revision"):
             check(p["space"])
             rows = store.read(p["space"], "article", p["name"], True)
@@ -477,6 +478,11 @@ def studio(engine=None, workers=2):
                 raise Conflict("source changed")
             digest = sha256(source.encode()).hexdigest()
             frozen = entry["body"]["frozen"]
+            saved_queries = entry["body"].get("queries")
+            if isinstance(saved_queries, list):
+                queries = tuple(q for q in saved_queries if isinstance(q, str))
+            if isinstance(query := entry["body"].get("query"), str):
+                queries += (query,)
         check_frozen(source, frozen)
         return verify(
             source,
@@ -484,6 +490,7 @@ def studio(engine=None, workers=2):
             frozen=frozen,
             source_sha256=digest,
             patches=p.get("patches"),
+            queries=queries,
         )
 
     @app.get("/api/history")

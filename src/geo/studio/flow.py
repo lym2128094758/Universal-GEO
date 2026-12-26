@@ -23,7 +23,6 @@ from geo.build_planning.local_evaluation import (
     PREDICTION_VERSION,
     LocalEvidence,
     better_checkpoint,
-    unbound_query_insertions,
 )
 from geo.build_planning.local_evaluation import VERSION as EVALUATION_VERSION
 from geo.build_planning.search import ALGORITHMS
@@ -74,7 +73,7 @@ EXECUTION_CONTRACT = {
     "executor": EXECUTOR_VERSION,
     "evaluation": EVALUATION_VERSION,
     "prediction": PREDICTION_VERSION,
-    "studio_routes": "096",
+    "studio_routes": "101",
 }
 MODES = (
     "自动推荐",
@@ -671,6 +670,7 @@ def audit_candidate(state, original, ctx, allowed, pick):
         source_sha256=fingerprint(before),
         patches=patches,
         allow_parameter_table=pick["operation"] == "OP_04A" and before == original,
+        queries=ctx["queries"],
         **note_options,
     )
     verdict = audit["status"]
@@ -691,20 +691,6 @@ def audit_candidate(state, original, ctx, allowed, pick):
             {
                 "code": "UNVERIFIED_PARAMETER_NOTE",
                 "detail": "表注缺少独立原表行、版本或有效授权",
-                "start": None,
-                "end": None,
-                "severity": verdict,
-                "document": "candidate",
-            }
-        )
-    if verdict == "PASS" and unbound_query_insertions(
-        original, after, ctx["queries"], allowed
-    ):
-        verdict = "REVIEW_REQUIRED"
-        issues.append(
-            {
-                "code": "UNBOUND_QUERY_ECHO",
-                "detail": "新加入的目标问句缺少同段且有证据支持的回答",
                 "start": None,
                 "end": None,
                 "severity": verdict,

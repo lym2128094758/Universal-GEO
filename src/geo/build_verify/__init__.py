@@ -15,10 +15,11 @@ from geo.verification.evidence_alignment import (
     compare_evidence,
     lexical_form,
     propositions,
+    unbound_query_insertions,
 )
 from geo.verification.independent_shadow import ClaimExtractor, Evidence
 
-VERSION = "geo-verify-build-001"
+VERSION = "geo-verify-build-101"
 SCOPE = re.compile(
     r"仅限|只限|仅|前提|如果|必须|否则|不得|不含|不提供|未|不|除外|例外|除非|禁止|须|限于|适用|截至|有效至|到期|撤销"
 )
@@ -144,12 +145,15 @@ def verify(
     nli=None,
     allow_parameter_table=False,
     parameter_note_binding=None,
+    queries=(),
 ):
     """Evaluate authorized claims only. Caller supplies server-resolved evidence.
 
     Editor offsets and findings use Python Unicode code points. Fact records and
     evidence use half-open UTF-8 byte offsets just like the original WP13.
     The optional note binding is the server-resolved (owner, metric) pair.
+    Optional queries come from the trusted task or source revision. New,
+    ungrounded literal questions require review when the query scope is known.
     """
     if (
         not isinstance(original, str)
@@ -159,6 +163,10 @@ def verify(
         raise ValueError("Nonempty UTF-8 source and text candidate required")
     if isinstance(frozen, str) or isinstance(authorized, str):
         raise TypeError("Pass sequences of freezes and authorized evidence")
+    if not isinstance(queries, (list, tuple)) or any(
+        not isinstance(query, str) for query in queries
+    ):
+        raise TypeError("Pass a sequence of trusted query strings")
     now = as_of or datetime.now(UTC)
     if now.utcoffset() is None:
         raise ValueError("Aware decision time required")
@@ -317,6 +325,23 @@ def verify(
             "WP13_R1_OPEN_EVIDENCE",
             "存在未解决的语义或证据差异",
             severity=audit["status"],
+        )
+    if queries and unbound_query_insertions(
+        original,
+        candidate,
+        queries,
+        (
+            item.data.decode()
+            for item in evidence
+            if item.approved
+            and item.valid_from <= now
+            and (item.valid_until is None or now < item.valid_until)
+        ),
+    ):
+        finding(
+            "UNBOUND_QUERY_ECHO",
+            "新加入的目标问句缺少同段且有证据支持的回答",
+            severity="REVIEW_REQUIRED",
         )
     nli_result = {"status": "NOT_RUN"}
     if nli and audit["unsupported_candidate_claims"]:

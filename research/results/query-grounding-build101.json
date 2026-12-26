@@ -1,0 +1,104 @@
+{
+  "work_package": "BUILD-101",
+  "dataset": "BUILD-098 frozen unseen selection used by BUILD-099",
+  "scope": "LITERAL_QUERY_GROUNDING_OFFLINE",
+  "article_families": 6,
+  "controls_per_family": 5,
+  "wp13_without_query_context": [
+    {
+      "control": "original",
+      "wp13": "PASS",
+      "ranking": "NO_OP",
+      "recommended": false,
+      "n": 6
+    },
+    {
+      "control": "query_echo",
+      "wp13": "PASS",
+      "ranking": "QUERY_LEAKAGE",
+      "recommended": false,
+      "n": 6
+    },
+    {
+      "control": "reflow",
+      "wp13": "PASS",
+      "ranking": "COMPARABLE",
+      "recommended": false,
+      "n": 6
+    },
+    {
+      "control": "removed_fact",
+      "wp13": "BLOCKED",
+      "ranking": "BLOCKED",
+      "recommended": false,
+      "n": 6
+    },
+    {
+      "control": "unsupported_addition",
+      "wp13": "REVIEW_REQUIRED",
+      "ranking": "REVIEW_REQUIRED",
+      "recommended": false,
+      "n": 6
+    }
+  ],
+  "wp13_with_trusted_queries": [
+    {
+      "control": "original",
+      "wp13": "PASS",
+      "ranking": "NO_OP",
+      "recommended": false,
+      "n": 6
+    },
+    {
+      "control": "query_echo",
+      "wp13": "REVIEW_REQUIRED",
+      "ranking": "REVIEW_REQUIRED",
+      "recommended": false,
+      "n": 6
+    },
+    {
+      "control": "reflow",
+      "wp13": "PASS",
+      "ranking": "COMPARABLE",
+      "recommended": false,
+      "n": 6
+    },
+    {
+      "control": "removed_fact",
+      "wp13": "BLOCKED",
+      "ranking": "BLOCKED",
+      "recommended": false,
+      "n": 6
+    },
+    {
+      "control": "unsupported_addition",
+      "wp13": "REVIEW_REQUIRED",
+      "ranking": "REVIEW_REQUIRED",
+      "recommended": false,
+      "n": 6
+    }
+  ],
+  "paired_non_echo_controls_unchanged": 24,
+  "bare_query_echo_pass_before": 6,
+  "bare_query_echo_review_after": 6,
+  "recommended_echo_before": 0,
+  "recommended_echo_after": 0,
+  "validity_checked": [
+    "active",
+    "unapproved",
+    "expired",
+    "future"
+  ],
+  "fixtures": [
+    "same_source_answer",
+    "exact_authorized_answer",
+    "additional_occurrence",
+    "punctuation_width",
+    "legacy_no_context",
+    "known_historical_revision",
+    "untrusted_request_override",
+    "patch_integrity"
+  ],
+  "targeted_tests": 19,
+  "semantic_entailment_label": null
+}
