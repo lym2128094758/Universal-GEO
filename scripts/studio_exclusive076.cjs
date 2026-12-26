@@ -42,6 +42,8 @@ async function main() {
     await page.locator('nav [data-k="15"]').click();
     await page.selectOption("#flowMode", "单策略实验");
     if (algorithm) await page.selectOption("#flowAlgo", algorithm);
+    const runtime = process.env.GEO_COMMON_RUNTIME_MS;
+    if (runtime) await page.fill("#flowRuntime", runtime);
     await page.locator("#flowCards summary").click();
     await page.locator('#flowCards input[value="STR_CORE_0013"]').check();
     await action("flowPlan").click();
@@ -52,6 +54,7 @@ async function main() {
     assert.equal(response.status(), 200);
     const run = await response.json();
     assert.equal(run.rounds.length, 1);
+    if (runtime) assert.equal(run.runtime.limit_ms, Number(runtime));
     if (algorithm) {
       assert.equal(run.rounds[0].plan.algorithm, algorithm);
       assert.equal(run.rounds[0].plan.status, "FEASIBLE");

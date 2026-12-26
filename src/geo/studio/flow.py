@@ -9,6 +9,7 @@ from collections import Counter
 from datetime import UTC, date, datetime
 from difflib import SequenceMatcher
 from html import escape
+from math import ceil
 from time import monotonic
 from uuid import uuid4
 
@@ -58,7 +59,7 @@ EXECUTION_CONTRACT = {
     "executor": EXECUTOR_VERSION,
     "evaluation": EVALUATION_VERSION,
     "prediction": PREDICTION_VERSION,
-    "studio_routes": "078",
+    "studio_routes": "084",
 }
 MODES = (
     "自动推荐",
@@ -420,7 +421,7 @@ def choices(state, context, blocked):
     return found, omitted
 
 
-def decide(state, ctx, remaining, blocked):
+def decide(state, ctx, remaining, blocked, deadline=None):
     picks, omitted = choices(state, ctx, blocked)
     actions = []
     for key, a in picks.items():
@@ -461,7 +462,18 @@ def decide(state, ctx, remaining, blocked):
         "authorized": [f["fact_id"] for f in ctx["facts"]],
     }
     algo = ctx["algorithm"]
-    report = adaptive_plan(payload) if algo == "AUTO" else plan(payload, algo)
+    if budget_expired(deadline):
+        return timed_stop(algo), picks, omitted
+    solver_ms = (
+        min(250, max(1, ceil((deadline - monotonic()) * 1000)))
+        if deadline is not None
+        else 250
+    )
+    report = (
+        adaptive_plan(payload, time_ms=solver_ms)
+        if algo == "AUTO"
+        else plan(payload, algo, time_ms=solver_ms)
+    )
     return report, picks, omitted
 
 
@@ -470,6 +482,26 @@ DOCUMENT_PREDICTION = "geo-document-lookahead-v1"
 DOCUMENT_PROBES = 16
 DOCUMENT_SECONDS = 1.5
 DECISION_TRACE_VERSION = "geo-local-decision-trace-v1"
+
+
+def budget_expired(deadline):
+    return deadline is not None and monotonic() >= deadline
+
+
+def timed_stop(algorithm, previous=None):
+    return {
+        "algorithm": algorithm,
+        "nodes": 0,
+        **(previous or {}),
+        "operations": [],
+        "status": "FEASIBLE",
+        "optimal": False,
+        "cost": 0,
+        "gain": 0,
+        "trace": [],
+        "stop_reason": "SHARED_TIME_BUDGET",
+        "fallback": ["BEST_VERIFIED_CHECKPOINT"],
+    }
 
 
 def audit_candidate(state, original, ctx, allowed, pick):
@@ -572,10 +604,22 @@ def advance_article(state, pick):
     }
 
 
-def document_plan(state, ctx, remaining, blocked, evaluator, incumbent, hashes, cost):
+def document_plan(
+    state,
+    ctx,
+    remaining,
+    blocked,
+    evaluator,
+    incumbent,
+    hashes,
+    cost,
+    outer_deadline=None,
+):
     """Re-run the real executor on each candidate state before probing the second step."""
     allowed = [f["quote"] for f in ctx["facts"]]
     deadline = monotonic() + DOCUMENT_SECONDS
+    if outer_deadline is not None:
+        deadline = min(deadline, outer_deadline)
     picks, omitted = choices(state, ctx, blocked)
     horizon = min(2, remaining)
     probes = []
@@ -670,6 +714,7 @@ def start(
     budget,
     scope="",
     mode=MODES[0],
+    runtime_ms=0,
 ):
     doc = document(store, space, name, revision)
     if doc["format"] not in ("markdown", "text"):
@@ -686,6 +731,8 @@ def start(
         or set(strategies) - {o["parent_strategy_id"] for o in OPS.values()}
         or type(budget) != int
         or not 1 <= budget <= 10
+        or type(runtime_ms) is not int
+        or not 0 <= runtime_ms <= 60000
         or mode not in MODES
     ):
         raise ValueError("策略或预算无效")
@@ -707,6 +754,7 @@ def start(
         "strategies": strategies,
         "algorithm": algorithm,
         "budget": budget,
+        "runtime_ms": runtime_ms,
         "stamp": stamp,
         "facts": facts,
         "paused": sorted(paused),
@@ -727,6 +775,9 @@ def expose(picks):
 def simulate(ctx, state, *, preview=False, skip=()):
     from geo.studio.review2 import local_reward
 
+    limit_ms = ctx.get("runtime_ms", 0)
+    started = monotonic()
+    deadline = started + limit_ms / 1000 if limit_ms else None
     original = state["text"]
     checks = []
     rounds = []
@@ -752,7 +803,9 @@ def simulate(ctx, state, *, preview=False, skip=()):
     last_plan = None
     while spent < ctx["budget"] and len(checks) < 32:
         remaining = ctx["budget"] - spent
-        if document_policy:
+        if budget_expired(deadline):
+            report, picks, omitted = timed_stop(ctx["algorithm"]), {}, {}
+        elif document_policy:
             report, picks, omitted = document_plan(
                 state,
                 ctx,
@@ -762,9 +815,12 @@ def simulate(ctx, state, *, preview=False, skip=()):
                 kept_eval,
                 versions,
                 path_chars,
+                deadline,
             )
         else:
-            report, picks, omitted = decide(state, ctx, remaining, blocked)
+            report, picks, omitted = decide(state, ctx, remaining, blocked, deadline)
+        if budget_expired(deadline):
+            report = timed_stop(ctx["algorithm"], report)
         last_plan = report
         if preview:
             return {
@@ -779,6 +835,7 @@ def simulate(ctx, state, *, preview=False, skip=()):
                 "execution_id": ctx["execution_id"],
                 "execution_contract": EXECUTION_CONTRACT,
                 "stamp": ctx["stamp"],
+                "runtime_limit_ms": limit_ms or None,
                 "model": "未配置 · 仅执行确定性操作",
                 "prediction": {
                     "version": DOCUMENT_PREDICTION
@@ -834,6 +891,24 @@ def simulate(ctx, state, *, preview=False, skip=()):
             edit_characters=path_chars + edit_chars,
             attempted_edit_characters=attempted_chars,
         )
+        if verdict == "PASS" and budget_expired(deadline):
+            verdict = "REVIEW_REQUIRED"
+            issues.append(
+                {
+                    "code": "SHARED_TIME_BUDGET",
+                    "detail": "核验完成时已超出本次共同时间预算",
+                    "severity": verdict,
+                    "start": None,
+                    "end": None,
+                    "document": "candidate",
+                }
+            )
+            evaluation = evaluator.compare(
+                after,
+                verdict=verdict,
+                edit_characters=path_chars + edit_chars,
+                attempted_edit_characters=attempted_chars,
+            )
         row = {
             "id": key,
             "name": pick["title"],
@@ -944,6 +1019,17 @@ def simulate(ctx, state, *, preview=False, skip=()):
             "model_calls": 0,
         },
         **({"last_document_plan": last_plan} if document_policy else {}),
+        **(
+            {
+                "runtime": {
+                    "limit_ms": limit_ms,
+                    "elapsed_ms": round((monotonic() - started) * 1000, 2),
+                    "expired": budget_expired(deadline),
+                }
+            }
+            if limit_ms
+            else {}
+        ),
         "publication": False,
     }
 
@@ -1171,6 +1257,7 @@ def install(app, store, *, root=None):
             )
         }
         args["scope"] = p.get("scope", "")
+        args["runtime_ms"] = p.get("runtime_ms", 0)
         ctx, state = start(store, **args)
         proposal = simulate(ctx, state, preview=True)
         save_flow(

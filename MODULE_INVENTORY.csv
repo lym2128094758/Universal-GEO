@@ -109,3 +109,4 @@
 081-01,在同篇原稿上复算策略开启与前置顺序,TESTED,CORE_DEVELOPMENT_QUEUE.md,见 BUILD-081 阶段验收
 082-01,复验同一万字长文上的实际改文与回退,TESTED,CORE_DEVELOPMENT_QUEUE.md,见 BUILD-082 阶段验收
 083-01,用竞争候选和独立路径枚举复验长文规划,TESTED,CORE_DEVELOPMENT_QUEUE.md,见 BUILD-083 阶段验收
+084-01,启用共同决策时间预算并验证真实负收益前置,TESTED,CORE_DEVELOPMENT_QUEUE.md,见 BUILD-084 阶段验收

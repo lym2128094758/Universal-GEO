@@ -52,6 +52,7 @@ def test_long_article_same_edit_budget(db, competing):
     relation = f"{owner}：术语{topic}的上位概念为{category}。"
     space, name = "研究草稿", "长文同预算"
     observations = []
+    runtime_ms = int(os.getenv("GEO_PLAN_SHARED_MS", "0"))
     with TestClient(studio(db, workers=0), base_url="http://localhost") as client:
 
         def post(path, body):
@@ -112,6 +113,7 @@ def test_long_article_same_edit_budget(db, competing):
                 "algorithm": algorithm,
                 "budget": 2,
                 "mode": "多轮动态优化",
+                "runtime_ms": runtime_ms,
             }
             started = perf_counter()
             preview = post("flow/plan", params)
@@ -133,6 +135,7 @@ def test_long_article_same_edit_budget(db, competing):
                     "scope_id": run["evaluation"]["scope_id"],
                     "preview_ms": round((planned - started) * 1000, 2),
                     "run_ms": round((finished - planned) * 1000, 2),
+                    "shared_runtime": run.get("runtime"),
                     "preview_search_status": preview["report"]["status"],
                     "preview_search_stop": preview["report"]["stop_reason"],
                     "preview_solver_nodes": preview["report"]["nodes"],
@@ -182,7 +185,10 @@ def test_long_article_same_edit_budget(db, competing):
                     "source": "FROZEN_SYNTHETIC_LONG_ARTICLE",
                     "characters": len(source),
                     "immutable_body_characters": len(case["source"]),
-                    "shared_budget": {"text_steps": 2},
+                    "shared_budget": {
+                        "text_steps": 2,
+                        "decision_and_verification_ms": runtime_ms or None,
+                    },
                     "native_solver_time_budgets_differ": True,
                     "observations": observations,
                     **({"independent_two_step_oracle": oracle} if oracle else {}),

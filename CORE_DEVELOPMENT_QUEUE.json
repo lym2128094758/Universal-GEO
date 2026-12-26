@@ -356,11 +356,29 @@
       "id": "BUILD-084",
       "priority": "P1",
       "title": "端到端相同时限及真实负收益前置",
-      "status": "IN_PROGRESS",
+      "status": "TESTED",
       "scope": "共享端到端截止点，区分原子核验完成与已超时回退；增加真实负收益与互斥路径",
       "acceptance": "同一时限、相同查询授权和独立穷举。记录已尝试回执，不提前宣称最优",
       "dependencies": [
         "BUILD-083"
+      ],
+      "evidence": [
+        "D:/gpt/outputs/GEO-SYSTEM-BUILD-084"
+      ],
+      "blockers": [],
+      "commit_ref": "git log --grep=BUILD-084"
+    },
+    {
+      "id": "BUILD-085",
+      "priority": "P0",
+      "title": "段首先行词的独立语义与事实保真",
+      "status": "IN_PROGRESS",
+      "scope": "针对 OP_10A 的已知原命题遗漏失败建立可核对的同主体同条件语义证明",
+      "acceptance": "唯一先行词、并列主体、跨段条件、无改动对照，保持独立安全结论",
+      "dependencies": [
+        "BUILD-069",
+        "BUILD-071",
+        "BUILD-078"
       ],
       "evidence": [],
       "blockers": []
