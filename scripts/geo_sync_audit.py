@@ -106,12 +106,16 @@ def checked_digest(secret, path, lines):
     if path == ".secrets.baseline" and re.fullmatch(
         r'\s*"hashed_secret": "[a-f0-9]{40}",?', line
     ):
-        return secret.type == "Hex High Entropy String"
+        return secret.type in {"Hex High Entropy String", "Secret Keyword"}
     if secret.type != "Hex High Entropy String":
         return False
     if path == "scripts/geo_sync_audit.py" and re.fullmatch(
         r'\s*\("scripts/(?:run_geo_exp002_extension|run_sem002_r1)\.py", "[a-f0-9]{40}"\),',
         line,
+    ):
+        return True
+    if path == "research/results/negative-prerequisite-build084.json" and re.fullmatch(
+        r'\s*"source": "[a-f0-9]{64}",?', line
     ):
         return True
     if path.startswith("research/results/") and re.fullmatch(
