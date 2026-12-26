@@ -1,0 +1,224 @@
+{
+  "source_datasets": [
+    "cmrc",
+    "cngeo",
+    "miracl",
+    "scifact"
+  ],
+  "counts": {
+    "cmrc": {
+      "document_records": 3507,
+      "document_families": 3506,
+      "queries": 14363,
+      "queries_with_usable_judged_positives": 14363,
+      "queries_with_judged_competitors": 0,
+      "query_origins": {
+        "HUMAN_AUTHORED_READING_COMPREHENSION": 14363
+      },
+      "content_grade": "WIKIPEDIA_CONTEXT"
+    },
+    "miracl": {
+      "document_records": 6565,
+      "document_families": 2413,
+      "queries": 1705,
+      "queries_with_usable_judged_positives": 899,
+      "queries_with_judged_competitors": 721,
+      "query_origins": {
+        "HUMAN_AUTHORED_SEARCH_TASK": 1705
+      },
+      "content_grade": "WIKIPEDIA_PASSAGE"
+    },
+    "scifact": {
+      "document_records": 5183,
+      "document_families": 5183,
+      "queries": 1109,
+      "queries_with_usable_judged_positives": 1069,
+      "queries_with_judged_competitors": 0,
+      "query_origins": {
+        "SCIENTIFIC_CLAIM_ANNOTATION": 1109
+      },
+      "content_grade": "PUBLISHED_ABSTRACT"
+    },
+    "cngeo": {
+      "document_records": 0,
+      "document_families": 0,
+      "queries": 600,
+      "queries_with_usable_judged_positives": 0,
+      "queries_with_judged_competitors": 0,
+      "query_origins": {
+        "RELEASED_GEO_QUESTION_ORIGIN_UNCONFIRMED": 600
+      },
+      "content_grade": "NO_DOCUMENTS"
+    }
+  },
+  "all_document_records": 15255,
+  "all_source_family_groups": 11102,
+  "all_queries": 17777,
+  "query_without_within_split_positive": 1446,
+  "qrel_count": 21468,
+  "qrel_with_verified_literal_answer_span": 14334,
+  "approximate_duplicate_scan": {
+    "near_duplicate_candidate_pairs": 2,
+    "exact_duplicate_records": 2
+  },
+  "source_time_split": "UNAVAILABLE_CANNOT_USE_SNAPSHOT_AS_PUBLICATION_TIME",
+  "domain_isolation": "KNOWN_HOSTS_RECORDED_GROUP_SPLIT_IS_NOT_A_DOMAIN_HOLDOUT",
+  "verified_logged_user_query_count": 0,
+  "data_production_eligibility": false,
+  "raw_source_manifest": [
+    {
+      "source": "cmrc",
+      "path": "LICENCE",
+      "url": "https://raw.githubusercontent.com/ymcui/cmrc2018/c0eb1b6ba219847457e6af3180da722bbeb656af/LICENCE",
+      "size": 20131,
+      "sha256": "7abe19ec9bb73b36141b999b861d24ad855e808bafe0f81e84cce28556f6c297"
+    },
+    {
+      "source": "cmrc",
+      "path": "squad-style-data/cmrc2018_train.json",
+      "url": "https://raw.githubusercontent.com/ymcui/cmrc2018/c0eb1b6ba219847457e6af3180da722bbeb656af/squad-style-data/cmrc2018_train.json",
+      "size": 7408757,
+      "sha256": "5497aa2f81908e31d6b0e27d99b1f90ab63a8f58fa92fffe5d17cf62eba0c212"
+    },
+    {
+      "source": "cmrc",
+      "path": "squad-style-data/cmrc2018_dev.json",
+      "url": "https://raw.githubusercontent.com/ymcui/cmrc2018/c0eb1b6ba219847457e6af3180da722bbeb656af/squad-style-data/cmrc2018_dev.json",
+      "size": 3299139,
+      "sha256": "e9ff74231f05c230c6fa88b84441ee334d97234cbb610991cd94b82db00c7f1f"
+    },
+    {
+      "source": "cmrc",
+      "path": "squad-style-data/cmrc2018_trial.json",
+      "url": "https://raw.githubusercontent.com/ymcui/cmrc2018/c0eb1b6ba219847457e6af3180da722bbeb656af/squad-style-data/cmrc2018_trial.json",
+      "size": 800221,
+      "sha256": "f3fae95b57da8e03afb2b57467dd221417060ef4d82db13bf22fc88589f3a6f3"
+    },
+    {
+      "source": "cngeo",
+      "path": "LICENSE",
+      "url": "https://raw.githubusercontent.com/litonglab/CNGEO/afa5604f2c3a9a5ed1fbcdb4726f1f43a06a6ec3/LICENSE",
+      "size": 1070,
+      "sha256": "1242635024b940cec6248e81c5685eec73196b45ac75633e8c7e64c417ec93c0"
+    },
+    {
+      "source": "cngeo",
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/litonglab/CNGEO/afa5604f2c3a9a5ed1fbcdb4726f1f43a06a6ec3/README.md",
+      "size": 7794,
+      "sha256": "cd6ebf2edbdd5b4b345f6b48a790f186325842a4dd9c82ead4568938b143b785"
+    },
+    {
+      "source": "cngeo",
+      "path": "dataset/education_and_academia.csv",
+      "url": "https://raw.githubusercontent.com/litonglab/CNGEO/afa5604f2c3a9a5ed1fbcdb4726f1f43a06a6ec3/dataset/education_and_academia.csv",
+      "size": 6587,
+      "sha256": "b9bdb71aed7f3cf19e8058ab76b4c75dfb454b36930105733c1ae67a4dc57b84"
+    },
+    {
+      "source": "cngeo",
+      "path": "dataset/finance_and_investment.csv",
+      "url": "https://raw.githubusercontent.com/litonglab/CNGEO/afa5604f2c3a9a5ed1fbcdb4726f1f43a06a6ec3/dataset/finance_and_investment.csv",
+      "size": 6686,
+      "sha256": "21f257e17e2a4192329e0fd8df92d2ebaa5635b19607f76456307e28fd9983b6"
+    },
+    {
+      "source": "cngeo",
+      "path": "dataset/healthcare.csv",
+      "url": "https://raw.githubusercontent.com/litonglab/CNGEO/afa5604f2c3a9a5ed1fbcdb4726f1f43a06a6ec3/dataset/healthcare.csv",
+      "size": 6036,
+      "sha256": "f8137a2b449442407a58e70b0e27f44b9f6b0e5fe161dca2c4fee12a69aac381"
+    },
+    {
+      "source": "cngeo",
+      "path": "dataset/law_and_government.csv",
+      "url": "https://raw.githubusercontent.com/litonglab/CNGEO/afa5604f2c3a9a5ed1fbcdb4726f1f43a06a6ec3/dataset/law_and_government.csv",
+      "size": 6063,
+      "sha256": "e4534b150e45813b15c12952fa8dd8635c24935cd7fccc2b5a17a1e03a2af99c"
+    },
+    {
+      "source": "cngeo",
+      "path": "dataset/life_culture_and_society.csv",
+      "url": "https://raw.githubusercontent.com/litonglab/CNGEO/afa5604f2c3a9a5ed1fbcdb4726f1f43a06a6ec3/dataset/life_culture_and_society.csv",
+      "size": 7252,
+      "sha256": "0982d454dc3ddb198692c3b6d1fef204fd4c47da876c1ea955926c44b62aa969"
+    },
+    {
+      "source": "cngeo",
+      "path": "dataset/technology_and_digital.csv",
+      "url": "https://raw.githubusercontent.com/litonglab/CNGEO/afa5604f2c3a9a5ed1fbcdb4726f1f43a06a6ec3/dataset/technology_and_digital.csv",
+      "size": 7035,
+      "sha256": "373177a14d403a17d2c85992369e6483692cc2c85d01c4324f2914e6b0a9b270"
+    },
+    {
+      "source": "miracl",
+      "path": "miracl-v1.0-zh/qrels/qrels.miracl-v1.0-zh-train.tsv",
+      "url": "https://huggingface.co/datasets/miracl/miracl/resolve/5be20db9509754dadad47689368639fcec739c00/miracl-v1.0-zh/qrels/qrels.miracl-v1.0-zh-train.tsv",
+      "size": 314756,
+      "sha256": "0ad7a35722803798058be9e4a8690b74b255591539f51827d49a1849a8585ee9"
+    },
+    {
+      "source": "miracl",
+      "path": "miracl-v1.0-zh/topics/topics.miracl-v1.0-zh-train.tsv",
+      "url": "https://huggingface.co/datasets/miracl/miracl/resolve/5be20db9509754dadad47689368639fcec739c00/miracl-v1.0-zh/topics/topics.miracl-v1.0-zh-train.tsv",
+      "size": 57079,
+      "sha256": "29b48dce378550889a87f27f81cba2ed5cae345052dd63d576e6ec7d7e933aeb"
+    },
+    {
+      "source": "miracl",
+      "path": "miracl-v1.0-zh/qrels/qrels.miracl-v1.0-zh-dev.tsv",
+      "url": "https://huggingface.co/datasets/miracl/miracl/resolve/5be20db9509754dadad47689368639fcec739c00/miracl-v1.0-zh/qrels/qrels.miracl-v1.0-zh-dev.tsv",
+      "size": 94140,
+      "sha256": "5546474d3dc8139014e6571e9f4041848bb0a314ca6d2d4bac708174d71c59eb"
+    },
+    {
+      "source": "miracl",
+      "path": "miracl-v1.0-zh/topics/topics.miracl-v1.0-zh-dev.tsv",
+      "url": "https://huggingface.co/datasets/miracl/miracl/resolve/5be20db9509754dadad47689368639fcec739c00/miracl-v1.0-zh/topics/topics.miracl-v1.0-zh-dev.tsv",
+      "size": 16903,
+      "sha256": "5b284a9aabf08bb2d1c88ed7ea276025c9d23846457c5350dc8d391b5e0d0a13"
+    },
+    {
+      "source": "miracl_corpus",
+      "path": "miracl-corpus-v1.0-zh/docs-0.jsonl.gz",
+      "url": "https://huggingface.co/datasets/miracl/miracl-corpus/resolve/d921ec7e349ce0d28daf30b2da9da5ee698bef0d/miracl-corpus-v1.0-zh/docs-0.jsonl.gz",
+      "size": 97061486,
+      "sha256": "b036ba6a927a4598b314de55a1de200d2a619b28b4327f49e97ec4233d324827"
+    },
+    {
+      "source": "scifact",
+      "path": "README.md",
+      "url": "https://huggingface.co/datasets/BeIR/scifact/resolve/b3b5335604bf5ee3c4447671af975ea25143d4f5/README.md",
+      "size": 10407,
+      "sha256": "b5f57be1839fdb75867073986a019a78afe0a149950f79d1165509efc5e5cf2f"
+    },
+    {
+      "source": "scifact",
+      "path": "corpus/corpus-00000-of-00001.parquet",
+      "url": "https://huggingface.co/datasets/BeIR/scifact/resolve/b3b5335604bf5ee3c4447671af975ea25143d4f5/corpus/corpus-00000-of-00001.parquet",
+      "size": 4469916,
+      "sha256": "243324b35f03d82bd6d98a5f575966876e86cad7ce16e5333a35b1b793dc4f45"
+    },
+    {
+      "source": "scifact",
+      "path": "queries/queries-00000-of-00001.parquet",
+      "url": "https://huggingface.co/datasets/BeIR/scifact/resolve/b3b5335604bf5ee3c4447671af975ea25143d4f5/queries/queries-00000-of-00001.parquet",
+      "size": 64982,
+      "sha256": "1c37956c5dc8b810b60302323c24d1a9e79e26411ba8f5ad9d0888642e2a9034"
+    },
+    {
+      "source": "scifact_qrels",
+      "path": "train.tsv",
+      "url": "https://huggingface.co/datasets/BeIR/scifact-qrels/resolve/2938d17dc3b09882fdb8c12bbbe2e2dc0e75a029/train.tsv",
+      "size": 14502,
+      "sha256": "a53f2114831916c096b6c37d9e54da68cef4efdcdbd5ed46533601af972acf1d"
+    },
+    {
+      "source": "scifact_qrels",
+      "path": "test.tsv",
+      "url": "https://huggingface.co/datasets/BeIR/scifact-qrels/resolve/2938d17dc3b09882fdb8c12bbbe2e2dc0e75a029/test.tsv",
+      "size": 5389,
+      "sha256": "0864bb985e0ca2367ba217977e72004d549054b2b06666ed9d4825ac7c21284c"
+    }
+  ]
+}
