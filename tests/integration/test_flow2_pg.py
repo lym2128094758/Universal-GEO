@@ -48,6 +48,25 @@ def test_plan_snapshot_review_feedback_and_scoped_approval(db):
             run["counts"]["model_calls"] == 0
             and len({a["version_id"] for a in run["rounds"]}) == 5
         )
+        second_window = {**doc, "revision": 1, "queries": [doc["query"], "临时查询"]}
+        payload = {
+            "space": s,
+            "execution_id": run["execution_id"],
+            "round": 2,
+            "action": "accept",
+        }
+        assert post("flow/draft", base=0, **second_window) == 1
+        conflict = c.post("/api/flow/feedback", json=payload)
+        assert conflict.status_code == 409
+        assert "草稿" in conflict.json()["detail"]
+        assert len(store.read(s, "article", name, history=True)) == 1
+        assert not store.read(s, "flow_feedback", run["execution_id"])
+        assert (
+            store.read(s, "draft", name)[0]["body"]["queries"]
+            == second_window["queries"]
+        )
+
+        post("flow/draft", base=1, **(second_window | {"queries": [doc["query"]]}))
         f = post(
             "flow/feedback", execution_id=run["execution_id"], round=2, action="accept"
         )

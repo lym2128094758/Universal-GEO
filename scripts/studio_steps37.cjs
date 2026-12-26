@@ -42,7 +42,20 @@ async function run(){
   await p.locator('[data-act=inspectRound][data-k="2"]').first().click();
   assert.equal(await panel.innerText(),text);
   assert.deepEqual(errors,[]);
-  fs.writeFileSync(path.join(out,"逐轮复核.json"),JSON.stringify({rounds,unmatched:row,historyMatches:true,errors},null,2),{flag:"wx"});
+  const other=await browser.newPage();
+  const source=await (await other.request.get(origin+"/api/project?space="+encodeURIComponent("研究草稿"))).json();
+  const article=source.articles.find(a=>a.name==="逐轮对照");
+  const draft={...article.body,space:"研究草稿",name:article.name,revision:article.revision,base:0,
+               queries:[...article.body.queries,"另一窗口追加问题"]};
+  const saved=await other.request.post(origin+"/api/flow/draft",{data:draft});
+  assert.equal(saved.status(),200);
+  const waiting=p.waitForResponse(r=>r.url().endsWith("/api/flow/feedback"));
+  await click("flowAccept");
+  const refused=await waiting;
+  assert.equal(refused.status(),409);
+  assert.match(await p.locator("main .error").innerText(),/核对待恢复的草稿/);
+  await other.close();
+  fs.writeFileSync(path.join(out,"逐轮复核.json"),JSON.stringify({rounds,unmatched:row,historyMatches:true,competingDraftStatus:refused.status(),errors},null,2),{flag:"wx"});
  }finally{await browser.close()}
 }
 run().catch(e=>{console.error(e.stack.slice(0,600));process.exitCode=1});

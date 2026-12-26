@@ -116,6 +116,11 @@ def test_adjacent_and_cumulative_in_real_browser(db, tmp_path, monkeypatch):
         assert run["counts"]["model_calls"] == 0 and not run["publication"]
         assert len(run["rounds"]) >= 2
         assert len(store.read(space, "article", name, history=True)) == 1
+        assert not store.read(space, "flow_feedback", run["execution_id"])
+        assert (
+            store.read(space, "draft", name)[0]["body"]["queries"][-1]
+            == "另一窗口追加问题"
+        )
         for i, r in enumerate(run["rounds"]):
             v = r["step_change"]
             assert v["reference"] == ("PREVIOUS_ACCEPTABLE" if i else "ORIGINAL")

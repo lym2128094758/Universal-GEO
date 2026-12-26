@@ -83,3 +83,4 @@
 055-01,合并多查询局部评估的重复解析,TESTED,src/geo/experiments/r1_gain.py,见 BUILD-055 阶段验收
 056-01,组合优化历史按页浏览和按需读取,TESTED,src/geo/studio/flow.py,见 BUILD-056 阶段验收
 057-01,组合优化启动时按需读取作用域选项,TESTED,src/geo/studio/research2.py,见 BUILD-057 阶段验收
+058-01,接纳优化结果前保护待恢复草稿,TESTED,src/geo/studio/flow.py,见 BUILD-058 阶段验收

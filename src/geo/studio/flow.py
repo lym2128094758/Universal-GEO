@@ -11,6 +11,7 @@ from difflib import SequenceMatcher
 from html import escape
 from uuid import uuid4
 
+from fastapi import HTTPException
 from sqlalchemy import text as sql
 from sqlalchemy.exc import IntegrityError
 
@@ -634,6 +635,25 @@ def export(doc, fmt):
     return buffer.getvalue()
 
 
+class DraftNeedsReview(Conflict):
+    """An unpublished draft still differs from the saved article."""
+
+
+def require_resolved_draft(store, space, name, revision, doc):
+    rows = store.read(space, "draft", name)
+    if not rows or rows[0]["body"].get("revision") != revision:
+        return
+    draft = rows[0]["body"]
+    fields = ("text", "format", "query", "frozen")
+    queries = doc.get("queries", [doc["query"]] if doc.get("query") else [])
+    if (
+        any(draft.get(field) != doc.get(field) for field in fields)
+        or draft.get("queries", queries) != queries
+        or draft.get("origin", doc.get("origin")) != doc.get("origin")
+    ):
+        raise DraftNeedsReview("请先回编辑器核对待恢复的草稿，再重新生成计划")
+
+
 def feedback(store, p):
     s = p["space"]
     key = p["execution_id"]
@@ -658,6 +678,7 @@ def feedback(store, p):
         doc = document(locked, s, r["name"], r["revision"])
         revision = r["revision"]
         if accepted:
+            require_resolved_draft(locked, s, r["name"], revision, doc)
             if resources(locked, s, r["scope"])[2] != r["stamp"]:
                 raise Conflict("authorization changed")
             doc = {
@@ -787,7 +808,10 @@ def install(app, store, *, root=None):
 
     @app.post("/api/flow/feedback")
     def decide_feedback(p: dict):
-        return feedback(store, p)
+        try:
+            return feedback(store, p)
+        except DraftNeedsReview as exc:
+            raise HTTPException(409, str(exc)) from exc
 
     @app.get("/api/flow/runs")
     def runs(space: str, name: str):
