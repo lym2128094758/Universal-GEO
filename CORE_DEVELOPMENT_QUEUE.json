@@ -321,13 +321,30 @@
       "id": "BUILD-082",
       "priority": "P1",
       "title": "真实长文编辑下的规划预算对照",
-      "status": "IN_PROGRESS",
+      "status": "TESTED",
       "scope": "冻结同一长文、授权、查询和文本编辑步数，比较实际改文、核验及安全回退",
       "acceptance": "列出证据窗口、运行时间、求解状态、节点单位、最终覆盖和缺测，不混报最优性",
       "dependencies": [
         "BUILD-070",
         "BUILD-080",
         "BUILD-081"
+      ],
+      "evidence": [
+        "D:/gpt/outputs/GEO-SYSTEM-BUILD-082"
+      ],
+      "blockers": [],
+      "commit_ref": "git log --grep=BUILD-082"
+    },
+    {
+      "id": "BUILD-083",
+      "priority": "P1",
+      "title": "长期规划的候选竞争与公平预算",
+      "status": "IN_PROGRESS",
+      "scope": "构造同一长文上的互斥、零/负前置和真实多分支；统一端到端时间与安全检查点",
+      "acceptance": "与独立可行路径穷举核对，明确缺失备选、实际达到的预算与求解状态",
+      "dependencies": [
+        "BUILD-082",
+        "BUILD-079"
       ],
       "evidence": [],
       "blockers": []
