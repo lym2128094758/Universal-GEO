@@ -1,5 +1,5 @@
-# BUILD-133 · READY
+# BUILD-134 · READY
 
-BUILD-132 · 12 族×七组合×两额度×五个顺序臂共 840 个隔离实库分配。672 个实编分配在第一操作前止步，正式策略协同和顺序收益暂不可估。 [七组正式策略组合可执行性](research/factorial-build132.md)
+BUILD-133 · DuRetrieval 公开 dev 本机核对 2,000 条百度搜索问题、9,839 条判断、100,001 条段落记录。48 问 BM25 小候选池实测已留回执。 [真实中文搜索与检索判断](research/duretrieval-build133.md)
 
-接续 GEO-REAL-V2，增加真实中文搜索与判断。
+接续 GEO-REAL-009，科研验收与独立审核校准。

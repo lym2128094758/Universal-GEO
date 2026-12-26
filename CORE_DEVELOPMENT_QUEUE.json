@@ -1300,11 +1300,30 @@
       "id": "BUILD-133",
       "priority": "P0",
       "title": "增加真实中文搜索与判断",
-      "status": "READY",
+      "status": "TESTED",
       "scope": "GEO-REAL-V2",
       "acceptance": "增加真实中文搜索与判断",
       "dependencies": [
         "BUILD-132"
+      ],
+      "evidence": [
+        "research/results/duretrieval-build133.json",
+        "research/duretrieval-build133.md"
+      ],
+      "blockers": [
+        "公开分片无原完整文章、站点和时间；未取得官方完整测试拆分。"
+      ],
+      "commit_ref": "git log --grep=BUILD-133"
+    },
+    {
+      "id": "BUILD-134",
+      "priority": "P0",
+      "title": "科研验收与独立审核校准",
+      "status": "READY",
+      "scope": "GEO-REAL-009",
+      "acceptance": "科研验收与独立审核校准",
+      "dependencies": [
+        "BUILD-133"
       ],
       "evidence": [],
       "blockers": []
