@@ -15,6 +15,6 @@
 
 ## 研发与交付
 
-在隔离 PostgreSQL 上运行相关测试。使用 [同步规范](docs/github-sync.md) 校验并更新指定 GitHub 私有仓库。研究材料的版本、来源与复现方法见 [历史研究索引](research/README.md)。
+在隔离 PostgreSQL 上运行相关测试。按 [同步规范](docs/github-sync.md) 更新指定 GitHub 私有仓库，研发审查从该仓库的总报告进入。研究材料的版本、来源与复现方法见 [历史研究索引](research/README.md)。
 
 工作台支持离线研究和人工验收。真实平台收益、独立人工金标与生产结算仍需对应证据。
