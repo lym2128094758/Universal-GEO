@@ -1077,14 +1077,20 @@
       "id": "BUILD-124",
       "priority": "P0",
       "title": "文章族统计与因果边界",
-      "status": "READY",
+      "status": "TESTED",
       "scope": "GEO-REAL-V2",
       "acceptance": "文章族统计与因果边界",
       "dependencies": [
         "BUILD-123"
       ],
-      "evidence": [],
-      "blockers": []
+      "evidence": [
+        "research/results/family-statistics-build124.json",
+        "research/family-statistics-build124.md"
+      ],
+      "blockers": [
+        "历史缺独立处理前协变量，未计算 CUPED。"
+      ],
+      "commit_ref": "git log --grep=BUILD-124"
     },
     {
       "id": "BUILD-125",

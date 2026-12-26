@@ -1,6 +1,6 @@
 # 研发进度
 
-当前本机部署 BUILD-086，研发进度至 BUILD-123。指定私有仓库已完成首次同步。局部任务、待验收项目与历史日志分别在 [核心队列](CORE_DEVELOPMENT_QUEUE.md)、[执行状态](ACTIVE_WORK_PACKAGE.md) 和 [历史进度](SYSTEM_BUILD_PROGRESS.md)。
+当前本机部署 BUILD-086，研发进度至 BUILD-124。指定私有仓库已完成首次同步。局部任务、待验收项目与历史日志分别在 [核心队列](CORE_DEVELOPMENT_QUEUE.md)、[执行状态](ACTIVE_WORK_PACKAGE.md) 和 [历史进度](SYSTEM_BUILD_PROGRESS.md)。
 
 |阶段|已完成内容|主要证据|
 |---|---|---|
@@ -74,3 +74,5 @@ BUILD-121 · 隔离实库对 12 个中文维基文章族完成 216 次筛查。1
 BUILD-122 · 按发布修订和哈希回读 3,610 条英文匿名真实搜索问题，全部带简答。该批没有正文关联、相关性或查询时间。 [真实搜索日志来源补充](REAL_DATASET_STATUS.md)
 
 BUILD-123 · 回放 108 问、八臂共 864 条。G04 新实库复跑找到 24 个首步候选，完成 48 个状态探查，均未超过原稿；G07 两份通过稿的选稿增益仍为零。 [21 层链路审计](OPTIMIZATION_EFFECTIVENESS.md)
+
+BUILD-124 · 两份历史检索视图的原稿覆盖在 9 问不同。按各自原稿对照后，七臂正式保留视图均零差，G04–G06 无核验改稿估计。统计程序区分零方差、缺测及计划功效。 [文章族统计与配对功效](research/family-statistics-build124.md)
