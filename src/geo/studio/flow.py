@@ -29,6 +29,7 @@ from geo.build_planning.search import ALGORITHMS
 from geo.build_strategy import catalog, execute, fingerprint
 from geo.build_strategy.engine import CONCLUSION, FACTS, NUMBER
 from geo.build_strategy.engine import VERSION as EXECUTOR_VERSION
+from geo.build_strategy.extractive_summary import TITLE, summary_points
 from geo.build_strategy.faq_repair import FAQ_ITEM, source_pair
 from geo.build_verify import verify
 from geo.studio import recall17
@@ -50,6 +51,7 @@ OPS = {o["operation_id"]: o for o in catalog()["operations"]}
 ALLOWED = [
     "01A",
     "01B",
+    "02B",
     "03C",
     "04A",
     "04B",
@@ -75,7 +77,7 @@ EXECUTION_CONTRACT = {
     "executor": EXECUTOR_VERSION,
     "evaluation": EVALUATION_VERSION,
     "prediction": PREDICTION_VERSION,
-    "studio_routes": "103",
+    "studio_routes": "103-summary",
 }
 MODES = (
     "自动推荐",
@@ -275,6 +277,15 @@ def choices(state, context, blocked):
     safe_prose = not re.search(
         r"(?m)^[ \t]*(?:`{3}|~{3}|<|={3,}[ \t]*\r?$|-{3,}[ \t]*\r?$)", t
     )
+    summary_title = (
+        TITLE.match(t)
+        if safe_prose
+        and state["format"] == "markdown"
+        and not state["done"]
+        and context.get("mode") in ("人工指定", "单策略实验")
+        and OPS["OP_02B"]["parent_strategy_id"] in context["strategies"]
+        else None
+    )
     faq_matches = (
         list(FAQ_ITEM.finditer(t))
         if safe_prose
@@ -345,6 +356,8 @@ def choices(state, context, blocked):
                     codes.append("09C")
                 elif not target.startswith(("#", "**", "|")):
                     codes.extend(("09D", "15A", "15B", "15C", "15E"))
+        if summary_title and m.start() == summary_title.end():
+            codes.append("02B")
         if marker and marker.start() == m.start():
             codes.append("01A")
         for code in codes:
@@ -522,6 +535,26 @@ def choices(state, context, blocked):
             }
             if matrix:
                 data["comparison_matrix"] = True
+            if code == "02B":
+                diagnosis = execute("OP_02A", data)
+                if diagnosis["status"] != "DIAGNOSED":
+                    omitted[op] = diagnosis["reason"]
+                    continue
+                extracted = {
+                    (p["start"], p["end"], p["text"])
+                    for p in diagnosis["details"]["points"]
+                }
+                points = summary_points(t)
+                if not points or any(
+                    (a, b, quote) not in extracted
+                    or any(a < hi and lo < b for lo, hi in state["frozen"])
+                    for a, b, quote in points
+                ):
+                    omitted[op] = "UNBOUND_EXTRACTIVE_SUMMARY"
+                    continue
+                data["points"] = [quote for _, _, quote in points]
+                data["completed"].append("OP_02A")
+                data["literal_summary"] = True
             if code == "03C":
                 data["literal_faq_repair"] = True
             if code == "05A":
@@ -530,6 +563,13 @@ def choices(state, context, blocked):
                 data["entity_anchor"] = re.split("[：:，,]", target, maxsplit=1)[-1][:2]
             hits = []
             prerequisite = None
+            if code == "02B":
+                prerequisite = {
+                    "operation": "OP_02A",
+                    "status": "DIAGNOSED",
+                    "source_sha256": version,
+                    "source_spans": [[a, b] for a, b, _ in points],
+                }
             if code == "04C":
                 data["completed"].append("OP_04A")
                 prerequisite = table
@@ -729,6 +769,7 @@ def audit_candidate(state, original, ctx, allowed, pick):
         source_sha256=fingerprint(before),
         patches=patches,
         allow_parameter_table=pick["operation"] == "OP_04A" and before == original,
+        allow_extractive_summary=pick["operation"] == "OP_02B" and before == original,
         queries=ctx["queries"],
         **note_options,
     )
@@ -736,6 +777,7 @@ def audit_candidate(state, original, ctx, allowed, pick):
     issues = list(audit["findings"])
     if not (
         audit.get("table_projection")
+        or audit.get("extractive_summary")
         or audit.get("parameter_note")
         and before == original
     ):
@@ -756,6 +798,18 @@ def audit_candidate(state, original, ctx, allowed, pick):
                 "document": "candidate",
             }
         )
+    if pick["operation"] == "OP_02B" and not audit.get("extractive_summary"):
+        verdict = "BLOCKED"
+        issues.append(
+            {
+                "code": "UNVERIFIED_EXTRACTIVE_SUMMARY",
+                "detail": "摘要缺少完整工况句和原件区间的独立投影证明",
+                "start": None,
+                "end": None,
+                "severity": verdict,
+                "document": "candidate",
+            }
+        )
     postcheck = None
     if projection := audit.get("table_projection"):
         postcheck = {
@@ -763,6 +817,13 @@ def audit_candidate(state, original, ctx, allowed, pick):
             "status": verdict,
             "candidate_sha256": audit["candidate_sha256"],
             **projection,
+        }
+    elif proof := audit.get("extractive_summary"):
+        postcheck = {
+            "operation": "WP13_EXTRACTIVE_SUMMARY",
+            "status": verdict,
+            "candidate_sha256": audit["candidate_sha256"],
+            **proof,
         }
     elif proof := audit.get("parameter_note"):
         postcheck = {

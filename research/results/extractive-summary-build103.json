@@ -1,0 +1,37 @@
+{
+  "work_package": "BUILD-103",
+  "scope": "OFFLINE_EXACT_CONDITIONED_SUMMARY_PROJECTION",
+  "authorized_mode": [
+    "MANUALLY_SPECIFIED",
+    "SINGLE_STRATEGY_EXPERIMENT"
+  ],
+  "proof": [
+    "source_digest",
+    "patch_replay",
+    "frozen_ranges",
+    "unique_full_conditioned_paragraphs",
+    "source_spans"
+  ],
+  "workbench_scenarios": 6,
+  "accepted_versions": [
+    2
+  ],
+  "planning_controls": [
+    "frozen_source",
+    "duplicate_point",
+    "alternate_value",
+    "exception_context",
+    "unrelated_query"
+  ],
+  "independent_candidate_controls": [
+    "changed_unit",
+    "changed_quantity",
+    "deleted_condition",
+    "without_projection_option"
+  ],
+  "registered_operations": 62,
+  "studio_routes": 28,
+  "targeted_tests": 51,
+  "publication": false,
+  "production_effect": null
+}

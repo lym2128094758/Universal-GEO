@@ -10,6 +10,7 @@ from hashlib import sha256
 from math import ceil, isfinite
 from pathlib import Path
 
+from geo.build_strategy.extractive_summary import TITLE, summary_points
 from geo.build_strategy.faq_repair import PLACEHOLDER, source_pair
 from geo.build_strategy.parameter_matrix import (
     conditioned_headings,
@@ -19,7 +20,7 @@ from geo.build_strategy.parameter_matrix import (
 from geo.strategies.loader import load_seed
 from geo.verification.numeric_normalizer import normalize as normalize_units
 
-VERSION = "offline-ops-1.2.2"
+VERSION = "offline-ops-1.2.3"
 ROUTES = {
     "MOVE": "01A 01B",
     "CONSTRAINED": "01C 02B 02C 03B 03C 05A 05B 06B 11B 11C 12C 14A",
@@ -703,6 +704,14 @@ def _replacement(code, p, facts):
         brief = "摘要：" + "".join(points)
         require(len(brief) <= 200 and _matches(q, brief), "SUMMARY_MISMATCH")
         if code == "02B":
+            if p.get("literal_summary") is True:
+                title = TITLE.match(t)
+                require(
+                    title
+                    and a == title.end()
+                    and points == [quote for _, _, quote in summary_points(t)],
+                    "UNBOUND_EXTRACTIVE_SUMMARY",
+                )
             require(
                 not SUMMARY.search(t)
                 and p.get("signals", {}).get("historical_protected") is not True,
@@ -1148,7 +1157,9 @@ def execute(operation_id: str, payload: dict) -> dict:
         result, details = _plan(operation_id, payload)
         if ROUTE[operation_id] not in EDIT:
             return {**out, "status": result, "details": details}
-        if (
+        if operation_id == "OP_02B" and payload.get("literal_summary") is True:
+            details["source"] = "EXTRACTIVE_SOURCE"
+        elif (
             operation_id == "OP_05A"
             and payload.get("literal_definition") is True
             or operation_id == "OP_03C"

@@ -6,6 +6,7 @@ from dataclasses import asdict, replace
 from datetime import UTC, datetime
 from hashlib import sha256
 
+from geo.build_strategy.extractive_summary import TITLE, summary_points
 from geo.build_verify.table_projection import (
     independently_match_note,
     independently_project,
@@ -19,7 +20,7 @@ from geo.verification.evidence_alignment import (
 )
 from geo.verification.independent_shadow import ClaimExtractor, Evidence
 
-VERSION = "geo-verify-build-102"
+VERSION = "geo-verify-build-103"
 SCOPE = re.compile(
     r"仅限|只限|仅|前提|如果|必须|否则|不得|不含|不提供|未|不|除外|例外|除非|禁止|须|限于|适用|截至|有效至|到期|撤销"
 )
@@ -145,6 +146,7 @@ def verify(
     nli=None,
     allow_parameter_table=False,
     parameter_note_binding=None,
+    allow_extractive_summary=False,
     queries=(),
 ):
     """Evaluate authorized claims only. Caller supplies server-resolved evidence.
@@ -246,12 +248,40 @@ def verify(
             if len(matching) == 1:
                 evidence += (replace(matching[0], data="注：".encode() + raw),)
                 note = {**proof, "evidence_reference": matching[0].reference}
+    summary = None
+    if (
+        allow_extractive_summary
+        and not items
+        and source_sha256 == actual
+        and patches
+        and len(patches) == 1
+        and (title := TITLE.match(original))
+    ):
+        (patch,) = patches
+        points = summary_points(original)
+        prefix = "摘要：" + "".join(quote for _, _, quote in points)
+        if (
+            points
+            and patch["start"] == title.end()
+            and patch["end"] == original.find("\n\n", title.end())
+            and patch["after"] == prefix + "\n\n" + patch["before"]
+            and not any(lo < b and a < hi for a, b, _ in points for lo, hi in locks)
+            and not re.search(r"(?m)^[#* \t]*(?:摘要|要点|概述)[：: ]", original)
+        ):
+            summary = {
+                "start": patch["start"],
+                "end": patch["start"] + len(prefix) + 2,
+                "source_spans": [[a, b] for a, b, _ in points],
+            }
     # Only the independently proven insertion is removed from the prose view.
     # The original candidate has already undergone byte binding and freeze replay.
-    audited_prose = (
-        candidate[: projection.start] + candidate[projection.end :]
+    removed = (
+        (projection.start, projection.end)
         if projection
-        else candidate
+        else ((summary["start"], summary["end"]) if summary else None)
+    )
+    audited_prose = (
+        candidate[: removed[0]] + candidate[removed[1] :] if removed else candidate
     )
     audit = compare_evidence(
         original, audited_prose, evidence=evidence, as_of=now, frozen_intact=not failure
@@ -262,11 +292,12 @@ def verify(
             continue
         span = raw.get("candidate_span")
         start, end = (offsets[v] for v in span) if span else (None, None)
-        if projection and start is not None:
-            if start >= projection.start:
-                start += projection.end - projection.start
-            if end > projection.start:
-                end += projection.end - projection.start
+        if removed and start is not None:
+            begin, finish = removed
+            if start >= begin:
+                start += finish - begin
+            if end > begin:
+                end += finish - begin
         finding(
             raw["code"], "原文与授权证据比对发现差异", start, end, str(raw["verdict"])
         )
@@ -375,6 +406,7 @@ def verify(
         "candidate_sha256": sha256(candidate.encode()).hexdigest(),
         **({"table_projection": asdict(projection)} if projection is not None else {}),
         **({"parameter_note": note} if note is not None else {}),
+        **({"extractive_summary": summary} if summary is not None else {}),
         "source_facts": _facts(original, "SOURCE"),
         "candidate_facts": _facts(candidate, "CANDIDATE"),
         "alignment": audit["alignments"],
