@@ -1262,11 +1262,30 @@
       "id": "BUILD-131",
       "priority": "P0",
       "title": "独立开发与冻结测试的保守收益校准",
-      "status": "READY",
+      "status": "TESTED",
       "scope": "GEO-REAL-006",
       "acceptance": "独立开发与冻结测试的保守收益校准",
       "dependencies": [
         "BUILD-130"
+      ],
+      "evidence": [
+        "research/results/gain-calibration-build131.json",
+        "research/gain-calibration-build131.md"
+      ],
+      "blockers": [
+        "缺外部语义、人审和长期平台观测。"
+      ],
+      "commit_ref": "git log --grep=BUILD-131"
+    },
+    {
+      "id": "BUILD-132",
+      "priority": "P0",
+      "title": "七组正式策略因子组合隔离执行",
+      "status": "READY",
+      "scope": "GEO-REAL-005",
+      "acceptance": "七组正式策略因子组合隔离执行",
+      "dependencies": [
+        "BUILD-131"
       ],
       "evidence": [],
       "blockers": []
