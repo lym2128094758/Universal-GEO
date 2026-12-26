@@ -430,15 +430,17 @@ act.knowledge = (i) => {
       field("end", "失效日", r.end) +
       field("grade", "来源等级", r.grade || "待核实") +
       '<label><input id="auth" type="checkbox"> 本地使用已授权</label><label><input id="reviewed" type="checkbox"> 已人工核对原句，仅供本地研究</label>' +
-      '<label><input id="exclusiveFact" type="checkbox"> 此完整原句是已核实的独家事实</label>',
+      '<label><input id="exclusiveFact" type="checkbox"> 此完整原句是已核实的独家事实</label>' +
+      '<label><input id="redactedFact" type="checkbox"> 匿名案例已完成脱敏复核</label>',
     "追加记录",
     async () => {
       const q = value("quote"),
         v = value("val");
-      const attr = value("attr"), exclusive = $("#exclusiveFact").checked;
+      const attr = value("attr"), exclusive = $("#exclusiveFact").checked, redacted = $("#redactedFact").checked;
       if (exclusive && (attr !== "tier_AB_unique_fact" || q !== v ||
           (r.source_text && r.source_text !== r.quote && r.source_text !== q)))
         throw Error("独家事实需选择对应类型，并将完整证据原句填写为值");
+      if (redacted && !exclusive) throw Error("请先核实匿名案例的完整独家证据");
       if (
         !q.includes(v) ||
         !v ||
@@ -452,7 +454,7 @@ act.knowledge = (i) => {
         source: value("src"),
         subject: value("subject"),
         attribute: attr,
-        ...(attr === "tier_AB_unique_fact" ? { exclusive } : {}),
+        ...(attr === "tier_AB_unique_fact" ? { exclusive, redacted } : {}),
         value: v,
         quote: q,
         source_text: q,

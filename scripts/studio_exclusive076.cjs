@@ -33,6 +33,7 @@ async function main() {
     await page.check("#auth");
     await page.check("#reviewed");
     await page.check("#exclusiveFact");
+    if (process.env.GEO_REDACTED086_BROWSER === "1") await page.check("#redactedFact");
     const saved = post("save");
     await action("submit", page.locator("dialog")).click();
     assert.equal((await saved).status(), 200);
@@ -79,6 +80,7 @@ async function main() {
       evidence: run.rounds[0].prerequisite,
       execution_id: run.execution_id,
       independent_verdict: run.rounds[0].verdict,
+      operation: run.rounds[0].operation,
       algorithm: run.rounds[0].plan.algorithm,
       revision: 2,
       errors

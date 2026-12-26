@@ -515,7 +515,11 @@ def timeline(records, cutoff):
                                     )
                                 },
                                 **(
-                                    {"exclusive": True}
+                                    (
+                                        {"exclusive": True, "redacted": True}
+                                        if r.get("redacted") is True
+                                        else {"exclusive": True}
+                                    )
                                     if r["attribute"] == "tier_AB_unique_fact"
                                     and r.get("exclusive") is True
                                     and r["source_text"] == r["quote"] == r["value"]

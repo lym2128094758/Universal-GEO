@@ -53,13 +53,14 @@ ALLOWED = [
     "09B",
     "11A",
     "13B",
+    "13C",
     *recall17.FOLLOW,
 ]
 EXECUTION_CONTRACT = {
     "executor": EXECUTOR_VERSION,
     "evaluation": EVALUATION_VERSION,
     "prediction": PREDICTION_VERSION,
-    "studio_routes": "084",
+    "studio_routes": "086",
 }
 MODES = (
     "自动推荐",
@@ -139,6 +140,7 @@ def resources(store, space, scope):
                         "authorized": True,
                         "active": True,
                         **({"exclusive": True} if e.get("exclusive") is True else {}),
+                        **({"redacted": True} if e.get("redacted") is True else {}),
                         **(
                             {"fragment": True}
                             if (e["source"], e["version"], e["quote"]) in fragments
@@ -179,8 +181,8 @@ def short_diff(a, b):
     ]
 
 
-def exclusive_metric(fact, target, text, paragraph_counts):
-    """Bind one complete metric to an unambiguous named prose paragraph."""
+def exclusive_focus(code, fact, target, text, paragraph_counts):
+    """Bind one complete exclusive fact to a unique named prose paragraph."""
     value, subject = fact["value"], fact["subject"]
     if (
         fact.get("exclusive") is not True
@@ -191,19 +193,33 @@ def exclusive_metric(fact, target, text, paragraph_counts):
         or not target.endswith("。")
     ):
         return None
-    number = NUMBER.search(value, len(subject))
-    if not number:
-        return None
-    metric = value[: number.start()].strip()
-    if len(metric) < len(subject) + 2 or metric in text:
+    if code == "13B":
+        number = NUMBER.search(value, len(subject))
+        if not number:
+            return None
+        focus = value[: number.start()].strip()
+        if len(focus) < len(subject) + 2:
+            return None
+    else:
+        focus = subject + "匿名案例"
+        if (
+            fact.get("redacted") is not True
+            or not re.fullmatch(
+                re.escape(focus) + r"记录：一名参与者[一-鿿，、]{4,80}。", value
+            )
+            or re.search(
+                r"姓名|联系|住址|身份证|学号|电话|出生|就读|任职|病历|账号",
+                value[len(focus) :],
+            )
+        ):
+            return None
+    if focus in text:
         return None
     if subject not in paragraph_counts:
         paragraph_counts[subject] = len(
             re.findall(r"(?m)^" + re.escape(subject) + r"[^\r\n]*。\r?$", text)
         )
-    if paragraph_counts[subject] != 1:
-        return None
-    return metric
+    return focus if paragraph_counts[subject] == 1 else None
 
 
 def choices(state, context, blocked):
@@ -256,7 +272,7 @@ def choices(state, context, blocked):
             if "%" in target:
                 codes.append("06C")
             if not target.startswith(("#", "**", "|")):
-                codes.append("13B")
+                codes.extend(("13B", "13C"))
             if parent:
                 if heading and heading_depth == 2 and previous_depth == 1:
                     codes.append("09C")
@@ -319,10 +335,10 @@ def choices(state, context, blocked):
                 if (code == "06C" or code in recall17.FOLLOW) and f.get("fragment"):
                     omitted[op] = "INCOMPLETE_EVIDENCE"
                     continue
-                if code == "13B":
-                    metric = exclusive_metric(f, target, t, paragraph_counts)
-                    if not metric:
-                        omitted[op] = "EXCLUSIVE_METRIC_UNBOUND_OR_ALREADY_PRESENT"
+                if code in ("13B", "13C"):
+                    focus = exclusive_focus(code, f, target, t, paragraph_counts)
+                    if not focus:
+                        omitted[op] = "EXCLUSIVE_FACT_UNBOUND_OR_ALREADY_PRESENT"
                         continue
                 if code == "06C":
                     parsed = recall17.percentage(f, target)
@@ -363,7 +379,7 @@ def choices(state, context, blocked):
                 data["entity_anchor"] = re.split("[：:，,]", target, maxsplit=1)[-1][:2]
             hits = []
             prerequisite = None
-            if code == "13B":
+            if code in ("13B", "13C"):
                 binding = execute("OP_13A", data)
                 if binding["status"] != "BOUND" or binding["details"]["fact_ids"] != [
                     f["fact_id"]
@@ -378,8 +394,8 @@ def choices(state, context, blocked):
                     "fact_ids": binding["details"]["fact_ids"],
                 }
             for q in queries:
-                if code == "13B" and metric not in q:
-                    omitted[op] = "EXCLUSIVE_METRIC_QUERY_MISMATCH"
+                if code in ("13B", "13C") and focus not in q:
+                    omitted[op] = "EXCLUSIVE_FACT_QUERY_MISMATCH"
                     continue
                 if code == "09D" and f["value"] not in q:
                     continue
@@ -407,14 +423,8 @@ def choices(state, context, blocked):
                 "start": m.start(),
                 "facts": [f["fact_id"] for f in facts] + dependencies,
                 "output": picked,
-                **(
-                    {
-                        "prerequisite": prerequisite,
-                        "metric": metric[len(f["subject"]) :],
-                    }
-                    if prerequisite
-                    else {}
-                ),
+                **({"prerequisite": prerequisite} if prerequisite else {}),
+                **({"metric": focus[len(f["subject"]) :]} if code == "13B" else {}),
             }
             if len(found) >= 32:
                 return found, omitted
