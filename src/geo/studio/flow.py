@@ -24,7 +24,7 @@ from geo.build_planning.local_evaluation import (
 )
 from geo.build_planning.local_evaluation import VERSION as EVALUATION_VERSION
 from geo.build_strategy import catalog, execute, fingerprint
-from geo.build_strategy.engine import CONCLUSION, FACTS
+from geo.build_strategy.engine import CONCLUSION, FACTS, NUMBER
 from geo.build_strategy.engine import VERSION as EXECUTOR_VERSION
 from geo.build_verify import verify
 from geo.studio import recall17
@@ -49,12 +49,14 @@ ALLOWED = [
     "09A",
     "09B",
     "11A",
+    "13B",
     *recall17.FOLLOW,
 ]
 EXECUTION_CONTRACT = {
     "executor": EXECUTOR_VERSION,
     "evaluation": EVALUATION_VERSION,
     "prediction": PREDICTION_VERSION,
+    "studio_routes": "076",
 }
 MODES = (
     "自动推荐",
@@ -133,6 +135,7 @@ def resources(store, space, scope):
                         "tier": e["grade"],
                         "authorized": True,
                         "active": True,
+                        **({"exclusive": True} if e.get("exclusive") is True else {}),
                         **(
                             {"fragment": True}
                             if (e["source"], e["version"], e["quote"]) in fragments
@@ -173,6 +176,33 @@ def short_diff(a, b):
     ]
 
 
+def exclusive_metric(fact, target, text, paragraph_counts):
+    """Bind one complete metric to an unambiguous named prose paragraph."""
+    value, subject = fact["value"], fact["subject"]
+    if (
+        fact.get("exclusive") is not True
+        or fact.get("fragment")
+        or not value.startswith(subject)
+        or not target.startswith(subject)
+        or not re.fullmatch(r"[^。！？\r\n]+。", value)
+        or not target.endswith("。")
+    ):
+        return None
+    number = NUMBER.search(value, len(subject))
+    if not number:
+        return None
+    metric = value[: number.start()].strip()
+    if len(metric) < len(subject) + 2 or metric in text:
+        return None
+    if subject not in paragraph_counts:
+        paragraph_counts[subject] = len(
+            re.findall(r"(?m)^" + re.escape(subject) + r"[^\r\n]*。\r?$", text)
+        )
+    if paragraph_counts[subject] != 1:
+        return None
+    return metric
+
+
 def choices(state, context, blocked):
     t = state["text"]
     version = fingerprint(t)
@@ -189,6 +219,7 @@ def choices(state, context, blocked):
     omitted = {}
     seen = set()
     occurrences = Counter()
+    paragraph_counts = {}
     heading_depth = 0
     bindings = recall17.bound_headings(state, context["facts"])
     section = None
@@ -221,6 +252,8 @@ def choices(state, context, blocked):
         if safe_prose:
             if "%" in target:
                 codes.append("06C")
+            if not target.startswith(("#", "**", "|")):
+                codes.append("13B")
             if parent:
                 if heading and heading_depth == 2 and previous_depth == 1:
                     codes.append("09C")
@@ -283,6 +316,11 @@ def choices(state, context, blocked):
                 if (code == "06C" or code in recall17.FOLLOW) and f.get("fragment"):
                     omitted[op] = "INCOMPLETE_EVIDENCE"
                     continue
+                if code == "13B":
+                    metric = exclusive_metric(f, target, t, paragraph_counts)
+                    if not metric:
+                        omitted[op] = "EXCLUSIVE_METRIC_UNBOUND_OR_ALREADY_PRESENT"
+                        continue
                 if code == "06C":
                     parsed = recall17.percentage(f, target)
                     if parsed is None:
@@ -321,7 +359,25 @@ def choices(state, context, blocked):
             if code == "01A":
                 data["entity_anchor"] = re.split("[：:，,]", target, maxsplit=1)[-1][:2]
             hits = []
+            prerequisite = None
+            if code == "13B":
+                binding = execute("OP_13A", data)
+                if binding["status"] != "BOUND" or binding["details"]["fact_ids"] != [
+                    f["fact_id"]
+                ]:
+                    omitted[op] = binding["reason"] or "EXCLUSIVE_FACT_UNBOUND"
+                    continue
+                data["completed"].append("OP_13A")
+                prerequisite = {
+                    "operation": "OP_13A",
+                    "status": binding["status"],
+                    "source_sha256": version,
+                    "fact_ids": binding["details"]["fact_ids"],
+                }
             for q in queries:
+                if code == "13B" and metric not in q:
+                    omitted[op] = "EXCLUSIVE_METRIC_QUERY_MISMATCH"
+                    continue
                 if code == "09D" and f["value"] not in q:
                     continue
                 result = execute(op, {**data, "query": q})
@@ -348,6 +404,7 @@ def choices(state, context, blocked):
                 "start": m.start(),
                 "facts": [f["fact_id"] for f in facts] + dependencies,
                 "output": picked,
+                **({"prerequisite": prerequisite} if prerequisite else {}),
             }
             if len(found) >= 32:
                 return found, omitted
@@ -563,6 +620,9 @@ def simulate(ctx, state, *, preview=False, skip=()):
             "issues": audit["findings"] + full["findings"],
             "plan": report,
             "fact_ids": pick["facts"],
+            **(
+                {"prerequisite": pick["prerequisite"]} if "prerequisite" in pick else {}
+            ),
             "remaining": ctx["budget"] - spent - 1,
         }
         checks.append(row)

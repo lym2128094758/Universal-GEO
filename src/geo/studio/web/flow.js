@@ -49,7 +49,7 @@ export async function flowPage(c) {
    hint(r.recommendation?.reasons.join(" ")||"按指定算法执行")+
    table("顺序|操作|目标片段|代理分|选择",proposal.actions.map(a=>[order.includes(a.id)?order.indexOf(a.id)+1:"—",h(a.title),h(a.target.slice(0,28)),a.gain,btn("oneStep","仅此项",a.id)]))+
    (order.length?bar(primary("flowRun","批准并逐轮核验"),btn("go","调整原文",1)):hint("无适用动作，保留原文。可检查冻结、证据、策略范围和查询。"))+
-   details("排除与未匹配原因",proposal.excluded)+details("规划轨迹与边界",r);
+   proposal.actions.filter(a=>a.prerequisite).map(a=>details("授权前置 · "+a.prerequisite.operation,a.prerequisite)).join("")+details("排除与未匹配原因",proposal.excluded)+details("规划轨迹与边界",r);
   inspect("计划约束",kv({可执行:proposal.actions.length,搜索节点:r.nodes,计划步数:r.cost,已绑定证据:proposal.evidence.length})+details("证据清单",proposal.evidence)+details("已暂停策略",proposal.paused)+hint(proposal.model));
  };
  act.oneStep=async id=>execute(id);
@@ -194,7 +194,7 @@ export async function flowPage(c) {
    (step?bar(tag(step.name),tag(step.verdict),tag("剩余 "+step.remaining+" 步")):hint("保留原始版本"+(run.evaluation?" · 本机证据覆盖变化 0":"")))+
    '<div class="compare2"><section><small>上一步输入</small><div>'+side(1)+'</div></section><section><small>'+(step?"候选正文":"原稿")+'</small><div>'+side(2)+'</div></section></div>'+
    (step?(step.evaluation?bar(tag("证据覆盖变化 "+change(step.evaluation.score)),tag("该轮证据覆盖变化 "+change(step.evaluation.step_score)),tag("累计编辑量 "+step.evaluation.cost.kept_path_edit_characters+" 字符")):"")+
-     stepPanel(c,step,index)+'<h2>局部指标与查询变化</h2>'+hint("下表以最初原稿为基准，展示累计变化。")+rewardHTML(c,step.reward)+details("本轮独立核验与重新切片",{issues:step.issues,blocks:step.blocks,diagnosis:step.diagnosis})+details("顺序与约束",step.plan):"")+
+     stepPanel(c,step,index)+'<h2>局部指标与查询变化</h2>'+hint("下表以最初原稿为基准，展示累计变化。")+rewardHTML(c,step.reward)+details("本轮独立核验与重新切片",{issues:step.issues,blocks:step.blocks,diagnosis:step.diagnosis})+(step.prerequisite?details("授权前置 · "+step.prerequisite.operation,step.prerequisite):"")+details("顺序与约束",step.plan):"")+
    "<h2>未进入安全版本的候选</h2>"+run.rejected.map(r=>details(r.name+" · "+r.verdict,{issues:r.issues,patches:r.patches})).join("")+
    retrievalPanel(run,index)+details("各轮指标与步数明细",run.rounds.map((a,i)=>({round:i+1,title:a.name,from_original:a.reward.local_gain,step_change:a.step_change,evaluation:a.evaluation})));
   inspect("审核与反馈",kv({原始版本:run.revision,安全轮次:run.rounds.length,保留建议:run.best?"第 "+run.best+" 轮":"原文",未通过:run.rejected.length})+

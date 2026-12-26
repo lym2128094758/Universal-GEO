@@ -331,6 +331,12 @@ def studio(engine=None, workers=2):
 
                 body["origin"] = checked_origin(ROOT, s, body["origin"])
         if kind == "knowledge":
+            if "exclusive" in body and (
+                type(body["exclusive"]) is not bool
+                or body["exclusive"]
+                and body.get("attribute") != "tier_AB_unique_fact"
+            ):
+                raise ValueError("独家标记仅适用于独家事实")
             for field in (
                 "source",
                 "id",

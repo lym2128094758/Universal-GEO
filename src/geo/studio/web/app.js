@@ -419,7 +419,7 @@ act.knowledge = (i) => {
     "本地证据补录",
     field("src", "来源名称", r.source) +
       field("subject", "主体", r.subject) +
-      field("attr", "属性 · 可选标准类型", r.attribute)+hint("数值单位 numeric_spec　时间 temporal_metadata　术语 terminology_glossary　实体 entity　来源 source_citation。自动执行限已核对、已授权的 A/B 级原句。") +
+      field("attr", "属性 · 可选标准类型", r.attribute)+hint("数值单位 numeric_spec　时间 temporal_metadata　术语 terminology_glossary　实体 entity　来源 source_citation　独家事实 tier_AB_unique_fact。自动执行限已核对、已授权的 A/B 级原句。") +
       field("val", "值", r.value) +
       field("quote", "证据原句", r.quote) +
       field(
@@ -429,11 +429,16 @@ act.knowledge = (i) => {
       ) +
       field("end", "失效日", r.end) +
       field("grade", "来源等级", r.grade || "待核实") +
-      '<label><input id="auth" type="checkbox"> 本地使用已授权</label><label><input id="reviewed" type="checkbox"> 已人工核对原句，仅供本地研究</label>',
+      '<label><input id="auth" type="checkbox"> 本地使用已授权</label><label><input id="reviewed" type="checkbox"> 已人工核对原句，仅供本地研究</label>' +
+      '<label><input id="exclusiveFact" type="checkbox"> 此完整原句是已核实的独家事实</label>',
     "追加记录",
     async () => {
       const q = value("quote"),
         v = value("val");
+      const attr = value("attr"), exclusive = $("#exclusiveFact").checked;
+      if (exclusive && (attr !== "tier_AB_unique_fact" || q !== v ||
+          (r.source_text && r.source_text !== r.quote && r.source_text !== q)))
+        throw Error("独家事实需选择对应类型，并将完整证据原句填写为值");
       if (
         !q.includes(v) ||
         !v ||
@@ -446,7 +451,8 @@ act.knowledge = (i) => {
         id: r.id || id,
         source: value("src"),
         subject: value("subject"),
-        attribute: value("attr"),
+        attribute: attr,
+        ...(attr === "tier_AB_unique_fact" ? { exclusive } : {}),
         value: v,
         quote: q,
         source_text: q,

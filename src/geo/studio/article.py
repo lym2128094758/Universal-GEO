@@ -503,15 +503,24 @@ def timeline(records, cutoff):
                         else "REVIEWED_LOCAL",
                         "evidence": [
                             {
-                                k: r[k]
-                                for k in (
-                                    "source",
-                                    "version",
-                                    "grade",
-                                    "span",
-                                    "quote",
-                                    "value",
-                                )
+                                **{
+                                    k: r[k]
+                                    for k in (
+                                        "source",
+                                        "version",
+                                        "grade",
+                                        "span",
+                                        "quote",
+                                        "value",
+                                    )
+                                },
+                                **(
+                                    {"exclusive": True}
+                                    if r["attribute"] == "tier_AB_unique_fact"
+                                    and r.get("exclusive") is True
+                                    and r["source_text"] == r["quote"] == r["value"]
+                                    else {}
+                                ),
                             }
                             for r in subset
                         ],

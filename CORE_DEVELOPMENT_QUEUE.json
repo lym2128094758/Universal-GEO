@@ -95,7 +95,7 @@
       "id": "BUILD-070",
       "priority": "P1",
       "title": "动态规划和最佳安全检查点",
-      "status": "READY",
+      "status": "IN_PROGRESS",
       "scope": "共享实际文章状态，比较既有 Greedy、CP-SAT、Rolling、Beam、DP、A* 等",
       "acceptance": "独立穷举、AND/OR、前置亏损和非交换顺序；验证 1 至 5 轮、预算与回退",
       "dependencies": [
@@ -196,15 +196,18 @@
       "id": "BUILD-076",
       "priority": "P0",
       "title": "继续补齐未触达操作与授权前置",
-      "status": "IN_PROGRESS",
+      "status": "TESTED",
       "scope": "以 068 的逐项矩阵为基线，优先补足明确来源的只读事实装配、上下文自包含和可独立回退的正文执行；按冻结路由保留人工、技术与 NO_OP",
       "acceptance": "逐项前置证明、正常危险与无需改写三类实测，真实计划、执行、独立核验与归因",
       "dependencies": [
         "BUILD-068",
         "BUILD-069"
       ],
-      "evidence": [],
-      "blockers": []
+      "evidence": [
+        "D:/gpt/outputs/GEO-SYSTEM-BUILD-076"
+      ],
+      "blockers": [],
+      "commit_ref": "git log --grep=BUILD-076"
     },
     {
       "id": "BUILD-077",
