@@ -1,0 +1,388 @@
+{
+  "work_package": "BUILD-132",
+  "scope": "FROZEN_CMRC_WORKBENCH_FACTORIAL_FEASIBILITY",
+  "article_families": 12,
+  "allocated_cells": 840,
+  "comparisons": {
+    "summary_citation/80": {
+      "operations": [
+        "OP_02B",
+        "OP_08A"
+      ],
+      "assigned_families": 12,
+      "complete_cells": {
+        "00": 12,
+        "10": 0,
+        "01": 0,
+        "11_AB": 0,
+        "11_BA": 0
+      },
+      "interactions": {
+        "11_AB": {
+          "complete_families": 0,
+          "interaction_mean": null
+        },
+        "11_BA": {
+          "complete_families": 0,
+          "interaction_mean": null
+        }
+      },
+      "stop_reasons": {
+        "UNAVAILABLE_OR_AMBIGUOUS": 48
+      }
+    },
+    "summary_citation/220": {
+      "operations": [
+        "OP_02B",
+        "OP_08A"
+      ],
+      "assigned_families": 12,
+      "complete_cells": {
+        "00": 12,
+        "10": 0,
+        "01": 0,
+        "11_AB": 0,
+        "11_BA": 0
+      },
+      "interactions": {
+        "11_AB": {
+          "complete_families": 0,
+          "interaction_mean": null
+        },
+        "11_BA": {
+          "complete_families": 0,
+          "interaction_mean": null
+        }
+      },
+      "stop_reasons": {
+        "UNAVAILABLE_OR_AMBIGUOUS": 48
+      }
+    },
+    "summary_conclusion/80": {
+      "operations": [
+        "OP_02B",
+        "OP_01A"
+      ],
+      "assigned_families": 12,
+      "complete_cells": {
+        "00": 12,
+        "10": 0,
+        "01": 0,
+        "11_AB": 0,
+        "11_BA": 0
+      },
+      "interactions": {
+        "11_AB": {
+          "complete_families": 0,
+          "interaction_mean": null
+        },
+        "11_BA": {
+          "complete_families": 0,
+          "interaction_mean": null
+        }
+      },
+      "stop_reasons": {
+        "UNAVAILABLE_OR_AMBIGUOUS": 48
+      }
+    },
+    "summary_conclusion/220": {
+      "operations": [
+        "OP_02B",
+        "OP_01A"
+      ],
+      "assigned_families": 12,
+      "complete_cells": {
+        "00": 12,
+        "10": 0,
+        "01": 0,
+        "11_AB": 0,
+        "11_BA": 0
+      },
+      "interactions": {
+        "11_AB": {
+          "complete_families": 0,
+          "interaction_mean": null
+        },
+        "11_BA": {
+          "complete_families": 0,
+          "interaction_mean": null
+        }
+      },
+      "stop_reasons": {
+        "UNAVAILABLE_OR_AMBIGUOUS": 48
+      }
+    },
+    "entity_self_contained_paragraph/80": {
+      "operations": [
+        "OP_09A",
+        "OP_10C"
+      ],
+      "assigned_families": 12,
+      "complete_cells": {
+        "00": 12,
+        "10": 0,
+        "01": 0,
+        "11_AB": 0,
+        "11_BA": 0
+      },
+      "interactions": {
+        "11_AB": {
+          "complete_families": 0,
+          "interaction_mean": null
+        },
+        "11_BA": {
+          "complete_families": 0,
+          "interaction_mean": null
+        }
+      },
+      "stop_reasons": {
+        "UNAVAILABLE_OR_AMBIGUOUS": 48
+      }
+    },
+    "entity_self_contained_paragraph/220": {
+      "operations": [
+        "OP_09A",
+        "OP_10C"
+      ],
+      "assigned_families": 12,
+      "complete_cells": {
+        "00": 12,
+        "10": 0,
+        "01": 0,
+        "11_AB": 0,
+        "11_BA": 0
+      },
+      "interactions": {
+        "11_AB": {
+          "complete_families": 0,
+          "interaction_mean": null
+        },
+        "11_BA": {
+          "complete_families": 0,
+          "interaction_mean": null
+        }
+      },
+      "stop_reasons": {
+        "UNAVAILABLE_OR_AMBIGUOUS": 48
+      }
+    },
+    "table_operating_condition/80": {
+      "operations": [
+        "OP_04A",
+        "OP_04C"
+      ],
+      "assigned_families": 12,
+      "complete_cells": {
+        "00": 12,
+        "10": 0,
+        "01": 0,
+        "11_AB": 0,
+        "11_BA": 0
+      },
+      "interactions": {
+        "11_AB": {
+          "complete_families": 0,
+          "interaction_mean": null
+        },
+        "11_BA": {
+          "complete_families": 0,
+          "interaction_mean": null
+        }
+      },
+      "stop_reasons": {
+        "UNAVAILABLE_OR_AMBIGUOUS": 48
+      }
+    },
+    "table_operating_condition/220": {
+      "operations": [
+        "OP_04A",
+        "OP_04C"
+      ],
+      "assigned_families": 12,
+      "complete_cells": {
+        "00": 12,
+        "10": 0,
+        "01": 0,
+        "11_AB": 0,
+        "11_BA": 0
+      },
+      "interactions": {
+        "11_AB": {
+          "complete_families": 0,
+          "interaction_mean": null
+        },
+        "11_BA": {
+          "complete_families": 0,
+          "interaction_mean": null
+        }
+      },
+      "stop_reasons": {
+        "UNAVAILABLE_OR_AMBIGUOUS": 48
+      }
+    },
+    "terminology_definition/80": {
+      "operations": [
+        "OP_15A",
+        "OP_05A"
+      ],
+      "assigned_families": 12,
+      "complete_cells": {
+        "00": 12,
+        "10": 0,
+        "01": 0,
+        "11_AB": 0,
+        "11_BA": 0
+      },
+      "interactions": {
+        "11_AB": {
+          "complete_families": 0,
+          "interaction_mean": null
+        },
+        "11_BA": {
+          "complete_families": 0,
+          "interaction_mean": null
+        }
+      },
+      "stop_reasons": {
+        "UNAVAILABLE_OR_AMBIGUOUS": 48
+      }
+    },
+    "terminology_definition/220": {
+      "operations": [
+        "OP_15A",
+        "OP_05A"
+      ],
+      "assigned_families": 12,
+      "complete_cells": {
+        "00": 12,
+        "10": 0,
+        "01": 0,
+        "11_AB": 0,
+        "11_BA": 0
+      },
+      "interactions": {
+        "11_AB": {
+          "complete_families": 0,
+          "interaction_mean": null
+        },
+        "11_BA": {
+          "complete_families": 0,
+          "interaction_mean": null
+        }
+      },
+      "stop_reasons": {
+        "UNAVAILABLE_OR_AMBIGUOUS": 48
+      }
+    },
+    "question_coverage_missing_fact/80": {
+      "operations": [
+        "OP_12C",
+        "OP_13B"
+      ],
+      "assigned_families": 12,
+      "complete_cells": {
+        "00": 12,
+        "10": 0,
+        "01": 0,
+        "11_AB": 0,
+        "11_BA": 0
+      },
+      "interactions": {
+        "11_AB": {
+          "complete_families": 0,
+          "interaction_mean": null
+        },
+        "11_BA": {
+          "complete_families": 0,
+          "interaction_mean": null
+        }
+      },
+      "stop_reasons": {
+        "UNAVAILABLE_OR_AMBIGUOUS": 48
+      }
+    },
+    "question_coverage_missing_fact/220": {
+      "operations": [
+        "OP_12C",
+        "OP_13B"
+      ],
+      "assigned_families": 12,
+      "complete_cells": {
+        "00": 12,
+        "10": 0,
+        "01": 0,
+        "11_AB": 0,
+        "11_BA": 0
+      },
+      "interactions": {
+        "11_AB": {
+          "complete_families": 0,
+          "interaction_mean": null
+        },
+        "11_BA": {
+          "complete_families": 0,
+          "interaction_mean": null
+        }
+      },
+      "stop_reasons": {
+        "UNAVAILABLE_OR_AMBIGUOUS": 48
+      }
+    },
+    "headline_paragraph_adjustment/80": {
+      "operations": [
+        "OP_11A",
+        "OP_11C"
+      ],
+      "assigned_families": 12,
+      "complete_cells": {
+        "00": 12,
+        "10": 0,
+        "01": 0,
+        "11_AB": 0,
+        "11_BA": 0
+      },
+      "interactions": {
+        "11_AB": {
+          "complete_families": 0,
+          "interaction_mean": null
+        },
+        "11_BA": {
+          "complete_families": 0,
+          "interaction_mean": null
+        }
+      },
+      "stop_reasons": {
+        "UNAVAILABLE_OR_AMBIGUOUS": 48
+      }
+    },
+    "headline_paragraph_adjustment/220": {
+      "operations": [
+        "OP_11A",
+        "OP_11C"
+      ],
+      "assigned_families": 12,
+      "complete_cells": {
+        "00": 12,
+        "10": 0,
+        "01": 0,
+        "11_AB": 0,
+        "11_BA": 0
+      },
+      "interactions": {
+        "11_AB": {
+          "complete_families": 0,
+          "interaction_mean": null
+        },
+        "11_BA": {
+          "complete_families": 0,
+          "interaction_mean": null
+        }
+      },
+      "stop_reasons": {
+        "UNAVAILABLE_OR_AMBIGUOUS": 48
+      }
+    }
+  },
+  "authorized_external_facts_supplied": 0,
+  "platform_observations": null
+}
