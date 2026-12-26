@@ -77,7 +77,7 @@ EXECUTION_CONTRACT = {
     "executor": EXECUTOR_VERSION,
     "evaluation": EVALUATION_VERSION,
     "prediction": PREDICTION_VERSION,
-    "studio_routes": "103-summary",
+    "studio_routes": "104",
 }
 MODES = (
     "自动推荐",
@@ -398,6 +398,7 @@ def choices(state, context, blocked):
             facts = []
             prerequisites = []
             dependencies = []
+            alternate_facts = []
             matrix = False
             if code == "04A":
                 if t[m.end() :].startswith("\n\n| 对象 |"):
@@ -484,6 +485,15 @@ def choices(state, context, blocked):
                     continue
                 if code in ("09C", "09D"):
                     facts = [f for f in facts if f["subject"] == parent[0]]
+                if code == "15E" and len(facts) > 1:
+                    providers = recall17.equivalent_term_sources(
+                        facts, target, parent[0]
+                    )
+                    if not providers:
+                        omitted[op] = "AMBIGUOUS_TERM_RELATION"
+                        continue
+                    facts = providers[:1]
+                    alternate_facts = [f["fact_id"] for f in providers[1:]]
                 if len(facts) != 1:
                     continue
                 f = facts[0]
@@ -629,6 +639,7 @@ def choices(state, context, blocked):
                 "target": target,
                 "start": m.start(),
                 "facts": [f["fact_id"] for f in facts] + dependencies,
+                **({"alternate_fact_ids": alternate_facts} if alternate_facts else {}),
                 "output": picked,
                 **({"prerequisite": prerequisite} if prerequisite else {}),
                 **({"metric": focus[len(f["subject"]) :]} if code == "13B" else {}),
@@ -977,6 +988,9 @@ def document_plan(
             )
             if postcheck:
                 probe["postcheck"] = postcheck
+            if pick.get("alternate_fact_ids"):
+                probe["fact_ids"] = pick["facts"]
+                probe["alternate_fact_ids"] = pick["alternate_fact_ids"]
             probe["evaluation_status"] = verdict
             if verdict != "PASS":
                 continue
@@ -1364,6 +1378,11 @@ def simulate(ctx, state, *, preview=False, skip=()):
             **({"postcheck": postcheck} if postcheck else {}),
             "plan": report,
             "fact_ids": pick["facts"],
+            **(
+                {"alternate_fact_ids": pick["alternate_fact_ids"]}
+                if pick.get("alternate_fact_ids")
+                else {}
+            ),
             **(
                 {"prerequisite": pick["prerequisite"]} if "prerequisite" in pick else {}
             ),

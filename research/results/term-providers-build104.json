@@ -1,0 +1,51 @@
+{
+  "work_package": "BUILD-104",
+  "scope": "ISOLATED_POSTGRESQL_ONE_SYNTHETIC_ARTICLE_FAMILY",
+  "constraints": {
+    "steps": 5,
+    "wall_ms": 8000,
+    "nodes": 80,
+    "edit_characters": 150
+  },
+  "common_budget": [
+    {
+      "method": "DOCUMENT_H5",
+      "verified_steps": 5,
+      "retained_steps": 5,
+      "local_score": 0.5,
+      "retained_edit_characters": 94,
+      "observed_nodes": 65
+    },
+    {
+      "method": "GREEDY",
+      "verified_steps": 5,
+      "retained_steps": 5,
+      "local_score": 0.5,
+      "retained_edit_characters": 94,
+      "observed_nodes": 21
+    },
+    {
+      "method": "ROLLING_H2",
+      "verified_steps": 5,
+      "retained_steps": 5,
+      "local_score": 0.5,
+      "retained_edit_characters": 94,
+      "observed_nodes": 51
+    },
+    {
+      "method": "DOCUMENT_H3",
+      "verified_steps": 5,
+      "retained_steps": 5,
+      "local_score": 0.5,
+      "retained_edit_characters": 94,
+      "observed_nodes": 21
+    }
+  ],
+  "required_heading_proof": true,
+  "equivalent_providers_per_term": 2,
+  "three_step_limit_retained": 3,
+  "revoked_plan_status": 409,
+  "replanned_with_surviving_provider": 5,
+  "contradictory_relation_emitted": false,
+  "platform_effect": null
+}

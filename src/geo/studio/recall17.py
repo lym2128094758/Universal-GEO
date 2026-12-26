@@ -73,6 +73,23 @@ def attribute_title(code, target, owner):
     return target in (prefix + owner, prefix + owner + "服务", prefix + owner + "指南")
 
 
+def equivalent_term_sources(facts, target, owner):
+    """Accept independent, identical proofs of the same scoped term relation."""
+    if len(facts) <= 1:
+        return facts
+    if any(fact.get("fragment") for fact in facts):
+        return []
+    candidates = [fact for fact in facts if scoped("15E", fact, target, owner, "", "")]
+    if (
+        len(candidates) != len(facts)
+        or len({(f["subject"], f["value"], f["quote"]) for f in candidates}) != 1
+    ):
+        return []
+    if len({f["source_id"] for f in candidates}) != len(candidates):
+        return []
+    return sorted(candidates, key=lambda f: (f["tier"], f["source_id"], f["fact_id"]))
+
+
 def scoped(code, fact, target, owner, preceding, following):
     """Match narrow relation types only within a verified heading's own section."""
     subject, value, quote = fact["subject"], fact["value"], fact["quote"]
