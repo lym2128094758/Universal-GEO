@@ -1357,11 +1357,28 @@
       "id": "BUILD-136",
       "priority": "P0",
       "title": "全量回归稳定版本独立预览",
-      "status": "READY",
+      "status": "TESTED",
       "scope": "GEO-REAL-008",
       "acceptance": "全量回归稳定版本独立预览",
       "dependencies": [
         "BUILD-135"
+      ],
+      "evidence": [
+        "research/results/latest-stable-build136.json",
+        "docs/real-preview-build136.md"
+      ],
+      "blockers": [],
+      "commit_ref": "git log --grep=BUILD-136"
+    },
+    {
+      "id": "BUILD-137",
+      "priority": "P0",
+      "title": "统一语料用途和跨库泄漏复核",
+      "status": "READY",
+      "scope": "GEO-REAL-V2",
+      "acceptance": "统一语料用途和跨库泄漏复核",
+      "dependencies": [
+        "BUILD-136"
       ],
       "evidence": [],
       "blockers": []

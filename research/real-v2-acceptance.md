@@ -39,6 +39,8 @@
 11. **哪些有论文实验价值？** 分析零收益时必须控制冻结视图、文章族和原稿回退。预算评价可同时奖励证据和复制，需要安全约束。以上已在相应数据上实测，可用于方法和局限部分。
 12. **哪些目前只有工程接线？** 七组因素全甲乙、第三方独立重排、真实平台曝光、商业净效用、长期漂移和正式策略晋级。第十五阶段 Gemini 原文缺本机范围内可定位证据。
 
-[来源数据](../REAL_DATASET_STATUS.md) · [真实实验](../RESEARCH_EXPERIMENTS.md) · [策略实测](../STRATEGY_EFFECTS.md) · [预登记](../EXPERIMENT_PREREGISTRATION.md) · [真实浏览器预览](../docs/real-preview-build120.md)
+[来源数据](../REAL_DATASET_STATUS.md) · [真实实验](../RESEARCH_EXPERIMENTS.md) · [策略实测](../STRATEGY_EFFECTS.md) · [预登记](../EXPERIMENT_PREREGISTRATION.md) · [真实浏览器预览](../docs/real-preview-build136.md)
 
 [MDN 真实文档策略证据](mdn-strategy-build135.md)
+
+当前稳定预览精确源码 6fd1816，全量 1,324 项与独立 Studio 联验 6 项通过。六行业演示分别保存并通过 Chromium 回读 v2/v1。旧工作台和旧预览已回读，继续保留分离的本机数据库。

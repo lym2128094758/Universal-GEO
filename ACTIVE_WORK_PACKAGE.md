@@ -1,5 +1,5 @@
-# BUILD-136 · READY
+# BUILD-137 · READY
 
-BUILD-135 · 从 MDN 中文原稿预先筛选 19 个标题跳级例和 24 个负对照。正式 OP_11A 的 19 个互异改稿均通过独立 WP13 并保存到隔离工作台 v2；各族标题覆盖持平。 [正式标题策略真实正文](research/mdn-strategy-build135.md)
+BUILD-136 · 精确源码 6fd1816 全量 1,324 项与独立联调 6 项通过。本机 8792 隔离预览验证六行业 Chromium 版本回读，旧工作台及旧预览可访问。 [已全量回归的隔离预览](docs/real-preview-build136.md)
 
-接续 GEO-REAL-008，全量回归稳定版本独立预览。
+接续 GEO-REAL-V2，统一语料用途和跨库泄漏复核。
