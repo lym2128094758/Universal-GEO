@@ -84,3 +84,4 @@
 056-01,组合优化历史按页浏览和按需读取,TESTED,src/geo/studio/flow.py,见 BUILD-056 阶段验收
 057-01,组合优化启动时按需读取作用域选项,TESTED,src/geo/studio/research2.py,见 BUILD-057 阶段验收
 058-01,接纳优化结果前保护待恢复草稿,TESTED,src/geo/studio/flow.py,见 BUILD-058 阶段验收
+054-01,合并验收与更新导入及审批交付,TESTED,AUTONOMOUS_ROADMAP.md,见 BUILD-054 阶段验收
