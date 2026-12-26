@@ -8,7 +8,7 @@ function stepPanel(c,step,index){
  const rows=Object.entries(labels).map(([k,label])=>[label,change(r.delta[k]),r.paired[k]+" / "+r.total_queries]);
  const pairs=r.by_query.map(a=>[h(a.query),change(a.delta.query),change(a.delta.extractability),change(a.delta.budget_coverage),a.query_dimensions+" / 3",change(a.query_gain)]);
  return '<section id="stepChange"><h2>本轮相对'+(index===1?"原稿":"第 "+(index-1)+" 轮")+'</h2>'+
-  bar(tag("本轮变化 "+change(r.local_gain)),tag("相对原稿 "+change(step.reward.local_gain)),tag("消耗 "+r.budget_steps+" 步"),tag("实际费用未观测","warn"))+
+  bar(tag("旧指标本轮变化 "+change(r.local_gain)),tag("旧指标相对原稿 "+change(step.reward.local_gain)),tag("消耗 "+r.budget_steps+" 步"),tag("实际费用未观测","warn"))+
   table("局部指标|本轮变化|配对查询数",rows)+
   table("目标查询|匹配|可抽取性|窗口覆盖|可比维度|查询均值",pairs)+
   hint("每项先在同一批可比查询上取差值均值，再对有观测的指标求平均。查询均值只含匹配、可抽取性和窗口覆盖。— 表示缺少配对，0 表示实测无变化。")+'</section>';
@@ -131,11 +131,12 @@ export async function flowPage(c) {
   )));
   out.innerHTML=title("逐轮对照",btn("runExport","导出记录"))+actions+
    hint("实际改文 "+x.text_edits+" 次　搜索节点 "+x.simulated_nodes+"　重新规划 "+x.replans+"　评估 "+x.evaluated+"　外部模型 "+x.model_calls)+
-   (step?bar(tag(step.name),tag(step.verdict),tag("剩余 "+step.remaining+" 步")):hint("保留原始版本"))+
+   (step?bar(tag(step.name),tag(step.verdict),tag("剩余 "+step.remaining+" 步")):hint("保留原始版本"+(run.evaluation?" · 本机证据覆盖变化 0":"")))+
    '<div class="compare2"><section><small>上一步输入</small><div>'+side(1)+'</div></section><section><small>'+(step?"候选正文":"原稿")+'</small><div>'+side(2)+'</div></section></div>'+
-   (step?stepPanel(c,step,index)+'<h2>局部指标与查询变化</h2>'+hint("下表以最初原稿为基准，展示累计变化。")+rewardHTML(c,step.reward)+details("本轮独立核验与重新切片",{issues:step.issues,blocks:step.blocks,diagnosis:step.diagnosis})+details("顺序与约束",step.plan):"")+
+   (step?(step.evaluation?bar(tag("证据覆盖变化 "+change(step.evaluation.score)),tag("该轮证据覆盖变化 "+change(step.evaluation.step_score)),tag("累计编辑量 "+step.evaluation.cost.kept_path_edit_characters+" 字符")):"")+
+     stepPanel(c,step,index)+'<h2>局部指标与查询变化</h2>'+hint("下表以最初原稿为基准，展示累计变化。")+rewardHTML(c,step.reward)+details("本轮独立核验与重新切片",{issues:step.issues,blocks:step.blocks,diagnosis:step.diagnosis})+details("顺序与约束",step.plan):"")+
    "<h2>未进入安全版本的候选</h2>"+run.rejected.map(r=>details(r.name+" · "+r.verdict,{issues:r.issues,patches:r.patches})).join("")+
-   details("各轮指标与步数明细",run.rounds.map((a,i)=>({round:i+1,title:a.name,from_original:a.reward.local_gain,step_change:a.step_change})));
+   details("各轮指标与步数明细",run.rounds.map((a,i)=>({round:i+1,title:a.name,from_original:a.reward.local_gain,step_change:a.step_change,evaluation:a.evaluation})));
   inspect("审核与反馈",kv({原始版本:run.revision,安全轮次:run.rounds.length,保留建议:run.best?"第 "+run.best+" 轮":"原文",未通过:run.rejected.length})+
    hint("接受当前轮次会一并保留它依赖的前序修改。")+
    (step&&index!==run.best?hint("当前查看的是第 "+index+" 轮。推荐保留"+(run.best?"第 "+run.best+" 轮":"原稿")+"。"):"")+

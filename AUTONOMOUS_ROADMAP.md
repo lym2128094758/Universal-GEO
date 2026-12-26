@@ -74,14 +74,15 @@
 |064-01|用独立标注评估真实扫描质量|P2|061 至 063|追加七、十一、十二、十四|有授权的真实扫描页与人工逐字标签，按语言和关键字段复算|RESEARCH_BACKLOG.md · DECISIONS_PENDING.md|BLOCKED|当前只有合成双页与固定句子对照，缺少获授权的真实扫描件与逐字标注|—|
 |065-01|最新源码基线验收|P0|核心研发新方向|核心队列|以 JUnit 清点全部用例及异常，核对可运行工作台路径|CORE_DEVELOPMENT_QUEUE.json|TESTED|见 065 交付/阶段验收.md|git log --grep=BUILD-065|
 |066-01|冻结 WP 与 BUILD 调用链及六模块能力核对|P0|核心研发新方向|核心队列|建立带源码定位和实际证据的六模块矩阵、依赖图及最小兼容接入|CORE_DEVELOPMENT_QUEUE.json|TESTED|见 066 交付/阶段验收.md|git log --grep=BUILD-066|
-|067-01|版本化收益、同分保留和预约束|P0|核心研发新方向|核心队列|固定原稿、NO_OP、同分保留、共同观测、硬门、预测/观察/平台分开；记录每项公式与对照|CORE_DEVELOPMENT_QUEUE.json|IN_PROGRESS|见核心研发队列|—|
-|068-01|原子操作全流程核对和安全接入|P0|核心研发新方向|核心队列|逐项正反例和无需修改，分类诊断、技术、人工及正文操作；报告真实规划触达|CORE_DEVELOPMENT_QUEUE.json|READY|见核心研发队列|—|
+|067-01|版本化收益、同分保留和预约束|P0|核心研发新方向|核心队列|固定原稿、NO_OP、同分保留、共同观测、硬门、预测/观察/平台分开；记录每项公式与对照|CORE_DEVELOPMENT_QUEUE.json|TESTED|见 067 交付/阶段验收.md|git log --grep=BUILD-067|
+|068-01|原子操作全流程核对和安全接入|P0|核心研发新方向|核心队列|逐项正反例和无需修改，分类诊断、技术、人工及正文操作；报告真实规划触达|CORE_DEVELOPMENT_QUEUE.json|IN_PROGRESS|见核心研发队列|—|
 |069-01|事实、证据与 GEO-CASE-001 五问|P0|核心研发新方向|核心队列|真实文章五问本机复验；特别核对 Q3 三类人群和 Q4 六项服务，不硬编码案例|CORE_DEVELOPMENT_QUEUE.json|READY|见核心研发队列|—|
 |070-01|动态规划和最佳安全检查点|P1|核心研发新方向|核心队列|独立穷举、AND/OR、前置亏损和非交换顺序；验证 1 至 5 轮、预算与回退|CORE_DEVELOPMENT_QUEUE.json|READY|见核心研发队列|—|
 |071-01|独立核验与已有本机模型|P1|核心研发新方向|核心队列|本机已装权重实测，规则、语义和人工各出结论，下载或外发按权限转待授权|CORE_DEVELOPMENT_QUEUE.json|READY|见核心研发队列|—|
 |072-01|统一实验入口与统计|P1|核心研发新方向|核心队列|BM25、向量、RRF、重排、回答和引用；120/256/512/1024/2048，文章族拆分与统计冻结|CORE_DEVELOPMENT_QUEUE.json|READY|见核心研发队列|—|
 |073-01|收益归因与影子学习|P1|核心研发新方向|核心队列|边际、组合、顺序、Shapley、分层估计、Bandit 与 IPS/SNIPS/DR；严格复用 S0–S13|CORE_DEVELOPMENT_QUEUE.json|READY|见核心研发队列|—|
 |074-01|真实文章六模块端到端验收|P2|核心研发新方向|核心队列|保留原文、逐轮候选与 Diff、证据定位、收益变化、失败与选择；回读最新三份桌面交付|CORE_DEVELOPMENT_QUEUE.json|READY|见核心研发队列|—|
+|075-01|将检索与质量观测接入收益对照|P0|067、072|核心队列|固定语料、查询、标签、匹配各观测范围。独立复算并验证拟议参数|CORE_DEVELOPMENT_QUEUE.json|READY|当前规划评价只含本机文本观测，复用已有检索实验|—|
 
 ### 缺口与验收依据
 

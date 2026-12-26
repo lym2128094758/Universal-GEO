@@ -17,6 +17,11 @@ from sqlalchemy.exc import IntegrityError
 
 from geo.build_planning import plan
 from geo.build_planning.adaptive import adaptive_plan
+from geo.build_planning.local_evaluation import (
+    PREDICTION_VERSION,
+    LocalEvidence,
+    better_checkpoint,
+)
 from geo.build_strategy import catalog, execute, fingerprint
 from geo.build_strategy.engine import CONCLUSION, FACTS
 from geo.build_verify import verify
@@ -462,9 +467,12 @@ def simulate(ctx, state, *, preview=False, skip=()):
     spent = 0
     nodes = 0
     best = 0
-    score = 0
+    path_chars = 0
+    attempted_chars = 0
     selected = []
     allowed = [f["quote"] for f in ctx["facts"]]
+    evaluator = None if preview else LocalEvidence(original, ctx["queries"], allowed)
+    kept_eval = evaluator.compare(original, verdict="PASS") if evaluator else None
     first = analyze(original, ctx["queries"][0], state["format"])
     current = first
     while spent < ctx["budget"] and len(checks) < 32:
@@ -482,6 +490,13 @@ def simulate(ctx, state, *, preview=False, skip=()):
                 "execution_id": ctx["execution_id"],
                 "stamp": ctx["stamp"],
                 "model": "未配置 · 仅执行确定性操作",
+                "prediction": {
+                    "version": PREDICTION_VERSION,
+                    "unit": "QUERY_ACTION_PRIORITY",
+                    "budget_unit": "STEP",
+                    "currency_cost": None,
+                    "platform_gain": None,
+                },
             }
         nodes += report["nodes"]
         if not report["operations"]:
@@ -509,6 +524,14 @@ def simulate(ctx, state, *, preview=False, skip=()):
             key=["PASS", "REVIEW_REQUIRED", "BLOCKED"].index,
         )
         gain = local_reward(original, after, ctx["queries"])
+        edit_chars = r["details"]["edit_cost_chars"]
+        attempted_chars += edit_chars
+        evaluation = evaluator.compare(
+            after,
+            verdict=verdict,
+            edit_characters=path_chars + edit_chars,
+            attempted_edit_characters=attempted_chars,
+        )
         row = {
             "id": key,
             "name": pick["title"],
@@ -521,6 +544,13 @@ def simulate(ctx, state, *, preview=False, skip=()):
             "frozen": r["details"]["frozen"],
             "diff": short_diff(before, after),
             "reward": gain,
+            "evaluation": evaluation,
+            "prediction": {
+                "version": PREDICTION_VERSION,
+                "priority": pick["gain"],
+                "budget_steps": 1,
+                "currency_cost": None,
+            },
             "verdict": verdict,
             "issues": audit["findings"] + full["findings"],
             "plan": report,
@@ -531,6 +561,7 @@ def simulate(ctx, state, *, preview=False, skip=()):
         if verdict != "PASS":
             blocked.add(key)
             continue
+        path_chars += edit_chars
         spent += 1
         if pick["operation"] == "OP_09A":
             state = {
@@ -547,6 +578,17 @@ def simulate(ctx, state, *, preview=False, skip=()):
             "edited": r["details"]["edited"],
             "done": [*state["done"], pick["operation"]],
         }
+        previous_eval = (
+            rounds[-1]["evaluation"]
+            if rounds
+            else evaluator.compare(original, verdict="PASS")
+        )
+        prior_score, current_score = previous_eval["score"], evaluation["score"]
+        row["evaluation"]["step_score"] = (
+            current_score - prior_score
+            if current_score is not None and prior_score is not None
+            else None
+        )
         row["step_change"] = adjacent(
             ctx["queries"], gain, rounds[-1]["reward"] if rounds else None
         )
@@ -556,8 +598,8 @@ def simulate(ctx, state, *, preview=False, skip=()):
         row["blocks"] = len(current["Block"])
         row["version_id"] = digest(ctx["article_id"], ctx["execution_id"], spent, after)
         rounds.append(row)
-        if gain["local_gain"] is not None and gain["local_gain"] >= score:
-            score = gain["local_gain"]
+        if better_checkpoint(evaluation, kept_eval):
+            kept_eval = evaluation
             best = spent
     kept = rounds[best - 1] if best else None
     return {
@@ -567,7 +609,11 @@ def simulate(ctx, state, *, preview=False, skip=()):
         "original": original,
         "text": kept["text"] if kept else original,
         "verdict": "PASS" if kept else "NO_OP",
-        "local_gain": score if kept else None,
+        "local_gain": kept["reward"]["local_gain"] if kept else 0.0,
+        "evaluation": {
+            **kept_eval,
+            "cost": {**kept_eval["cost"], "attempted_edit_characters": attempted_chars},
+        },
         "rounds": rounds,
         "best": best,
         "rejected": [c for c in checks if c["verdict"] != "PASS"],

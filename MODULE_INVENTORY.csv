@@ -92,3 +92,4 @@
 063-01,复算扫描 OCR 对数字与限定语的影响,TESTED,scripts/scan_quality63.py,见 BUILD-063 阶段验收
 065-01,验收最新核心研发基线,TESTED,CORE_DEVELOPMENT_QUEUE.json,见 BUILD-065 阶段验收
 066-01,核对六模块实际链路与冻结架构,TESTED,docs/core_architecture066.md,见 BUILD-066 阶段验收
+067-01,在实际工作台运行中保存版本化局部收益,TESTED,docs/core_reward067.md,见 BUILD-067 阶段验收

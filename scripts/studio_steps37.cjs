@@ -22,7 +22,7 @@ async function run(){
   await p.waitForSelector("#focusQs");
   assert.equal((await p.inputValue("#focusQs")).split("\n").length,3);
   await click("flowPlan");await click("flowRun");
-  await p.waitForSelector("#stepChange");
+  await p.waitForSelector(".compare2");
   await p.locator('[data-act=inspectRound][data-k="2"]').first().click();
   const panel=p.locator("#stepChange");
   const text=await panel.innerText();
@@ -36,6 +36,8 @@ async function run(){
   await click("runExport");
   const data=JSON.parse(fs.readFileSync(await (await dl).path(),"utf8"));
   const rounds=data.rounds.map(x=>({step:x.step_change.local_gain,cumulative:x.reward.local_gain,paired:x.step_change.paired.query,total:x.step_change.total_queries,actual_cost:x.step_change.actual_cost}));
+  assert.equal(data.evaluation?.status,"NO_OP");
+  assert.equal(data.evaluation?.score,0);
   assert(rounds.length>=2&&rounds.every(x=>x.paired===2&&x.total===3&&x.actual_cost===null));
   await p.locator('nav [data-k="1"]').click();await p.waitForSelector("#editor");
   await go();await click("oldRun");

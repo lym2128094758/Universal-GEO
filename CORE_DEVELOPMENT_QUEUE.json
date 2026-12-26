@@ -39,20 +39,27 @@
       "id": "BUILD-067",
       "priority": "P0",
       "title": "版本化收益、同分保留和预约束",
-      "status": "IN_PROGRESS",
+      "status": "TESTED",
       "scope": "复现近似指标的缺失与无效改写，接入实际计划、核验和 PostgreSQL",
-      "acceptance": "固定原稿、NO_OP、同分保留、共同观测、硬门、预测/观察/平台分开；记录每项公式与对照",
+      "acceptance": "实库复现并修复同分默选、固定原稿与缺测门控，独立区分编辑量、预测、局部观测与未取得的平台收益",
       "dependencies": [
         "BUILD-066"
       ],
-      "evidence": [],
-      "blockers": []
+      "evidence": [
+        "D:/gpt/outputs/GEO-SYSTEM-BUILD-067"
+      ],
+      "blockers": [],
+      "follow_up": [
+        "BUILD-075",
+        "BUILD-070"
+      ],
+      "commit_ref": "git log --grep=BUILD-067"
     },
     {
       "id": "BUILD-068",
       "priority": "P0",
       "title": "原子操作全流程核对和安全接入",
-      "status": "READY",
+      "status": "IN_PROGRESS",
       "scope": "保留 18 策略及 62 操作 ID，检查注册、召回、计划、执行、核验、回退与归因",
       "acceptance": "逐项正反例和无需修改，分类诊断、技术、人工及正文操作；报告真实规划触达",
       "dependencies": [
@@ -154,6 +161,21 @@
       ],
       "evidence": [],
       "blockers": []
+    },
+    {
+      "id": "BUILD-075",
+      "priority": "P0",
+      "title": "将检索和质量观测接入版本化收益对照",
+      "status": "READY",
+      "scope": "现有 BM25、BGE-M3、RRF 与具备权重的重排接入固定对照。整理可读性、回答采用、引用、品牌、稳定性及实际模型成本来源",
+      "acceptance": "同一测试语料与查询、同一观测指纹和遮盖；量化检索变化，有模型与来源的指标才赋值；用独立消融验证拟议权重、阈值和变换",
+      "dependencies": [
+        "BUILD-067"
+      ],
+      "evidence": [],
+      "blockers": [
+        "第十四阶段原文或可核验参数来源尚未找到；真实平台观测、独立标注与未安装专用模型按能力分别处理"
+      ]
     }
   ],
   "instruction_record": "D:/gpt/outputs/GEO-SYSTEM-BUILD-065/指令和源码标识.json"
