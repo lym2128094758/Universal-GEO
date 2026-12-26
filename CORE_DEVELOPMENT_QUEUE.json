@@ -265,7 +265,7 @@
       "id": "BUILD-079",
       "priority": "P0",
       "title": "复核难反例与观测收益的硬门",
-      "status": "IN_PROGRESS",
+      "status": "TESTED",
       "scope": "现有安全核验、固定分母、排除查询泄漏、冻发布权重",
       "acceptance": "配对回放原稿及未授权扩写、数值、限定、重复、循环，记录真缺测与拒绝差异",
       "dependencies": [
@@ -273,6 +273,24 @@
         "BUILD-070",
         "BUILD-077",
         "BUILD-078"
+      ],
+      "evidence": [
+        "D:/gpt/outputs/GEO-SYSTEM-BUILD-079"
+      ],
+      "blockers": [],
+      "commit_ref": "git log --grep=BUILD-079"
+    },
+    {
+      "id": "BUILD-080",
+      "priority": "P1",
+      "title": "六行业文章族的固定预算切分对照",
+      "status": "IN_PROGRESS",
+      "scope": "使用冻结的 Pilot-003 六行业长短文、缺证及授权补料；先做本机 BM25 固定宽度与自然段配对",
+      "acceptance": "按族拆分与预注册；同查询同竞争材料，五档预算；保留缺测、文章族聚类及实际长度",
+      "dependencies": [
+        "BUILD-072",
+        "BUILD-075",
+        "BUILD-077"
       ],
       "evidence": [],
       "blockers": []

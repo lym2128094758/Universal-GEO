@@ -1,6 +1,7 @@
 """Versioned local evidence evaluation for the isolated workbench."""
 
 import json
+import re
 from collections import Counter
 from hashlib import sha256
 from statistics import fmean
@@ -9,7 +10,7 @@ from geo.application.hybrid_retrieval import TOKENIZER_VERSION, tokenize
 from geo.experiments.r1_gain import GUARD, PRONOUN, terms
 from geo.verification.evidence_alignment import lexical_form, propositions
 
-VERSION = "geo-local-evidence-v1"
+VERSION = "geo-local-evidence-v2"
 PREDICTION_VERSION = "geo-query-action-heuristic-v1"
 BUDGETS = (120, 256, 512, 1024, 2048)
 SELECTION_BUDGET = 256
@@ -36,6 +37,40 @@ def _claims(document):
     ]
 
 
+def unbound_query_insertions(original, candidate, queries, approved=()):
+    """Detect new literal questions that are not a grounded question/answer pair."""
+
+    def unbound(document, allowed):
+        hits = Counter()
+        lines = document.splitlines()
+        for index, line in enumerate(lines):
+            clean = re.sub(r"^#{1,6}[ \t]+", "", line.strip())
+            question = clean.removeprefix("问：").strip()
+            if question not in interrogatives:
+                continue
+            next_line = lines[index + 1].strip() if index + 1 < len(lines) else ""
+            answer = next_line.removeprefix("答：").strip()
+            claims = {key for _, key in _claims(answer)}
+            if not (
+                clean.startswith("问：")
+                and next_line.startswith("答：")
+                and claims
+                and claims <= allowed
+            ):
+                hits[question] += 1
+        return hits
+
+    if candidate == original:
+        return 0
+    interrogatives = {
+        query for query in queries if query.endswith(("？", "?")) and query in candidate
+    }
+    if not interrogatives:
+        return 0
+    supported = {key for body in (original, *approved) for _, key in _claims(body)}
+    return sum((unbound(candidate, supported) - unbound(original, supported)).values())
+
+
 class LocalEvidence:
     """Original-source query references are computed once and held across rounds."""
 
@@ -44,7 +79,10 @@ class LocalEvidence:
         self.digest = _hash(source)
         self.source_claims = dict.fromkeys(key for _, key in _claims(source)).keys()
         self.guards = {key for key in self.source_claims if GUARD.search(key)}
-        self.approved = {key for passage in approved for _, key in _claims(passage)}
+        self.approved_sources = tuple(approved)
+        self.approved = {
+            key for passage in self.approved_sources for _, key in _claims(passage)
+        }
         self.queries = tuple(dict.fromkeys(queries))
         query_terms = [terms(query) for query in self.queries]
         self.reference = [set() for _ in self.queries]
@@ -154,6 +192,10 @@ class LocalEvidence:
         if verdict == "PASS":
             if same:
                 score, status = 0.0, "NO_OP"
+            elif unbound_query_insertions(
+                self.source, document, self.queries, self.approved_sources
+            ):
+                status = "QUERY_LEAKAGE"
             elif not comparable:
                 status = "UNOBSERVED"
             elif any(

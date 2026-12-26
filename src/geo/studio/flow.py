@@ -22,6 +22,7 @@ from geo.build_planning.local_evaluation import (
     PREDICTION_VERSION,
     LocalEvidence,
     better_checkpoint,
+    unbound_query_insertions,
 )
 from geo.build_planning.local_evaluation import VERSION as EVALUATION_VERSION
 from geo.build_strategy import catalog, execute, fingerprint
@@ -492,6 +493,20 @@ def audit_candidate(state, original, ctx, allowed, pick):
         key=("PASS", "REVIEW_REQUIRED", "BLOCKED").index,
     )
     issues = audit["findings"] + full["findings"]
+    if verdict == "PASS" and unbound_query_insertions(
+        original, after, ctx["queries"], allowed
+    ):
+        verdict = "REVIEW_REQUIRED"
+        issues.append(
+            {
+                "code": "UNBOUND_QUERY_ECHO",
+                "detail": "新加入的目标问句缺少同段且有证据支持的回答",
+                "start": None,
+                "end": None,
+                "severity": verdict,
+                "document": "candidate",
+            }
+        )
     postcheck = None
     if pick["operation"] == "OP_13B":
         version = r["details"]["version"]
