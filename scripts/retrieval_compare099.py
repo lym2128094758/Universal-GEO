@@ -182,7 +182,12 @@ def comparison(rows, families):
             "model_fact_error_rate": None,
         }
     return {
-        "scope": "LOCAL_SYNTHETIC_SIX_FAMILY",
+        "scope": (
+            "LOCAL_SYNTHETIC_SIX_FAMILY"
+            if len(families) == 6
+            else "LOCAL_SYNTHETIC_FAMILY_PANEL"
+        ),
+        "families": len(families),
         "retrieval_rows": len(rows),
         "groups": arms,
         "paired_bm25_and_dense": groups,

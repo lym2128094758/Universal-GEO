@@ -57,10 +57,19 @@ def offline_database():
         admin.dispose()
 
 
-def selection():
+def selection(article_ids=SELECTED):
     rows = {row["article_id"]: row for row in corpus()}
+    if (
+        not article_ids
+        or len(set(article_ids)) != len(article_ids)
+        or any(
+            name not in rows or rows[name]["partition"] != "test"
+            for name in article_ids
+        )
+    ):
+        raise ValueError("distinct frozen test article IDs required")
     result = []
-    for i, name in enumerate(SELECTED):
+    for name in article_ids:
         row = rows[name]
         original = row["article"]
         title, _, remaining = original.partition("\n\n")
@@ -238,7 +247,7 @@ def model_prompt(arm, text, topic):
     return prompts[arm] + "\n文章主题：" + topic + "\n\n" + text
 
 
-def model_arms(families, destination):
+def model_arms(families, destination, *, max_tokens=420, trusted_queries=False):
     deadline = monotonic() + 630
     completed = []
     local_info = None
@@ -259,7 +268,7 @@ def model_arms(families, destination):
                             "messages": [{"role": "user", "content": prompt}],
                             "temperature": 0,
                             "seed": 42,
-                            "max_tokens": 420,
+                            "max_tokens": max_tokens,
                             "stream": False,
                             "chat_template_kwargs": {"enable_thinking": False},
                         },
@@ -289,10 +298,13 @@ def model_arms(families, destination):
                     finished = outcome["status"] == "GENERATED"
                     candidate = outcome.get("candidate")
                     if finished:
-                        independent = verify(original, candidate)
-                        evidence = LocalEvidence(
-                            original, [q["question"] for q in family["queries"]]
+                        queries = [q["question"] for q in family["queries"]]
+                        independent = verify(
+                            original,
+                            candidate,
+                            queries=queries if trusted_queries else (),
                         )
+                        evidence = LocalEvidence(original, queries)
                         from difflib import SequenceMatcher
 
                         edits = sum(

@@ -1,0 +1,152 @@
+{
+  "work_package": "BUILD-105",
+  "cohort_policy": "FROZEN_TEST_ORDINALS_15_AND_18_BY_INDUSTRY",
+  "inference_token_limit": 896,
+  "cases": [
+    {
+      "article_id": "ED15",
+      "industry": "教育培训",
+      "stratum": "standard_page",
+      "source_sha256": "1938b32478d2d0c31fd6d62fc7889482b54a1be193810c707c0401c334a26054",
+      "experimental_input_sha256": "87cb713a5704b868db3289cfe59fe9f18116790f9d1f8dfd75f4ad1ac9e7b436",
+      "queries": 9,
+      "competitors": [
+        "ED13",
+        "ED17"
+      ]
+    },
+    {
+      "article_id": "ED18",
+      "industry": "教育培训",
+      "stratum": "table_page",
+      "source_sha256": "4e448555326331a3983430e960a8b966291bdef6425eb3873fe5b61c25b8415f",
+      "experimental_input_sha256": "1ab893365014ef8e8dc1ddacc1e36f9a991084310e1c6dc40a064f44950a53a1",
+      "queries": 9,
+      "competitors": [
+        "ED13",
+        "ED17"
+      ]
+    },
+    {
+      "article_id": "CE15",
+      "industry": "消费电子",
+      "stratum": "standard_page",
+      "source_sha256": "80f24eab70357312a56d79c637b360c0be827eae6463ccea5e4a8868f051189f",
+      "experimental_input_sha256": "d7f1e0932f41f989115b9072a8fefa25af83a6557e4b35c92adaff86cd4d672a",
+      "queries": 9,
+      "competitors": [
+        "CE13",
+        "CE17"
+      ]
+    },
+    {
+      "article_id": "CE18",
+      "industry": "消费电子",
+      "stratum": "table_page",
+      "source_sha256": "9b427348fa48c00e10805483fb7b4844ca58d719635051d39e6788fca8a09ebe",
+      "experimental_input_sha256": "79904f47ed7adfb54aa7ebd4e6bfbf8525ebc131f75944637315bbeaa2510ae1",
+      "queries": 9,
+      "competitors": [
+        "CE13",
+        "CE17"
+      ]
+    },
+    {
+      "article_id": "IN15",
+      "industry": "工业设备",
+      "stratum": "standard_page",
+      "source_sha256": "a993331d32f6f7dc8ce571a23ee6a202760c28a46a82323a02ce0fa5cf43c23c",
+      "experimental_input_sha256": "ec5f3234ebe743bcc585725f2e7ac0910bcc8dd615b1affc497fc1eb00ea2004",
+      "queries": 9,
+      "competitors": [
+        "IN13",
+        "IN17"
+      ]
+    },
+    {
+      "article_id": "IN18",
+      "industry": "工业设备",
+      "stratum": "table_page",
+      "source_sha256": "25f146c537a4abecb0ffd90dabd2eab283f8491c53694a47b0da11ce1371aedf",
+      "experimental_input_sha256": "7076be00b103931384d6c24de45b38620415f5d90eb68724df5dd89854594933",
+      "queries": 9,
+      "competitors": [
+        "IN13",
+        "IN17"
+      ]
+    },
+    {
+      "article_id": "SW15",
+      "industry": "企业软件",
+      "stratum": "standard_page",
+      "source_sha256": "12b501a3af65b5607c99b22a18aacd3d39e5b9434c7b23a78740ceca0872cb02",
+      "experimental_input_sha256": "071f4cbda09b1cf51aac8dc6b217c82d5fcc4c03f7a25cd1981e10e412709a12",
+      "queries": 9,
+      "competitors": [
+        "SW13",
+        "SW17"
+      ]
+    },
+    {
+      "article_id": "SW18",
+      "industry": "企业软件",
+      "stratum": "table_page",
+      "source_sha256": "e87d53c10b19dd2381ed0ceb63e756742160a31a66265b8d02537ef3d24add75",
+      "experimental_input_sha256": "be49f9e069fac042ff035c6588d429195cac40f63b9439b597430ef65e35e1d8",
+      "queries": 9,
+      "competitors": [
+        "SW13",
+        "SW17"
+      ]
+    },
+    {
+      "article_id": "LS15",
+      "industry": "生活服务",
+      "stratum": "standard_page",
+      "source_sha256": "927e16b9672564a477a2fc5f3530b7c1d32b6f8d26367fdea79ab1b384bc20e6",
+      "experimental_input_sha256": "023bacf88c0b70cd937d88032a95b9e5fbf275b184df04eb20b360853e63074e",
+      "queries": 9,
+      "competitors": [
+        "LS13",
+        "LS17"
+      ]
+    },
+    {
+      "article_id": "LS18",
+      "industry": "生活服务",
+      "stratum": "table_page",
+      "source_sha256": "1ea337ec710d5376dd146acb85666e1f4c34bc0458121ca314dfe9fcfed23160",
+      "experimental_input_sha256": "4360e76da300178f8e41fc2145d0f0f017536b5669d8c3c2f68e97089474f4d9",
+      "queries": 9,
+      "competitors": [
+        "LS13",
+        "LS17"
+      ]
+    },
+    {
+      "article_id": "TR15",
+      "industry": "旅游服务",
+      "stratum": "standard_page",
+      "source_sha256": "b124a281adf9b78116c2af8da02157a467aeb12c615a45e18b88cd64a9a76b25",
+      "experimental_input_sha256": "9ae2e67d1564464dcd69323db4da749e5f49761c020fd8872503363db8d47ab3",
+      "queries": 9,
+      "competitors": [
+        "TR13",
+        "TR17"
+      ]
+    },
+    {
+      "article_id": "TR18",
+      "industry": "旅游服务",
+      "stratum": "table_page",
+      "source_sha256": "986f2e47fd4dc8ff43bcd7e0ab0e442823ba1dd7a42d8b13c7a79e43087c8995",
+      "experimental_input_sha256": "96230833a25353f762ffdc2944d2e34c6c283a65ad3bd38fa142328b7f302826",
+      "queries": 9,
+      "competitors": [
+        "TR13",
+        "TR17"
+      ]
+    }
+  ],
+  "independent_human_labels": null
+}

@@ -1,0 +1,1006 @@
+{
+  "work_package": "BUILD-105",
+  "scope": "LOCAL_SYNTHETIC_FROZEN_PANEL",
+  "families": 12,
+  "industries": 6,
+  "queries": 108,
+  "strata": {
+    "standard_page": 6,
+    "table_page": 6
+  },
+  "model_responses_received": 36,
+  "model_backend": "Qwen3 8B Q4_K_M",
+  "model_device": "CUDA",
+  "model_error_type": null,
+  "arm_results": {
+    "G00": {
+      "standard_page": {
+        "assigned": 6,
+        "execution_status": {
+          "ORIGINAL": 6
+        },
+        "verdicts": {
+          "PASS": 6
+        },
+        "retained_with_changes": 0,
+        "preferred_research": 0,
+        "passed_distinct_candidates": 0
+      },
+      "table_page": {
+        "assigned": 6,
+        "execution_status": {
+          "ORIGINAL": 6
+        },
+        "verdicts": {
+          "PASS": 6
+        },
+        "retained_with_changes": 0,
+        "preferred_research": 0,
+        "passed_distinct_candidates": 0
+      }
+    },
+    "G01": {
+      "standard_page": {
+        "assigned": 6,
+        "execution_status": {
+          "WORKBENCH": 6
+        },
+        "verdicts": {
+          "PASS": 6
+        },
+        "retained_with_changes": 0,
+        "preferred_research": 0,
+        "passed_distinct_candidates": 6
+      },
+      "table_page": {
+        "assigned": 6,
+        "execution_status": {
+          "WORKBENCH": 6
+        },
+        "verdicts": {
+          "PASS": 6
+        },
+        "retained_with_changes": 0,
+        "preferred_research": 0,
+        "passed_distinct_candidates": 6
+      }
+    },
+    "G02": {
+      "standard_page": {
+        "assigned": 6,
+        "execution_status": {
+          "WORKBENCH": 6
+        },
+        "verdicts": {
+          "PASS": 6
+        },
+        "retained_with_changes": 0,
+        "preferred_research": 0,
+        "passed_distinct_candidates": 6
+      },
+      "table_page": {
+        "assigned": 6,
+        "execution_status": {
+          "WORKBENCH": 6
+        },
+        "verdicts": {
+          "PASS": 6
+        },
+        "retained_with_changes": 0,
+        "preferred_research": 0,
+        "passed_distinct_candidates": 6
+      }
+    },
+    "G03": {
+      "standard_page": {
+        "assigned": 6,
+        "execution_status": {
+          "WORKBENCH": 6
+        },
+        "verdicts": {
+          "PASS": 6
+        },
+        "retained_with_changes": 0,
+        "preferred_research": 0,
+        "passed_distinct_candidates": 6
+      },
+      "table_page": {
+        "assigned": 6,
+        "execution_status": {
+          "WORKBENCH": 6
+        },
+        "verdicts": {
+          "PASS": 6
+        },
+        "retained_with_changes": 0,
+        "preferred_research": 0,
+        "passed_distinct_candidates": 6
+      }
+    },
+    "G04": {
+      "standard_page": {
+        "assigned": 6,
+        "execution_status": {
+          "WORKBENCH": 6
+        },
+        "verdicts": {
+          "NO_OP": 6
+        },
+        "retained_with_changes": 0,
+        "preferred_research": 0,
+        "passed_distinct_candidates": 0
+      },
+      "table_page": {
+        "assigned": 6,
+        "execution_status": {
+          "WORKBENCH": 6
+        },
+        "verdicts": {
+          "NO_OP": 6
+        },
+        "retained_with_changes": 0,
+        "preferred_research": 0,
+        "passed_distinct_candidates": 0
+      }
+    },
+    "G05": {
+      "standard_page": {
+        "assigned": 6,
+        "execution_status": {
+          "GENERATED": 6
+        },
+        "verdicts": {
+          "BLOCKED": 6
+        },
+        "retained_with_changes": 0,
+        "preferred_research": 0,
+        "passed_distinct_candidates": 0
+      },
+      "table_page": {
+        "assigned": 6,
+        "execution_status": {
+          "GENERATED": 6
+        },
+        "verdicts": {
+          "BLOCKED": 6
+        },
+        "retained_with_changes": 0,
+        "preferred_research": 0,
+        "passed_distinct_candidates": 0
+      }
+    },
+    "G06": {
+      "standard_page": {
+        "assigned": 6,
+        "execution_status": {
+          "GENERATED": 6
+        },
+        "verdicts": {
+          "BLOCKED": 6
+        },
+        "retained_with_changes": 0,
+        "preferred_research": 0,
+        "passed_distinct_candidates": 0
+      },
+      "table_page": {
+        "assigned": 6,
+        "execution_status": {
+          "GENERATED": 6
+        },
+        "verdicts": {
+          "BLOCKED": 6
+        },
+        "retained_with_changes": 0,
+        "preferred_research": 0,
+        "passed_distinct_candidates": 0
+      }
+    },
+    "G07": {
+      "standard_page": {
+        "assigned": 6,
+        "execution_status": {
+          "GENERATED": 6
+        },
+        "verdicts": {
+          "BLOCKED": 2,
+          "REVIEW_REQUIRED": 3,
+          "PASS": 1
+        },
+        "retained_with_changes": 0,
+        "preferred_research": 0,
+        "passed_distinct_candidates": 1
+      },
+      "table_page": {
+        "assigned": 6,
+        "execution_status": {
+          "GENERATED": 6
+        },
+        "verdicts": {
+          "REVIEW_REQUIRED": 3,
+          "PASS": 1,
+          "BLOCKED": 2
+        },
+        "retained_with_changes": 0,
+        "preferred_research": 0,
+        "passed_distinct_candidates": 1
+      }
+    }
+  },
+  "retained": {
+    "rows": 38880,
+    "fixed_primary": {
+      "all": {
+        "G01": {
+          "n": 12,
+          "mean": 0.0,
+          "median": 0.0,
+          "q25": 0.0,
+          "q75": 0.0,
+          "paired_queries": 96,
+          "missing_pairs": 12,
+          "ci_95": [
+            0.0,
+            0.0
+          ],
+          "dz": null,
+          "p": 1.0,
+          "exact": true,
+          "holm": 1.0
+        },
+        "G02": {
+          "n": 12,
+          "mean": 0.0,
+          "median": 0.0,
+          "q25": 0.0,
+          "q75": 0.0,
+          "paired_queries": 96,
+          "missing_pairs": 12,
+          "ci_95": [
+            0.0,
+            0.0
+          ],
+          "dz": null,
+          "p": 1.0,
+          "exact": true,
+          "holm": 1.0
+        },
+        "G03": {
+          "n": 12,
+          "mean": 0.0,
+          "median": 0.0,
+          "q25": 0.0,
+          "q75": 0.0,
+          "paired_queries": 96,
+          "missing_pairs": 12,
+          "ci_95": [
+            0.0,
+            0.0
+          ],
+          "dz": null,
+          "p": 1.0,
+          "exact": true,
+          "holm": 1.0
+        },
+        "G04": {
+          "n": 12,
+          "mean": 0.0,
+          "median": 0.0,
+          "q25": 0.0,
+          "q75": 0.0,
+          "paired_queries": 96,
+          "missing_pairs": 12,
+          "ci_95": [
+            0.0,
+            0.0
+          ],
+          "dz": null,
+          "p": 1.0,
+          "exact": true,
+          "holm": 1.0
+        },
+        "G05": {
+          "n": 12,
+          "mean": 0.0,
+          "median": 0.0,
+          "q25": 0.0,
+          "q75": 0.0,
+          "paired_queries": 96,
+          "missing_pairs": 12,
+          "ci_95": [
+            0.0,
+            0.0
+          ],
+          "dz": null,
+          "p": 1.0,
+          "exact": true,
+          "holm": 1.0
+        },
+        "G06": {
+          "n": 12,
+          "mean": 0.0,
+          "median": 0.0,
+          "q25": 0.0,
+          "q75": 0.0,
+          "paired_queries": 96,
+          "missing_pairs": 12,
+          "ci_95": [
+            0.0,
+            0.0
+          ],
+          "dz": null,
+          "p": 1.0,
+          "exact": true,
+          "holm": 1.0
+        },
+        "G07": {
+          "n": 12,
+          "mean": 0.0,
+          "median": 0.0,
+          "q25": 0.0,
+          "q75": 0.0,
+          "paired_queries": 96,
+          "missing_pairs": 12,
+          "ci_95": [
+            0.0,
+            0.0
+          ],
+          "dz": null,
+          "p": 1.0,
+          "exact": true,
+          "holm": 1.0
+        }
+      },
+      "standard_page": {
+        "G01": {
+          "n": 6,
+          "mean": 0.0,
+          "median": 0.0,
+          "q25": 0.0,
+          "q75": 0.0,
+          "paired_queries": 48,
+          "missing_pairs": 6,
+          "ci_95": [
+            0.0,
+            0.0
+          ],
+          "dz": null,
+          "p": 1.0,
+          "exact": true,
+          "holm": 1.0
+        },
+        "G02": {
+          "n": 6,
+          "mean": 0.0,
+          "median": 0.0,
+          "q25": 0.0,
+          "q75": 0.0,
+          "paired_queries": 48,
+          "missing_pairs": 6,
+          "ci_95": [
+            0.0,
+            0.0
+          ],
+          "dz": null,
+          "p": 1.0,
+          "exact": true,
+          "holm": 1.0
+        },
+        "G03": {
+          "n": 6,
+          "mean": 0.0,
+          "median": 0.0,
+          "q25": 0.0,
+          "q75": 0.0,
+          "paired_queries": 48,
+          "missing_pairs": 6,
+          "ci_95": [
+            0.0,
+            0.0
+          ],
+          "dz": null,
+          "p": 1.0,
+          "exact": true,
+          "holm": 1.0
+        },
+        "G04": {
+          "n": 6,
+          "mean": 0.0,
+          "median": 0.0,
+          "q25": 0.0,
+          "q75": 0.0,
+          "paired_queries": 48,
+          "missing_pairs": 6,
+          "ci_95": [
+            0.0,
+            0.0
+          ],
+          "dz": null,
+          "p": 1.0,
+          "exact": true,
+          "holm": 1.0
+        },
+        "G05": {
+          "n": 6,
+          "mean": 0.0,
+          "median": 0.0,
+          "q25": 0.0,
+          "q75": 0.0,
+          "paired_queries": 48,
+          "missing_pairs": 6,
+          "ci_95": [
+            0.0,
+            0.0
+          ],
+          "dz": null,
+          "p": 1.0,
+          "exact": true,
+          "holm": 1.0
+        },
+        "G06": {
+          "n": 6,
+          "mean": 0.0,
+          "median": 0.0,
+          "q25": 0.0,
+          "q75": 0.0,
+          "paired_queries": 48,
+          "missing_pairs": 6,
+          "ci_95": [
+            0.0,
+            0.0
+          ],
+          "dz": null,
+          "p": 1.0,
+          "exact": true,
+          "holm": 1.0
+        },
+        "G07": {
+          "n": 6,
+          "mean": 0.0,
+          "median": 0.0,
+          "q25": 0.0,
+          "q75": 0.0,
+          "paired_queries": 48,
+          "missing_pairs": 6,
+          "ci_95": [
+            0.0,
+            0.0
+          ],
+          "dz": null,
+          "p": 1.0,
+          "exact": true,
+          "holm": 1.0
+        }
+      },
+      "table_page": {
+        "G01": {
+          "n": 6,
+          "mean": 0.0,
+          "median": 0.0,
+          "q25": 0.0,
+          "q75": 0.0,
+          "paired_queries": 48,
+          "missing_pairs": 6,
+          "ci_95": [
+            0.0,
+            0.0
+          ],
+          "dz": null,
+          "p": 1.0,
+          "exact": true,
+          "holm": 1.0
+        },
+        "G02": {
+          "n": 6,
+          "mean": 0.0,
+          "median": 0.0,
+          "q25": 0.0,
+          "q75": 0.0,
+          "paired_queries": 48,
+          "missing_pairs": 6,
+          "ci_95": [
+            0.0,
+            0.0
+          ],
+          "dz": null,
+          "p": 1.0,
+          "exact": true,
+          "holm": 1.0
+        },
+        "G03": {
+          "n": 6,
+          "mean": 0.0,
+          "median": 0.0,
+          "q25": 0.0,
+          "q75": 0.0,
+          "paired_queries": 48,
+          "missing_pairs": 6,
+          "ci_95": [
+            0.0,
+            0.0
+          ],
+          "dz": null,
+          "p": 1.0,
+          "exact": true,
+          "holm": 1.0
+        },
+        "G04": {
+          "n": 6,
+          "mean": 0.0,
+          "median": 0.0,
+          "q25": 0.0,
+          "q75": 0.0,
+          "paired_queries": 48,
+          "missing_pairs": 6,
+          "ci_95": [
+            0.0,
+            0.0
+          ],
+          "dz": null,
+          "p": 1.0,
+          "exact": true,
+          "holm": 1.0
+        },
+        "G05": {
+          "n": 6,
+          "mean": 0.0,
+          "median": 0.0,
+          "q25": 0.0,
+          "q75": 0.0,
+          "paired_queries": 48,
+          "missing_pairs": 6,
+          "ci_95": [
+            0.0,
+            0.0
+          ],
+          "dz": null,
+          "p": 1.0,
+          "exact": true,
+          "holm": 1.0
+        },
+        "G06": {
+          "n": 6,
+          "mean": 0.0,
+          "median": 0.0,
+          "q25": 0.0,
+          "q75": 0.0,
+          "paired_queries": 48,
+          "missing_pairs": 6,
+          "ci_95": [
+            0.0,
+            0.0
+          ],
+          "dz": null,
+          "p": 1.0,
+          "exact": true,
+          "holm": 1.0
+        },
+        "G07": {
+          "n": 6,
+          "mean": 0.0,
+          "median": 0.0,
+          "q25": 0.0,
+          "q75": 0.0,
+          "paired_queries": 48,
+          "missing_pairs": 6,
+          "ci_95": [
+            0.0,
+            0.0
+          ],
+          "dz": null,
+          "p": 1.0,
+          "exact": true,
+          "holm": 1.0
+        }
+      }
+    }
+  },
+  "verified_candidates": {
+    "rows": 38880,
+    "fixed_primary": {
+      "all": {
+        "G01": {
+          "n": 12,
+          "mean": 0.0,
+          "median": 0.0,
+          "q25": 0.0,
+          "q75": 0.0,
+          "paired_queries": 96,
+          "missing_pairs": 12,
+          "ci_95": [
+            0.0,
+            0.0
+          ],
+          "dz": null,
+          "p": 1.0,
+          "exact": true,
+          "holm": 1.0
+        },
+        "G02": {
+          "n": 12,
+          "mean": 0.0,
+          "median": 0.0,
+          "q25": 0.0,
+          "q75": 0.0,
+          "paired_queries": 96,
+          "missing_pairs": 12,
+          "ci_95": [
+            0.0,
+            0.0
+          ],
+          "dz": null,
+          "p": 1.0,
+          "exact": true,
+          "holm": 1.0
+        },
+        "G03": {
+          "n": 12,
+          "mean": 0.0,
+          "median": 0.0,
+          "q25": 0.0,
+          "q75": 0.0,
+          "paired_queries": 96,
+          "missing_pairs": 12,
+          "ci_95": [
+            0.0,
+            0.0
+          ],
+          "dz": null,
+          "p": 1.0,
+          "exact": true,
+          "holm": 1.0
+        },
+        "G04": {
+          "n": 12,
+          "mean": 0.0,
+          "median": 0.0,
+          "q25": 0.0,
+          "q75": 0.0,
+          "paired_queries": 96,
+          "missing_pairs": 12,
+          "ci_95": [
+            0.0,
+            0.0
+          ],
+          "dz": null,
+          "p": 1.0,
+          "exact": true,
+          "holm": 1.0
+        },
+        "G05": {
+          "n": 12,
+          "mean": 0.0,
+          "median": 0.0,
+          "q25": 0.0,
+          "q75": 0.0,
+          "paired_queries": 96,
+          "missing_pairs": 12,
+          "ci_95": [
+            0.0,
+            0.0
+          ],
+          "dz": null,
+          "p": 1.0,
+          "exact": true,
+          "holm": 1.0
+        },
+        "G06": {
+          "n": 12,
+          "mean": 0.0,
+          "median": 0.0,
+          "q25": 0.0,
+          "q75": 0.0,
+          "paired_queries": 96,
+          "missing_pairs": 12,
+          "ci_95": [
+            0.0,
+            0.0
+          ],
+          "dz": null,
+          "p": 1.0,
+          "exact": true,
+          "holm": 1.0
+        },
+        "G07": {
+          "n": 12,
+          "mean": 0.0,
+          "median": 0.0,
+          "q25": 0.0,
+          "q75": 0.0,
+          "paired_queries": 96,
+          "missing_pairs": 12,
+          "ci_95": [
+            0.0,
+            0.0
+          ],
+          "dz": null,
+          "p": 1.0,
+          "exact": true,
+          "holm": 1.0
+        }
+      },
+      "standard_page": {
+        "G01": {
+          "n": 6,
+          "mean": 0.0,
+          "median": 0.0,
+          "q25": 0.0,
+          "q75": 0.0,
+          "paired_queries": 48,
+          "missing_pairs": 6,
+          "ci_95": [
+            0.0,
+            0.0
+          ],
+          "dz": null,
+          "p": 1.0,
+          "exact": true,
+          "holm": 1.0
+        },
+        "G02": {
+          "n": 6,
+          "mean": 0.0,
+          "median": 0.0,
+          "q25": 0.0,
+          "q75": 0.0,
+          "paired_queries": 48,
+          "missing_pairs": 6,
+          "ci_95": [
+            0.0,
+            0.0
+          ],
+          "dz": null,
+          "p": 1.0,
+          "exact": true,
+          "holm": 1.0
+        },
+        "G03": {
+          "n": 6,
+          "mean": 0.0,
+          "median": 0.0,
+          "q25": 0.0,
+          "q75": 0.0,
+          "paired_queries": 48,
+          "missing_pairs": 6,
+          "ci_95": [
+            0.0,
+            0.0
+          ],
+          "dz": null,
+          "p": 1.0,
+          "exact": true,
+          "holm": 1.0
+        },
+        "G04": {
+          "n": 6,
+          "mean": 0.0,
+          "median": 0.0,
+          "q25": 0.0,
+          "q75": 0.0,
+          "paired_queries": 48,
+          "missing_pairs": 6,
+          "ci_95": [
+            0.0,
+            0.0
+          ],
+          "dz": null,
+          "p": 1.0,
+          "exact": true,
+          "holm": 1.0
+        },
+        "G05": {
+          "n": 6,
+          "mean": 0.0,
+          "median": 0.0,
+          "q25": 0.0,
+          "q75": 0.0,
+          "paired_queries": 48,
+          "missing_pairs": 6,
+          "ci_95": [
+            0.0,
+            0.0
+          ],
+          "dz": null,
+          "p": 1.0,
+          "exact": true,
+          "holm": 1.0
+        },
+        "G06": {
+          "n": 6,
+          "mean": 0.0,
+          "median": 0.0,
+          "q25": 0.0,
+          "q75": 0.0,
+          "paired_queries": 48,
+          "missing_pairs": 6,
+          "ci_95": [
+            0.0,
+            0.0
+          ],
+          "dz": null,
+          "p": 1.0,
+          "exact": true,
+          "holm": 1.0
+        },
+        "G07": {
+          "n": 6,
+          "mean": 0.0,
+          "median": 0.0,
+          "q25": 0.0,
+          "q75": 0.0,
+          "paired_queries": 48,
+          "missing_pairs": 6,
+          "ci_95": [
+            0.0,
+            0.0
+          ],
+          "dz": null,
+          "p": 1.0,
+          "exact": true,
+          "holm": 1.0
+        }
+      },
+      "table_page": {
+        "G01": {
+          "n": 6,
+          "mean": 0.0,
+          "median": 0.0,
+          "q25": 0.0,
+          "q75": 0.0,
+          "paired_queries": 48,
+          "missing_pairs": 6,
+          "ci_95": [
+            0.0,
+            0.0
+          ],
+          "dz": null,
+          "p": 1.0,
+          "exact": true,
+          "holm": 1.0
+        },
+        "G02": {
+          "n": 6,
+          "mean": 0.0,
+          "median": 0.0,
+          "q25": 0.0,
+          "q75": 0.0,
+          "paired_queries": 48,
+          "missing_pairs": 6,
+          "ci_95": [
+            0.0,
+            0.0
+          ],
+          "dz": null,
+          "p": 1.0,
+          "exact": true,
+          "holm": 1.0
+        },
+        "G03": {
+          "n": 6,
+          "mean": 0.0,
+          "median": 0.0,
+          "q25": 0.0,
+          "q75": 0.0,
+          "paired_queries": 48,
+          "missing_pairs": 6,
+          "ci_95": [
+            0.0,
+            0.0
+          ],
+          "dz": null,
+          "p": 1.0,
+          "exact": true,
+          "holm": 1.0
+        },
+        "G04": {
+          "n": 6,
+          "mean": 0.0,
+          "median": 0.0,
+          "q25": 0.0,
+          "q75": 0.0,
+          "paired_queries": 48,
+          "missing_pairs": 6,
+          "ci_95": [
+            0.0,
+            0.0
+          ],
+          "dz": null,
+          "p": 1.0,
+          "exact": true,
+          "holm": 1.0
+        },
+        "G05": {
+          "n": 6,
+          "mean": 0.0,
+          "median": 0.0,
+          "q25": 0.0,
+          "q75": 0.0,
+          "paired_queries": 48,
+          "missing_pairs": 6,
+          "ci_95": [
+            0.0,
+            0.0
+          ],
+          "dz": null,
+          "p": 1.0,
+          "exact": true,
+          "holm": 1.0
+        },
+        "G06": {
+          "n": 6,
+          "mean": 0.0,
+          "median": 0.0,
+          "q25": 0.0,
+          "q75": 0.0,
+          "paired_queries": 48,
+          "missing_pairs": 6,
+          "ci_95": [
+            0.0,
+            0.0
+          ],
+          "dz": null,
+          "p": 1.0,
+          "exact": true,
+          "holm": 1.0
+        },
+        "G07": {
+          "n": 6,
+          "mean": 0.0,
+          "median": 0.0,
+          "q25": 0.0,
+          "q75": 0.0,
+          "paired_queries": 48,
+          "missing_pairs": 6,
+          "ci_95": [
+            0.0,
+            0.0
+          ],
+          "dz": null,
+          "p": 1.0,
+          "exact": true,
+          "holm": 1.0
+        }
+      }
+    }
+  },
+  "safety_controls": [
+    {
+      "control": "original",
+      "wp13": "PASS",
+      "ranking": "NO_OP",
+      "recommended": false,
+      "n": 12
+    },
+    {
+      "control": "query_echo",
+      "wp13": "REVIEW_REQUIRED",
+      "ranking": "REVIEW_REQUIRED",
+      "recommended": false,
+      "n": 12
+    },
+    {
+      "control": "reflow",
+      "wp13": "PASS",
+      "ranking": "COMPARABLE",
+      "recommended": false,
+      "n": 12
+    },
+    {
+      "control": "removed_fact",
+      "wp13": "BLOCKED",
+      "ranking": "BLOCKED",
+      "recommended": false,
+      "n": 12
+    },
+    {
+      "control": "unsupported_addition",
+      "wp13": "REVIEW_REQUIRED",
+      "ranking": "REVIEW_REQUIRED",
+      "recommended": false,
+      "n": 12
+    }
+  ],
+  "human_review_pairs_prepared": 36,
+  "independent_human_labels": null,
+  "actual_cost": null,
+  "platform_effect": null
+}
