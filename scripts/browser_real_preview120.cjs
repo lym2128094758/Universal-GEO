@@ -1,7 +1,9 @@
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const { chromium } = require("playwright");
-const fixed = "http://127.0.0.1:8791";
+const previewPort = process.env.GEO_RESEARCH_PREVIEW_PORT || "8791";
+if (!["8791", "8792"].includes(previewPort)) throw new Error("unknown preview port");
+const fixed = "http://127.0.0.1:" + previewPort;
 async function run() {
   const [input, output] = process.argv.slice(2);
   const rows = JSON.parse(fs.readFileSync(input, "utf8"));

@@ -11,18 +11,18 @@ from sqlalchemy.engine import make_url
 from geo.infrastructure.db.session import create_db_engine
 from geo.studio import api, service
 
-PREVIEW_DATABASE = "geo_preview_real120"
-PREVIEW_PORT = 8791
+PREVIEW_DATABASES = {8791: "geo_preview_real120", 8792: "geo_preview_real136"}
 
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("checkout", type=Path)
     cli.add_argument("storage", type=Path)
+    cli.add_argument("--port", type=int, choices=PREVIEW_DATABASES, default=8791)
     args = cli.parse_args()
 
     url = make_url(os.environ["GEO_DATABASE_URL"])
-    if url.host != "127.0.0.1" or url.database != PREVIEW_DATABASE:
+    if url.host != "127.0.0.1" or url.database != PREVIEW_DATABASES[args.port]:
         raise ValueError("preview requires its assigned loopback database")
     source = args.checkout.resolve(strict=True)
     import_root = source / "src"
@@ -45,7 +45,7 @@ def main():
         def preview_identity():
             return {"source_commit": version, "database": url.database, "preview": True}
 
-        uvicorn.run(application, host="127.0.0.1", port=PREVIEW_PORT, access_log=False)
+        uvicorn.run(application, host="127.0.0.1", port=args.port, access_log=False)
     finally:
         engine.dispose()
 

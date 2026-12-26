@@ -1,0 +1,72 @@
+{
+  "work_package": "BUILD-136",
+  "tested_source_short": "6fd1816",
+  "full": {
+    "tests": 1324,
+    "skipped": 0,
+    "failures": 0,
+    "errors": 0
+  },
+  "additional": {
+    "tests": 6,
+    "skipped": 0,
+    "failures": 0,
+    "errors": 0
+  },
+  "browser_cases": [
+    {
+      "industry": "教育",
+      "versions": [
+        2,
+        1
+      ],
+      "browser_readback": true
+    },
+    {
+      "industry": "消费电子",
+      "versions": [
+        2,
+        1
+      ],
+      "browser_readback": true
+    },
+    {
+      "industry": "工业设备",
+      "versions": [
+        2,
+        1
+      ],
+      "browser_readback": true
+    },
+    {
+      "industry": "企业软件",
+      "versions": [
+        2,
+        1
+      ],
+      "browser_readback": true
+    },
+    {
+      "industry": "生活服务",
+      "versions": [
+        2,
+        1
+      ],
+      "browser_readback": true
+    },
+    {
+      "industry": "旅游",
+      "versions": [
+        2,
+        1
+      ],
+      "browser_readback": true
+    }
+  ],
+  "migration": "0026_studio",
+  "prior_preview_healthy": true,
+  "historical_studio_healthy": true,
+  "backup_restoration_earlier": "BUILD-120",
+  "production_externally_exposed": false,
+  "production_deployment_requested": false
+}
