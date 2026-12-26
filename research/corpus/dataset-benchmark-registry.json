@@ -1,0 +1,73 @@
+{
+  "schema_version": 2,
+  "base_registry": "research/corpus/dataset-registry125.json",
+  "datasets": {
+    "du_retrieval": {
+      "roles": [
+        "document",
+        "query",
+        "judgment"
+      ],
+      "release": "BUILD-133",
+      "license": "Apache-2.0 attributed by MTEB; upstream webpages kept local",
+      "snapshot": "research/corpus/duretrieval-build133.json",
+      "partition": "PUBLISHED_DEV_ONLY",
+      "raw_redistribution": false
+    },
+    "mdn_zh": {
+      "roles": [
+        "document",
+        "layout_annotation"
+      ],
+      "release": "BUILD-135",
+      "license": "CC-BY-SA-2.5 prose; code subject to MDN attribution policy",
+      "snapshot": "research/results/mdn-workbench-build135.json",
+      "partition": "DIAGNOSTIC_HOLDOUT_BY_SHAPE",
+      "raw_redistribution": false
+    }
+  },
+  "benchmarks": {
+    "logged_chinese_retrieval": {
+      "datasets": [
+        "du_retrieval"
+      ],
+      "required_roles": [
+        "query",
+        "document",
+        "judgment"
+      ],
+      "purpose": "Chinese logged-query passage retrieval",
+      "source_population": "official development data",
+      "primary_metric": "passage_recall",
+      "type_of_evidence": "RELEVANCE",
+      "heldout_official_test_available": false
+    },
+    "layout_only": {
+      "datasets": [
+        "mdn_zh"
+      ],
+      "required_roles": [
+        "document",
+        "layout_annotation"
+      ],
+      "purpose": "Markdown source-layout operator eligibility and WP13 integration",
+      "source_population": "actual source documents chosen by deterministic heading rules",
+      "primary_metric": "literal_heading_coverage",
+      "type_of_evidence": "STRUCTURE",
+      "heldout_official_test_available": false
+    }
+  },
+  "dataset_class_policy": [
+    "NATURAL",
+    "HARD_CHALLENGE",
+    "DIAGNOSTIC_HEADROOM",
+    "MANUAL_BLIND"
+  ],
+  "holdout_gate_fields": [
+    "paper_stated_split",
+    "family_disjoint",
+    "site_disjoint",
+    "point_in_time"
+  ],
+  "production_learning_enabled": false
+}

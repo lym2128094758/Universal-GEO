@@ -1,0 +1,15 @@
+{
+  "work_package": "BUILD-137",
+  "development_family_count": 24,
+  "frozen_effect_family_count": 12,
+  "dev_test_family_intersection": 0,
+  "chinese_source_normalized_query_intersection": 0,
+  "frozen_edit_and_chinese_log_normalized_query_intersection": 0,
+  "mdn_and_original_exact_document_hash_intersection": 0,
+  "document_domains_verified_disjoint": null,
+  "publication_windows_verified_disjoint": null,
+  "query_semantic_overlap": null,
+  "official_blind_split_released_to_training": false,
+  "dataset_count": 7,
+  "benchmark_count": 7
+}
