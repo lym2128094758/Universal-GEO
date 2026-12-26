@@ -927,6 +927,36 @@
       "blockers": [
         "独立人工回执为零，等待两份本机批次回执。"
       ]
+    },
+    {
+      "id": "BUILD-116",
+      "priority": "P0",
+      "title": "冻结零收益逐题根因审计",
+      "status": "TESTED",
+      "scope": "GEO-REAL-001-A",
+      "acceptance": "43 问及八臂逐题回放",
+      "dependencies": [
+        "BUILD-114"
+      ],
+      "evidence": [
+        "research/results/zero-gain-build116.json",
+        "OPTIMIZATION_EFFECTIVENESS.md"
+      ],
+      "blockers": [],
+      "commit_ref": "git log --grep=BUILD-116"
+    },
+    {
+      "id": "BUILD-117",
+      "priority": "P0",
+      "title": "真实来源数据接入",
+      "status": "READY",
+      "scope": "GEO-REAL-002",
+      "acceptance": "许可、来源、竞争库、隔离和实际规模",
+      "dependencies": [
+        "BUILD-116"
+      ],
+      "evidence": [],
+      "blockers": []
     }
   ],
   "instruction_record": "D:/gpt/outputs/GEO-SYSTEM-BUILD-065/指令和源码标识.json"

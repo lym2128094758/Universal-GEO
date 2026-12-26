@@ -36,3 +36,5 @@
 [62 项工程矩阵](research/results/operations-build095.csv) · [策略及执行器目录](src/geo/build_strategy/) · [核心工作队列](CORE_DEVELOPMENT_QUEUE.md)
 
 “实际正文触达”统计进入规划或执行路径的操作。独立安全核验、人工接受、真实平台收益和正式启用单独取证。
+
+BUILD-116 分析 OP_01B 与 OP_11A 的实际修改，未补足主比较中缺失的证据。[逐题根因审计](research/results/zero-gain-build116.json)

@@ -1,0 +1,122 @@
+{
+  "work_package": "BUILD-116",
+  "scope": "FROZEN_BUILD105_SYNTHETIC_PRIMARY_AUDIT",
+  "query_count": 43,
+  "family_count": 11,
+  "validated_arm_queries": 344,
+  "dense_snapshot_matches": true,
+  "old_coverage_and_cost_match": true,
+  "baseline_missing_evidence_by_cause": {
+    "OUTSIDE_TOP_FIVE": 43
+  },
+  "selection_counts": [
+    {
+      "arm": "G00",
+      "selection": "NO_CANDIDATE_FALLBACK",
+      "count": 43
+    },
+    {
+      "arm": "G01",
+      "selection": "VERIFIED_CHANGED",
+      "count": 43
+    },
+    {
+      "arm": "G02",
+      "selection": "VERIFIED_CHANGED",
+      "count": 43
+    },
+    {
+      "arm": "G03",
+      "selection": "VERIFIED_CHANGED",
+      "count": 43
+    },
+    {
+      "arm": "G04",
+      "selection": "NO_CANDIDATE_FALLBACK",
+      "count": 43
+    },
+    {
+      "arm": "G05",
+      "selection": "UNVERIFIED_FALLBACK",
+      "count": 43
+    },
+    {
+      "arm": "G06",
+      "selection": "UNVERIFIED_FALLBACK",
+      "count": 43
+    },
+    {
+      "arm": "G07",
+      "selection": "UNVERIFIED_FALLBACK",
+      "count": 36
+    },
+    {
+      "arm": "G07",
+      "selection": "VERIFIED_CHANGED",
+      "count": 7
+    }
+  ],
+  "outcomes": [
+    {
+      "arm": "G00",
+      "result": "BASELINE",
+      "count": 43
+    },
+    {
+      "arm": "G01",
+      "result": "COVERAGE_NOT_IMPROVED",
+      "count": 43
+    },
+    {
+      "arm": "G02",
+      "result": "COVERAGE_NOT_IMPROVED",
+      "count": 43
+    },
+    {
+      "arm": "G03",
+      "result": "COVERAGE_NOT_IMPROVED",
+      "count": 43
+    },
+    {
+      "arm": "G04",
+      "result": "ORIGINAL_SELECTED",
+      "count": 43
+    },
+    {
+      "arm": "G05",
+      "result": "ORIGINAL_SELECTED",
+      "count": 43
+    },
+    {
+      "arm": "G06",
+      "result": "ORIGINAL_SELECTED",
+      "count": 43
+    },
+    {
+      "arm": "G07",
+      "result": "COVERAGE_NOT_IMPROVED",
+      "count": 7
+    },
+    {
+      "arm": "G07",
+      "result": "ORIGINAL_SELECTED",
+      "count": 36
+    }
+  ],
+  "available_actions_logged": false,
+  "equivalent_phrasing_gold": null,
+  "g01_g02_selected_text_identical": 43,
+  "actual_operation_query_counts": {
+    "G01": {
+      "OP_01B": 43
+    },
+    "G02": {
+      "OP_01B": 43
+    },
+    "G03": {
+      "OP_01B": 43,
+      "OP_11A": 43
+    }
+  },
+  "edited_query_arms_with_no_coverage_gain": 136
+}

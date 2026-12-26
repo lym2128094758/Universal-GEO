@@ -1,5 +1,5 @@
-# BUILD-115 · PENDING
+# BUILD-117 · READY
 
-BUILD-114 复算 45 个检索窗口。主比较的 96 个原稿可观测问中，53 个已满覆盖，43 个有提升空间，另有 12 个缺测。G07 的两个已核验改稿覆盖 16 个配对问，其中 7 个可提升，观测差仍为零。实际改稿仅两个文章族，区间留空。20 项关联测试通过。 独立人工回执待提供，按已冻结方法匿名批次校验。
+BUILD-116 复算 43 个问题和 344 个臂内观测。43 条缺失证据均排在前五之外，G01/G02 逐题选择同一修改稿，G03 的标题调整未补足覆盖。 BUILD-115 继续等待两份独立人工回执。
 
-[覆盖饱和与可辨识区间](research/results/headroom-build114.json) · [评审协议](research/panel-build105-protocol.md) · [核心队列](CORE_DEVELOPMENT_QUEUE.md)
+[逐题根因审计](research/results/zero-gain-build116.json)
