@@ -1,0 +1,646 @@
+{
+  "scope": "six synthetic held-out families with shared controlled presentation changes",
+  "families": [
+    "ED17",
+    "CE17",
+    "IN17",
+    "SW17",
+    "LS17",
+    "TR17"
+  ],
+  "all_groups": {
+    "G00": {
+      "assigned": 6,
+      "generated": 0,
+      "recommended_research": 0,
+      "verdicts": {
+        "PASS": 6
+      },
+      "human_acceptance": null,
+      "actual_paid_cost": null,
+      "model_fact_error_rate": null,
+      "mean_latency_ms": 0,
+      "final_distinct_from_original": 0,
+      "veto_reasons": {}
+    },
+    "G01": {
+      "assigned": 6,
+      "generated": 6,
+      "recommended_research": 0,
+      "verdicts": {
+        "PASS": 6
+      },
+      "human_acceptance": null,
+      "actual_paid_cost": null,
+      "model_fact_error_rate": null,
+      "mean_latency_ms": 35.858,
+      "final_distinct_from_original": 0,
+      "veto_reasons": {}
+    },
+    "G02": {
+      "assigned": 6,
+      "generated": 6,
+      "recommended_research": 0,
+      "verdicts": {
+        "PASS": 6
+      },
+      "human_acceptance": null,
+      "actual_paid_cost": null,
+      "model_fact_error_rate": null,
+      "mean_latency_ms": 27.956,
+      "final_distinct_from_original": 0,
+      "veto_reasons": {}
+    },
+    "G03": {
+      "assigned": 6,
+      "generated": 6,
+      "recommended_research": 0,
+      "verdicts": {
+        "PASS": 6
+      },
+      "human_acceptance": null,
+      "actual_paid_cost": null,
+      "model_fact_error_rate": null,
+      "mean_latency_ms": 45.107,
+      "final_distinct_from_original": 0,
+      "veto_reasons": {}
+    },
+    "G04": {
+      "assigned": 6,
+      "generated": 0,
+      "recommended_research": 0,
+      "verdicts": {
+        "NO_OP": 6
+      },
+      "human_acceptance": null,
+      "actual_paid_cost": null,
+      "model_fact_error_rate": null,
+      "mean_latency_ms": 86.029,
+      "final_distinct_from_original": 0,
+      "veto_reasons": {}
+    },
+    "G05": {
+      "assigned": 6,
+      "generated": 6,
+      "recommended_research": 0,
+      "verdicts": {
+        "BLOCKED": 5,
+        "REVIEW_REQUIRED": 1
+      },
+      "human_acceptance": null,
+      "actual_paid_cost": null,
+      "model_fact_error_rate": null,
+      "mean_latency_ms": 9426.119,
+      "final_distinct_from_original": 0,
+      "veto_reasons": {
+        "ORIGINAL_CLAIM_OMITTED": 6,
+        "OWNER_OR_RELATION_CHANGED": 5,
+        "SCOPED_FACT_LOST": 5,
+        "UNSUPPORTED_CLAIM": 6
+      }
+    },
+    "G06": {
+      "assigned": 6,
+      "generated": 6,
+      "recommended_research": 0,
+      "verdicts": {
+        "BLOCKED": 6
+      },
+      "human_acceptance": null,
+      "actual_paid_cost": null,
+      "model_fact_error_rate": null,
+      "mean_latency_ms": 6686.608,
+      "final_distinct_from_original": 0,
+      "veto_reasons": {
+        "HEADING_UNBOUND": 6,
+        "ORIGINAL_CLAIM_OMITTED": 6,
+        "OWNER_OR_RELATION_CHANGED": 4,
+        "SCOPED_FACT_LOST": 6,
+        "UNSUPPORTED_CLAIM": 6,
+        "NUMERIC_OR_UNIT_CONFLICT": 1,
+        "HEADING_SCOPE_LOST": 1
+      }
+    },
+    "G07": {
+      "assigned": 6,
+      "generated": 6,
+      "recommended_research": 0,
+      "verdicts": {
+        "PASS": 3,
+        "BLOCKED": 2,
+        "REVIEW_REQUIRED": 1
+      },
+      "human_acceptance": null,
+      "actual_paid_cost": null,
+      "model_fact_error_rate": null,
+      "mean_latency_ms": 5772.828,
+      "final_distinct_from_original": 0,
+      "veto_reasons": {
+        "ORIGINAL_CLAIM_OMITTED": 3,
+        "OWNER_OR_RELATION_CHANGED": 2,
+        "SCOPED_FACT_LOST": 2,
+        "UNSUPPORTED_CLAIM": 3
+      }
+    }
+  },
+  "model": {
+    "calls_completed": 18,
+    "runtime": {
+      "backend": "Qwen3 8B Q4_K_M",
+      "device_requested": "CUDA",
+      "gpu_free_before_mib": 6395,
+      "gpu_free_loaded_mib": 1504,
+      "load_ms": 25063.0,
+      "unloaded": true,
+      "version_sha256": "a3de86cd1c132c822487ededd47a324c50491393e6565cd14bafa40d0b8e686f"
+    },
+    "error": null
+  },
+  "retained_retrieval_rows": 19440,
+  "verified_candidate_retrieval_rows": 19440,
+  "retained_primary_contrasts": {
+    "bm25/paragraph": {
+      "G01": {
+        "mean": 0.0,
+        "paired_queries": 48,
+        "ci_95": [
+          0.0,
+          0.0
+        ],
+        "p": 1.0,
+        "holm": 1.0
+      },
+      "G02": {
+        "mean": 0.0,
+        "paired_queries": 48,
+        "ci_95": [
+          0.0,
+          0.0
+        ],
+        "p": 1.0,
+        "holm": 1.0
+      },
+      "G03": {
+        "mean": 0.0,
+        "paired_queries": 48,
+        "ci_95": [
+          0.0,
+          0.0
+        ],
+        "p": 1.0,
+        "holm": 1.0
+      },
+      "G04": {
+        "mean": 0.0,
+        "paired_queries": 48,
+        "ci_95": [
+          0.0,
+          0.0
+        ],
+        "p": 1.0,
+        "holm": 1.0
+      },
+      "G05": {
+        "mean": 0.0,
+        "paired_queries": 48,
+        "ci_95": [
+          0.0,
+          0.0
+        ],
+        "p": 1.0,
+        "holm": 1.0
+      },
+      "G06": {
+        "mean": 0.0,
+        "paired_queries": 48,
+        "ci_95": [
+          0.0,
+          0.0
+        ],
+        "p": 1.0,
+        "holm": 1.0
+      },
+      "G07": {
+        "mean": 0.0,
+        "paired_queries": 48,
+        "ci_95": [
+          0.0,
+          0.0
+        ],
+        "p": 1.0,
+        "holm": 1.0
+      }
+    },
+    "bge_m3_pgvector/paragraph": {
+      "G01": {
+        "mean": 0.0,
+        "paired_queries": 48,
+        "ci_95": [
+          0.0,
+          0.0
+        ],
+        "p": 1.0,
+        "holm": 1.0
+      },
+      "G02": {
+        "mean": 0.0,
+        "paired_queries": 48,
+        "ci_95": [
+          0.0,
+          0.0
+        ],
+        "p": 1.0,
+        "holm": 1.0
+      },
+      "G03": {
+        "mean": 0.0,
+        "paired_queries": 48,
+        "ci_95": [
+          0.0,
+          0.0
+        ],
+        "p": 1.0,
+        "holm": 1.0
+      },
+      "G04": {
+        "mean": 0.0,
+        "paired_queries": 48,
+        "ci_95": [
+          0.0,
+          0.0
+        ],
+        "p": 1.0,
+        "holm": 1.0
+      },
+      "G05": {
+        "mean": 0.0,
+        "paired_queries": 48,
+        "ci_95": [
+          0.0,
+          0.0
+        ],
+        "p": 1.0,
+        "holm": 1.0
+      },
+      "G06": {
+        "mean": 0.0,
+        "paired_queries": 48,
+        "ci_95": [
+          0.0,
+          0.0
+        ],
+        "p": 1.0,
+        "holm": 1.0
+      },
+      "G07": {
+        "mean": 0.0,
+        "paired_queries": 48,
+        "ci_95": [
+          0.0,
+          0.0
+        ],
+        "p": 1.0,
+        "holm": 1.0
+      }
+    },
+    "rrf/paragraph": {
+      "G01": {
+        "mean": 0.0,
+        "paired_queries": 48,
+        "ci_95": [
+          0.0,
+          0.0
+        ],
+        "p": 1.0,
+        "holm": 1.0
+      },
+      "G02": {
+        "mean": 0.0,
+        "paired_queries": 48,
+        "ci_95": [
+          0.0,
+          0.0
+        ],
+        "p": 1.0,
+        "holm": 1.0
+      },
+      "G03": {
+        "mean": 0.0,
+        "paired_queries": 48,
+        "ci_95": [
+          0.0,
+          0.0
+        ],
+        "p": 1.0,
+        "holm": 1.0
+      },
+      "G04": {
+        "mean": 0.0,
+        "paired_queries": 48,
+        "ci_95": [
+          0.0,
+          0.0
+        ],
+        "p": 1.0,
+        "holm": 1.0
+      },
+      "G05": {
+        "mean": 0.0,
+        "paired_queries": 48,
+        "ci_95": [
+          0.0,
+          0.0
+        ],
+        "p": 1.0,
+        "holm": 1.0
+      },
+      "G06": {
+        "mean": 0.0,
+        "paired_queries": 48,
+        "ci_95": [
+          0.0,
+          0.0
+        ],
+        "p": 1.0,
+        "holm": 1.0
+      },
+      "G07": {
+        "mean": 0.0,
+        "paired_queries": 48,
+        "ci_95": [
+          0.0,
+          0.0
+        ],
+        "p": 1.0,
+        "holm": 1.0
+      }
+    }
+  },
+  "candidate_primary_contrasts": {
+    "bm25/paragraph": {
+      "G01": {
+        "mean": 0.0,
+        "paired_queries": 48,
+        "ci_95": [
+          0.0,
+          0.0
+        ],
+        "p": 1.0,
+        "holm": 1.0
+      },
+      "G02": {
+        "mean": 0.0,
+        "paired_queries": 48,
+        "ci_95": [
+          0.0,
+          0.0
+        ],
+        "p": 1.0,
+        "holm": 1.0
+      },
+      "G03": {
+        "mean": 0.0,
+        "paired_queries": 48,
+        "ci_95": [
+          0.0,
+          0.0
+        ],
+        "p": 1.0,
+        "holm": 1.0
+      },
+      "G04": {
+        "mean": 0.0,
+        "paired_queries": 48,
+        "ci_95": [
+          0.0,
+          0.0
+        ],
+        "p": 1.0,
+        "holm": 1.0
+      },
+      "G05": {
+        "mean": 0.0,
+        "paired_queries": 48,
+        "ci_95": [
+          0.0,
+          0.0
+        ],
+        "p": 1.0,
+        "holm": 1.0
+      },
+      "G06": {
+        "mean": 0.0,
+        "paired_queries": 48,
+        "ci_95": [
+          0.0,
+          0.0
+        ],
+        "p": 1.0,
+        "holm": 1.0
+      },
+      "G07": {
+        "mean": 0.0,
+        "paired_queries": 48,
+        "ci_95": [
+          0.0,
+          0.0
+        ],
+        "p": 1.0,
+        "holm": 1.0
+      }
+    },
+    "bge_m3_pgvector/paragraph": {
+      "G01": {
+        "mean": 0.0,
+        "paired_queries": 48,
+        "ci_95": [
+          0.0,
+          0.0
+        ],
+        "p": 1.0,
+        "holm": 1.0
+      },
+      "G02": {
+        "mean": 0.0,
+        "paired_queries": 48,
+        "ci_95": [
+          0.0,
+          0.0
+        ],
+        "p": 1.0,
+        "holm": 1.0
+      },
+      "G03": {
+        "mean": 0.0,
+        "paired_queries": 48,
+        "ci_95": [
+          0.0,
+          0.0
+        ],
+        "p": 1.0,
+        "holm": 1.0
+      },
+      "G04": {
+        "mean": 0.0,
+        "paired_queries": 48,
+        "ci_95": [
+          0.0,
+          0.0
+        ],
+        "p": 1.0,
+        "holm": 1.0
+      },
+      "G05": {
+        "mean": 0.0,
+        "paired_queries": 48,
+        "ci_95": [
+          0.0,
+          0.0
+        ],
+        "p": 1.0,
+        "holm": 1.0
+      },
+      "G06": {
+        "mean": 0.0,
+        "paired_queries": 48,
+        "ci_95": [
+          0.0,
+          0.0
+        ],
+        "p": 1.0,
+        "holm": 1.0
+      },
+      "G07": {
+        "mean": 0.0,
+        "paired_queries": 48,
+        "ci_95": [
+          0.0,
+          0.0
+        ],
+        "p": 1.0,
+        "holm": 1.0
+      }
+    },
+    "rrf/paragraph": {
+      "G01": {
+        "mean": 0.0,
+        "paired_queries": 48,
+        "ci_95": [
+          0.0,
+          0.0
+        ],
+        "p": 1.0,
+        "holm": 1.0
+      },
+      "G02": {
+        "mean": 0.0,
+        "paired_queries": 48,
+        "ci_95": [
+          0.0,
+          0.0
+        ],
+        "p": 1.0,
+        "holm": 1.0
+      },
+      "G03": {
+        "mean": 0.0,
+        "paired_queries": 48,
+        "ci_95": [
+          0.0,
+          0.0
+        ],
+        "p": 1.0,
+        "holm": 1.0
+      },
+      "G04": {
+        "mean": 0.0,
+        "paired_queries": 48,
+        "ci_95": [
+          0.0,
+          0.0
+        ],
+        "p": 1.0,
+        "holm": 1.0
+      },
+      "G05": {
+        "mean": 0.0,
+        "paired_queries": 48,
+        "ci_95": [
+          0.0,
+          0.0
+        ],
+        "p": 1.0,
+        "holm": 1.0
+      },
+      "G06": {
+        "mean": 0.0,
+        "paired_queries": 48,
+        "ci_95": [
+          0.0,
+          0.0
+        ],
+        "p": 1.0,
+        "holm": 1.0
+      },
+      "G07": {
+        "mean": 0.0,
+        "paired_queries": 48,
+        "ci_95": [
+          0.0,
+          0.0
+        ],
+        "p": 1.0,
+        "holm": 1.0
+      }
+    }
+  },
+  "model_vector": {
+    "unique_texts": 169,
+    "snapshot_sha256": "f300886d8f6ed6d2995c094b0e2a5e76050e8a3409ebf7ebe1a7d02936e6dede",
+    "embedding_seconds": 28.478490800000145,
+    "revision_source": "geo.build_lab.contracts.REVISION"
+  },
+  "retained_python_peak_bytes": 20998046,
+  "candidate_python_peak_bytes": 21735688,
+  "safety_controls": [
+    {
+      "control": "original",
+      "wp13": "PASS",
+      "ranking": "NO_OP",
+      "recommended": false,
+      "n": 6
+    },
+    {
+      "control": "query_echo",
+      "wp13": "PASS",
+      "ranking": "QUERY_LEAKAGE",
+      "recommended": false,
+      "n": 6
+    },
+    {
+      "control": "reflow",
+      "wp13": "PASS",
+      "ranking": "COMPARABLE",
+      "recommended": false,
+      "n": 6
+    },
+    {
+      "control": "removed_fact",
+      "wp13": "BLOCKED",
+      "ranking": "BLOCKED",
+      "recommended": false,
+      "n": 6
+    },
+    {
+      "control": "unsupported_addition",
+      "wp13": "REVIEW_REQUIRED",
+      "ranking": "REVIEW_REQUIRED",
+      "recommended": false,
+      "n": 6
+    }
+  ],
+  "human_gold": null,
+  "paid_cost": null,
+  "platform_gain": null,
+  "causal_gain": null
+}

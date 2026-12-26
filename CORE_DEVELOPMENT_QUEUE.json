@@ -635,20 +635,26 @@
       "id": "BUILD-099",
       "priority": "P1",
       "title": "八组文章优化与三类检索对照",
-      "status": "READY",
+      "status": "TESTED",
       "scope": "GEO-CORE-ADVANCE-001",
       "acceptance": "固定输入、五预算、三切分、真实本机模型、统计和缺测",
       "dependencies": [
         "BUILD-098"
       ],
-      "evidence": [],
-      "blockers": []
+      "evidence": [
+        "research/results/pipeline-build099-summary.json",
+        "scripts/run_pipeline099.py",
+        "scripts/retrieval_compare099.py",
+        "tests/integration/test_pipeline099_pg.py"
+      ],
+      "blockers": [],
+      "commit_ref": "git log --grep=BUILD-099"
     },
     {
       "id": "BUILD-100",
       "priority": "P0",
       "title": "第一次全系统综合验收",
-      "status": "PENDING",
+      "status": "READY",
       "scope": "GEO-CORE-ADVANCE-001",
       "acceptance": "精确源码、全量与独立实库、六篇逐轮全文、二十项交付并生成后续队列",
       "dependencies": [

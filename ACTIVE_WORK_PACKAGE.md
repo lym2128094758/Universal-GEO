@@ -1,5 +1,5 @@
-# BUILD-099 · READY
+# BUILD-100 · READY
 
-BUILD-098 已通过冻结语料、来源字节、文章族及模板隔离检查。下一项统一 G00–G07 的原稿和查询，运行可用的真实本地模型、三种检索、三切分、五预算并测量独立核验和接纳率。
+BUILD-099 已完成合成六文章族的原稿、工作台、Qwen 和三种检索对照。下一项按精确源码运行全量、迁移、浏览器、恢复、独立解压和历史复验，输出总报告、四张矩阵及完整文章对照。
 
-[冻结基准](research/corpus/manifest-build098.json) · [核心队列](CORE_DEVELOPMENT_QUEUE.md)
+[全链路统计](research/results/pipeline-build099-summary.json) · [核心队列](CORE_DEVELOPMENT_QUEUE.md)
