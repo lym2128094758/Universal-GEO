@@ -1338,11 +1338,30 @@
       "id": "BUILD-135",
       "priority": "P0",
       "title": "真实中文 Markdown 使用产品正式标题策略",
-      "status": "READY",
+      "status": "TESTED",
       "scope": "GEO-REAL-004",
       "acceptance": "真实中文 Markdown 使用产品正式标题策略",
       "dependencies": [
         "BUILD-134"
+      ],
+      "evidence": [
+        "research/results/mdn-workbench-build135.json",
+        "research/mdn-strategy-build135.md"
+      ],
+      "blockers": [
+        "本真实语料只补齐一个正式策略，其他方向仍需授权可编辑源和效果对照。"
+      ],
+      "commit_ref": "git log --grep=BUILD-135"
+    },
+    {
+      "id": "BUILD-136",
+      "priority": "P0",
+      "title": "全量回归稳定版本独立预览",
+      "status": "READY",
+      "scope": "GEO-REAL-008",
+      "acceptance": "全量回归稳定版本独立预览",
+      "dependencies": [
+        "BUILD-135"
       ],
       "evidence": [],
       "blockers": []

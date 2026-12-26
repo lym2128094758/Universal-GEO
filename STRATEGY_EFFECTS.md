@@ -31,3 +31,7 @@ BUILD-118/119 的精确段落切分使用研究执行器。12 份互异候选通
 
 运行 python -m scripts.screen_real_strategies121 <冻结改稿回执> <新本机输出目录>。逐文策略、前置状态及原文留本机。
 [筛查聚合](research/results/strategy-applicability-build121.json) · [真实来源检索和引用](RESEARCH_EXPERIMENTS.md) · [注册与现有可执行操作](STRATEGY_STATUS.md)
+
+## BUILD-135 实际注册策略
+
+STR_CORE_0011 的 OP_11A 在 19 个真实 MDN 中文文章族中生成互异修改，经独立 WP13 和隔离工作台接受。24 个无跳级文章为负对照，改动为零。编辑只调整 Markdown 标记，BM25/256 标题字面覆盖在 19 个实际修改族均持平。 [真实技术文档对照](research/mdn-strategy-build135.md)
