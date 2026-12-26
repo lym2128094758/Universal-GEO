@@ -170,8 +170,7 @@ def _sample(row, space, dates, revoked):
 def build_snapshot(rows, *, space, train_until, dev_until, as_of, revoked=()):
     dates = tuple(map(stamp, (train_until, dev_until, as_of)))
     _check(dates[0] < dates[1] < dates[2] and space, "Invalid chronology")
-    clean = {}
-    invalid = set()
+    clean = defaultdict(dict)
     errors = Counter()
     families = defaultdict(set)
     sources = defaultdict(set)
@@ -184,23 +183,23 @@ def build_snapshot(rows, *, space, train_until, dev_until, as_of, revoked=()):
         try:
             row = _sample(r, space, dates, revocations)
             identity = row["id"]
-            if identity in clean:
-                if checksum(clean[identity]) != checksum(row):
-                    invalid.add(identity)
-                    errors["ID_COLLISION"] += 1
-                else:
-                    errors["DUPLICATE"] += 1
-                continue
-            clean[identity] = row
+            version = checksum(row)
+            versions = clean[identity]
+            if version in versions:
+                errors["DUPLICATE"] += 1
+            else:
+                versions[version] = row
             families[row["root_family_id"]].add(row["split"])
             sources[row["source_id"], row["source_version"]].add(row["split"])
         except (TypeError, ValueError, KeyError, AttributeError) as exc:
             errors[str(exc) if str(exc).isupper() else "MALFORMED"] += 1
     output = []
-    for key, row in sorted(clean.items()):
-        if key in invalid:
-            errors["ID_COLLISION"] += 1
-        elif len(families[row["root_family_id"]]) > 1:
+    for _, variants in sorted(clean.items()):
+        if len(variants) != 1:
+            errors["ID_COLLISION"] += len(variants)
+            continue
+        (row,) = variants.values()
+        if len(families[row["root_family_id"]]) > 1:
             errors["FAMILY_LEAKAGE"] += 1
         elif len(sources[row["source_id"], row["source_version"]]) > 1:
             errors["SOURCE_LEAKAGE"] += 1

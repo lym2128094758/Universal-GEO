@@ -1,0 +1,15 @@
+{
+  "work_package": "BUILD-111",
+  "scope": "SYNTHETIC_POINT_IN_TIME_SHADOW_DATASET",
+  "input_permutations": 720,
+  "same_frozen_snapshot": true,
+  "retained_unrelated_rows": 1,
+  "rejected": {
+    "DUPLICATE": 1,
+    "ID_COLLISION": 2,
+    "FAMILY_LEAKAGE": 1,
+    "SOURCE_LEAKAGE": 2
+  },
+  "targeted_tests": 10,
+  "real_business_training_samples": 0
+}
