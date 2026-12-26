@@ -1,6 +1,6 @@
 # 研发进度
 
-当前本机部署 BUILD-086，研发进度至 BUILD-127。指定私有仓库已完成首次同步。局部任务、待验收项目与历史日志分别在 [核心队列](CORE_DEVELOPMENT_QUEUE.md)、[执行状态](ACTIVE_WORK_PACKAGE.md) 和 [历史进度](SYSTEM_BUILD_PROGRESS.md)。
+当前本机部署 BUILD-086，研发进度至 BUILD-128。指定私有仓库已完成首次同步。局部任务、待验收项目与历史日志分别在 [核心队列](CORE_DEVELOPMENT_QUEUE.md)、[执行状态](ACTIVE_WORK_PACKAGE.md) 和 [历史进度](SYSTEM_BUILD_PROGRESS.md)。
 
 |阶段|已完成内容|主要证据|
 |---|---|---|
@@ -82,3 +82,5 @@ BUILD-125 · 核对 11 个官方 Git HEAD。隔离执行 CNGEO 七个作者度�
 BUILD-126 · 30 个六行业合成族。移动完整证据使 BM25/256 有 25 族改善，重复证据也能取得同样覆盖收益但全部被 WP13 阻断。首轮 30 族正式编辑入口均因实体锚点未通过。 [阳性及反操纵诊断](research/controls-build126.md)
 
 BUILD-127 · 12 个真实来源文章族，在三切分、三检索和五档预算共 2,160 条分配。自然段 RRF/256 两族改善，章节或固定窗口相同预算均持平。 [五档预算联合真实评测](RESEARCH_EXPERIMENTS.md)
+
+BUILD-128 · 优先使用原一级标题与完整结论中逐字共有的实体。30 族实库复跑均能生成正式候选，29 份需跨段复核、1 份阻断，自动选稿仍保留原文。 [结论前置实体锚点修复](research/conclusion-anchor-build128.md)

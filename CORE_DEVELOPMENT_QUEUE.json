@@ -1205,11 +1205,30 @@
       "id": "BUILD-128",
       "priority": "P0",
       "title": "结论前置实体锚点修复",
-      "status": "READY",
+      "status": "TESTED",
       "scope": "GEO-REAL-V2",
       "acceptance": "结论前置实体锚点修复",
       "dependencies": [
         "BUILD-127"
+      ],
+      "evidence": [
+        "research/results/conclusion-anchor-build128.json",
+        "research/conclusion-anchor-build128.md"
+      ],
+      "blockers": [
+        "需独立确认跨段限定及引用语义，保持既有核验。"
+      ],
+      "commit_ref": "git log --grep=BUILD-128"
+    },
+    {
+      "id": "BUILD-129",
+      "priority": "P0",
+      "title": "真实正文多轮规划对照",
+      "status": "READY",
+      "scope": "GEO-REAL-005",
+      "acceptance": "真实正文多轮规划对照",
+      "dependencies": [
+        "BUILD-128"
       ],
       "evidence": [],
       "blockers": []
