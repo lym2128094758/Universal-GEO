@@ -1,6 +1,6 @@
 # 研发进度
 
-当前本机部署 BUILD-086，研发进度至 BUILD-131。指定私有仓库已完成首次同步。局部任务、待验收项目与历史日志分别在 [核心队列](CORE_DEVELOPMENT_QUEUE.md)、[执行状态](ACTIVE_WORK_PACKAGE.md) 和 [历史进度](SYSTEM_BUILD_PROGRESS.md)。
+当前本机部署 BUILD-086，研发进度至 BUILD-132。指定私有仓库已完成首次同步。局部任务、待验收项目与历史日志分别在 [核心队列](CORE_DEVELOPMENT_QUEUE.md)、[执行状态](ACTIVE_WORK_PACKAGE.md) 和 [历史进度](SYSTEM_BUILD_PROGRESS.md)。
 
 |阶段|已完成内容|主要证据|
 |---|---|---|
@@ -90,3 +90,5 @@ BUILD-129 · 冻结 12 族、288 次规划分配。单步、静态组合、滚�
 BUILD-130 · 12 条公开数据编辑血缘实际关联 48 次本机生成。仓库同意守卫排除全部正式训练样本，确定性倾向概率为空。S0–S13 执行暂停观察回放。 [真实来源影子血缘](research/feedback-build130.md)
 
 BUILD-131 · 24 个开发族拟合，冻结 12 族验证，家族无交集。BM25/256 测试族三增九平，三种预测均没有正的 95% 保守下界。观察视图三份换段稿进入 Pareto 前沿。 [14 维收益登记与保守校准](research/gain-calibration-build131.md)
+
+BUILD-132 · 12 族×七组合×两额度×五个顺序臂共 840 个隔离实库分配。672 个实编分配在第一操作前止步，正式策略协同和顺序收益暂不可估。 [七组正式策略组合可执行性](research/factorial-build132.md)

@@ -1281,11 +1281,30 @@
       "id": "BUILD-132",
       "priority": "P0",
       "title": "七组正式策略因子组合隔离执行",
-      "status": "READY",
+      "status": "TESTED",
       "scope": "GEO-REAL-005",
       "acceptance": "七组正式策略因子组合隔离执行",
       "dependencies": [
         "BUILD-131"
+      ],
+      "evidence": [
+        "research/results/factorial-build132.json",
+        "research/factorial-build132.md"
+      ],
+      "blockers": [
+        "缺实编组合所需的长原稿、明确标题或同版授权事实。"
+      ],
+      "commit_ref": "git log --grep=BUILD-132"
+    },
+    {
+      "id": "BUILD-133",
+      "priority": "P0",
+      "title": "增加真实中文搜索与判断",
+      "status": "READY",
+      "scope": "GEO-REAL-V2",
+      "acceptance": "增加真实中文搜索与判断",
+      "dependencies": [
+        "BUILD-132"
       ],
       "evidence": [],
       "blockers": []
