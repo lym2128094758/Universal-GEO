@@ -60,3 +60,5 @@
 - BUILD-108 独立复算影子假阳性、检测延迟和连续恢复。[漂移窗口复验](results/drift-window-build108.json)
 
 - BUILD-109 双格式影子快照、损坏检查和中断恢复。[影子快照复验](results/shadow-export-build109.json)
+
+- BUILD-110 工作台与持续负载。工程根目录运行 `python -m scripts.acceptance110 回执.json --duration 180`。[最新源码回归与负载](results/system-regression-build110.json)

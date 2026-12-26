@@ -1,0 +1,45 @@
+{
+  "work_package": "BUILD-110",
+  "tested_commit": "7148d30",
+  "scope": "ISOLATED_POSTGRESQL_STUDIO_ENGINE",
+  "full": {
+    "tests": 1299,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 593.006
+  },
+  "explicit_studio": {
+    "tests": 15,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 43.422
+  },
+  "queue_load": {
+    "fixture": "SYNTHETIC_LOCAL",
+    "seconds": 180.031,
+    "workers": 3,
+    "sent": 105,
+    "disconnect_injection_s": [
+      60.672,
+      120.25
+    ],
+    "stopped": true,
+    "pool_remaining": 0,
+    "peak_sampled_checked_out": 1,
+    "completed": 105,
+    "failed": 0,
+    "pending": 0,
+    "retried": 0,
+    "scans": 2,
+    "queue_to_done_latency_ms": {
+      "n": 105,
+      "p50_ms": 236.446,
+      "p95_ms": 422.5206,
+      "max_ms": 651.024
+    }
+  },
+  "real_platform_performance": null,
+  "production_deployment": null
+}

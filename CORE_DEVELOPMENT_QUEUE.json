@@ -829,11 +829,28 @@
       "id": "BUILD-110",
       "priority": "P2",
       "title": "精确源码全量与持续工作台负载",
-      "status": "READY",
+      "status": "TESTED",
       "scope": "GEO-CORE-ADVANCE-001",
       "acceptance": "隔离实库较长负载、断连恢复、连接归还及最新源码全量",
       "dependencies": [
         "BUILD-109"
+      ],
+      "evidence": [
+        "research/results/system-regression-build110.json",
+        "scripts/acceptance110.py"
+      ],
+      "blockers": [],
+      "commit_ref": "git log --grep=BUILD-110"
+    },
+    {
+      "id": "BUILD-111",
+      "priority": "P0",
+      "title": "影子快照观测标识碰撞与切分",
+      "status": "READY",
+      "scope": "GEO-CORE-ADVANCE-001",
+      "acceptance": "同样输入任意排列得相同输出，观测碰撞及相互关联的训练验证边界保持隔离",
+      "dependencies": [
+        "BUILD-110"
       ],
       "evidence": [],
       "blockers": []

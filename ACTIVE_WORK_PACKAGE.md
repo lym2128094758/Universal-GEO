@@ -1,5 +1,5 @@
-# BUILD-110 · READY
+# BUILD-111 · READY
 
-BUILD-109 将影子快照的 DuckDB 与 Parquet 在同一暂存区核对后发布。144 条合成回执复验中断重试、两个并发导出、旧单文件修复和索引损坏拒绝。行负载、索引列及冻结快照摘要均复验，29 项关联测试通过。 下一项隔离全量回归并增加工作台持续负载证据。
+BUILD-110 验收精确源码 `7148d30`，全量 1,299 项和独立端到端 15 项通过。持续 180.0 秒，3 个工作线程完成 105 个诊断。两次受控断连后队列排空，连接全部归还。入队至完成的 P95 为 423 毫秒。 下一项复验冲突观测 ID 和训练、验证跨族来源。
 
-[影子快照复验](research/results/shadow-export-build109.json) · [核心队列](CORE_DEVELOPMENT_QUEUE.md)
+[最新源码回归与负载](research/results/system-regression-build110.json) · [核心队列](CORE_DEVELOPMENT_QUEUE.md)
