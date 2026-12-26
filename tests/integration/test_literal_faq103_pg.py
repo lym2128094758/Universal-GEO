@@ -24,6 +24,7 @@ PLACEHOLDER = "答：想立即体验吗？"
         "different-scope",
         "frozen",
         "other-question",
+        "unrelated-answer",
         "preserve-source-assertion",
         "automatic",
         "revoked",
@@ -70,9 +71,12 @@ def test_faq_repair_requires_exact_current_approved_pair(db, scenario):
             },
         }
         assert post("save", article) == 1
-        quote = "问：" + QUESTION + "\n答：" + ANSWER
-        qa = grant(("verified_qa_fact", OWNER, ANSWER, quote))
-        exclusive = grant(("tier_AB_unique_fact", OWNER, ANSWER, ANSWER))
+        answer = (
+            OWNER + "提供全年阅览服务。" if scenario == "unrelated-answer" else ANSWER
+        )
+        quote = "问：" + QUESTION + "\n答：" + answer
+        qa = grant(("verified_qa_fact", OWNER, answer, quote))
+        exclusive = grant(("tier_AB_unique_fact", OWNER, answer, answer))
         qa.update(source="合成办事手册", version="guide-v1")
         exclusive.update(source="合成办事手册", version="guide-v1", exclusive=True)
         if scenario == "wrong-version":
@@ -103,7 +107,7 @@ def test_faq_repair_requires_exact_current_approved_pair(db, scenario):
             },
         )
         actions = [a for a in first["actions"] if a["operation"] == "OP_03C"]
-        if scenario not in ("saved", "revoked"):
+        if scenario not in ("saved", "revoked", "unrelated-answer"):
             assert not actions, (scenario, first["excluded"])
         else:
             assert len(actions) == 1, (first["excluded"], first["evidence"])
@@ -119,6 +123,15 @@ def test_faq_repair_requires_exact_current_approved_pair(db, scenario):
                     "only": action["id"],
                 },
             )
+            if scenario == "unrelated-answer":
+                assert not result["rounds"] and result["best"] == 0
+                [rejected] = result["rejected"]
+                assert rejected["verdict"] == "REVIEW_REQUIRED"
+                assert "QUERY_ANSWER_SCOPE_UNPROVEN" in {
+                    i["code"] for i in rejected["issues"]
+                }
+                assert store.read(space, "article", name, True)[0]["revision"] == 1
+                return
             assert result["rounds"], result["rejected"]
             [round_result] = result["rounds"]
             assert round_result["generation_source"] == "AUTHORIZED_LITERAL"

@@ -53,8 +53,36 @@ def lexical_form(clause: str) -> str:
     return re.sub("|".join(aliases), lambda match: aliases[match[0]], value)
 
 
-def unbound_query_insertions(original, candidate, queries, approved=()):
-    """Detect new literal questions that are not a grounded question/answer pair."""
+_LOCATION_QUESTION = re.compile(
+    r"(?P<owner>[一-鿿A-Za-z0-9-]{2,32}?)(?:在哪里|在哪儿|在哪)"
+    r"(?P<action>[一-鿿]{2,12})?\?"
+)
+_LOCATION = (
+    r"[一-鿿A-Za-z0-9-]{1,30}(?:窗口|服务台|柜台|前台|大厅|楼|层|门店|"
+    r"入口|会议室|校区|房间|区域|场地|站点)"
+)
+
+
+def _location_matches(question, claims):
+    """Recognize explicit same-owner and same-action locations in bounded QA."""
+    intent = _LOCATION_QUESTION.fullmatch(question)
+    if intent is None:
+        return True
+    owner = re.escape(intent["owner"])
+    action = intent["action"]
+    if not action:
+        pattern = rf"{owner}(?:位于|的地点为){_LOCATION}"
+    else:
+        action = re.escape(action)
+        pattern = (
+            rf"{owner}(?:在{_LOCATION}(?:办理|进行|完成)?{action}|"
+            rf"的{action}地点为{_LOCATION})"
+        )
+    return any(re.fullmatch(pattern, claim) for claim in claims)
+
+
+def query_grounding_failures(original, candidate, queries, approved=()):
+    """Count additional query echoes and explicit QA pairs lacking scoped evidence."""
 
     def claim_keys(document):
         return {key for part in propositions(document) if (key := lexical_form(part))}
@@ -79,18 +107,33 @@ def unbound_query_insertions(original, candidate, queries, approved=()):
                 and claims
                 and claims <= allowed
             ):
-                hits[question] += 1
+                hits["UNBOUND_QUERY_ECHO", question, ""] += 1
+            elif not _location_matches(question, claims):
+                hits[
+                    "QUERY_ANSWER_SCOPE_UNPROVEN", question, tuple(sorted(claims))
+                ] += 1
         return hits
 
     if candidate == original:
-        return 0
+        return {}
     interrogatives = {
         question_key(query) for query in queries if query.strip().endswith(("？", "?"))
     }
     if not interrogatives:
-        return 0
+        return {}
     supported = set().union(*(claim_keys(body) for body in (original, *approved)))
-    return sum((unbound(candidate, supported) - unbound(original, supported)).values())
+    failures = Counter()
+    for (code, _, _), count in (
+        unbound(candidate, supported) - unbound(original, supported)
+    ).items():
+        failures[code] += count
+    return dict(failures)
+
+
+def unbound_query_insertions(original, candidate, queries, approved=()):
+    return sum(
+        query_grounding_failures(original, candidate, queries, approved).values()
+    )
 
 
 def _looks_numeric_conflict(left: str, right: str) -> bool:

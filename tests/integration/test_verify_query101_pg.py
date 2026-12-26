@@ -41,8 +41,15 @@ def test_independent_verifier_requires_scoped_grounding():
     heading = SOURCE + "\n\n## 问:" + QUERY.replace("？", "?")
     assert ECHO_CODE in codes(verify(SOURCE, heading, **opts))
     assert verify(SOURCE, QA, authorized=[active], **opts)["status"] == "PASS"
+    appointment = "青湾服务站如何预约？"
     assert (
-        verify(SOURCE, "问：" + QUERY + "\n答：" + SOURCE, **opts)["status"] == "PASS"
+        verify(
+            SOURCE,
+            "问：" + appointment + "\n答：" + SOURCE,
+            queries=[appointment],
+            as_of=now,
+        )["status"]
+        == "PASS"
     )
     for record in invalid:
         assert ECHO_CODE in codes(verify(SOURCE, QA, authorized=[record], **opts))

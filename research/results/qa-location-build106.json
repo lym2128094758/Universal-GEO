@@ -1,0 +1,19 @@
+{
+  "work_package": "BUILD-106",
+  "scope": "CONSERVATIVE_EXACT_LOCATION_QUESTION",
+  "positive_templates": 2,
+  "review_cases": [
+    "no_location",
+    "different_action",
+    "different_subject",
+    "example_only"
+  ],
+  "standalone_previous_verdict": "PASS",
+  "standalone_scoped_verdict": "REVIEW_REQUIRED",
+  "workbench_candidate_review": "QUERY_ANSWER_SCOPE_UNPROVEN",
+  "workbench_original_revision": 1,
+  "workbench_added_revisions": 0,
+  "existing_unmodified_qa_preserved": true,
+  "generic_semantic_accuracy": null,
+  "targeted_tests": 49
+}

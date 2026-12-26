@@ -16,11 +16,11 @@ from geo.verification.evidence_alignment import (
     compare_evidence,
     lexical_form,
     propositions,
-    unbound_query_insertions,
+    query_grounding_failures,
 )
 from geo.verification.independent_shadow import ClaimExtractor, Evidence
 
-VERSION = "geo-verify-build-103"
+VERSION = "geo-verify-build-106"
 SCOPE = re.compile(
     r"仅限|只限|仅|前提|如果|必须|否则|不得|不含|不提供|未|不|除外|例外|除非|禁止|须|限于|适用|截至|有效至|到期|撤销"
 )
@@ -357,23 +357,25 @@ def verify(
             "存在未解决的语义或证据差异",
             severity=audit["status"],
         )
-    if queries and unbound_query_insertions(
-        original,
-        candidate,
-        queries,
-        (
-            item.data.decode()
-            for item in evidence
-            if item.approved
-            and item.valid_from <= now
-            and (item.valid_until is None or now < item.valid_until)
-        ),
-    ):
-        finding(
-            "UNBOUND_QUERY_ECHO",
-            "新加入的目标问句缺少同段且有证据支持的回答",
-            severity="REVIEW_REQUIRED",
+    if queries:
+        scoped_failures = query_grounding_failures(
+            original,
+            candidate,
+            queries,
+            (
+                item.data.decode()
+                for item in evidence
+                if item.approved
+                and item.valid_from <= now
+                and (item.valid_until is None or now < item.valid_until)
+            ),
         )
+        details = {
+            "UNBOUND_QUERY_ECHO": "新加入的目标问句缺少同段且有证据支持的回答",
+            "QUERY_ANSWER_SCOPE_UNPROVEN": "答句未在原文或有效证据中明确回答同主体和事项的地点",
+        }
+        for code in scoped_failures:
+            finding(code, details[code], severity="REVIEW_REQUIRED")
     nli_result = {"status": "NOT_RUN"}
     if nli and audit["unsupported_candidate_claims"]:
         hypotheses = audit["unsupported_candidate_claims"]

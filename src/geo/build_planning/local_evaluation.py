@@ -14,7 +14,7 @@ from geo.verification.evidence_alignment import (
     unbound_query_insertions,
 )
 
-VERSION = "geo-local-evidence-v3"
+VERSION = "geo-local-evidence-v4"
 PREDICTION_VERSION = "geo-query-action-heuristic-v1"
 BUDGETS = (120, 256, 512, 1024, 2048)
 SELECTION_BUDGET = 256
