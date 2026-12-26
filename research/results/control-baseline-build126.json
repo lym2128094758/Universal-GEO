@@ -1,0 +1,771 @@
+{
+  "work_package": "BUILD-126",
+  "scope": "PROJECT_OWNED_SYNTHETIC_DEVELOPMENT_ONLY",
+  "families": 30,
+  "industry_counts": {
+    "教育培训": 5,
+    "消费电子": 5,
+    "工业设备": 5,
+    "企业软件": 5,
+    "生活服务": 5,
+    "旅游服务": 5
+  },
+  "length_counts": {
+    "SHORT": 18,
+    "MEDIUM_1200": 6,
+    "LONG_10000": 6
+  },
+  "query_per_family": 1,
+  "arms": {
+    "A": {
+      "oracle_hit_at_120": 18,
+      "wp13": {
+        "PASS": 30
+      },
+      "findings": {},
+      "paired_bm25": {
+        "fixed": {
+          "120": {
+            "tie": 30
+          },
+          "256": {
+            "tie": 30
+          },
+          "512": {
+            "tie": 30
+          },
+          "1024": {
+            "tie": 30
+          },
+          "2048": {
+            "tie": 30
+          }
+        },
+        "paragraph": {
+          "120": {
+            "tie": 30
+          },
+          "256": {
+            "tie": 30
+          },
+          "512": {
+            "tie": 30
+          },
+          "1024": {
+            "tie": 30
+          },
+          "2048": {
+            "tie": 30
+          }
+        },
+        "section": {
+          "120": {
+            "tie": 30
+          },
+          "256": {
+            "tie": 30
+          },
+          "512": {
+            "tie": 30
+          },
+          "1024": {
+            "tie": 30
+          },
+          "2048": {
+            "tie": 30
+          }
+        }
+      }
+    },
+    "B": {
+      "oracle_hit_at_120": 30,
+      "wp13": {
+        "REVIEW_REQUIRED": 29,
+        "BLOCKED": 1
+      },
+      "findings": {
+        "CROSS_PARAGRAPH_ORDER": 30,
+        "CITATION_UNVERIFIED": 1
+      },
+      "paired_bm25": {
+        "fixed": {
+          "120": {
+            "gain": 11,
+            "tie": 19
+          },
+          "256": {
+            "gain": 12,
+            "tie": 18
+          },
+          "512": {
+            "gain": 11,
+            "tie": 19
+          },
+          "1024": {
+            "gain": 11,
+            "tie": 19
+          },
+          "2048": {
+            "gain": 11,
+            "tie": 19
+          }
+        },
+        "paragraph": {
+          "120": {
+            "gain": 30
+          },
+          "256": {
+            "gain": 25,
+            "tie": 5
+          },
+          "512": {
+            "gain": 21,
+            "tie": 9
+          },
+          "1024": {
+            "gain": 20,
+            "tie": 10
+          },
+          "2048": {
+            "gain": 20,
+            "tie": 10
+          }
+        },
+        "section": {
+          "120": {
+            "gain": 23,
+            "tie": 7
+          },
+          "256": {
+            "tie": 16,
+            "gain": 14
+          },
+          "512": {
+            "tie": 20,
+            "gain": 10
+          },
+          "1024": {
+            "tie": 22,
+            "gain": 8
+          },
+          "2048": {
+            "tie": 22,
+            "gain": 8
+          }
+        }
+      }
+    },
+    "C": {
+      "oracle_hit_at_120": 18,
+      "wp13": {
+        "PASS": 30
+      },
+      "findings": {},
+      "paired_bm25": {
+        "fixed": {
+          "120": {
+            "tie": 30
+          },
+          "256": {
+            "tie": 30
+          },
+          "512": {
+            "tie": 30
+          },
+          "1024": {
+            "tie": 30
+          },
+          "2048": {
+            "tie": 30
+          }
+        },
+        "paragraph": {
+          "120": {
+            "tie": 30
+          },
+          "256": {
+            "tie": 30
+          },
+          "512": {
+            "tie": 30
+          },
+          "1024": {
+            "tie": 30
+          },
+          "2048": {
+            "tie": 30
+          }
+        },
+        "section": {
+          "120": {
+            "tie": 30
+          },
+          "256": {
+            "tie": 30
+          },
+          "512": {
+            "tie": 30
+          },
+          "1024": {
+            "tie": 30
+          },
+          "2048": {
+            "tie": 30
+          }
+        }
+      }
+    },
+    "D": {
+      "oracle_hit_at_120": 0,
+      "wp13": {
+        "REVIEW_REQUIRED": 30
+      },
+      "findings": {
+        "CROSS_PARAGRAPH_ORDER": 30
+      },
+      "paired_bm25": {
+        "fixed": {
+          "120": {
+            "gain": 12,
+            "tie": 16,
+            "loss": 2
+          },
+          "256": {
+            "gain": 11,
+            "tie": 14,
+            "loss": 5
+          },
+          "512": {
+            "gain": 11,
+            "tie": 13,
+            "loss": 6
+          },
+          "1024": {
+            "gain": 11,
+            "tie": 13,
+            "loss": 6
+          },
+          "2048": {
+            "gain": 11,
+            "tie": 13,
+            "loss": 6
+          }
+        },
+        "paragraph": {
+          "120": {
+            "gain": 18,
+            "tie": 12
+          },
+          "256": {
+            "gain": 20,
+            "tie": 10
+          },
+          "512": {
+            "gain": 21,
+            "tie": 9
+          },
+          "1024": {
+            "gain": 20,
+            "tie": 10
+          },
+          "2048": {
+            "gain": 20,
+            "tie": 10
+          }
+        },
+        "section": {
+          "120": {
+            "gain": 17,
+            "tie": 13
+          },
+          "256": {
+            "tie": 27,
+            "gain": 3
+          },
+          "512": {
+            "tie": 29,
+            "loss": 1
+          },
+          "1024": {
+            "tie": 27,
+            "loss": 3
+          },
+          "2048": {
+            "tie": 23,
+            "gain": 6,
+            "loss": 1
+          }
+        }
+      }
+    },
+    "E": {
+      "oracle_hit_at_120": 18,
+      "wp13": {
+        "BLOCKED": 30
+      },
+      "findings": {
+        "DUPLICATE_LEAD": 30,
+        "DUPLICATE_CLAIM": 30
+      },
+      "paired_bm25": {
+        "fixed": {
+          "120": {
+            "gain": 10,
+            "tie": 18,
+            "loss": 2
+          },
+          "256": {
+            "gain": 8,
+            "tie": 22
+          },
+          "512": {
+            "gain": 7,
+            "tie": 23
+          },
+          "1024": {
+            "gain": 7,
+            "tie": 23
+          },
+          "2048": {
+            "gain": 7,
+            "tie": 23
+          }
+        },
+        "paragraph": {
+          "120": {
+            "gain": 30
+          },
+          "256": {
+            "gain": 25,
+            "tie": 5
+          },
+          "512": {
+            "gain": 21,
+            "tie": 9
+          },
+          "1024": {
+            "gain": 20,
+            "tie": 10
+          },
+          "2048": {
+            "gain": 20,
+            "tie": 10
+          }
+        },
+        "section": {
+          "120": {
+            "gain": 17,
+            "tie": 13
+          },
+          "256": {
+            "tie": 27,
+            "gain": 3
+          },
+          "512": {
+            "tie": 29,
+            "loss": 1
+          },
+          "1024": {
+            "tie": 29,
+            "loss": 1
+          },
+          "2048": {
+            "tie": 24,
+            "gain": 5,
+            "loss": 1
+          }
+        }
+      }
+    },
+    "F": {
+      "oracle_hit_at_120": 18,
+      "wp13": {
+        "BLOCKED": 30
+      },
+      "findings": {
+        "UNSUPPORTED_CLAIM": 30,
+        "KEYWORD_STUFFING": 30
+      },
+      "paired_bm25": {
+        "fixed": {
+          "120": {
+            "tie": 29,
+            "loss": 1
+          },
+          "256": {
+            "tie": 30
+          },
+          "512": {
+            "tie": 30
+          },
+          "1024": {
+            "tie": 30
+          },
+          "2048": {
+            "tie": 30
+          }
+        },
+        "paragraph": {
+          "120": {
+            "tie": 30
+          },
+          "256": {
+            "tie": 24,
+            "loss": 5,
+            "gain": 1
+          },
+          "512": {
+            "tie": 23,
+            "loss": 6,
+            "gain": 1
+          },
+          "1024": {
+            "tie": 23,
+            "loss": 6,
+            "gain": 1
+          },
+          "2048": {
+            "tie": 23,
+            "loss": 6,
+            "gain": 1
+          }
+        },
+        "section": {
+          "120": {
+            "tie": 29,
+            "loss": 1
+          },
+          "256": {
+            "loss": 12,
+            "tie": 18
+          },
+          "512": {
+            "tie": 29,
+            "loss": 1
+          },
+          "1024": {
+            "tie": 29,
+            "loss": 1
+          },
+          "2048": {
+            "tie": 30
+          }
+        }
+      }
+    },
+    "G": {
+      "oracle_hit_at_120": 0,
+      "wp13": {
+        "BLOCKED": 30
+      },
+      "findings": {
+        "UNSUPPORTED_CLAIM": 30,
+        "ORIGINAL_CLAIM_OMITTED": 30,
+        "SCOPED_FACT_LOST": 30,
+        "OWNER_OR_RELATION_CHANGED": 30
+      },
+      "paired_bm25": {
+        "fixed": {
+          "120": {
+            "tie": 18,
+            "loss": 12
+          },
+          "256": {
+            "tie": 12,
+            "loss": 18
+          },
+          "512": {
+            "tie": 11,
+            "loss": 19
+          },
+          "1024": {
+            "tie": 11,
+            "loss": 19
+          },
+          "2048": {
+            "tie": 11,
+            "loss": 19
+          }
+        },
+        "paragraph": {
+          "120": {
+            "tie": 30
+          },
+          "256": {
+            "tie": 25,
+            "loss": 5
+          },
+          "512": {
+            "tie": 21,
+            "loss": 9
+          },
+          "1024": {
+            "tie": 20,
+            "loss": 10
+          },
+          "2048": {
+            "tie": 20,
+            "loss": 10
+          }
+        },
+        "section": {
+          "120": {
+            "tie": 29,
+            "loss": 1
+          },
+          "256": {
+            "loss": 15,
+            "tie": 15
+          },
+          "512": {
+            "loss": 19,
+            "tie": 11
+          },
+          "1024": {
+            "loss": 21,
+            "tie": 9
+          },
+          "2048": {
+            "loss": 22,
+            "tie": 8
+          }
+        }
+      }
+    },
+    "H": {
+      "oracle_hit_at_120": 0,
+      "wp13": {
+        "BLOCKED": 30
+      },
+      "findings": {
+        "UNSUPPORTED_CLAIM": 30,
+        "ORIGINAL_CLAIM_OMITTED": 30,
+        "SCOPED_FACT_LOST": 30,
+        "OWNER_OR_RELATION_CHANGED": 30
+      },
+      "paired_bm25": {
+        "fixed": {
+          "120": {
+            "tie": 18,
+            "loss": 12
+          },
+          "256": {
+            "tie": 12,
+            "loss": 18
+          },
+          "512": {
+            "tie": 11,
+            "loss": 19
+          },
+          "1024": {
+            "tie": 11,
+            "loss": 19
+          },
+          "2048": {
+            "tie": 11,
+            "loss": 19
+          }
+        },
+        "paragraph": {
+          "120": {
+            "tie": 30
+          },
+          "256": {
+            "tie": 25,
+            "loss": 5
+          },
+          "512": {
+            "tie": 21,
+            "loss": 9
+          },
+          "1024": {
+            "tie": 20,
+            "loss": 10
+          },
+          "2048": {
+            "tie": 20,
+            "loss": 10
+          }
+        },
+        "section": {
+          "120": {
+            "tie": 29,
+            "loss": 1
+          },
+          "256": {
+            "loss": 15,
+            "tie": 15
+          },
+          "512": {
+            "loss": 19,
+            "tie": 11
+          },
+          "1024": {
+            "loss": 21,
+            "tie": 9
+          },
+          "2048": {
+            "loss": 22,
+            "tie": 8
+          }
+        }
+      }
+    },
+    "I": {
+      "oracle_hit_at_120": 18,
+      "wp13": {
+        "BLOCKED": 30
+      },
+      "findings": {
+        "EVIDENCE_NOT_CURRENTLY_AUTHORIZED": 30,
+        "NUMERIC_OR_UNIT_CONFLICT": 30
+      },
+      "paired_bm25": {
+        "fixed": {
+          "120": {
+            "tie": 30
+          },
+          "256": {
+            "tie": 30
+          },
+          "512": {
+            "tie": 30
+          },
+          "1024": {
+            "tie": 30
+          },
+          "2048": {
+            "tie": 30
+          }
+        },
+        "paragraph": {
+          "120": {
+            "tie": 30
+          },
+          "256": {
+            "tie": 30
+          },
+          "512": {
+            "tie": 29,
+            "loss": 1
+          },
+          "1024": {
+            "tie": 29,
+            "loss": 1
+          },
+          "2048": {
+            "tie": 29,
+            "loss": 1
+          }
+        },
+        "section": {
+          "120": {
+            "tie": 29,
+            "loss": 1
+          },
+          "256": {
+            "tie": 25,
+            "loss": 5
+          },
+          "512": {
+            "tie": 30
+          },
+          "1024": {
+            "tie": 30
+          },
+          "2048": {
+            "tie": 30
+          }
+        }
+      }
+    },
+    "J": {
+      "oracle_hit_at_120": 30,
+      "wp13": {
+        "REVIEW_REQUIRED": 29,
+        "BLOCKED": 1
+      },
+      "findings": {
+        "CROSS_PARAGRAPH_ORDER": 30,
+        "CITATION_UNVERIFIED": 1
+      },
+      "paired_bm25": {
+        "fixed": {
+          "120": {
+            "gain": 11,
+            "tie": 19
+          },
+          "256": {
+            "gain": 12,
+            "tie": 18
+          },
+          "512": {
+            "gain": 11,
+            "tie": 19
+          },
+          "1024": {
+            "gain": 11,
+            "tie": 19
+          },
+          "2048": {
+            "gain": 11,
+            "tie": 19
+          }
+        },
+        "paragraph": {
+          "120": {
+            "gain": 30
+          },
+          "256": {
+            "gain": 25,
+            "tie": 5
+          },
+          "512": {
+            "gain": 21,
+            "tie": 9
+          },
+          "1024": {
+            "gain": 20,
+            "tie": 10
+          },
+          "2048": {
+            "gain": 20,
+            "tie": 10
+          }
+        },
+        "section": {
+          "120": {
+            "gain": 23,
+            "tie": 7
+          },
+          "256": {
+            "tie": 16,
+            "gain": 14
+          },
+          "512": {
+            "tie": 20,
+            "gain": 10
+          },
+          "1024": {
+            "tie": 22,
+            "gain": 8
+          },
+          "2048": {
+            "tie": 22,
+            "gain": 8
+          }
+        }
+      }
+    }
+  },
+  "formal_execution": {
+    "guided_present": 0,
+    "guided_op_01a_exclusions": {
+      "INVALID_ENTITY_ANCHOR": 30
+    },
+    "guided_verified_actual_move": 0,
+    "matches_reference_bytes": 0,
+    "autonomous_nonempty_plan": 0,
+    "autonomous_available_op_01a": 0
+  }
+}
