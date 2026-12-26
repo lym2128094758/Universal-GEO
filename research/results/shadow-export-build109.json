@@ -1,0 +1,27 @@
+{
+  "work_package": "BUILD-109",
+  "scope": "LOCAL_SYNTHETIC_SHADOW_DATASET_EXPORT",
+  "synthetic_rows": 144,
+  "formats": [
+    "DuckDB",
+    "Parquet"
+  ],
+  "concurrent_writers_tested": 2,
+  "fixtures": [
+    "staged_interruption_retry",
+    "missing_parquet_repair",
+    "missing_database_repair",
+    "concurrent_same_dataset",
+    "lookup_index_corruption_rejection"
+  ],
+  "verified_index_columns": [
+    "sample_id",
+    "family",
+    "split",
+    "label",
+    "source_id"
+  ],
+  "targeted_tests": 29,
+  "real_business_training_samples": 0,
+  "production_enabled": false
+}

@@ -1,12 +1,14 @@
 """Point-in-time, scope-specific, append-only research snapshots."""
 
 import json
+import os
 from collections import Counter, defaultdict
 from copy import deepcopy
 from datetime import UTC, datetime
 from hashlib import sha256
 from math import isfinite
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 import duckdb
 
@@ -253,52 +255,110 @@ def training_rows(snapshot, kind, split="train", revoked=()):
     return rows
 
 
-def export_local(snapshot, path):
-    """Write an immutable DuckDB and Parquet partition under its dataset hash."""
-    verify(snapshot)
-    directory = Path(path) / snapshot["dataset_version"]
-    directory.mkdir(exist_ok=True, parents=True)
-    db, parquet = directory / "samples.duckdb", directory / "samples.parquet"
-    if not db.exists():
-        with duckdb.connect(str(db)) as conn:
-            conn.execute(
-                "CREATE TABLE samples(sample_id VARCHAR PRIMARY KEY, family VARCHAR, split VARCHAR, label VARCHAR, source_id VARCHAR, payload JSON)"
-            )
-            rows = [
-                (
-                    r["id"],
-                    r["root_family_id"],
-                    r["split"],
-                    r["reward_kind"],
-                    r["source_id"],
-                    encoded(r),
-                )
-                for r in snapshot["rows"]
-            ]
-            if rows:
-                conn.executemany("INSERT INTO samples VALUES (?,?,?,?,?,?)", rows)
-            conn.execute(
-                "CREATE TABLE manifest AS SELECT ? AS metadata",
-                [encoded({k: v for k, v in snapshot.items() if k != "rows"})],
-            )
-    with duckdb.connect(str(db), read_only=True) as conn:
-        if not parquet.exists():
-            conn.execute("COPY samples TO ? (FORMAT PARQUET)", [str(parquet)])
-        manifest = json.loads(
-            conn.execute("SELECT metadata FROM manifest").fetchone()[0]
+_ARTIFACTS = ("samples.duckdb", "samples.parquet")
+
+
+def _write_export(snapshot, directory):
+    database, parquet = (directory / name for name in _ARTIFACTS)
+    with duckdb.connect(str(database)) as conn:
+        conn.execute(
+            "CREATE TABLE samples(sample_id VARCHAR PRIMARY KEY, family VARCHAR, split VARCHAR, label VARCHAR, source_id VARCHAR, payload JSON)"
         )
-        for query, params in (
-            ("SELECT payload FROM samples ORDER BY sample_id", []),
-            ("SELECT payload FROM read_parquet(?) ORDER BY sample_id", [str(parquet)]),
-        ):
-            restored = [
-                json.loads(r[0]) for r in conn.execute(query, params).fetchall()
-            ]
-            verify({**manifest, "rows": restored})
+        rows = [
+            (
+                r["id"],
+                r["root_family_id"],
+                r["split"],
+                r["reward_kind"],
+                r["source_id"],
+                encoded(r),
+            )
+            for r in snapshot["rows"]
+        ]
+        if rows:
+            conn.executemany("INSERT INTO samples VALUES (?,?,?,?,?,?)", rows)
+        conn.execute(
+            "CREATE TABLE manifest AS SELECT ? AS metadata",
+            [encoded({k: v for k, v in snapshot.items() if k != "rows"})],
+        )
+        conn.execute("COPY samples TO ? (FORMAT PARQUET)", [str(parquet)])
+
+
+def _export_rows(connection, query, params=()):
+    rows = []
+    for sample_id, family, split, kind, source, raw in connection.execute(
+        query, params
+    ).fetchall():
+        row = json.loads(raw)
         _check(
-            manifest["dataset_version"] == snapshot["dataset_version"],
-            "Snapshot mismatch",
+            (sample_id, family, split, kind, source)
+            == (
+                row["id"],
+                row["root_family_id"],
+                row["split"],
+                row["reward_kind"],
+                row["source_id"],
+            ),
+            "Export index mismatch",
         )
+        rows.append(row)
+    return rows
+
+
+def _inspect_export(directory, snapshot):
+    """Verify all existing components before allowing an idempotent repair."""
+    _check(not directory.is_symlink(), "Unexpected archive link")
+    database, parquet = (directory / name for name in _ARTIFACTS)
+    for path in (database, parquet):
+        _check(not path.is_symlink(), "Unexpected archive link")
+    expected = {k: v for k, v in snapshot.items() if k != "rows"}
+    fields = "sample_id, family, split, label, source_id, payload"
+    if database.exists():
+        with duckdb.connect(str(database), read_only=True) as conn:
+            manifest = json.loads(
+                conn.execute("SELECT metadata FROM manifest").fetchone()[0]
+            )
+            _check(manifest == expected, "Snapshot mismatch")
+            rows = _export_rows(
+                conn, f"SELECT {fields} FROM samples ORDER BY sample_id"
+            )
+            verify({**manifest, "rows": rows})
+    if parquet.exists():
+        with duckdb.connect(":memory:") as conn:
+            rows = _export_rows(
+                conn,
+                f"SELECT {fields} FROM read_parquet(?) ORDER BY sample_id",
+                [str(parquet)],
+            )
+            verify({**expected, "rows": rows})
+    return tuple(path.name for path in (database, parquet) if not path.exists())
+
+
+def export_local(snapshot, path):
+    """Verify both formats before publishing, then verify the winning export."""
+    verify(snapshot)
+    root = Path(path)
+    root.mkdir(exist_ok=True, parents=True)
+    directory = root / snapshot["dataset_version"]
+    if _inspect_export(directory, snapshot):
+        with TemporaryDirectory(dir=root, prefix=".shadow-export-") as area:
+            staging = Path(area) / directory.name
+            staging.mkdir()
+            _write_export(snapshot, staging)
+            _check(not _inspect_export(staging, snapshot), "Incomplete staged archive")
+            try:
+                staging.rename(directory)
+            except OSError:
+                if not directory.is_dir():
+                    raise
+                # A complete concurrent export wins. Repair only verified legacy
+                # directories and create missing artifacts without overwriting.
+                for name in _inspect_export(directory, snapshot):
+                    try:
+                        os.link(staging / name, directory / name)
+                    except FileExistsError:
+                        continue
+    _check(not _inspect_export(directory, snapshot), "Incomplete published archive")
     return {"directory": directory.name, "verified_rows": len(snapshot["rows"])}
 
 
