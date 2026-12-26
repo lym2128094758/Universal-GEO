@@ -880,11 +880,28 @@
       "id": "BUILD-113",
       "priority": "P1",
       "title": "检索缺测与候选选稿回执核对",
-      "status": "READY",
+      "status": "TESTED",
       "scope": "GEO-CORE-ADVANCE-001",
       "acceptance": "独立检查验证候选替代原稿、执行缺测及分层报告的分母",
       "dependencies": [
         "BUILD-112"
+      ],
+      "evidence": [
+        "research/results/retrieval-provenance-build113.json",
+        "tests/unit/test_retrieval_provenance113.py"
+      ],
+      "blockers": [],
+      "commit_ref": "git log --grep=BUILD-113"
+    },
+    {
+      "id": "BUILD-114",
+      "priority": "P1",
+      "title": "检索收益可辨识区间与缺测",
+      "status": "READY",
+      "scope": "GEO-CORE-ADVANCE-001",
+      "acceptance": "独立复验天花板、原稿回退与真实候选可比性，给出分层收益与无法估计原因",
+      "dependencies": [
+        "BUILD-113"
       ],
       "evidence": [],
       "blockers": []

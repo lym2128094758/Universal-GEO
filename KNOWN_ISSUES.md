@@ -1,5 +1,7 @@
 # 当前已知问题
 
+- **候选分母**　BUILD-113 已按选稿来源分解回退与真实候选观察。可比改稿少，独立人工标签和平台结果仍缺。[候选与回退清点](research/results/retrieval-provenance-build113.json)
+
 - **影子样本身份**　冲突 ID 的输入顺序依赖已修正。双审期间撤权和并行选择已通过隔离实库复验。多项目高并发、跨主机和实际人工签核待复验。[影子审批复验](research/results/research-approval-build112.json)[观测冲突复验](research/results/snapshot-collision-build111.json)
 
 - **影子导出**　已验证同主机中断、并发与索引检查。跨主机文件系统和持久化备份复验待开展。[影子快照复验](research/results/shadow-export-build109.json)

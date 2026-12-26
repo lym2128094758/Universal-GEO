@@ -133,3 +133,5 @@
 - BUILD-111 · 影子快照标识碰撞与切分 · TESTED。BUILD-111 修正影子快照中冲突标识的输入顺序依赖。所有有效冲突版本的文章族和源版本均参与切分检查，冲突版本本身全数排除。720 种排列产出同一快照，保留唯一与冲突无关的样本。10 项关联测试通过。 [观测冲突复验](research/results/snapshot-collision-build111.json)
 
 - BUILD-112 · 影子模型审批与撤权事务 · TESTED。BUILD-112 在隔离 PostgreSQL 复验双审期间撤权和并行选择。签名解析后重新核对精确模型、审批请求和选择版本，撤权或过期审批均被识别。原三次选择与回退可以复现，撤权后两个关联模型失效。19 项关联回归通过。 [影子审批复验](research/results/research-approval-build112.json)
+
+- BUILD-113 · 候选与检索观测分母 · TESTED。BUILD-113 对 BUILD-105 两视图 77,760 行复算候选来源及分母，冻结主比较逐项一致。G07 候选视图使用 2 个已核验改稿和 10 个原稿回退，G05/G06 均用原稿回退。新回执明确区分无候选、未执行、未完成及未通过核验，19 项关联测试通过。 [候选与回退清点](research/results/retrieval-provenance-build113.json)
