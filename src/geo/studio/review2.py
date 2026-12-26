@@ -5,6 +5,7 @@ import secrets
 from collections import Counter
 from statistics import fmean
 
+from geo.build_planning.metric_registry import registry as metric_registry
 from geo.build_planning.reward import DIMENSIONS
 from geo.experiments.r1_gain import planning_cues_many
 from geo.studio.metrics37 import PROXIES
@@ -322,6 +323,10 @@ def install(app, store):
             "axes": AXES,
             "options": YES_NO,
         }
+
+    @app.get("/api/review2/metric-registry")
+    def reward_registry():
+        return metric_registry()
 
     @app.get("/api/review2/rewards")
     def rewards():

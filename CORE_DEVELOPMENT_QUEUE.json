@@ -600,20 +600,24 @@
       "id": "BUILD-097",
       "priority": "P0",
       "title": "收益评价审计与反操纵",
-      "status": "READY",
+      "status": "TESTED",
       "scope": "GEO-CORE-ADVANCE-001",
       "acceptance": "六类收益登记，原稿和 NO_OP、改写成本、配对覆盖与反操纵消融",
       "dependencies": [
         "BUILD-096"
       ],
-      "evidence": [],
-      "blockers": []
+      "evidence": [
+        "research/results/reward-audit-build097.json",
+        "tests/unit/test_reward_audit097.py"
+      ],
+      "blockers": [],
+      "commit_ref": "git log --grep=BUILD-097"
     },
     {
       "id": "BUILD-098",
       "priority": "P1",
       "title": "六行业冻结实验基准",
-      "status": "PENDING",
+      "status": "READY",
       "scope": "GEO-CORE-ADVANCE-001",
       "acceptance": "每行业至少 20 篇独立合成文章，族和模板分组，问题证据及哈希",
       "dependencies": [

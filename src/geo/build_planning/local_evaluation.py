@@ -7,6 +7,7 @@ from hashlib import sha256
 from statistics import fmean
 
 from geo.application.hybrid_retrieval import TOKENIZER_VERSION, tokenize
+from geo.build_planning.metric_registry import VERSION as METRIC_REGISTRY_VERSION
 from geo.experiments.r1_gain import GUARD, PRONOUN, terms
 from geo.verification.evidence_alignment import lexical_form, propositions
 
@@ -180,12 +181,35 @@ class LocalEvidence:
             )
             if current[key] is None or base[key] is None
         ]
+        mask = {
+            "paired_dimensions": sorted(
+                key
+                for key in base
+                if key != "budget_coverage"
+                and base[key] is not None
+                and current[key] is not None
+            ),
+            "paired_budgets": [
+                b
+                for b in base["budget_coverage"]
+                if base["budget_coverage"][b] is not None
+                and current["budget_coverage"][b] is not None
+            ],
+            "paired_queries": [
+                a["coverage"] is not None and b["coverage"] is not None
+                for a, b in zip(baseline_queries, queries, strict=True)
+            ],
+        }
         width = str(SELECTION_BUDGET)
         comparable = (
             base["budget_coverage"][width] is not None
             and current["budget_coverage"][width] is not None
             and base["query_evidence_coverage"] is not None
             and current["query_evidence_coverage"] is not None
+            and all(
+                (a["coverage"] is None) == (b["coverage"] is None)
+                for a, b in zip(baseline_queries, queries, strict=True)
+            )
         )
         score = None
         status = verdict
@@ -212,6 +236,8 @@ class LocalEvidence:
                 status = "COMPARABLE"
         return {
             "version": VERSION,
+            "metric_registry": METRIC_REGISTRY_VERSION,
+            "observation_mask": mask,
             "source_sha256": self.digest,
             "scope_id": self.scope_id,
             "candidate_sha256": _hash(document),
@@ -260,6 +286,12 @@ def better_checkpoint(candidate, incumbent):
         incumbent["scope_id"],
     ):
         raise ValueError("cannot rank checkpoints with different observation scopes")
+    if (
+        candidate.get("observation_mask") != incumbent.get("observation_mask")
+        or candidate.get("missing") != incumbent.get("missing")
+        or candidate.get("verified", "PASS") != "PASS"
+    ):
+        return False
     left, right = candidate["score"], incumbent["score"]
     if left is None:
         return False

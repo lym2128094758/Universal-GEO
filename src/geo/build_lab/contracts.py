@@ -86,7 +86,7 @@ class Family(Strict):
 class Arm(Strict):
     id: Key
     ranker: Literal["bm25", "rrf", "bge_m3_pgvector"] = "bm25"
-    split: Literal["fixed", "sentence", "paragraph"] = "sentence"
+    split: Literal["fixed", "sentence", "paragraph", "section"] = "sentence"
     budget: int = Field(ge=1, le=8192, default=128)
     width: int = Field(ge=4, le=256, default=24)
     top_k: int = Field(ge=1, le=100, default=5)

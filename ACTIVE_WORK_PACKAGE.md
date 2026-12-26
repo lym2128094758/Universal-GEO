@@ -1,5 +1,5 @@
-# BUILD-097 · READY
+# BUILD-098 · READY
 
-BUILD-096 通过实际执行器完成三、四、五轮路径，记录共同时间、节点与字符上限。下一项固定收益注册、同分和缺测口径，在独立正反例和多类切分观察中复核反操纵能力。
+BUILD-097 已复核六类收益、同分、观测掩码及切分消融。下一项冻结六行业各 20 篇文章，隔离题材与模板，逐问留存源证据及禁止新增事实。
 
-[规划预算对照](research/results/document-planning-build096.json) · [核心队列](CORE_DEVELOPMENT_QUEUE.md)
+[收益审计](research/results/reward-audit-build097.json) · [核心队列](CORE_DEVELOPMENT_QUEUE.md)

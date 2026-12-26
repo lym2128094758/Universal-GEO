@@ -3,14 +3,17 @@
 import os
 import re
 from contextlib import contextmanager
+from itertools import pairwise
 from pathlib import Path
 from random import Random
 from statistics import mean
+from uuid import NAMESPACE_URL, UUID, uuid5
 
 from sqlalchemy import create_engine
 from sqlalchemy.engine import make_url
 
 from geo.application.hybrid_retrieval import tokenize
+from geo.document_processing.ir import PASTE_PARSER_VERSION, parse_document
 from geo.document_processing.knowledge_chunking import TOKENS
 from geo.experiments.context_packing import Packing, Passage, pack
 from geo.experiments.local_pilot_retrieval import LocalIndex, rank
@@ -28,11 +31,34 @@ def sources(f, a):
     }
 
 
+def section_chunks(body):
+    version = uuid5(NAMESPACE_URL, "lab-section:" + body)
+    ir = parse_document(
+        body.encode(),
+        "markdown",
+        version_id=version,
+        tenant_id=UUID(int=0),
+        source_uri="lab://sections/" + str(version),
+        parser_version=PASTE_PARSER_VERSION,
+    )
+    boundaries = sorted(
+        {0, len(body)}
+        | {
+            b.source_start
+            for b in ir.blocks
+            if b.heading_level and b.source_start is not None
+        }
+    )
+    return [body[a:b] for a, b in pairwise(boundaries)]
+
+
 def chunks(f, a):
     out = {}
     for key, body in sources(f, a).items():
         if a.split == "fixed":
             parts = [body[i : i + a.width] for i in range(0, len(body), a.width)]
+        elif a.split == "section":
+            parts = section_chunks(body)
         else:
             parts = re.split(
                 r"(?<=[。；！？!?])|\n+" if a.split == "sentence" else r"\n+", body
