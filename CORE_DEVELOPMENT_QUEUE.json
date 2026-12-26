@@ -1058,14 +1058,123 @@
       "id": "BUILD-123",
       "priority": "P0",
       "title": "冻结全链诊断及动态规划重跑",
-      "status": "READY",
+      "status": "TESTED",
       "scope": "GEO-REAL-V2",
       "acceptance": "冻结全链诊断及动态规划重跑",
       "dependencies": [
         "BUILD-122"
       ],
+      "evidence": [
+        "research/results/pipeline-trace-build123.json",
+        "OPTIMIZATION_EFFECTIVENESS.md"
+      ],
+      "blockers": [
+        "历史召回及求解事件未留档；独立人工语义判断待回执。"
+      ],
+      "commit_ref": "git log --grep=BUILD-123"
+    },
+    {
+      "id": "BUILD-124",
+      "priority": "P0",
+      "title": "文章族统计与因果边界",
+      "status": "READY",
+      "scope": "GEO-REAL-V2",
+      "acceptance": "文章族统计与因果边界",
+      "dependencies": [
+        "BUILD-123"
+      ],
       "evidence": [],
       "blockers": []
+    },
+    {
+      "id": "BUILD-125",
+      "priority": "P0",
+      "title": "数据与基准登记及作者实现审计",
+      "scope": "GEO-REAL-V2",
+      "acceptance": "官方源码提交、许可、任务与分割；实测独立的已审查算法子程序",
+      "status": "READY",
+      "dependencies": [],
+      "evidence": [],
+      "blockers": []
+    },
+    {
+      "id": "BUILD-126",
+      "priority": "P0",
+      "title": "30 文章族阳性和反操纵对照",
+      "scope": "GEO-REAL-V2",
+      "acceptance": "指标、可检索证据、正式编辑与机会发现各自验收",
+      "status": "READY",
+      "dependencies": [],
+      "evidence": [],
+      "blockers": []
+    },
+    {
+      "id": "BUILD-127",
+      "priority": "P0",
+      "title": "五档预算三种检索和切分的分层结算",
+      "scope": "GEO-REAL-V2",
+      "acceptance": "结果状态、候选、全量、改善空间及平台缺测分开",
+      "status": "READY",
+      "dependencies": [],
+      "evidence": [],
+      "blockers": []
+    },
+    {
+      "id": "REAL-005",
+      "priority": "P1",
+      "title": "策略因素与真实规划",
+      "scope": "GEO-REAL-005",
+      "acceptance": "七组组合按可执行范围比较多轮真实状态",
+      "status": "READY",
+      "dependencies": [],
+      "evidence": [],
+      "blockers": []
+    },
+    {
+      "id": "REAL-006",
+      "priority": "P1",
+      "title": "14 维收益与保守收益预测",
+      "scope": "GEO-REAL-006",
+      "acceptance": "观察、代理预测、约束和历史版本隔离",
+      "status": "READY",
+      "dependencies": [],
+      "evidence": [],
+      "blockers": []
+    },
+    {
+      "id": "REAL-007",
+      "priority": "P1",
+      "title": "实验反馈、生命周期和影子资格",
+      "scope": "GEO-REAL-007",
+      "acceptance": "S0–S13 可回放、漂移与版本失效，保留人审门",
+      "status": "READY",
+      "dependencies": [],
+      "evidence": [],
+      "blockers": []
+    },
+    {
+      "id": "REAL-009",
+      "priority": "P1",
+      "title": "科研整体验收",
+      "scope": "GEO-REAL-009",
+      "acceptance": "按文章族给出回答、限制和待补证据",
+      "status": "READY",
+      "dependencies": [],
+      "evidence": [],
+      "blockers": []
+    },
+    {
+      "id": "V2-WP13",
+      "priority": "P1",
+      "title": "安全误阻断和误放校准",
+      "scope": "GEO-REAL-V2",
+      "acceptance": "保留 36 组冻结盲审，完善独立回执和规则贡献",
+      "status": "PENDING",
+      "dependencies": [],
+      "evidence": [],
+      "blockers": [
+        "WAITING_FOR_HUMAN_REVIEW：独立人工回执为零。"
+      ]
     }
   ],
   "instruction_record": "D:/gpt/outputs/GEO-SYSTEM-BUILD-065/指令和源码标识.json"
