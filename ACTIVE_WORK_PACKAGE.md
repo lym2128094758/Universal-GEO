@@ -1,5 +1,5 @@
-# BUILD-052 · IN_PROGRESS
+# BUILD-053 · IN_PROGRESS
 
-BUILD-051 · 在 PDF 提取期间限定正文大小 · TESTED。按 UTF-8 增量解码并计入页分隔转成的换行，超过 50 万码点停止子进程，原有 20 秒时限保留。15 项专项通过，验证超限进程未到达完成标记、UTF-8 半个字符时超时及非零退出。既有合成 PDF 的 6008 字节提取结果和四处位置保持一致。四次单机配对仅用于确认正常提取。
+BUILD-052 · 合并验收模型运行时与有界文件导入 · TESTED。从 d3c3dad 开始，全量 Python 回归 1186 项通过，用时 492.96 秒。运行中的本机工作台返回文件限制 12000000 字节，42 项 Chromium 检查覆盖 24 页。
 
-按 AUTONOMOUS_ROADMAP 和持续指令继续。在项目目录运行 .\Start-GEO.ps1 -NoBrowser，测试使用独立数据库。
+继续查阅 AUTONOMOUS_ROADMAP.md。工作台使用 .\Start-GEO.ps1 -NoBrowser 启动，集成测试使用独立库。
