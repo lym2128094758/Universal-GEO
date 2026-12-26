@@ -41,6 +41,23 @@ def install(app, store):
                 raise HTTPException(409, "本机任务队列已满或请求重复")
             cancel = active[key] = Event()
         try:
+            pdf = p.get("pdf")
+            if pdf is not None:
+                from geo.studio.scan62 import infer_page
+
+                if (
+                    p.get("task") != "ocr"
+                    or not isinstance(pdf, dict)
+                    or set(pdf) != {"data", "page"}
+                ):
+                    raise ValueError("请选择 PDF 页面识别")
+                return infer_page(
+                    service,
+                    **pdf,
+                    space=space,
+                    language=p.get("query", ""),
+                    cancel=cancel,
+                )
             return service.infer(
                 p["task"],
                 p["texts"],

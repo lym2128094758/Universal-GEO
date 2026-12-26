@@ -1,5 +1,5 @@
-# BUILD-062 · IN_PROGRESS
+# BUILD-063 · IN_PROGRESS
 
-BUILD-061 · 实测合成扫描 PDF 的中英文页级识别 · TESTED。生成两页只有图像的 PDF，普通文字层导入确认无正文。用本机已有渲染器逐页生成 1600 像素 PNG，再调用 Windows OCR。英文和中文各一条，在忽略输出空格后均与夹具一致，返回待人工复核。两页图像摘要不同并可回查，结论限于此双页样本。
+BUILD-062 · 在本机推理页接入扫描 PDF 单页识别 · TESTED。使用工作台选择两页合成 PDF 的英文及中文页，逐页识别并核对 SHA-256。第三页不存在时返回 422。隔离 PostgreSQL 回读未生成文章、草稿或对象。原件采取临时读取，结果保持待人工复核。25 项专项与 1 项 Chromium 实库通过。
 
 继续查阅 AUTONOMOUS_ROADMAP.md。工作台使用 .\Start-GEO.ps1 -NoBrowser 启动，集成测试使用独立库。

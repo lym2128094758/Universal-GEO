@@ -88,3 +88,4 @@
 059-01,历史运行回显既有裁决并防止重复提交,TESTED,src/geo/studio/flow.py,见 BUILD-059 阶段验收
 060-01,复核最新交付的完整工程基线,TESTED,AUTONOMOUS_ROADMAP.md,见 BUILD-060 阶段验收
 061-01,实测合成扫描 PDF 的中英文页级识别,TESTED,scripts/probe_scan61.py,见 BUILD-061 阶段验收
+062-01,在本机推理页接入扫描 PDF 单页识别,TESTED,src/geo/studio/scan62.py,见 BUILD-062 阶段验收
