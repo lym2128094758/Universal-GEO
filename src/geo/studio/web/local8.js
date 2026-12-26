@@ -29,7 +29,7 @@ stop.disabled=true;task.value="similarity";
     ?'<label>选择 PNG 或 PDF<input type="file" accept="image/png,application/pdf,.pdf" id="localImage"></label>'+
       '<label>PDF 页码<input type="number" id="ocrPage" min="1" max="2147483647" value="1"></label>'+
       '<label>识别语言<select id="ocrLanguage">'+languages.map(lang=>'<option value="'+h(lang)+'"'+(lang==="zh-Hans-CN"?" selected":"")+'>'+h(lang)+'</option>').join("")+'</select></label>'+
-      hint("每次识别指定的一页。PNG 不使用页码。识别后请对照原页检查文本。")
+      hint("每次识别指定的一页。PNG 不使用页码。识别后请对照原页核对数字、日期和限定词。")
     :
     (q[task.value]?field("localQuery",q[task.value]):"")+'<label>输入文本 · 每行一条</label>'+area("localInputs","",4);
    if(["reranker","nli"].includes(task.value)){
