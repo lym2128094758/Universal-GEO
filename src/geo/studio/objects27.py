@@ -128,6 +128,20 @@ def _stamp(origin):
     return sha256(data).digest()
 
 
+def _matches_bytes(stream, size, expected):
+    """Read the recorded size in bounded chunks and reject short or growing objects."""
+    digest = sha256()
+    buffer = memoryview(bytearray(min(size, 256 * 1024)))
+    remaining = size
+    while remaining:
+        count = stream.readinto(buffer[:remaining])
+        if not count:
+            return False
+        digest.update(buffer[:count])
+        remaining -= count
+    return not stream.read(1) and digest.hexdigest() == expected
+
+
 def checked_origin(root, space, origin):
     """Derive provenance from the project object. The draft may have been edited."""
     from geo.studio.article import MAX_ARTICLE_IMPORT_BYTES, read_document
@@ -146,23 +160,28 @@ def checked_origin(root, space, origin):
     folder = sha256(space.encode()).hexdigest()
     try:
         path = under(root, f"objects/{folder}/{key}")
-        require(
-            path.is_file() and path.stat().st_size <= MAX_ARTICLE_IMPORT_BYTES,
-            "本项目中未找到有效原件",
-        )
-        raw = path.read_bytes()
+        require(path.is_file(), "本项目中未找到有效原件")
+        size = path.stat().st_size
+        require(size <= MAX_ARTICLE_IMPORT_BYTES, "本项目中未找到有效原件")
+        cache_key = (sha256(os.fsencode(path.resolve())).digest(), fmt, key)
+        supplied = _stamp(origin)
+        with _ORIGIN_LOCK:
+            cached = _ORIGINS.get(cache_key)
+        with path.open("rb") as stream:
+            if cached is None:
+                raw = stream.read(size + 1)
+                valid = len(raw) == size and sha256(raw).hexdigest() == key
+            else:
+                valid = _matches_bytes(stream, size, key)
     except OSError as exc:
         raise ValueError("本机原件无法读取") from exc
-    require(sha256(raw).hexdigest() == key, "原件摘要不符")
-    # Scope by resolved object path, format and payload. Always re-read the file above.
-    cache_key = (sha256(os.fsencode(path.resolve())).digest(), fmt, key)
-    supplied = _stamp(origin)
-    with _ORIGIN_LOCK:
-        if cache_key in _ORIGINS:
-            expected = _ORIGINS[cache_key]
-            require(supplied == expected, "原件位置与导入记录不一致")
-            _ORIGINS.move_to_end(cache_key)
-            return origin
+    require(valid, "原件摘要不符")
+    if cached is not None:
+        require(supplied == cached, "原件位置与导入记录不一致")
+        with _ORIGIN_LOCK:
+            if _ORIGINS.get(cache_key) == cached:
+                _ORIGINS.move_to_end(cache_key)
+        return origin
     actual = read_document(raw, fmt)["origin"]
     expected = _stamp(actual)
     require(expected == supplied, "原件位置与导入记录不一致")
