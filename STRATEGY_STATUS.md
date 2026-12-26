@@ -8,9 +8,10 @@
 |授权补充|OP_13B 补量化原句，OP_13C 依完整来源、独家、人工脱敏标记及同一主体补匿名案例。|
 |参数表|OP_04A 在人工指定和单策略实验中触达，OP_13A 绑定后仅允许工作台对一个同源同版段落生成同指标同单位的 GFM 表格。独立整稿验证逐行来源，人工接受后保存新版本。单指标审核可逐行回看原稿。BUILD-093 增加同一授权段落的多指标表格并逐格核验，工作台通过六行业复验。[多指标结果](research/results/parameter-matrix-build093.json)|
 |表注|OP_04C 的执行器核对确切行、数值、单位、工况全文和来源。需要前置 OP_04A。BUILD-092 已通过实库和 Chromium，现行文章必须对应已裁决 OP_04A 生成版本，表注再经独立整稿核验和人工保存。[表注接线结果](research/results/table-note-flow-build092.json)|
+|事实诊断|BUILD-094 核对跨段关系和来源，作为只读复核依据。18 条策略及 25 项正文触达口径沿用。|
 |已知工程缺口|OP_10A 的候选涉及原命题遗漏，保持人工复核。复杂表格、跨段或跨指标表格仍待实证。|
 |正式生命周期|S0–S13 的变化有审核流程；合成影子与生产样本资格分开。|
 
-[62 项工程矩阵](research/results/operations-build093.csv) · [策略及执行器目录](src/geo/build_strategy/) · [核心工作队列](CORE_DEVELOPMENT_QUEUE.md)
+[62 项工程矩阵](research/results/operations-build094.csv) · [策略及执行器目录](src/geo/build_strategy/) · [核心工作队列](CORE_DEVELOPMENT_QUEUE.md)
 
 “实际正文触达”统计进入规划或执行路径的操作。独立安全核验、人工接受、真实平台收益和正式启用单独取证。

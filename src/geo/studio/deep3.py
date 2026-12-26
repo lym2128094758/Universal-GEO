@@ -7,6 +7,7 @@ from statistics import mean
 
 from geo.studio.article import analyze, parse_snapshot
 from geo.studio.docgraph3 import build_graph
+from geo.studio.fact_relations import project as relate_facts
 from geo.studio.source_support069 import source_support
 
 VERSION = "research/3.1"
@@ -280,7 +281,9 @@ def conflicts(g):
     ]
 
 
-def diagnose(text, queries, *, industry="通用", glossary=None, fmt="markdown"):
+def diagnose(
+    text, queries, *, industry="通用", glossary=None, fmt="markdown", article_slots=None
+):
     if (
         not isinstance(queries, list)
         or len(queries) > 32
@@ -366,6 +369,9 @@ def diagnose(text, queries, *, industry="通用", glossary=None, fmt="markdown")
         "graph": g,
         "queries": matches,
         "source_support": source_support(text, snapshot, queries),
+        "article_facts": relate_facts(
+            text, g, article_slots or (), access_checked=article_slots is not None
+        ),
         "candidate_features": features,
         "frozen_features": frozen,
         "conflicts": risk,

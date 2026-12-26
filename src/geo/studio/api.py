@@ -412,13 +412,29 @@ def studio(engine=None, workers=2):
     @app.post("/api/deep3")
     def deep_diagnosis(p: dict):
         from geo.studio.deep3 import diagnose as inspect_document
+        from geo.studio.flow import active_evidence, document
 
+        slots = None
+        fmt = p.get("format", "markdown")
+        if "revision" in p:
+            space, name, revision = p["space"], p["name"], p["revision"]
+            if type(revision) is not int or revision < 1:
+                raise ValueError("无效文章版本")
+            doc = document(store, space, name, revision)
+            scope = p.get("scope", "")
+            if scope and not store.read(space, "scope2", scope):
+                raise ValueError("无此研究作用域")
+            _, slots, _ = active_evidence(store, space, scope, date.today().isoformat())
+            text, fmt = doc["text"], doc["format"]
+        else:
+            text = p["text"]
         return inspect_document(
-            p["text"],
+            text,
             p.get("queries", []),
-            fmt=p.get("format", "markdown"),
+            fmt=fmt,
             industry=p.get("industry", "通用"),
             glossary=p.get("glossary"),
+            article_slots=slots,
         )
 
     @app.post("/api/plan")

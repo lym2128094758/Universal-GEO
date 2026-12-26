@@ -1,5 +1,5 @@
-# BUILD-094 · READY
+# BUILD-095 · READY
 
-BUILD-093 完成六行业单段多指标表格的隔离实库验收，支持缺项和确切不适用。下一项基于 WP08 图和双时态证据增加文章事实关系，并复跑 GEO-CASE-001 五问。
+BUILD-094 已复验项目事实、已保存版本的活跃授权及真实五问。下一项清点 62 项逐条源码与实证，按正文执行、只读、人工、技术与保留操作登记，并处理可由独立授权绑定的执行缺口。
 
-[多指标结果](research/results/parameter-matrix-build093.json) · [核心队列](CORE_DEVELOPMENT_QUEUE.md)
+[真实五问脱敏复验](research/results/article-facts-build094.json) · [核心队列](CORE_DEVELOPMENT_QUEUE.md)

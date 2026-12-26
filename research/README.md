@@ -32,3 +32,4 @@
 - BUILD-091 用 `python -m pytest -q tests/unit/test_table_note091.py` 复验整稿、原表行、原始证据有效期和表注位置。
 - BUILD-092 重新读取研究索引中第九至第十三阶段的 13 条本机原件记录，SHA-256 全部一致；第十四阶段正式原文仍缺定位。用 `python -m pytest -q tests/integration/test_table_note092_pg.py tests/integration/studio_table_note092_browser.py` 复验表注接线及历史。[实测](results/table-note-flow-build092.json)
 - BUILD-093 用 `python -m pytest -q tests/integration/test_parameter_matrix093_pg.py tests/unit/test_parameter_matrix093.py` 复验六行业、单元格原句、单位工况和缺项。[结果](results/parameter-matrix-build093.json)
+- BUILD-094 用 `python -m pytest -q tests/integration/test_article_facts094_pg.py` 复验合成事实图。真实五问沿用隔离本机复现入口，仓库留汇总状态和证据计数。[脱敏复验](results/article-facts-build094.json)

@@ -548,20 +548,24 @@
       "id": "BUILD-094",
       "priority": "P0",
       "title": "文章级事实关系图与真实五问",
-      "status": "READY",
+      "status": "TESTED",
       "scope": "GEO-CORE-ADVANCE-001",
       "acceptance": "跨段主体、属性、有效期、撤销与冲突可追溯；本机最新版本重跑真实五问",
       "dependencies": [
         "BUILD-093"
       ],
-      "evidence": [],
-      "blockers": []
+      "evidence": [
+        "research/results/article-facts-build094.json",
+        "tests/integration/test_article_facts094_pg.py"
+      ],
+      "blockers": [],
+      "commit_ref": "git log --grep=BUILD-094"
     },
     {
       "id": "BUILD-095",
       "priority": "P0",
       "title": "62 项原子操作工程矩阵及正文接线",
-      "status": "PENDING",
+      "status": "READY",
       "scope": "GEO-CORE-ADVANCE-001",
       "acceptance": "逐项源码和实测，优先补齐可安全修改的正文路由；只读、人工和技术单列",
       "dependencies": [

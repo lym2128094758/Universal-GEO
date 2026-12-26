@@ -1,0 +1,34 @@
+{
+  "case": "GEO-CASE-001",
+  "retained_original": true,
+  "queries": [
+    {
+      "index": 1,
+      "support": "PARTIAL_SUPPORT",
+      "evidence_count": 1
+    },
+    {
+      "index": 2,
+      "support": "EXTERNAL_FACT_REQUIRED",
+      "evidence_count": 0
+    },
+    {
+      "index": 3,
+      "support": "SUPPORTED",
+      "evidence_count": 3
+    },
+    {
+      "index": 4,
+      "support": "SUPPORTED",
+      "evidence_count": 6
+    },
+    {
+      "index": 5,
+      "support": "EXTERNAL_FACT_REQUIRED",
+      "evidence_count": 0
+    }
+  ],
+  "test_counts": {
+    "targeted_including_case": 29
+  }
+}
