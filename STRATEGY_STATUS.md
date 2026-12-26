@@ -27,6 +27,7 @@
 |影子快照|BUILD-109 双格式导出已核对，中断重试及旧文件修复保持已有授权与血缘。[影子快照复验](research/results/shadow-export-build109.json)|
 |系统稳定性|BUILD-110 已独立回归策略、工作台和 PostgreSQL 诊断队列。[最新源码回归与负载](research/results/system-regression-build110.json)|
 |影子样本切分|BUILD-111 复验冲突观测和其关联证据的训练验证边界。[观测冲突复验](research/results/snapshot-collision-build111.json)|
+|影子审批|BUILD-112 同一写入事务重新检查模型资格与选择修订，独立授权来自合成回执。[影子审批复验](research/results/research-approval-build112.json)|
 |已知工程缺口|OP_10A 的候选涉及原命题遗漏，保持人工复核。复杂表格、跨段或跨指标表格仍待实证。|
 |正式生命周期|S0–S13 的变化有审核流程；合成影子与生产样本资格分开。|
 

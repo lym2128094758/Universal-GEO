@@ -863,11 +863,28 @@
       "id": "BUILD-112",
       "priority": "P0",
       "title": "影子模型授权重放与撤权竞争",
-      "status": "READY",
+      "status": "TESTED",
       "scope": "GEO-CORE-ADVANCE-001",
       "acceptance": "跨项目、过期或已撤权数据不得进入影子重放，检查精确快照及存储隔离",
       "dependencies": [
         "BUILD-111"
+      ],
+      "evidence": [
+        "research/results/research-approval-build112.json",
+        "tests/integration/test_research_approval112_pg.py"
+      ],
+      "blockers": [],
+      "commit_ref": "git log --grep=BUILD-112"
+    },
+    {
+      "id": "BUILD-113",
+      "priority": "P1",
+      "title": "检索缺测与候选选稿回执核对",
+      "status": "READY",
+      "scope": "GEO-CORE-ADVANCE-001",
+      "acceptance": "独立检查验证候选替代原稿、执行缺测及分层报告的分母",
+      "dependencies": [
+        "BUILD-112"
       ],
       "evidence": [],
       "blockers": []

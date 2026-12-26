@@ -131,3 +131,5 @@
 - BUILD-110 · 精确源码回归和持续队列验证 · TESTED。BUILD-110 验收精确源码 `7148d30`，全量 1,299 项和独立端到端 15 项通过。持续 180.0 秒，3 个工作线程完成 105 个诊断。两次受控断连后队列排空，连接全部归还。入队至完成的 P95 为 423 毫秒。 [最新源码回归与负载](research/results/system-regression-build110.json)
 
 - BUILD-111 · 影子快照标识碰撞与切分 · TESTED。BUILD-111 修正影子快照中冲突标识的输入顺序依赖。所有有效冲突版本的文章族和源版本均参与切分检查，冲突版本本身全数排除。720 种排列产出同一快照，保留唯一与冲突无关的样本。10 项关联测试通过。 [观测冲突复验](research/results/snapshot-collision-build111.json)
+
+- BUILD-112 · 影子模型审批与撤权事务 · TESTED。BUILD-112 在隔离 PostgreSQL 复验双审期间撤权和并行选择。签名解析后重新核对精确模型、审批请求和选择版本，撤权或过期审批均被识别。原三次选择与回退可以复现，撤权后两个关联模型失效。19 项关联回归通过。 [影子审批复验](research/results/research-approval-build112.json)

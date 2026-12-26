@@ -64,3 +64,5 @@
 - BUILD-110 工作台与持续负载。工程根目录运行 `python -m scripts.acceptance110 回执.json --duration 180`。[最新源码回归与负载](results/system-regression-build110.json)
 
 - BUILD-111 独立复算冲突和信号隔离。[观测冲突复验](results/snapshot-collision-build111.json)
+
+- BUILD-112 使用 `python -m scripts.monitor7_eval 回执目录 --temporary-db` 复算影子审批和回退。[影子审批复验](results/research-approval-build112.json)

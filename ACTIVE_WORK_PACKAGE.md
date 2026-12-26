@@ -1,5 +1,5 @@
-# BUILD-112 · READY
+# BUILD-113 · READY
 
-BUILD-111 修正影子快照中冲突标识的输入顺序依赖。所有有效冲突版本的文章族和源版本均参与切分检查，冲突版本本身全数排除。720 种排列产出同一快照，保留唯一与冲突无关的样本。10 项关联测试通过。 下一项继续隔离模型重放、撤权和历史回执交易。
+BUILD-112 在隔离 PostgreSQL 复验双审期间撤权和并行选择。签名解析后重新核对精确模型、审批请求和选择版本，撤权或过期审批均被识别。原三次选择与回退可以复现，撤权后两个关联模型失效。19 项关联回归通过。 下一项检查两类检索视图的选稿血缘和缺测分母。
 
-[观测冲突复验](research/results/snapshot-collision-build111.json) · [核心队列](CORE_DEVELOPMENT_QUEUE.md)
+[影子审批复验](research/results/research-approval-build112.json) · [核心队列](CORE_DEVELOPMENT_QUEUE.md)
