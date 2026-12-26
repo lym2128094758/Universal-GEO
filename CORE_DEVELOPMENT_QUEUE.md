@@ -1,6 +1,6 @@
 # Universal GEO 核心研发队列
 
-以 `CORE_DEVELOPMENT_QUEUE.json` 为机器可读任务台账。当前工程基线为 `d6f9174`。BUILD-064 记录保留，OCR 扩展、外围格式与非必要视觉微调暂停。
+以 `CORE_DEVELOPMENT_QUEUE.json` 为机器可读任务台账。核心研发序列的初始基线为 `d6f9174`。BUILD-064 记录保留，OCR 扩展、外围格式与非必要视觉微调暂停。
 
 |工作包|优先级|任务|验收|
 |---|---|---|---|

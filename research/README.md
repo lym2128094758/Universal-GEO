@@ -42,3 +42,5 @@
 - BUILD-100 系统综合验收及复现基线。[综合验收记录](results/system-acceptance-build100.json)
 
 - BUILD-101 用 `controls(families, bind_queries=True)` 对六行业未见组复算可信查询。[查询回声复验](results/query-grounding-build101.json)
+
+- BUILD-102 重放同版多指标表与表注链路。[多指标表注实库复验](results/matrix-note-build102.json)

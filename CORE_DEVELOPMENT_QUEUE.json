@@ -688,20 +688,24 @@
       "id": "BUILD-102",
       "priority": "P0",
       "title": "复杂表格及授权一致性",
-      "status": "READY",
+      "status": "TESTED",
       "scope": "GEO-CORE-ADVANCE-001",
       "acceptance": "多指标表注、混合工况、同版来源和撤权事务的实库回放",
       "dependencies": [
         "BUILD-101"
       ],
-      "evidence": [],
-      "blockers": []
+      "evidence": [
+        "research/results/matrix-note-build102.json",
+        "tests/integration/test_matrix_note102_pg.py"
+      ],
+      "blockers": [],
+      "commit_ref": "git log --grep=BUILD-102"
     },
     {
       "id": "BUILD-103",
       "priority": "P1",
       "title": "结构化摘要与独立问答正文",
-      "status": "PENDING",
+      "status": "READY",
       "scope": "GEO-CORE-ADVANCE-001",
       "acceptance": "授权事实最小编辑，独立核验及人工裁决回放",
       "dependencies": [
