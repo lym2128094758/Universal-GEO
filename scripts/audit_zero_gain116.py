@@ -97,7 +97,9 @@ def trace(family, query, arm, index):
         "packing": packed["trace"],
         "used_tokens": packed["used"],
         "facts": placements,
-        "coverage": sum(row["covered"] for row in placements) / len(placements),
+        "coverage": sum(row["covered"] for row in placements) / len(placements)
+        if placements
+        else None,
     }
 
 
