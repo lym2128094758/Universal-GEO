@@ -1,0 +1,76 @@
+{
+  "existing_backup": {
+    "verified_restore": true,
+    "tables": 80,
+    "manifest_sha256": "0dbb5420de6839f7214fb9b3d9d3bb191fe46d41fb485c2f8419033d73d4e16d"
+  },
+  "preview": {
+    "db": "geo_preview_real120",
+    "version_num": "0026_studio"
+  },
+  "work_package": "BUILD-120",
+  "source_commit_short": "7148d30",
+  "baseline_full_regression": 1299,
+  "baseline_browser_and_postgres_additional": 15,
+  "migration_rollback_scratch": {
+    "versions": [
+      "0026_studio",
+      "0025_pilot002_query",
+      "0026_studio"
+    ],
+    "control_roundtrip": true
+  },
+  "preview_database_distinct": true,
+  "historical_studio_healthy": true,
+  "demo_source": "SYNTHETIC",
+  "chromium": [
+    {
+      "industry": "教育",
+      "versions": [
+        2,
+        1
+      ],
+      "browser_readback": true
+    },
+    {
+      "industry": "消费电子",
+      "versions": [
+        2,
+        1
+      ],
+      "browser_readback": true
+    },
+    {
+      "industry": "工业设备",
+      "versions": [
+        2,
+        1
+      ],
+      "browser_readback": true
+    },
+    {
+      "industry": "企业软件",
+      "versions": [
+        2,
+        1
+      ],
+      "browser_readback": true
+    },
+    {
+      "industry": "生活服务",
+      "versions": [
+        2,
+        1
+      ],
+      "browser_readback": true
+    },
+    {
+      "industry": "旅游",
+      "versions": [
+        2,
+        1
+      ],
+      "browser_readback": true
+    }
+  ]
+}
