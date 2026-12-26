@@ -1,5 +1,5 @@
-# BUILD-091 · READY
+# BUILD-092 · READY
 
-BUILD-090 已复现并修复 OP_04C 执行器允许主体子串和错误数值的问题。正例候选保持人工复核。下一项定位独立整稿核验中的表注断言，检查完整授权证据与表注的结构边界，并验证旧候选、撤权、冻结和回退。
+BUILD-091 在独立整稿核验中证明了表注原句、原表行及完整授权之间的关系。下一项先检查工作台保存的 OP_04A 来源血缘及现有编排约束，再实现人工指定入口的实库验收。
 
-[BUILD-090 表注结果](research/results/table-note-build090.json) · [核心队列](CORE_DEVELOPMENT_QUEUE.md)
+[实验状态](EXPERIMENT_STATUS.md) · [核心队列](CORE_DEVELOPMENT_QUEUE.md)

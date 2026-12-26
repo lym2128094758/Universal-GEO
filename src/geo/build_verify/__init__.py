@@ -2,11 +2,14 @@
 
 import re
 from collections import Counter
-from dataclasses import asdict
+from dataclasses import asdict, replace
 from datetime import UTC, datetime
 from hashlib import sha256
 
-from geo.build_verify.table_projection import independently_project
+from geo.build_verify.table_projection import (
+    independently_match_note,
+    independently_project,
+)
 from geo.verification.evidence_alignment import (
     compare_evidence,
     lexical_form,
@@ -139,11 +142,13 @@ def verify(
     as_of=None,
     nli=None,
     allow_parameter_table=False,
+    parameter_note_binding=None,
 ):
     """Evaluate authorized claims only. Caller supplies server-resolved evidence.
 
     Editor offsets and findings use Python Unicode code points. Fact records and
     evidence use half-open UTF-8 byte offsets just like the original WP13.
+    The optional note binding is the server-resolved (owner, metric) pair.
     """
     if (
         not isinstance(original, str)
@@ -209,6 +214,30 @@ def verify(
                 and patches[0]["after"] == candidate[start : projection.end]
             ):
                 projection = None
+    note = None
+    if (
+        isinstance(parameter_note_binding, (tuple, list))
+        and len(parameter_note_binding) == 2
+        and projection is None
+        and not items
+        and source_sha256 == actual
+        and patches
+        and len(patches) == 1
+    ):
+        proof = independently_match_note(original, patches[0], parameter_note_binding)
+        if proof is not None:
+            raw = proof["authorized_claim"].encode()
+            matching = [
+                item
+                for item in evidence
+                if item.data == raw
+                and item.approved
+                and item.valid_from <= now
+                and (item.valid_until is None or now < item.valid_until)
+            ]
+            if len(matching) == 1:
+                evidence += (replace(matching[0], data="注：".encode() + raw),)
+                note = {**proof, "evidence_reference": matching[0].reference}
     # Only the independently proven insertion is removed from the prose view.
     # The original candidate has already undergone byte binding and freeze replay.
     audited_prose = (
@@ -320,6 +349,7 @@ def verify(
         "source_sha256": actual,
         "candidate_sha256": sha256(candidate.encode()).hexdigest(),
         **({"table_projection": asdict(projection)} if projection is not None else {}),
+        **({"parameter_note": note} if note is not None else {}),
         "source_facts": _facts(original, "SOURCE"),
         "candidate_facts": _facts(candidate, "CANDIDATE"),
         "alignment": audit["alignments"],

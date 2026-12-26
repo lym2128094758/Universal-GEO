@@ -497,11 +497,28 @@
       "id": "BUILD-091",
       "priority": "P0",
       "title": "独立整稿核验对齐表注与授权工况",
-      "status": "READY",
+      "status": "TESTED",
       "scope": "定位整稿核验中无法对应的表注断言，复核同版完整工况和 OP_04A 血缘",
       "acceptance": "正例有可回放证据；错绑、缺项、冻结、撤权或旧版本始终挡在写入前",
       "dependencies": [
         "BUILD-090"
+      ],
+      "evidence": [
+        "tests/unit/test_table_note091.py",
+        "EXPERIMENT_STATUS.md"
+      ],
+      "blockers": [],
+      "commit_ref": "git log --grep=BUILD-091"
+    },
+    {
+      "id": "BUILD-092",
+      "priority": "P0",
+      "title": "工作台接线表注的前置血缘与人工审核",
+      "status": "READY",
+      "scope": "对已保存参数表核对 OP_04A 的真实历史回执与同版授权工况",
+      "acceptance": "真实 PostgreSQL 复测授权变更、冻结和人工接受后的版本链，保留默认推荐规则",
+      "dependencies": [
+        "BUILD-091"
       ],
       "evidence": [],
       "blockers": []

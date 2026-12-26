@@ -22,4 +22,6 @@ BUILD-089 用 Chromium 在隔离 PostgreSQL 上从实际规划进入候选审查
 
 BUILD-090 用已授权的完整表注复现执行器。正例生成候选并可逆回退，整稿核验回执为 REVIEW_REQUIRED；主体子串、数值、单位、未授权等 13 种控制均不改变原文。[表注结果](research/results/table-note-build090.json)
 
+BUILD-091 同一表注在默认核验下为 REVIEW_REQUIRED。提供独立原表行对齐和唯一有效授权后，完整候选通过原有整稿核验。13 种控制涵盖缺绑定、错主体、授权失效、原稿摘要、补丁和冻结、条件及数值篡改，均未获得通过结论。复现入口为 `python -m pytest -q tests/unit/test_table_note091.py`。
+
 已登记的历史合成语料可做复算。未见测试集、跨行业正式外推、独立人工标签与平台因果验证继续等待相应观测。

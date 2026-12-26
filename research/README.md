@@ -29,3 +29,4 @@
 - BUILD-088 用隔离 PostgreSQL 运行 `python -m pytest -q tests/integration/test_table_write088_pg.py`，从 API 复验计划、核验、人工接受和历史版本。[合成实库结果](results/table-write-build088.json)
 - BUILD-089 配置本机 Chromium 后运行 `python -m pytest -q tests/integration/studio_table089_browser.py`，复验候选逐行原句、人工保存与历史回读。[浏览器结果](results/table-review-build089.json)
 - BUILD-090 运行 `python -m pytest -q tests/unit/test_table_note090.py`，复现表注的逐行证据、十三种负例和整稿回执。[表注结果](results/table-note-build090.json)
+- BUILD-091 用 `python -m pytest -q tests/unit/test_table_note091.py` 复验整稿、原表行、原始证据有效期和表注位置。

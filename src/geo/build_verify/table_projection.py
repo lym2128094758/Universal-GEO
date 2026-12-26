@@ -65,3 +65,72 @@ def independently_project(original, candidate, authorized_quotes):
             left = right
         return TableProjection(start, end, tuple(spans))
     return None
+
+
+_NOTE = re.compile(
+    r"\n\n注：(?P<claim>[一-鿿A-Za-z0-9 -]{4,80}为"
+    r"[+-]?[0-9]+(?:\.[0-9]+)?[一-鿿A-Za-z%]{1,8}，"
+    r"(?:仅限|适用于)[一-鿿A-Za-z0-9 -]{2,48}，来源：[一-鿿A-Za-z0-9 -]{2,40}。)"
+)
+
+
+def independently_match_note(original, patch, binding):
+    """Identify one canonical table row for a complete neighboring note."""
+    start, end = patch["start"], patch["end"]
+    table = original[start:end]
+    if (
+        not patch["after"].startswith(table)
+        or (start and not original[:start].endswith("\n\n"))
+        or (end < len(original) and not original[end:].startswith("\n\n"))
+        or re.search(r"(?m)^[ \t]*(?:\x60{3}|~{3}|<)", original)
+    ):
+        return None
+    addition = patch["after"][len(table) :]
+    note = _NOTE.fullmatch(addition)
+    if (
+        note is None
+        or addition.strip() in original
+        or re.match(r"\n\n[ \t]*(?:表注|注)[：:]", original[end:])
+    ):
+        return None
+    lines = table.splitlines(keepends=True)
+    if len(lines) < 3:
+        return None
+
+    def parse(line):
+        return re.fullmatch(r"\|[ \t]*([^|\r\n]+)\|[ \t]*([^|\r\n]+)\|\n?", line)
+
+    header, delimiter = map(parse, lines[:2])
+    if not header or not delimiter or header[1].strip() not in ("对象", "场地"):
+        return None
+    if any(
+        not re.fullmatch(r":?-{3,}:?", field.strip()) for field in delimiter.groups()
+    ):
+        return None
+    expected_owner, metric = binding
+    if header[2].strip() != metric:
+        return None
+    claim = note["claim"]
+    subjects = set()
+    matches = []
+    offset = start + len(lines[0]) + len(lines[1])
+    for line in lines[2:]:
+        row = parse(line)
+        if row is None:
+            return None
+        owner, reading = map(str.strip, row.groups())
+        if owner in subjects:
+            return None
+        subjects.add(owner)
+        if owner == expected_owner and claim.startswith(
+            f"{owner}{metric}为{reading}，"
+        ):
+            matches.append([offset, offset + len(line.rstrip("\n"))])
+        offset += len(line)
+    if len(matches) != 1:
+        return None
+    return {
+        "original_row": matches[0],
+        "candidate_note": [end + 2, end + len(addition)],
+        "authorized_claim": claim,
+    }
