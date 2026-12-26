@@ -1,0 +1,21 @@
+{
+  "work_package": "BUILD-107",
+  "scope": "LOCAL_ANONYMOUS_PANEL_LABEL_INGESTION",
+  "actual_frozen_review_assignments": 36,
+  "actual_human_reviews_received": 0,
+  "actual_human_agreement": null,
+  "synthetic_test": {
+    "assigned": 3,
+    "agreements": 2,
+    "preference_cohen_kappa": 0.5,
+    "incomplete_agreement": null
+  },
+  "rejected": [
+    "same_pseudonym",
+    "changed_packet",
+    "invalid_source_span",
+    "duplicate_id",
+    "mixed_label_types"
+  ],
+  "targeted_tests": 10
+}

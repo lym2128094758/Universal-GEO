@@ -20,3 +20,12 @@ python -m scripts.summarize_panel105 <输出目录>
 每项提供冻结源稿、问题和两份匿名稿。评审逐条核对主体、事实、数值、单位、日期、条件、否定、引用与遗漏，同时记录能否按原文定位。用“保留”“错误”“缺失”“无法判断”标注事实。文章层另选 A、B、同等或无法判断，并写出所依据的原文位置。两位评审在互相不可见的条件下记录，独立完成后再比对分歧与复审。对照编号密钥在本机单独保存。
 
 本机模型回执、候选正文、评审对照稿与分配密钥均留在本机。人工裁决、真实平台结果、因果收益和实际结算分别留空。
+
+BUILD-107 提供与冻结批次绑定的回执模板。使用评审编号分别填写 `reviewer_code`，独立完成后确认 `attested_independent`。每题填写 `preference`，可选 A、B、TIE、UNDETERMINED。分别给 A、B 保存事实安全裁决 SAFE、RISK 或 INSUFFICIENT_EVIDENCE。选择 A 或 B 时使用原文 Unicode 半开区间填写 `source_spans`。保留方法与分配密钥在评分之外。
+
+```powershell
+python -m scripts.score_panel107 <匿名批次.json> <回执模板.json>
+python -m scripts.score_panel107 <匿名批次.json> <一致性汇总.json> --reviews <回执甲.json> <回执乙.json>
+```
+
+汇总只在两份回执都完整时计算一致性，记录分歧编号和缺失项。不同评审编号和独立声明用于批次核对。独立性由实际评审流程保障。合成夹具的结果单独登记，与人工标签分开。

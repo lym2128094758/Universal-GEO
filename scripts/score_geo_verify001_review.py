@@ -16,38 +16,34 @@ def read(path):
     return labels
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("first", type=Path)
-    parser.add_argument("second", type=Path)
-    args = parser.parse_args()
-    first, second = read(args.first), read(args.second)
-    if first.keys() != second.keys():
+def agreement(first, second):
+    if not first or first.keys() != second.keys():
         raise ValueError("Both reviews must contain identical sample IDs.")
     n = len(first)
     matrix = Counter((first[key], second[key]) for key in first)
     x, y = Counter(first.values()), Counter(second.values())
     disagreements = sorted(key for key in first if first[key] != second[key])
     observed = (n - len(disagreements)) / n
-    expected = sum(x[k] * y[k] for k in LABELS) / n**2
-    print(
-        json.dumps(
-            {
-                "n": n,
-                "agreement": observed,
-                "expected_agreement": expected,
-                "cohen_kappa": (observed - expected) / (1 - expected)
-                if expected < 1
-                else None,
-                "matrix": [
-                    {"first": a, "second": b, "count": count}
-                    for (a, b), count in sorted(matrix.items())
-                ],
-                "disagreement_ids": disagreements,
-            },
-            indent=2,
-        )
-    )
+    expected = sum(x[k] * y[k] for k in x.keys() | y.keys()) / n**2
+    return {
+        "n": n,
+        "agreement": observed,
+        "expected_agreement": expected,
+        "cohen_kappa": (observed - expected) / (1 - expected) if expected < 1 else None,
+        "matrix": [
+            {"first": a, "second": b, "count": count}
+            for (a, b), count in sorted(matrix.items())
+        ],
+        "disagreement_ids": disagreements,
+    }
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("first", type=Path)
+    parser.add_argument("second", type=Path)
+    args = parser.parse_args()
+    print(json.dumps(agreement(read(args.first), read(args.second)), indent=2))
 
 
 if __name__ == "__main__":
