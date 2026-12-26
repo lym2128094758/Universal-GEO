@@ -102,3 +102,4 @@
 072-01,让正文对照实验保留零增益与授权终态,TESTED,src/geo/studio/lab2_design.py,见 BUILD-072 阶段验收
 073-01,让规划、检索与人工裁决关联影子资格,TESTED,src/geo/studio/flow.py,见 BUILD-073 阶段验收
 074-01,复验真实文章同一运行的保留原稿链路,TESTED,tests/integration/studio_case069_pg.py,见 BUILD-074 阶段验收
+077-01,实测本机回答的来源引用及证据采用,TESTED,scripts/probe_answer077.py,见 BUILD-077 阶段验收

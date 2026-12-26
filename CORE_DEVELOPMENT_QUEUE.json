@@ -228,18 +228,35 @@
       "id": "BUILD-077",
       "priority": "P1",
       "title": "扩展真实质量观测与参数独立消融",
-      "status": "IN_PROGRESS",
+      "status": "TESTED",
       "scope": "阅读度、人审标签、实际生成采用、引用、品牌与稳定性观测可配对录入；评估重排及参数变换",
       "acceptance": "真实可见来源与硬门兼容，预先冻结分析；无标注和后端时保留缺测；数学验证与消融研究独立于冻结参数",
       "dependencies": [
         "BUILD-075",
         "BUILD-072"
       ],
-      "evidence": [],
+      "evidence": [
+        "D:/gpt/outputs/GEO-SYSTEM-BUILD-077"
+      ],
       "blockers": [
         "尚未确认第十四阶段原文和参数出处",
         "真实平台及专用后端观测需额外有效证据"
-      ]
+      ],
+      "commit_ref": "git log --grep=BUILD-077"
+    },
+    {
+      "id": "BUILD-078",
+      "priority": "P0",
+      "title": "独家事实写入后的全文冲突核查",
+      "status": "IN_PROGRESS",
+      "scope": "把 OP_13D 接到 OP_13B 的真实候选，并区分同主体不同指标与待确认冲突",
+      "acceptance": "同版回执、跨段冲突、冻结与撤权；有歧义的候选交人工",
+      "dependencies": [
+        "BUILD-076",
+        "BUILD-071"
+      ],
+      "evidence": [],
+      "blockers": []
     }
   ],
   "instruction_record": "D:/gpt/outputs/GEO-SYSTEM-BUILD-065/指令和源码标识.json"

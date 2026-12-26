@@ -84,7 +84,7 @@
 |074-01|真实文章六模块端到端验收|P2|核心研发新方向|核心队列|保留原文、逐轮候选与 Diff、证据定位、收益变化、失败与选择；回读最新三份桌面交付|CORE_DEVELOPMENT_QUEUE.json|TESTED|见 074 交付/阶段验收.md|git log --grep=BUILD-074|
 |075-01|将检索与质量观测接入收益对照|P0|067、072|核心队列|固定语料、查询、标签、匹配各观测范围。独立复算并验证拟议参数|CORE_DEVELOPMENT_QUEUE.json|TESTED|见 075 交付/阶段验收.md|git log --grep=BUILD-075|
 |076-01|继续补齐未触达操作与授权前置|P0|068、069|核心队列|正常、危险及无需编辑场景逐项通过，保留核验及归因|CORE_DEVELOPMENT_QUEUE.json|TESTED|见 076 交付/阶段验收.md|git log --grep=BUILD-076|
-|077-01|扩展真实质量观测与参数独立消融|P1|072、075|核心队列|指标来源、参数和消融都可复算|CORE_DEVELOPMENT_QUEUE.json|IN_PROGRESS|075 仅核验本机检索配对，尚缺重排、人工与外部证据|—|
+|077-01|扩展真实质量观测与参数独立消融|P1|072、075|核心队列|指标来源、参数和消融都可复算|CORE_DEVELOPMENT_QUEUE.json|TESTED|见 077 交付/阶段验收.md|git log --grep=BUILD-077|
 
 ### 缺口与验收依据
 
