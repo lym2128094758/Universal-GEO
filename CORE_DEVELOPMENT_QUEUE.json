@@ -166,7 +166,7 @@
       "id": "BUILD-074",
       "priority": "P2",
       "title": "真实文章六模块端到端验收",
-      "status": "IN_PROGRESS",
+      "status": "TESTED",
       "scope": "同一文章、血缘与运行 ID 联通工作台到影子学习和反馈",
       "acceptance": "保留原文、逐轮候选与 Diff、证据定位、收益变化、失败与选择；回读最新三份桌面交付",
       "dependencies": [
@@ -180,8 +180,11 @@
         "BUILD-072",
         "BUILD-073"
       ],
-      "evidence": [],
-      "blockers": []
+      "evidence": [
+        "D:/gpt/outputs/GEO-SYSTEM-BUILD-074"
+      ],
+      "blockers": [],
+      "commit_ref": "git log --grep=BUILD-074"
     },
     {
       "id": "BUILD-075",
@@ -225,7 +228,7 @@
       "id": "BUILD-077",
       "priority": "P1",
       "title": "扩展真实质量观测与参数独立消融",
-      "status": "READY",
+      "status": "IN_PROGRESS",
       "scope": "阅读度、人审标签、实际生成采用、引用、品牌与稳定性观测可配对录入；评估重排及参数变换",
       "acceptance": "真实可见来源与硬门兼容，预先冻结分析；无标注和后端时保留缺测；数学验证与消融研究独立于冻结参数",
       "dependencies": [
