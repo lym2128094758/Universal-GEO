@@ -778,11 +778,28 @@
       "id": "BUILD-107",
       "priority": "P1",
       "title": "人工评审输入与一致性核对",
-      "status": "READY",
+      "status": "TESTED",
       "scope": "GEO-CORE-ADVANCE-001",
       "acceptance": "固定方法匿名批次、核对两个完整回执、登记缺失和分歧，输出独立一致性",
       "dependencies": [
         "BUILD-106"
+      ],
+      "evidence": [
+        "research/results/independent-review-build107.json",
+        "scripts/score_panel107.py"
+      ],
+      "blockers": [],
+      "commit_ref": "git log --grep=BUILD-107"
+    },
+    {
+      "id": "BUILD-108",
+      "priority": "P1",
+      "title": "漂移窗口缺失与恢复边界",
+      "status": "READY",
+      "scope": "GEO-CORE-ADVANCE-001",
+      "acceptance": "校准窗口起止点，缺测不冒充连续恢复，正式生命周期不自动变更",
+      "dependencies": [
+        "BUILD-107"
       ],
       "evidence": [],
       "blockers": []
