@@ -1150,10 +1150,15 @@
       "title": "策略因素与真实规划",
       "scope": "GEO-REAL-005",
       "acceptance": "七组组合按可执行范围比较多轮真实状态",
-      "status": "READY",
+      "status": "PENDING",
       "dependencies": [],
-      "evidence": [],
-      "blockers": []
+      "evidence": [
+        "research/real-state-planning-build129.md",
+        "research/factorial-build132.md"
+      ],
+      "blockers": [
+        "七组注册策略均缺可实际执行的正式组合，缺有效收益和顺序数据。"
+      ]
     },
     {
       "id": "REAL-006",
@@ -1161,10 +1166,14 @@
       "title": "14 维收益与保守收益预测",
       "scope": "GEO-REAL-006",
       "acceptance": "观察、代理预测、约束和历史版本隔离",
-      "status": "READY",
+      "status": "TESTED",
       "dependencies": [],
-      "evidence": [],
-      "blockers": []
+      "evidence": [
+        "research/gain-calibration-build131.md"
+      ],
+      "blockers": [
+        "语义引用和长期平台维度无观察，正式权重继续待证。"
+      ]
     },
     {
       "id": "REAL-007",
@@ -1172,10 +1181,14 @@
       "title": "实验反馈、生命周期和影子资格",
       "scope": "GEO-REAL-007",
       "acceptance": "S0–S13 可回放、漂移与版本失效，保留人审门",
-      "status": "READY",
+      "status": "TESTED",
       "dependencies": [],
-      "evidence": [],
-      "blockers": []
+      "evidence": [
+        "research/feedback-build130.md"
+      ],
+      "blockers": [
+        "真实场景漂移和获准正式训练缺有责标签。"
+      ]
     },
     {
       "id": "REAL-009",
@@ -1183,9 +1196,11 @@
       "title": "科研整体验收",
       "scope": "GEO-REAL-009",
       "acceptance": "按文章族给出回答、限制和待补证据",
-      "status": "READY",
+      "status": "TESTED",
       "dependencies": [],
-      "evidence": [],
+      "evidence": [
+        "research/real-v2-acceptance.md"
+      ],
       "blockers": []
     },
     {
@@ -1196,7 +1211,10 @@
       "acceptance": "保留 36 组冻结盲审，完善独立回执和规则贡献",
       "status": "PENDING",
       "dependencies": [],
-      "evidence": [],
+      "evidence": [
+        "research/results/verification-calibration-build134.json",
+        "research/panel-build105-protocol.md"
+      ],
       "blockers": [
         "WAITING_FOR_HUMAN_REVIEW：独立人工回执为零。"
       ]
@@ -1374,14 +1392,35 @@
       "id": "BUILD-137",
       "priority": "P0",
       "title": "统一语料用途和跨库泄漏复核",
-      "status": "READY",
+      "status": "TESTED",
       "scope": "GEO-REAL-V2",
       "acceptance": "统一语料用途和跨库泄漏复核",
       "dependencies": [
         "BUILD-136"
       ],
+      "evidence": [
+        "research/corpus/dataset-benchmark-registry.json",
+        "research/results/registry-leakage-build137.json"
+      ],
+      "blockers": [
+        "发表时间、来源域及独立全量未见评审待取得。"
+      ],
+      "commit_ref": "git log --grep=BUILD-137"
+    },
+    {
+      "id": "BUILD-138",
+      "priority": "P0",
+      "title": "具备独立人审和受权证据的可编辑扩展",
+      "status": "PENDING",
+      "scope": "GEO-REAL-V2",
+      "acceptance": "具备独立人审和受权证据的可编辑扩展",
+      "dependencies": [
+        "BUILD-137"
+      ],
       "evidence": [],
-      "blockers": []
+      "blockers": [
+        "须有独立双审、可执行注册策略且来源明确的真实长文或获准真实平台与模型观察。"
+      ]
     }
   ],
   "instruction_record": "D:/gpt/outputs/GEO-SYSTEM-BUILD-065/指令和源码标识.json"

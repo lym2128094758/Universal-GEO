@@ -1,6 +1,6 @@
 # 研发进度
 
-当前本机部署 BUILD-086，研发进度至 BUILD-136。指定私有仓库已完成首次同步。局部任务、待验收项目与历史日志分别在 [核心队列](CORE_DEVELOPMENT_QUEUE.md)、[执行状态](ACTIVE_WORK_PACKAGE.md) 和 [历史进度](SYSTEM_BUILD_PROGRESS.md)。
+当前本机部署 BUILD-086，研发进度至 BUILD-137。指定私有仓库已完成首次同步。局部任务、待验收项目与历史日志分别在 [核心队列](CORE_DEVELOPMENT_QUEUE.md)、[执行状态](ACTIVE_WORK_PACKAGE.md) 和 [历史进度](SYSTEM_BUILD_PROGRESS.md)。
 
 |阶段|已完成内容|主要证据|
 |---|---|---|
@@ -100,3 +100,5 @@ BUILD-134 · 回读 36 个冻结盲评组和 72 个规则裁决，为双审补�
 BUILD-135 · 从 MDN 中文原稿预先筛选 19 个标题跳级例和 24 个负对照。正式 OP_11A 的 19 个互异改稿均通过独立 WP13 并保存到隔离工作台 v2；各族标题覆盖持平。 [正式标题策略真实正文](research/mdn-strategy-build135.md)
 
 BUILD-136 · 精确源码 6fd1816 全量 1,324 项与独立联调 6 项通过。本机 8792 隔离预览验证六行业 Chromium 版本回读，旧工作台及旧预览可访问。 [已全量回归的隔离预览](docs/real-preview-build136.md)
+
+BUILD-137 · 七套已接入来源及七类用途核对。24 个开发族与冻结 12 测试族无交集。新增中文搜索问题与既有来源在规范化后零命中，跨域、日期和语义近似仍缺可确认观测。 [统一数据与基准登记](research/registry-leakage-build137.md)

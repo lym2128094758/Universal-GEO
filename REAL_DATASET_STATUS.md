@@ -29,3 +29,5 @@ python -m scripts.import_real117 <本机原始数据目录> <新建本机输出�
 独立复现 NQ Open 验证分割可运行 python -m scripts.import_nq_open122 <本机输出目录>。该分割用于英文闭卷答案对照，独立于 BUILD-117 检索库。BUILD-133 又接入真实中文搜索查询开发分割。
 
 BUILD-133 接入 MTEB 托管 DuRetrieval dev。2,000 条百度真实搜索问题、100,001 条候选段落、9,839 条独立相关性判断保留本机。英文 NQ Open 用闭卷回答，中文 DuRetrieval 用段落检索。重新分发原始网页保留在研究范围之外。[来源与试验](research/duretrieval-build133.md)
+
+当前统一的数据与任务登记见 [Dataset Registry 与 Benchmark Registry](research/corpus/dataset-benchmark-registry.json)。历史 BUILD-125 清单保持原版本。 [跨库核对](research/registry-leakage-build137.md)
