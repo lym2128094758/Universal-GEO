@@ -1746,7 +1746,9 @@ def save_flow(store, ctx, kind, body):
 
 def install(app, store, *, root=None):
     from geo.studio import retrieval075
+    from geo.studio.mvp_api import install as install_mvp
 
+    install_mvp(app, store)
     retrieval075.install(app, store)
 
     def validate_origin(space, body):
