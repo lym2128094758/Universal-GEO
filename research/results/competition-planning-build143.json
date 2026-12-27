@@ -1,0 +1,419 @@
+{
+  "combinations": {
+    "conclusion_summary": {
+      "operations": [
+        "OP_01A",
+        "OP_02B"
+      ],
+      "runtime_conflict": false,
+      "graph_relations": [
+        {
+          "source": "STR_CORE_0001",
+          "target": "STR_CORE_0002",
+          "kind": "SOFT_CONFLICT",
+          "weight": 0,
+          "condition": {
+            "field": "ctx.same_target_block",
+            "op": "EQ",
+            "value": true
+          }
+        }
+      ],
+      "predecessors": [
+        [
+          "OP_09A"
+        ],
+        [
+          "OP_02A"
+        ]
+      ],
+      "routes": [
+        "MOVE",
+        "CONSTRAINED"
+      ],
+      "design": "INDEPENDENT_CELLS_REQUIRE_ELIGIBLE_SOURCE",
+      "complete_independent_cells": 0
+    },
+    "summary_parameter_table": {
+      "operations": [
+        "OP_02B",
+        "OP_04A"
+      ],
+      "runtime_conflict": false,
+      "graph_relations": [],
+      "predecessors": [
+        [
+          "OP_02A"
+        ],
+        [
+          "OP_13A"
+        ]
+      ],
+      "routes": [
+        "CONSTRAINED",
+        "DETERMINISTIC"
+      ],
+      "design": "INDEPENDENT_CELLS_REQUIRE_ELIGIBLE_SOURCE",
+      "complete_independent_cells": 0
+    },
+    "parameter_table_operating_note": {
+      "operations": [
+        "OP_04A",
+        "OP_04C"
+      ],
+      "runtime_conflict": false,
+      "graph_relations": [],
+      "predecessors": [
+        [
+          "OP_13A"
+        ],
+        [
+          "OP_04A"
+        ]
+      ],
+      "routes": [
+        "DETERMINISTIC",
+        "SUPPLEMENT"
+      ],
+      "design": "NESTED_IF_ALL_GRANTS_MATCH",
+      "complete_independent_cells": 0,
+      "previous_epa_family_rows": 12,
+      "verified_prior_nested_results": {
+        "table_proof_pass": 12,
+        "note_proof_pass": 12
+      }
+    },
+    "quantity_condition_citation": {
+      "operations": [
+        "OP_06A",
+        "OP_08A"
+      ],
+      "runtime_conflict": false,
+      "graph_relations": [
+        {
+          "source": "STR_CORE_0006",
+          "target": "STR_CORE_0008",
+          "kind": "SYNERGY",
+          "weight": 0,
+          "condition": null
+        }
+      ],
+      "predecessors": [
+        [],
+        []
+      ],
+      "routes": [
+        "DETERMINISTIC",
+        "DETERMINISTIC"
+      ],
+      "design": "INDEPENDENT_CELLS_REQUIRE_ELIGIBLE_SOURCE",
+      "complete_independent_cells": 0
+    },
+    "entity_self_contained_paragraph": {
+      "operations": [
+        "OP_09A",
+        "OP_10C"
+      ],
+      "runtime_conflict": false,
+      "graph_relations": [
+        {
+          "source": "STR_CORE_0009",
+          "target": "STR_CORE_0010",
+          "kind": "REQUIRES",
+          "weight": 0,
+          "condition": null
+        }
+      ],
+      "predecessors": [
+        [],
+        [
+          "OP_09A"
+        ]
+      ],
+      "routes": [
+        "DETERMINISTIC",
+        "DETERMINISTIC"
+      ],
+      "design": "NESTED_IF_ALL_GRANTS_MATCH",
+      "complete_independent_cells": 0
+    },
+    "qa_applicability_boundary": {
+      "operations": [
+        "OP_03A",
+        "OP_14A"
+      ],
+      "runtime_conflict": false,
+      "graph_relations": [],
+      "predecessors": [
+        [],
+        [
+          "OP_04A"
+        ]
+      ],
+      "routes": [
+        "DIAGNOSIS",
+        "CONSTRAINED"
+      ],
+      "design": "INDEPENDENT_CELLS_REQUIRE_ELIGIBLE_SOURCE",
+      "complete_independent_cells": 0
+    },
+    "heading_summary": {
+      "operations": [
+        "OP_11A",
+        "OP_02B"
+      ],
+      "runtime_conflict": false,
+      "graph_relations": [
+        {
+          "source": "STR_CORE_0002",
+          "target": "STR_CORE_0011",
+          "kind": "SYNERGY",
+          "weight": 0,
+          "condition": null
+        }
+      ],
+      "predecessors": [
+        [],
+        [
+          "OP_02A"
+        ]
+      ],
+      "routes": [
+        "DETERMINISTIC",
+        "CONSTRAINED"
+      ],
+      "design": "INDEPENDENT_CELLS_REQUIRE_ELIGIBLE_SOURCE",
+      "complete_independent_cells": 0
+    }
+  },
+  "algorithm_scope": "two verified punctuation edits",
+  "oracle_scope": "exact only when all reachable states fit limits",
+  "limit": {
+    "nodes": 12,
+    "seconds": 0.8,
+    "steps": 2,
+    "edit_chars": 4,
+    "visible_tokens": 256
+  },
+  "development_families": 14,
+  "held_out_families": 14,
+  "metrics": {
+    "RANDOM_LEGAL": {
+      "families": 14,
+      "mean": 0.14285714285714285,
+      "interval_95": [
+        0,
+        0.35714285714285715
+      ],
+      "p": 0.5,
+      "dz": 0.39339789623472154,
+      "sign": {
+        "positive": 2,
+        "negative": 0,
+        "zero": 12,
+        "p": 0.5
+      },
+      "equivalence_interval_inside_margin": null,
+      "status": "ESTIMATED",
+      "changed": 3,
+      "elapsed_ms_total": 249.166,
+      "probes": 28,
+      "stops": {
+        "COMPLETE": 14
+      }
+    },
+    "HISTORICAL_MEAN": {
+      "families": 14,
+      "mean": 0.07142857142857142,
+      "interval_95": [
+        0,
+        0.21428571428571427
+      ],
+      "p": 1.0,
+      "dz": 0.26726124191242434,
+      "sign": {
+        "positive": 1,
+        "negative": 0,
+        "zero": 13,
+        "p": 1.0
+      },
+      "equivalence_interval_inside_margin": null,
+      "status": "ESTIMATED",
+      "changed": 2,
+      "elapsed_ms_total": 246.371,
+      "probes": 28,
+      "stops": {
+        "COMPLETE": 14
+      }
+    },
+    "HEURISTIC": {
+      "families": 14,
+      "mean": 0.14285714285714285,
+      "interval_95": [
+        0,
+        0.35714285714285715
+      ],
+      "p": 0.5,
+      "dz": 0.39339789623472154,
+      "sign": {
+        "positive": 2,
+        "negative": 0,
+        "zero": 12,
+        "p": 0.5
+      },
+      "equivalence_interval_inside_margin": null,
+      "status": "ESTIMATED",
+      "changed": 3,
+      "elapsed_ms_total": 246.089,
+      "probes": 28,
+      "stops": {
+        "COMPLETE": 14
+      }
+    },
+    "GREEDY": {
+      "families": 14,
+      "mean": 0.14285714285714285,
+      "interval_95": [
+        0,
+        0.35714285714285715
+      ],
+      "p": 0.5,
+      "dz": 0.39339789623472154,
+      "sign": {
+        "positive": 2,
+        "negative": 0,
+        "zero": 12,
+        "p": 0.5
+      },
+      "equivalence_interval_inside_margin": null,
+      "status": "ESTIMATED",
+      "changed": 3,
+      "elapsed_ms_total": 579.739,
+      "probes": 66,
+      "stops": {
+        "COMPLETE": 14
+      }
+    },
+    "STATIC_CP_SAT": {
+      "families": 14,
+      "mean": 0.14285714285714285,
+      "interval_95": [
+        0,
+        0.35714285714285715
+      ],
+      "p": 0.5,
+      "dz": 0.39339789623472154,
+      "sign": {
+        "positive": 2,
+        "negative": 0,
+        "zero": 12,
+        "p": 0.5
+      },
+      "equivalence_interval_inside_margin": null,
+      "status": "ESTIMATED",
+      "changed": 3,
+      "elapsed_ms_total": 372.08,
+      "probes": 42,
+      "stops": {
+        "COMPLETE": 14
+      }
+    },
+    "ROLLING_H2": {
+      "families": 14,
+      "mean": 0.14285714285714285,
+      "interval_95": [
+        0,
+        0.35714285714285715
+      ],
+      "p": 0.5,
+      "dz": 0.39339789623472154,
+      "sign": {
+        "positive": 2,
+        "negative": 0,
+        "zero": 12,
+        "p": 0.5
+      },
+      "equivalence_interval_inside_margin": null,
+      "status": "ESTIMATED",
+      "changed": 3,
+      "elapsed_ms_total": 682.692,
+      "probes": 78,
+      "stops": {
+        "COMPLETE": 14
+      }
+    },
+    "BEAM": {
+      "families": 14,
+      "mean": 0.14285714285714285,
+      "interval_95": [
+        0,
+        0.35714285714285715
+      ],
+      "p": 0.5,
+      "dz": 0.39339789623472154,
+      "sign": {
+        "positive": 2,
+        "negative": 0,
+        "zero": 12,
+        "p": 0.5
+      },
+      "equivalence_interval_inside_margin": null,
+      "status": "ESTIMATED",
+      "changed": 3,
+      "elapsed_ms_total": 632.394,
+      "probes": 78,
+      "stops": {
+        "COMPLETE": 14
+      }
+    },
+    "BOUNDED_ASTAR": {
+      "families": 14,
+      "mean": 0.14285714285714285,
+      "interval_95": [
+        0,
+        0.35714285714285715
+      ],
+      "p": 0.5,
+      "dz": 0.39339789623472154,
+      "sign": {
+        "positive": 2,
+        "negative": 0,
+        "zero": 12,
+        "p": 0.5
+      },
+      "equivalence_interval_inside_margin": null,
+      "status": "ESTIMATED",
+      "changed": 3,
+      "elapsed_ms_total": 633.383,
+      "probes": 78,
+      "stops": {
+        "COMPLETE": 14
+      }
+    },
+    "EXACT_SMALL": {
+      "families": 14,
+      "mean": 0.14285714285714285,
+      "interval_95": [
+        0,
+        0.35714285714285715
+      ],
+      "p": 0.5,
+      "dz": 0.39339789623472154,
+      "sign": {
+        "positive": 2,
+        "negative": 0,
+        "zero": 12,
+        "p": 0.5
+      },
+      "equivalence_interval_inside_margin": null,
+      "status": "ESTIMATED",
+      "changed": 3,
+      "elapsed_ms_total": 644.544,
+      "probes": 78,
+      "stops": {
+        "COMPLETE": 14
+      }
+    }
+  },
+  "policy_gold_access": false
+}
