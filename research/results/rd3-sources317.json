@@ -1,0 +1,24 @@
+{
+  "families": 180,
+  "questions": 345,
+  "sector": {
+    "consumer_electronics": 28,
+    "travel": 44,
+    "daily_services": 24,
+    "enterprise_software": 28,
+    "industrial_equipment": 27,
+    "education": 29
+  },
+  "excluded": {
+    "historical_or_duplicate": 18,
+    "size_or_structure": 47,
+    "no_probe": 1
+  },
+  "types": {
+    "限制": 8,
+    "数值": 67,
+    "事实": 131,
+    "定义": 91,
+    "时间": 48
+  }
+}
