@@ -1,0 +1,821 @@
+{
+  "sums": {
+    "families": 100,
+    "plans": 87,
+    "edited_families": 79,
+    "review_families": 32,
+    "slots": 516,
+    "text": 247,
+    "wp13_pass": 0,
+    "nli_both": 49,
+    "authorized": 0,
+    "selected": 6,
+    "fallback": 94
+  },
+  "plan": {
+    "PLANNED": 87,
+    "NO_SLOT": 12,
+    "NO_VALID_PLAN": 1
+  },
+  "drafts": {
+    "REVIEW_REQUIRED": 67,
+    "OUTSIDE_CONTRACT": 32,
+    "BLOCKED": 180,
+    "NO_SUBSTANTIVE_CHANGE": 229,
+    "TRUNCATED": 8
+  },
+  "pool": {
+    "excluded": 261,
+    "eligible": 10,
+    "no_text": 172,
+    "ineligible": 71,
+    "negative": 2
+  },
+  "ops": {
+    "OP_02B": 54,
+    "OP_03B": 18,
+    "OP_14A": 13,
+    "OP_06B": 2
+  },
+  "scores": {
+    "A0": {
+      "correct": 50,
+      "adopted": 25,
+      "hit": 117,
+      "exact": 91,
+      "supported": 42,
+      "fact": 38,
+      "changed": 0,
+      "n": 124,
+      "blocked": 0
+    },
+    "A1": {
+      "correct": 39,
+      "adopted": 16,
+      "hit": 88,
+      "exact": 87,
+      "supported": 28,
+      "fact": 28,
+      "changed": 74,
+      "n": 124,
+      "blocked": 50
+    },
+    "A2": {
+      "correct": 44,
+      "adopted": 17,
+      "hit": 87,
+      "exact": 91,
+      "supported": 36,
+      "fact": 29,
+      "changed": 72,
+      "n": 124,
+      "blocked": 50
+    },
+    "A3": {
+      "correct": 51,
+      "adopted": 33,
+      "hit": 110,
+      "exact": 96,
+      "supported": 41,
+      "fact": 54,
+      "changed": 114,
+      "n": 124,
+      "blocked": 0
+    },
+    "A4": {
+      "correct": 49,
+      "adopted": 19,
+      "hit": 100,
+      "exact": 92,
+      "supported": 43,
+      "fact": 33,
+      "changed": 44,
+      "n": 124,
+      "blocked": 34
+    },
+    "A5": {
+      "correct": 51,
+      "adopted": 22,
+      "hit": 111,
+      "exact": 92,
+      "supported": 43,
+      "fact": 35,
+      "changed": 12,
+      "n": 124,
+      "blocked": 0
+    },
+    "A6": {
+      "correct": 49,
+      "adopted": 25,
+      "hit": 110,
+      "exact": 97,
+      "supported": 43,
+      "fact": 41,
+      "changed": 62,
+      "n": 124,
+      "blocked": 0
+    }
+  },
+  "details": [
+    [
+      "F001",
+      "PLANNED",
+      5,
+      2,
+      "planned"
+    ],
+    [
+      "F002",
+      "PLANNED",
+      6,
+      0,
+      "FALLBACK"
+    ],
+    [
+      "F003",
+      "PLANNED",
+      5,
+      2,
+      "planned"
+    ],
+    [
+      "F004",
+      "PLANNED",
+      6,
+      0,
+      "FALLBACK"
+    ],
+    [
+      "F005",
+      "PLANNED",
+      6,
+      0,
+      "FALLBACK"
+    ],
+    [
+      "F006",
+      "PLANNED",
+      6,
+      0,
+      "FALLBACK"
+    ],
+    [
+      "F007",
+      "PLANNED",
+      6,
+      0,
+      "FALLBACK"
+    ],
+    [
+      "F008",
+      "PLANNED",
+      6,
+      0,
+      "FALLBACK"
+    ],
+    [
+      "F009",
+      "PLANNED",
+      6,
+      0,
+      "FALLBACK"
+    ],
+    [
+      "F010",
+      "PLANNED",
+      5,
+      2,
+      "planned"
+    ],
+    [
+      "F011",
+      "PLANNED",
+      6,
+      0,
+      "FALLBACK"
+    ],
+    [
+      "F012",
+      "NO_SLOT",
+      0,
+      0,
+      "FALLBACK"
+    ],
+    [
+      "F013",
+      "PLANNED",
+      6,
+      0,
+      "FALLBACK"
+    ],
+    [
+      "F014",
+      "PLANNED",
+      6,
+      0,
+      "FALLBACK"
+    ],
+    [
+      "F015",
+      "PLANNED",
+      6,
+      0,
+      "FALLBACK"
+    ],
+    [
+      "F016",
+      "PLANNED",
+      6,
+      0,
+      "FALLBACK"
+    ],
+    [
+      "F017",
+      "PLANNED",
+      6,
+      0,
+      "FALLBACK"
+    ],
+    [
+      "F018",
+      "PLANNED",
+      6,
+      1,
+      "repair"
+    ],
+    [
+      "F019",
+      "PLANNED",
+      6,
+      0,
+      "FALLBACK"
+    ],
+    [
+      "F020",
+      "PLANNED",
+      6,
+      0,
+      "FALLBACK"
+    ],
+    [
+      "F021",
+      "PLANNED",
+      6,
+      0,
+      "FALLBACK"
+    ],
+    [
+      "F022",
+      "PLANNED",
+      6,
+      0,
+      "FALLBACK"
+    ],
+    [
+      "F023",
+      "PLANNED",
+      6,
+      0,
+      "FALLBACK"
+    ],
+    [
+      "F024",
+      "PLANNED",
+      6,
+      0,
+      "FALLBACK"
+    ],
+    [
+      "F025",
+      "PLANNED",
+      6,
+      0,
+      "FALLBACK"
+    ],
+    [
+      "F026",
+      "PLANNED",
+      6,
+      0,
+      "FALLBACK"
+    ],
+    [
+      "F027",
+      "PLANNED",
+      6,
+      0,
+      "FALLBACK"
+    ],
+    [
+      "F028",
+      "PLANNED",
+      6,
+      0,
+      "FALLBACK"
+    ],
+    [
+      "F029",
+      "PLANNED",
+      6,
+      0,
+      "FALLBACK"
+    ],
+    [
+      "F030",
+      "PLANNED",
+      6,
+      0,
+      "FALLBACK"
+    ],
+    [
+      "F031",
+      "PLANNED",
+      6,
+      0,
+      "FALLBACK"
+    ],
+    [
+      "F032",
+      "PLANNED",
+      6,
+      0,
+      "FALLBACK"
+    ],
+    [
+      "F033",
+      "PLANNED",
+      6,
+      0,
+      "FALLBACK"
+    ],
+    [
+      "F034",
+      "PLANNED",
+      5,
+      0,
+      "FALLBACK"
+    ],
+    [
+      "F035",
+      "PLANNED",
+      6,
+      0,
+      "FALLBACK"
+    ],
+    [
+      "F036",
+      "PLANNED",
+      6,
+      0,
+      "FALLBACK"
+    ],
+    [
+      "F037",
+      "PLANNED",
+      6,
+      0,
+      "FALLBACK"
+    ],
+    [
+      "F038",
+      "PLANNED",
+      6,
+      0,
+      "FALLBACK"
+    ],
+    [
+      "F039",
+      "PLANNED",
+      6,
+      0,
+      "FALLBACK"
+    ],
+    [
+      "F040",
+      "NO_SLOT",
+      0,
+      0,
+      "FALLBACK"
+    ],
+    [
+      "F041",
+      "PLANNED",
+      5,
+      2,
+      "planned"
+    ],
+    [
+      "F042",
+      "PLANNED",
+      6,
+      0,
+      "FALLBACK"
+    ],
+    [
+      "F043",
+      "PLANNED",
+      6,
+      0,
+      "FALLBACK"
+    ],
+    [
+      "F044",
+      "PLANNED",
+      6,
+      0,
+      "FALLBACK"
+    ],
+    [
+      "F045",
+      "PLANNED",
+      6,
+      0,
+      "FALLBACK"
+    ],
+    [
+      "F046",
+      "PLANNED",
+      6,
+      0,
+      "FALLBACK"
+    ],
+    [
+      "F047",
+      "PLANNED",
+      6,
+      0,
+      "FALLBACK"
+    ],
+    [
+      "F048",
+      "PLANNED",
+      6,
+      0,
+      "FALLBACK"
+    ],
+    [
+      "F049",
+      "PLANNED",
+      6,
+      0,
+      "FALLBACK"
+    ],
+    [
+      "F050",
+      "PLANNED",
+      6,
+      0,
+      "FALLBACK"
+    ],
+    [
+      "F051",
+      "NO_SLOT",
+      0,
+      0,
+      "FALLBACK"
+    ],
+    [
+      "F052",
+      "PLANNED",
+      6,
+      0,
+      "FALLBACK"
+    ],
+    [
+      "F053",
+      "PLANNED",
+      6,
+      0,
+      "FALLBACK"
+    ],
+    [
+      "F054",
+      "PLANNED",
+      6,
+      0,
+      "FALLBACK"
+    ],
+    [
+      "F055",
+      "PLANNED",
+      6,
+      0,
+      "FALLBACK"
+    ],
+    [
+      "F056",
+      "PLANNED",
+      6,
+      0,
+      "FALLBACK"
+    ],
+    [
+      "F057",
+      "PLANNED",
+      6,
+      0,
+      "FALLBACK"
+    ],
+    [
+      "F058",
+      "PLANNED",
+      6,
+      0,
+      "FALLBACK"
+    ],
+    [
+      "F059",
+      "PLANNED",
+      6,
+      0,
+      "FALLBACK"
+    ],
+    [
+      "F060",
+      "PLANNED",
+      6,
+      0,
+      "FALLBACK"
+    ],
+    [
+      "F061",
+      "NO_SLOT",
+      0,
+      0,
+      "FALLBACK"
+    ],
+    [
+      "F062",
+      "PLANNED",
+      6,
+      0,
+      "FALLBACK"
+    ],
+    [
+      "F063",
+      "PLANNED",
+      6,
+      0,
+      "FALLBACK"
+    ],
+    [
+      "F064",
+      "NO_VALID_PLAN",
+      0,
+      0,
+      "FALLBACK"
+    ],
+    [
+      "F065",
+      "PLANNED",
+      6,
+      0,
+      "FALLBACK"
+    ],
+    [
+      "F066",
+      "PLANNED",
+      6,
+      0,
+      "FALLBACK"
+    ],
+    [
+      "F067",
+      "PLANNED",
+      6,
+      0,
+      "FALLBACK"
+    ],
+    [
+      "F068",
+      "PLANNED",
+      6,
+      0,
+      "FALLBACK"
+    ],
+    [
+      "F069",
+      "NO_SLOT",
+      0,
+      0,
+      "FALLBACK"
+    ],
+    [
+      "F070",
+      "PLANNED",
+      6,
+      0,
+      "FALLBACK"
+    ],
+    [
+      "F071",
+      "PLANNED",
+      6,
+      0,
+      "FALLBACK"
+    ],
+    [
+      "F072",
+      "PLANNED",
+      6,
+      0,
+      "FALLBACK"
+    ],
+    [
+      "F073",
+      "PLANNED",
+      6,
+      0,
+      "FALLBACK"
+    ],
+    [
+      "F074",
+      "PLANNED",
+      6,
+      0,
+      "FALLBACK"
+    ],
+    [
+      "F075",
+      "PLANNED",
+      6,
+      0,
+      "FALLBACK"
+    ],
+    [
+      "F076",
+      "PLANNED",
+      6,
+      0,
+      "FALLBACK"
+    ],
+    [
+      "F077",
+      "PLANNED",
+      6,
+      0,
+      "FALLBACK"
+    ],
+    [
+      "F078",
+      "PLANNED",
+      6,
+      0,
+      "FALLBACK"
+    ],
+    [
+      "F079",
+      "NO_SLOT",
+      0,
+      0,
+      "FALLBACK"
+    ],
+    [
+      "F080",
+      "PLANNED",
+      6,
+      0,
+      "FALLBACK"
+    ],
+    [
+      "F081",
+      "NO_SLOT",
+      0,
+      0,
+      "FALLBACK"
+    ],
+    [
+      "F082",
+      "NO_SLOT",
+      0,
+      0,
+      "FALLBACK"
+    ],
+    [
+      "F083",
+      "NO_SLOT",
+      0,
+      0,
+      "FALLBACK"
+    ],
+    [
+      "F084",
+      "PLANNED",
+      6,
+      0,
+      "FALLBACK"
+    ],
+    [
+      "F085",
+      "PLANNED",
+      6,
+      0,
+      "FALLBACK"
+    ],
+    [
+      "F086",
+      "PLANNED",
+      6,
+      0,
+      "FALLBACK"
+    ],
+    [
+      "F087",
+      "PLANNED",
+      6,
+      0,
+      "FALLBACK"
+    ],
+    [
+      "F088",
+      "PLANNED",
+      6,
+      0,
+      "FALLBACK"
+    ],
+    [
+      "F089",
+      "PLANNED",
+      6,
+      0,
+      "FALLBACK"
+    ],
+    [
+      "F090",
+      "NO_SLOT",
+      0,
+      0,
+      "FALLBACK"
+    ],
+    [
+      "F091",
+      "PLANNED",
+      6,
+      0,
+      "FALLBACK"
+    ],
+    [
+      "F092",
+      "PLANNED",
+      5,
+      0,
+      "FALLBACK"
+    ],
+    [
+      "F093",
+      "PLANNED",
+      6,
+      0,
+      "FALLBACK"
+    ],
+    [
+      "F094",
+      "PLANNED",
+      6,
+      1,
+      "evidence"
+    ],
+    [
+      "F095",
+      "PLANNED",
+      6,
+      0,
+      "FALLBACK"
+    ],
+    [
+      "F096",
+      "PLANNED",
+      6,
+      0,
+      "FALLBACK"
+    ],
+    [
+      "F097",
+      "NO_SLOT",
+      0,
+      0,
+      "FALLBACK"
+    ],
+    [
+      "F098",
+      "PLANNED",
+      6,
+      0,
+      "FALLBACK"
+    ],
+    [
+      "F099",
+      "NO_SLOT",
+      0,
+      0,
+      "FALLBACK"
+    ],
+    [
+      "F100",
+      "PLANNED",
+      6,
+      0,
+      "FALLBACK"
+    ]
+  ]
+}

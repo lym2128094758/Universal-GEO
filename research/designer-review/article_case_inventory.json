@@ -1,6 +1,6 @@
 {
-  "stage": "GEO-GITHUB-002",
-  "current": "129 篇次、1000 个方案条目，十篇项目自写虚构输入可查看全文。[案例入口](research/review/article-cases/README.md) 另有 [8 份历史多轮全文](research/review/article-cases/multi-round.md)。",
+  "stage": "GEO-ENGINE-01",
+  "current": "十个虚构案例已在浏览器回放。另有授权回贴夹具和本机真实千问复验。[案例](research/review/engine01/README.md)",
   "separate_historical_cases": [
     {
       "case": "K01",

@@ -1,5 +1,5 @@
 {
-  "latest": "六配置共 2552 行。124 题答对 50 到 51，严格采用 25 到 22，两项均未证实改善。[逐题复算](research/review/mvp001/16_reproduction_guide.md)",
+  "latest": "132 族隐藏题，原稿答对 45、严格引用 17，新自选 50、17，固定短答 58、24。[逐题复算](research/review/core002/README.md)",
   "registry": "research/EXPERIMENT_REGISTRY.csv",
   "checkpoints": 242,
   "experiments": [
@@ -26,7 +26,9 @@
     "GEO-AUTONOMOUS-RD-002",
     "GEO-AUTONOMOUS-RD-003",
     "GEO-AUTONOMOUS-RD-004",
-    "GEO-MVP-001"
+    "GEO-MVP-001",
+    "GEO-CORE-002",
+    "GEO-ENGINE-01"
   ],
   "scores": "research/review/mvp001/08_experiment_results.csv",
   "method": "research/review/mvp001/16_reproduction_guide.md"

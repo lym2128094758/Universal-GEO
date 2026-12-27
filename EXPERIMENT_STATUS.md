@@ -1,7 +1,7 @@
 # 实验状态
 
 <!-- review:start -->
-**GEO-GITHUB-002 · BUILD-501 / GEO-MVP-001**　六配置共 2552 行。124 题答对 50 到 51，严格采用 25 到 22，两项均未证实改善。[逐题复算](research/review/mvp001/16_reproduction_guide.md)
+**GEO-ENGINE-01 · GEO-GITHUB-002 / CORE-002**　132 族隐藏题，原稿答对 45、严格引用 17，新自选 50、17，固定短答 58、24。[逐题复算](research/review/core002/README.md)
 <!-- review:end -->
 
 **GEO-MVP-001 · ACCEPTANCE**　内部辅助试用。交接源码 4411618，工程 0.1.0，迁移 0026_studio。独立全量 1503、原 Chromium 14、补测 16 均通过，历史 1491 标识全部保留。新工作台 10 例分段完成。六引擎重算 2552 行一致，主比较未证实收益。正式语义采用 0，新增付费 0。详见 research/MVP_ACCEPTANCE.md。

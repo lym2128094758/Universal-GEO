@@ -63,7 +63,15 @@ def assess(doc, ctx, call, nli):
     if len(qs) < 2 or len(qs) > 6 or len(t) > 60000:
         raise ValueError("请提供 2 至 6 个问题，文章上限六万字")
     report = bound_drafts(
-        t, qs, call, nli, doc["format"], doc["frozen"], ctx["paused"], False
+        t,
+        qs,
+        call,
+        nli,
+        doc["format"],
+        doc["frozen"],
+        ctx["paused"],
+        False,
+        strict_slots=True,
     )
     choices = report["drafts"]
     report["conflicts"] = conflicts(t)

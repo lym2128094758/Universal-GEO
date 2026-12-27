@@ -32,7 +32,7 @@ class Config(BaseModel):
     generator: Literal["qwen25_15b", "qwen3_8b"]
     tokenizer: Literal["studio_tokens_v1"] = "studio_tokens_v1"
     chunker: Literal["paragraph", "sentence", "fixed"] = "paragraph"
-    budget: int = Field(default=256, ge=32, le=1024)
+    budget: int = Field(default=256, ge=32, le=2048)
     competitor_count: int = Field(default=4, ge=0, le=10)
     source_order: Literal["fixed", "random"] = "fixed"
     seed: int = 137

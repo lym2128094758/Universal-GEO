@@ -1,0 +1,112 @@
+[
+  {
+    "case": "W01",
+    "sector": "教育",
+    "length": 144,
+    "actions": 1,
+    "share": true,
+    "review": 2,
+    "block": 1,
+    "layout": 1,
+    "reason": "仅供审核"
+  },
+  {
+    "case": "W02",
+    "sector": "消费电子",
+    "length": 141,
+    "actions": 1,
+    "share": true,
+    "review": 2,
+    "block": 1,
+    "layout": 1,
+    "reason": "仅供审核"
+  },
+  {
+    "case": "W03",
+    "sector": "工业设备",
+    "length": 136,
+    "actions": 2,
+    "share": true,
+    "review": 4,
+    "block": 1,
+    "layout": 1,
+    "reason": "仅供审核"
+  },
+  {
+    "case": "W04",
+    "sector": "企业软件",
+    "length": 126,
+    "actions": 2,
+    "share": false,
+    "review": 4,
+    "block": 2,
+    "layout": 1,
+    "reason": "仅供审核"
+  },
+  {
+    "case": "W05",
+    "sector": "生活服务",
+    "length": 135,
+    "actions": 2,
+    "share": true,
+    "review": 4,
+    "block": 2,
+    "layout": 1,
+    "reason": "仅供审核"
+  },
+  {
+    "case": "W06",
+    "sector": "旅游",
+    "length": 122,
+    "actions": 2,
+    "share": true,
+    "review": 4,
+    "block": 1,
+    "layout": 1,
+    "reason": "仅供审核"
+  },
+  {
+    "case": "W07",
+    "sector": "长文章",
+    "length": 1945,
+    "actions": 2,
+    "share": true,
+    "review": 4,
+    "block": 2,
+    "layout": 1,
+    "reason": "仅供审核"
+  },
+  {
+    "case": "W08",
+    "sector": "无优化必要",
+    "length": 21,
+    "actions": 0,
+    "share": false,
+    "review": 0,
+    "block": 0,
+    "layout": 0,
+    "reason": "无可唯一定位的相关原句，检查重复、表格、保护范围或问题词"
+  },
+  {
+    "case": "W09",
+    "sector": "事实冲突",
+    "length": 115,
+    "actions": 0,
+    "share": false,
+    "review": 0,
+    "block": 0,
+    "layout": 0,
+    "reason": "同一主体的时间相互冲突，请补充有效日期"
+  },
+  {
+    "case": "W10",
+    "sector": "复杂限定",
+    "length": 131,
+    "actions": 1,
+    "share": true,
+    "review": 2,
+    "block": 1,
+    "layout": 1,
+    "reason": "仅供审核"
+  }
+]

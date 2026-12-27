@@ -51,6 +51,65 @@ export async function deepPage(c) {
     report=await api("flow/mvp",{space,name:doc.name,revision:rev,queries,scopes:pairs.map(([platform])=>({...scope,platform:platform.trim()})),weights:pairs.map(x=>Number(x[1]))});decisions=[];checks=[];draw()
   };
 
+  const engine=document.createElement("section");
+  kbox.before(engine);
+  const ek="geo.engine."+JSON.stringify([space,doc.name]), send=(action,extra={})=>api("flow/engine",{space,name:doc.name,revision:rev,action,...extra});
+  engine.innerHTML='<h2>文章优化 · 本地计划</h2>'+hint("先保存文章，填写上方至少两个问题。只用原文事实。模型改写需另行复核，只有原文分段可确认保存。")+
+   bar(select("eGoal",["保留限定并突出答案","梳理适用边界","核对数值和工况","用明确主体表述"]),'<label>保护段号<input id=eProtect placeholder="如 1,3"></label>')+
+   details("核对段号（按非空行）",doc.text.split("\n").filter(x=>x.length).map((x,i)=>[i+1,x]))+
+   '<label><input type=checkbox id=eGrant>我确认有权向外部模型提供选定原句，且已检查隐私。系统不会自动发送。</label>'+
+   bar(primary("ePlan","分析并生成计划"),btn("eOpen","恢复上次计划"))+'<div id=eActions></div><div id=eTicket></div><div id=eResults></div><div id=eNote role=status></div>';
+  let plan,ticket,step;
+  const note=s=>{$("#eNote").textContent=s},task=()=>({task:plan.task}),payload=()=>({...task(),slots:ticket.slots,digest:ticket.digest});
+  const remember=()=>sessionStorage.setItem(ek,plan.task);
+  function drawPlan(){
+    ticket=null;step=null;$("#eResults").replaceChildren();$("#eTicket").replaceChildren();
+    $("#eActions").innerHTML=hint("版本 "+plan.revision+" · "+plan.state+" · "+(plan.external?"允许最小片段交接":"仅本机处理")+" · "+plan.reasons.join("，"))+
+     (plan.state==="OPEN"&&plan.actions.length?plan.actions.map((u,i)=>'<label><input type=checkbox class=eSlot checked value="'+h(u.slot)+'">第 '+(i+1)+' 步 · '+h(u.operation)+' · '+h(u.query)+'</label>'+c.pre(u.text)+hint(u.why+" · "+u.cost+" 字 · "+u.risk)+details("定位和事实限制",{字节:u.bytes,条件:u.locks})).join("")+bar(primary("eTicket","确认所选动作"),btn("eKeep","保留原稿")):"")+
+     (plan.state==="SAVED_LAYOUT"?bar(btn("eFinal","导出已确认排版稿"),btn("eRestore","恢复原稿")):"")+
+     (plan.state!=="REVOKED"?btn("eRevoke","撤销此任务授权"):"");
+    engine.querySelectorAll(".eSlot").forEach(x=>x.onchange=()=>{ticket=null;$("#eTicket").replaceChildren();$("#eResults").replaceChildren()});
+  }
+  act.ePlan=async()=>{
+   if(dirty||!rev||current!==rev)throw Error("请先保存并重新打开当前版本");
+   const protect=value("eProtect").split(/[,，\s]+/).filter(Boolean).map(Number);
+   plan=await send("plan",{purpose:value("eGoal"),external:$("#eGrant").checked,protect,queries:value("dq").split("\n").map(s=>s.trim()).filter(Boolean)});
+   remember();drawPlan();note("原稿始终保留。取消动作后请重新确认。");
+  };
+  act.eOpen=async()=>{
+   const key=sessionStorage.getItem(ek);if(!key)throw Error("此窗口没有保存的任务");
+   const x=await send("reopen",{task:key});plan=x.plan;drawPlan();
+   if(x.history.length)$("#eResults").innerHTML=details("各版候选与检查记录",x.history);
+   note("已恢复计划。重新确认槽位后可以继续核验。");
+  };
+  act.eTicket=async()=>{
+   const slots=Array.from(engine.querySelectorAll(".eSlot:checked"),x=>x.value);
+   ticket=await send("ticket",{...task(),slots});$("#eResults").replaceChildren();
+   $("#eTicket").innerHTML=bar(primary("eRun","确定性执行"),btn("eLocal","本机千问执行"))+
+    '<h3>单槽或多槽指令</h3>'+c.pre(ticket.instruction)+
+    (plan.external?bar(btn("eCopy","复制指令"),btn("eFile","导出交接单"))+details("JSON 原句示例（可用 json 围栏包裹）",ticket.example)+details("纯文本示例（槽号和正文以制表符分隔）",ticket.example.map(x=>x.slot+"\t"+x.text).join("\n"))+
+     '<label>从本机导入返回文件<input type=file id=eInput accept=".md,.json,.txt"></label><label>粘贴结果或修改后再次核验</label>'+area("eRaw","",5)+bar(primary("ePaste","核验回贴"),btn("eShow","隔离预览全文"))+'<section id=eIsolate></section>':hint("只供本地查看。未授权或发现隐私风险，无法导出、复制或回贴。"));
+   if($("#eInput"))$("#eInput").onchange=async()=>{const f=$("#eInput").files[0];if(f&&f.size<=64000)$("#eRaw").value=await f.text();else note("文件过大")};
+  };
+  act.eCopy=async()=>{const t=await send("export",payload());await navigator.clipboard.writeText(t.instruction);note("已复制，发送前请再次核对原句。")};
+  act.eFile=async()=>download("GEO-交接单.json",await send("export",payload()));
+  act.eShow=()=>{$("#eIsolate").innerHTML=hint("未经批准的全文，仅供比对")+c.pre(plan.retained)+c.pre(value("eRaw"))};
+  const compare=async(action,extra={})=>{
+    note("正在本机核验…");
+    try{step=await send(action,{...payload(),...extra})}catch(e){note("未组装，原稿不变。"+e.message);throw e}
+    $("#eResults").innerHTML='<h3>完整对照 · 第 '+step.step+' 版</h3>'+hint("GE-02 显示 256 预算下的词面覆盖差，不能代表回答正确率。")+
+     table("方法|状态|整稿核验|操作",step.options.map((v,i)=>[btn("eView",v.method,i),h(v.status),h(v.wp13),v.status==="LAYOUT_ONLY"?btn("eSave","确认仅分段并保存",i):v.status==="REVIEW_REQUIRED"?btn("eReview","提交复核",i):"保留原稿"]))+'<div id=eDiff></div>';
+    act.eView(0);note("点击方法查看全文和逐段修改。");
+  };
+  act.eRun=()=>compare("deterministic");act.eLocal=()=>compare("local");act.ePaste=()=>compare("paste",{raw:value("eRaw")});
+  act.eView=i=>{const v=step.options[i];$("#eDiff").innerHTML=hint("待审预览 · "+v.why)+table("问题|原稿|候选|变化",v.queries.map(q=>[h(q.query),q.before.toFixed(3),q.after.toFixed(3),q.delta.toFixed(3)]))+details("逐处差异和依据",v.patches.map(z=>({修改前:z.before,修改后:z.after,字节:z.bytes,证据:z.evidence})))+"<h3>完整原稿</h3>"+c.pre(plan.retained)+"<h3>完整候选</h3>"+c.pre(v.text)};
+  act.eReview=async i=>{await send("review",{...payload(),step:step.step,index:Number(i)});note("已提交待审，未批准、未保存")};
+  act.eSave=async i=>{if(confirm("仅插入换行，确认保存新版本？")){plan=await send("save_layout",{...payload(),step:step.step,index:Number(i)});drawPlan();note("已确认排版，可导出或恢复。")}};
+  act.eFinal=async()=>download("GEO-已确认排版.json",await send("approved",task()));
+  act.eRestore=async()=>{await send("restore",task());await c.refresh()};
+  act.eKeep=async()=>{plan=await send("retain",task());drawPlan();note("已保留原稿")};
+  act.eRevoke=async()=>{await send("revoke",task());sessionStorage.removeItem(ek);engine.replaceChildren();engine.textContent="任务已撤销，不再允许交接或取回。"};
+
   let result;
   act.deepExport=()=>{if(result)download("本地诊断.json",result)};
   const history=[];

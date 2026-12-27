@@ -1,0 +1,84 @@
+{
+  "fictional": true,
+  "manual": [
+    [
+      "submit",
+      200
+    ],
+    [
+      "save",
+      200
+    ],
+    [
+      "ePlan",
+      200
+    ],
+    [
+      "eTicket",
+      200
+    ],
+    [
+      "eCopy",
+      200
+    ],
+    [
+      "eFile",
+      200
+    ],
+    [
+      "ePaste",
+      422
+    ],
+    [
+      "ePaste",
+      200
+    ],
+    [
+      "eRun",
+      200
+    ],
+    [
+      "eReview",
+      200
+    ],
+    [
+      "eOpen",
+      200
+    ],
+    [
+      "eTicket",
+      200
+    ],
+    [
+      "eRun",
+      200
+    ],
+    [
+      "eSave",
+      200
+    ],
+    [
+      "eFinal",
+      200
+    ],
+    [
+      "eRestore",
+      200
+    ]
+  ],
+  "outbound": 0,
+  "local_before": [
+    "REVIEW_REQUIRED",
+    "NO_PROOF"
+  ],
+  "local_after": [
+    "BLOCKED",
+    "句末标点缺失，无法安全拼接"
+  ],
+  "cases": 10,
+  "calls": 67,
+  "retained": 10,
+  "grants": 0,
+  "real_human": 0,
+  "commercial": 0
+}

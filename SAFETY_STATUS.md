@@ -1,3 +1,13 @@
+# 安全核验
+
+## GEO-ENGINE-01
+
+新增工作台限制分句、句末、槽号与范围核验。500 个合成挑战中 200 个危险样本未直接放行，40 个转审。缺乏真人金标。
+
+[第一轮工作台](research/review/engine01/README.md)
+
+## 历史记录
+
 # 误拒、漏拦与转审
 
 [合成逐条证据](research/review/mvp001/10_safety_verification.csv) · [分组和错误定义](research/review/mvp001/12_human_review_status.md) · [历史 11 稿](research/review/mvp001/04_semantic_edit_review.md) · [自然组 67 份待审所在表](research/review/mvp001/drafts.csv)。

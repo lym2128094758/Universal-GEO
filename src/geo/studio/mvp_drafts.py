@@ -3,6 +3,8 @@
 import json
 import re
 
+from geo.studio.core002_patch import facts
+from geo.studio.engine_constraints import validated_edit
 from geo.studio.rd4_workbench import (
     assemble,
     bind,
@@ -46,7 +48,16 @@ def task(job, plan, mode):
 
 
 def bound_drafts(
-    t, queries, invoke, nli=None, fmt="markdown", frozen=(), paused=(), extended=True
+    t,
+    queries,
+    invoke,
+    nli=None,
+    fmt="markdown",
+    frozen=(),
+    paused=(),
+    extended=True,
+    *,
+    strict_slots=False,
 ):
     j = eligible(t, queries, fmt, frozen)
     result = {"diagnosis": j, "retained": t, "drafts": {}, "authorized_for_save": False}
@@ -58,6 +69,8 @@ def bound_drafts(
             if j["strategy"] in paused
             else "NO_SLOT"
         }
+    if strict_slots:
+        result["evidence_inventory"] = facts(t)
     response = invoke("plan", plan_request(j), 96)
     result["plan_response"] = response
     try:
@@ -71,6 +84,20 @@ def bound_drafts(
 
     def apply(key, raw):
         try:
+            if strict_slots and raw["finish"] == "stop":
+                try:
+                    validated_edit(t, u, raw["raw"])
+                except ValueError as exc:
+                    v = {
+                        "status": "NO_SUBSTANTIVE_CHANGE"
+                        if str(exc) == "IDENTITY"
+                        else "BLOCKED",
+                        "locks": [str(exc)],
+                        "response": raw,
+                        "authorized_for_save": False,
+                    }
+                    result["drafts"][key] = v
+                    return v
             v = (
                 assemble(t, j, p, raw["raw"], nli)
                 if raw["finish"] == "stop"

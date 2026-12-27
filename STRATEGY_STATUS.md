@@ -1,7 +1,7 @@
 # 策略与原子操作状态
 
 <!-- review:start -->
-**GEO-GITHUB-002 · BUILD-501 / GEO-MVP-001**　18 条策略、62 项操作、42 项有执行器、28 项接工作台、23 项有自动入口。研究路径只计划 4 项。[策略](research/review/mvp001/05_strategy_execution_matrix.csv) · [操作](research/review/mvp001/06_operation_execution_matrix.csv) · [选择器](research/review/mvp001/selector.md)
+**GEO-ENGINE-01 · GEO-GITHUB-002 / CORE-002**　119 个计划触达 4 项操作，研究映射与正式执行分列。[18 策略](research/review/core002/strategies.csv) · [62 操作](research/review/core002/operations.csv)
 <!-- review:end -->
 
 **GEO-MVP-001 · ACCEPTANCE**　内部辅助试用。交接源码 4411618，工程 0.1.0，迁移 0026_studio。独立全量 1503、原 Chromium 14、补测 16 均通过，历史 1491 标识全部保留。新工作台 10 例分段完成。六引擎重算 2552 行一致，主比较未证实收益。正式语义采用 0，新增付费 0。详见 research/MVP_ACCEPTANCE.md。

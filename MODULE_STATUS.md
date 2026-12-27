@@ -1,7 +1,7 @@
 # 六模块功能矩阵
 
 <!-- review:start -->
-**GEO-GITHUB-002 · BUILD-501 / GEO-MVP-001**　18 条策略、62 项操作、42 项有执行器、28 项接工作台、23 项有自动入口。研究路径只计划 4 项。[策略](research/review/mvp001/05_strategy_execution_matrix.csv) · [操作](research/review/mvp001/06_operation_execution_matrix.csv) · [选择器](research/review/mvp001/selector.md)
+**GEO-ENGINE-01 · GEO-GITHUB-002 / CORE-002**　119 个计划触达 4 项操作，研究映射与正式执行分列。[18 策略](research/review/core002/strategies.csv) · [62 操作](research/review/core002/operations.csv)
 <!-- review:end -->
 
 [输入输出、原始子模块和流程图](SYSTEM_ARCHITECTURE.md) · [结构化矩阵](research/designer-review/system_inventory.json)。表名来自迁移，包含关联表。研究回放并不一定写这些表。各模块仍缺独立生产业务验收。
