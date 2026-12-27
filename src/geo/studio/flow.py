@@ -1765,6 +1765,31 @@ def install(app, store, *, root=None):
         )
         return diagnose(source["text"], ctx["queries"], source["format"], extended=True)
 
+    @app.post("/api/flow/evidence-trial")
+    def evidence_trial(p: dict):
+        from geo.studio.rd3_editor import trial
+        from geo.studio.rd3_order import supplement
+
+        ctx, source = start(
+            store,
+            p["space"],
+            p["name"],
+            p["revision"],
+            p["queries"],
+            [],
+            "GREEDY",
+            1,
+            scope=p.get("scope", ""),
+        )
+        if len(ctx["queries"]) != 1:
+            raise HTTPException(422, "请选择一个目标问题")
+        report = trial(
+            source["text"], ctx["queries"][0], source["format"], source["frozen"]
+        )
+        for edit in report["options"]:
+            edit["review"] = supplement(source["text"], edit)
+        return report | {"source_revision": p["revision"], "mode": "RESEARCH_ONLY"}
+
     @app.post("/api/flow/candidate-review")
     def candidate_review(p: dict):
         from geo.studio.candidate_review import review
