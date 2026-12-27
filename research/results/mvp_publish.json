@@ -1,0 +1,13 @@
+{
+  "snapshot_count": 39,
+  "with_text": 39,
+  "snapshot_signals": {
+    "存在隐藏文字": 13,
+    "重复提问": 4,
+    "绝对承诺": 1
+  },
+  "pairs": 66,
+  "positive": 66,
+  "false_alarm": 0,
+  "scope": "Offline HTML, placeholder base, unknown HTTP and indexing status. Paired controls constructed from the rules."
+}
