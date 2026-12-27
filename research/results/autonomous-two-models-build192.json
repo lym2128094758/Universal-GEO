@@ -1,0 +1,72 @@
+{
+  "paired_source_families": 6,
+  "paired_assignment_count": 18,
+  "baseline_model": "Qwen3 8B Q4_K_M",
+  "comparison_model": "Qwen2.5 1.5B Q4_K_M",
+  "comparison_weights_source": "Qwen/Qwen2.5-1.5B-Instruct-GGUF",
+  "comparison_license": "Apache-2.0",
+  "baseline_original_prompt_hash_available": false,
+  "baseline_regraded_under_original_context": {
+    "FIXED": {
+      "calls": 6,
+      "http_ok": 6,
+      "parseable": 4,
+      "any_literal_quote": 2,
+      "target_cited": 2,
+      "strict_exact_answer_and_target_quote": 0
+    },
+    "REINDEXED": {
+      "calls": 6,
+      "http_ok": 6,
+      "parseable": 5,
+      "any_literal_quote": 2,
+      "target_cited": 2,
+      "strict_exact_answer_and_target_quote": 0
+    },
+    "ALIASES_PRESERVED_REMOVAL": {
+      "calls": 6,
+      "http_ok": 6,
+      "parseable": 6,
+      "any_literal_quote": 0,
+      "target_cited": 0,
+      "strict_exact_answer_and_target_quote": 0
+    }
+  },
+  "comparison_current_generation": {
+    "FIXED": {
+      "calls": 6,
+      "http_ok": 6,
+      "parseable": 4,
+      "any_literal_quote": 3,
+      "target_cited": 4,
+      "strict_exact_answer_and_target_quote": 0
+    },
+    "REINDEXED": {
+      "calls": 6,
+      "http_ok": 6,
+      "parseable": 3,
+      "any_literal_quote": 2,
+      "target_cited": 3,
+      "strict_exact_answer_and_target_quote": 0
+    },
+    "ALIASES_PRESERVED_REMOVAL": {
+      "calls": 6,
+      "http_ok": 6,
+      "parseable": 1,
+      "any_literal_quote": 1,
+      "target_cited": 0,
+      "strict_exact_answer_and_target_quote": 0
+    }
+  },
+  "parse_pair_counts_old_new": {
+    "True/False": 10,
+    "True/True": 5,
+    "False/True": 3
+  },
+  "same_frozen_input_evidence_and_context_size": true,
+  "independent_model_vendors": false,
+  "human_semantic_label_count": 0,
+  "external_provider_calls": 0,
+  "production_writes": 0,
+  "comparison_publisher_revision_prefix": "91cad511"
+}

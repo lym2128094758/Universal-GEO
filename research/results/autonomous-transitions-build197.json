@@ -1,0 +1,35 @@
+{
+  "assigned_independent_families": 54,
+  "completed_families": 54,
+  "per_step_checkpoints": {
+    "1": {
+      "exact_steps_reached": 54,
+      "direction_relative_to_original": {
+        "0": 54
+      }
+    },
+    "3": {
+      "exact_steps_reached": 54,
+      "direction_relative_to_original": {
+        "0": 53,
+        "1": 1
+      }
+    },
+    "5": {
+      "exact_steps_reached": 52,
+      "direction_relative_to_original": {
+        "0": 51,
+        "-1": 1,
+        "1": 2
+      }
+    }
+  },
+  "stops": {
+    "PASS": 268,
+    "SPLIT_INELIGIBLE_AFTER_REPARSE": 1
+  },
+  "algorithm": "source-ordered try-next on recompiled valid transitions",
+  "capsule_source": "BUILD-196 four-arm eligible subset",
+  "new_production_writes": 0,
+  "generation_or_platform_lift": null
+}

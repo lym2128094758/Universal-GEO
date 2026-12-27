@@ -20,6 +20,7 @@ import threading
 import time
 from collections import OrderedDict
 from contextlib import contextmanager
+from dataclasses import dataclass
 from importlib import metadata
 from pathlib import Path
 
@@ -548,11 +549,23 @@ def _parse(task, answer, query, text):
     return answer
 
 
+@dataclass(frozen=True, slots=True)
+class LocalChatArtifact:
+    path: Path
+    sha256: str
+    label: str
+
+
 @contextmanager
-def _local_chat_session(deadline, cancel, *, context_size=1024):
+def _local_chat_session(deadline, cancel, *, context_size=1024, artifact=None):
     if context_size not in (1024, 4096):
         raise ValueError("Unsupported local context size")
-    _verify(GGUF, QWEN_PIN, deadline, cancel)
+    model = (
+        artifact
+        if artifact is not None
+        else LocalChatArtifact(GGUF, QWEN_PIN, "Qwen3 8B Q4_K_M")
+    )
+    _verify(model.path, model.sha256, deadline, cancel)
     device = _device(deadline=deadline, cancel=cancel)
     before = _gpus(deadline=deadline, cancel=cancel)
     with _runtime(device == "CUDA") as (binary, env):
@@ -576,7 +589,7 @@ def _local_chat_session(deadline, cancel, *, context_size=1024):
             str(binary),
             "--offline",
             "--model",
-            str(GGUF),
+            str(model.path),
             "--host",
             "127.0.0.1",
             "--port",
@@ -642,14 +655,14 @@ def _local_chat_session(deadline, cancel, *, context_size=1024):
                 yield (
                     client,
                     {
-                        "backend": "Qwen3 8B Q4_K_M",
+                        "backend": model.label,
                         "device_requested": device,
                         "gpu_free_before_mib": before[0]["free_mib"]
                         if before
                         else None,
                         "gpu_free_loaded_mib": after[0]["free_mib"] if after else None,
                         "load_ms": load_ms,
-                        "version": QWEN_PIN,
+                        "version": model.sha256,
                         "unloaded": True,
                     },
                 )

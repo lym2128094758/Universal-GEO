@@ -1,0 +1,11 @@
+{
+  "browser_navigation": true,
+  "layout_block_count": 4,
+  "independently_recovered_sentences": 5,
+  "queries": 2,
+  "stale_submit_rejected": true,
+  "exact_byte_reconstruction": true,
+  "no_browser_js_errors": true,
+  "formal_writes": 0,
+  "fixture_data": "AUTHORED"
+}

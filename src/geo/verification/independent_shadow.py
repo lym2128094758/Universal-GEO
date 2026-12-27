@@ -161,7 +161,7 @@ def references(items: tuple[Claim, ...]) -> tuple[tuple[str, int, int], ...]:
 
 class EvidenceAligner:
     def align(
-        self, candidate: Claim, index: dict[tuple, list[Claim]]
+        self, candidate: Claim, index: dict[tuple, tuple[Claim, ...]]
     ) -> tuple[Claim, ...]:
         return tuple(index.get(candidate.key, ()))
 
@@ -278,11 +278,23 @@ def audit(
         index[x.key].append(x)
         if x.owner and x.relation:
             groups[(x.owner, x.relation)].append(x)
+    # Many paragraphs repeat the same claim. Reuse immutable alignment evidence
+    # and source ambiguity per key so repeated claims never rescan the same spans.
+    exact_index = {key: tuple(rows) for key, rows in index.items()}
+    del index
+    exact_references = {key: references(rows) for key, rows in exact_index.items()}
+    ambiguous_keys = set()
+    for key, rows in exact_index.items():
+        sources = {row.source for row in rows}
+        if len(sources) > 1 and "RETAINED_DOCUMENT" not in sources:
+            ambiguous_keys.add(key)
     for claim in changed:
-        current_counts[claim.key] += 1
-        matches = aligner.align(claim, index)
+        key = claim.key
+        current_counts[key] += 1
+        matches = aligner.align(claim, exact_index)
         span = claim.start, claim.end
-        aligned.append({"candidate": list(span), "evidence": references(matches)})
+        matched_references = exact_references.get(key, ())
+        aligned.append({"candidate": list(span), "evidence": matched_references})
         if (
             check_scope
             and current_counts[claim.key] > base_counts[claim.key]
@@ -290,15 +302,13 @@ def audit(
         ):
             findings.append(issue)
         if matches:
-            if len({x.source for x in matches}) > 1 and not any(
-                x.source == "RETAINED_DOCUMENT" for x in matches
-            ):
+            if key in ambiguous_keys:
                 findings.append(
                     Finding(
                         "AMBIGUOUS_EVIDENCE_SOURCE",
                         Verdict.REVIEW_REQUIRED,
                         span,
-                        references(matches),
+                        matched_references,
                     )
                 )
             continue

@@ -200,16 +200,19 @@ def compare_evidence(
         and item.valid_from <= as_of
         and (item.valid_until is None or as_of < item.valid_until)
     ]
-    accepted = set(map(lexical_form, initial))
+    normalized = {
+        line: lexical_form(line) for line in dict.fromkeys((*initial, *terminal))
+    }
+    original_counts = Counter(normalized[line] for line in initial)
+    current = Counter(normalized[line] for line in terminal)
+    accepted = set(original_counts)
     for text in evidence_texts:
         accepted.update(map(lexical_form, propositions(text)))
-    current = Counter(map(lexical_form, terminal))
-    original_counts = Counter(map(lexical_form, initial))
     # An authenticated claim can still be a copied lead. Only compare complete
     # propositions, preserve existing repetitions, and permit one-for-one moves.
     lead_forms = {
-        lexical_form(line)
-        for line in (*initial, *terminal)
+        normalized[line]
+        for line in normalized
         if re.match(r"^(?:结论|办理结论|执行结论|选用结论|摘要)[：:]", line)
     }
     duplicate_leads = {
@@ -223,23 +226,31 @@ def compare_evidence(
         key
         for key in duplicate_leads
         if sum(
-            line.startswith(("摘要：", "摘要:")) and lexical_form(line) == key
+            line.startswith(("摘要：", "摘要:")) and normalized[line] == key
             for line in terminal
         )
         == 1
         and not any(
-            line.startswith(("摘要：", "摘要:")) and lexical_form(line) == key
+            line.startswith(("摘要：", "摘要:")) and normalized[line] == key
             for line in initial
         )
         and current[key] == original_counts[key] + 1
     }
     missing_repetitions = original_counts - current
-    missing = [item for item in initial if lexical_form(item) not in current]
-    additions = [item for item in terminal if lexical_form(item) not in accepted]
-    contradiction = any(
-        _looks_numeric_conflict(lexical_form(a), lexical_form(b))
-        for a in missing
-        for b in additions
+    missing = [item for item in initial if normalized[item] not in current]
+    additions = [item for item in terminal if normalized[item] not in accepted]
+
+    # Missing source claims and unsupported candidate claims have disjoint forms.
+    # Equal forms after masking quantities therefore imply a quantity conflict.
+    def numeric_templates(lines):
+        return {
+            _VALUE.sub("□", text)
+            for text in {normalized[line] for line in lines}
+            if _VALUE.search(text)
+        }
+
+    contradiction = not numeric_templates(missing).isdisjoint(
+        numeric_templates(additions)
     )
     # A changed numeric expression is blocked when even its value/unit is unsupported.
     supplied_numbers = set(
@@ -249,7 +260,7 @@ def compare_evidence(
         {
             qty
             for clause in additions
-            for qty in _VALUE.findall(lexical_form(clause))
+            for qty in _VALUE.findall(normalized[clause])
             if qty not in supplied_numbers
         }
     )
@@ -268,10 +279,10 @@ def compare_evidence(
         )
     )
     source_guards = Counter(
-        guard for item in initial for guard in _GUARDS.findall(lexical_form(item))
+        guard for item in initial for guard in _GUARDS.findall(normalized[item])
     )
     output_guards = Counter(
-        guard for item in terminal for guard in _GUARDS.findall(lexical_form(item))
+        guard for item in terminal for guard in _GUARDS.findall(normalized[item])
     )
     old_markup = {line.strip() for line in source.splitlines() if line.startswith("#")}
     added_headings = [

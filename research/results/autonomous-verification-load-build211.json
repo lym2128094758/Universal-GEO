@@ -1,0 +1,27 @@
+{
+  "fixtures": [
+    {
+      "fixture": "repeated_source_100000",
+      "characters": 100000,
+      "samples_per_revision": 5,
+      "old_median_ms": 1141.511,
+      "new_median_ms": 423.63,
+      "old_python_allocation_peak_bytes": 35612883,
+      "new_python_allocation_peak_bytes": 28422042,
+      "audit_payload_identical": true
+    },
+    {
+      "fixture": "unique_source_1500_paragraphs",
+      "characters": 57006,
+      "samples_per_revision": 5,
+      "old_median_ms": 372.193,
+      "new_median_ms": 277.902,
+      "old_python_allocation_peak_bytes": 14873717,
+      "new_python_allocation_peak_bytes": 14811711,
+      "audit_payload_identical": true
+    }
+  ],
+  "timing": "local perf_counter, first pass with both implementations run sequentially",
+  "memory": "Python allocations tracked in a separate instrumented run, not process RSS",
+  "database_concurrency_benchmark": null
+}

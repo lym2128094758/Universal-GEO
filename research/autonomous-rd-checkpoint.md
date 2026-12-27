@@ -14,6 +14,8 @@
 |多轮规划是否带来增益|24 个摘录族重放 394 个状态，7 个族有异质观测。贪心、CP-SAT、滚动二步、束搜索和穷举最后结果均为 23 平、1 降。|两步、同种布局操作、共同计分。可观察效用有差异，事后最好的改稿仍无超过原稿。|
 |真实来源竞争与检索|123 个自然全篇投影，357 个源生问题，冻结 50 开发族与 73 留出族。六主题各一族多规模 BM25 120 个观测，另有 BGE-M3、RRF 和词面重排 120 个观测。固定、重检索及保持编号的目标移除三协议共 18 次 Qwen 调用。|Qwen 有 15 次结构化解析，严格答案片段且同源引文三协议都为 0。问题由章节模板生成，且严格片段无法识别等价意译。|
 |策略反馈和治理|按时点冻结反馈 8 个开发槽、7 个有效校准族、16 个留出族推荐修改为 0。24 族随机化影子仅 1 次选改稿且实得 0。10 种漂移情景各模拟 40 次。从 6 个观察到下降的来源族提炼了一张待验研究卡。|历史决策没有随机倾向，真实业务训练为 0，影子研究卡无正式登记写入。|
+|三步、五步实际正文转移|54 族重解析并双重检查，全部到达三步，52 族到达五步。三步较原稿 1 增 53 平。五步预算的实际结果 2 增、51 平、1 降。|固定顺序尝试及重解析，来源为四臂可行子集。无三步五步不同算法对照，结果不支持多轮一律优越。|
+|两种离线生成与盲序质量对照|Qwen3 8B 与 Qwen2.5 1.5B 各 18 次，共同严格引用指标均 0。三份改稿的左右互换和同一输入对照共 9 次判断，5 次可解析，无稳定候选偏好。|同供应方的不同模型、相同上下文和评分，不能分离代际和参数规模。人工盲评尚缺。|
 |从完整文章到本地交接|六主题共 12 个公开来源全篇文本对照均产生 WP13 通过的格式候选，自动留用为 0。独立检查回读 123 个来源、357 个分派、120 个上下文分派、18 个回答回执及 12 个补丁。|核对版本、计数、别名和字面证据。跨库语义重复和人类盲审仍缺。|
 
 ## 结果与复现
@@ -24,8 +26,12 @@
 - [竞争条件](results/autonomous-competition-build190.json) · [四种检索方式](results/autonomous-retrieval-build191.json) · [两步规划](results/autonomous-layout-planning-build200.json)
 - [影子校准](results/autonomous-shadow-feedback-build204.json) · [离线分派](results/autonomous-propensity-build205.json) · [漂移](results/autonomous-drift-build208.json) · [待验候选](results/autonomous-discovery-build209.json)
 - [原文位置问答与结论前置适用性](results/autonomous-grounded-edits-build171.json) · [54 族四臂比较](results/autonomous-factorial-build196.json)
+- [两个离线模型同协议](results/autonomous-two-models-build192.json) · [九次盲序质量比较](results/autonomous-quality-build183.json) · [正文多步转移](results/autonomous-transitions-build197.json)
+- [长文事实核验](results/autonomous-verification-load-build211.json) · [实际 Chromium 源布局](results/autonomous-source-layout-browser-build213.json)
 - [完整文章对照汇总](results/autonomous-showcase-build214.json) · [审计](results/autonomous-evidence-audit-build218.json)
 
 自然语料在准备时保存完整原始 HTML、修订 ID 和逐页署名。实验使用独立文本投影，归档在授权本机。可复算入口包括 `scripts/geo_research_runner.py`、`scripts/autonomous_public_corpus187.py` 和 `scripts/autonomous_evidence_audit218.py`。复现公开计数时使用同一批固定原件，重新访问最新修订会构成新实验。
 
 研发优先级是判清独立事实等价和误拒、取得合法跨来源盲评和比较真正不同的安全编辑操作。当前模型指标适合呈现短上下文下的检索与引用失败，不支持平台采用、改稿收益或策略优越性主张。
+
+第二模型使用发布者的 Apache-2.0 GGUF 制品，固定上游修订和校验摘要。实验只在本机进行。[Qwen 发布资料](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF/tree/91cad51170dc346986eccefdc2dd33a9da36ead9)

@@ -1,0 +1,34 @@
+{
+  "distinct_changed_slots": 3,
+  "called": 9,
+  "parseable": 5,
+  "axes": {
+    "readability": {
+      "UNRESOLVED_OR_UNSTABLE": 2,
+      "MISSING": 1
+    },
+    "clarity": {
+      "UNRESOLVED_OR_UNSTABLE": 2,
+      "MISSING": 1
+    },
+    "query_fit": {
+      "TIE_BOTH_ORDERS": 2,
+      "MISSING": 1
+    },
+    "redundancy": {
+      "TIE_BOTH_ORDERS": 2,
+      "MISSING": 1
+    }
+  },
+  "identity_control_axis_votes": {
+    "UNSURE": 2,
+    "TIE": 2
+  },
+  "judge_model": "Qwen2.5 1.5B Q4_K_M",
+  "local_anonymous_quality_probe": true,
+  "controls_cover_side_bias": true,
+  "independent_blind_human_raters": 0,
+  "length_bias_stress": null,
+  "generating_checkpoint_cannot_release_edit": true,
+  "formal_saves": 0
+}
