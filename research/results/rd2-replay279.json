@@ -1,0 +1,112 @@
+{
+  "assigned": 123,
+  "alignment_missing": 0,
+  "union_before": 29,
+  "union_after": 18,
+  "union_delta_ci": [
+    -0.146341,
+    -0.04065
+  ],
+  "union_losses": 11,
+  "union_wins": 0,
+  "restored_single_losses": 4,
+  "policies": {
+    "NO_OP": {
+      "selected": {
+        "O": 123
+      },
+      "measured": 123,
+      "wins": 0,
+      "losses": 0,
+      "attempted_steps": 0,
+      "unverified": 0
+    },
+    "GREEDY": {
+      "selected": {
+        "O": 121,
+        "S": 2
+      },
+      "measured": 123,
+      "wins": 0,
+      "losses": 0,
+      "attempted_steps": 2,
+      "unverified": 0
+    },
+    "STATIC_CP_SAT": {
+      "selected": {
+        "O": 121,
+        "S": 2
+      },
+      "measured": 123,
+      "wins": 0,
+      "losses": 0,
+      "attempted_steps": 2,
+      "unverified": 0
+    },
+    "ROLLING_H2": {
+      "selected": {
+        "O": 121,
+        "S": 2
+      },
+      "measured": 123,
+      "wins": 0,
+      "losses": 0,
+      "attempted_steps": 2,
+      "unverified": 0
+    },
+    "ROLLING_H3": {
+      "selected": {
+        "O": 121,
+        "S": 2
+      },
+      "measured": 123,
+      "wins": 0,
+      "losses": 0,
+      "attempted_steps": 2,
+      "unverified": 0
+    },
+    "BEAM_SEARCH": {
+      "selected": {
+        "O": 121,
+        "S": 2
+      },
+      "measured": 123,
+      "wins": 0,
+      "losses": 0,
+      "attempted_steps": 2,
+      "unverified": 0
+    },
+    "A_STAR": {
+      "selected": {
+        "O": 121,
+        "S": 2
+      },
+      "measured": 123,
+      "wins": 0,
+      "losses": 0,
+      "attempted_steps": 2,
+      "unverified": 0
+    },
+    "MEMOIZED_DP": {
+      "selected": {
+        "O": 121,
+        "S": 2
+      },
+      "measured": 123,
+      "wins": 0,
+      "losses": 0,
+      "attempted_steps": 2,
+      "unverified": 0
+    }
+  },
+  "factorial_n": 87,
+  "factorial_mean": {
+    "shapley": {
+      "H": 0.0,
+      "S": -0.11494252873563218
+    },
+    "interaction": {
+      "H×S": 0.0
+    }
+  }
+}

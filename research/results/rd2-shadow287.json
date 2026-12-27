@@ -1,0 +1,82 @@
+{
+  "split": "sha256 family order, development replay, not temporal",
+  "train": 61,
+  "replay": 62,
+  "training_losses": 8,
+  "observed_losses": 3,
+  "prior": {
+    "prior_mean": 0.1291083916083916,
+    "precision": 99998.99999999999,
+    "posterior": {
+      "consumer_electronics": 0.12910548103118272,
+      "daily_services": 0.12910160833147574,
+      "education": 0.1291154801312637,
+      "enterprise_software": 0.1290967727826529,
+      "industrial_equipment": 0.12912418810566495,
+      "travel": 0.12910806296006833
+    }
+  },
+  "review_losses_by_sector": {
+    "enterprise_software": 1,
+    "education": 1,
+    "consumer_electronics": 1
+  },
+  "order_sensitivity": {
+    "EWMA": {
+      "threshold": 1.15,
+      "first": null,
+      "alerts": [],
+      "peak": 0.28350098953842207,
+      "latest": 0.04157546912514408,
+      "recovered": false
+    },
+    "CUSUM": {
+      "threshold": 6.0,
+      "first": null,
+      "alerts": [],
+      "peak": 2.07390753524675,
+      "latest": 0.2968788453609389,
+      "recovered": false
+    }
+  },
+  "simulated": {
+    "UCB": {
+      "counts": [
+        76,
+        47
+      ],
+      "mean_reward": 0.21138211382113822
+    },
+    "LINUCB": {
+      "counts": [
+        80,
+        43
+      ],
+      "mean_reward": 0.21138211382113822
+    },
+    "THOMPSON": {
+      "counts": [
+        111,
+        12
+      ],
+      "mean_reward": 0.21138211382113822
+    },
+    "LINEAR_THOMPSON": {
+      "counts": [
+        57,
+        66
+      ],
+      "mean_reward": 0.17886178861788618
+    }
+  },
+  "governance": {
+    "states": 14,
+    "edges": 21,
+    "without_evidence": 13,
+    "denied_without_evidence": 183,
+    "ope": "NOT_IDENTIFIED"
+  },
+  "business_training": 0,
+  "promotions": 0,
+  "production_weight_updates": 0
+}

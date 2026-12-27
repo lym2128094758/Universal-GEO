@@ -104,3 +104,27 @@ def test_missing_values_duplicate_assignments_and_report_tampering_are_rejected(
         changed["result"]["summary"]["contrasts"]["B"][key] = value
         with pytest.raises(ValueError, match="inference"):
             paired(changed, cfg)
+
+
+def test_archive_lock_does_not_inherit_parent_git(monkeypatch):
+    from pathlib import Path
+
+    from scripts import reproduce12
+
+    original = Path.exists
+    marker = reproduce12.PROJECT / ".git"
+    monkeypatch.setattr(
+        Path, "exists", lambda path: False if path == marker else original(path)
+    )
+    monkeypatch.setattr(
+        reproduce12, "git", lambda *args: pytest.fail("borrowed Git history")
+    )
+    result = reproduce12.source_lock()
+    assert (
+        result["base_commit"]
+        is result["executor_commit"]
+        is result["qc_commit"]
+        is None
+    )
+    assert "scripts/reproduce12.py" in result["source_sha256"]
+    assert len(result["source_tree"]) == 64

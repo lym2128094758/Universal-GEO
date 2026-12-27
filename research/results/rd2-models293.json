@@ -1,0 +1,37 @@
+{
+  "baseline_changed": 0,
+  "A1": {
+    "base_serial": {
+      "BLOCKED": 5,
+      "REVIEW_REQUIRED": 1
+    },
+    "second": {
+      "CONTRACT_REJECT": 6
+    },
+    "tokens_second": 1565,
+    "seconds_second": 19.155
+  },
+  "A2": {
+    "base_serial": {
+      "BLOCKED": 4,
+      "REVIEW_REQUIRED": 2
+    },
+    "second": {
+      "CONTRACT_REJECT": 6
+    },
+    "tokens_second": 1619,
+    "seconds_second": 3.39
+  },
+  "A4": {
+    "base_serial": {
+      "BLOCKED": 3,
+      "LOCK_CHANGED": 1,
+      "REVIEW_REQUIRED": 2
+    },
+    "second": {
+      "CONTRACT_REJECT": 6
+    },
+    "tokens_second": 2377,
+    "seconds_second": 2.687
+  }
+}

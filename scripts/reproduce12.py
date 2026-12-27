@@ -36,6 +36,16 @@ def source_lock():
         p.relative_to(PROJECT).as_posix(): sha(p.read_bytes())
         for p in sorted(set(files))
     }
+    # A source ZIP has no revision database. Never borrow an enclosing repository.
+    if not (PROJECT / ".git").exists():
+        return {
+            "base_commit": None,
+            "executor_commit": None,
+            "qc_commit": None,
+            "source_sha256": versions,
+            "source_tree": sha(encode(versions)),
+            "note": "Extracted sources. Runtime file digests only, Git provenance unavailable.",
+        }
     return {
         "base_commit": git("rev-parse", "HEAD"),
         "executor_commit": git(

@@ -1,0 +1,17 @@
+{
+  "A1": {
+    "BLOCKED": 4,
+    "CONTRACT_REJECT": 1,
+    "UNCHANGED": 1
+  },
+  "A2": {
+    "BLOCKED": 3,
+    "UNCHANGED": 1,
+    "REVIEW_REQUIRED": 2
+  },
+  "A4": {
+    "LOCK_CHANGED": 4,
+    "UNCHANGED": 1,
+    "BLOCKED": 1
+  }
+}
