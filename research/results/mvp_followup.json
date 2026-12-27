@@ -1,0 +1,461 @@
+{
+  "posthoc": true,
+  "commercial_evidence": false,
+  "clauses": {
+    "n": 26,
+    "states": {
+      "REVIEW_REQUIRED": 7,
+      "BLOCKED": 7,
+      "NO_SUBSTANTIVE_CHANGE": 12
+    },
+    "complete": 0,
+    "review_complete": 0,
+    "calls": 42
+  },
+  "second_question": [
+    {
+      "arm": "A3",
+      "policy": "unfiltered",
+      "group": "official",
+      "n": 62,
+      "changed": 57,
+      "hit0": [
+        1,
+        5,
+        56
+      ],
+      "hit1": [
+        1,
+        4,
+        57
+      ],
+      "correct0": [
+        4,
+        3,
+        55
+      ],
+      "correct1": [
+        4,
+        4,
+        54
+      ],
+      "adopted0": [
+        9,
+        2,
+        51
+      ],
+      "adopted1": [
+        3,
+        2,
+        57
+      ]
+    },
+    {
+      "arm": "A3",
+      "policy": "unfiltered",
+      "group": "sentence_proxy",
+      "n": 38,
+      "changed": 27,
+      "hit0": [
+        3,
+        0,
+        35
+      ],
+      "hit1": [
+        0,
+        2,
+        36
+      ],
+      "correct0": [
+        6,
+        0,
+        32
+      ],
+      "correct1": [
+        5,
+        0,
+        33
+      ],
+      "adopted0": [
+        6,
+        1,
+        31
+      ],
+      "adopted1": [
+        5,
+        0,
+        33
+      ]
+    },
+    {
+      "arm": "A3",
+      "policy": "screened",
+      "group": "official",
+      "n": 62,
+      "changed": 37,
+      "hit0": [
+        1,
+        1,
+        60
+      ],
+      "hit1": [
+        0,
+        0,
+        62
+      ],
+      "correct0": [
+        4,
+        0,
+        58
+      ],
+      "correct1": [
+        0,
+        2,
+        60
+      ],
+      "adopted0": [
+        5,
+        1,
+        56
+      ],
+      "adopted1": [
+        0,
+        0,
+        62
+      ]
+    },
+    {
+      "arm": "A3",
+      "policy": "screened",
+      "group": "sentence_proxy",
+      "n": 38,
+      "changed": 11,
+      "hit0": [
+        1,
+        0,
+        37
+      ],
+      "hit1": [
+        0,
+        0,
+        38
+      ],
+      "correct0": [
+        4,
+        0,
+        34
+      ],
+      "correct1": [
+        1,
+        0,
+        37
+      ],
+      "adopted0": [
+        4,
+        0,
+        34
+      ],
+      "adopted1": [
+        1,
+        0,
+        37
+      ]
+    },
+    {
+      "arm": "A5",
+      "policy": "unfiltered",
+      "group": "official",
+      "n": 62,
+      "changed": 6,
+      "hit0": [
+        0,
+        5,
+        57
+      ],
+      "hit1": [
+        0,
+        1,
+        61
+      ],
+      "correct0": [
+        1,
+        0,
+        61
+      ],
+      "correct1": [
+        0,
+        0,
+        62
+      ],
+      "adopted0": [
+        0,
+        1,
+        61
+      ],
+      "adopted1": [
+        0,
+        2,
+        60
+      ]
+    },
+    {
+      "arm": "A5",
+      "policy": "unfiltered",
+      "group": "sentence_proxy",
+      "n": 38,
+      "changed": 0,
+      "hit0": [
+        0,
+        0,
+        38
+      ],
+      "hit1": [
+        0,
+        0,
+        38
+      ],
+      "correct0": [
+        0,
+        0,
+        38
+      ],
+      "correct1": [
+        0,
+        0,
+        38
+      ],
+      "adopted0": [
+        0,
+        0,
+        38
+      ],
+      "adopted1": [
+        0,
+        0,
+        38
+      ]
+    },
+    {
+      "arm": "A5",
+      "policy": "screened",
+      "group": "official",
+      "n": 62,
+      "changed": 3,
+      "hit0": [
+        0,
+        3,
+        59
+      ],
+      "hit1": [
+        0,
+        0,
+        62
+      ],
+      "correct0": [
+        1,
+        0,
+        61
+      ],
+      "correct1": [
+        0,
+        0,
+        62
+      ],
+      "adopted0": [
+        0,
+        0,
+        62
+      ],
+      "adopted1": [
+        0,
+        0,
+        62
+      ]
+    },
+    {
+      "arm": "A5",
+      "policy": "screened",
+      "group": "sentence_proxy",
+      "n": 38,
+      "changed": 0,
+      "hit0": [
+        0,
+        0,
+        38
+      ],
+      "hit1": [
+        0,
+        0,
+        38
+      ],
+      "correct0": [
+        0,
+        0,
+        38
+      ],
+      "correct1": [
+        0,
+        0,
+        38
+      ],
+      "adopted0": [
+        0,
+        0,
+        38
+      ],
+      "adopted1": [
+        0,
+        0,
+        38
+      ]
+    },
+    {
+      "arm": "A6",
+      "policy": "unfiltered",
+      "group": "official",
+      "n": 62,
+      "changed": 31,
+      "hit0": [
+        0,
+        4,
+        58
+      ],
+      "hit1": [
+        0,
+        3,
+        59
+      ],
+      "correct0": [
+        1,
+        1,
+        60
+      ],
+      "correct1": [
+        3,
+        4,
+        55
+      ],
+      "adopted0": [
+        2,
+        2,
+        58
+      ],
+      "adopted1": [
+        4,
+        4,
+        54
+      ]
+    },
+    {
+      "arm": "A6",
+      "policy": "unfiltered",
+      "group": "sentence_proxy",
+      "n": 38,
+      "changed": 22,
+      "hit0": [
+        2,
+        2,
+        34
+      ],
+      "hit1": [
+        4,
+        0,
+        34
+      ],
+      "correct0": [
+        3,
+        0,
+        35
+      ],
+      "correct1": [
+        5,
+        0,
+        33
+      ],
+      "adopted0": [
+        3,
+        0,
+        35
+      ],
+      "adopted1": [
+        5,
+        0,
+        33
+      ]
+    },
+    {
+      "arm": "A6",
+      "policy": "screened",
+      "group": "official",
+      "n": 62,
+      "changed": 8,
+      "hit0": [
+        0,
+        0,
+        62
+      ],
+      "hit1": [
+        0,
+        0,
+        62
+      ],
+      "correct0": [
+        0,
+        1,
+        61
+      ],
+      "correct1": [
+        1,
+        2,
+        59
+      ],
+      "adopted0": [
+        0,
+        1,
+        61
+      ],
+      "adopted1": [
+        1,
+        1,
+        60
+      ]
+    },
+    {
+      "arm": "A6",
+      "policy": "screened",
+      "group": "sentence_proxy",
+      "n": 38,
+      "changed": 7,
+      "hit0": [
+        1,
+        0,
+        37
+      ],
+      "hit1": [
+        1,
+        0,
+        37
+      ],
+      "correct0": [
+        2,
+        0,
+        36
+      ],
+      "correct1": [
+        1,
+        0,
+        37
+      ],
+      "adopted0": [
+        2,
+        0,
+        36
+      ],
+      "adopted1": [
+        1,
+        0,
+        37
+      ]
+    }
+  ]
+}
