@@ -8,6 +8,7 @@
 |扩大自然文章诊断|旧 70 族有 57 族发现带位置线索，新 30 族有 17 族。工作台有独立的布局读取入口。|词面、结构和授权预检，尚缺自然文体和查询证据盲审。|
 |策略是否可自主执行|18 条策略、62 个操作登记。42 个有正文编辑执行器路径，28 个有 Studio 正文路径，23 个归属 10 策略的自动候选资格路径。|以既有 70 篇完整自然文档计只有 OP_11A 有 1 个正式保存实证。|
 |新自然来源能否生成真实候选|六个留出来源族发起 12 次本地生成，3 个正文实质改动。开放式两份待独立复核，锚点式一份被阻断。|六主题各一个冻结合法槽位。没有盲评、保存或平台结果。|
+|是否能用不同安全编辑构造配对|54 个有独立 WP13 通过的四臂自然族。原标题及标题修复各 20 族证据可见，换段及两操作组合各 21 族可见。每项相对原稿的提升来自同 1 族，未见交互。|自然全文投影，选择两个合法编辑的可行子集。修复标题与换段都是保真结构操作，独立质量和平台仍缺。|
 |本地独立核验是否充分|520 组开发模板、48 组独立编写的对照模板。挑战集中 48 个危险例和 48 个预期等价例均被拦，独立 NLI 自身把 10 个危险例判为双向蕴含。|模型可补充排查，所有新自由改稿仍需要独立复核。|
 |候选能否改进证据|24 个自然摘录族有 98 次通过 WP13 的布局候选。共同检索测量 80 次持平、18 次下降，分层保留器 24 族均保留原稿。|同布置和词面证据口径。无平台、业务或因果增益样本。|
 |多轮规划是否带来增益|24 个摘录族重放 394 个状态，7 个族有异质观测。贪心、CP-SAT、滚动二步、束搜索和穷举最后结果均为 23 平、1 降。|两步、同种布局操作、共同计分。可观察效用有差异，事后最好的改稿仍无超过原稿。|
@@ -22,6 +23,7 @@
 - [数据和许可登记](autonomous-dataset-registry-build186.md) · [来源与纳入](results/autonomous-wiki-corpus-build187.json) · [难度与分派](results/autonomous-original-difficulty-build189.json)
 - [竞争条件](results/autonomous-competition-build190.json) · [四种检索方式](results/autonomous-retrieval-build191.json) · [两步规划](results/autonomous-layout-planning-build200.json)
 - [影子校准](results/autonomous-shadow-feedback-build204.json) · [离线分派](results/autonomous-propensity-build205.json) · [漂移](results/autonomous-drift-build208.json) · [待验候选](results/autonomous-discovery-build209.json)
+- [原文位置问答与结论前置适用性](results/autonomous-grounded-edits-build171.json) · [54 族四臂比较](results/autonomous-factorial-build196.json)
 - [完整文章对照汇总](results/autonomous-showcase-build214.json) · [审计](results/autonomous-evidence-audit-build218.json)
 
 自然语料在准备时保存完整原始 HTML、修订 ID 和逐页署名。实验使用独立文本投影，归档在授权本机。可复算入口包括 `scripts/geo_research_runner.py`、`scripts/autonomous_public_corpus187.py` 和 `scripts/autonomous_evidence_audit218.py`。复现公开计数时使用同一批固定原件，重新访问最新修订会构成新实验。

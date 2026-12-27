@@ -1,0 +1,43 @@
+{
+  "reused_original_only_frozen_families": 73,
+  "selection": {
+    "NO_VERIFIED_HEADING_PATCH": 15,
+    "COMPLETE_FOUR_ARMS": 54,
+    "UNSUITABLE_EXACT_ANSWER_ANCHOR": 4
+  },
+  "compatible_independent_families": 54,
+  "action_a": "OP_11A",
+  "action_b": "RESEARCH_LAYOUT_SPLIT",
+  "arms": [
+    "NONE",
+    "HEADING_ONLY",
+    "SPLIT_ONLY",
+    "BOTH"
+  ],
+  "literal_evidence_visible": {
+    "NONE": 20,
+    "HEADING_ONLY": 20,
+    "SPLIT_ONLY": 21,
+    "BOTH": 21
+  },
+  "paired_direction_relative_to_original": {
+    "HEADING_ONLY": {
+      "0": 54
+    },
+    "SPLIT_ONLY": {
+      "0": 53,
+      "1": 1
+    },
+    "BOTH": {
+      "0": 53,
+      "1": 1
+    }
+  },
+  "observed_lexical_interaction_counts": {
+    "0": 54
+  },
+  "budget": 512,
+  "human_quality_effect": null,
+  "platform_causal_effect": null,
+  "formal_writes": 0
+}

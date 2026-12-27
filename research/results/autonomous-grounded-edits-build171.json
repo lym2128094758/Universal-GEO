@@ -1,0 +1,14 @@
+{
+  "natural_complete_source_families": 123,
+  "eligible_natural_question_families_before_wp13": 0,
+  "natural_clause_and_paragraph_qa": {
+    "NO_EXPLICIT_PARAGRAPH_LOCATION_QUESTION": 123
+  },
+  "natural_existing_conclusion_move": {
+    "NO_EXPLICIT_CONCLUSION": 123
+  },
+  "source_derived_location_questions_only": true,
+  "registered_qa_execution_route_added": false,
+  "formal_saves": 0,
+  "platform_effect": null
+}
