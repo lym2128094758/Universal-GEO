@@ -48,3 +48,5 @@ BUILD-138 的 STR_CORE_0004（OP_04A/OP_04C）新增精确公开参数授权投�
 BUILD-141 正式自动推荐在 4 个留出完整 MDN 族中触发并保存 1 个 OP_11A，3 个原稿保留。完整全文 A/B 的有效字面引文持平。8 个留出摘录族的实验换段各 1 增、7 平，正式策略与实验换段的计数单列。
 
 [18 条策略效果矩阵](research/results/competition-strategy-matrix-build145.csv) · [62 项操作逐条矩阵](research/results/competition-operation-matrix-build145.csv) · [专项实验](research/competition-study.md)
+
+BUILD-145 补充实库核对。对 70 个冻结完整 MDN 留出族运行指定标题策略与正式自动推荐，均为 1 个安全保存 v2、69 个无触发。引用对照仍以原先运行的 4 个独立全文族为分母。[正式适用性统计](research/results/competition-full-applicability-build145.json)

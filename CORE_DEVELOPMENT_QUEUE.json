@@ -1547,7 +1547,8 @@
       ],
       "evidence": [
         "research/competition-acceptance-build145.md",
-        "research/results/competition-full-build145.json"
+        "research/results/competition-full-build145.json",
+        "research/results/competition-full-applicability-build145.json"
       ],
       "blockers": [
         "真实平台、跨行业独立全文样本及独立语义评审缺测。"

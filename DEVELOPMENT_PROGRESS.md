@@ -120,3 +120,5 @@ BUILD-143 · 七组正式操作对已核查。14 个留出摘录族的九种同�
 BUILD-144 · 9/5/14 族互斥。影子选择最多实观 1 增 13 平，18 策略沙盒扫描。 [冻结影子收益回放](research/results/competition-shadow-build144.json)
 
 BUILD-145 · 整理六模块、18 条策略、62 个操作、失败与复现索引。全文 A/B 有效字面引用持平，32 次本机回答有 30 次可解析。校正消融锚点从 3/4 到 0/4。 [多来源竞争综合验收](research/competition-acceptance-build145.md)
+
+BUILD-145 补充实库核对。对 70 个冻结完整 MDN 留出族运行指定标题策略与正式自动推荐，均为 1 个安全保存 v2、69 个无触发。引用对照仍以原先运行的 4 个独立全文族为分母。[正式适用性统计](research/results/competition-full-applicability-build145.json)

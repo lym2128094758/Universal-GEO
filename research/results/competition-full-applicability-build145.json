@@ -1,0 +1,17 @@
+{
+  "source_corpus": "frozen complete MDN holdout",
+  "number_of_independent_families": 70,
+  "heading_gap_families": 1,
+  "status_counts": {
+    "A3": {
+      "NO_TRIGGER": 69,
+      "SAVED_V2": 1
+    },
+    "A5": {
+      "NO_TRIGGER": 69,
+      "SAVED_V2": 1
+    }
+  },
+  "mode": "isolated formal Studio applicability, no citation generation",
+  "new_published_articles": 0
+}
