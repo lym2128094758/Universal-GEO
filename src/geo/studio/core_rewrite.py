@@ -15,6 +15,7 @@ from geo.generation.generation_models import EditProposal
 from geo.generation.patch_engine import PatchBook, sha
 from geo.studio import models8
 from geo.studio.article import parse_snapshot
+from geo.studio.section_scope import resolve_section
 
 MODE = "STUDIO_LOCAL_SEMANTIC_R1"
 ANCHORED_CONTRACT = "ANCHORS_R2"
@@ -53,6 +54,7 @@ def semantic_plan(
         raise ValueError("实验局部修改预算超出范围")
     ir = parse_snapshot(text, fmt)
     blocks = {str(row.block_id): row for row in ir.blocks}
+    scope = resolve_section(ir.blocks, queries, len(text))
     candidates = {}
     if not PROTECTED.search(text):
         for op in opportunities:
@@ -63,6 +65,7 @@ def semantic_plan(
             a, b = op["editable_scope"]
             if (
                 row.block_type != "PARAGRAPH"
+                or not scope.allows(a, b)
                 or row.source_start != a
                 or row.source_end != b
                 or not 25 <= b - a <= min(max_chars, 680)
@@ -105,6 +108,8 @@ def semantic_plan(
         "source_sha256": fingerprint(text),
         "source_version_id": str(ir.article_version_id),
         "max_chars": max_chars,
+        "query_hashes": [fingerprint(q) for q in queries],
+        "section_status": scope.status,
         "candidates": list(candidates),
         "picked": candidates.get(selected),
         "planner": planner,
@@ -184,6 +189,28 @@ def execute(
             "candidate": None,
             "model_calls": 0,
         }
+    a, b = op["editable_scope"]
+    if approved.get("query_hashes") != [fingerprint(q) for q in queries]:
+        raise ValueError("查询已改变或旧计划缺少绑定，请重新规划")
+    ir = parse_snapshot(text, fmt)
+    block = next(
+        (row for row in ir.blocks if [str(row.block_id)] == op["target_block_ids"]),
+        None,
+    )
+    if (
+        block is None
+        or block.block_type != "PARAGRAPH"
+        or (a, b)
+        != (
+            block.source_start,
+            block.source_end,
+        )
+    ):
+        raise ValueError("语义编辑对象无法回读")
+    if any(a < hi and lo < b for lo, hi in frozen):
+        raise ValueError("语义编辑已被新冻结范围阻断")
+    if not resolve_section(ir.blocks, queries, len(text)).allows(a, b):
+        raise ValueError("语义编辑超出指定章节")
     if local_model is None:
         with models8._local_chat_session(
             monotonic() + 100, Event(), context_size=4096
@@ -252,7 +279,6 @@ def execute(
         patch_text = decoded["replacement"]
     except (ValueError, TypeError):
         return receipt
-    a, b = op["editable_scope"]
     if (
         not isinstance(patch_text, str)
         or not patch_text.strip()
@@ -265,17 +291,6 @@ def execute(
         patch_text
     ):
         return receipt | {"status": "BOUND_ANCHOR_CHANGED"}
-    ir = parse_snapshot(text, fmt)
-    block = next(
-        row for row in ir.blocks if str(row.block_id) in op["target_block_ids"]
-    )
-    if block.block_type != "PARAGRAPH" or (a, b) != (
-        block.source_start,
-        block.source_end,
-    ):
-        raise ValueError("语义编辑对象无法回读")
-    if any(a < hi and lo < b for lo, hi in frozen):
-        raise ValueError("语义编辑已被新冻结范围阻断")
     key = str(block.block_id)
     archive = {
         "plan": {"plan_id": approved["id"]},
@@ -320,6 +335,13 @@ def execute(
         frozen=frozen,
         independent_nli=independent_nli,
     )
+    if adjudication["status"] == "NO_SUBSTANTIVE_EDIT":
+        return receipt | {
+            "status": adjudication["status"],
+            "attempted_patch": asdict(change),
+            "adjudication": adjudication,
+            "retained": text,
+        }
     return receipt | {
         "status": adjudication["status"],
         "candidate": candidate,

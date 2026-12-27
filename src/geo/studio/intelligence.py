@@ -9,6 +9,7 @@ from geo.studio.article import QUANTITY, analyze
 from geo.studio.diagnostic_extensions import FACT_TYPES as EXTRA_FACTS
 from geo.studio.diagnostic_extensions import SPECS as EXTRA_SPECS
 from geo.studio.diagnostic_extensions import additional_cues
+from geo.studio.section_scope import resolve_section
 
 VERSION = "article-intelligence-v1"
 QUERY_TYPES = (
@@ -227,13 +228,36 @@ def diagnose(text, queries, fmt="markdown", *, extended=False):
     q_coverage = []
     for row in queries:
         query = row["query"]
+        scope = resolve_section(blocks, [query], len(text))
+        in_scope = [
+            b for b in paragraphs if scope.allows(b["source_start"], b["source_end"])
+        ]
+        if scope.status != "UNSCOPED":
+            row["section_status"] = scope.status
+            row["section_span"] = scope.span
         terms = {t for t in tokenize(query) if len(t) > 1}
         matched = [
             b
-            for b in paragraphs
+            for b in in_scope
             if len(terms & set(tokenize(b["normalized_text"]))) >= min(2, len(terms))
             and terms
         ]
+        if scope.status == "RESOLVED" and QUESTION.search(query.strip()):
+            anchor = next(
+                (
+                    b
+                    for b in in_scope
+                    if 25 <= b["source_end"] - b["source_start"] <= 340
+                ),
+                None,
+            )
+            if anchor:
+                emit(
+                    "QUESTION_WITH_SOURCE_ANCHOR",
+                    anchor,
+                    [query],
+                    "明示章节内首个常规长度段落，尚未核实答案或改写收益",
+                )
         if len(matched) >= 3 and not any(
             SUMMARY.match(b["normalized_text"]) for b in blocks
         ):
@@ -245,7 +269,11 @@ def diagnose(text, queries, fmt="markdown", *, extended=False):
             )
         if matched and all(b["source_start"] >= len(text) // 2 for b in matched):
             emit("LATE_QUERY_MATCH", matched[0], [query], "全部词项锚点出现在后半部分")
-        if len(matched) == 1 and QUESTION.search(query.strip()):
+        if (
+            scope.status == "UNSCOPED"
+            and len(matched) == 1
+            and QUESTION.search(query.strip())
+        ):
             emit(
                 "QUESTION_WITH_SOURCE_ANCHOR",
                 matched[0],
@@ -254,12 +282,12 @@ def diagnose(text, queries, fmt="markdown", *, extended=False):
             )
         if (
             "COST" in row["intent_markers"]
-            and paragraphs
+            and in_scope
             and not re.search(r"价格|费用|票价|收费|美元|港元|[0-9]\s*元", text)
         ):
             emit(
                 "QUERY_WITHOUT_LOCATED_COST",
-                matched[0] if matched else paragraphs[0],
+                matched[0] if matched else in_scope[0],
                 [query],
                 "词法扫描未定位费用，核对正文或补充可授权来源",
             )

@@ -27,6 +27,32 @@ def canonical_locked_text(text):
     return re.sub(r"\n[ \t]*\n+", "\n\n", text.strip())
 
 
+def edit_kind(before, after):
+    """Surface classification for counting drafts only. Never proves equivalence."""
+    if before == after:
+        return "UNCHANGED"
+    if re.sub(r"\s+", "", before) == re.sub(r"\s+", "", after):
+        return "WHITESPACE_ONLY"
+    # Only removal/addition of paired bold markers; preserve decimals, signs and code.
+    if not any(token in before + after for token in ("\\", chr(96), "<", ">")):
+        bold = r"(?<!\*)\*\*([^*\n]+)\*\*(?!\*)"
+        if re.sub(bold, r"\1", before) == re.sub(bold, r"\1", after):
+            return "MARKUP_ONLY"
+    return "TEXT_CHANGE"
+
+
+def missing_causal_context(before, after):
+    """Flag loss of an explicit reason, not absence of the connective alone."""
+    for match in re.finditer(
+        r"([^。！？；，,\n]{12,})[，,](?:因此|因而|所以|故而|由此)", before
+    ):
+        # Require a long, wholly unaligned tail just before the causal link.
+        tail = match[1][-12:]
+        if not any(tail[i : i + 3] in after for i in range(len(tail) - 2)):
+            return True
+    return False
+
+
 def fresh_prose(
     original,
     edited,
@@ -39,6 +65,7 @@ def fresh_prose(
     independent_nli=None,
 ):
     before = original[start:end]
+    kind = edit_kind(before, replacement)
     base = verify(
         original,
         edited,
@@ -85,10 +112,19 @@ def fresh_prose(
             pattern.findall(replacement)
         ):
             evidence.append(code)
+    if missing_causal_context(before, replacement) and any(
+        row["code"] == "ORIGINAL_CLAIM_OMITTED" for row in base["findings"]
+    ):
+        evidence.append("CAUSAL_CONTEXT_OMISSION_RISK")
     if evidence:
         stages["L1_LOCAL_MARKERS"] = "BLOCKED"
     directional = None
-    if independent_nli is not None and not evidence and base["status"] != "BLOCKED":
+    if (
+        kind == "TEXT_CHANGE"
+        and independent_nli is not None
+        and not evidence
+        and base["status"] != "BLOCKED"
+    ):
         directional = {
             "source_to_candidate": independent_nli.infer(before, replacement).label,
             "candidate_to_source": independent_nli.infer(replacement, before).label,
@@ -105,11 +141,15 @@ def fresh_prose(
             evidence.append("INDEPENDENT_CONTRADICTION")
     if evidence or base["status"] == "BLOCKED":
         status = "BLOCKED"
+    elif kind != "TEXT_CHANGE":
+        status = "NO_SUBSTANTIVE_EDIT"
     else:
         # A successful lexical check or small NLI model is never a natural-article approval.
         status = "REVIEW_REQUIRED"
     return {
         "status": status,
+        "edit_kind": kind,
+        "semantic_review_eligible": status == "REVIEW_REQUIRED",
         "wp13": base,
         "guard_findings": evidence,
         "whole_slot_controlled_equivalence": canonical_aligned,
