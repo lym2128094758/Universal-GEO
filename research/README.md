@@ -76,3 +76,7 @@
 - BUILD-117 正式导入可复现的公开持有数据。 [数据及许可](../REAL_DATASET_STATUS.md)
 
 - BUILD-118 实测严格局部补丁和历史模型失败。 [分析](../MODEL_FAILURE_ANALYSIS.md)
+
+## GEO-COMPETITION-001
+
+[专项实验](competition-study.md) · [综合验收](competition-acceptance-build145.md) · [本机记录与复现](competition-replay.md)

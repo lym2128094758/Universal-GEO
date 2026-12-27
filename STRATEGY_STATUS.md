@@ -44,3 +44,7 @@ BUILD-116 分析 OP_01B 与 OP_11A 的实际修改，未补足主比较中缺失
 既有正文路由仍为 28 项。局部换段是在实验程序中独立执行，效果按检索与回答协议验证。[模型分析](MODEL_FAILURE_ANALYSIS.md)
 
 BUILD-138 的 STR_CORE_0004（OP_04A/OP_04C）新增精确公开参数授权投影，12 组公开真实来源事实派生稿分别生成和接受 v2/v3。现有独家事实保持独立授权。正文实际路由仍为 28 项。[实库及生成](research/epa-comparison-build138.md)
+
+BUILD-141 正式自动推荐在 4 个留出完整 MDN 族中触发并保存 1 个 OP_11A，3 个原稿保留。完整全文 A/B 的有效字面引文持平。8 个留出摘录族的实验换段各 1 增、7 平，正式策略与实验换段的计数单列。
+
+[18 条策略效果矩阵](research/results/competition-strategy-matrix-build145.csv) · [62 项操作逐条矩阵](research/results/competition-operation-matrix-build145.csv) · [专项实验](research/competition-study.md)

@@ -119,3 +119,19 @@ BUILD-136 · 精确源码 6fd1816 全量 1,324 项与独立联调 6 项通过。
 BUILD-137 · 七套已接入来源及七类用途核对。24 个开发族与冻结 12 测试族无交集。新增中文搜索问题与既有来源在规范化后零命中，跨域、日期和语义近似仍缺可确认观测。 [统一数据与基准登记](research/registry-leakage-build137.md)
 
 BUILD-138 · EPA 公共数据派生 12 组工作台稿，12 份表格与 12 份同版表注均通过独立 WP13。6 个独立来源族的 96 次本机回答全部以原段落正确引用，表和表注未见引用增益。 [公开真实参数、工作台与引用对照](research/epa-comparison-build138.md)
+
+## GEO-COMPETITION-001
+
+BUILD-139 · 4 个开发族，3/5/10/20 篇真实竞争摘录，A/B/C 及删除协议，92 次 Qwen 本机回答。各规模的有效目标字面引用持平。 [多来源竞争协议](research/results/competition-build139.json)
+
+BUILD-140 · 100 个自然摘录族、300 条人工阅读问题，开发和留出各 1000 竞争摘录。另有 100 个完整 MDN 族和十类独立编写题。 [冻结自然语料和挑战题](research/results/competition-corpus-build140.json)
+
+BUILD-141 · 完整文章正式队列 4 族，1 个自动选中的 OP_11A 保存 v2。局部换段对照保留已验证的原稿回退与候选效果。 [单策略及正式自动优化](research/results/competition-single-build141.json)
+
+BUILD-142 · 原始输出做逐条字面来源和答案锚点重评分，按族比较，保留失败库及独立语义缺测。 [引文与信息采用独立重放](research/results/competition-metrics-build142.json)
+
+BUILD-143 · 七组正式操作对已核查。14 个留出摘录族的九种同预算选法中，随机与主要搜索均为 2 增 12 平。 [依赖图与九类规划对照](research/results/competition-planning-build143.json)
+
+BUILD-144 · 9/5/14 族互斥。影子选择最多实观 1 增 13 平，18 策略沙盒扫描。 [冻结影子收益回放](research/results/competition-shadow-build144.json)
+
+BUILD-145 · 整理六模块、18 条策略、62 个操作、失败与复现索引。全文 A/B 有效字面引用持平，32 次本机回答有 30 次可解析。校正消融锚点从 3/4 到 0/4。 [多来源竞争综合验收](research/competition-acceptance-build145.md)

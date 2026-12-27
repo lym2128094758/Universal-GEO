@@ -1,5 +1,5 @@
-# BUILD-139 · READY
+# BUILD-145 · TESTED
 
-BUILD-138 · EPA 公共数据派生 12 组工作台稿，12 份表格与 12 份同版表注均通过独立 WP13。6 个独立来源族的 96 次本机回答全部以原段落正确引用，表和表注未见引用增益。 [公开真实参数、工作台与引用对照](research/epa-comparison-build138.md)
+GEO-COMPETITION-001 已取得表面与检索证据、正式全文候选、安全存储和影子回放。已完成全文 A/B 及保持别名的删除重放。下一阶段补足同事实竞争、跨行业全文与已核验的多操作组合。BUILD-115 保留 36 个独立盲审组，实际人工回执仍为零。
 
-接续 GEO-REAL-V2，自然证据不足的可编辑参数对照和双审复核。
+[GEO-COMPETITION-001 综合验收](research/competition-acceptance-build145.md) · [本机证据与复现](research/competition-replay.md)

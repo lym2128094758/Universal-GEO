@@ -1430,17 +1430,129 @@
     {
       "id": "BUILD-139",
       "priority": "P0",
-      "title": "自然证据不足的可编辑参数对照和双审复核",
-      "status": "READY",
-      "scope": "GEO-REAL-V2",
-      "acceptance": "自然证据不足的可编辑参数对照和双审复核",
+      "title": "多来源竞争协议",
+      "status": "TESTED",
+      "scope": "GEO-COMPETITION-001",
+      "acceptance": "4 个开发族，3/5/10/20 篇真实竞争摘录，A/B/C 及删除协议，92 次 Qwen 本机回答。各规模的有效目标字面引用持平。",
       "dependencies": [
         "BUILD-138"
       ],
-      "evidence": [],
+      "evidence": [
+        "research/results/competition-build139.json"
+      ],
       "blockers": [
-        "独立人审仍等待双回执。难样本延续无需外部调用的路径。"
-      ]
+        "类别标注、同事实归属与全竞争者实际接受的样本仍不足。"
+      ],
+      "commit_ref": "git log --grep=BUILD-139"
+    },
+    {
+      "id": "BUILD-140",
+      "priority": "P0",
+      "title": "冻结自然语料和挑战题",
+      "status": "TESTED",
+      "scope": "GEO-COMPETITION-001",
+      "acceptance": "100 个自然摘录族、300 条人工阅读问题，开发和留出各 1000 竞争摘录。另有 100 个完整 MDN 族和十类独立编写题。",
+      "dependencies": [
+        "BUILD-139"
+      ],
+      "evidence": [
+        "research/results/competition-corpus-build140.json"
+      ],
+      "blockers": [
+        "六行业完整文档、自然十类问题分布和真实平台采用标签待补。"
+      ],
+      "commit_ref": "git log --grep=BUILD-140"
+    },
+    {
+      "id": "BUILD-141",
+      "priority": "P0",
+      "title": "单策略及正式自动优化",
+      "status": "TESTED",
+      "scope": "GEO-COMPETITION-001",
+      "acceptance": "完整文章正式队列 4 族，1 个自动选中的 OP_11A 保存 v2。局部换段对照保留已验证的原稿回退与候选效果。",
+      "dependencies": [
+        "BUILD-140"
+      ],
+      "evidence": [
+        "research/results/competition-single-build141.json"
+      ],
+      "blockers": [
+        "正式策略普遍收益与独立人审缺测。"
+      ],
+      "commit_ref": "git log --grep=BUILD-141"
+    },
+    {
+      "id": "BUILD-142",
+      "priority": "P0",
+      "title": "引文与信息采用独立重放",
+      "status": "TESTED",
+      "scope": "GEO-COMPETITION-001",
+      "acceptance": "原始输出做逐条字面来源和答案锚点重评分，按族比较，保留失败库及独立语义缺测。",
+      "dependencies": [
+        "BUILD-141"
+      ],
+      "evidence": [
+        "research/results/competition-metrics-build142.json"
+      ],
+      "blockers": [
+        "独立语义或人工裁决未取得，删除初轮有部分来源别名改变。"
+      ],
+      "commit_ref": "git log --grep=BUILD-142"
+    },
+    {
+      "id": "BUILD-143",
+      "priority": "P0",
+      "title": "依赖图与九类规划对照",
+      "status": "TESTED",
+      "scope": "GEO-COMPETITION-001",
+      "acceptance": "七组正式操作对已核查。14 个留出摘录族的九种同预算选法中，随机与主要搜索均为 2 增 12 平。",
+      "dependencies": [
+        "BUILD-142"
+      ],
+      "evidence": [
+        "research/results/competition-planning-build143.json"
+      ],
+      "blockers": [
+        "没有同族完整独立四臂；合法嵌套表注沿用真实历史回执。"
+      ],
+      "commit_ref": "git log --grep=BUILD-143"
+    },
+    {
+      "id": "BUILD-144",
+      "priority": "P0",
+      "title": "冻结影子收益回放",
+      "status": "TESTED",
+      "scope": "GEO-COMPETITION-001",
+      "acceptance": "9/5/14 族互斥。影子选择最多实观 1 增 13 平，18 策略沙盒扫描。",
+      "dependencies": [
+        "BUILD-143"
+      ],
+      "evidence": [
+        "research/results/competition-shadow-build144.json"
+      ],
+      "blockers": [
+        "统计为段落布局的检索代理，组合效应、漂移和业务训练仍待证据。"
+      ],
+      "commit_ref": "git log --grep=BUILD-144"
+    },
+    {
+      "id": "BUILD-145",
+      "priority": "P0",
+      "title": "多来源竞争综合验收",
+      "status": "TESTED",
+      "scope": "GEO-COMPETITION-001",
+      "acceptance": "4 个完整族 A/B 持平、32 次生成 30 次可解析；逐项矩阵、原始本机回执和校正消融。",
+      "dependencies": [
+        "BUILD-144"
+      ],
+      "evidence": [
+        "research/competition-acceptance-build145.md",
+        "research/results/competition-full-build145.json"
+      ],
+      "blockers": [
+        "真实平台、跨行业独立全文样本及独立语义评审缺测。"
+      ],
+      "commit_ref": "git log --grep=BUILD-145"
     }
   ],
   "instruction_record": "D:/gpt/outputs/GEO-SYSTEM-BUILD-065/指令和源码标识.json"
