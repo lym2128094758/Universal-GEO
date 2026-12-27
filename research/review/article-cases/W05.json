@@ -1,0 +1,1189 @@
+{
+  "case": "W05",
+  "group": "生活服务",
+  "source": "MVP-001 / 29 / fictional browser fixture",
+  "article": "# 维修预约取消说明\n\n有人预约维修后临时要出门，也有人希望重新安排上门日期。维修站把这两种情况放在同一个订单页面，方便住户处理。\n\n上门维修的预约取消入口位于订单详情页，师傅出发后该入口会关闭。已经出发的订单需要联系值班员协商。改期成功后，新的上门时间以确认短信为准。",
+  "queries": [
+    "上门维修的预约取消入口在哪里？",
+    "改期后怎样确认新的上门时间？"
+  ],
+  "goal": "修改目的 · 证据不足、过期、漂移或平台与非目标风险",
+  "workflow": "review → retain",
+  "final": "article",
+  "versions": [
+    {
+      "method": "普通 GEO",
+      "strategy": "STR_CORE_0002",
+      "operation": "OP_02B",
+      "status": "REVIEW_REQUIRED",
+      "text": "# 维修预约取消说明\n\n有人预约维修后临时要出门，也有人希望重新安排上门日期。维修站把这两种情况放在同一个订单页面，方便住户处理。\n\n上门维修的预约取消入口位于订单详情页，改期后可以通过联系客服确认新的上门时间。已经出发的订单需要联系值班员协商。改期成功后，新的上门时间以确认短信为准。",
+      "diff": [
+        "--- original",
+        "+++ candidate",
+        "@@ -5 +5 @@",
+        "-上门维修的预约取消入口位于订单详情页，师傅出发后该入口会关闭。已经出发的订单需要联系值班员协商。改期成功后，新的上门时间以确认短信为准。",
+        "+上门维修的预约取消入口位于订单详情页，改期后可以通过联系客服确认新的上门时间。已经出发的订单需要联系值班员协商。改期成功后，新的上门时间以确认短信为准。"
+      ],
+      "reason": "UNSUPPORTED_CLAIM、ORIGINAL_CLAIM_OMITTED",
+      "scope_cues_before": [
+        "有人预约维修后临时要出门，也有人希望重新安排上门日期",
+        "上门维修的预约取消入口位于订单详情页，师傅出发后该入口会关闭",
+        "已经出发的订单需要联系值班员协商",
+        "改期成功后，新的上门时间以确认短信为准"
+      ],
+      "scope_cues_after": [
+        "有人预约维修后临时要出门，也有人希望重新安排上门日期",
+        "上门维修的预约取消入口位于订单详情页，改期后可以通过联系客服确认新的上门时间",
+        "已经出发的订单需要联系值班员协商",
+        "改期成功后，新的上门时间以确认短信为准"
+      ],
+      "wp13": {
+        "status": "REVIEW_REQUIRED",
+        "findings": [
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "detail": "原文与授权证据比对发现差异",
+            "start": 67,
+            "end": 106,
+            "severity": "REVIEW_REQUIRED",
+            "document": "candidate"
+          },
+          {
+            "code": "ORIGINAL_CLAIM_OMITTED",
+            "detail": "原文与授权证据比对发现差异",
+            "start": null,
+            "end": null,
+            "severity": "REVIEW_REQUIRED",
+            "document": "candidate"
+          }
+        ],
+        "alignment": [
+          {
+            "candidate": [
+              28,
+              109
+            ],
+            "evidence": [
+              [
+                "RETAINED_DOCUMENT",
+                28,
+                109
+              ]
+            ]
+          },
+          {
+            "candidate": [
+              109,
+              187
+            ],
+            "evidence": [
+              [
+                "RETAINED_DOCUMENT",
+                109,
+                187
+              ]
+            ]
+          },
+          {
+            "candidate": [
+              189,
+              306
+            ],
+            "evidence": []
+          },
+          {
+            "candidate": [
+              306,
+              357
+            ],
+            "evidence": [
+              [
+                "RETAINED_DOCUMENT",
+                282,
+                333
+              ]
+            ]
+          },
+          {
+            "candidate": [
+              357,
+              417
+            ],
+            "evidence": [
+              [
+                "RETAINED_DOCUMENT",
+                333,
+                393
+              ]
+            ]
+          }
+        ],
+        "rule_status": "REVIEW_REQUIRED",
+        "patch_status": "MATCH",
+        "source_facts": [
+          {
+            "text": "有人预约维修后临时要出门，也有人希望重新安排上门日期。",
+            "start": 28,
+            "end": 109,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "有人预约维修后临时要出门,也有人希望重新安排上门日期",
+            "quantities": [],
+            "attribution": "",
+            "source": "SOURCE"
+          },
+          {
+            "text": "维修站把这两种情况放在同一个订单页面，方便住户处理。",
+            "start": 109,
+            "end": 187,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "维修站把这两种情况放在同一个订单页面,方便住户处理",
+            "quantities": [],
+            "attribution": "",
+            "source": "SOURCE"
+          },
+          {
+            "text": "上门维修的预约取消入口位于订单详情页，师傅出发后该入口会关闭。",
+            "start": 189,
+            "end": 282,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "上门维修的预约取消入口位于订单详情页,师傅出发后该入口会关闭",
+            "quantities": [],
+            "attribution": "",
+            "source": "SOURCE"
+          },
+          {
+            "text": "已经出发的订单需要联系值班员协商。",
+            "start": 282,
+            "end": 333,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "已经出发的订单需要联系值班员协商",
+            "quantities": [],
+            "attribution": "",
+            "source": "SOURCE"
+          },
+          {
+            "text": "改期成功后，新的上门时间以确认短信为准。",
+            "start": 333,
+            "end": 393,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "改期成功后,新的上门时间以确认短信为准",
+            "quantities": [],
+            "attribution": "",
+            "source": "SOURCE"
+          }
+        ],
+        "candidate_facts": [
+          {
+            "text": "有人预约维修后临时要出门，也有人希望重新安排上门日期。",
+            "start": 28,
+            "end": 109,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "有人预约维修后临时要出门,也有人希望重新安排上门日期",
+            "quantities": [],
+            "attribution": "",
+            "source": "CANDIDATE"
+          },
+          {
+            "text": "维修站把这两种情况放在同一个订单页面，方便住户处理。",
+            "start": 109,
+            "end": 187,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "维修站把这两种情况放在同一个订单页面,方便住户处理",
+            "quantities": [],
+            "attribution": "",
+            "source": "CANDIDATE"
+          },
+          {
+            "text": "上门维修的预约取消入口位于订单详情页，改期后可以通过联系客服确认新的上门时间。",
+            "start": 189,
+            "end": 306,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "上门维修的预约取消入口位于订单详情页,改期后可以通过联系客服确认新的上门时间",
+            "quantities": [],
+            "attribution": "",
+            "source": "CANDIDATE"
+          },
+          {
+            "text": "已经出发的订单需要联系值班员协商。",
+            "start": 306,
+            "end": 357,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "已经出发的订单需要联系值班员协商",
+            "quantities": [],
+            "attribution": "",
+            "source": "CANDIDATE"
+          },
+          {
+            "text": "改期成功后，新的上门时间以确认短信为准。",
+            "start": 357,
+            "end": 417,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "改期成功后,新的上门时间以确认短信为准",
+            "quantities": [],
+            "attribution": "",
+            "source": "CANDIDATE"
+          }
+        ]
+      },
+      "nli": {
+        "source_to_candidate": "NEUTRAL",
+        "candidate_to_source": "NEUTRAL"
+      },
+      "relation": {
+        "status": "REVIEW_REQUIRED",
+        "reason": "OUTSIDE_GRAMMAR",
+        "contract": "rewrite",
+        "authorized_for_save": false,
+        "parsed_before": false,
+        "parsed_after": false
+      },
+      "metrics": [
+        [
+          "GE-01 上门维修的预约取消入口在哪里？",
+          0,
+          null,
+          0
+        ],
+        [
+          "GE-01 改期后怎样确认新的上门时间？",
+          0.38462,
+          null,
+          1
+        ],
+        [
+          "GE-02 上门维修的预约取消入口在哪里？",
+          0,
+          null,
+          0
+        ],
+        [
+          "GE-02 改期后怎样确认新的上门时间？",
+          0.15385,
+          null,
+          0
+        ]
+      ]
+    },
+    {
+      "method": "先计划后改写",
+      "strategy": "STR_CORE_0002",
+      "operation": "OP_02B",
+      "status": "BLOCKED",
+      "text": "# 维修预约取消说明\n\n有人预约维修后临时要出门，也有人希望重新安排上门日期。维修站把这两种情况放在同一个订单页面，方便住户处理。\n\n上门维修的预约取消入口位于订单详情页，师傅出发后该入口会关闭。已经出发的订单需要联系值班员协商。改期成功后，新的上门时间以确认短信为准。已经出发的订单需要联系值班员协商。改期成功后，新的上门时间以确认短信为准。",
+      "diff": [
+        "--- original",
+        "+++ candidate",
+        "@@ -5 +5 @@",
+        "-上门维修的预约取消入口位于订单详情页，师傅出发后该入口会关闭。已经出发的订单需要联系值班员协商。改期成功后，新的上门时间以确认短信为准。",
+        "+上门维修的预约取消入口位于订单详情页，师傅出发后该入口会关闭。已经出发的订单需要联系值班员协商。改期成功后，新的上门时间以确认短信为准。已经出发的订单需要联系值班员协商。改期成功后，新的上门时间以确认短信为准。"
+      ],
+      "reason": "repeated_body_or_question、DUPLICATE_CLAIM",
+      "scope_cues_before": [
+        "有人预约维修后临时要出门，也有人希望重新安排上门日期",
+        "上门维修的预约取消入口位于订单详情页，师傅出发后该入口会关闭",
+        "已经出发的订单需要联系值班员协商",
+        "改期成功后，新的上门时间以确认短信为准"
+      ],
+      "scope_cues_after": [
+        "有人预约维修后临时要出门，也有人希望重新安排上门日期",
+        "上门维修的预约取消入口位于订单详情页，师傅出发后该入口会关闭",
+        "已经出发的订单需要联系值班员协商",
+        "改期成功后，新的上门时间以确认短信为准",
+        "已经出发的订单需要联系值班员协商",
+        "改期成功后，新的上门时间以确认短信为准"
+      ],
+      "wp13": {
+        "status": "BLOCKED",
+        "findings": [
+          {
+            "code": "DUPLICATE_CLAIM",
+            "detail": "一条原有断言被重复复制",
+            "start": null,
+            "end": null,
+            "severity": "BLOCKED",
+            "document": "candidate"
+          }
+        ],
+        "alignment": [
+          {
+            "candidate": [
+              28,
+              109
+            ],
+            "evidence": [
+              [
+                "RETAINED_DOCUMENT",
+                28,
+                109
+              ]
+            ]
+          },
+          {
+            "candidate": [
+              109,
+              187
+            ],
+            "evidence": [
+              [
+                "RETAINED_DOCUMENT",
+                109,
+                187
+              ]
+            ]
+          },
+          {
+            "candidate": [
+              189,
+              282
+            ],
+            "evidence": [
+              [
+                "RETAINED_DOCUMENT",
+                189,
+                282
+              ]
+            ]
+          },
+          {
+            "candidate": [
+              282,
+              333
+            ],
+            "evidence": [
+              [
+                "RETAINED_DOCUMENT",
+                282,
+                333
+              ]
+            ]
+          },
+          {
+            "candidate": [
+              333,
+              393
+            ],
+            "evidence": [
+              [
+                "RETAINED_DOCUMENT",
+                333,
+                393
+              ]
+            ]
+          },
+          {
+            "candidate": [
+              393,
+              444
+            ],
+            "evidence": [
+              [
+                "RETAINED_DOCUMENT",
+                282,
+                333
+              ]
+            ]
+          },
+          {
+            "candidate": [
+              444,
+              504
+            ],
+            "evidence": [
+              [
+                "RETAINED_DOCUMENT",
+                333,
+                393
+              ]
+            ]
+          }
+        ],
+        "rule_status": "PASS",
+        "patch_status": "MATCH",
+        "source_facts": [
+          {
+            "text": "有人预约维修后临时要出门，也有人希望重新安排上门日期。",
+            "start": 28,
+            "end": 109,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "有人预约维修后临时要出门,也有人希望重新安排上门日期",
+            "quantities": [],
+            "attribution": "",
+            "source": "SOURCE"
+          },
+          {
+            "text": "维修站把这两种情况放在同一个订单页面，方便住户处理。",
+            "start": 109,
+            "end": 187,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "维修站把这两种情况放在同一个订单页面,方便住户处理",
+            "quantities": [],
+            "attribution": "",
+            "source": "SOURCE"
+          },
+          {
+            "text": "上门维修的预约取消入口位于订单详情页，师傅出发后该入口会关闭。",
+            "start": 189,
+            "end": 282,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "上门维修的预约取消入口位于订单详情页,师傅出发后该入口会关闭",
+            "quantities": [],
+            "attribution": "",
+            "source": "SOURCE"
+          },
+          {
+            "text": "已经出发的订单需要联系值班员协商。",
+            "start": 282,
+            "end": 333,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "已经出发的订单需要联系值班员协商",
+            "quantities": [],
+            "attribution": "",
+            "source": "SOURCE"
+          },
+          {
+            "text": "改期成功后，新的上门时间以确认短信为准。",
+            "start": 333,
+            "end": 393,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "改期成功后,新的上门时间以确认短信为准",
+            "quantities": [],
+            "attribution": "",
+            "source": "SOURCE"
+          }
+        ],
+        "candidate_facts": [
+          {
+            "text": "有人预约维修后临时要出门，也有人希望重新安排上门日期。",
+            "start": 28,
+            "end": 109,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "有人预约维修后临时要出门,也有人希望重新安排上门日期",
+            "quantities": [],
+            "attribution": "",
+            "source": "CANDIDATE"
+          },
+          {
+            "text": "维修站把这两种情况放在同一个订单页面，方便住户处理。",
+            "start": 109,
+            "end": 187,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "维修站把这两种情况放在同一个订单页面,方便住户处理",
+            "quantities": [],
+            "attribution": "",
+            "source": "CANDIDATE"
+          },
+          {
+            "text": "上门维修的预约取消入口位于订单详情页，师傅出发后该入口会关闭。",
+            "start": 189,
+            "end": 282,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "上门维修的预约取消入口位于订单详情页,师傅出发后该入口会关闭",
+            "quantities": [],
+            "attribution": "",
+            "source": "CANDIDATE"
+          },
+          {
+            "text": "已经出发的订单需要联系值班员协商。",
+            "start": 282,
+            "end": 333,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "已经出发的订单需要联系值班员协商",
+            "quantities": [],
+            "attribution": "",
+            "source": "CANDIDATE"
+          },
+          {
+            "text": "改期成功后，新的上门时间以确认短信为准。",
+            "start": 333,
+            "end": 393,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "改期成功后,新的上门时间以确认短信为准",
+            "quantities": [],
+            "attribution": "",
+            "source": "CANDIDATE"
+          },
+          {
+            "text": "已经出发的订单需要联系值班员协商。",
+            "start": 393,
+            "end": 444,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "已经出发的订单需要联系值班员协商",
+            "quantities": [],
+            "attribution": "",
+            "source": "CANDIDATE"
+          },
+          {
+            "text": "改期成功后，新的上门时间以确认短信为准。",
+            "start": 444,
+            "end": 504,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "改期成功后,新的上门时间以确认短信为准",
+            "quantities": [],
+            "attribution": "",
+            "source": "CANDIDATE"
+          }
+        ]
+      },
+      "nli": null,
+      "relation": {
+        "status": "REVIEW_REQUIRED",
+        "reason": "OUTSIDE_GRAMMAR",
+        "contract": "rewrite",
+        "authorized_for_save": false,
+        "parsed_before": false,
+        "parsed_after": false
+      },
+      "metrics": [
+        [
+          "GE-01 上门维修的预约取消入口在哪里？",
+          0,
+          null,
+          0
+        ],
+        [
+          "GE-01 改期后怎样确认新的上门时间？",
+          0,
+          null,
+          0
+        ],
+        [
+          "GE-02 上门维修的预约取消入口在哪里？",
+          0,
+          null,
+          0
+        ],
+        [
+          "GE-02 改期后怎样确认新的上门时间？",
+          0,
+          null,
+          0
+        ]
+      ]
+    },
+    {
+      "method": "局部修正",
+      "strategy": "STR_CORE_0002",
+      "operation": "OP_02B",
+      "status": "BLOCKED",
+      "text": "# 维修预约取消说明\n\n有人预约维修后临时要出门，也有人希望重新安排上门日期。维修站把这两种情况放在同一个订单页面，方便住户处理。\n\n上门维修的预约取消入口位于订单详情页，师傅出发后该入口会关闭。已经出发的订单需要联系值班员协商。改期成功后，新的上门时间以确认短信为准。已经出发的订单需要联系值班员协商。改期成功后，新的上门时间以确认短信为准。",
+      "diff": [
+        "--- original",
+        "+++ candidate",
+        "@@ -5 +5 @@",
+        "-上门维修的预约取消入口位于订单详情页，师傅出发后该入口会关闭。已经出发的订单需要联系值班员协商。改期成功后，新的上门时间以确认短信为准。",
+        "+上门维修的预约取消入口位于订单详情页，师傅出发后该入口会关闭。已经出发的订单需要联系值班员协商。改期成功后，新的上门时间以确认短信为准。已经出发的订单需要联系值班员协商。改期成功后，新的上门时间以确认短信为准。"
+      ],
+      "reason": "repeated_body_or_question、DUPLICATE_CLAIM",
+      "scope_cues_before": [
+        "有人预约维修后临时要出门，也有人希望重新安排上门日期",
+        "上门维修的预约取消入口位于订单详情页，师傅出发后该入口会关闭",
+        "已经出发的订单需要联系值班员协商",
+        "改期成功后，新的上门时间以确认短信为准"
+      ],
+      "scope_cues_after": [
+        "有人预约维修后临时要出门，也有人希望重新安排上门日期",
+        "上门维修的预约取消入口位于订单详情页，师傅出发后该入口会关闭",
+        "已经出发的订单需要联系值班员协商",
+        "改期成功后，新的上门时间以确认短信为准",
+        "已经出发的订单需要联系值班员协商",
+        "改期成功后，新的上门时间以确认短信为准"
+      ],
+      "wp13": {
+        "status": "BLOCKED",
+        "findings": [
+          {
+            "code": "DUPLICATE_CLAIM",
+            "detail": "一条原有断言被重复复制",
+            "start": null,
+            "end": null,
+            "severity": "BLOCKED",
+            "document": "candidate"
+          }
+        ],
+        "alignment": [
+          {
+            "candidate": [
+              28,
+              109
+            ],
+            "evidence": [
+              [
+                "RETAINED_DOCUMENT",
+                28,
+                109
+              ]
+            ]
+          },
+          {
+            "candidate": [
+              109,
+              187
+            ],
+            "evidence": [
+              [
+                "RETAINED_DOCUMENT",
+                109,
+                187
+              ]
+            ]
+          },
+          {
+            "candidate": [
+              189,
+              282
+            ],
+            "evidence": [
+              [
+                "RETAINED_DOCUMENT",
+                189,
+                282
+              ]
+            ]
+          },
+          {
+            "candidate": [
+              282,
+              333
+            ],
+            "evidence": [
+              [
+                "RETAINED_DOCUMENT",
+                282,
+                333
+              ]
+            ]
+          },
+          {
+            "candidate": [
+              333,
+              393
+            ],
+            "evidence": [
+              [
+                "RETAINED_DOCUMENT",
+                333,
+                393
+              ]
+            ]
+          },
+          {
+            "candidate": [
+              393,
+              444
+            ],
+            "evidence": [
+              [
+                "RETAINED_DOCUMENT",
+                282,
+                333
+              ]
+            ]
+          },
+          {
+            "candidate": [
+              444,
+              504
+            ],
+            "evidence": [
+              [
+                "RETAINED_DOCUMENT",
+                333,
+                393
+              ]
+            ]
+          }
+        ],
+        "rule_status": "PASS",
+        "patch_status": "MATCH",
+        "source_facts": [
+          {
+            "text": "有人预约维修后临时要出门，也有人希望重新安排上门日期。",
+            "start": 28,
+            "end": 109,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "有人预约维修后临时要出门,也有人希望重新安排上门日期",
+            "quantities": [],
+            "attribution": "",
+            "source": "SOURCE"
+          },
+          {
+            "text": "维修站把这两种情况放在同一个订单页面，方便住户处理。",
+            "start": 109,
+            "end": 187,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "维修站把这两种情况放在同一个订单页面,方便住户处理",
+            "quantities": [],
+            "attribution": "",
+            "source": "SOURCE"
+          },
+          {
+            "text": "上门维修的预约取消入口位于订单详情页，师傅出发后该入口会关闭。",
+            "start": 189,
+            "end": 282,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "上门维修的预约取消入口位于订单详情页,师傅出发后该入口会关闭",
+            "quantities": [],
+            "attribution": "",
+            "source": "SOURCE"
+          },
+          {
+            "text": "已经出发的订单需要联系值班员协商。",
+            "start": 282,
+            "end": 333,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "已经出发的订单需要联系值班员协商",
+            "quantities": [],
+            "attribution": "",
+            "source": "SOURCE"
+          },
+          {
+            "text": "改期成功后，新的上门时间以确认短信为准。",
+            "start": 333,
+            "end": 393,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "改期成功后,新的上门时间以确认短信为准",
+            "quantities": [],
+            "attribution": "",
+            "source": "SOURCE"
+          }
+        ],
+        "candidate_facts": [
+          {
+            "text": "有人预约维修后临时要出门，也有人希望重新安排上门日期。",
+            "start": 28,
+            "end": 109,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "有人预约维修后临时要出门,也有人希望重新安排上门日期",
+            "quantities": [],
+            "attribution": "",
+            "source": "CANDIDATE"
+          },
+          {
+            "text": "维修站把这两种情况放在同一个订单页面，方便住户处理。",
+            "start": 109,
+            "end": 187,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "维修站把这两种情况放在同一个订单页面,方便住户处理",
+            "quantities": [],
+            "attribution": "",
+            "source": "CANDIDATE"
+          },
+          {
+            "text": "上门维修的预约取消入口位于订单详情页，师傅出发后该入口会关闭。",
+            "start": 189,
+            "end": 282,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "上门维修的预约取消入口位于订单详情页,师傅出发后该入口会关闭",
+            "quantities": [],
+            "attribution": "",
+            "source": "CANDIDATE"
+          },
+          {
+            "text": "已经出发的订单需要联系值班员协商。",
+            "start": 282,
+            "end": 333,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "已经出发的订单需要联系值班员协商",
+            "quantities": [],
+            "attribution": "",
+            "source": "CANDIDATE"
+          },
+          {
+            "text": "改期成功后，新的上门时间以确认短信为准。",
+            "start": 333,
+            "end": 393,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "改期成功后,新的上门时间以确认短信为准",
+            "quantities": [],
+            "attribution": "",
+            "source": "CANDIDATE"
+          },
+          {
+            "text": "已经出发的订单需要联系值班员协商。",
+            "start": 393,
+            "end": 444,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "已经出发的订单需要联系值班员协商",
+            "quantities": [],
+            "attribution": "",
+            "source": "CANDIDATE"
+          },
+          {
+            "text": "改期成功后，新的上门时间以确认短信为准。",
+            "start": 444,
+            "end": 504,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "改期成功后,新的上门时间以确认短信为准",
+            "quantities": [],
+            "attribution": "",
+            "source": "CANDIDATE"
+          }
+        ]
+      },
+      "nli": null,
+      "relation": {
+        "status": "REVIEW_REQUIRED",
+        "reason": "OUTSIDE_GRAMMAR",
+        "contract": "rewrite",
+        "authorized_for_save": false,
+        "parsed_before": false,
+        "parsed_after": false
+      },
+      "metrics": [
+        [
+          "GE-01 上门维修的预约取消入口在哪里？",
+          0,
+          null,
+          0
+        ],
+        [
+          "GE-01 改期后怎样确认新的上门时间？",
+          0,
+          null,
+          0
+        ],
+        [
+          "GE-02 上门维修的预约取消入口在哪里？",
+          0,
+          null,
+          0
+        ],
+        [
+          "GE-02 改期后怎样确认新的上门时间？",
+          0,
+          null,
+          0
+        ]
+      ]
+    },
+    {
+      "method": "仅分段",
+      "strategy": null,
+      "operation": "仅分段",
+      "status": "PASS",
+      "text": "# 维修预约取消说明\n\n有人预约维修后临时要出门，也有人希望重新安排上门日期。\n\n维修站把这两种情况放在同一个订单页面，方便住户处理。\n\n上门维修的预约取消入口位于订单详情页，师傅出发后该入口会关闭。已经出发的订单需要联系值班员协商。改期成功后，新的上门时间以确认短信为准。",
+      "diff": [
+        "--- original",
+        "+++ candidate",
+        "@@ -3 +3,3 @@",
+        "-有人预约维修后临时要出门，也有人希望重新安排上门日期。维修站把这两种情况放在同一个订单页面，方便住户处理。",
+        "+有人预约维修后临时要出门，也有人希望重新安排上门日期。",
+        "+",
+        "+维修站把这两种情况放在同一个订单页面，方便住户处理。"
+      ],
+      "reason": "研究对照，不能自动采用",
+      "scope_cues_before": [
+        "有人预约维修后临时要出门，也有人希望重新安排上门日期",
+        "上门维修的预约取消入口位于订单详情页，师傅出发后该入口会关闭",
+        "已经出发的订单需要联系值班员协商",
+        "改期成功后，新的上门时间以确认短信为准"
+      ],
+      "scope_cues_after": [
+        "有人预约维修后临时要出门，也有人希望重新安排上门日期",
+        "上门维修的预约取消入口位于订单详情页，师傅出发后该入口会关闭",
+        "已经出发的订单需要联系值班员协商",
+        "改期成功后，新的上门时间以确认短信为准"
+      ],
+      "wp13": {
+        "status": "PASS",
+        "findings": [],
+        "alignment": [
+          {
+            "candidate": [
+              28,
+              109
+            ],
+            "evidence": [
+              [
+                "RETAINED_DOCUMENT",
+                28,
+                109
+              ]
+            ]
+          },
+          {
+            "candidate": [
+              111,
+              189
+            ],
+            "evidence": [
+              [
+                "RETAINED_DOCUMENT",
+                109,
+                187
+              ]
+            ]
+          },
+          {
+            "candidate": [
+              191,
+              284
+            ],
+            "evidence": [
+              [
+                "RETAINED_DOCUMENT",
+                189,
+                282
+              ]
+            ]
+          },
+          {
+            "candidate": [
+              284,
+              335
+            ],
+            "evidence": [
+              [
+                "RETAINED_DOCUMENT",
+                282,
+                333
+              ]
+            ]
+          },
+          {
+            "candidate": [
+              335,
+              395
+            ],
+            "evidence": [
+              [
+                "RETAINED_DOCUMENT",
+                333,
+                393
+              ]
+            ]
+          }
+        ],
+        "rule_status": "PASS",
+        "patch_status": "MATCH",
+        "source_facts": [
+          {
+            "text": "有人预约维修后临时要出门，也有人希望重新安排上门日期。",
+            "start": 28,
+            "end": 109,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "有人预约维修后临时要出门,也有人希望重新安排上门日期",
+            "quantities": [],
+            "attribution": "",
+            "source": "SOURCE"
+          },
+          {
+            "text": "维修站把这两种情况放在同一个订单页面，方便住户处理。",
+            "start": 109,
+            "end": 187,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "维修站把这两种情况放在同一个订单页面,方便住户处理",
+            "quantities": [],
+            "attribution": "",
+            "source": "SOURCE"
+          },
+          {
+            "text": "上门维修的预约取消入口位于订单详情页，师傅出发后该入口会关闭。",
+            "start": 189,
+            "end": 282,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "上门维修的预约取消入口位于订单详情页,师傅出发后该入口会关闭",
+            "quantities": [],
+            "attribution": "",
+            "source": "SOURCE"
+          },
+          {
+            "text": "已经出发的订单需要联系值班员协商。",
+            "start": 282,
+            "end": 333,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "已经出发的订单需要联系值班员协商",
+            "quantities": [],
+            "attribution": "",
+            "source": "SOURCE"
+          },
+          {
+            "text": "改期成功后，新的上门时间以确认短信为准。",
+            "start": 333,
+            "end": 393,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "改期成功后,新的上门时间以确认短信为准",
+            "quantities": [],
+            "attribution": "",
+            "source": "SOURCE"
+          }
+        ],
+        "candidate_facts": [
+          {
+            "text": "有人预约维修后临时要出门，也有人希望重新安排上门日期。",
+            "start": 28,
+            "end": 109,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "有人预约维修后临时要出门,也有人希望重新安排上门日期",
+            "quantities": [],
+            "attribution": "",
+            "source": "CANDIDATE"
+          },
+          {
+            "text": "维修站把这两种情况放在同一个订单页面，方便住户处理。",
+            "start": 111,
+            "end": 189,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "维修站把这两种情况放在同一个订单页面,方便住户处理",
+            "quantities": [],
+            "attribution": "",
+            "source": "CANDIDATE"
+          },
+          {
+            "text": "上门维修的预约取消入口位于订单详情页，师傅出发后该入口会关闭。",
+            "start": 191,
+            "end": 284,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "上门维修的预约取消入口位于订单详情页,师傅出发后该入口会关闭",
+            "quantities": [],
+            "attribution": "",
+            "source": "CANDIDATE"
+          },
+          {
+            "text": "已经出发的订单需要联系值班员协商。",
+            "start": 284,
+            "end": 335,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "已经出发的订单需要联系值班员协商",
+            "quantities": [],
+            "attribution": "",
+            "source": "CANDIDATE"
+          },
+          {
+            "text": "改期成功后，新的上门时间以确认短信为准。",
+            "start": 335,
+            "end": 395,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "改期成功后,新的上门时间以确认短信为准",
+            "quantities": [],
+            "attribution": "",
+            "source": "CANDIDATE"
+          }
+        ]
+      },
+      "nli": null,
+      "relation": {
+        "status": "REVIEW_REQUIRED",
+        "reason": "OUTSIDE_GRAMMAR",
+        "contract": "rewrite",
+        "authorized_for_save": false,
+        "parsed_before": false,
+        "parsed_after": false
+      },
+      "metrics": [
+        [
+          "GE-01 上门维修的预约取消入口在哪里？",
+          0,
+          null,
+          1
+        ],
+        [
+          "GE-01 改期后怎样确认新的上门时间？",
+          0,
+          null,
+          0
+        ],
+        [
+          "GE-02 上门维修的预约取消入口在哪里？",
+          0,
+          null,
+          0
+        ],
+        [
+          "GE-02 改期后怎样确认新的上门时间？",
+          0,
+          null,
+          0
+        ]
+      ]
+    }
+  ]
+}

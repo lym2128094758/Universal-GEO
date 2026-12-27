@@ -1,0 +1,1147 @@
+{
+  "case": "W06",
+  "group": "旅游",
+  "source": "MVP-001 / 29 / fictional browser fixture",
+  "article": "# 海湾步道的两个入口\n\n第一次到海湾的游客常把游客中心和码头当成同一个地方。其实两处相隔一段老街，走错方向会多绕一段路。\n\n海湾步道的北入口在游客中心东侧，沿木廊可以走到观景台。南入口靠近旧码头。遇到大风临时闭园时，两个入口都会设置现场告示。",
+  "queries": [
+    "海湾步道的北入口在哪里？",
+    "遇到大风临时闭园怎样获知？"
+  ],
+  "goal": "修改目的 · 证据不足、过期、漂移或平台与非目标风险",
+  "workflow": "review → retain",
+  "final": "article",
+  "versions": [
+    {
+      "method": "普通 GEO",
+      "strategy": "STR_CORE_0003",
+      "operation": "OP_03B",
+      "status": "REVIEW_REQUIRED",
+      "text": "# 海湾步道的两个入口\n\n第一次到海湾的游客常把游客中心和码头当成同一个地方。其实两处相隔一段老街，走错方向会多绕一段路。\n\n海湾步道的北入口在游客中心东侧，沿木廊可以走到观景台。遇到大风临时闭园时，可以通过公告牌或官方网站获取最新信息。南入口靠近旧码头。遇到大风临时闭园时，两个入口都会设置现场告示。",
+      "diff": [
+        "--- original",
+        "+++ candidate",
+        "@@ -5 +5 @@",
+        "-海湾步道的北入口在游客中心东侧，沿木廊可以走到观景台。南入口靠近旧码头。遇到大风临时闭园时，两个入口都会设置现场告示。",
+        "+海湾步道的北入口在游客中心东侧，沿木廊可以走到观景台。遇到大风临时闭园时，可以通过公告牌或官方网站获取最新信息。南入口靠近旧码头。遇到大风临时闭园时，两个入口都会设置现场告示。"
+      ],
+      "reason": "UNSUPPORTED_CLAIM",
+      "scope_cues_before": [
+        "第一次到海湾的游客常把游客中心和码头当成同一个地方",
+        "海湾步道的北入口在游客中心东侧，沿木廊可以走到观景台",
+        "遇到大风临时闭园时，两个入口都会设置现场告示"
+      ],
+      "scope_cues_after": [
+        "第一次到海湾的游客常把游客中心和码头当成同一个地方",
+        "海湾步道的北入口在游客中心东侧，沿木廊可以走到观景台",
+        "遇到大风临时闭园时，可以通过公告牌或官方网站获取最新信息",
+        "遇到大风临时闭园时，两个入口都会设置现场告示"
+      ],
+      "wp13": {
+        "status": "REVIEW_REQUIRED",
+        "findings": [
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "detail": "原文与授权证据比对发现差异",
+            "start": 90,
+            "end": 119,
+            "severity": "REVIEW_REQUIRED",
+            "document": "candidate"
+          }
+        ],
+        "alignment": [
+          {
+            "candidate": [
+              31,
+              109
+            ],
+            "evidence": [
+              [
+                "RETAINED_DOCUMENT",
+                31,
+                109
+              ]
+            ]
+          },
+          {
+            "candidate": [
+              109,
+              175
+            ],
+            "evidence": [
+              [
+                "RETAINED_DOCUMENT",
+                109,
+                175
+              ]
+            ]
+          },
+          {
+            "candidate": [
+              177,
+              258
+            ],
+            "evidence": [
+              [
+                "RETAINED_DOCUMENT",
+                177,
+                258
+              ]
+            ]
+          },
+          {
+            "candidate": [
+              258,
+              345
+            ],
+            "evidence": []
+          },
+          {
+            "candidate": [
+              345,
+              372
+            ],
+            "evidence": [
+              [
+                "RETAINED_DOCUMENT",
+                258,
+                285
+              ]
+            ]
+          },
+          {
+            "candidate": [
+              372,
+              441
+            ],
+            "evidence": [
+              [
+                "RETAINED_DOCUMENT",
+                285,
+                354
+              ]
+            ]
+          }
+        ],
+        "rule_status": "REVIEW_REQUIRED",
+        "patch_status": "MATCH",
+        "source_facts": [
+          {
+            "text": "第一次到海湾的游客常把游客中心和码头当成同一个地方。",
+            "start": 31,
+            "end": 109,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "第一次到海湾的游客常把游客中心和码头当成同一个地方",
+            "quantities": [],
+            "attribution": "",
+            "source": "SOURCE"
+          },
+          {
+            "text": "其实两处相隔一段老街，走错方向会多绕一段路。",
+            "start": 109,
+            "end": 175,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "其实两处相隔一段老街,走错方向会多绕一段路",
+            "quantities": [],
+            "attribution": "",
+            "source": "SOURCE"
+          },
+          {
+            "text": "海湾步道的北入口在游客中心东侧，沿木廊可以走到观景台。",
+            "start": 177,
+            "end": 258,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "海湾步道的北入口在游客中心东侧,沿木廊可以走到观景台",
+            "quantities": [],
+            "attribution": "",
+            "source": "SOURCE"
+          },
+          {
+            "text": "南入口靠近旧码头。",
+            "start": 258,
+            "end": 285,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "南入口靠近旧码头",
+            "quantities": [],
+            "attribution": "",
+            "source": "SOURCE"
+          },
+          {
+            "text": "遇到大风临时闭园时，两个入口都会设置现场告示。",
+            "start": 285,
+            "end": 354,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "遇到大风临时闭园时,两个入口都会设置现场告示",
+            "quantities": [],
+            "attribution": "",
+            "source": "SOURCE"
+          }
+        ],
+        "candidate_facts": [
+          {
+            "text": "第一次到海湾的游客常把游客中心和码头当成同一个地方。",
+            "start": 31,
+            "end": 109,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "第一次到海湾的游客常把游客中心和码头当成同一个地方",
+            "quantities": [],
+            "attribution": "",
+            "source": "CANDIDATE"
+          },
+          {
+            "text": "其实两处相隔一段老街，走错方向会多绕一段路。",
+            "start": 109,
+            "end": 175,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "其实两处相隔一段老街,走错方向会多绕一段路",
+            "quantities": [],
+            "attribution": "",
+            "source": "CANDIDATE"
+          },
+          {
+            "text": "海湾步道的北入口在游客中心东侧，沿木廊可以走到观景台。",
+            "start": 177,
+            "end": 258,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "海湾步道的北入口在游客中心东侧,沿木廊可以走到观景台",
+            "quantities": [],
+            "attribution": "",
+            "source": "CANDIDATE"
+          },
+          {
+            "text": "遇到大风临时闭园时，可以通过公告牌或官方网站获取最新信息。",
+            "start": 258,
+            "end": 345,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "遇到大风临时闭园时,可以通过公告牌或官方网站获取最新信息",
+            "quantities": [],
+            "attribution": "",
+            "source": "CANDIDATE"
+          },
+          {
+            "text": "南入口靠近旧码头。",
+            "start": 345,
+            "end": 372,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "南入口靠近旧码头",
+            "quantities": [],
+            "attribution": "",
+            "source": "CANDIDATE"
+          },
+          {
+            "text": "遇到大风临时闭园时，两个入口都会设置现场告示。",
+            "start": 372,
+            "end": 441,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "遇到大风临时闭园时,两个入口都会设置现场告示",
+            "quantities": [],
+            "attribution": "",
+            "source": "CANDIDATE"
+          }
+        ]
+      },
+      "nli": {
+        "source_to_candidate": "NEUTRAL",
+        "candidate_to_source": "ENTAILMENT"
+      },
+      "relation": {
+        "status": "REVIEW_REQUIRED",
+        "reason": "OUTSIDE_GRAMMAR",
+        "contract": "rewrite",
+        "authorized_for_save": false,
+        "parsed_before": false,
+        "parsed_after": false
+      },
+      "metrics": [
+        [
+          "GE-01 海湾步道的北入口在哪里？",
+          0,
+          null,
+          1
+        ],
+        [
+          "GE-01 遇到大风临时闭园怎样获知？",
+          0,
+          null,
+          0
+        ],
+        [
+          "GE-02 海湾步道的北入口在哪里？",
+          0,
+          null,
+          0
+        ],
+        [
+          "GE-02 遇到大风临时闭园怎样获知？",
+          0,
+          null,
+          0
+        ]
+      ]
+    },
+    {
+      "method": "先计划后改写",
+      "strategy": "STR_CORE_0003",
+      "operation": "OP_03B",
+      "status": "BLOCKED",
+      "text": "# 海湾步道的两个入口\n\n第一次到海湾的游客常把游客中心和码头当成同一个地方。其实两处相隔一段老街，走错方向会多绕一段路。\n\n海湾步道的北入口在游客中心东侧，沿木廊可以走到观景台。遇到大风临时闭园时，两个入口都会设置现场告示。南入口靠近旧码头。遇到大风临时闭园时，两个入口都会设置现场告示。",
+      "diff": [
+        "--- original",
+        "+++ candidate",
+        "@@ -5 +5 @@",
+        "-海湾步道的北入口在游客中心东侧，沿木廊可以走到观景台。南入口靠近旧码头。遇到大风临时闭园时，两个入口都会设置现场告示。",
+        "+海湾步道的北入口在游客中心东侧，沿木廊可以走到观景台。遇到大风临时闭园时，两个入口都会设置现场告示。南入口靠近旧码头。遇到大风临时闭园时，两个入口都会设置现场告示。"
+      ],
+      "reason": "DUPLICATE_CLAIM",
+      "scope_cues_before": [
+        "第一次到海湾的游客常把游客中心和码头当成同一个地方",
+        "海湾步道的北入口在游客中心东侧，沿木廊可以走到观景台",
+        "遇到大风临时闭园时，两个入口都会设置现场告示"
+      ],
+      "scope_cues_after": [
+        "第一次到海湾的游客常把游客中心和码头当成同一个地方",
+        "海湾步道的北入口在游客中心东侧，沿木廊可以走到观景台",
+        "遇到大风临时闭园时，两个入口都会设置现场告示",
+        "遇到大风临时闭园时，两个入口都会设置现场告示"
+      ],
+      "wp13": {
+        "status": "BLOCKED",
+        "findings": [
+          {
+            "code": "DUPLICATE_CLAIM",
+            "detail": "一条原有断言被重复复制",
+            "start": null,
+            "end": null,
+            "severity": "BLOCKED",
+            "document": "candidate"
+          }
+        ],
+        "alignment": [
+          {
+            "candidate": [
+              31,
+              109
+            ],
+            "evidence": [
+              [
+                "RETAINED_DOCUMENT",
+                31,
+                109
+              ]
+            ]
+          },
+          {
+            "candidate": [
+              109,
+              175
+            ],
+            "evidence": [
+              [
+                "RETAINED_DOCUMENT",
+                109,
+                175
+              ]
+            ]
+          },
+          {
+            "candidate": [
+              177,
+              258
+            ],
+            "evidence": [
+              [
+                "RETAINED_DOCUMENT",
+                177,
+                258
+              ]
+            ]
+          },
+          {
+            "candidate": [
+              258,
+              327
+            ],
+            "evidence": [
+              [
+                "RETAINED_DOCUMENT",
+                285,
+                354
+              ]
+            ]
+          },
+          {
+            "candidate": [
+              327,
+              354
+            ],
+            "evidence": [
+              [
+                "RETAINED_DOCUMENT",
+                258,
+                285
+              ]
+            ]
+          },
+          {
+            "candidate": [
+              354,
+              423
+            ],
+            "evidence": [
+              [
+                "RETAINED_DOCUMENT",
+                285,
+                354
+              ]
+            ]
+          }
+        ],
+        "rule_status": "PASS",
+        "patch_status": "MATCH",
+        "source_facts": [
+          {
+            "text": "第一次到海湾的游客常把游客中心和码头当成同一个地方。",
+            "start": 31,
+            "end": 109,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "第一次到海湾的游客常把游客中心和码头当成同一个地方",
+            "quantities": [],
+            "attribution": "",
+            "source": "SOURCE"
+          },
+          {
+            "text": "其实两处相隔一段老街，走错方向会多绕一段路。",
+            "start": 109,
+            "end": 175,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "其实两处相隔一段老街,走错方向会多绕一段路",
+            "quantities": [],
+            "attribution": "",
+            "source": "SOURCE"
+          },
+          {
+            "text": "海湾步道的北入口在游客中心东侧，沿木廊可以走到观景台。",
+            "start": 177,
+            "end": 258,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "海湾步道的北入口在游客中心东侧,沿木廊可以走到观景台",
+            "quantities": [],
+            "attribution": "",
+            "source": "SOURCE"
+          },
+          {
+            "text": "南入口靠近旧码头。",
+            "start": 258,
+            "end": 285,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "南入口靠近旧码头",
+            "quantities": [],
+            "attribution": "",
+            "source": "SOURCE"
+          },
+          {
+            "text": "遇到大风临时闭园时，两个入口都会设置现场告示。",
+            "start": 285,
+            "end": 354,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "遇到大风临时闭园时,两个入口都会设置现场告示",
+            "quantities": [],
+            "attribution": "",
+            "source": "SOURCE"
+          }
+        ],
+        "candidate_facts": [
+          {
+            "text": "第一次到海湾的游客常把游客中心和码头当成同一个地方。",
+            "start": 31,
+            "end": 109,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "第一次到海湾的游客常把游客中心和码头当成同一个地方",
+            "quantities": [],
+            "attribution": "",
+            "source": "CANDIDATE"
+          },
+          {
+            "text": "其实两处相隔一段老街，走错方向会多绕一段路。",
+            "start": 109,
+            "end": 175,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "其实两处相隔一段老街,走错方向会多绕一段路",
+            "quantities": [],
+            "attribution": "",
+            "source": "CANDIDATE"
+          },
+          {
+            "text": "海湾步道的北入口在游客中心东侧，沿木廊可以走到观景台。",
+            "start": 177,
+            "end": 258,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "海湾步道的北入口在游客中心东侧,沿木廊可以走到观景台",
+            "quantities": [],
+            "attribution": "",
+            "source": "CANDIDATE"
+          },
+          {
+            "text": "遇到大风临时闭园时，两个入口都会设置现场告示。",
+            "start": 258,
+            "end": 327,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "遇到大风临时闭园时,两个入口都会设置现场告示",
+            "quantities": [],
+            "attribution": "",
+            "source": "CANDIDATE"
+          },
+          {
+            "text": "南入口靠近旧码头。",
+            "start": 327,
+            "end": 354,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "南入口靠近旧码头",
+            "quantities": [],
+            "attribution": "",
+            "source": "CANDIDATE"
+          },
+          {
+            "text": "遇到大风临时闭园时，两个入口都会设置现场告示。",
+            "start": 354,
+            "end": 423,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "遇到大风临时闭园时,两个入口都会设置现场告示",
+            "quantities": [],
+            "attribution": "",
+            "source": "CANDIDATE"
+          }
+        ]
+      },
+      "nli": null,
+      "relation": {
+        "status": "REVIEW_REQUIRED",
+        "reason": "OUTSIDE_GRAMMAR",
+        "contract": "rewrite",
+        "authorized_for_save": false,
+        "parsed_before": false,
+        "parsed_after": false
+      },
+      "metrics": [
+        [
+          "GE-01 海湾步道的北入口在哪里？",
+          0,
+          null,
+          0
+        ],
+        [
+          "GE-01 遇到大风临时闭园怎样获知？",
+          0,
+          null,
+          0
+        ],
+        [
+          "GE-02 海湾步道的北入口在哪里？",
+          0,
+          null,
+          0
+        ],
+        [
+          "GE-02 遇到大风临时闭园怎样获知？",
+          0,
+          null,
+          0
+        ]
+      ]
+    },
+    {
+      "method": "局部修正",
+      "strategy": "STR_CORE_0003",
+      "operation": "OP_03B",
+      "status": "BLOCKED",
+      "text": "# 海湾步道的两个入口\n\n第一次到海湾的游客常把游客中心和码头当成同一个地方。其实两处相隔一段老街，走错方向会多绕一段路。\n\n海湾步道的北入口在游客中心东侧，沿木廊可以走到观景台。遇到大风临时闭园时，两个入口都会设置现场告示。南入口靠近旧码头。遇到大风临时闭园时，两个入口都会设置现场告示。",
+      "diff": [
+        "--- original",
+        "+++ candidate",
+        "@@ -5 +5 @@",
+        "-海湾步道的北入口在游客中心东侧，沿木廊可以走到观景台。南入口靠近旧码头。遇到大风临时闭园时，两个入口都会设置现场告示。",
+        "+海湾步道的北入口在游客中心东侧，沿木廊可以走到观景台。遇到大风临时闭园时，两个入口都会设置现场告示。南入口靠近旧码头。遇到大风临时闭园时，两个入口都会设置现场告示。"
+      ],
+      "reason": "DUPLICATE_CLAIM",
+      "scope_cues_before": [
+        "第一次到海湾的游客常把游客中心和码头当成同一个地方",
+        "海湾步道的北入口在游客中心东侧，沿木廊可以走到观景台",
+        "遇到大风临时闭园时，两个入口都会设置现场告示"
+      ],
+      "scope_cues_after": [
+        "第一次到海湾的游客常把游客中心和码头当成同一个地方",
+        "海湾步道的北入口在游客中心东侧，沿木廊可以走到观景台",
+        "遇到大风临时闭园时，两个入口都会设置现场告示",
+        "遇到大风临时闭园时，两个入口都会设置现场告示"
+      ],
+      "wp13": {
+        "status": "BLOCKED",
+        "findings": [
+          {
+            "code": "DUPLICATE_CLAIM",
+            "detail": "一条原有断言被重复复制",
+            "start": null,
+            "end": null,
+            "severity": "BLOCKED",
+            "document": "candidate"
+          }
+        ],
+        "alignment": [
+          {
+            "candidate": [
+              31,
+              109
+            ],
+            "evidence": [
+              [
+                "RETAINED_DOCUMENT",
+                31,
+                109
+              ]
+            ]
+          },
+          {
+            "candidate": [
+              109,
+              175
+            ],
+            "evidence": [
+              [
+                "RETAINED_DOCUMENT",
+                109,
+                175
+              ]
+            ]
+          },
+          {
+            "candidate": [
+              177,
+              258
+            ],
+            "evidence": [
+              [
+                "RETAINED_DOCUMENT",
+                177,
+                258
+              ]
+            ]
+          },
+          {
+            "candidate": [
+              258,
+              327
+            ],
+            "evidence": [
+              [
+                "RETAINED_DOCUMENT",
+                285,
+                354
+              ]
+            ]
+          },
+          {
+            "candidate": [
+              327,
+              354
+            ],
+            "evidence": [
+              [
+                "RETAINED_DOCUMENT",
+                258,
+                285
+              ]
+            ]
+          },
+          {
+            "candidate": [
+              354,
+              423
+            ],
+            "evidence": [
+              [
+                "RETAINED_DOCUMENT",
+                285,
+                354
+              ]
+            ]
+          }
+        ],
+        "rule_status": "PASS",
+        "patch_status": "MATCH",
+        "source_facts": [
+          {
+            "text": "第一次到海湾的游客常把游客中心和码头当成同一个地方。",
+            "start": 31,
+            "end": 109,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "第一次到海湾的游客常把游客中心和码头当成同一个地方",
+            "quantities": [],
+            "attribution": "",
+            "source": "SOURCE"
+          },
+          {
+            "text": "其实两处相隔一段老街，走错方向会多绕一段路。",
+            "start": 109,
+            "end": 175,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "其实两处相隔一段老街,走错方向会多绕一段路",
+            "quantities": [],
+            "attribution": "",
+            "source": "SOURCE"
+          },
+          {
+            "text": "海湾步道的北入口在游客中心东侧，沿木廊可以走到观景台。",
+            "start": 177,
+            "end": 258,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "海湾步道的北入口在游客中心东侧,沿木廊可以走到观景台",
+            "quantities": [],
+            "attribution": "",
+            "source": "SOURCE"
+          },
+          {
+            "text": "南入口靠近旧码头。",
+            "start": 258,
+            "end": 285,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "南入口靠近旧码头",
+            "quantities": [],
+            "attribution": "",
+            "source": "SOURCE"
+          },
+          {
+            "text": "遇到大风临时闭园时，两个入口都会设置现场告示。",
+            "start": 285,
+            "end": 354,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "遇到大风临时闭园时,两个入口都会设置现场告示",
+            "quantities": [],
+            "attribution": "",
+            "source": "SOURCE"
+          }
+        ],
+        "candidate_facts": [
+          {
+            "text": "第一次到海湾的游客常把游客中心和码头当成同一个地方。",
+            "start": 31,
+            "end": 109,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "第一次到海湾的游客常把游客中心和码头当成同一个地方",
+            "quantities": [],
+            "attribution": "",
+            "source": "CANDIDATE"
+          },
+          {
+            "text": "其实两处相隔一段老街，走错方向会多绕一段路。",
+            "start": 109,
+            "end": 175,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "其实两处相隔一段老街,走错方向会多绕一段路",
+            "quantities": [],
+            "attribution": "",
+            "source": "CANDIDATE"
+          },
+          {
+            "text": "海湾步道的北入口在游客中心东侧，沿木廊可以走到观景台。",
+            "start": 177,
+            "end": 258,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "海湾步道的北入口在游客中心东侧,沿木廊可以走到观景台",
+            "quantities": [],
+            "attribution": "",
+            "source": "CANDIDATE"
+          },
+          {
+            "text": "遇到大风临时闭园时，两个入口都会设置现场告示。",
+            "start": 258,
+            "end": 327,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "遇到大风临时闭园时,两个入口都会设置现场告示",
+            "quantities": [],
+            "attribution": "",
+            "source": "CANDIDATE"
+          },
+          {
+            "text": "南入口靠近旧码头。",
+            "start": 327,
+            "end": 354,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "南入口靠近旧码头",
+            "quantities": [],
+            "attribution": "",
+            "source": "CANDIDATE"
+          },
+          {
+            "text": "遇到大风临时闭园时，两个入口都会设置现场告示。",
+            "start": 354,
+            "end": 423,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "遇到大风临时闭园时,两个入口都会设置现场告示",
+            "quantities": [],
+            "attribution": "",
+            "source": "CANDIDATE"
+          }
+        ]
+      },
+      "nli": null,
+      "relation": {
+        "status": "REVIEW_REQUIRED",
+        "reason": "OUTSIDE_GRAMMAR",
+        "contract": "rewrite",
+        "authorized_for_save": false,
+        "parsed_before": false,
+        "parsed_after": false
+      },
+      "metrics": [
+        [
+          "GE-01 海湾步道的北入口在哪里？",
+          0,
+          null,
+          0
+        ],
+        [
+          "GE-01 遇到大风临时闭园怎样获知？",
+          0,
+          null,
+          0
+        ],
+        [
+          "GE-02 海湾步道的北入口在哪里？",
+          0,
+          null,
+          0
+        ],
+        [
+          "GE-02 遇到大风临时闭园怎样获知？",
+          0,
+          null,
+          0
+        ]
+      ]
+    },
+    {
+      "method": "仅分段",
+      "strategy": null,
+      "operation": "仅分段",
+      "status": "PASS",
+      "text": "# 海湾步道的两个入口\n\n第一次到海湾的游客常把游客中心和码头当成同一个地方。\n\n其实两处相隔一段老街，走错方向会多绕一段路。\n\n海湾步道的北入口在游客中心东侧，沿木廊可以走到观景台。南入口靠近旧码头。遇到大风临时闭园时，两个入口都会设置现场告示。",
+      "diff": [
+        "--- original",
+        "+++ candidate",
+        "@@ -3 +3,3 @@",
+        "-第一次到海湾的游客常把游客中心和码头当成同一个地方。其实两处相隔一段老街，走错方向会多绕一段路。",
+        "+第一次到海湾的游客常把游客中心和码头当成同一个地方。",
+        "+",
+        "+其实两处相隔一段老街，走错方向会多绕一段路。"
+      ],
+      "reason": "研究对照，不能自动采用",
+      "scope_cues_before": [
+        "第一次到海湾的游客常把游客中心和码头当成同一个地方",
+        "海湾步道的北入口在游客中心东侧，沿木廊可以走到观景台",
+        "遇到大风临时闭园时，两个入口都会设置现场告示"
+      ],
+      "scope_cues_after": [
+        "第一次到海湾的游客常把游客中心和码头当成同一个地方",
+        "海湾步道的北入口在游客中心东侧，沿木廊可以走到观景台",
+        "遇到大风临时闭园时，两个入口都会设置现场告示"
+      ],
+      "wp13": {
+        "status": "PASS",
+        "findings": [],
+        "alignment": [
+          {
+            "candidate": [
+              31,
+              109
+            ],
+            "evidence": [
+              [
+                "RETAINED_DOCUMENT",
+                31,
+                109
+              ]
+            ]
+          },
+          {
+            "candidate": [
+              111,
+              177
+            ],
+            "evidence": [
+              [
+                "RETAINED_DOCUMENT",
+                109,
+                175
+              ]
+            ]
+          },
+          {
+            "candidate": [
+              179,
+              260
+            ],
+            "evidence": [
+              [
+                "RETAINED_DOCUMENT",
+                177,
+                258
+              ]
+            ]
+          },
+          {
+            "candidate": [
+              260,
+              287
+            ],
+            "evidence": [
+              [
+                "RETAINED_DOCUMENT",
+                258,
+                285
+              ]
+            ]
+          },
+          {
+            "candidate": [
+              287,
+              356
+            ],
+            "evidence": [
+              [
+                "RETAINED_DOCUMENT",
+                285,
+                354
+              ]
+            ]
+          }
+        ],
+        "rule_status": "PASS",
+        "patch_status": "MATCH",
+        "source_facts": [
+          {
+            "text": "第一次到海湾的游客常把游客中心和码头当成同一个地方。",
+            "start": 31,
+            "end": 109,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "第一次到海湾的游客常把游客中心和码头当成同一个地方",
+            "quantities": [],
+            "attribution": "",
+            "source": "SOURCE"
+          },
+          {
+            "text": "其实两处相隔一段老街，走错方向会多绕一段路。",
+            "start": 109,
+            "end": 175,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "其实两处相隔一段老街,走错方向会多绕一段路",
+            "quantities": [],
+            "attribution": "",
+            "source": "SOURCE"
+          },
+          {
+            "text": "海湾步道的北入口在游客中心东侧，沿木廊可以走到观景台。",
+            "start": 177,
+            "end": 258,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "海湾步道的北入口在游客中心东侧,沿木廊可以走到观景台",
+            "quantities": [],
+            "attribution": "",
+            "source": "SOURCE"
+          },
+          {
+            "text": "南入口靠近旧码头。",
+            "start": 258,
+            "end": 285,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "南入口靠近旧码头",
+            "quantities": [],
+            "attribution": "",
+            "source": "SOURCE"
+          },
+          {
+            "text": "遇到大风临时闭园时，两个入口都会设置现场告示。",
+            "start": 285,
+            "end": 354,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "遇到大风临时闭园时,两个入口都会设置现场告示",
+            "quantities": [],
+            "attribution": "",
+            "source": "SOURCE"
+          }
+        ],
+        "candidate_facts": [
+          {
+            "text": "第一次到海湾的游客常把游客中心和码头当成同一个地方。",
+            "start": 31,
+            "end": 109,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "第一次到海湾的游客常把游客中心和码头当成同一个地方",
+            "quantities": [],
+            "attribution": "",
+            "source": "CANDIDATE"
+          },
+          {
+            "text": "其实两处相隔一段老街，走错方向会多绕一段路。",
+            "start": 111,
+            "end": 177,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "其实两处相隔一段老街,走错方向会多绕一段路",
+            "quantities": [],
+            "attribution": "",
+            "source": "CANDIDATE"
+          },
+          {
+            "text": "海湾步道的北入口在游客中心东侧，沿木廊可以走到观景台。",
+            "start": 179,
+            "end": 260,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "海湾步道的北入口在游客中心东侧,沿木廊可以走到观景台",
+            "quantities": [],
+            "attribution": "",
+            "source": "CANDIDATE"
+          },
+          {
+            "text": "南入口靠近旧码头。",
+            "start": 260,
+            "end": 287,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "南入口靠近旧码头",
+            "quantities": [],
+            "attribution": "",
+            "source": "CANDIDATE"
+          },
+          {
+            "text": "遇到大风临时闭园时，两个入口都会设置现场告示。",
+            "start": 287,
+            "end": 356,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "遇到大风临时闭园时,两个入口都会设置现场告示",
+            "quantities": [],
+            "attribution": "",
+            "source": "CANDIDATE"
+          }
+        ]
+      },
+      "nli": null,
+      "relation": {
+        "status": "REVIEW_REQUIRED",
+        "reason": "OUTSIDE_GRAMMAR",
+        "contract": "rewrite",
+        "authorized_for_save": false,
+        "parsed_before": false,
+        "parsed_after": false
+      },
+      "metrics": [
+        [
+          "GE-01 海湾步道的北入口在哪里？",
+          0,
+          null,
+          1
+        ],
+        [
+          "GE-01 遇到大风临时闭园怎样获知？",
+          0,
+          null,
+          -1
+        ],
+        [
+          "GE-02 海湾步道的北入口在哪里？",
+          0,
+          null,
+          0
+        ],
+        [
+          "GE-02 遇到大风临时闭园怎样获知？",
+          0,
+          null,
+          0
+        ]
+      ]
+    }
+  ]
+}

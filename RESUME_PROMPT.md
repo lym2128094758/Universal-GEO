@@ -1,5 +1,7 @@
 # Universal GEO 持续研发恢复说明
 
+以 [总设计师入口](DESIGNER_START_HERE.md) 和 [审查发布规范](PUBLICATION_MANIFEST.md) 为准。阶段结束更新 stage.json 及相应证据，运行 python scripts/geo_review.py refresh，提交后经精确白名单 publish-public，核对独立 readback。
+
 1. 在正式本机工程目录读取 [总设计师报告](MASTER_REPORT.md)，再核对 [核心队列](CORE_DEVELOPMENT_QUEUE.md)、`CORE_DEVELOPMENT_QUEUE.json`、[在途任务](ACTIVE_WORK_PACKAGE.md) 与 Git 状态。优先继续已有真实证据的在途任务。
 2. 使用现有本机工作台与隔离 PostgreSQL。启动脚本和复现实验从 [README](README.md) 与 [研究索引](research/README.md) 进入。测试管理员地址通过环境变量传入，记录测试对应的精确版本。
 3. 每个独立任务在正式本机仓库保存提交前，更新总报告、进度、实验和能力矩阵。保留失败复现、已验证的差异、下一步和缺测。

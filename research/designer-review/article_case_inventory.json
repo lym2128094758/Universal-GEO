@@ -1,0 +1,71 @@
+{
+  "stage": "GEO-GITHUB-002",
+  "current": "129 篇次、1000 个方案条目，十篇项目自写虚构输入可查看全文。[案例入口](research/review/article-cases/README.md) 另有 [8 份历史多轮全文](research/review/article-cases/multi-round.md)。",
+  "separate_historical_cases": [
+    {
+      "case": "K01",
+      "rounds": 2,
+      "selected": 1,
+      "file": "research/review/article-cases/K01.json"
+    },
+    {
+      "case": "K02",
+      "rounds": 2,
+      "selected": 1,
+      "file": "research/review/article-cases/K02.json"
+    },
+    {
+      "case": "K03",
+      "rounds": 2,
+      "selected": 1,
+      "file": "research/review/article-cases/K03.json"
+    },
+    {
+      "case": "K04",
+      "rounds": 2,
+      "selected": 1,
+      "file": "research/review/article-cases/K04.json"
+    },
+    {
+      "case": "K05",
+      "rounds": 2,
+      "selected": 1,
+      "file": "research/review/article-cases/K05.json"
+    },
+    {
+      "case": "K06",
+      "rounds": 2,
+      "selected": 1,
+      "file": "research/review/article-cases/K06.json"
+    },
+    {
+      "case": "K07",
+      "rounds": 2,
+      "selected": null,
+      "file": "research/review/article-cases/K07.json"
+    },
+    {
+      "case": "K08",
+      "rounds": 3,
+      "selected": null,
+      "file": "research/review/article-cases/K08.json"
+    }
+  ],
+  "mvp_entries": 129,
+  "versions": 1000,
+  "changed": 473,
+  "full": [
+    "W01",
+    "W02",
+    "W03",
+    "W04",
+    "W05",
+    "W06",
+    "W07",
+    "W08",
+    "W09",
+    "W10"
+  ],
+  "index": "research/review/mvp001/03_article_comparison.json",
+  "records": "research/review/article-cases/variants.csv"
+}

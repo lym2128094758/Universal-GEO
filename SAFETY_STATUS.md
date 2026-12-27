@@ -1,0 +1,5 @@
+# 误拒、漏拦与转审
+
+[合成逐条证据](research/review/mvp001/10_safety_verification.csv) · [分组和错误定义](research/review/mvp001/12_human_review_status.md) · [历史 11 稿](research/review/mvp001/04_semantic_edit_review.md) · [自然组 67 份待审所在表](research/review/mvp001/drafts.csv)。
+
+重点比较 legacy288 的 36 个安全移位与 expression 的 8 个 WP13 危险放过。主动转审和硬阻断分开记录。双向模型蕴含并不确认事实。没有独立人工签审、未见自然稿金标或自动语义保存。

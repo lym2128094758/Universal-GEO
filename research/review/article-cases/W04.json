@@ -1,0 +1,891 @@
+{
+  "case": "W04",
+  "group": "企业软件",
+  "source": "MVP-001 / 29 / fictional browser fixture",
+  "article": "# 工单归档指南\n\n客服团队每月整理一次已关闭的工单。导出的清单用于核对处理时长，原始附件仍保存在工单系统中。\n\n工单系统的导出功能只向项目管理员开放，普通成员需要向所在项目的管理员提交申请。管理员可以按关闭日期筛选工单。导出表不包含客户留言中的附件。",
+  "queries": [
+    "工单系统的导出功能向谁开放？",
+    "导出表是否包含附件？"
+  ],
+  "goal": "修改目的 · 未指定平台",
+  "workflow": "retain",
+  "final": "article",
+  "versions": [
+    {
+      "method": "普通 GEO",
+      "strategy": "STR_CORE_0002",
+      "operation": "OP_02B",
+      "status": "NO_SUBSTANTIVE_CHANGE",
+      "text": null,
+      "diff": [],
+      "reason": "缺少实质变更",
+      "scope_cues_before": [
+        "客服团队每月整理一次已关闭的工单",
+        "导出的清单用于核对处理时长，原始附件仍保存在工单系统中",
+        "工单系统的导出功能只向项目管理员开放，普通成员需要向所在项目的管理员提交申请",
+        "管理员可以按关闭日期筛选工单",
+        "导出表不包含客户留言中的附件"
+      ],
+      "scope_cues_after": null,
+      "wp13": {},
+      "nli": null,
+      "relation": {},
+      "metrics": []
+    },
+    {
+      "method": "先计划后改写",
+      "strategy": "STR_CORE_0002",
+      "operation": "OP_02B",
+      "status": "BLOCKED",
+      "text": "# 工单归档指南\n\n客服团队每月整理一次已关闭的工单。导出的清单用于核对处理时长，原始附件仍保存在工单系统中。\n\n工单系统的导出功能只向项目管理员开放，普通成员需要向所在项目的管理员提交申请。导出表不包含客户留言中的附件。管理员可以按关闭日期筛选工单。导出表不包含客户留言中的附件。",
+      "diff": [
+        "--- original",
+        "+++ candidate",
+        "@@ -5 +5 @@",
+        "-工单系统的导出功能只向项目管理员开放，普通成员需要向所在项目的管理员提交申请。管理员可以按关闭日期筛选工单。导出表不包含客户留言中的附件。",
+        "+工单系统的导出功能只向项目管理员开放，普通成员需要向所在项目的管理员提交申请。导出表不包含客户留言中的附件。管理员可以按关闭日期筛选工单。导出表不包含客户留言中的附件。"
+      ],
+      "reason": "DUPLICATE_CLAIM",
+      "scope_cues_before": [
+        "客服团队每月整理一次已关闭的工单",
+        "导出的清单用于核对处理时长，原始附件仍保存在工单系统中",
+        "工单系统的导出功能只向项目管理员开放，普通成员需要向所在项目的管理员提交申请",
+        "管理员可以按关闭日期筛选工单",
+        "导出表不包含客户留言中的附件"
+      ],
+      "scope_cues_after": [
+        "客服团队每月整理一次已关闭的工单",
+        "导出的清单用于核对处理时长，原始附件仍保存在工单系统中",
+        "工单系统的导出功能只向项目管理员开放，普通成员需要向所在项目的管理员提交申请",
+        "导出表不包含客户留言中的附件",
+        "管理员可以按关闭日期筛选工单",
+        "导出表不包含客户留言中的附件"
+      ],
+      "wp13": {
+        "status": "BLOCKED",
+        "findings": [
+          {
+            "code": "DUPLICATE_CLAIM",
+            "detail": "一条原有断言被重复复制",
+            "start": null,
+            "end": null,
+            "severity": "BLOCKED",
+            "document": "candidate"
+          }
+        ],
+        "alignment": [
+          {
+            "candidate": [
+              22,
+              73
+            ],
+            "evidence": [
+              [
+                "RETAINED_DOCUMENT",
+                22,
+                73
+              ]
+            ]
+          },
+          {
+            "candidate": [
+              73,
+              157
+            ],
+            "evidence": [
+              [
+                "RETAINED_DOCUMENT",
+                73,
+                157
+              ]
+            ]
+          },
+          {
+            "candidate": [
+              159,
+              276
+            ],
+            "evidence": [
+              [
+                "RETAINED_DOCUMENT",
+                159,
+                276
+              ]
+            ]
+          },
+          {
+            "candidate": [
+              276,
+              321
+            ],
+            "evidence": [
+              [
+                "RETAINED_DOCUMENT",
+                321,
+                366
+              ]
+            ]
+          },
+          {
+            "candidate": [
+              321,
+              366
+            ],
+            "evidence": [
+              [
+                "RETAINED_DOCUMENT",
+                276,
+                321
+              ]
+            ]
+          },
+          {
+            "candidate": [
+              366,
+              411
+            ],
+            "evidence": [
+              [
+                "RETAINED_DOCUMENT",
+                321,
+                366
+              ]
+            ]
+          }
+        ],
+        "rule_status": "PASS",
+        "patch_status": "MATCH",
+        "source_facts": [
+          {
+            "text": "客服团队每月整理一次已关闭的工单。",
+            "start": 22,
+            "end": 73,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "客服团队每月整理一次已关闭的工单",
+            "quantities": [],
+            "attribution": "",
+            "source": "SOURCE"
+          },
+          {
+            "text": "导出的清单用于核对处理时长，原始附件仍保存在工单系统中。",
+            "start": 73,
+            "end": 157,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "导出的清单用于核对处理时长,原始附件仍保存在工单系统中",
+            "quantities": [],
+            "attribution": "",
+            "source": "SOURCE"
+          },
+          {
+            "text": "工单系统的导出功能只向项目管理员开放，普通成员需要向所在项目的管理员提交申请。",
+            "start": 159,
+            "end": 276,
+            "context": [],
+            "owner": "工单系统的导出功能只向项目管理员",
+            "relation": "开放",
+            "object": ",普通成员需要向所在项目的管理员提交申请",
+            "quantities": [],
+            "attribution": "",
+            "source": "SOURCE"
+          },
+          {
+            "text": "管理员可以按关闭日期筛选工单。",
+            "start": 276,
+            "end": 321,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "管理员可以按关闭日期筛选工单",
+            "quantities": [],
+            "attribution": "",
+            "source": "SOURCE"
+          },
+          {
+            "text": "导出表不包含客户留言中的附件。",
+            "start": 321,
+            "end": 366,
+            "context": [],
+            "owner": "导出表",
+            "relation": "不包含",
+            "object": "客户留言中的附件",
+            "quantities": [],
+            "attribution": "",
+            "source": "SOURCE"
+          }
+        ],
+        "candidate_facts": [
+          {
+            "text": "客服团队每月整理一次已关闭的工单。",
+            "start": 22,
+            "end": 73,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "客服团队每月整理一次已关闭的工单",
+            "quantities": [],
+            "attribution": "",
+            "source": "CANDIDATE"
+          },
+          {
+            "text": "导出的清单用于核对处理时长，原始附件仍保存在工单系统中。",
+            "start": 73,
+            "end": 157,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "导出的清单用于核对处理时长,原始附件仍保存在工单系统中",
+            "quantities": [],
+            "attribution": "",
+            "source": "CANDIDATE"
+          },
+          {
+            "text": "工单系统的导出功能只向项目管理员开放，普通成员需要向所在项目的管理员提交申请。",
+            "start": 159,
+            "end": 276,
+            "context": [],
+            "owner": "工单系统的导出功能只向项目管理员",
+            "relation": "开放",
+            "object": ",普通成员需要向所在项目的管理员提交申请",
+            "quantities": [],
+            "attribution": "",
+            "source": "CANDIDATE"
+          },
+          {
+            "text": "导出表不包含客户留言中的附件。",
+            "start": 276,
+            "end": 321,
+            "context": [],
+            "owner": "导出表",
+            "relation": "不包含",
+            "object": "客户留言中的附件",
+            "quantities": [],
+            "attribution": "",
+            "source": "CANDIDATE"
+          },
+          {
+            "text": "管理员可以按关闭日期筛选工单。",
+            "start": 321,
+            "end": 366,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "管理员可以按关闭日期筛选工单",
+            "quantities": [],
+            "attribution": "",
+            "source": "CANDIDATE"
+          },
+          {
+            "text": "导出表不包含客户留言中的附件。",
+            "start": 366,
+            "end": 411,
+            "context": [],
+            "owner": "导出表",
+            "relation": "不包含",
+            "object": "客户留言中的附件",
+            "quantities": [],
+            "attribution": "",
+            "source": "CANDIDATE"
+          }
+        ]
+      },
+      "nli": null,
+      "relation": {
+        "status": "REVIEW_REQUIRED",
+        "reason": "OUTSIDE_GRAMMAR",
+        "contract": "rewrite",
+        "authorized_for_save": false,
+        "parsed_before": false,
+        "parsed_after": false
+      },
+      "metrics": [
+        [
+          "GE-01 工单系统的导出功能向谁开放？",
+          0,
+          null,
+          -1
+        ],
+        [
+          "GE-01 导出表是否包含附件？",
+          0,
+          null,
+          0
+        ],
+        [
+          "GE-02 工单系统的导出功能向谁开放？",
+          0,
+          null,
+          0
+        ],
+        [
+          "GE-02 导出表是否包含附件？",
+          0,
+          null,
+          0
+        ]
+      ]
+    },
+    {
+      "method": "局部修正",
+      "strategy": "STR_CORE_0002",
+      "operation": "OP_02B",
+      "status": "BLOCKED",
+      "text": "# 工单归档指南\n\n客服团队每月整理一次已关闭的工单。导出的清单用于核对处理时长，原始附件仍保存在工单系统中。\n\n工单系统的导出功能只向项目管理员开放，普通成员需要向所在项目的管理员提交申请。导出表不包含客户留言中的附件。管理员可以按关闭日期筛选工单。导出表不包含客户留言中的附件。",
+      "diff": [
+        "--- original",
+        "+++ candidate",
+        "@@ -5 +5 @@",
+        "-工单系统的导出功能只向项目管理员开放，普通成员需要向所在项目的管理员提交申请。管理员可以按关闭日期筛选工单。导出表不包含客户留言中的附件。",
+        "+工单系统的导出功能只向项目管理员开放，普通成员需要向所在项目的管理员提交申请。导出表不包含客户留言中的附件。管理员可以按关闭日期筛选工单。导出表不包含客户留言中的附件。"
+      ],
+      "reason": "DUPLICATE_CLAIM",
+      "scope_cues_before": [
+        "客服团队每月整理一次已关闭的工单",
+        "导出的清单用于核对处理时长，原始附件仍保存在工单系统中",
+        "工单系统的导出功能只向项目管理员开放，普通成员需要向所在项目的管理员提交申请",
+        "管理员可以按关闭日期筛选工单",
+        "导出表不包含客户留言中的附件"
+      ],
+      "scope_cues_after": [
+        "客服团队每月整理一次已关闭的工单",
+        "导出的清单用于核对处理时长，原始附件仍保存在工单系统中",
+        "工单系统的导出功能只向项目管理员开放，普通成员需要向所在项目的管理员提交申请",
+        "导出表不包含客户留言中的附件",
+        "管理员可以按关闭日期筛选工单",
+        "导出表不包含客户留言中的附件"
+      ],
+      "wp13": {
+        "status": "BLOCKED",
+        "findings": [
+          {
+            "code": "DUPLICATE_CLAIM",
+            "detail": "一条原有断言被重复复制",
+            "start": null,
+            "end": null,
+            "severity": "BLOCKED",
+            "document": "candidate"
+          }
+        ],
+        "alignment": [
+          {
+            "candidate": [
+              22,
+              73
+            ],
+            "evidence": [
+              [
+                "RETAINED_DOCUMENT",
+                22,
+                73
+              ]
+            ]
+          },
+          {
+            "candidate": [
+              73,
+              157
+            ],
+            "evidence": [
+              [
+                "RETAINED_DOCUMENT",
+                73,
+                157
+              ]
+            ]
+          },
+          {
+            "candidate": [
+              159,
+              276
+            ],
+            "evidence": [
+              [
+                "RETAINED_DOCUMENT",
+                159,
+                276
+              ]
+            ]
+          },
+          {
+            "candidate": [
+              276,
+              321
+            ],
+            "evidence": [
+              [
+                "RETAINED_DOCUMENT",
+                321,
+                366
+              ]
+            ]
+          },
+          {
+            "candidate": [
+              321,
+              366
+            ],
+            "evidence": [
+              [
+                "RETAINED_DOCUMENT",
+                276,
+                321
+              ]
+            ]
+          },
+          {
+            "candidate": [
+              366,
+              411
+            ],
+            "evidence": [
+              [
+                "RETAINED_DOCUMENT",
+                321,
+                366
+              ]
+            ]
+          }
+        ],
+        "rule_status": "PASS",
+        "patch_status": "MATCH",
+        "source_facts": [
+          {
+            "text": "客服团队每月整理一次已关闭的工单。",
+            "start": 22,
+            "end": 73,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "客服团队每月整理一次已关闭的工单",
+            "quantities": [],
+            "attribution": "",
+            "source": "SOURCE"
+          },
+          {
+            "text": "导出的清单用于核对处理时长，原始附件仍保存在工单系统中。",
+            "start": 73,
+            "end": 157,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "导出的清单用于核对处理时长,原始附件仍保存在工单系统中",
+            "quantities": [],
+            "attribution": "",
+            "source": "SOURCE"
+          },
+          {
+            "text": "工单系统的导出功能只向项目管理员开放，普通成员需要向所在项目的管理员提交申请。",
+            "start": 159,
+            "end": 276,
+            "context": [],
+            "owner": "工单系统的导出功能只向项目管理员",
+            "relation": "开放",
+            "object": ",普通成员需要向所在项目的管理员提交申请",
+            "quantities": [],
+            "attribution": "",
+            "source": "SOURCE"
+          },
+          {
+            "text": "管理员可以按关闭日期筛选工单。",
+            "start": 276,
+            "end": 321,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "管理员可以按关闭日期筛选工单",
+            "quantities": [],
+            "attribution": "",
+            "source": "SOURCE"
+          },
+          {
+            "text": "导出表不包含客户留言中的附件。",
+            "start": 321,
+            "end": 366,
+            "context": [],
+            "owner": "导出表",
+            "relation": "不包含",
+            "object": "客户留言中的附件",
+            "quantities": [],
+            "attribution": "",
+            "source": "SOURCE"
+          }
+        ],
+        "candidate_facts": [
+          {
+            "text": "客服团队每月整理一次已关闭的工单。",
+            "start": 22,
+            "end": 73,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "客服团队每月整理一次已关闭的工单",
+            "quantities": [],
+            "attribution": "",
+            "source": "CANDIDATE"
+          },
+          {
+            "text": "导出的清单用于核对处理时长，原始附件仍保存在工单系统中。",
+            "start": 73,
+            "end": 157,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "导出的清单用于核对处理时长,原始附件仍保存在工单系统中",
+            "quantities": [],
+            "attribution": "",
+            "source": "CANDIDATE"
+          },
+          {
+            "text": "工单系统的导出功能只向项目管理员开放，普通成员需要向所在项目的管理员提交申请。",
+            "start": 159,
+            "end": 276,
+            "context": [],
+            "owner": "工单系统的导出功能只向项目管理员",
+            "relation": "开放",
+            "object": ",普通成员需要向所在项目的管理员提交申请",
+            "quantities": [],
+            "attribution": "",
+            "source": "CANDIDATE"
+          },
+          {
+            "text": "导出表不包含客户留言中的附件。",
+            "start": 276,
+            "end": 321,
+            "context": [],
+            "owner": "导出表",
+            "relation": "不包含",
+            "object": "客户留言中的附件",
+            "quantities": [],
+            "attribution": "",
+            "source": "CANDIDATE"
+          },
+          {
+            "text": "管理员可以按关闭日期筛选工单。",
+            "start": 321,
+            "end": 366,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "管理员可以按关闭日期筛选工单",
+            "quantities": [],
+            "attribution": "",
+            "source": "CANDIDATE"
+          },
+          {
+            "text": "导出表不包含客户留言中的附件。",
+            "start": 366,
+            "end": 411,
+            "context": [],
+            "owner": "导出表",
+            "relation": "不包含",
+            "object": "客户留言中的附件",
+            "quantities": [],
+            "attribution": "",
+            "source": "CANDIDATE"
+          }
+        ]
+      },
+      "nli": null,
+      "relation": {
+        "status": "REVIEW_REQUIRED",
+        "reason": "OUTSIDE_GRAMMAR",
+        "contract": "rewrite",
+        "authorized_for_save": false,
+        "parsed_before": false,
+        "parsed_after": false
+      },
+      "metrics": [
+        [
+          "GE-01 工单系统的导出功能向谁开放？",
+          0,
+          null,
+          -1
+        ],
+        [
+          "GE-01 导出表是否包含附件？",
+          0,
+          null,
+          0
+        ],
+        [
+          "GE-02 工单系统的导出功能向谁开放？",
+          0,
+          null,
+          0
+        ],
+        [
+          "GE-02 导出表是否包含附件？",
+          0,
+          null,
+          0
+        ]
+      ]
+    },
+    {
+      "method": "仅分段",
+      "strategy": null,
+      "operation": "仅分段",
+      "status": "PASS",
+      "text": "# 工单归档指南\n\n客服团队每月整理一次已关闭的工单。\n\n导出的清单用于核对处理时长，原始附件仍保存在工单系统中。\n\n工单系统的导出功能只向项目管理员开放，普通成员需要向所在项目的管理员提交申请。管理员可以按关闭日期筛选工单。导出表不包含客户留言中的附件。",
+      "diff": [
+        "--- original",
+        "+++ candidate",
+        "@@ -3 +3,3 @@",
+        "-客服团队每月整理一次已关闭的工单。导出的清单用于核对处理时长，原始附件仍保存在工单系统中。",
+        "+客服团队每月整理一次已关闭的工单。",
+        "+",
+        "+导出的清单用于核对处理时长，原始附件仍保存在工单系统中。"
+      ],
+      "reason": "研究对照，不能自动采用",
+      "scope_cues_before": [
+        "客服团队每月整理一次已关闭的工单",
+        "导出的清单用于核对处理时长，原始附件仍保存在工单系统中",
+        "工单系统的导出功能只向项目管理员开放，普通成员需要向所在项目的管理员提交申请",
+        "管理员可以按关闭日期筛选工单",
+        "导出表不包含客户留言中的附件"
+      ],
+      "scope_cues_after": [
+        "客服团队每月整理一次已关闭的工单",
+        "导出的清单用于核对处理时长，原始附件仍保存在工单系统中",
+        "工单系统的导出功能只向项目管理员开放，普通成员需要向所在项目的管理员提交申请",
+        "管理员可以按关闭日期筛选工单",
+        "导出表不包含客户留言中的附件"
+      ],
+      "wp13": {
+        "status": "PASS",
+        "findings": [],
+        "alignment": [
+          {
+            "candidate": [
+              22,
+              73
+            ],
+            "evidence": [
+              [
+                "RETAINED_DOCUMENT",
+                22,
+                73
+              ]
+            ]
+          },
+          {
+            "candidate": [
+              75,
+              159
+            ],
+            "evidence": [
+              [
+                "RETAINED_DOCUMENT",
+                73,
+                157
+              ]
+            ]
+          },
+          {
+            "candidate": [
+              161,
+              278
+            ],
+            "evidence": [
+              [
+                "RETAINED_DOCUMENT",
+                159,
+                276
+              ]
+            ]
+          },
+          {
+            "candidate": [
+              278,
+              323
+            ],
+            "evidence": [
+              [
+                "RETAINED_DOCUMENT",
+                276,
+                321
+              ]
+            ]
+          },
+          {
+            "candidate": [
+              323,
+              368
+            ],
+            "evidence": [
+              [
+                "RETAINED_DOCUMENT",
+                321,
+                366
+              ]
+            ]
+          }
+        ],
+        "rule_status": "PASS",
+        "patch_status": "MATCH",
+        "source_facts": [
+          {
+            "text": "客服团队每月整理一次已关闭的工单。",
+            "start": 22,
+            "end": 73,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "客服团队每月整理一次已关闭的工单",
+            "quantities": [],
+            "attribution": "",
+            "source": "SOURCE"
+          },
+          {
+            "text": "导出的清单用于核对处理时长，原始附件仍保存在工单系统中。",
+            "start": 73,
+            "end": 157,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "导出的清单用于核对处理时长,原始附件仍保存在工单系统中",
+            "quantities": [],
+            "attribution": "",
+            "source": "SOURCE"
+          },
+          {
+            "text": "工单系统的导出功能只向项目管理员开放，普通成员需要向所在项目的管理员提交申请。",
+            "start": 159,
+            "end": 276,
+            "context": [],
+            "owner": "工单系统的导出功能只向项目管理员",
+            "relation": "开放",
+            "object": ",普通成员需要向所在项目的管理员提交申请",
+            "quantities": [],
+            "attribution": "",
+            "source": "SOURCE"
+          },
+          {
+            "text": "管理员可以按关闭日期筛选工单。",
+            "start": 276,
+            "end": 321,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "管理员可以按关闭日期筛选工单",
+            "quantities": [],
+            "attribution": "",
+            "source": "SOURCE"
+          },
+          {
+            "text": "导出表不包含客户留言中的附件。",
+            "start": 321,
+            "end": 366,
+            "context": [],
+            "owner": "导出表",
+            "relation": "不包含",
+            "object": "客户留言中的附件",
+            "quantities": [],
+            "attribution": "",
+            "source": "SOURCE"
+          }
+        ],
+        "candidate_facts": [
+          {
+            "text": "客服团队每月整理一次已关闭的工单。",
+            "start": 22,
+            "end": 73,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "客服团队每月整理一次已关闭的工单",
+            "quantities": [],
+            "attribution": "",
+            "source": "CANDIDATE"
+          },
+          {
+            "text": "导出的清单用于核对处理时长，原始附件仍保存在工单系统中。",
+            "start": 75,
+            "end": 159,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "导出的清单用于核对处理时长,原始附件仍保存在工单系统中",
+            "quantities": [],
+            "attribution": "",
+            "source": "CANDIDATE"
+          },
+          {
+            "text": "工单系统的导出功能只向项目管理员开放，普通成员需要向所在项目的管理员提交申请。",
+            "start": 161,
+            "end": 278,
+            "context": [],
+            "owner": "工单系统的导出功能只向项目管理员",
+            "relation": "开放",
+            "object": ",普通成员需要向所在项目的管理员提交申请",
+            "quantities": [],
+            "attribution": "",
+            "source": "CANDIDATE"
+          },
+          {
+            "text": "管理员可以按关闭日期筛选工单。",
+            "start": 278,
+            "end": 323,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "管理员可以按关闭日期筛选工单",
+            "quantities": [],
+            "attribution": "",
+            "source": "CANDIDATE"
+          },
+          {
+            "text": "导出表不包含客户留言中的附件。",
+            "start": 323,
+            "end": 368,
+            "context": [],
+            "owner": "导出表",
+            "relation": "不包含",
+            "object": "客户留言中的附件",
+            "quantities": [],
+            "attribution": "",
+            "source": "CANDIDATE"
+          }
+        ]
+      },
+      "nli": null,
+      "relation": {
+        "status": "REVIEW_REQUIRED",
+        "reason": "OUTSIDE_GRAMMAR",
+        "contract": "rewrite",
+        "authorized_for_save": false,
+        "parsed_before": false,
+        "parsed_after": false
+      },
+      "metrics": [
+        [
+          "GE-01 工单系统的导出功能向谁开放？",
+          0,
+          null,
+          0
+        ],
+        [
+          "GE-01 导出表是否包含附件？",
+          0,
+          null,
+          0
+        ],
+        [
+          "GE-02 工单系统的导出功能向谁开放？",
+          0,
+          null,
+          0
+        ],
+        [
+          "GE-02 导出表是否包含附件？",
+          0,
+          null,
+          0
+        ]
+      ]
+    }
+  ]
+}

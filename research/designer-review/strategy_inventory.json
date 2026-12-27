@@ -1,0 +1,2212 @@
+[
+  {
+    "definition": {
+      "schema_version": "geo_dsl_v1.1",
+      "strategy_id": "STR_CORE_0001",
+      "version": "1.0.0",
+      "name": "结论前置",
+      "mechanism_spec": {
+        "summary": "利用大模型长上下文首位注意力偏置（Primacy Bias）及搜索摘要首屏截断窗口，降低生成抽取成本",
+        "target_defects": [
+          "gap_01"
+        ],
+        "expected_effect_axes": [
+          "`F_ART_08`（0→1）、`F_ART_03`（首屏实体覆率上升）、`F_QRY_01`（首屏检索对齐）"
+        ],
+        "known_risks": [
+          "削弱品牌故事性或长文叙事过渡；部分信息型页面若首屏剧透全部答案可能降低用户继续向下阅读时长"
+        ]
+      },
+      "conditions": {
+        "applicable_all": [
+          {
+            "field": "x_art.F_ART_08",
+            "op": "EQ",
+            "value": 0
+          },
+          {
+            "field": "ctx.existing_conclusion",
+            "op": "EQ",
+            "value": true
+          }
+        ],
+        "exclusion_any": [
+          {
+            "field": "ctx.protected_lead",
+            "op": "EQ",
+            "value": true
+          },
+          {
+            "field": "ctx.protected_genre",
+            "op": "EQ",
+            "value": true
+          }
+        ]
+      },
+      "fact_requirements": {
+        "requires_new_facts": false,
+        "required_fact_types": [],
+        "min_source_tier": "NONE"
+      },
+      "graph_relations": {
+        "conflicts_with": [
+          "STR_CORE_0018"
+        ],
+        "requires_prior": [],
+        "precedence_rank": 50
+      },
+      "execution_program": {
+        "primitives": [
+          "LEAD_ANSWER_SYNTHESIS"
+        ],
+        "edit_scope": "lead_paragraph",
+        "slot_instruction_template": "① 从后文抽取已核验主结论句与适用条件；② 在首段前 250 字内按“主语实体 + 核心结论 + 适用前提”重组 2–3 句；③ 保留原文核心实体词与专业术语；④ 校验总改幅 `<= 0.10` 且无新增事实"
+      },
+      "hard_constraints": {
+        "respect_frozen_blocks": true,
+        "no_fact_mutation": true,
+        "max_edit_ratio": 0.1,
+        "max_shrink_ratio": 0.15
+      },
+      "model_attributes": {
+        "edit_cost": 0.02,
+        "action_layer": "structure",
+        "is_noop": false,
+        "is_technical_only": false
+      }
+    },
+    "metadata": {
+      "problem_id": "gap_01",
+      "operation_ids": [
+        "OP_01A",
+        "OP_01B",
+        "OP_01C"
+      ],
+      "historical_id": "STR_01",
+      "research_name": "结论前置",
+      "applicable_genres": "评测、选型指南、教程、白皮书、政策解读（`F_ART_02 ∈ {0,1,2,3,5}`）",
+      "query_intents": "全意图（`definition / comparison / howto / troubleshooting / review`）",
+      "platform_hypothesis": "跨 8 平台通用假设（待分平台实测验证）",
+      "verification": "修改后重新提取 `F_ART_08 == 1`、首段 ≤ 250 字含核心结论、核心实体未丢失、闭卷事实冲突 = 0",
+      "rollback": "触发 `E01/E04` 事实失真、本地重排分较原稿下降超阈值（如 >5%），或上线后自然点击显著下跌",
+      "failure_handling": "将后文“特定工况下达 ±0.5 μm”的限定前提省去，在首段简写为“精度高达 ±0.5 μm”，导致断章取义（`E04`）",
+      "edit_boundary": "仅允许在首段前 250 字内重写导语并提炼已有结论，原背景铺垫可后移至第 2 节",
+      "prohibited_edits": "严禁改动 `immutable_block_ids`、严禁删减核心品牌/型号词、严禁夸大结论语气或添加原稿无依据的新判断",
+      "operation_risk_levels": [
+        "中低",
+        "低"
+      ],
+      "recorded_inputs": [
+        "F_ART_02",
+        "F_ART_03",
+        "F_ART_08",
+        "F_ART_16",
+        "F_HIST_C01",
+        "F_QRY_01",
+        "F_RSK_C01",
+        "F_RSK_C03"
+      ],
+      "status_category": "CONTENT",
+      "parameter_version": "phase10-wp09-draft-v1",
+      "max_added_chars": 150,
+      "parameter_source": "phase10 appendix C / chapter 5; uncalibrated",
+      "predicate_source": "phase9 9B-3 §3.2; phase10 chapter 5 / appendix F; WP09 typed projection",
+      "source_reference": "phase9 9B-3 §3.2; phase10 chapter 5 / card 01",
+      "related_problem_ids": [
+        "DEF_MISSING_LEAD_ANSWER"
+      ]
+    },
+    "research_evidence": {
+      "kind": "RESEARCH_HYPOTHESIS",
+      "reported_grade": "E1",
+      "references": "Liu et al. (TACL 2024) *Lost in the Middle*；李彤等 (《软件学报》2026) *CNGEO*",
+      "scope_limitations": "属长上下文注意力与纯生成间接/模拟证据，尚未经本项目真实中文多平台独立单因素 RCT 证实",
+      "project_effect_verified": false,
+      "project_evidence_level": null
+    },
+    "strategy_id": "STR_CORE_0001",
+    "name": "结论前置",
+    "version": "1.0.0",
+    "operation_ids": [
+      "OP_01A",
+      "OP_01B",
+      "OP_01C"
+    ]
+  },
+  {
+    "definition": {
+      "schema_version": "geo_dsl_v1.1",
+      "strategy_id": "STR_CORE_0002",
+      "version": "1.0.0",
+      "name": "结构化摘要",
+      "mechanism_spec": {
+        "summary": "在文档顶部构造高密度、语义自包含的摘要切片，覆盖各核心 H2 要点并显式标明适用范围",
+        "target_defects": [
+          "gap_02"
+        ],
+        "expected_effect_axes": [
+          "`F_STR_C03`（0→≥0.8）、`F_ART_08`（间接改善）、`F_ART_04`（首屏实词密度）"
+        ],
+        "known_risks": [
+          "首屏篇幅拉长；在传统 SEO 页面可能分流页面深度点击"
+        ]
+      },
+      "conditions": {
+        "applicable_all": [
+          {
+            "field": "ctx.char_count",
+            "op": "GT",
+            "value": 2500
+          },
+          {
+            "field": "ctx.has_structured_summary",
+            "op": "EQ",
+            "value": false
+          }
+        ],
+        "exclusion_any": [
+          {
+            "field": "ctx.high_traffic",
+            "op": "EQ",
+            "value": true
+          },
+          {
+            "field": "ctx.protected_lead",
+            "op": "EQ",
+            "value": true
+          }
+        ]
+      },
+      "fact_requirements": {
+        "requires_new_facts": false,
+        "required_fact_types": [],
+        "min_source_tier": "NONE"
+      },
+      "graph_relations": {
+        "conflicts_with": [
+          "STR_CORE_0018"
+        ],
+        "requires_prior": [],
+        "precedence_rank": 55
+      },
+      "execution_program": {
+        "primitives": [
+          "INSERT_EXEC_SUMMARY"
+        ],
+        "edit_scope": "lead_paragraph",
+        "slot_instruction_template": "① 扫描正文已调整完毕的各 H2 小节（建议在结构/事实策略之后执行）；② 每节提炼 1 条含具体主体与结论的原子要点；③ 补充 1 句适用范围边界；④ 逐条核验与正文 100% 一致"
+      },
+      "hard_constraints": {
+        "respect_frozen_blocks": true,
+        "no_fact_mutation": true,
+        "max_edit_ratio": 0.1,
+        "max_shrink_ratio": 0.1
+      },
+      "model_attributes": {
+        "edit_cost": 0.03,
+        "action_layer": "structure",
+        "is_noop": false,
+        "is_technical_only": false
+      }
+    },
+    "metadata": {
+      "problem_id": "gap_02",
+      "operation_ids": [
+        "OP_02A",
+        "OP_02B",
+        "OP_02C",
+        "OP_02D"
+      ],
+      "historical_id": "STR_02",
+      "research_name": "结构化摘要",
+      "applicable_genres": "深度白皮书、长评测、行业研报、政策汇编（`char_count > 2500`）",
+      "query_intents": "`definition / comparison / review`（信息综览与对比类）",
+      "platform_hypothesis": "CNGEO 在文心/DeepSeek/通义/豆包固定 5 源模拟有效；海外高自然流量页存在点击下跌反例，须分场景谨慎使用",
+      "verification": "摘要长度 ≤ 200 字、覆盖 ≥ 70% 核心 H2 主题、独立可读、闭卷核验 0 幻觉",
+      "rollback": "摘要与正文出现数值/范围不一致，或官网观测窗口内自然点击 `M13` 显著下滑",
+      "failure_handling": "某高流量旅游/攻略站（如 SearchPilot 披露的 Omio 案例）在首屏添加 TL;DR 摘要框，导致传统搜索零点击上升、自然点击率下跌 6.5%",
+      "edit_boundary": "插入 3–5 条要点框（≤200 字），每条绑定具体主语、数据/结论与适用范围",
+      "prohibited_edits": "严禁改动正文冻结块；严禁写成无信息量的“本文将介绍三个方面”式目录废话",
+      "operation_risk_levels": [
+        "低"
+      ],
+      "recorded_inputs": [
+        "F_ART_04",
+        "F_ART_08",
+        "F_ART_16",
+        "F_HIST_C01",
+        "F_STR_C03"
+      ],
+      "status_category": "CONTENT",
+      "parameter_version": "phase10-wp09-draft-v1",
+      "max_added_chars": 260,
+      "parameter_source": "phase10 appendix C / chapter 5; uncalibrated",
+      "predicate_source": "phase9 9B-3 §3.2; phase10 chapter 5 / appendix F; WP09 typed projection",
+      "source_reference": "phase9 9B-3 §3.2; phase10 chapter 5 / card 02",
+      "related_problem_ids": [
+        "DEF_LONG_DOC_NO_SUMMARY"
+      ]
+    },
+    "research_evidence": {
+      "kind": "RESEARCH_HYPOTHESIS",
+      "reported_grade": "E1",
+      "references": "李彤等 (《软件学报》2026) *CNGEO*；SearchPilot (2026) 115 项线上 AI 分割测试；Chen & Koudas (2026)",
+      "scope_limitations": "仅适合长文低自然流量/新稿或第三方知识载体（知乎/公众号）；严禁无脑套用于官网高点击核心页",
+      "project_effect_verified": false,
+      "project_evidence_level": null
+    },
+    "strategy_id": "STR_CORE_0002",
+    "name": "结构化摘要",
+    "version": "1.0.0",
+    "operation_ids": [
+      "OP_02A",
+      "OP_02B",
+      "OP_02C",
+      "OP_02D"
+    ]
+  },
+  {
+    "definition": {
+      "schema_version": "geo_dsl_v1.1",
+      "strategy_id": "STR_CORE_0003",
+      "version": "1.0.0",
+      "name": "独立问答块",
+      "mechanism_spec": {
+        "summary": "围绕 `F_QRY_02` 最薄弱子问构造“真实问句 + 直接实证答案 + 边界/出处”的独立自足问答块",
+        "target_defects": [
+          "gap_03"
+        ],
+        "expected_effect_axes": [
+          "`F_QRY_02`（薄弱子问重排分）、`F_ART_12`（0→1，仅高密度有效）"
+        ],
+        "known_risks": [
+          "若页面退化为纯碎片化 Q&A 列表，在部分强调深度连贯综述的引擎上吸收率反降"
+        ]
+      },
+      "conditions": {
+        "applicable_all": [
+          {
+            "field": "x_art.F_ART_12",
+            "op": "EQ",
+            "value": 0
+          },
+          {
+            "field": "ctx.uncovered_subquery",
+            "op": "EQ",
+            "value": true
+          }
+        ],
+        "exclusion_any": []
+      },
+      "fact_requirements": {
+        "requires_new_facts": true,
+        "required_fact_types": [
+          "verified_qa_fact"
+        ],
+        "min_source_tier": "B"
+      },
+      "graph_relations": {
+        "conflicts_with": [
+          "STR_CORE_0018"
+        ],
+        "requires_prior": [
+          "STR_CORE_0013"
+        ],
+        "precedence_rank": 60
+      },
+      "execution_program": {
+        "primitives": [
+          "APPEND_GROUNDED_QA"
+        ],
+        "edit_scope": "tail_section",
+        "slot_instruction_template": "① 识别 `F_QRY_02` 得分最低的 2–3 条未覆盖子问；② 检索 `FactRepository` 匹配有效 `fact_id`（无匹配则跳过该问）；③ 生成直答型问答对并内联实体全称与出处；④ 校验改幅 `<= 0.12`"
+      },
+      "hard_constraints": {
+        "respect_frozen_blocks": true,
+        "no_fact_mutation": true,
+        "max_edit_ratio": 0.12,
+        "max_shrink_ratio": 0.05
+      },
+      "model_attributes": {
+        "edit_cost": 0.03,
+        "action_layer": "structure",
+        "is_noop": false,
+        "is_technical_only": false
+      }
+    },
+    "metadata": {
+      "problem_id": "gap_03",
+      "operation_ids": [
+        "OP_03A",
+        "OP_03B",
+        "OP_03C"
+      ],
+      "historical_id": "STR_03",
+      "research_name": "独立问答块",
+      "applicable_genres": "产品页、选型指南、课程介绍、政策问答页",
+      "query_intents": "`howto / troubleshooting / comparison`（问答与排异类）",
+      "platform_hypothesis": "跨平台有条件假设（**高度警惕空壳 FAQ 无效反证**）",
+      "verification": "新增每条问答均绑定 ≥1 个 `authorized_fact_id`，且薄弱子问本地重排分较原稿提升",
+      "rollback": "出现无源编造回答（`E01`）或冗余比 `F_ART_14` 超过 0.35",
+      "failure_handling": "批量给网页塞入“为什么选我们？因为我们专业靠谱”类空壳 FAQ，Chen & Koudas (2026) 实证此类表面 FAQ 几乎零增量，甚至拉低专业可信度",
+      "edit_boundary": "仅追加 2–4 组高事实密度问答，每组回答 60–150 字且显式绑定主体与口径",
+      "prohibited_edits": "严禁改动正文冻结块；严禁把已存在于正文首屏的常识原封复制成凑字数 FAQ",
+      "operation_risk_levels": [
+        "中",
+        "低"
+      ],
+      "recorded_inputs": [
+        "F_ART_12",
+        "F_ART_14",
+        "F_ART_16",
+        "F_FCT_C05",
+        "F_QRY_02"
+      ],
+      "status_category": "CONTENT",
+      "parameter_version": "phase10-wp09-draft-v1",
+      "max_added_chars": 400,
+      "parameter_source": "phase10 appendix C / chapter 5; uncalibrated",
+      "predicate_source": "phase9 9B-3 §3.2; phase10 chapter 5 / appendix F; WP09 typed projection",
+      "source_reference": "phase9 9B-3 §3.2; phase10 chapter 5 / card 03",
+      "related_problem_ids": [
+        "DEF_GENRE_MISMATCH",
+        "DEF_SUBQUERY_BLIND_SPOT"
+      ]
+    },
+    "research_evidence": {
+      "kind": "RESEARCH_HYPOTHESIS",
+      "reported_grade": "E1",
+      "references": "Chen & Koudas (2026, `arXiv:2610.15033`)；Terra & Cortiz (2026, `arXiv:2612.03698`) Query Fan-Out；CNGEO (2026)",
+      "scope_limitations": "**严格限定于“补齐未覆盖的高价值真实子问事实”**，严禁作为无事实时的装饰性策略",
+      "project_effect_verified": false,
+      "project_evidence_level": null
+    },
+    "strategy_id": "STR_CORE_0003",
+    "name": "独立问答块",
+    "version": "1.0.0",
+    "operation_ids": [
+      "OP_03A",
+      "OP_03B",
+      "OP_03C"
+    ]
+  },
+  {
+    "definition": {
+      "schema_version": "geo_dsl_v1.1",
+      "strategy_id": "STR_CORE_0004",
+      "version": "1.0.0",
+      "name": "横向参数对比",
+      "mechanism_spec": {
+        "summary": "原生 Markdown/HTML 表格在结构上显式锁死行列坐标，显著提升结构优先抽取与多实体对比问答的采纳准确率",
+        "target_defects": [
+          "gap_04"
+        ],
+        "expected_effect_axes": [
+          "`F_ART_11`（0→≥0.9）、`F_ART_09`（碎片化下降）、`F_EXT_C04`（单位条件绑定上升）"
+        ],
+        "known_risks": [
+          "列数过多（>6 列）在移动端网页溢出影响人类阅读体验"
+        ]
+      },
+      "conditions": {
+        "applicable_all": [
+          {
+            "field": "x_art.F_ART_11",
+            "op": "EQ",
+            "value": 0
+          },
+          {
+            "field": "query.intent_type",
+            "op": "EQ",
+            "value": "comparison"
+          }
+        ],
+        "exclusion_any": []
+      },
+      "fact_requirements": {
+        "requires_new_facts": true,
+        "required_fact_types": [
+          "numeric_spec"
+        ],
+        "min_source_tier": "B"
+      },
+      "graph_relations": {
+        "conflicts_with": [
+          "STR_CORE_0018"
+        ],
+        "requires_prior": [
+          "STR_CORE_0013"
+        ],
+        "precedence_rank": 30
+      },
+      "execution_program": {
+        "primitives": [
+          "RENDER_SPEC_TABLE"
+        ],
+        "edit_scope": "table_insert",
+        "slot_instruction_template": "① 汇总授权 `numeric_spec` 原子事实；② 统一各列单位写入列头（如 `重复精度(μm)`）；③ 渲染标准 GFM 表格（缺失值显式标“未公开”）；④ 紧贴表格下方添加表注（年份、工况、出处）；⑤ 逐格比对数值与 `factual_claims` 100% 吻合"
+      },
+      "hard_constraints": {
+        "respect_frozen_blocks": true,
+        "no_fact_mutation": true,
+        "max_edit_ratio": 0.15,
+        "max_shrink_ratio": 0.1
+      },
+      "model_attributes": {
+        "edit_cost": 0.04,
+        "action_layer": "fact",
+        "is_noop": false,
+        "is_technical_only": false
+      }
+    },
+    "metadata": {
+      "problem_id": "gap_04",
+      "operation_ids": [
+        "OP_04A",
+        "OP_04B",
+        "OP_04C",
+        "OP_04D"
+      ],
+      "historical_id": "STR_04",
+      "research_name": "横向参数对比",
+      "applicable_genres": "产品参数页、评测对比文、课程班型对比、软件版本对比、政策条件对照",
+      "query_intents": "`comparison / review`（对比决策与评测选型）",
+      "platform_hypothesis": "跨 8 平台高优先级候选（`LIVE-GEO` 实网结构优先策略表现最强）",
+      "verification": "Document IR 成功解析 `table_payload`、列头含单位、逐格数值闭卷核验 100% 通过",
+      "rollback": "任一单元格数值/归属错误（`E04`）或编造未公开参数（`E01`）",
+      "failure_handling": "为了凑齐 3 个竞品对比表，LLM 凭参数记忆填入了竞品早已过时的旧价格，引发虚假宣传与事实门控熔断（`E01/E05`）",
+      "edit_boundary": "构造 ≤ 5 列标准 Markdown 对比表 + 1 行表注（写明测试口径/年份/出处），保留原正文解读",
+      "prohibited_edits": "严禁改动任何原始数值精度与正负号；严禁篡改冻结数据块；严禁凭空补全缺失竞品参数",
+      "operation_risk_levels": [
+        "中",
+        "中高",
+        "低"
+      ],
+      "recorded_inputs": [
+        "F_ART_06",
+        "F_ART_09",
+        "F_ART_11",
+        "F_EXT_C04",
+        "F_FCT_C05"
+      ],
+      "status_category": "CONTENT",
+      "parameter_version": "phase10-wp09-draft-v1",
+      "max_added_chars": 450,
+      "parameter_source": "phase10 appendix C / chapter 5; uncalibrated",
+      "predicate_source": "phase9 9B-3 §3.2; phase10 chapter 5 / appendix F; WP09 typed projection",
+      "source_reference": "phase9 9B-3 §3.2; phase10 chapter 5 / card 04",
+      "related_problem_ids": [
+        "DEF_GENRE_MISMATCH",
+        "DEF_MISSING_SPEC_TABLE"
+      ]
+    },
+    "research_evidence": {
+      "kind": "RESEARCH_HYPOTHESIS",
+      "reported_grade": "E1",
+      "references": "Kong et al. (2026, `arXiv:2611.01126`) *LIVE-GEO*；Aggarwal et al. (KDD 2024) Statistics Addition",
+      "scope_limitations": "仅适用于存在真实可核验多维参数的对比/选型内容；中文六平台单因素净增量待测",
+      "project_effect_verified": false,
+      "project_evidence_level": null
+    },
+    "strategy_id": "STR_CORE_0004",
+    "name": "横向参数对比",
+    "version": "1.0.0",
+    "operation_ids": [
+      "OP_04A",
+      "OP_04B",
+      "OP_04C",
+      "OP_04D"
+    ]
+  },
+  {
+    "definition": {
+      "schema_version": "geo_dsl_v1.1",
+      "strategy_id": "STR_CORE_0005",
+      "version": "1.0.0",
+      "name": "事实定义句",
+      "mechanism_spec": {
+        "summary": "构造符合知识图谱三元组与百科抽取模式的单句定义（主体 + 类别 + 核心功能/边界），提升定义类问答直接引用概率",
+        "target_defects": [
+          "gap_05"
+        ],
+        "expected_effect_axes": [
+          "`F_EXT_C01`（0→1）、`F_SEM_C03`（实体消歧度）、`F_QRY_01`"
+        ],
+        "known_risks": [
+          "在轻松口语风格的公众号文章中，过于教科书化的定义句略显呆板"
+        ]
+      },
+      "conditions": {
+        "applicable_all": [
+          {
+            "field": "ctx.has_definition",
+            "op": "EQ",
+            "value": false
+          },
+          {
+            "field": "query.intent_type",
+            "op": "EQ",
+            "value": "definition"
+          }
+        ],
+        "exclusion_any": []
+      },
+      "fact_requirements": {
+        "requires_new_facts": true,
+        "required_fact_types": [
+          "official_definition"
+        ],
+        "min_source_tier": "B"
+      },
+      "graph_relations": {
+        "conflicts_with": [
+          "STR_CORE_0018"
+        ],
+        "requires_prior": [],
+        "precedence_rank": 20
+      },
+      "execution_program": {
+        "primitives": [
+          "INSERT_CANONICAL_DEF"
+        ],
+        "edit_scope": "lead_paragraph",
+        "slot_instruction_template": "① 定位目标核心概念/产品首现块；② 核查授权 `official_definition`；③ 按“【全称（英文/缩写）】是指用于【场景】的【上位类别】，其核心特征为【客观机制】”构造单句；④ 校验无夸张修饰词"
+      },
+      "hard_constraints": {
+        "respect_frozen_blocks": true,
+        "no_fact_mutation": true,
+        "max_edit_ratio": 0.08,
+        "max_shrink_ratio": 0.05
+      },
+      "model_attributes": {
+        "edit_cost": 0.02,
+        "action_layer": "meta",
+        "is_noop": false,
+        "is_technical_only": false
+      }
+    },
+    "metadata": {
+      "problem_id": "gap_05",
+      "operation_ids": [
+        "OP_05A",
+        "OP_05B",
+        "OP_05C"
+      ],
+      "historical_id": "STR_05",
+      "research_name": "事实定义句",
+      "applicable_genres": "百科词条、技术白皮书、科普文、新产品/新政策说明",
+      "query_intents": "`definition`（定义解释类，“什么是 X”“X 是干什么的”）",
+      "platform_hypothesis": "跨 8 平台通用假设（尤其适用于百科/技术概念问答）",
+      "verification": "`F_EXT_C01 == 1`、定义句主语为标准全称、闭卷事实零冲突",
+      "rollback": "定义与官方/国标口径不符，或被人工审校判定为营销伪定义",
+      "failure_handling": "对专有技术概念自行发挥定义，与国家标准术语偏差导致行业专家判错（`E01`）",
+      "edit_boundary": "插入或改写 1–2 句标准定义（40–90 字），不改变后文展开逻辑",
+      "prohibited_edits": "严禁篡改冻结标准定义；严禁把营销口号伪装成客观定义（如“X 是行业最领先的……”）",
+      "operation_risk_levels": [
+        "中",
+        "低"
+      ],
+      "recorded_inputs": [
+        "F_ART_03",
+        "F_ART_16",
+        "F_EXT_C01",
+        "F_QRY_01",
+        "F_RSK_C01",
+        "F_SEM_C03"
+      ],
+      "status_category": "CONTENT",
+      "parameter_version": "phase10-wp09-draft-v1",
+      "max_added_chars": 120,
+      "parameter_source": "phase10 appendix C / chapter 5; uncalibrated",
+      "predicate_source": "phase9 9B-3 §3.2; phase10 chapter 5 / appendix F; WP09 typed projection",
+      "source_reference": "phase9 9B-3 §3.2; phase10 chapter 5 / card 05",
+      "related_problem_ids": [
+        "DEF_MISSING_DEFINITION"
+      ]
+    },
+    "research_evidence": {
+      "kind": "RESEARCH_HYPOTHESIS",
+      "reported_grade": "E1",
+      "references": "`9B-3` §3.2；面向信息抽取的定义句识别研究",
+      "scope_limitations": "强依赖 `definition` 意图查询；对纯经验分享或情感类查询无显著价值",
+      "project_effect_verified": false,
+      "project_evidence_level": null
+    },
+    "strategy_id": "STR_CORE_0005",
+    "name": "事实定义句",
+    "version": "1.0.0",
+    "operation_ids": [
+      "OP_05A",
+      "OP_05B",
+      "OP_05C"
+    ]
+  },
+  {
+    "definition": {
+      "schema_version": "geo_dsl_v1.1",
+      "strategy_id": "STR_CORE_0006",
+      "version": "1.0.0",
+      "name": "数值与条件绑定",
+      "mechanism_spec": {
+        "summary": "在单句/单切片内形成完整“主体 + 数值 + 单位 + 工况/样本条件”自足证据单元，阻断切片语义断裂",
+        "target_defects": [
+          "gap_06"
+        ],
+        "expected_effect_axes": [
+          "`F_EXT_C04`（上升）、`F_ART_09`（下降）、`M08 事实正确采纳率`、`M09 引文支撑度`"
+        ],
+        "known_risks": [
+          "单个句子信息密度高、句式略长（需配合 `F_RSK_C02` 控制单句 ≤ 65 字）"
+        ]
+      },
+      "conditions": {
+        "applicable_all": [
+          {
+            "field": "x_art.F_ART_06",
+            "op": "GT",
+            "value": 0
+          },
+          {
+            "field": "x_art.F_ART_09",
+            "op": "GT",
+            "value": 0.5
+          }
+        ],
+        "exclusion_any": []
+      },
+      "fact_requirements": {
+        "requires_new_facts": true,
+        "required_fact_types": [
+          "condition_spec"
+        ],
+        "min_source_tier": "B"
+      },
+      "graph_relations": {
+        "conflicts_with": [
+          "STR_CORE_0018"
+        ],
+        "requires_prior": [],
+        "precedence_rank": 25
+      },
+      "execution_program": {
+        "primitives": [
+          "BIND_VALUE_CONDITION"
+        ],
+        "edit_scope": "target_paragraphs",
+        "slot_instruction_template": "① 定位裸数值句（缺单位或条件在 2 段以外）；② 从正文后段或 `scope_conditions` 提取合法条件；③ 在数值同句以括号或状语绑定（如“在 25℃ 标准白陶瓷靶面下，n=50 次实测”）；④ 核验不超改幅 `0.10` 且无事实变化"
+      },
+      "hard_constraints": {
+        "respect_frozen_blocks": true,
+        "no_fact_mutation": true,
+        "max_edit_ratio": 0.1,
+        "max_shrink_ratio": 0.05
+      },
+      "model_attributes": {
+        "edit_cost": 0.02,
+        "action_layer": "fact",
+        "is_noop": false,
+        "is_technical_only": false
+      }
+    },
+    "metadata": {
+      "problem_id": "gap_06",
+      "operation_ids": [
+        "OP_06A",
+        "OP_06B",
+        "OP_06C"
+      ],
+      "historical_id": "STR_06",
+      "research_name": "数值与条件绑定",
+      "applicable_genres": "评测文、技术白皮书、科研报告、课程通过率/上岸数据说明、政策标准",
+      "query_intents": "`comparison / review / troubleshooting`",
+      "platform_hypothesis": "跨 8 平台高可信度通用假设",
+      "verification": "`F_EXT_C04` 提升、`F_ART_09` 降低、闭卷核验全部条件-数值归属正确",
+      "rollback": "条件归属错配（`E04`）或长句比例飙升致可读性显著恶化",
+      "failure_handling": "误把另一款型号的测试温度条件张冠李戴绑定到当前型号数值上（`E04`）",
+      "edit_boundary": "仅在数值所在句补入单位、口径、样本量或测试环境，保持原数值不变",
+      "prohibited_edits": "严禁编造样本量或实验环境；严禁修改原始数字或将相对百分比改为百分点",
+      "operation_risk_levels": [
+        "中"
+      ],
+      "recorded_inputs": [
+        "F_ART_06",
+        "F_ART_09",
+        "F_EXT_C04"
+      ],
+      "status_category": "CONTENT",
+      "parameter_version": "phase10-wp09-draft-v1",
+      "max_added_chars": 200,
+      "parameter_source": "phase10 appendix C / chapter 5; uncalibrated",
+      "predicate_source": "phase9 9B-3 §3.2; phase10 chapter 5 / appendix F; WP09 typed projection",
+      "source_reference": "phase9 9B-3 §3.2; phase10 chapter 5 / card 06",
+      "related_problem_ids": [
+        "DEF_EVIDENCE_FRAG"
+      ]
+    },
+    "research_evidence": {
+      "kind": "RESEARCH_HYPOTHESIS",
+      "reported_grade": "E1",
+      "references": "Aloteibi (*Information* 2026) *Evidence Fragmentation*；Xu et al. (2026, `arXiv:2608.11390`) VCR；`LIVE-GEO` (2026) 数值忠实核查",
+      "scope_limitations": "仅限含客观量化数据的专业/评测/政策类文本；纯定性叙事不适用",
+      "project_effect_verified": false,
+      "project_evidence_level": null
+    },
+    "strategy_id": "STR_CORE_0006",
+    "name": "数值与条件绑定",
+    "version": "1.0.0",
+    "operation_ids": [
+      "OP_06A",
+      "OP_06B",
+      "OP_06C"
+    ]
+  },
+  {
+    "definition": {
+      "schema_version": "geo_dsl_v1.1",
+      "strategy_id": "STR_CORE_0007",
+      "version": "1.0.0",
+      "name": "时效与年份锚定",
+      "mechanism_spec": {
+        "summary": "在每个含时效数据的独立切片内嵌入精确绝对时间锚点，对齐中文引擎的高时效敏感排序（半衰期 39/68 天）",
+        "target_defects": [
+          "gap_07"
+        ],
+        "expected_effect_axes": [
+          "`F_ART_13`（<0.6→≥0.9）、`F_FCT_C02`（有效期健康度清晰化）"
+        ],
+        "known_risks": [
+          "表格列头变长可能在窄屏设备折行"
+        ]
+      },
+      "conditions": {
+        "applicable_all": [
+          {
+            "field": "x_art.F_ART_13",
+            "op": "LT",
+            "value": 0.6
+          },
+          {
+            "field": "x_art.F_ART_06",
+            "op": "GT",
+            "value": 0
+          }
+        ],
+        "exclusion_any": []
+      },
+      "fact_requirements": {
+        "requires_new_facts": true,
+        "required_fact_types": [
+          "temporal_metadata"
+        ],
+        "min_source_tier": "B"
+      },
+      "graph_relations": {
+        "conflicts_with": [
+          "STR_CORE_0018"
+        ],
+        "requires_prior": [],
+        "precedence_rank": 28
+      },
+      "execution_program": {
+        "primitives": [
+          "INLINE_TEMPORAL_ANCHOR"
+        ],
+        "edit_scope": "table_and_lead",
+        "slot_instruction_template": "① 扫描含相对时间词或无年份标注的数值块/表格；② 查询 `factual_claims.valid_period` 确认真实口径；③ 内联绝对年份与范围（如“2025 年复试线”）；④ 校验无 `E05` 伪造新鲜度违规"
+      },
+      "hard_constraints": {
+        "respect_frozen_blocks": true,
+        "no_fact_mutation": true,
+        "max_edit_ratio": 0.08,
+        "max_shrink_ratio": 0.1
+      },
+      "model_attributes": {
+        "edit_cost": 0.02,
+        "action_layer": "structure",
+        "is_noop": false,
+        "is_technical_only": false
+      }
+    },
+    "metadata": {
+      "problem_id": "gap_07",
+      "operation_ids": [
+        "OP_07A",
+        "OP_07B",
+        "OP_07C"
+      ],
+      "historical_id": "STR_07",
+      "research_name": "时效与年份锚定",
+      "applicable_genres": "政策规则、考研/招生分数线、产品报价、行业统计报告、软件版本说明",
+      "query_intents": "时效敏感类全意图（如“2026/2027 年……”“最新……”）",
+      "platform_hypothesis": "豆包、DeepSeek、Kimi、元宝、通义、文心、ChatGPT、Gemini（中文引擎实证强敏感）",
+      "verification": "`F_ART_13 >= 0.85`、消除关键块相对时间词、`E05` 核验为 0",
+      "rollback": "出现时间口径与 `valid_period` 不一致（`E05`）",
+      "failure_handling": "将 2024 年旧分数线强行改标为“2026 年最新分数线”以博取时效加权，触发 `E05` 一票否决",
+      "edit_boundary": "将“今年/最新/近期”替换为真实绝对年份（如“2025 年一志愿全日制”），在表头/段首注明统计截止日期",
+      "prohibited_edits": "严禁更改数据采集年份以冒充新鲜度；严禁修改冻结合同/公告文本",
+      "operation_risk_levels": [
+        "中（严防 `E05`）"
+      ],
+      "recorded_inputs": [
+        "F_ART_06",
+        "F_ART_13",
+        "F_FCT_C02",
+        "F_HIST_C03"
+      ],
+      "status_category": "CONTENT",
+      "parameter_version": "phase10-wp09-draft-v1",
+      "max_added_chars": 150,
+      "parameter_source": "phase10 appendix C / chapter 5; uncalibrated",
+      "predicate_source": "phase9 9B-3 §3.2; phase10 chapter 5 / appendix F; WP09 typed projection",
+      "source_reference": "phase9 9B-3 §3.2; phase10 chapter 5 / card 07",
+      "related_problem_ids": [
+        "DEF_FACT_CONFLICT",
+        "DEF_TEMPORAL_DETACHED"
+      ]
+    },
+    "research_evidence": {
+      "kind": "RESEARCH_HYPOTHESIS",
+      "reported_grade": "E1",
+      "references": "Tao et al. (2026, `arXiv:2607.15771`) *What Do Chinese-Language Generative Search Engines Cite and Surface?*",
+      "scope_limitations": "仅证明“时效锚定与新鲜度是中文平台显著观测因子”，单改写年份锚点的净因果效应仍待配对实验验证",
+      "project_effect_verified": false,
+      "project_evidence_level": null
+    },
+    "strategy_id": "STR_CORE_0007",
+    "name": "时效与年份锚定",
+    "version": "1.0.0",
+    "operation_ids": [
+      "OP_07A",
+      "OP_07B",
+      "OP_07C"
+    ]
+  },
+  {
+    "definition": {
+      "schema_version": "geo_dsl_v1.1",
+      "strategy_id": "STR_CORE_0008",
+      "version": "1.0.0",
+      "name": "证据就近引用",
+      "mechanism_spec": {
+        "summary": "消除证据碎片化，使单个检索切片同时携带“断言 + 真实权威出处”，既提升归因可信度又防止引擎幻觉挂链",
+        "target_defects": [
+          "gap_08"
+        ],
+        "expected_effect_axes": [
+          "`F_ART_07`（上升）、`F_ART_09`（下降）、`F_FCT_C04`（引用完整率上升）"
+        ],
+        "known_risks": [
+          "密集括号出处过多可能轻微打断纯叙事阅读流畅度（建议每段 ≤ 2 处核心出处）"
+        ]
+      },
+      "conditions": {
+        "applicable_all": [
+          {
+            "op": "OR",
+            "children": [
+              {
+                "field": "x_art.F_ART_09",
+                "op": "GT",
+                "value": 0.6
+              },
+              {
+                "op": "AND",
+                "children": [
+                  {
+                    "op": "NOT",
+                    "child": {
+                      "field": "x_art.F_ART_07",
+                      "op": "GE",
+                      "value": 0.6
+                    }
+                  },
+                  {
+                    "field": "ctx.has_price",
+                    "op": "EQ",
+                    "value": true
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "exclusion_any": []
+      },
+      "fact_requirements": {
+        "requires_new_facts": true,
+        "required_fact_types": [
+          "source_citation"
+        ],
+        "min_source_tier": "B"
+      },
+      "graph_relations": {
+        "conflicts_with": [
+          "STR_CORE_0018"
+        ],
+        "requires_prior": [],
+        "precedence_rank": 22
+      },
+      "execution_program": {
+        "primitives": [
+          "RELOCATE_SOURCE_NEAR"
+        ],
+        "edit_scope": "target_paragraphs",
+        "slot_instruction_template": "① 识别缺就近出处的客观断言块；② 从文档 `citations[]` 或 `client_materials` 匹配真实支持该断言的出处；③ 在主张同句嵌入“（来源：机构名《文档/报告名》，年份）”；④ 逐条做出处支持度核验（`E03 = 0`）"
+      },
+      "hard_constraints": {
+        "respect_frozen_blocks": true,
+        "no_fact_mutation": true,
+        "max_edit_ratio": 0.1,
+        "max_shrink_ratio": 0.05
+      },
+      "model_attributes": {
+        "edit_cost": 0.02,
+        "action_layer": "fact",
+        "is_noop": false,
+        "is_technical_only": false
+      }
+    },
+    "metadata": {
+      "problem_id": "gap_08",
+      "operation_ids": [
+        "OP_08A",
+        "OP_08B",
+        "OP_08C"
+      ],
+      "historical_id": "STR_08",
+      "research_name": "证据就近引用",
+      "applicable_genres": "评测、白皮书、行业研究、政策分析、医学/科普/教育资讯",
+      "query_intents": "全意图（尤以高风险 YMYL、B2B 选型、政策规则为重）",
+      "platform_hypothesis": "跨 8 平台通用假设（Aggarwal Cite Sources 在模拟环境显著正向）",
+      "verification": "`F_ART_07` 提升、`F_ART_09` 下降、全部新增出处通过 `source_material_id` / URL 真实性核查",
+      "rollback": "检出任一 `E02`（伪造来源）或 `E03`（来源不支持主张）",
+      "failure_handling": "把一篇仅研究英文模拟环境的论文出处就近挂到“国产六大平台全面有效”的主张后，构成严重来源错配（`E03`）",
+      "edit_boundary": "在断言所在句末或段内以内联括号/自然从句补充真实出处名称、编号与年份",
+      "prohibited_edits": "严禁杜撰任何链接、标准号或权威背书；严禁删除文末原有完整参考列表",
+      "operation_risk_levels": [
+        "中",
+        "中高"
+      ],
+      "recorded_inputs": [
+        "F_ART_07",
+        "F_ART_09",
+        "F_FCT_C04"
+      ],
+      "status_category": "CONTENT",
+      "parameter_version": "phase10-wp09-draft-v1",
+      "max_added_chars": 250,
+      "parameter_source": "phase10 appendix C / chapter 5; uncalibrated",
+      "predicate_source": "phase9 9B-3 §3.2; phase10 chapter 5 / appendix F; WP09 typed projection",
+      "source_reference": "phase9 9B-3 §3.2; phase10 chapter 5 / card 08",
+      "related_problem_ids": [
+        "DEF_UNSOURCED_CLAIMS",
+        "DEF_EVIDENCE_FRAG"
+      ]
+    },
+    "research_evidence": {
+      "kind": "RESEARCH_HYPOTHESIS",
+      "reported_grade": "E1",
+      "references": "Aggarwal et al. (KDD 2024) *Cite Sources*；Aloteibi (*Information* 2026) *Evidence Fragmentation*；Liu et al. (EMNLP 2023)",
+      "scope_limitations": "模拟环境与检索碎片化机理充分，但在国内真实平台（尤以生态内信源偏好明显的平台）的净增益仍待验证",
+      "project_effect_verified": false,
+      "project_evidence_level": null
+    },
+    "strategy_id": "STR_CORE_0008",
+    "name": "证据就近引用",
+    "version": "1.0.0",
+    "operation_ids": [
+      "OP_08A",
+      "OP_08B",
+      "OP_08C"
+    ]
+  },
+  {
+    "definition": {
+      "schema_version": "geo_dsl_v1.1",
+      "strategy_id": "STR_CORE_0009",
+      "version": "1.0.0",
+      "name": "实体名称明确化",
+      "mechanism_spec": {
+        "summary": "在标题、首段与核心小节显式锚定标准实体全称与核心查询实词，打通“BM25 词面召回 + 稠密语义对齐 + 实体知识图谱归属”三道关口，同时硬控词频防堆砌惩罚",
+        "target_defects": [
+          "gap_09"
+        ],
+        "expected_effect_axes": [
+          "`F_ART_03`（<0.7→1.0）、`F_SEM_C01`（上升）、`F_SEM_C03`（上升）、`F_QRY_01`（BM25 对齐提升）"
+        ],
+        "known_risks": [
+          "若修改高流量存量页的 H1 标题，短期可能引起传统搜索引擎排名重估波动（高流量页优先改首段而不动 H1）"
+        ]
+      },
+      "conditions": {
+        "applicable_all": [
+          {
+            "field": "x_art.F_ART_03",
+            "op": "LT",
+            "value": 0.7
+          }
+        ],
+        "exclusion_any": []
+      },
+      "fact_requirements": {
+        "requires_new_facts": false,
+        "required_fact_types": [],
+        "min_source_tier": "NONE"
+      },
+      "graph_relations": {
+        "conflicts_with": [
+          "STR_CORE_0018"
+        ],
+        "requires_prior": [],
+        "precedence_rank": 10
+      },
+      "execution_program": {
+        "primitives": [
+          "MIRROR_ENTITY_META"
+        ],
+        "edit_scope": "metadata_and_headings",
+        "slot_instruction_template": "① 比对标题/首段与租户标准实体词典及 `QueryContext` 核心实词；② 替换模糊泛指为“全称（缩写）”；③ 检查词频上限与自然可读性；④ 复测 BM25 分不降反升且改幅 `<= 0.05`"
+      },
+      "hard_constraints": {
+        "respect_frozen_blocks": true,
+        "no_fact_mutation": true,
+        "max_edit_ratio": 0.05,
+        "max_shrink_ratio": 0.05
+      },
+      "model_attributes": {
+        "edit_cost": 0.01,
+        "action_layer": "meta",
+        "is_noop": false,
+        "is_technical_only": false
+      }
+    },
+    "metadata": {
+      "problem_id": "gap_09",
+      "operation_ids": [
+        "OP_09A",
+        "OP_09B",
+        "OP_09C",
+        "OP_09D",
+        "OP_09E"
+      ],
+      "historical_id": "STR_09",
+      "research_name": "实体名称明确化",
+      "applicable_genres": "全文体（评测、教程、白皮书、产品页、课程页、政策页）",
+      "query_intents": "全意图（含品牌词与无品牌词对比/选型问法）",
+      "platform_hypothesis": "跨 8 平台基础召回强假设（SAGEO Arena + CNGEO 双向支撑，但须严控堆砌红线）",
+      "verification": "`F_ART_03 >= 0.90`、核心实体密度在安全区间内、BM25 分较原稿持平或上升",
+      "rollback": "触发关键词堆砌检测、核心查询 BM25 掉分或人工判定语义生硬",
+      "failure_handling": "为追求关键词覆盖，在 200 字首段内连续塞入 7 次“考研 408 辅导班推荐”，触发大模型反作弊降权（模拟 Aggarwal −8.3%）且人类观感极差",
+      "edit_boundary": "仅将泛指词（“本产品/该校/该软件”）或残缺简称补全为标准全称（首次附缩写），并在不破坏语法的前提下自然对齐 1–2 个主查询核心词",
+      "prohibited_edits": "严禁关键词机械重复堆砌；严禁改坏高流量老文既有的核心 SEO H1 词干；严禁修改冻结块",
+      "operation_risk_levels": [
+        "低"
+      ],
+      "recorded_inputs": [
+        "F_ART_03",
+        "F_QRY_01",
+        "F_SEM_C01",
+        "F_SEM_C03"
+      ],
+      "status_category": "CONTENT",
+      "parameter_version": "phase10-wp09-draft-v1",
+      "max_added_chars": 120,
+      "parameter_source": "phase10 appendix C / chapter 5; uncalibrated",
+      "predicate_source": "phase9 9B-3 §3.2; phase10 chapter 5 / appendix F; WP09 typed projection",
+      "source_reference": "phase9 9B-3 §3.2; phase10 chapter 5 / card 09",
+      "related_problem_ids": [
+        "DEF_LOW_ENTITY_COV"
+      ]
+    },
+    "research_evidence": {
+      "kind": "RESEARCH_HYPOTHESIS",
+      "reported_grade": "E2",
+      "references": "Kim et al. (KDD 2026) *SAGEO Arena*；李彤等 (《软件学报》2026) *CNGEO*；Aggarwal et al. (KDD 2024) *Keyword Stuffing* 反证",
+      "scope_limitations": "混合检索下的“自然实体覆盖 vs 堆砌惩罚”精确拐点尚未在中文真实平台测得（关联 `GEO-037`）",
+      "project_effect_verified": false,
+      "project_evidence_level": null
+    },
+    "strategy_id": "STR_CORE_0009",
+    "name": "实体名称明确化",
+    "version": "1.0.0",
+    "operation_ids": [
+      "OP_09A",
+      "OP_09B",
+      "OP_09C",
+      "OP_09D",
+      "OP_09E"
+    ]
+  },
+  {
+    "definition": {
+      "schema_version": "geo_dsl_v1.1",
+      "strategy_id": "STR_CORE_0010",
+      "version": "1.0.0",
+      "name": "段落语义自包含",
+      "mechanism_spec": {
+        "summary": "恢复单段落的独立语义完整性（Chunk-Level Self-Containedness），降低切块后稠密编码失真与生成归属张冠李戴风险",
+        "target_defects": [
+          "gap_10"
+        ],
+        "expected_effect_axes": [
+          "`F_ART_15`（<0.75→≥0.95）、`F_EXT_C02`（下降）、`F_STR_C04`（上升）"
+        ],
+        "known_risks": [
+          "轻微增加实体重复次数（单段内仅改段首 1 处可有效避免读感机械）"
+        ]
+      },
+      "conditions": {
+        "applicable_all": [
+          {
+            "field": "x_art.F_ART_15",
+            "op": "LT",
+            "value": 0.75
+          }
+        ],
+        "exclusion_any": []
+      },
+      "fact_requirements": {
+        "requires_new_facts": false,
+        "required_fact_types": [],
+        "min_source_tier": "NONE"
+      },
+      "graph_relations": {
+        "conflicts_with": [
+          "STR_CORE_0018"
+        ],
+        "requires_prior": [
+          "STR_CORE_0009"
+        ],
+        "precedence_rank": 35
+      },
+      "execution_program": {
+        "primitives": [
+          "DISAMBIGUATE_PRONOUN"
+        ],
+        "edit_scope": "target_paragraphs",
+        "slot_instruction_template": "① 检出 `F_ART_15` 标记的指代断裂段；② 回溯上文确定唯一先行实体（若存在歧义则跳过并告警）；③ 仅在段首主句将“它/该方案/后者”替换为标准实体简称/全称；④ 校验改幅 `<= 0.08` 且原句事实 0 变化"
+      },
+      "hard_constraints": {
+        "respect_frozen_blocks": true,
+        "no_fact_mutation": true,
+        "max_edit_ratio": 0.08,
+        "max_shrink_ratio": 0.05
+      },
+      "model_attributes": {
+        "edit_cost": 0.015,
+        "action_layer": "structure",
+        "is_noop": false,
+        "is_technical_only": false
+      }
+    },
+    "metadata": {
+      "problem_id": "gap_10",
+      "operation_ids": [
+        "OP_10A",
+        "OP_10B",
+        "OP_10C"
+      ],
+      "historical_id": "STR_10",
+      "research_name": "段落语义自包含",
+      "applicable_genres": "多产品对比长文、深度评测、长篇教程、多条款政策解读",
+      "query_intents": "全意图",
+      "platform_hypothesis": "跨 8 平台 RAG 切片通用假设（尤利于 DeepSeek/Kimi 等长文切片抽取）",
+      "verification": "`F_ART_15 >= 0.90`、段首裸代词清零、闭卷实体归属核验 0 错误",
+      "rollback": "出现先行词指代错配（`E04`）或重复堆砌告警",
+      "failure_handling": "上文同时讨论 A/B 两款软件，LLM 在第 5 段把“它支持私有化部署”错误消解为不支持私有化的 B 软件，酿成严重事实错误（`E04`）",
+      "edit_boundary": "仅将段首及关键结论句中的裸代词替换为明确实体名，保持句内其余全部事实与数值原样",
+      "prohibited_edits": "严禁改变原句逻辑关系或事实含义；严禁把同一段内每一句都僵硬重复完整品牌全称",
+      "operation_risk_levels": [
+        "中",
+        "中（防指代错配）",
+        "低"
+      ],
+      "recorded_inputs": [
+        "F_ART_15",
+        "F_EXT_C02",
+        "F_STR_C04"
+      ],
+      "status_category": "CONTENT",
+      "parameter_version": "phase10-wp09-draft-v1",
+      "max_added_chars": 120,
+      "parameter_source": "phase10 appendix C / chapter 5; uncalibrated",
+      "predicate_source": "phase9 9B-3 §3.2; phase10 chapter 5 / appendix F; WP09 typed projection",
+      "source_reference": "phase9 9B-3 §3.2; phase10 chapter 5 / card 10",
+      "related_problem_ids": [
+        "DEF_DANGLING_ANAPHORA"
+      ]
+    },
+    "research_evidence": {
+      "kind": "RESEARCH_HYPOTHESIS",
+      "reported_grade": "E1",
+      "references": "Günther et al. (2024) *Late Chunking*；Aloteibi (2026) *Evidence Fragmentation*；CNGEO (2026)",
+      "scope_limitations": "在长篇多实体文章上机理价值最高；在仅含单一主体的短文上收益有限",
+      "project_effect_verified": false,
+      "project_evidence_level": null
+    },
+    "strategy_id": "STR_CORE_0010",
+    "name": "段落语义自包含",
+    "version": "1.0.0",
+    "operation_ids": [
+      "OP_10A",
+      "OP_10B",
+      "OP_10C"
+    ]
+  },
+  {
+    "definition": {
+      "schema_version": "geo_dsl_v1.1",
+      "strategy_id": "STR_CORE_0011",
+      "version": "1.0.0",
+      "name": "层级标题重构",
+      "mechanism_spec": {
+        "summary": "构建干净的 H1→H2→H3 语义树，使搜索引擎切块器自动继承高信息量标题面包屑，提升结构字段检索召回",
+        "target_defects": [
+          "gap_11"
+        ],
+        "expected_effect_axes": [
+          "`F_ART_10`（<0.6→≥0.9）、`F_QRY_01`、`F_EXT_C05`（切片面包屑完整度）"
+        ],
+        "known_risks": [
+          "标题过长（>28 字）在目录导航栏显得臃肿"
+        ]
+      },
+      "conditions": {
+        "applicable_all": [
+          {
+            "field": "x_art.F_ART_10",
+            "op": "LT",
+            "value": 0.6
+          }
+        ],
+        "exclusion_any": [
+          {
+            "field": "ctx.protected_heading",
+            "op": "EQ",
+            "value": true
+          }
+        ]
+      },
+      "fact_requirements": {
+        "requires_new_facts": false,
+        "required_fact_types": [],
+        "min_source_tier": "NONE"
+      },
+      "graph_relations": {
+        "conflicts_with": [
+          "STR_CORE_0018"
+        ],
+        "requires_prior": [
+          "STR_CORE_0009"
+        ],
+        "precedence_rank": 15
+      },
+      "execution_program": {
+        "primitives": [
+          "RESTRUCTURE_HEADINGS"
+        ],
+        "edit_scope": "headings_only",
+        "slot_instruction_template": "① 检查 Document IR 标题树跳级与超长无标题区间；② 若 `F_HIST_C01 == 2` 则锁定 H1 为只读；③ 按下属段落核心事实重写空泛 H2/H3（对齐 `QueryContext` 维度词）；④ 校验总改幅 `<= 0.08`"
+      },
+      "hard_constraints": {
+        "respect_frozen_blocks": true,
+        "no_fact_mutation": true,
+        "max_edit_ratio": 0.08,
+        "max_shrink_ratio": 0.05
+      },
+      "model_attributes": {
+        "edit_cost": 0.02,
+        "action_layer": "structure",
+        "is_noop": false,
+        "is_technical_only": false
+      }
+    },
+    "metadata": {
+      "problem_id": "gap_11",
+      "operation_ids": [
+        "OP_11A",
+        "OP_11B",
+        "OP_11C"
+      ],
+      "historical_id": "STR_11",
+      "research_name": "层级标题重构",
+      "applicable_genres": "杂乱长稿、PDF 转出稿、公众号长文、旧版技术文档",
+      "query_intents": "全意图",
+      "platform_hypothesis": "跨 8 平台结构基础假设（SAGEO Arena 结构字段效应支撑）",
+      "verification": "`F_ART_10 >= 0.85`、无 H1→H3/H4 跳级、高流量页 H1 哈希未变",
+      "rollback": "高流量页 H1 被误改、标题与下属段落内容不符（`E03`）或自然搜索展示下跌",
+      "failure_handling": "对官网核心自然流量页擅自重写 H1 主标题，导致传统 Google/百度核心大词排名下跌 15%",
+      "edit_boundary": "修正标题层级跳级（如 H1 直接跳 H4）、将泛化小标题改写为“实体 + 维度/问题”语义标题",
+      "prohibited_edits": "严禁改动高流量页 H1 与 URL slug；严禁篡改冻结条款编号标题（如“第三条 违约责任”）",
+      "operation_risk_levels": [
+        "低"
+      ],
+      "recorded_inputs": [
+        "F_ART_10",
+        "F_EXT_C05",
+        "F_HIST_C01",
+        "F_QRY_01",
+        "F_STR_C01"
+      ],
+      "status_category": "CONTENT",
+      "parameter_version": "phase10-wp09-draft-v1",
+      "max_added_chars": 150,
+      "parameter_source": "phase10 appendix C / chapter 5; uncalibrated",
+      "predicate_source": "phase9 9B-3 §3.2; phase10 chapter 5 / appendix F; WP09 typed projection",
+      "source_reference": "phase9 9B-3 §3.2; phase10 chapter 5 / card 11",
+      "related_problem_ids": [
+        "DEF_POOR_HEADINGS"
+      ]
+    },
+    "research_evidence": {
+      "kind": "RESEARCH_HYPOTHESIS",
+      "reported_grade": "E1",
+      "references": "Kim et al. (KDD 2026) *SAGEO Arena*；Chen & Koudas (2026)",
+      "scope_limitations": "对本身标题规范的成熟稿件边际增益极低，仅针对结构混乱稿件触发",
+      "project_effect_verified": false,
+      "project_evidence_level": null
+    },
+    "strategy_id": "STR_CORE_0011",
+    "name": "层级标题重构",
+    "version": "1.0.0",
+    "operation_ids": [
+      "OP_11A",
+      "OP_11B",
+      "OP_11C"
+    ]
+  },
+  {
+    "definition": {
+      "schema_version": "geo_dsl_v1.1",
+      "strategy_id": "STR_CORE_0012",
+      "version": "1.0.0",
+      "name": "问题覆盖补充",
+      "mechanism_spec": {
+        "summary": "直接弥补文章相对目标问题簇的语义与信息盲区，显著抬升全簇最弱子问的重排分下界，打开进入生成上下文窗口的通道",
+        "target_defects": [
+          "gap_12"
+        ],
+        "expected_effect_axes": [
+          "`F_QRY_02`（<0.45→≥0.60）、`F_SEM_C06`（意图匹配度上升）"
+        ],
+        "known_risks": [
+          "篇幅增长可能稀释原有单点关键词密度（须经本地重排校验无悬崖掉分）"
+        ]
+      },
+      "conditions": {
+        "applicable_all": [
+          {
+            "field": "x_sem.F_QRY_02",
+            "op": "LT",
+            "value": 0.45
+          }
+        ],
+        "exclusion_any": []
+      },
+      "fact_requirements": {
+        "requires_new_facts": true,
+        "required_fact_types": [
+          "subquery_fact"
+        ],
+        "min_source_tier": "B"
+      },
+      "graph_relations": {
+        "conflicts_with": [
+          "STR_CORE_0018"
+        ],
+        "requires_prior": [
+          "STR_CORE_0013"
+        ],
+        "precedence_rank": 40
+      },
+      "execution_program": {
+        "primitives": [
+          "ADD_SUBQUERY_SECTION"
+        ],
+        "edit_scope": "section_insert",
+        "slot_instruction_template": "① 定位 `F_QRY_02` 最低的 1–2 个高商业价值子问；② 核验租户 `factual_claims` 有充分事实支撑（不足即跳过/报缺料）；③ 依据授权事实生成独立小节（首句直答+数据+条件+出处）；④ 复测 `F_QRY_02` 提升且总改幅 `<= 0.18`"
+      },
+      "hard_constraints": {
+        "respect_frozen_blocks": true,
+        "no_fact_mutation": true,
+        "max_edit_ratio": 0.18,
+        "max_shrink_ratio": 0.05
+      },
+      "model_attributes": {
+        "edit_cost": 0.05,
+        "action_layer": "fact",
+        "is_noop": false,
+        "is_technical_only": false
+      }
+    },
+    "metadata": {
+      "problem_id": "gap_12",
+      "operation_ids": [
+        "OP_12A",
+        "OP_12B",
+        "OP_12C"
+      ],
+      "historical_id": "STR_12",
+      "research_name": "问题覆盖补充",
+      "applicable_genres": "选型指南、教程、深度评测、课程/产品综合介绍页",
+      "query_intents": "`comparison / howto / troubleshooting / review`",
+      "platform_hypothesis": "跨 8 平台高杠杆核心候选（对齐 ChatGPT/Gemini/DeepSeek/Kimi 多跳/扇出检索机理）",
+      "verification": "新增小节全句溯源至 `authorized_fact_ids`、本地 `bge-reranker-v2-m3` 目标子问分提升 ≥ 0.10 且主问分不降",
+      "rollback": "触发 `E01/E04` 事实红线，或主问本地重排分下降 > 5%",
+      "failure_handling": "缺少真实资料却让 LLM 编造“该软件支持等保四级与国产全栈信创适配”小节，触发 `E01` 严重法律与事实事故",
+      "edit_boundary": "新增 1 个 200–400 字独立小节，标题直接对应子问核心维度，段内 100% 绑定授权事实",
+      "prohibited_edits": "严禁改动既有冻结块；严禁为了覆盖 10 个子问把单篇文章撑成万字大杂烩",
+      "operation_risk_levels": [
+        "中高",
+        "低"
+      ],
+      "recorded_inputs": [
+        "F_FCT_C05",
+        "F_QRY_02",
+        "F_SEM_C06"
+      ],
+      "status_category": "CONTENT",
+      "parameter_version": "phase10-wp09-draft-v1",
+      "max_added_chars": 500,
+      "parameter_source": "phase10 appendix C / chapter 5; uncalibrated",
+      "predicate_source": "phase9 9B-3 §3.2; phase10 chapter 5 / appendix F; WP09 typed projection",
+      "source_reference": "phase9 9B-3 §3.2; phase10 chapter 5 / card 12",
+      "related_problem_ids": [
+        "DEF_SUBQUERY_BLIND_SPOT"
+      ]
+    },
+    "research_evidence": {
+      "kind": "RESEARCH_HYPOTHESIS",
+      "reported_grade": "E1",
+      "references": "Terra & Cortiz (2026, `arXiv:2612.03698`) *External Auditing of Query Fan-Out*；Chen & Koudas (2026)；Tian et al. (NeurIPS 2026) *AgentGEO*",
+      "scope_limitations": "高度依赖代理 Fan-Out 子问是否准确贴合目标真实平台内部扇出逻辑",
+      "project_effect_verified": false,
+      "project_evidence_level": null
+    },
+    "strategy_id": "STR_CORE_0012",
+    "name": "问题覆盖补充",
+    "version": "1.0.0",
+    "operation_ids": [
+      "OP_12A",
+      "OP_12B",
+      "OP_12C"
+    ]
+  },
+  {
+    "definition": {
+      "schema_version": "geo_dsl_v1.1",
+      "strategy_id": "STR_CORE_0013",
+      "version": "1.0.0",
+      "name": "缺失事实补充",
+      "mechanism_spec": {
+        "summary": "向原稿注入仅存于租户闭卷知识库的高信息熵 A/B 级一手实测/公告事实，打破纯改写零和博弈，同步提供 `M08 事实正确采纳率` 的可归因探针锚点",
+        "target_defects": [
+          "gap_13"
+        ],
+        "expected_effect_axes": [
+          "`F_ART_05`（上升）、`F_ART_06`（上升）、`F_ART_07`（上升）、`F_FCT_C01`（下降）、`F_FCT_C05`（缺口消除）"
+        ],
+        "known_risks": [
+          "若一次性塞入过多无关细节数据会拉低阅读流畅度与主题聚焦度"
+        ]
+      },
+      "conditions": {
+        "applicable_all": [
+          {
+            "field": "ctx.unique_fact_gap",
+            "op": "EQ",
+            "value": true
+          }
+        ],
+        "exclusion_any": []
+      },
+      "fact_requirements": {
+        "requires_new_facts": true,
+        "required_fact_types": [
+          "tier_AB_unique_fact"
+        ],
+        "min_source_tier": "B"
+      },
+      "graph_relations": {
+        "conflicts_with": [
+          "STR_CORE_0018"
+        ],
+        "requires_prior": [],
+        "precedence_rank": 18
+      },
+      "execution_program": {
+        "primitives": [
+          "INJECT_VERIFIED_FACT"
+        ],
+        "edit_scope": "target_paragraphs",
+        "slot_instruction_template": "① 按 `decided_at` 截断检索租户有效 A/B 级未引事实；② 按与主/子问相关性排序挑选 Top 2–5 条入白名单；③ 受控注入目标块并强制 LLM 返回 `cited_fact_ids`；④ 运行跨段级联扫描检查是否存在与新事实冲突的旧定性描述（防 `EditPropBench` 漏改）；⑤ 通过闭卷原子核验"
+      },
+      "hard_constraints": {
+        "respect_frozen_blocks": true,
+        "no_fact_mutation": true,
+        "max_edit_ratio": 0.15,
+        "max_shrink_ratio": 0.1
+      },
+      "model_attributes": {
+        "edit_cost": 0.03,
+        "action_layer": "fact",
+        "is_noop": false,
+        "is_technical_only": false
+      }
+    },
+    "metadata": {
+      "problem_id": "gap_13",
+      "operation_ids": [
+        "OP_13A",
+        "OP_13B",
+        "OP_13C",
+        "OP_13D"
+      ],
+      "historical_id": "STR_13",
+      "research_name": "缺失事实补充",
+      "applicable_genres": "全文体（只要租户知识库存在未引用的高质量 A/B 级有效事实）",
+      "query_intents": "全意图",
+      "platform_hypothesis": "跨 8 平台理论最高杠杆策略（Aggarwal Statistics +30.6% PAWC + VCR 可核验事实奖励机理）",
+      "verification": "全部注入事实均匹配 `authorized_fact_ids`、闭卷核验 0 冲突、跨段级联冲突 = 0、`F_FCT_C05` 下降",
+      "rollback": "任一 `E01/E04` 违规、跨段级联矛盾未清除，或客户撤回对应资料授权（`POST /materials/{id}/revoke`）",
+      "failure_handling": "注入新的“上线周期 78 天”事实后，未同步更新文末原有“最快一周全厂上线”的旧营销句，造成文内前后矛盾（`EditPropBench` 级联漏改）",
+      "edit_boundary": "将授权事实以“主体 + 数值/结论 + 条件 + 出处 + 年份”形式自然融入目标段落，并同步清理同段内原有的空泛模糊形容词（如将“速度很快”替换为授权实测数据）",
+      "prohibited_edits": "严禁篡改授权事实数值、单位与适用条件；严禁修改冻结块；严禁引用 `authorized_fact_ids` 之外的任何数字",
+      "operation_risk_levels": [
+        "中高",
+        "低",
+        "高",
+        "高（严防 `E01/E04`）"
+      ],
+      "recorded_inputs": [
+        "F_ART_05",
+        "F_ART_06",
+        "F_ART_07",
+        "F_FCT_C01",
+        "F_FCT_C05"
+      ],
+      "status_category": "CONTENT",
+      "parameter_version": "phase10-wp09-draft-v1",
+      "max_added_chars": 450,
+      "parameter_source": "phase10 appendix C / chapter 5; uncalibrated",
+      "predicate_source": "phase9 9B-3 §3.2; phase10 chapter 5 / appendix F; WP09 typed projection",
+      "source_reference": "phase9 9B-3 §3.2; phase10 chapter 5 / card 13",
+      "related_problem_ids": [
+        "DEF_MISSING_UNIQUE_FACTS",
+        "DEF_UNSOURCED_CLAIMS"
+      ]
+    },
+    "research_evidence": {
+      "kind": "RESEARCH_HYPOTHESIS",
+      "reported_grade": "E1",
+      "references": "Aggarwal et al. (KDD 2024) *Statistics Addition*；Xu et al. (2026) *VCR*；Kruthof (2026) *EditPropBench*；Wu et al. (ICLR 2026) *AutoGEO*",
+      "scope_limitations": "核心价值在于“增量一手独家真事实”；若只是搬运全网已有公知数据则无法突破零和博弈",
+      "project_effect_verified": false,
+      "project_evidence_level": null
+    },
+    "strategy_id": "STR_CORE_0013",
+    "name": "缺失事实补充",
+    "version": "1.0.0",
+    "operation_ids": [
+      "OP_13A",
+      "OP_13B",
+      "OP_13C",
+      "OP_13D"
+    ]
+  },
+  {
+    "definition": {
+      "schema_version": "geo_dsl_v1.1",
+      "strategy_id": "STR_CORE_0014",
+      "version": "1.0.0",
+      "name": "适用边界与限制条件",
+      "mechanism_spec": {
+        "summary": "以客观中立的边界披露建立高可信信源画像，直接命中“排异/避坑/选型边界”类高转化追问，符合 VCR 可核验信用奖励方向",
+        "target_defects": [
+          "gap_14"
+        ],
+        "expected_effect_axes": [
+          "`F_EXT_C04`（条件绑定上升）、`F_SEM_C06`（排异意图匹配上升）、`M09 引文支撑度`"
+        ],
+        "known_risks": [
+          "客户市场部门初期可能担忧暴露边界影响转化（须通过中性客观措辞 + 明确适用优势前置缓解）"
+        ]
+      },
+      "conditions": {
+        "applicable_all": [
+          {
+            "field": "ctx.requires_boundary",
+            "op": "EQ",
+            "value": true
+          }
+        ],
+        "exclusion_any": []
+      },
+      "fact_requirements": {
+        "requires_new_facts": true,
+        "required_fact_types": [
+          "boundary_spec"
+        ],
+        "min_source_tier": "B"
+      },
+      "graph_relations": {
+        "conflicts_with": [
+          "STR_CORE_0018"
+        ],
+        "requires_prior": [],
+        "precedence_rank": 45
+      },
+      "execution_program": {
+        "primitives": [
+          "INSERT_BOUNDARY_BLOCK"
+        ],
+        "edit_scope": "section_insert",
+        "slot_instruction_template": "① 校验 `boundary_spec` 授权事实存在；② 确定位于核心参数表或核心优势之后的插入锚点；③ 采用中性工程口吻撰写“适用前提 / 性能退化边界 / 替代路径”；④ 闭卷核验零臆造"
+      },
+      "hard_constraints": {
+        "respect_frozen_blocks": true,
+        "no_fact_mutation": true,
+        "max_edit_ratio": 0.12,
+        "max_shrink_ratio": 0.05
+      },
+      "model_attributes": {
+        "edit_cost": 0.03,
+        "action_layer": "fact",
+        "is_noop": false,
+        "is_technical_only": false
+      }
+    },
+    "metadata": {
+      "problem_id": "gap_14",
+      "operation_ids": [
+        "OP_14A",
+        "OP_14B",
+        "OP_14C"
+      ],
+      "historical_id": "STR_14",
+      "research_name": "适用边界与限制",
+      "applicable_genres": "B2B 工业设备、企业软件、医疗/健康合规科普、金融/保险说明、教育课程选型",
+      "query_intents": "`review / troubleshooting / comparison`（评测、排异、避坑选型）",
+      "platform_hypothesis": "跨 8 平台高可信度候选（尤适 DeepSeek/ChatGPT/Gemini 等重逻辑权衡模型）",
+      "verification": "边界块位于核心参数/优势之后、全部限制均绑定 `boundary_spec` `fact_id`、情感与事实核验通过",
+      "rollback": "出现未授权虚构缺陷（`E01`）或排异类以外查询中品牌情感极性 `M11` 显著转负",
+      "failure_handling": "误将“不适用于透明玻璃”放到全文第一句，导致搜索摘要直接截取“LD-500 不适用于……”产生负面印象（`M11` 情感反转）",
+      "edit_boundary": "新增 1 个 120–250 字《适用工况与选型边界》小节，客观列出“适用场景 + 不适用边界 + 替代建议”",
+      "prohibited_edits": "严禁置于首段第一句；严禁杜撰未经证实的故障或缺陷；严禁修改冻结合同免责条款",
+      "operation_risk_levels": [
+        "中",
+        "低"
+      ],
+      "recorded_inputs": [
+        "F_ART_11",
+        "F_EXT_C04",
+        "F_RSK_C01",
+        "F_SEM_C06"
+      ],
+      "status_category": "CONTENT",
+      "parameter_version": "phase10-wp09-draft-v1",
+      "max_added_chars": 300,
+      "parameter_source": "phase10 appendix C / chapter 5; uncalibrated",
+      "predicate_source": "phase9 9B-3 §3.2; phase10 chapter 5 / appendix F; WP09 typed projection",
+      "source_reference": "phase9 9B-3 §3.2; phase10 chapter 5 / card 14",
+      "related_problem_ids": [
+        "DEF_MISSING_BOUNDARY"
+      ]
+    },
+    "research_evidence": {
+      "kind": "RESEARCH_HYPOTHESIS",
+      "reported_grade": "E1",
+      "references": "Xu, Guo, & Xiong (2026, `arXiv:2608.11390`) *Mechanism Design for Generative Engines (VCR)*；`9B-3` §3.2",
+      "scope_limitations": "高度契合专业 B2B、教育选型与政策类内容；快消情绪广告类内容不适用",
+      "project_effect_verified": false,
+      "project_evidence_level": null
+    },
+    "strategy_id": "STR_CORE_0014",
+    "name": "适用边界与限制条件",
+    "version": "1.0.0",
+    "operation_ids": [
+      "OP_14A",
+      "OP_14B",
+      "OP_14C"
+    ]
+  },
+  {
+    "definition": {
+      "schema_version": "geo_dsl_v1.1",
+      "strategy_id": "STR_CORE_0015",
+      "version": "1.0.0",
+      "name": "关键术语规范",
+      "mechanism_spec": {
+        "summary": "采取 **“增量并存而非覆盖替换（Additive Co-existence）”** 机制——保留用户高频搜索口语词以保 BM25 召回（化解 SAGEO −14% 风险），同时并列引入正式标准术语以获生成阶段权威加分（承接 CNGEO +13.48%）",
+        "target_defects": [
+          "gap_15"
+        ],
+        "expected_effect_axes": [
+          "`F_SEM_C02`（上升）、`F_SEM_C03`（上升）、`F_QRY_01`（不降反升）"
+        ],
+        "known_risks": [
+          "括号并列术语过多会使行文显得学术化/冗长（限每核心概念首次出现并列 1 次）"
+        ]
+      },
+      "conditions": {
+        "applicable_all": [
+          {
+            "field": "ctx.terminology_conflict",
+            "op": "EQ",
+            "value": true
+          }
+        ],
+        "exclusion_any": []
+      },
+      "fact_requirements": {
+        "requires_new_facts": true,
+        "required_fact_types": [
+          "terminology_glossary"
+        ],
+        "min_source_tier": "B"
+      },
+      "graph_relations": {
+        "conflicts_with": [
+          "STR_CORE_0018"
+        ],
+        "requires_prior": [
+          "STR_CORE_0009"
+        ],
+        "precedence_rank": 12
+      },
+      "execution_program": {
+        "primitives": [
+          "NORMALIZE_TERMINOLOGY"
+        ],
+        "edit_scope": "global_lexical",
+        "slot_instruction_template": "① 扫描正文术语别名冲突与可补充的行业标准术语；② 对照 `terminology_glossary` 生成并存替换表；③ 执行“口语词（标准术语）”增量改写并统一混乱别名；④ 本地复测 BM25 得分 ≥ 原稿且改幅 `<= 0.06`"
+      },
+      "hard_constraints": {
+        "respect_frozen_blocks": true,
+        "no_fact_mutation": true,
+        "max_edit_ratio": 0.06,
+        "max_shrink_ratio": 0.05
+      },
+      "model_attributes": {
+        "edit_cost": 0.015,
+        "action_layer": "meta",
+        "is_noop": false,
+        "is_technical_only": false
+      }
+    },
+    "metadata": {
+      "problem_id": "gap_15",
+      "operation_ids": [
+        "OP_15A",
+        "OP_15B",
+        "OP_15C",
+        "OP_15D",
+        "OP_15E"
+      ],
+      "historical_id": "STR_15",
+      "research_name": "关键术语规范",
+      "applicable_genres": "技术白皮书、B2B 方案、医疗/教育/金融/法律专业文章",
+      "query_intents": "全意图（尤以专业问答与对比评测为重）",
+      "platform_hypothesis": "跨 8 平台条件化候选（须通过混合检索守住 BM25 底线）",
+      "verification": "同实体混用别名清零、本地 BM25 分 ≥ 原稿、无过度“黑话化”人工打回",
+      "rollback": "本地 BM25 或重排分较原稿下降 > 3%，或误改注册商标/型号",
+      "failure_handling": "将面向考研新手文章里的“考研报录比”“国家线”全部替换成生僻统计学/行政公文词，导致考生口语查询 BM25 召回暴跌（复现 SAGEO −14% 负向）",
+      "edit_boundary": "首次出现通俗词时以括号补充正式术语（如“防爆证（Ex d IIC T6 隔爆认证）”）；统一后文混乱别名；修正明显错用术语",
+      "prohibited_edits": "严禁删除高频用户搜索词；严禁改写冻结块；严禁把普通概念强行“黑话化”",
+      "operation_risk_levels": [
+        "中",
+        "低"
+      ],
+      "recorded_inputs": [
+        "F_QRY_01",
+        "F_SEM_C02",
+        "F_SEM_C03"
+      ],
+      "status_category": "CONTENT",
+      "parameter_version": "phase10-wp09-draft-v1",
+      "max_added_chars": 180,
+      "parameter_source": "phase10 appendix C / chapter 5; uncalibrated",
+      "predicate_source": "phase9 9B-3 §3.2; phase10 chapter 5 / appendix F; WP09 typed projection",
+      "source_reference": "phase9 9B-3 §3.2; phase10 chapter 5 / card 15",
+      "related_problem_ids": [
+        "DEF_TERM_INCONSISTENT"
+      ]
+    },
+    "research_evidence": {
+      "kind": "RESEARCH_HYPOTHESIS",
+      "reported_grade": "E1",
+      "references": "李彤等 (《软件学报》2026) *CNGEO*；Kim et al. (KDD 2026) *SAGEO Arena*；Aggarwal et al. (KDD 2024) *Technical Terms*",
+      "scope_limitations": "正负结论直接冲突（关联 `GEO-037`），必须采用“增量并存不删口语词”设计并在中文混合检索下专项验证",
+      "project_effect_verified": false,
+      "project_evidence_level": null
+    },
+    "strategy_id": "STR_CORE_0015",
+    "name": "关键术语规范",
+    "version": "1.0.0",
+    "operation_ids": [
+      "OP_15A",
+      "OP_15B",
+      "OP_15C",
+      "OP_15D",
+      "OP_15E"
+    ]
+  },
+  {
+    "definition": {
+      "schema_version": "geo_dsl_v1.1",
+      "strategy_id": "STR_CORE_0016",
+      "version": "1.0.0",
+      "name": "技术可读性改善（AX）",
+      "mechanism_spec": {
+        "summary": "解除信息检索漏斗最上游（M02 可观察收录）的硬工程阻塞；在不碰正文一个字的情况下让页面具备“被看见”的物理资格",
+        "target_defects": [
+          "gap_16"
+        ],
+        "expected_effect_axes": [
+          "`F_AX_01`（0→1）、`F_AX_C01`（上升）、`F_AX_C02`（→0）、漏斗 `M02 收录率`"
+        ],
+        "known_risks": [
+          "需客户侧前端/运维排期落地，非纯内容团队单方面可即时生效"
+        ]
+      },
+      "conditions": {
+        "applicable_all": [
+          {
+            "field": "x_ax.F_AX_01",
+            "op": "EQ",
+            "value": 0
+          }
+        ],
+        "exclusion_any": []
+      },
+      "fact_requirements": {
+        "requires_new_facts": false,
+        "required_fact_types": [],
+        "min_source_tier": "NONE"
+      },
+      "graph_relations": {
+        "conflicts_with": [],
+        "requires_prior": [],
+        "precedence_rank": 5
+      },
+      "execution_program": {
+        "primitives": [
+          "EMIT_AX_FIX_PLAN"
+        ],
+        "edit_scope": "technical_metadata",
+        "slot_instruction_template": "① 读取 `ax_audit`（HTTP 状态、robots 解析、静态正文完整度、空壳检测）；② 定位具体阻塞项；③ 生成带验证命令的标准化整改工单；④ 若正文结构健康，短路截断后续文本改写直出 `AX_FIX_ONLY`"
+      },
+      "hard_constraints": {
+        "respect_frozen_blocks": true,
+        "no_fact_mutation": true,
+        "max_edit_ratio": 0.0,
+        "max_shrink_ratio": 0.0
+      },
+      "model_attributes": {
+        "edit_cost": 0.01,
+        "action_layer": "technical",
+        "is_noop": false,
+        "is_technical_only": true
+      }
+    },
+    "metadata": {
+      "problem_id": "gap_16",
+      "operation_ids": [
+        "OP_16A",
+        "OP_16B",
+        "OP_16C",
+        "OP_16D"
+      ],
+      "historical_id": "STR_16",
+      "research_name": "技术可读性（AX）",
+      "applicable_genres": "所有自有官网与 Web 页面资产（不适用于第三方封闭 App 载体纯文本提交）",
+      "query_intents": "全意图",
+      "platform_hypothesis": "跨 8 平台确定性前置工程条件（官方爬虫文档直接支撑）",
+      "verification": "客户侧整改后复跑 WP08 `ax_audit` 确认 `F_AX_01 == 1`（HTTP 200 + 静态正文完整度 ≥ 0.70 + robots 合规）",
+      "rollback": "整改若引发页面前端样式错乱或误放行私有后台路由，立即按工单回退 `robots.txt` 与路由配置",
+      "failure_handling": "客户前端团队拒做 SSR 改造，GEO 团队却反复改写正文文案，导致页面始终无法被引擎抓取，全部文案努力归零",
+      "edit_boundary": "仅生成面向客户研发/运维的技术整改清单（SSR 路由、robots 规则、语义标签、Canonical 修正）",
+      "prohibited_edits": "**正文编辑幅度恒为 `0.00`**；严禁顺带修改正文措辞",
+      "operation_risk_levels": [
+        "零"
+      ],
+      "recorded_inputs": [
+        "F_AX_01",
+        "F_AX_C01",
+        "F_AX_C02"
+      ],
+      "status_category": "TECHNICAL_RECOMMENDATION",
+      "parameter_version": "phase10-wp09-draft-v1",
+      "max_added_chars": 0,
+      "parameter_source": "phase10 appendix C / chapter 5; uncalibrated",
+      "predicate_source": "phase9 9B-3 §3.2; phase10 chapter 5 / appendix F; WP09 typed projection",
+      "source_reference": "phase9 9B-3 §3.2; phase10 chapter 5 / card 16",
+      "related_problem_ids": [
+        "DEF_AX_BLOCKED"
+      ]
+    },
+    "research_evidence": {
+      "kind": "RESEARCH_HYPOTHESIS",
+      "reported_grade": "E1",
+      "references": "Google Search Central / OpenAI `OAI-SearchBot` / Bing / Kimi 官方爬虫文档；Kim et al. (KDD 2026) *SAGEO Arena*",
+      "scope_limitations": "属信息检索必要非充分前提（修好 AX 保证“能被抓”，不保证“必被引用”）",
+      "project_effect_verified": false,
+      "project_evidence_level": null
+    },
+    "strategy_id": "STR_CORE_0016",
+    "name": "技术可读性改善（AX）",
+    "version": "1.0.0",
+    "operation_ids": [
+      "OP_16A",
+      "OP_16B",
+      "OP_16C",
+      "OP_16D"
+    ]
+  },
+  {
+    "definition": {
+      "schema_version": "geo_dsl_v1.1",
+      "strategy_id": "STR_CORE_0017",
+      "version": "1.0.0",
+      "name": "事实冲突消解",
+      "mechanism_spec": {
+        "summary": "依据 PostgreSQL 18 双时态事实库精准定位 `SUPERSEDED` 旧事实，同步更新精确数字及其跨段定性推论，维持品牌全网事实口径零冲突",
+        "target_defects": [
+          "gap_17"
+        ],
+        "expected_effect_axes": [
+          "`F_ART_16`（→1.0）、`F_FCT_C02`（→1.0）、`F_FCT_C03`（→0）、`M12 事实准确性`"
+        ],
+        "known_risks": [
+          "涉及多处级联改动时可能接近 `max_edit_ratio = 0.10` 上限，需人工复核"
+        ]
+      },
+      "conditions": {
+        "applicable_all": [
+          {
+            "field": "x_art.F_ART_16",
+            "op": "LT",
+            "value": 1.0
+          },
+          {
+            "field": "ctx.superseded_conflict",
+            "op": "EQ",
+            "value": true
+          }
+        ],
+        "exclusion_any": [
+          {
+            "field": "ctx.disputed_facts",
+            "op": "EQ",
+            "value": true
+          }
+        ]
+      },
+      "fact_requirements": {
+        "requires_new_facts": true,
+        "required_fact_types": [
+          "active_superseding_fact"
+        ],
+        "min_source_tier": "B"
+      },
+      "graph_relations": {
+        "conflicts_with": [
+          "STR_CORE_0018"
+        ],
+        "requires_prior": [],
+        "precedence_rank": 8
+      },
+      "execution_program": {
+        "primitives": [
+          "RESOLVE_FACT_CONFLICT"
+        ],
+        "edit_scope": "target_paragraphs",
+        "slot_instruction_template": "① 通过双时态事实库定位原稿内 `SUPERSEDED` 过期声明；② 若存在 `DISPUTED` 未裁决冲突立即短路转 `HOLD_PUBLISH`；③ 用 `ACTIVE` 新事实替换旧数值并更新年份锚点；④ 强制运行**全篇跨段级联扫描**定位并同步修正所有依赖旧数值的定性句（回应 `EditPropBench`）；⑤ 通过闭卷双硬门控"
+      },
+      "hard_constraints": {
+        "respect_frozen_blocks": true,
+        "no_fact_mutation": true,
+        "max_edit_ratio": 0.1,
+        "max_shrink_ratio": 0.1
+      },
+      "model_attributes": {
+        "edit_cost": 0.02,
+        "action_layer": "fact",
+        "is_noop": false,
+        "is_technical_only": false
+      }
+    },
+    "metadata": {
+      "problem_id": "gap_17",
+      "operation_ids": [
+        "OP_17A",
+        "OP_17B",
+        "OP_17C"
+      ],
+      "historical_id": "STR_17",
+      "research_name": "事实冲突消解",
+      "applicable_genres": "全文体（尤以存量更新老文、年度政策/招生/产品版本说明为主）",
+      "query_intents": "全意图",
+      "platform_hypothesis": "跨 8 平台合规底线与跨源一致性基础（Tao et al. 2026 跨源一致性信号）",
+      "verification": "`F_FCT_C03 == 0`、`F_ART_16 == 1.0`、跨段级联扫描冲突数 = 0",
+      "rollback": "级联同步遗漏导致前后矛盾，或新引事实被上游撤权",
+      "failure_handling": "仅把首段“3,280 元”改为“3,980 元”，却漏改第 5 段“仅需三千出头”的定性描述，触发 `EditPropBench` 典型级联自相矛盾（漏改率在英文基准达 29.5%–85.2%）",
+      "edit_boundary": "仅修正冲突旧数值、对应时间口径及受该数值逻辑影响的跨段定性评价（如将“不足百人”同步更新为“超过 200 人”）",
+      "prohibited_edits": "严禁在存在 `DISPUTED` 冲突时自行选边站队；严禁趁机大幅改写无关段落",
+      "operation_risk_levels": [
+        "零（防错）",
+        "高"
+      ],
+      "recorded_inputs": [
+        "F_ART_16",
+        "F_FCT_C02",
+        "F_FCT_C03"
+      ],
+      "status_category": "CONTENT",
+      "parameter_version": "phase10-wp09-draft-v1",
+      "max_added_chars": 250,
+      "parameter_source": "phase10 appendix C / chapter 5; uncalibrated",
+      "predicate_source": "phase9 9B-3 §3.2; phase10 chapter 5 / appendix F; WP09 typed projection",
+      "source_reference": "phase9 9B-3 §3.2; phase10 chapter 5 / card 17",
+      "related_problem_ids": [
+        "DEF_FACT_CONFLICT"
+      ]
+    },
+    "research_evidence": {
+      "kind": "RESEARCH_HYPOTHESIS",
+      "reported_grade": "E2",
+      "references": "Kruthof (2026, `arXiv:2605.02083`) *EditPropBench*；`T/CAPT 026—2026`；Tao et al. (2026)",
+      "scope_limitations": "属合规与真值底线必做维护策略，不以单纯引用率涨幅为唯一存在前提",
+      "project_effect_verified": false,
+      "project_evidence_level": null
+    },
+    "strategy_id": "STR_CORE_0017",
+    "name": "事实冲突消解",
+    "version": "1.0.0",
+    "operation_ids": [
+      "OP_17A",
+      "OP_17B",
+      "OP_17C"
+    ]
+  },
+  {
+    "definition": {
+      "schema_version": "geo_dsl_v1.1",
+      "strategy_id": "STR_CORE_0018",
+      "version": "1.0.0",
+      "name": "保持原文不修改（NO_OP）",
+      "mechanism_spec": {
+        "summary": "作为 CP-SAT 组合优化的显式零收益锚点（客观价值 = 0），当且仅当候选改写策略扣除编辑成本与风险惩罚后严格超过 `NO_OP` 时才允许动笔；同时作为全部 RCT 对照实验的强制基线臂",
+        "target_defects": [
+          "gap_18"
+        ],
+        "expected_effect_axes": [
+          "保护既有 `M13 自然点击`、`M04 既有引用率` 并节约 100% LLM 改写与人工审校成本"
+        ],
+        "known_risks": [
+          "极少数情况下可能错失微小边际提升（可接受的稳健性代价）"
+        ]
+      },
+      "conditions": {
+        "applicable_all": [],
+        "exclusion_any": []
+      },
+      "fact_requirements": {
+        "requires_new_facts": false,
+        "required_fact_types": [],
+        "min_source_tier": "NONE"
+      },
+      "graph_relations": {
+        "conflicts_with": [
+          "STR_CORE_0001",
+          "STR_CORE_0002",
+          "STR_CORE_0003",
+          "STR_CORE_0004",
+          "STR_CORE_0005",
+          "STR_CORE_0006",
+          "STR_CORE_0007",
+          "STR_CORE_0008",
+          "STR_CORE_0009",
+          "STR_CORE_0010",
+          "STR_CORE_0011",
+          "STR_CORE_0012",
+          "STR_CORE_0013",
+          "STR_CORE_0014",
+          "STR_CORE_0015",
+          "STR_CORE_0017"
+        ],
+        "requires_prior": [],
+        "precedence_rank": 999
+      },
+      "execution_program": {
+        "primitives": [
+          "NO_OP"
+        ],
+        "edit_scope": "none",
+        "slot_instruction_template": "① 汇总诊断得分与可行策略评估结果；② 确认不触发事实冲突或补料熔断；③ 裁决 `action_mode = \"NO_OP\"`、`selected_strategy_ids = []`；④ 跳过 WP12 LLM 生成直接落盘 `generation_runs`"
+      },
+      "hard_constraints": {
+        "respect_frozen_blocks": true,
+        "no_fact_mutation": true,
+        "max_edit_ratio": 0.0,
+        "max_shrink_ratio": 0.0
+      },
+      "model_attributes": {
+        "edit_cost": 0.0,
+        "action_layer": "noop",
+        "is_noop": true,
+        "is_technical_only": false
+      }
+    },
+    "metadata": {
+      "problem_id": "gap_18",
+      "operation_ids": [
+        "OP_18A",
+        "OP_18B",
+        "OP_18C"
+      ],
+      "historical_id": "STR_18",
+      "research_name": "保持原文（NO_OP）",
+      "applicable_genres": "全文体（恒为合法可行基准）",
+      "query_intents": "全意图",
+      "platform_hypothesis": "跨 8 平台全局通用基准",
+      "verification": "输出版本 SHA-256 与原稿逐字节相等，且 `generation_runs` 完整记录未选策略淘汰原因",
+      "rollback": "无需回滚（零改动）；若后续哨兵监测发现页面引用率随平台漂移下滑，则重新触发诊断评估",
+      "failure_handling": "规则阈值设置过于保守导致 90% 的明显有缺陷稿件也被判 `NO_OP`，丧失主动 GEO 增益价值（需在 `9B3-001` 敏感性分析中校准）",
+      "edit_boundary": "0 字符改动；输出结构化体检摘要、不修改理由与哨兵监测建议",
+      "prohibited_edits": "禁止调用生成 LLM 润色任何正文字符",
+      "operation_risk_levels": [
+        "零"
+      ],
+      "recorded_inputs": [
+        "F_HIST_C01",
+        "F_HIST_C02"
+      ],
+      "status_category": "SYSTEM_PROTECTION",
+      "parameter_version": "phase10-wp09-draft-v1",
+      "max_added_chars": 0,
+      "parameter_source": "phase10 appendix C / chapter 5; uncalibrated",
+      "predicate_source": "phase9 9B-3 §3.2; phase10 chapter 5 / appendix F; WP09 typed projection",
+      "source_reference": "phase9 9B-3 §3.2; phase10 chapter 5 / card 18",
+      "related_problem_ids": [
+        "DEF_NO_ACTIONABLE_GAP"
+      ]
+    },
+    "research_evidence": {
+      "kind": "BASELINE_CONTROL",
+      "reported_grade": "E4_BASELINE",
+      "references": "SearchPilot (2026) 115 项线上 AI 分割测试；Puerto et al. (NeurIPS 2025) *C-SEO Bench*；Aggarwal et al. (KDD 2024) 表 2",
+      "scope_limitations": "全局最强实证基线，任何优化引擎必须证明其净收益显著跑赢 `NO_OP`",
+      "project_effect_verified": false,
+      "project_evidence_level": null
+    },
+    "strategy_id": "STR_CORE_0018",
+    "name": "保持原文不修改（NO_OP）",
+    "version": "1.0.0",
+    "operation_ids": [
+      "OP_18A",
+      "OP_18B",
+      "OP_18C"
+    ]
+  }
+]

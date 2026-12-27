@@ -1,0 +1,5091 @@
+[
+  {
+    "operation_id": "OP_01A",
+    "parent_strategy_id": "STR_CORE_0001",
+    "name": "首段核心结论提炼前置",
+    "operation_type": "STRUCTURE_CHANGE",
+    "operation_version": "1.0.0",
+    "target_scope": "lead_paragraph",
+    "required_inputs": [
+      "versioned_document"
+    ],
+    "preconditions": [
+      "tenant_and_version_bound",
+      "protected_bytes_preserved"
+    ],
+    "operation_spec": "从后文抽取已核验结论+条件写入首段前 250 字",
+    "expected_output": "`F_ART_08 == 1` 且无新增数值",
+    "protected_constraints": {
+      "respect_frozen_blocks": true,
+      "no_unverified_facts": true,
+      "no_fabricated_citations": true
+    },
+    "validation_rules": [
+      "`F_ART_08 == 1` 且无新增数值"
+    ],
+    "risk_level": "中低",
+    "implementation_status": "DEFINITION_ONLY",
+    "source_reference": "phase10 chapter 5 / appendix D / OP_01A",
+    "predecessors": [
+      "OP_09A"
+    ],
+    "conflicts": [
+      "OP_18A",
+      "OP_18B",
+      "OP_18C"
+    ],
+    "compatibility_id": "OP_01A",
+    "owner": "WP12",
+    "wp11": "大模型受控改写",
+    "trigger_predicate_expr": "F_ART_08 == 0 AND F_ART_02 NOT_IN ['legal_clause','narrative_story']",
+    "prohibit_predicate_expr": "lead_block.is_frozen == true OR char_count < 100",
+    "compute_cost": "低（1次局部LLM调用，~400 tokens）",
+    "required_fact_source": "原文已核验正文（无需新外部事实）",
+    "rollback_method": "按 parent_version_id 恢复 lead_paragraph 原始块",
+    "recommended_module_owner": "WP12_REWRITE",
+    "post_conditions": "F_ART_08 == 1 AND new_unverified_numbers == 0 AND edit_ratio <= 0.10",
+    "locate_method": "定位 Document IR 首个非标题正文块 block[0]（排除冻结声明块）",
+    "route": "MOVE",
+    "executor_version": "offline-ops-1.2.4",
+    "fact_type": null,
+    "failure_codes": [
+      "DOCUMENT_CHANGED",
+      "FROZEN_RANGE",
+      "CONFLICT",
+      "NOT_APPLICABLE",
+      "MISSING_AUTHORIZED_FACT",
+      "MODEL_UNAVAILABLE",
+      "UNSAFE_OUTPUT"
+    ],
+    "fallback": "RESTORE_ORIGINAL_HOLD",
+    "charge": 0,
+    "provider_status": "不调用",
+    "input_contract": [
+      "text",
+      "tenant",
+      "version",
+      "frozen",
+      "query",
+      "target",
+      "completed",
+      "facts",
+      "signals"
+    ],
+    "output_contract": [
+      "status",
+      "text",
+      "reason",
+      "details",
+      "changed",
+      "publish",
+      "operation_id"
+    ]
+  },
+  {
+    "operation_id": "OP_01B",
+    "parent_strategy_id": "STR_CORE_0001",
+    "name": "首段冗余寒暄后移",
+    "operation_type": "STRUCTURE_CHANGE",
+    "operation_version": "1.0.0",
+    "target_scope": "lead_paragraph",
+    "required_inputs": [
+      "versioned_document"
+    ],
+    "preconditions": [
+      "tenant_and_version_bound",
+      "protected_bytes_preserved"
+    ],
+    "operation_spec": "将纯背景铺垫迁移至第 2 节而不删核心事实",
+    "expected_output": "`shrink_ratio <= 0.15`",
+    "protected_constraints": {
+      "respect_frozen_blocks": true,
+      "no_unverified_facts": true,
+      "no_fabricated_citations": true
+    },
+    "validation_rules": [
+      "`shrink_ratio <= 0.15`"
+    ],
+    "risk_level": "低",
+    "implementation_status": "DEFINITION_ONLY",
+    "source_reference": "phase10 chapter 5 / appendix D / OP_01B",
+    "predecessors": [],
+    "conflicts": [
+      "OP_18A",
+      "OP_18B",
+      "OP_18C"
+    ],
+    "compatibility_id": "OP_01B",
+    "owner": "WP12",
+    "wp11": "确定性文本修改",
+    "trigger_predicate_expr": "F_ART_08 == 0 AND lead_preamble_ratio > 0.40",
+    "prohibit_predicate_expr": "lead_block.is_frozen == true OR F_ART_02 IN ['legal_clause','narrative_story']",
+    "compute_cost": "极低（纯CPU，<5ms）",
+    "required_fact_source": "原文内部迁移（无新事实）",
+    "rollback_method": "恢复原块顺序",
+    "recommended_module_owner": "WP12_REWRITE",
+    "post_conditions": "shrink_ratio <= 0.15 AND preserved_fact_count == orig_fact_count",
+    "locate_method": "识别 block[0] 中无实体/无数值的背景铺垫句范围 [s_start, s_end]",
+    "route": "MOVE",
+    "executor_version": "offline-ops-1.2.4",
+    "fact_type": null,
+    "failure_codes": [
+      "DOCUMENT_CHANGED",
+      "FROZEN_RANGE",
+      "CONFLICT",
+      "NOT_APPLICABLE",
+      "MISSING_AUTHORIZED_FACT",
+      "MODEL_UNAVAILABLE",
+      "UNSAFE_OUTPUT"
+    ],
+    "fallback": "RESTORE_ORIGINAL_HOLD",
+    "charge": 0,
+    "provider_status": "不调用",
+    "input_contract": [
+      "text",
+      "tenant",
+      "version",
+      "frozen",
+      "query",
+      "target",
+      "completed",
+      "facts",
+      "signals"
+    ],
+    "output_contract": [
+      "status",
+      "text",
+      "reason",
+      "details",
+      "changed",
+      "publish",
+      "operation_id"
+    ]
+  },
+  {
+    "operation_id": "OP_01C",
+    "parent_strategy_id": "STR_CORE_0001",
+    "name": "主问题-结论主语对齐",
+    "operation_type": "BODY_EDIT",
+    "operation_version": "1.0.0",
+    "target_scope": "lead_paragraph",
+    "required_inputs": [
+      "versioned_document"
+    ],
+    "preconditions": [
+      "tenant_and_version_bound",
+      "protected_bytes_preserved"
+    ],
+    "operation_spec": "首句显式复用主问题核心实体主语",
+    "expected_output": "首句含主实体词",
+    "protected_constraints": {
+      "respect_frozen_blocks": true,
+      "no_unverified_facts": true,
+      "no_fabricated_citations": true
+    },
+    "validation_rules": [
+      "首句含主实体词"
+    ],
+    "risk_level": "低",
+    "implementation_status": "DEFINITION_ONLY",
+    "source_reference": "phase10 chapter 5 / appendix D / OP_01C",
+    "predecessors": [
+      "OP_09A"
+    ],
+    "conflicts": [
+      "OP_18A",
+      "OP_18B",
+      "OP_18C"
+    ],
+    "compatibility_id": "OP_01C",
+    "owner": "WP12",
+    "wp11": "大模型受控改写",
+    "trigger_predicate_expr": "lead_first_sentence_missing_primary_entity == true",
+    "prohibit_predicate_expr": "lead_block.is_frozen == true",
+    "compute_cost": "极低（局部单句改写）",
+    "required_fact_source": "tenant_entity_dict 实体主名",
+    "rollback_method": "回退首句原文",
+    "recommended_module_owner": "WP12_REWRITE",
+    "post_conditions": "primary_entity IN lead_first_sentence AND BM25_delta >= 0",
+    "locate_method": "定位首段第1句主语槽位（分句 index=0）",
+    "route": "CONSTRAINED",
+    "executor_version": "offline-ops-1.2.4",
+    "fact_type": "entity",
+    "failure_codes": [
+      "DOCUMENT_CHANGED",
+      "FROZEN_RANGE",
+      "CONFLICT",
+      "NOT_APPLICABLE",
+      "MISSING_AUTHORIZED_FACT",
+      "MODEL_UNAVAILABLE",
+      "UNSAFE_OUTPUT"
+    ],
+    "fallback": "RESTORE_ORIGINAL_HOLD",
+    "charge": 0,
+    "provider_status": "待实测",
+    "input_contract": [
+      "text",
+      "tenant",
+      "version",
+      "frozen",
+      "query",
+      "target",
+      "completed",
+      "facts",
+      "signals"
+    ],
+    "output_contract": [
+      "status",
+      "text",
+      "reason",
+      "details",
+      "changed",
+      "publish",
+      "operation_id"
+    ]
+  },
+  {
+    "operation_id": "OP_02A",
+    "parent_strategy_id": "STR_CORE_0002",
+    "name": "正文核心事实要点抽取",
+    "operation_type": "STRUCTURE_CHANGE",
+    "operation_version": "1.0.0",
+    "target_scope": "全文只读",
+    "required_inputs": [
+      "versioned_document"
+    ],
+    "preconditions": [
+      "tenant_and_version_bound",
+      "protected_bytes_preserved"
+    ],
+    "operation_spec": "逐 H2 节抽取 1 条已有事实要点",
+    "expected_output": "要点 100% 溯源正文块",
+    "protected_constraints": {
+      "respect_frozen_blocks": true,
+      "no_unverified_facts": true,
+      "no_fabricated_citations": true
+    },
+    "validation_rules": [
+      "要点 100% 溯源正文块"
+    ],
+    "risk_level": "低",
+    "implementation_status": "DEFINITION_ONLY",
+    "source_reference": "phase10 chapter 5 / appendix D / OP_02A",
+    "predecessors": [],
+    "conflicts": [],
+    "compatibility_id": "OP_02A",
+    "owner": "WP08",
+    "wp11": "文章诊断",
+    "trigger_predicate_expr": "char_count > P_02_MIN_DOC_CHARS",
+    "prohibit_predicate_expr": "section_count < 2",
+    "compute_cost": "极低（CPU，<20ms）",
+    "required_fact_source": "正文自有事实（只读）",
+    "rollback_method": "无须回滚（只读）",
+    "recommended_module_owner": "WP08_DETECT",
+    "post_conditions": "100% 要点具备合法 source_block_id",
+    "locate_method": "按 Document IR H2 树遍历每个非冻结正文节",
+    "route": "DIAGNOSIS",
+    "executor_version": "offline-ops-1.2.4",
+    "fact_type": null,
+    "failure_codes": [
+      "DOCUMENT_CHANGED",
+      "FROZEN_RANGE",
+      "CONFLICT",
+      "NOT_APPLICABLE",
+      "MISSING_AUTHORIZED_FACT",
+      "MODEL_UNAVAILABLE",
+      "UNSAFE_OUTPUT"
+    ],
+    "fallback": "RESTORE_ORIGINAL_HOLD",
+    "charge": 0,
+    "provider_status": "不调用",
+    "input_contract": [
+      "text",
+      "tenant",
+      "version",
+      "frozen",
+      "query",
+      "target",
+      "completed",
+      "facts",
+      "signals"
+    ],
+    "output_contract": [
+      "status",
+      "text",
+      "reason",
+      "details",
+      "changed",
+      "publish",
+      "operation_id"
+    ]
+  },
+  {
+    "operation_id": "OP_02B",
+    "parent_strategy_id": "STR_CORE_0002",
+    "name": "文首结构化摘要块插入",
+    "operation_type": "STRUCTURE_CHANGE",
+    "operation_version": "1.0.0",
+    "target_scope": "lead_paragraph",
+    "required_inputs": [
+      "versioned_document"
+    ],
+    "preconditions": [
+      "tenant_and_version_bound",
+      "protected_bytes_preserved"
+    ],
+    "operation_spec": "H1 后插入 3–5 条要点列表框（高流量页禁用）",
+    "expected_output": "`F_STR_C03 >= 0.70`",
+    "protected_constraints": {
+      "respect_frozen_blocks": true,
+      "no_unverified_facts": true,
+      "no_fabricated_citations": true
+    },
+    "validation_rules": [
+      "`F_STR_C03 >= 0.70`"
+    ],
+    "risk_level": "低",
+    "implementation_status": "DEFINITION_ONLY",
+    "source_reference": "phase10 chapter 5 / appendix D / OP_02B",
+    "predecessors": [
+      "OP_02A"
+    ],
+    "conflicts": [
+      "OP_18A",
+      "OP_18B",
+      "OP_18C"
+    ],
+    "compatibility_id": "OP_02B",
+    "owner": "WP12",
+    "wp11": "大模型受控改写",
+    "trigger_predicate_expr": "char_count > P_02_MIN_DOC_CHARS AND candidate.F_STR_C03 < 0.50 AND candidate.F_HIST_C01 < 2",
+    "prohibit_predicate_expr": "candidate.F_HIST_C01 == 2 OR F_ART_02 IN ['short_news','spec_sheet','legal_clause','narrative_story']",
+    "compute_cost": "低（~500 tokens）",
+    "required_fact_source": "OP_02A 正文已核验要点",
+    "rollback_method": "移除插入的 summary_box 块",
+    "recommended_module_owner": "WP12_REWRITE",
+    "post_conditions": "candidate.F_STR_C03 >= 0.70 AND summary_chars <= max_summary_chars AND closed_book_conflicts == 0",
+    "locate_method": "定位 H1 标题块之后、首段之前的插入槽位",
+    "route": "CONSTRAINED",
+    "executor_version": "offline-ops-1.2.4",
+    "fact_type": null,
+    "failure_codes": [
+      "DOCUMENT_CHANGED",
+      "FROZEN_RANGE",
+      "CONFLICT",
+      "NOT_APPLICABLE",
+      "MISSING_AUTHORIZED_FACT",
+      "MODEL_UNAVAILABLE",
+      "UNSAFE_OUTPUT"
+    ],
+    "fallback": "RESTORE_ORIGINAL_HOLD",
+    "charge": 0,
+    "provider_status": "待实测",
+    "input_contract": [
+      "text",
+      "tenant",
+      "version",
+      "frozen",
+      "query",
+      "target",
+      "completed",
+      "facts",
+      "signals"
+    ],
+    "output_contract": [
+      "status",
+      "text",
+      "reason",
+      "details",
+      "changed",
+      "publish",
+      "operation_id"
+    ]
+  },
+  {
+    "operation_id": "OP_02C",
+    "parent_strategy_id": "STR_CORE_0002",
+    "name": "空泛摘要重写与限长",
+    "operation_type": "STRUCTURE_CHANGE",
+    "operation_version": "1.0.0",
+    "target_scope": "lead_paragraph",
+    "required_inputs": [
+      "versioned_document"
+    ],
+    "preconditions": [
+      "tenant_and_version_bound",
+      "protected_bytes_preserved"
+    ],
+    "operation_spec": "替换“本文将介绍…”废话为具体事实且 ≤200 字",
+    "expected_output": "摘要字数 `<= 200`",
+    "protected_constraints": {
+      "respect_frozen_blocks": true,
+      "no_unverified_facts": true,
+      "no_fabricated_citations": true
+    },
+    "validation_rules": [
+      "摘要字数 `<= 200`"
+    ],
+    "risk_level": "低",
+    "implementation_status": "DEFINITION_ONLY",
+    "source_reference": "phase10 chapter 5 / appendix D / OP_02C",
+    "predecessors": [
+      "OP_02A"
+    ],
+    "conflicts": [
+      "OP_18A",
+      "OP_18B",
+      "OP_18C"
+    ],
+    "compatibility_id": "OP_02C",
+    "owner": "WP12",
+    "wp11": "大模型受控改写",
+    "trigger_predicate_expr": "has_existing_summary == true AND candidate.F_STR_C03 < 0.50",
+    "prohibit_predicate_expr": "existing_summary_block.is_frozen == true OR candidate.F_HIST_C01 == 2",
+    "compute_cost": "低",
+    "required_fact_source": "OP_02A 正文要点",
+    "rollback_method": "恢复原摘要块",
+    "recommended_module_owner": "WP12_REWRITE",
+    "post_conditions": "summary_chars <= P_02C_MAX_SUMMARY_CHARS AND boilerplate_ratio == 0",
+    "locate_method": "定位现有摘要/导读 IR 块（summary_box 或 lead_paragraph）",
+    "route": "CONSTRAINED",
+    "executor_version": "offline-ops-1.2.4",
+    "fact_type": null,
+    "failure_codes": [
+      "DOCUMENT_CHANGED",
+      "FROZEN_RANGE",
+      "CONFLICT",
+      "NOT_APPLICABLE",
+      "MISSING_AUTHORIZED_FACT",
+      "MODEL_UNAVAILABLE",
+      "UNSAFE_OUTPUT"
+    ],
+    "fallback": "RESTORE_ORIGINAL_HOLD",
+    "charge": 0,
+    "provider_status": "待实测",
+    "input_contract": [
+      "text",
+      "tenant",
+      "version",
+      "frozen",
+      "query",
+      "target",
+      "completed",
+      "facts",
+      "signals"
+    ],
+    "output_contract": [
+      "status",
+      "text",
+      "reason",
+      "details",
+      "changed",
+      "publish",
+      "operation_id"
+    ]
+  },
+  {
+    "operation_id": "OP_02D",
+    "parent_strategy_id": "STR_CORE_0002",
+    "name": "摘要适用范围口径附注",
+    "operation_type": "FACT_SUPPLEMENT",
+    "operation_version": "1.0.0",
+    "target_scope": "lead_paragraph",
+    "required_inputs": [
+      "versioned_document"
+    ],
+    "preconditions": [
+      "tenant_and_version_bound",
+      "protected_bytes_preserved"
+    ],
+    "operation_spec": "摘要首行附注适用对象与数据时间口径",
+    "expected_output": "含范围与年份标注",
+    "protected_constraints": {
+      "respect_frozen_blocks": true,
+      "no_unverified_facts": true,
+      "no_fabricated_citations": true
+    },
+    "validation_rules": [
+      "含范围与年份标注"
+    ],
+    "risk_level": "低",
+    "implementation_status": "DEFINITION_ONLY",
+    "source_reference": "phase10 chapter 5 / appendix D / OP_02D",
+    "predecessors": [
+      "OP_02B"
+    ],
+    "conflicts": [
+      "OP_18A",
+      "OP_18B",
+      "OP_18C"
+    ],
+    "compatibility_id": "OP_02D",
+    "owner": "WP12",
+    "wp11": "大模型受控改写",
+    "trigger_predicate_expr": "has_summary_block == true AND summary_missing_scope_or_date == true",
+    "prohibit_predicate_expr": "temporal_metadata IS_NULL AND scope_metadata IS_NULL",
+    "compute_cost": "极低（纯CPU）",
+    "required_fact_source": "temporal_metadata / scope_metadata (B级+)",
+    "rollback_method": "删除附注行",
+    "recommended_module_owner": "WP12_REWRITE",
+    "post_conditions": "summary_contains_scope_and_date == true AND E05_fake_date == 0",
+    "locate_method": "定位摘要块首行/末行附注槽位",
+    "route": "SUPPLEMENT",
+    "executor_version": "offline-ops-1.2.4",
+    "fact_type": "scope_metadata",
+    "failure_codes": [
+      "DOCUMENT_CHANGED",
+      "FROZEN_RANGE",
+      "CONFLICT",
+      "NOT_APPLICABLE",
+      "MISSING_AUTHORIZED_FACT",
+      "MODEL_UNAVAILABLE",
+      "UNSAFE_OUTPUT"
+    ],
+    "fallback": "RESTORE_ORIGINAL_HOLD",
+    "charge": 0,
+    "provider_status": "不调用",
+    "input_contract": [
+      "text",
+      "tenant",
+      "version",
+      "frozen",
+      "query",
+      "target",
+      "completed",
+      "facts",
+      "signals"
+    ],
+    "output_contract": [
+      "status",
+      "text",
+      "reason",
+      "details",
+      "changed",
+      "publish",
+      "operation_id"
+    ]
+  },
+  {
+    "operation_id": "OP_03A",
+    "parent_strategy_id": "STR_CORE_0003",
+    "name": "薄弱 Fan-Out 子问筛选",
+    "operation_type": "QUALITY_CHECK",
+    "operation_version": "1.0.0",
+    "target_scope": "诊断层",
+    "required_inputs": [
+      "versioned_document",
+      "verified_qa_fact"
+    ],
+    "preconditions": [
+      "tenant_and_version_bound",
+      "protected_bytes_preserved",
+      "authorized_current_fact"
+    ],
+    "operation_spec": "挑出 `F_QRY_02` 最低且事实库有支撑的 2–3 子问",
+    "expected_output": "每子问绑 ≥1 `fact_id`",
+    "protected_constraints": {
+      "respect_frozen_blocks": true,
+      "no_unverified_facts": true,
+      "no_fabricated_citations": true
+    },
+    "validation_rules": [
+      "每子问绑 ≥1 `fact_id`"
+    ],
+    "risk_level": "低",
+    "implementation_status": "DEFINITION_ONLY",
+    "source_reference": "phase10 chapter 5 / appendix D / OP_03A",
+    "predecessors": [],
+    "conflicts": [],
+    "compatibility_id": "OP_NORM_FANOUT_GAP_DETECT",
+    "owner": "WP10",
+    "wp11": "结构化计划的候选查询筛选",
+    "trigger_predicate_expr": "F_QRY_02 < P_03A_RERANK_THRESHOLD",
+    "prohibit_predicate_expr": "authorized_qa_fact_count == 0",
+    "compute_cost": "极低（CPU/本地重排，<30ms）",
+    "required_fact_source": "FactRepository (A/B级事实)",
+    "rollback_method": "无须回滚（只读）",
+    "recommended_module_owner": "WP10_DECISION",
+    "post_conditions": "len(selected_subqueries) >= 1 AND all(len(q.fact_ids) >= 1)",
+    "locate_method": "诊断层只读计算，不定位正文块",
+    "route": "DIAGNOSIS",
+    "executor_version": "offline-ops-1.2.4",
+    "fact_type": "verified_qa_fact",
+    "failure_codes": [
+      "DOCUMENT_CHANGED",
+      "FROZEN_RANGE",
+      "CONFLICT",
+      "NOT_APPLICABLE",
+      "MISSING_AUTHORIZED_FACT",
+      "MODEL_UNAVAILABLE",
+      "UNSAFE_OUTPUT"
+    ],
+    "fallback": "RESTORE_ORIGINAL_HOLD",
+    "charge": 0,
+    "provider_status": "不调用",
+    "input_contract": [
+      "text",
+      "tenant",
+      "version",
+      "frozen",
+      "query",
+      "target",
+      "completed",
+      "facts",
+      "signals"
+    ],
+    "output_contract": [
+      "status",
+      "text",
+      "reason",
+      "details",
+      "changed",
+      "publish",
+      "operation_id"
+    ]
+  },
+  {
+    "operation_id": "OP_03B",
+    "parent_strategy_id": "STR_CORE_0003",
+    "name": "事实绑定型单问单答追加",
+    "operation_type": "STRUCTURE_CHANGE",
+    "operation_version": "1.0.0",
+    "target_scope": "tail_section",
+    "required_inputs": [
+      "versioned_document",
+      "verified_qa_fact"
+    ],
+    "preconditions": [
+      "tenant_and_version_bound",
+      "protected_bytes_preserved",
+      "authorized_current_fact"
+    ],
+    "operation_spec": "追加 60–150 字/条直答型 QA（禁编空话）",
+    "expected_output": "闭卷事实冲突 = 0",
+    "protected_constraints": {
+      "respect_frozen_blocks": true,
+      "no_unverified_facts": true,
+      "no_fabricated_citations": true
+    },
+    "validation_rules": [
+      "闭卷事实冲突 = 0"
+    ],
+    "risk_level": "中",
+    "implementation_status": "DEFINITION_ONLY",
+    "source_reference": "phase10 chapter 5 / appendix D / OP_03B",
+    "predecessors": [
+      "OP_03A",
+      "OP_13A"
+    ],
+    "conflicts": [
+      "OP_18A",
+      "OP_18B",
+      "OP_18C"
+    ],
+    "compatibility_id": "OP_03B",
+    "owner": "WP12",
+    "wp11": "大模型受控改写",
+    "trigger_predicate_expr": "len(op03a_selected_subqueries) >= 1 AND F_QRY_02 < P_03A_RERANK_THRESHOLD",
+    "prohibit_predicate_expr": "authorized_qa_facts IS_EMPTY OR F_ART_02 IN ['news','legal_clause']",
+    "compute_cost": "中（1次LLM调用，~800 tokens）",
+    "required_fact_source": "verified_qa_fact (A/B级)",
+    "rollback_method": "删除新增 faq_item 块",
+    "recommended_module_owner": "WP12_REWRITE",
+    "post_conditions": "closed_book_conflicts == 0 AND all(len(a) in [min,max])",
+    "locate_method": "定位文末现有 FAQ 区末尾或全文末非冻结节点后",
+    "route": "CONSTRAINED",
+    "executor_version": "offline-ops-1.2.4",
+    "fact_type": "verified_qa_fact",
+    "failure_codes": [
+      "DOCUMENT_CHANGED",
+      "FROZEN_RANGE",
+      "CONFLICT",
+      "NOT_APPLICABLE",
+      "MISSING_AUTHORIZED_FACT",
+      "MODEL_UNAVAILABLE",
+      "UNSAFE_OUTPUT"
+    ],
+    "fallback": "RESTORE_ORIGINAL_HOLD",
+    "charge": 0,
+    "provider_status": "待实测",
+    "input_contract": [
+      "text",
+      "tenant",
+      "version",
+      "frozen",
+      "query",
+      "target",
+      "completed",
+      "facts",
+      "signals"
+    ],
+    "output_contract": [
+      "status",
+      "text",
+      "reason",
+      "details",
+      "changed",
+      "publish",
+      "operation_id"
+    ]
+  },
+  {
+    "operation_id": "OP_03C",
+    "parent_strategy_id": "STR_CORE_0003",
+    "name": "空壳营销 FAQ 事实化改写",
+    "operation_type": "FACT_SUPPLEMENT",
+    "operation_version": "1.0.0",
+    "target_scope": "faq_item",
+    "required_inputs": [
+      "versioned_document",
+      "verified_qa_fact"
+    ],
+    "preconditions": [
+      "tenant_and_version_bound",
+      "protected_bytes_preserved",
+      "authorized_current_fact"
+    ],
+    "operation_spec": "删除空洞推销句替换为授权条款/参数事实",
+    "expected_output": "`F_RSK_C01` 不升",
+    "protected_constraints": {
+      "respect_frozen_blocks": true,
+      "no_unverified_facts": true,
+      "no_fabricated_citations": true
+    },
+    "validation_rules": [
+      "`F_RSK_C01` 不升"
+    ],
+    "risk_level": "中",
+    "implementation_status": "DEFINITION_ONLY",
+    "source_reference": "phase10 chapter 5 / appendix D / OP_03C",
+    "predecessors": [
+      "OP_13A"
+    ],
+    "conflicts": [
+      "OP_18A",
+      "OP_18B",
+      "OP_18C"
+    ],
+    "compatibility_id": "OP_03C",
+    "owner": "WP12",
+    "wp11": "大模型受控改写",
+    "trigger_predicate_expr": "F_ART_12 == 1 AND existing_faq_marketing_ratio > 0.30",
+    "prohibit_predicate_expr": "existing_faq_block.is_frozen == true OR authorized_qa_facts IS_EMPTY",
+    "compute_cost": "低",
+    "required_fact_source": "verified_qa_fact (A/B级)",
+    "rollback_method": "恢复原 faq_item",
+    "recommended_module_owner": "WP12_REWRITE",
+    "post_conditions": "candidate.F_RSK_C01_post < candidate.F_RSK_C01_pre AND closed_book_conflicts == 0",
+    "locate_method": "定位含高营销词密度的 faq_item 块",
+    "route": "CONSTRAINED",
+    "executor_version": "offline-ops-1.2.4",
+    "fact_type": "verified_qa_fact",
+    "failure_codes": [
+      "DOCUMENT_CHANGED",
+      "FROZEN_RANGE",
+      "CONFLICT",
+      "NOT_APPLICABLE",
+      "MISSING_AUTHORIZED_FACT",
+      "MODEL_UNAVAILABLE",
+      "UNSAFE_OUTPUT"
+    ],
+    "fallback": "RESTORE_ORIGINAL_HOLD",
+    "charge": 0,
+    "provider_status": "待实测",
+    "input_contract": [
+      "text",
+      "tenant",
+      "version",
+      "frozen",
+      "query",
+      "target",
+      "completed",
+      "facts",
+      "signals"
+    ],
+    "output_contract": [
+      "status",
+      "text",
+      "reason",
+      "details",
+      "changed",
+      "publish",
+      "operation_id"
+    ]
+  },
+  {
+    "operation_id": "OP_04A",
+    "parent_strategy_id": "STR_CORE_0004",
+    "name": "散落参数抽取转 GFM 表格",
+    "operation_type": "STRUCTURE_CHANGE",
+    "operation_version": "1.0.0",
+    "target_scope": "table_insert",
+    "required_inputs": [
+      "versioned_document",
+      "numeric_spec"
+    ],
+    "preconditions": [
+      "tenant_and_version_bound",
+      "protected_bytes_preserved",
+      "authorized_current_fact"
+    ],
+    "operation_spec": "从授权 `numeric_spec` 生成 ≤5 列标准 GFM 表",
+    "expected_output": "IR 解析出 `table_payload`",
+    "protected_constraints": {
+      "respect_frozen_blocks": true,
+      "no_unverified_facts": true,
+      "no_fabricated_citations": true
+    },
+    "validation_rules": [
+      "IR 解析出 `table_payload`"
+    ],
+    "risk_level": "中高",
+    "implementation_status": "DEFINITION_ONLY",
+    "source_reference": "phase10 chapter 5 / appendix D / OP_04A",
+    "predecessors": [
+      "OP_13A"
+    ],
+    "conflicts": [
+      "OP_18A",
+      "OP_18B",
+      "OP_18C"
+    ],
+    "compatibility_id": "OP_04A",
+    "owner": "WP12",
+    "wp11": "大模型受控改写",
+    "trigger_predicate_expr": "F_ART_11 < 0.50 AND query.intent_type IN ['comparison','recommendation','purchase_decision','numeric']",
+    "prohibit_predicate_expr": "authorized_numeric_specs_entity_count < 2 OR F_ART_02 IN ['narrative_story','news','legal_clause']",
+    "compute_cost": "低（主要为程序化渲染）",
+    "required_fact_source": "numeric_spec (A/B级)",
+    "rollback_method": "删除新增 table 块",
+    "recommended_module_owner": "WP12_REWRITE",
+    "post_conditions": "IR_parsed_table_valid == true AND cols <= P_04A_MAX_COLS AND E04_numeric_err == 0",
+    "locate_method": "定位参数描述集中段落之后或“核心参数”H2节内",
+    "route": "DETERMINISTIC",
+    "executor_version": "offline-ops-1.2.4",
+    "fact_type": "numeric_spec",
+    "failure_codes": [
+      "DOCUMENT_CHANGED",
+      "FROZEN_RANGE",
+      "CONFLICT",
+      "NOT_APPLICABLE",
+      "MISSING_AUTHORIZED_FACT",
+      "MODEL_UNAVAILABLE",
+      "UNSAFE_OUTPUT"
+    ],
+    "fallback": "RESTORE_ORIGINAL_HOLD",
+    "charge": 0,
+    "provider_status": "不调用",
+    "input_contract": [
+      "text",
+      "tenant",
+      "version",
+      "frozen",
+      "query",
+      "target",
+      "completed",
+      "facts",
+      "signals"
+    ],
+    "output_contract": [
+      "status",
+      "text",
+      "reason",
+      "details",
+      "changed",
+      "publish",
+      "operation_id"
+    ]
+  },
+  {
+    "operation_id": "OP_04B",
+    "parent_strategy_id": "STR_CORE_0004",
+    "name": "表格列头单位规范化",
+    "operation_type": "STRUCTURE_CHANGE",
+    "operation_version": "1.0.0",
+    "target_scope": "table",
+    "required_inputs": [
+      "versioned_document",
+      "numeric_spec"
+    ],
+    "preconditions": [
+      "tenant_and_version_bound",
+      "protected_bytes_preserved",
+      "authorized_current_fact"
+    ],
+    "operation_spec": "将散落单元格单位统一提至列头（如 `(μm)`）",
+    "expected_output": "`column_units` 非空率 ≥80%",
+    "protected_constraints": {
+      "respect_frozen_blocks": true,
+      "no_unverified_facts": true,
+      "no_fabricated_citations": true
+    },
+    "validation_rules": [
+      "`column_units` 非空率 ≥80%"
+    ],
+    "risk_level": "低",
+    "implementation_status": "DEFINITION_ONLY",
+    "source_reference": "phase10 chapter 5 / appendix D / OP_04B",
+    "predecessors": [],
+    "conflicts": [
+      "OP_18A",
+      "OP_18B",
+      "OP_18C"
+    ],
+    "compatibility_id": "OP_04B",
+    "owner": "WP12",
+    "wp11": "确定性文本修改",
+    "trigger_predicate_expr": "has_table == true AND table_header_unit_coverage < 0.80",
+    "prohibit_predicate_expr": "table_block.is_frozen == true",
+    "compute_cost": "极低（纯CPU，<5ms）",
+    "required_fact_source": "原文表格与 unit_standard_dict",
+    "rollback_method": "恢复原表格",
+    "recommended_module_owner": "WP12_REWRITE",
+    "post_conditions": "column_units_coverage >= 0.80 AND numeric_values_identical == true",
+    "locate_method": "定位 Document IR table 块的 header_row",
+    "route": "DETERMINISTIC",
+    "executor_version": "offline-ops-1.2.4",
+    "fact_type": "numeric_spec",
+    "failure_codes": [
+      "DOCUMENT_CHANGED",
+      "FROZEN_RANGE",
+      "CONFLICT",
+      "NOT_APPLICABLE",
+      "MISSING_AUTHORIZED_FACT",
+      "MODEL_UNAVAILABLE",
+      "UNSAFE_OUTPUT"
+    ],
+    "fallback": "RESTORE_ORIGINAL_HOLD",
+    "charge": 0,
+    "provider_status": "不调用",
+    "input_contract": [
+      "text",
+      "tenant",
+      "version",
+      "frozen",
+      "query",
+      "target",
+      "completed",
+      "facts",
+      "signals"
+    ],
+    "output_contract": [
+      "status",
+      "text",
+      "reason",
+      "details",
+      "changed",
+      "publish",
+      "operation_id"
+    ]
+  },
+  {
+    "operation_id": "OP_04C",
+    "parent_strategy_id": "STR_CORE_0004",
+    "name": "表注绑定工况与出处",
+    "operation_type": "FACT_SUPPLEMENT",
+    "operation_version": "1.0.0",
+    "target_scope": "table",
+    "required_inputs": [
+      "versioned_document",
+      "numeric_spec"
+    ],
+    "preconditions": [
+      "tenant_and_version_bound",
+      "protected_bytes_preserved",
+      "authorized_current_fact"
+    ],
+    "operation_spec": "紧贴表格下方添加测试口径、年份与官方出处",
+    "expected_output": "`table.footnotes` 非空",
+    "protected_constraints": {
+      "respect_frozen_blocks": true,
+      "no_unverified_facts": true,
+      "no_fabricated_citations": true
+    },
+    "validation_rules": [
+      "`table.footnotes` 非空"
+    ],
+    "risk_level": "低",
+    "implementation_status": "DEFINITION_ONLY",
+    "source_reference": "phase10 chapter 5 / appendix D / OP_04C",
+    "predecessors": [
+      "OP_04A"
+    ],
+    "conflicts": [
+      "OP_18A",
+      "OP_18B",
+      "OP_18C"
+    ],
+    "compatibility_id": "OP_04C",
+    "owner": "WP12",
+    "wp11": "大模型受控改写",
+    "trigger_predicate_expr": "has_table == true AND table_footnote_missing == true",
+    "prohibit_predicate_expr": "condition_spec IS_NULL AND source_citation IS_NULL",
+    "compute_cost": "极低（纯CPU）",
+    "required_fact_source": "condition_spec & source_citation (A/B级)",
+    "rollback_method": "移除新增表注",
+    "recommended_module_owner": "WP12_REWRITE",
+    "post_conditions": "table.footnotes IS_NOT_EMPTY AND E02_fake_citation == 0",
+    "locate_method": "定位 table 块紧邻后继位置",
+    "route": "SUPPLEMENT",
+    "executor_version": "offline-ops-1.2.4",
+    "fact_type": "condition_spec",
+    "failure_codes": [
+      "DOCUMENT_CHANGED",
+      "FROZEN_RANGE",
+      "CONFLICT",
+      "NOT_APPLICABLE",
+      "MISSING_AUTHORIZED_FACT",
+      "MODEL_UNAVAILABLE",
+      "UNSAFE_OUTPUT"
+    ],
+    "fallback": "RESTORE_ORIGINAL_HOLD",
+    "charge": 0,
+    "provider_status": "不调用",
+    "input_contract": [
+      "text",
+      "tenant",
+      "version",
+      "frozen",
+      "query",
+      "target",
+      "completed",
+      "facts",
+      "signals"
+    ],
+    "output_contract": [
+      "status",
+      "text",
+      "reason",
+      "details",
+      "changed",
+      "publish",
+      "operation_id"
+    ]
+  },
+  {
+    "operation_id": "OP_04D",
+    "parent_strategy_id": "STR_CORE_0004",
+    "name": "畸形合并表格展平清洗",
+    "operation_type": "STRUCTURE_CHANGE",
+    "operation_version": "1.0.0",
+    "target_scope": "table",
+    "required_inputs": [
+      "versioned_document",
+      "numeric_spec"
+    ],
+    "preconditions": [
+      "tenant_and_version_bound",
+      "protected_bytes_preserved",
+      "authorized_current_fact"
+    ],
+    "operation_spec": "展开复杂 `rowspan/colspan` 为机器可读规整表",
+    "expected_output": "逐格数值 0 误差（`E04=0`）",
+    "protected_constraints": {
+      "respect_frozen_blocks": true,
+      "no_unverified_facts": true,
+      "no_fabricated_citations": true
+    },
+    "validation_rules": [
+      "逐格数值 0 误差（`E04=0`）"
+    ],
+    "risk_level": "中",
+    "implementation_status": "DEFINITION_ONLY",
+    "source_reference": "phase10 chapter 5 / appendix D / OP_04D",
+    "predecessors": [],
+    "conflicts": [
+      "OP_18A",
+      "OP_18B",
+      "OP_18C"
+    ],
+    "compatibility_id": "OP_04D",
+    "owner": "WP12",
+    "wp11": "确定性文本修改",
+    "trigger_predicate_expr": "table_has_merged_cells == true",
+    "prohibit_predicate_expr": "table_block.is_frozen == true",
+    "compute_cost": "极低（CPU，<10ms）",
+    "required_fact_source": "原文表格（无新事实）",
+    "rollback_method": "恢复原表格",
+    "recommended_module_owner": "WP12_REWRITE",
+    "post_conditions": "merged_cell_count == 0 AND all_original_cell_values_preserved == true",
+    "locate_method": "定位含 rowspan>1 或 colspan>1 的 DOM/IR 表格块",
+    "route": "DETERMINISTIC",
+    "executor_version": "offline-ops-1.2.4",
+    "fact_type": null,
+    "failure_codes": [
+      "DOCUMENT_CHANGED",
+      "FROZEN_RANGE",
+      "CONFLICT",
+      "NOT_APPLICABLE",
+      "MISSING_AUTHORIZED_FACT",
+      "MODEL_UNAVAILABLE",
+      "UNSAFE_OUTPUT"
+    ],
+    "fallback": "RESTORE_ORIGINAL_HOLD",
+    "charge": 0,
+    "provider_status": "不调用",
+    "input_contract": [
+      "text",
+      "tenant",
+      "version",
+      "frozen",
+      "query",
+      "target",
+      "completed",
+      "facts",
+      "signals"
+    ],
+    "output_contract": [
+      "status",
+      "text",
+      "reason",
+      "details",
+      "changed",
+      "publish",
+      "operation_id"
+    ]
+  },
+  {
+    "operation_id": "OP_05A",
+    "parent_strategy_id": "STR_CORE_0005",
+    "name": "核心概念标准定义句插入",
+    "operation_type": "STRUCTURE_CHANGE",
+    "operation_version": "1.0.0",
+    "target_scope": "lead_paragraph",
+    "required_inputs": [
+      "versioned_document",
+      "official_definition"
+    ],
+    "preconditions": [
+      "tenant_and_version_bound",
+      "protected_bytes_preserved",
+      "authorized_current_fact"
+    ],
+    "operation_spec": "按“X 是指…的上位类，核心特征为…”写 1 句",
+    "expected_output": "`F_EXT_C01 == 1`",
+    "protected_constraints": {
+      "respect_frozen_blocks": true,
+      "no_unverified_facts": true,
+      "no_fabricated_citations": true
+    },
+    "validation_rules": [
+      "`F_EXT_C01 == 1`"
+    ],
+    "risk_level": "中",
+    "implementation_status": "DEFINITION_ONLY",
+    "source_reference": "phase10 chapter 5 / appendix D / OP_05A",
+    "predecessors": [],
+    "conflicts": [
+      "OP_18A",
+      "OP_18B",
+      "OP_18C"
+    ],
+    "compatibility_id": "OP_05A",
+    "owner": "WP12",
+    "wp11": "大模型受控改写",
+    "trigger_predicate_expr": "candidate.F_EXT_C01 == 0 AND query.intent_type IN ['definition','factual']",
+    "prohibit_predicate_expr": "official_definition IS_NULL OR lead_block.is_frozen == true",
+    "compute_cost": "低",
+    "required_fact_source": "official_definition (A/B级)",
+    "rollback_method": "删除插入的定义句",
+    "recommended_module_owner": "WP12_REWRITE",
+    "post_conditions": "candidate.F_EXT_C01 == 1 AND def_chars <= P_05A_DEF_MAX_CHARS AND closed_book_conflicts == 0",
+    "locate_method": "定位核心概念首次出现段落首句或导语段",
+    "route": "CONSTRAINED",
+    "executor_version": "offline-ops-1.2.4",
+    "fact_type": "official_definition",
+    "failure_codes": [
+      "DOCUMENT_CHANGED",
+      "FROZEN_RANGE",
+      "CONFLICT",
+      "NOT_APPLICABLE",
+      "MISSING_AUTHORIZED_FACT",
+      "MODEL_UNAVAILABLE",
+      "UNSAFE_OUTPUT"
+    ],
+    "fallback": "RESTORE_ORIGINAL_HOLD",
+    "charge": 0,
+    "provider_status": "待实测",
+    "input_contract": [
+      "text",
+      "tenant",
+      "version",
+      "frozen",
+      "query",
+      "target",
+      "completed",
+      "facts",
+      "signals"
+    ],
+    "output_contract": [
+      "status",
+      "text",
+      "reason",
+      "details",
+      "changed",
+      "publish",
+      "operation_id"
+    ]
+  },
+  {
+    "operation_id": "OP_05B",
+    "parent_strategy_id": "STR_CORE_0005",
+    "name": "模糊比喻介绍改客观定义",
+    "operation_type": "BODY_EDIT",
+    "operation_version": "1.0.0",
+    "target_scope": "paragraph",
+    "required_inputs": [
+      "versioned_document",
+      "official_definition"
+    ],
+    "preconditions": [
+      "tenant_and_version_bound",
+      "protected_bytes_preserved",
+      "authorized_current_fact"
+    ],
+    "operation_spec": "将比喻句改为依据 `official_definition` 的客观句",
+    "expected_output": "闭卷 0 冲突、0 夸张词",
+    "protected_constraints": {
+      "respect_frozen_blocks": true,
+      "no_unverified_facts": true,
+      "no_fabricated_citations": true
+    },
+    "validation_rules": [
+      "闭卷 0 冲突、0 夸张词"
+    ],
+    "risk_level": "中",
+    "implementation_status": "DEFINITION_ONLY",
+    "source_reference": "phase10 chapter 5 / appendix D / OP_05B",
+    "predecessors": [],
+    "conflicts": [
+      "OP_18A",
+      "OP_18B",
+      "OP_18C"
+    ],
+    "compatibility_id": "OP_05B",
+    "owner": "WP12",
+    "wp11": "大模型受控改写",
+    "trigger_predicate_expr": "has_metaphorical_intro == true AND official_definition IS_NOT_NULL",
+    "prohibit_predicate_expr": "target_block.is_frozen == true",
+    "compute_cost": "低",
+    "required_fact_source": "official_definition (A/B级)",
+    "rollback_method": "恢复原句",
+    "recommended_module_owner": "WP12_REWRITE",
+    "post_conditions": "closed_book_conflicts == 0 AND metaphor_hype_count == 0",
+    "locate_method": "定位首段或概念介绍段含修辞比喻词（犹如/堪比/堪称）的句子",
+    "route": "CONSTRAINED",
+    "executor_version": "offline-ops-1.2.4",
+    "fact_type": "official_definition",
+    "failure_codes": [
+      "DOCUMENT_CHANGED",
+      "FROZEN_RANGE",
+      "CONFLICT",
+      "NOT_APPLICABLE",
+      "MISSING_AUTHORIZED_FACT",
+      "MODEL_UNAVAILABLE",
+      "UNSAFE_OUTPUT"
+    ],
+    "fallback": "RESTORE_ORIGINAL_HOLD",
+    "charge": 0,
+    "provider_status": "待实测",
+    "input_contract": [
+      "text",
+      "tenant",
+      "version",
+      "frozen",
+      "query",
+      "target",
+      "completed",
+      "facts",
+      "signals"
+    ],
+    "output_contract": [
+      "status",
+      "text",
+      "reason",
+      "details",
+      "changed",
+      "publish",
+      "operation_id"
+    ]
+  },
+  {
+    "operation_id": "OP_05C",
+    "parent_strategy_id": "STR_CORE_0005",
+    "name": "首次缩写与中文全称定义绑定",
+    "operation_type": "FACT_SUPPLEMENT",
+    "operation_version": "1.0.0",
+    "target_scope": "paragraph",
+    "required_inputs": [
+      "versioned_document",
+      "official_definition"
+    ],
+    "preconditions": [
+      "tenant_and_version_bound",
+      "protected_bytes_preserved",
+      "authorized_current_fact"
+    ],
+    "operation_spec": "首现处标明“中文全称（英文/缩写）”",
+    "expected_output": "`F_SEM_C03` 上升",
+    "protected_constraints": {
+      "respect_frozen_blocks": true,
+      "no_unverified_facts": true,
+      "no_fabricated_citations": true
+    },
+    "validation_rules": [
+      "`F_SEM_C03` 上升"
+    ],
+    "risk_level": "低",
+    "implementation_status": "DEFINITION_ONLY",
+    "source_reference": "phase10 chapter 5 / appendix D / OP_05C",
+    "predecessors": [],
+    "conflicts": [
+      "OP_18A",
+      "OP_18B",
+      "OP_18C"
+    ],
+    "compatibility_id": "OP_NORM_ACRONYM_FIRST_BIND",
+    "owner": "WP12",
+    "wp11": "确定性文本修改",
+    "trigger_predicate_expr": "has_unbound_first_acronym == true",
+    "prohibit_predicate_expr": "target_block.is_frozen == true OR terminology_glossary IS_NULL",
+    "compute_cost": "极低（纯CPU，<2ms）",
+    "required_fact_source": "terminology_glossary (B级+)",
+    "rollback_method": "按字符偏移回退替换",
+    "recommended_module_owner": "WP12_REWRITE",
+    "post_conditions": "acronym_resolution_rate == 1.0 AND frozen_hash_unchanged == true",
+    "locate_method": "扫描全文定位每个未展开专业缩写的首次出现字符偏移",
+    "route": "DETERMINISTIC",
+    "executor_version": "offline-ops-1.2.4",
+    "fact_type": "terminology_glossary",
+    "failure_codes": [
+      "DOCUMENT_CHANGED",
+      "FROZEN_RANGE",
+      "CONFLICT",
+      "NOT_APPLICABLE",
+      "MISSING_AUTHORIZED_FACT",
+      "MODEL_UNAVAILABLE",
+      "UNSAFE_OUTPUT"
+    ],
+    "fallback": "RESTORE_ORIGINAL_HOLD",
+    "charge": 0,
+    "provider_status": "不调用",
+    "input_contract": [
+      "text",
+      "tenant",
+      "version",
+      "frozen",
+      "query",
+      "target",
+      "completed",
+      "facts",
+      "signals"
+    ],
+    "output_contract": [
+      "status",
+      "text",
+      "reason",
+      "details",
+      "changed",
+      "publish",
+      "operation_id"
+    ]
+  },
+  {
+    "operation_id": "OP_06A",
+    "parent_strategy_id": "STR_CORE_0006",
+    "name": "孤立数值补齐标准计量单位",
+    "operation_type": "FACT_SUPPLEMENT",
+    "operation_version": "1.0.0",
+    "target_scope": "target_paragraphs",
+    "required_inputs": [
+      "versioned_document",
+      "condition_spec"
+    ],
+    "preconditions": [
+      "tenant_and_version_bound",
+      "protected_bytes_preserved",
+      "authorized_current_fact"
+    ],
+    "operation_spec": "为缺失单位的精确数值按事实库补齐单位/精度符",
+    "expected_output": "`E04 = 0`",
+    "protected_constraints": {
+      "respect_frozen_blocks": true,
+      "no_unverified_facts": true,
+      "no_fabricated_citations": true
+    },
+    "validation_rules": [
+      "`E04 = 0`"
+    ],
+    "risk_level": "中",
+    "implementation_status": "DEFINITION_ONLY",
+    "source_reference": "phase10 chapter 5 / appendix D / OP_06A",
+    "predecessors": [],
+    "conflicts": [
+      "OP_18A",
+      "OP_18B",
+      "OP_18C"
+    ],
+    "compatibility_id": "OP_06A",
+    "owner": "WP12",
+    "wp11": "确定性文本修改",
+    "trigger_predicate_expr": "F_ART_06 > 0 AND candidate.F_EXT_C04 < 0.80",
+    "prohibit_predicate_expr": "authorized_numeric_specs IS_EMPTY OR target_block.is_frozen == true",
+    "compute_cost": "极低（CPU，<10ms）",
+    "required_fact_source": "numeric_spec (A/B级)",
+    "rollback_method": "回退单位插入",
+    "recommended_module_owner": "WP12_REWRITE",
+    "post_conditions": "E04_numeric_unit_err == 0 AND candidate.F_EXT_C04_post > candidate.F_EXT_C04_pre",
+    "locate_method": "正则定位正文裸数值 token 及上下文窗口 ±20 字",
+    "route": "DETERMINISTIC",
+    "executor_version": "offline-ops-1.2.4",
+    "fact_type": "numeric_spec",
+    "failure_codes": [
+      "DOCUMENT_CHANGED",
+      "FROZEN_RANGE",
+      "CONFLICT",
+      "NOT_APPLICABLE",
+      "MISSING_AUTHORIZED_FACT",
+      "MODEL_UNAVAILABLE",
+      "UNSAFE_OUTPUT"
+    ],
+    "fallback": "RESTORE_ORIGINAL_HOLD",
+    "charge": 0,
+    "provider_status": "不调用",
+    "input_contract": [
+      "text",
+      "tenant",
+      "version",
+      "frozen",
+      "query",
+      "target",
+      "completed",
+      "facts",
+      "signals"
+    ],
+    "output_contract": [
+      "status",
+      "text",
+      "reason",
+      "details",
+      "changed",
+      "publish",
+      "operation_id"
+    ]
+  },
+  {
+    "operation_id": "OP_06B",
+    "parent_strategy_id": "STR_CORE_0006",
+    "name": "远端工况/样本量前移同句",
+    "operation_type": "FACT_SUPPLEMENT",
+    "operation_version": "1.0.0",
+    "target_scope": "target_paragraphs",
+    "required_inputs": [
+      "versioned_document",
+      "condition_spec"
+    ],
+    "preconditions": [
+      "tenant_and_version_bound",
+      "protected_bytes_preserved",
+      "authorized_current_fact"
+    ],
+    "operation_spec": "把附录/后段测试条件移至数值同句绑定",
+    "expected_output": "`F_EXT_C04` 上升、`F_ART_09` 降",
+    "protected_constraints": {
+      "respect_frozen_blocks": true,
+      "no_unverified_facts": true,
+      "no_fabricated_citations": true
+    },
+    "validation_rules": [
+      "`F_EXT_C04` 上升、`F_ART_09` 降"
+    ],
+    "risk_level": "中",
+    "implementation_status": "DEFINITION_ONLY",
+    "source_reference": "phase10 chapter 5 / appendix D / OP_06B",
+    "predecessors": [],
+    "conflicts": [
+      "OP_18A",
+      "OP_18B",
+      "OP_18C"
+    ],
+    "compatibility_id": "OP_06B",
+    "owner": "WP12",
+    "wp11": "大模型受控改写",
+    "trigger_predicate_expr": "F_ART_09 > 0.50 OR candidate.F_EXT_C04 < 0.70",
+    "prohibit_predicate_expr": "condition_spec IS_NULL OR target_block.is_frozen == true",
+    "compute_cost": "低",
+    "required_fact_source": "condition_spec (原文远端或B级+事实库)",
+    "rollback_method": "恢复原句",
+    "recommended_module_owner": "WP12_REWRITE",
+    "post_conditions": "candidate.F_EXT_C04_post > pre AND F_ART_09_post < pre AND long_sentence_ratio_guard_pass",
+    "locate_method": "定位含核心量化指标但缺少条件修饰的句子，以及远端条件所在块",
+    "route": "CONSTRAINED",
+    "executor_version": "offline-ops-1.2.4",
+    "fact_type": "condition_spec",
+    "failure_codes": [
+      "DOCUMENT_CHANGED",
+      "FROZEN_RANGE",
+      "CONFLICT",
+      "NOT_APPLICABLE",
+      "MISSING_AUTHORIZED_FACT",
+      "MODEL_UNAVAILABLE",
+      "UNSAFE_OUTPUT"
+    ],
+    "fallback": "RESTORE_ORIGINAL_HOLD",
+    "charge": 0,
+    "provider_status": "待实测",
+    "input_contract": [
+      "text",
+      "tenant",
+      "version",
+      "frozen",
+      "query",
+      "target",
+      "completed",
+      "facts",
+      "signals"
+    ],
+    "output_contract": [
+      "status",
+      "text",
+      "reason",
+      "details",
+      "changed",
+      "publish",
+      "operation_id"
+    ]
+  },
+  {
+    "operation_id": "OP_06C",
+    "parent_strategy_id": "STR_CORE_0006",
+    "name": "相对百分比与绝对百分点显式区分",
+    "operation_type": "FACT_SUPPLEMENT",
+    "operation_version": "1.0.0",
+    "target_scope": "target_paragraphs",
+    "required_inputs": [
+      "versioned_document",
+      "condition_spec"
+    ],
+    "preconditions": [
+      "tenant_and_version_bound",
+      "protected_bytes_preserved",
+      "authorized_current_fact"
+    ],
+    "operation_spec": "明确标出“相对提升 X%（由 A 至 B）”或“增加 X 个百分点”",
+    "expected_output": "无百分比口径混淆",
+    "protected_constraints": {
+      "respect_frozen_blocks": true,
+      "no_unverified_facts": true,
+      "no_fabricated_citations": true
+    },
+    "validation_rules": [
+      "无百分比口径混淆"
+    ],
+    "risk_level": "中",
+    "implementation_status": "DEFINITION_ONLY",
+    "source_reference": "phase10 chapter 5 / appendix D / OP_06C",
+    "predecessors": [],
+    "conflicts": [
+      "OP_18A",
+      "OP_18B",
+      "OP_18C"
+    ],
+    "compatibility_id": "OP_06C",
+    "owner": "WP12",
+    "wp11": "确定性文本修改",
+    "trigger_predicate_expr": "has_ambiguous_percent_delta == true",
+    "prohibit_predicate_expr": "baseline_and_post_values_unavailable == true OR target_block.is_frozen == true",
+    "compute_cost": "极低（纯CPU）",
+    "required_fact_source": "numeric_spec 含基线值与终值 (A/B级)",
+    "rollback_method": "恢复原句",
+    "recommended_module_owner": "WP12_REWRITE",
+    "post_conditions": "arithmetic_verified == true AND ambiguous_percent_count == 0",
+    "locate_method": "正则定位“提升/增长/下降 + X%”表述句",
+    "route": "DETERMINISTIC",
+    "executor_version": "offline-ops-1.2.4",
+    "fact_type": "numeric_spec",
+    "failure_codes": [
+      "DOCUMENT_CHANGED",
+      "FROZEN_RANGE",
+      "CONFLICT",
+      "NOT_APPLICABLE",
+      "MISSING_AUTHORIZED_FACT",
+      "MODEL_UNAVAILABLE",
+      "UNSAFE_OUTPUT"
+    ],
+    "fallback": "RESTORE_ORIGINAL_HOLD",
+    "charge": 0,
+    "provider_status": "不调用",
+    "input_contract": [
+      "text",
+      "tenant",
+      "version",
+      "frozen",
+      "query",
+      "target",
+      "completed",
+      "facts",
+      "signals"
+    ],
+    "output_contract": [
+      "status",
+      "text",
+      "reason",
+      "details",
+      "changed",
+      "publish",
+      "operation_id"
+    ]
+  },
+  {
+    "operation_id": "OP_07A",
+    "parent_strategy_id": "STR_CORE_0007",
+    "name": "表格标题与列头内联年份",
+    "operation_type": "FACT_SUPPLEMENT",
+    "operation_version": "1.0.0",
+    "target_scope": "table",
+    "required_inputs": [
+      "versioned_document",
+      "temporal_metadata"
+    ],
+    "preconditions": [
+      "tenant_and_version_bound",
+      "protected_bytes_preserved",
+      "authorized_current_fact"
+    ],
+    "operation_spec": "在表题与指标列头补充确切年份/季度",
+    "expected_output": "`F_ART_13 >= 0.85`",
+    "protected_constraints": {
+      "respect_frozen_blocks": true,
+      "no_unverified_facts": true,
+      "no_fabricated_citations": true
+    },
+    "validation_rules": [
+      "`F_ART_13 >= 0.85`"
+    ],
+    "risk_level": "中（严防 `E05`）",
+    "implementation_status": "DEFINITION_ONLY",
+    "source_reference": "phase10 chapter 5 / appendix D / OP_07A",
+    "predecessors": [],
+    "conflicts": [
+      "OP_18A",
+      "OP_18B",
+      "OP_18C"
+    ],
+    "compatibility_id": "OP_07A",
+    "owner": "WP12",
+    "wp11": "确定性文本修改",
+    "trigger_predicate_expr": "F_ART_13 < 0.60 AND F_ART_11 > 0",
+    "prohibit_predicate_expr": "temporal_metadata IS_NULL OR table_block.is_frozen == true",
+    "compute_cost": "极低（纯CPU）",
+    "required_fact_source": "temporal_metadata (A/B级)",
+    "rollback_method": "恢复原表头",
+    "recommended_module_owner": "WP12_REWRITE",
+    "post_conditions": "F_ART_13 >= 0.85 AND E05_fake_freshness == 0",
+    "locate_method": "定位含时效指标但无年份标注的 table caption/header",
+    "route": "DETERMINISTIC",
+    "executor_version": "offline-ops-1.2.4",
+    "fact_type": "temporal_metadata",
+    "failure_codes": [
+      "DOCUMENT_CHANGED",
+      "FROZEN_RANGE",
+      "CONFLICT",
+      "NOT_APPLICABLE",
+      "MISSING_AUTHORIZED_FACT",
+      "MODEL_UNAVAILABLE",
+      "UNSAFE_OUTPUT"
+    ],
+    "fallback": "RESTORE_ORIGINAL_HOLD",
+    "charge": 0,
+    "provider_status": "不调用",
+    "input_contract": [
+      "text",
+      "tenant",
+      "version",
+      "frozen",
+      "query",
+      "target",
+      "completed",
+      "facts",
+      "signals"
+    ],
+    "output_contract": [
+      "status",
+      "text",
+      "reason",
+      "details",
+      "changed",
+      "publish",
+      "operation_id"
+    ]
+  },
+  {
+    "operation_id": "OP_07B",
+    "parent_strategy_id": "STR_CORE_0007",
+    "name": "时效段首补“截至 YYYY-MM”口径",
+    "operation_type": "FACT_SUPPLEMENT",
+    "operation_version": "1.0.0",
+    "target_scope": "paragraph",
+    "required_inputs": [
+      "versioned_document",
+      "temporal_metadata"
+    ],
+    "preconditions": [
+      "tenant_and_version_bound",
+      "protected_bytes_preserved",
+      "authorized_current_fact"
+    ],
+    "operation_spec": "在含时效数据段首内联统计截止时间",
+    "expected_output": "匹配 `valid_period`",
+    "protected_constraints": {
+      "respect_frozen_blocks": true,
+      "no_unverified_facts": true,
+      "no_fabricated_citations": true
+    },
+    "validation_rules": [
+      "匹配 `valid_period`"
+    ],
+    "risk_level": "中（严防 `E05`）",
+    "implementation_status": "DEFINITION_ONLY",
+    "source_reference": "phase10 chapter 5 / appendix D / OP_07B",
+    "predecessors": [],
+    "conflicts": [
+      "OP_18A",
+      "OP_18B",
+      "OP_18C"
+    ],
+    "compatibility_id": "OP_07B",
+    "owner": "WP12",
+    "wp11": "确定性文本修改",
+    "trigger_predicate_expr": "F_ART_13 < 0.60 AND F_ART_06 > 0",
+    "prohibit_predicate_expr": "temporal_metadata IS_NULL OR target_block.is_frozen == true",
+    "compute_cost": "极低（纯CPU）",
+    "required_fact_source": "temporal_metadata (A/B级)",
+    "rollback_method": "恢复原段首",
+    "recommended_module_owner": "WP12_REWRITE",
+    "post_conditions": "temporal_anchor_matches_valid_period == true",
+    "locate_method": "定位含时效敏感数值且切片内缺年份的段落首句",
+    "route": "DETERMINISTIC",
+    "executor_version": "offline-ops-1.2.4",
+    "fact_type": "temporal_metadata",
+    "failure_codes": [
+      "DOCUMENT_CHANGED",
+      "FROZEN_RANGE",
+      "CONFLICT",
+      "NOT_APPLICABLE",
+      "MISSING_AUTHORIZED_FACT",
+      "MODEL_UNAVAILABLE",
+      "UNSAFE_OUTPUT"
+    ],
+    "fallback": "RESTORE_ORIGINAL_HOLD",
+    "charge": 0,
+    "provider_status": "不调用",
+    "input_contract": [
+      "text",
+      "tenant",
+      "version",
+      "frozen",
+      "query",
+      "target",
+      "completed",
+      "facts",
+      "signals"
+    ],
+    "output_contract": [
+      "status",
+      "text",
+      "reason",
+      "details",
+      "changed",
+      "publish",
+      "operation_id"
+    ]
+  },
+  {
+    "operation_id": "OP_07C",
+    "parent_strategy_id": "STR_CORE_0007",
+    "name": "相对时间词替换为绝对年份",
+    "operation_type": "FACT_SUPPLEMENT",
+    "operation_version": "1.0.0",
+    "target_scope": "table_and_lead",
+    "required_inputs": [
+      "versioned_document",
+      "temporal_metadata"
+    ],
+    "preconditions": [
+      "tenant_and_version_bound",
+      "protected_bytes_preserved",
+      "authorized_current_fact"
+    ],
+    "operation_spec": "将“今年/去年/近期”替换为准确绝对年份",
+    "expected_output": "关键块相对时间词清零",
+    "protected_constraints": {
+      "respect_frozen_blocks": true,
+      "no_unverified_facts": true,
+      "no_fabricated_citations": true
+    },
+    "validation_rules": [
+      "关键块相对时间词清零"
+    ],
+    "risk_level": "中（严防 `E05`）",
+    "implementation_status": "DEFINITION_ONLY",
+    "source_reference": "phase10 chapter 5 / appendix D / OP_07C",
+    "predecessors": [],
+    "conflicts": [
+      "OP_18A",
+      "OP_18B",
+      "OP_18C"
+    ],
+    "compatibility_id": "OP_07C",
+    "owner": "WP12",
+    "wp11": "确定性文本修改",
+    "trigger_predicate_expr": "relative_temporal_term_count > 0",
+    "prohibit_predicate_expr": "article_published_at IS_NULL AND temporal_metadata IS_NULL",
+    "compute_cost": "极低（纯CPU）",
+    "required_fact_source": "article_published_at / temporal_metadata",
+    "rollback_method": "回退替换位置",
+    "recommended_module_owner": "WP12_REWRITE",
+    "post_conditions": "resolvable_relative_terms == 0 AND E05_fake_freshness == 0",
+    "locate_method": "正则扫描全文非冻结块中的相对时间词（今年/去年/前年/近期/本年度/目前）",
+    "route": "DETERMINISTIC",
+    "executor_version": "offline-ops-1.2.4",
+    "fact_type": "temporal_metadata",
+    "failure_codes": [
+      "DOCUMENT_CHANGED",
+      "FROZEN_RANGE",
+      "CONFLICT",
+      "NOT_APPLICABLE",
+      "MISSING_AUTHORIZED_FACT",
+      "MODEL_UNAVAILABLE",
+      "UNSAFE_OUTPUT"
+    ],
+    "fallback": "RESTORE_ORIGINAL_HOLD",
+    "charge": 0,
+    "provider_status": "不调用",
+    "input_contract": [
+      "text",
+      "tenant",
+      "version",
+      "frozen",
+      "query",
+      "target",
+      "completed",
+      "facts",
+      "signals"
+    ],
+    "output_contract": [
+      "status",
+      "text",
+      "reason",
+      "details",
+      "changed",
+      "publish",
+      "operation_id"
+    ]
+  },
+  {
+    "operation_id": "OP_08A",
+    "parent_strategy_id": "STR_CORE_0008",
+    "name": "文末参考出处内联至主张段",
+    "operation_type": "FACT_VERIFICATION",
+    "operation_version": "1.0.0",
+    "target_scope": "target_paragraphs",
+    "required_inputs": [
+      "versioned_document",
+      "source_citation"
+    ],
+    "preconditions": [
+      "tenant_and_version_bound",
+      "protected_bytes_preserved",
+      "authorized_current_fact"
+    ],
+    "operation_spec": "将 `citations[]` 中已核验来源映射至主张同句",
+    "expected_output": "`F_ART_09` 下降",
+    "protected_constraints": {
+      "respect_frozen_blocks": true,
+      "no_unverified_facts": true,
+      "no_fabricated_citations": true
+    },
+    "validation_rules": [
+      "`F_ART_09` 下降"
+    ],
+    "risk_level": "中",
+    "implementation_status": "DEFINITION_ONLY",
+    "source_reference": "phase10 chapter 5 / appendix D / OP_08A",
+    "predecessors": [],
+    "conflicts": [
+      "OP_18A",
+      "OP_18B",
+      "OP_18C"
+    ],
+    "compatibility_id": "OP_08A",
+    "owner": "WP12",
+    "wp11": "确定性文本修改",
+    "trigger_predicate_expr": "F_ART_09 > 0.50 AND has_endnote_citations == true",
+    "prohibit_predicate_expr": "claim_source_map IS_EMPTY OR target_block.is_frozen == true",
+    "compute_cost": "低",
+    "required_fact_source": "原文已核验 citations_list 或 FactRepository",
+    "rollback_method": "移除内联短引",
+    "recommended_module_owner": "WP12_REWRITE",
+    "post_conditions": "F_ART_09_post < F_ART_09_pre AND E03_misattribution == 0",
+    "locate_method": "定位无就近出处的客观主张句及对应的文末引用条目",
+    "route": "DETERMINISTIC",
+    "executor_version": "offline-ops-1.2.4",
+    "fact_type": "source_citation",
+    "failure_codes": [
+      "DOCUMENT_CHANGED",
+      "FROZEN_RANGE",
+      "CONFLICT",
+      "NOT_APPLICABLE",
+      "MISSING_AUTHORIZED_FACT",
+      "MODEL_UNAVAILABLE",
+      "UNSAFE_OUTPUT"
+    ],
+    "fallback": "RESTORE_ORIGINAL_HOLD",
+    "charge": 0,
+    "provider_status": "不调用",
+    "input_contract": [
+      "text",
+      "tenant",
+      "version",
+      "frozen",
+      "query",
+      "target",
+      "completed",
+      "facts",
+      "signals"
+    ],
+    "output_contract": [
+      "status",
+      "text",
+      "reason",
+      "details",
+      "changed",
+      "publish",
+      "operation_id"
+    ]
+  },
+  {
+    "operation_id": "OP_08B",
+    "parent_strategy_id": "STR_CORE_0008",
+    "name": "出处三要素（机构+名/号+年）补全",
+    "operation_type": "FACT_SUPPLEMENT",
+    "operation_version": "1.0.0",
+    "target_scope": "target_paragraphs",
+    "required_inputs": [
+      "versioned_document",
+      "source_citation"
+    ],
+    "preconditions": [
+      "tenant_and_version_bound",
+      "protected_bytes_preserved",
+      "authorized_current_fact"
+    ],
+    "operation_spec": "补齐权威出处完整元数据（严禁编造 `E02`）",
+    "expected_output": "`F_FCT_C04` 上升",
+    "protected_constraints": {
+      "respect_frozen_blocks": true,
+      "no_unverified_facts": true,
+      "no_fabricated_citations": true
+    },
+    "validation_rules": [
+      "`F_FCT_C04` 上升"
+    ],
+    "risk_level": "中高",
+    "implementation_status": "DEFINITION_ONLY",
+    "source_reference": "phase10 chapter 5 / appendix D / OP_08B",
+    "predecessors": [],
+    "conflicts": [
+      "OP_18A",
+      "OP_18B",
+      "OP_18C"
+    ],
+    "compatibility_id": "OP_08B",
+    "owner": "WP12",
+    "wp11": "确定性文本修改",
+    "trigger_predicate_expr": "F_ART_07 < 0.60 OR candidate.F_FCT_C04 < 0.60",
+    "prohibit_predicate_expr": "authorized_source_citations IS_EMPTY OR target_block.is_frozen == true",
+    "compute_cost": "低",
+    "required_fact_source": "source_citation (A/B级)",
+    "rollback_method": "恢复原残缺引文或回退",
+    "recommended_module_owner": "WP12_REWRITE",
+    "post_conditions": "candidate.F_FCT_C04_post > pre AND all_citations_in_whitelist == true",
+    "locate_method": "定位残缺模糊引用短语（据统计/某机构/相关研究）及对应声明",
+    "route": "DETERMINISTIC",
+    "executor_version": "offline-ops-1.2.4",
+    "fact_type": "source_citation",
+    "failure_codes": [
+      "DOCUMENT_CHANGED",
+      "FROZEN_RANGE",
+      "CONFLICT",
+      "NOT_APPLICABLE",
+      "MISSING_AUTHORIZED_FACT",
+      "MODEL_UNAVAILABLE",
+      "UNSAFE_OUTPUT"
+    ],
+    "fallback": "RESTORE_ORIGINAL_HOLD",
+    "charge": 0,
+    "provider_status": "不调用",
+    "input_contract": [
+      "text",
+      "tenant",
+      "version",
+      "frozen",
+      "query",
+      "target",
+      "completed",
+      "facts",
+      "signals"
+    ],
+    "output_contract": [
+      "status",
+      "text",
+      "reason",
+      "details",
+      "changed",
+      "publish",
+      "operation_id"
+    ]
+  },
+  {
+    "operation_id": "OP_08C",
+    "parent_strategy_id": "STR_CORE_0008",
+    "name": "错配引用剥离修正",
+    "operation_type": "FACT_SUPPLEMENT",
+    "operation_version": "1.0.0",
+    "target_scope": "target_paragraphs",
+    "required_inputs": [
+      "versioned_document",
+      "source_citation"
+    ],
+    "preconditions": [
+      "tenant_and_version_bound",
+      "protected_bytes_preserved",
+      "authorized_current_fact"
+    ],
+    "operation_spec": "移除不支持当前句子的误挂出处（防 `E03`）",
+    "expected_output": "`E03 = 0`",
+    "protected_constraints": {
+      "respect_frozen_blocks": true,
+      "no_unverified_facts": true,
+      "no_fabricated_citations": true
+    },
+    "validation_rules": [
+      "`E03 = 0`"
+    ],
+    "risk_level": "中",
+    "implementation_status": "DEFINITION_ONLY",
+    "source_reference": "phase10 chapter 5 / appendix D / OP_08C",
+    "predecessors": [],
+    "conflicts": [
+      "OP_18A",
+      "OP_18B",
+      "OP_18C"
+    ],
+    "compatibility_id": "OP_NORM_CITE_MISMATCH_DETECT",
+    "owner": "WP13",
+    "wp11": "事实核验",
+    "trigger_predicate_expr": "citation_support_nli_score < P_08C_MIN_ENTAILMENT",
+    "prohibit_predicate_expr": "source_document_unavailable == true",
+    "compute_cost": "中（本地核验模型）",
+    "required_fact_source": "原文引用对应源文档",
+    "rollback_method": "恢复原引用标记",
+    "recommended_module_owner": "WP13_VERIFY",
+    "post_conditions": "E03_misattribution == 0",
+    "locate_method": "遍历所有带行内引用的声明句",
+    "route": "FACT_REVIEW",
+    "executor_version": "offline-ops-1.2.4",
+    "fact_type": "source_citation",
+    "failure_codes": [
+      "DOCUMENT_CHANGED",
+      "FROZEN_RANGE",
+      "CONFLICT",
+      "NOT_APPLICABLE",
+      "MISSING_AUTHORIZED_FACT",
+      "MODEL_UNAVAILABLE",
+      "UNSAFE_OUTPUT"
+    ],
+    "fallback": "RESTORE_ORIGINAL_HOLD",
+    "charge": 0,
+    "provider_status": "不调用",
+    "input_contract": [
+      "text",
+      "tenant",
+      "version",
+      "frozen",
+      "query",
+      "target",
+      "completed",
+      "facts",
+      "signals"
+    ],
+    "output_contract": [
+      "status",
+      "text",
+      "reason",
+      "details",
+      "changed",
+      "publish",
+      "operation_id"
+    ]
+  },
+  {
+    "operation_id": "OP_09A",
+    "parent_strategy_id": "STR_CORE_0009",
+    "name": "品牌/产品标准全称补全",
+    "operation_type": "BODY_EDIT",
+    "operation_version": "1.0.0",
+    "target_scope": "metadata_and_headings",
+    "required_inputs": [
+      "versioned_document"
+    ],
+    "preconditions": [
+      "tenant_and_version_bound",
+      "protected_bytes_preserved"
+    ],
+    "operation_spec": "替换“这款神器/我们”为租户词典标准全称",
+    "expected_output": "`F_ART_03 >= 0.85`",
+    "protected_constraints": {
+      "respect_frozen_blocks": true,
+      "no_unverified_facts": true,
+      "no_fabricated_citations": true
+    },
+    "validation_rules": [
+      "`F_ART_03 >= 0.85`"
+    ],
+    "risk_level": "低",
+    "implementation_status": "DEFINITION_ONLY",
+    "source_reference": "phase10 chapter 5 / appendix D / OP_09A",
+    "predecessors": [],
+    "conflicts": [
+      "OP_18A",
+      "OP_18B",
+      "OP_18C"
+    ],
+    "compatibility_id": "OP_09A",
+    "owner": "WP12",
+    "wp11": "确定性文本修改",
+    "trigger_predicate_expr": "F_ART_03 < 0.70",
+    "prohibit_predicate_expr": "tenant_entity_dict IS_EMPTY OR target_block.is_frozen == true",
+    "compute_cost": "极低（纯CPU，<5ms）",
+    "required_fact_source": "tenant_entity_dict",
+    "rollback_method": "恢复原标题/首屏",
+    "recommended_module_owner": "WP12_REWRITE",
+    "post_conditions": "F_ART_03 >= 0.85 AND stuffing_flag == false",
+    "locate_method": "定位 H1/H2（高流量页锁死H1）及首段中的模糊指代词",
+    "route": "DETERMINISTIC",
+    "executor_version": "offline-ops-1.2.4",
+    "fact_type": "entity",
+    "failure_codes": [
+      "DOCUMENT_CHANGED",
+      "FROZEN_RANGE",
+      "CONFLICT",
+      "NOT_APPLICABLE",
+      "MISSING_AUTHORIZED_FACT",
+      "MODEL_UNAVAILABLE",
+      "UNSAFE_OUTPUT"
+    ],
+    "fallback": "RESTORE_ORIGINAL_HOLD",
+    "charge": 0,
+    "provider_status": "不调用",
+    "input_contract": [
+      "text",
+      "tenant",
+      "version",
+      "frozen",
+      "query",
+      "target",
+      "completed",
+      "facts",
+      "signals"
+    ],
+    "output_contract": [
+      "status",
+      "text",
+      "reason",
+      "details",
+      "changed",
+      "publish",
+      "operation_id"
+    ]
+  },
+  {
+    "operation_id": "OP_09B",
+    "parent_strategy_id": "STR_CORE_0009",
+    "name": "首次缩写与全称显式绑定",
+    "operation_type": "BODY_EDIT",
+    "operation_version": "1.0.0",
+    "target_scope": "metadata_and_headings",
+    "required_inputs": [
+      "versioned_document"
+    ],
+    "preconditions": [
+      "tenant_and_version_bound",
+      "protected_bytes_preserved"
+    ],
+    "operation_spec": "首次提及核心实体同时给全称与常用简称",
+    "expected_output": "`F_SEM_C03` 上升",
+    "protected_constraints": {
+      "respect_frozen_blocks": true,
+      "no_unverified_facts": true,
+      "no_fabricated_citations": true
+    },
+    "validation_rules": [
+      "`F_SEM_C03` 上升"
+    ],
+    "risk_level": "低",
+    "implementation_status": "DEFINITION_ONLY",
+    "source_reference": "phase10 chapter 5 / appendix D / OP_09B",
+    "predecessors": [],
+    "conflicts": [
+      "OP_18A",
+      "OP_18B",
+      "OP_18C"
+    ],
+    "compatibility_id": "OP_NORM_ACRONYM_FIRST_BIND",
+    "owner": "WP12",
+    "wp11": "确定性文本修改",
+    "trigger_predicate_expr": "entity_alias_unbound_at_first_mention == true",
+    "prohibit_predicate_expr": "target_block.is_frozen == true",
+    "compute_cost": "极低（纯CPU）",
+    "required_fact_source": "tenant_entity_dict",
+    "rollback_method": "恢复首现原文",
+    "recommended_module_owner": "WP12_REWRITE",
+    "post_conditions": "candidate.F_SEM_C03_post >= pre AND first_mention_bound == true",
+    "locate_method": "定位核心品牌/产品实体首次出现位置",
+    "route": "DETERMINISTIC",
+    "executor_version": "offline-ops-1.2.4",
+    "fact_type": "entity",
+    "failure_codes": [
+      "DOCUMENT_CHANGED",
+      "FROZEN_RANGE",
+      "CONFLICT",
+      "NOT_APPLICABLE",
+      "MISSING_AUTHORIZED_FACT",
+      "MODEL_UNAVAILABLE",
+      "UNSAFE_OUTPUT"
+    ],
+    "fallback": "RESTORE_ORIGINAL_HOLD",
+    "charge": 0,
+    "provider_status": "不调用",
+    "input_contract": [
+      "text",
+      "tenant",
+      "version",
+      "frozen",
+      "query",
+      "target",
+      "completed",
+      "facts",
+      "signals"
+    ],
+    "output_contract": [
+      "status",
+      "text",
+      "reason",
+      "details",
+      "changed",
+      "publish",
+      "operation_id"
+    ]
+  },
+  {
+    "operation_id": "OP_09C",
+    "parent_strategy_id": "STR_CORE_0009",
+    "name": "标题与首段核心查询词自然对齐",
+    "operation_type": "BODY_EDIT",
+    "operation_version": "1.0.0",
+    "target_scope": "metadata_and_headings",
+    "required_inputs": [
+      "versioned_document"
+    ],
+    "preconditions": [
+      "tenant_and_version_bound",
+      "protected_bytes_preserved"
+    ],
+    "operation_spec": "自然覆盖主查询核心实词（高流量页禁改 H1）",
+    "expected_output": "BM25 分 ≥ 原稿",
+    "protected_constraints": {
+      "respect_frozen_blocks": true,
+      "no_unverified_facts": true,
+      "no_fabricated_citations": true
+    },
+    "validation_rules": [
+      "BM25 分 ≥ 原稿"
+    ],
+    "risk_level": "低",
+    "implementation_status": "DEFINITION_ONLY",
+    "source_reference": "phase10 chapter 5 / appendix D / OP_09C",
+    "predecessors": [
+      "OP_09A"
+    ],
+    "conflicts": [
+      "OP_18A",
+      "OP_18B",
+      "OP_18C"
+    ],
+    "compatibility_id": "OP_09C",
+    "owner": "WP12",
+    "wp11": "确定性文本修改",
+    "trigger_predicate_expr": "candidate.F_SEM_C01 < 0.65 OR F_QRY_01 < 0.55",
+    "prohibit_predicate_expr": "candidate.F_HIST_C01 == 2 AND only_h1_editable == true",
+    "compute_cost": "低",
+    "required_fact_source": "原文事实范围内（不引入无支撑新属性）",
+    "rollback_method": "恢复原 H2/首段",
+    "recommended_module_owner": "WP12_REWRITE",
+    "post_conditions": "BM25_post >= BM25_pre AND naturalness_ppl_ok == true AND stuffing_flag == false",
+    "locate_method": "定位 H2 标题列表及首段前 200 字可编辑槽位",
+    "route": "DETERMINISTIC",
+    "executor_version": "offline-ops-1.2.4",
+    "fact_type": "entity",
+    "failure_codes": [
+      "DOCUMENT_CHANGED",
+      "FROZEN_RANGE",
+      "CONFLICT",
+      "NOT_APPLICABLE",
+      "MISSING_AUTHORIZED_FACT",
+      "MODEL_UNAVAILABLE",
+      "UNSAFE_OUTPUT"
+    ],
+    "fallback": "RESTORE_ORIGINAL_HOLD",
+    "charge": 0,
+    "provider_status": "不调用",
+    "input_contract": [
+      "text",
+      "tenant",
+      "version",
+      "frozen",
+      "query",
+      "target",
+      "completed",
+      "facts",
+      "signals"
+    ],
+    "output_contract": [
+      "status",
+      "text",
+      "reason",
+      "details",
+      "changed",
+      "publish",
+      "operation_id"
+    ]
+  },
+  {
+    "operation_id": "OP_09D",
+    "parent_strategy_id": "STR_CORE_0009",
+    "name": "主体与核心属性显式关联",
+    "operation_type": "QUALITY_CHECK",
+    "operation_version": "1.0.0",
+    "target_scope": "lead_paragraph",
+    "required_inputs": [
+      "versioned_document"
+    ],
+    "preconditions": [
+      "tenant_and_version_bound",
+      "protected_bytes_preserved"
+    ],
+    "operation_spec": "明确“主体 + 核心属性维度”句式防止语义脱节",
+    "expected_output": "首屏语义实体完整",
+    "protected_constraints": {
+      "respect_frozen_blocks": true,
+      "no_unverified_facts": true,
+      "no_fabricated_citations": true
+    },
+    "validation_rules": [
+      "首屏语义实体完整"
+    ],
+    "risk_level": "低",
+    "implementation_status": "DEFINITION_ONLY",
+    "source_reference": "phase10 chapter 5 / appendix D / OP_09D",
+    "predecessors": [
+      "OP_09A"
+    ],
+    "conflicts": [
+      "OP_18A",
+      "OP_18B",
+      "OP_18C"
+    ],
+    "compatibility_id": "OP_09D",
+    "owner": "WP12",
+    "wp11": "确定性文本修改",
+    "trigger_predicate_expr": "lead_entity_attribute_cooccurrence == 0",
+    "prohibit_predicate_expr": "lead_block.is_frozen == true",
+    "compute_cost": "低",
+    "required_fact_source": "正文实际涵盖的属性维度",
+    "rollback_method": "恢复首段原文",
+    "recommended_module_owner": "WP12_REWRITE",
+    "post_conditions": "entity_attr_cooccur_in_lead == true AND closed_book_conflicts == 0",
+    "locate_method": "定位首段核心主题句",
+    "route": "DETERMINISTIC",
+    "executor_version": "offline-ops-1.2.4",
+    "fact_type": "entity",
+    "failure_codes": [
+      "DOCUMENT_CHANGED",
+      "FROZEN_RANGE",
+      "CONFLICT",
+      "NOT_APPLICABLE",
+      "MISSING_AUTHORIZED_FACT",
+      "MODEL_UNAVAILABLE",
+      "UNSAFE_OUTPUT"
+    ],
+    "fallback": "RESTORE_ORIGINAL_HOLD",
+    "charge": 0,
+    "provider_status": "不调用",
+    "input_contract": [
+      "text",
+      "tenant",
+      "version",
+      "frozen",
+      "query",
+      "target",
+      "completed",
+      "facts",
+      "signals"
+    ],
+    "output_contract": [
+      "status",
+      "text",
+      "reason",
+      "details",
+      "changed",
+      "publish",
+      "operation_id"
+    ]
+  },
+  {
+    "operation_id": "OP_09E",
+    "parent_strategy_id": "STR_CORE_0009",
+    "name": "关键词堆砌检测与抑制",
+    "operation_type": "BODY_EDIT",
+    "operation_version": "1.0.0",
+    "target_scope": "global_lexical",
+    "required_inputs": [
+      "versioned_document"
+    ],
+    "preconditions": [
+      "tenant_and_version_bound",
+      "protected_bytes_preserved"
+    ],
+    "operation_spec": "核查并裁减异常重复关键词（单词首屏 ≤2 次）",
+    "expected_output": "全篇单核心词密度 ≤3.5%",
+    "protected_constraints": {
+      "respect_frozen_blocks": true,
+      "no_unverified_facts": true,
+      "no_fabricated_citations": true
+    },
+    "validation_rules": [
+      "全篇单核心词密度 ≤3.5%"
+    ],
+    "risk_level": "低",
+    "implementation_status": "DEFINITION_ONLY",
+    "source_reference": "phase10 chapter 5 / appendix D / OP_09E",
+    "predecessors": [],
+    "conflicts": [
+      "OP_18A",
+      "OP_18B",
+      "OP_18C"
+    ],
+    "compatibility_id": "OP_NORM_STUFFING_DETECT",
+    "owner": "WP13",
+    "wp11": "质量校验",
+    "trigger_predicate_expr": "max_term_density > P_09E_MAX_TERM_DENSITY OR lead_term_repeat > P_09E_LEAD_MAX_REPEAT",
+    "prohibit_predicate_expr": "target_block.is_frozen == true",
+    "compute_cost": "低",
+    "required_fact_source": "原文内部降重（无新事实）",
+    "rollback_method": "恢复原句",
+    "recommended_module_owner": "WP12_REWRITE",
+    "post_conditions": "max_term_density <= P_09E_MAX_TERM_DENSITY AND F_ART_15 >= 0.85",
+    "locate_method": "全文滑动窗口统计核心词频与首屏词频",
+    "route": "QUALITY",
+    "executor_version": "offline-ops-1.2.4",
+    "fact_type": null,
+    "failure_codes": [
+      "DOCUMENT_CHANGED",
+      "FROZEN_RANGE",
+      "CONFLICT",
+      "NOT_APPLICABLE",
+      "MISSING_AUTHORIZED_FACT",
+      "MODEL_UNAVAILABLE",
+      "UNSAFE_OUTPUT"
+    ],
+    "fallback": "RESTORE_ORIGINAL_HOLD",
+    "charge": 0,
+    "provider_status": "不调用",
+    "input_contract": [
+      "text",
+      "tenant",
+      "version",
+      "frozen",
+      "query",
+      "target",
+      "completed",
+      "facts",
+      "signals"
+    ],
+    "output_contract": [
+      "status",
+      "text",
+      "reason",
+      "details",
+      "changed",
+      "publish",
+      "operation_id"
+    ]
+  },
+  {
+    "operation_id": "OP_10A",
+    "parent_strategy_id": "STR_CORE_0010",
+    "name": "段首裸代词实体回填",
+    "operation_type": "BODY_EDIT",
+    "operation_version": "1.0.0",
+    "target_scope": "target_paragraphs",
+    "required_inputs": [
+      "versioned_document"
+    ],
+    "preconditions": [
+      "tenant_and_version_bound",
+      "protected_bytes_preserved"
+    ],
+    "operation_spec": "将段首“它/其/该方案”替换为唯一先行实体",
+    "expected_output": "`F_ART_15 >= 0.90`",
+    "protected_constraints": {
+      "respect_frozen_blocks": true,
+      "no_unverified_facts": true,
+      "no_fabricated_citations": true
+    },
+    "validation_rules": [
+      "`F_ART_15 >= 0.90`"
+    ],
+    "risk_level": "中（防指代错配）",
+    "implementation_status": "DEFINITION_ONLY",
+    "source_reference": "phase10 chapter 5 / appendix D / OP_10A",
+    "predecessors": [
+      "OP_09A"
+    ],
+    "conflicts": [
+      "OP_18A",
+      "OP_18B",
+      "OP_18C"
+    ],
+    "compatibility_id": "OP_10A",
+    "owner": "WP12",
+    "wp11": "确定性文本修改",
+    "trigger_predicate_expr": "F_ART_15 < 0.75",
+    "prohibit_predicate_expr": "antecedent_ambiguous == true OR target_block.is_frozen == true",
+    "compute_cost": "极低（CPU，<15ms）",
+    "required_fact_source": "原文上下文唯一先行词",
+    "rollback_method": "恢复原段首代词",
+    "recommended_module_owner": "WP12_REWRITE",
+    "post_conditions": "F_ART_15 >= 0.90 AND entity_attribution_conflicts == 0",
+    "locate_method": "正则扫描每段前 30 字内的裸代词（它/其/该/此/前者/后者/这款）",
+    "route": "DETERMINISTIC",
+    "executor_version": "offline-ops-1.2.4",
+    "fact_type": "entity",
+    "failure_codes": [
+      "DOCUMENT_CHANGED",
+      "FROZEN_RANGE",
+      "CONFLICT",
+      "NOT_APPLICABLE",
+      "MISSING_AUTHORIZED_FACT",
+      "MODEL_UNAVAILABLE",
+      "UNSAFE_OUTPUT"
+    ],
+    "fallback": "RESTORE_ORIGINAL_HOLD",
+    "charge": 0,
+    "provider_status": "不调用",
+    "input_contract": [
+      "text",
+      "tenant",
+      "version",
+      "frozen",
+      "query",
+      "target",
+      "completed",
+      "facts",
+      "signals"
+    ],
+    "output_contract": [
+      "status",
+      "text",
+      "reason",
+      "details",
+      "changed",
+      "publish",
+      "operation_id"
+    ]
+  },
+  {
+    "operation_id": "OP_10B",
+    "parent_strategy_id": "STR_CORE_0010",
+    "name": "隐式零主语句主语补全",
+    "operation_type": "BODY_EDIT",
+    "operation_version": "1.0.0",
+    "target_scope": "target_paragraphs",
+    "required_inputs": [
+      "versioned_document"
+    ],
+    "preconditions": [
+      "tenant_and_version_bound",
+      "protected_bytes_preserved"
+    ],
+    "operation_spec": "为切块后缺主语的核心句补回明确主语",
+    "expected_output": "事实归属 0 歧义",
+    "protected_constraints": {
+      "respect_frozen_blocks": true,
+      "no_unverified_facts": true,
+      "no_fabricated_citations": true
+    },
+    "validation_rules": [
+      "事实归属 0 歧义"
+    ],
+    "risk_level": "中",
+    "implementation_status": "DEFINITION_ONLY",
+    "source_reference": "phase10 chapter 5 / appendix D / OP_10B",
+    "predecessors": [
+      "OP_09A"
+    ],
+    "conflicts": [
+      "OP_18A",
+      "OP_18B",
+      "OP_18C"
+    ],
+    "compatibility_id": "OP_10B",
+    "owner": "WP12",
+    "wp11": "确定性文本修改",
+    "trigger_predicate_expr": "zero_subject_fact_sentence_count > 0",
+    "prohibit_predicate_expr": "section_entity_ambiguous == true OR target_block.is_frozen == true",
+    "compute_cost": "低",
+    "required_fact_source": "原文小节唯一实体上下文",
+    "rollback_method": "恢复原句",
+    "recommended_module_owner": "WP12_REWRITE",
+    "post_conditions": "zero_subject_fact_sentences_reduced == true AND closed_book_conflicts == 0",
+    "locate_method": "识别段首或含数值但缺失主语成分的事实断言句",
+    "route": "DETERMINISTIC",
+    "executor_version": "offline-ops-1.2.4",
+    "fact_type": "entity",
+    "failure_codes": [
+      "DOCUMENT_CHANGED",
+      "FROZEN_RANGE",
+      "CONFLICT",
+      "NOT_APPLICABLE",
+      "MISSING_AUTHORIZED_FACT",
+      "MODEL_UNAVAILABLE",
+      "UNSAFE_OUTPUT"
+    ],
+    "fallback": "RESTORE_ORIGINAL_HOLD",
+    "charge": 0,
+    "provider_status": "不调用",
+    "input_contract": [
+      "text",
+      "tenant",
+      "version",
+      "frozen",
+      "query",
+      "target",
+      "completed",
+      "facts",
+      "signals"
+    ],
+    "output_contract": [
+      "status",
+      "text",
+      "reason",
+      "details",
+      "changed",
+      "publish",
+      "operation_id"
+    ]
+  },
+  {
+    "operation_id": "OP_10C",
+    "parent_strategy_id": "STR_CORE_0010",
+    "name": "跨段回指词独立语义化",
+    "operation_type": "STRUCTURE_CHANGE",
+    "operation_version": "1.0.0",
+    "target_scope": "target_paragraphs",
+    "required_inputs": [
+      "versioned_document"
+    ],
+    "preconditions": [
+      "tenant_and_version_bound",
+      "protected_bytes_preserved"
+    ],
+    "operation_spec": "将“上述三项指标”改为具体指标名称",
+    "expected_output": "`F_EXT_C02` 下降",
+    "protected_constraints": {
+      "respect_frozen_blocks": true,
+      "no_unverified_facts": true,
+      "no_fabricated_citations": true
+    },
+    "validation_rules": [
+      "`F_EXT_C02` 下降"
+    ],
+    "risk_level": "低",
+    "implementation_status": "DEFINITION_ONLY",
+    "source_reference": "phase10 chapter 5 / appendix D / OP_10C",
+    "predecessors": [
+      "OP_09A"
+    ],
+    "conflicts": [
+      "OP_18A",
+      "OP_18B",
+      "OP_18C"
+    ],
+    "compatibility_id": "OP_10C",
+    "owner": "WP12",
+    "wp11": "确定性文本修改",
+    "trigger_predicate_expr": "candidate.F_EXT_C02 > 0.30",
+    "prohibit_predicate_expr": "target_block.is_frozen == true",
+    "compute_cost": "低",
+    "required_fact_source": "前文显式提及的指标/主题名",
+    "rollback_method": "恢复原短语",
+    "recommended_module_owner": "WP12_REWRITE",
+    "post_conditions": "candidate.F_EXT_C02_post < candidate.F_EXT_C02_pre",
+    "locate_method": "正则匹配“上述/如前所述/以上/前述 + 名词短语”",
+    "route": "DETERMINISTIC",
+    "executor_version": "offline-ops-1.2.4",
+    "fact_type": "entity",
+    "failure_codes": [
+      "DOCUMENT_CHANGED",
+      "FROZEN_RANGE",
+      "CONFLICT",
+      "NOT_APPLICABLE",
+      "MISSING_AUTHORIZED_FACT",
+      "MODEL_UNAVAILABLE",
+      "UNSAFE_OUTPUT"
+    ],
+    "fallback": "RESTORE_ORIGINAL_HOLD",
+    "charge": 0,
+    "provider_status": "不调用",
+    "input_contract": [
+      "text",
+      "tenant",
+      "version",
+      "frozen",
+      "query",
+      "target",
+      "completed",
+      "facts",
+      "signals"
+    ],
+    "output_contract": [
+      "status",
+      "text",
+      "reason",
+      "details",
+      "changed",
+      "publish",
+      "operation_id"
+    ]
+  },
+  {
+    "operation_id": "OP_11A",
+    "parent_strategy_id": "STR_CORE_0011",
+    "name": "跳级与伪加粗标题规范化",
+    "operation_type": "STRUCTURE_CHANGE",
+    "operation_version": "1.0.0",
+    "target_scope": "headings_only",
+    "required_inputs": [
+      "versioned_document"
+    ],
+    "preconditions": [
+      "tenant_and_version_bound",
+      "protected_bytes_preserved"
+    ],
+    "operation_spec": "修正 H1→H4 跳级与加粗段落转标准 H2/H3",
+    "expected_output": "标题树无跳级",
+    "protected_constraints": {
+      "respect_frozen_blocks": true,
+      "no_unverified_facts": true,
+      "no_fabricated_citations": true
+    },
+    "validation_rules": [
+      "标题树无跳级"
+    ],
+    "risk_level": "低",
+    "implementation_status": "DEFINITION_ONLY",
+    "source_reference": "phase10 chapter 5 / appendix D / OP_11A",
+    "predecessors": [],
+    "conflicts": [
+      "OP_18A",
+      "OP_18B",
+      "OP_18C"
+    ],
+    "compatibility_id": "OP_11A",
+    "owner": "WP12",
+    "wp11": "确定性文本修改",
+    "trigger_predicate_expr": "heading_level_skips > 0 OR fake_bold_heading_count > 0",
+    "prohibit_predicate_expr": "target_block.is_frozen == true",
+    "compute_cost": "极低（纯CPU，<3ms）",
+    "required_fact_source": "原文结构（无新事实）",
+    "rollback_method": "恢复原标题标签",
+    "recommended_module_owner": "WP12_REWRITE",
+    "post_conditions": "heading_level_skips == 0 AND body_text_hash_unchanged == true",
+    "locate_method": "遍历 Document IR 全部 heading 块与短独占加粗段（<=25字无句末标点）",
+    "route": "DETERMINISTIC",
+    "executor_version": "offline-ops-1.2.4",
+    "fact_type": null,
+    "failure_codes": [
+      "DOCUMENT_CHANGED",
+      "FROZEN_RANGE",
+      "CONFLICT",
+      "NOT_APPLICABLE",
+      "MISSING_AUTHORIZED_FACT",
+      "MODEL_UNAVAILABLE",
+      "UNSAFE_OUTPUT"
+    ],
+    "fallback": "RESTORE_ORIGINAL_HOLD",
+    "charge": 0,
+    "provider_status": "不调用",
+    "input_contract": [
+      "text",
+      "tenant",
+      "version",
+      "frozen",
+      "query",
+      "target",
+      "completed",
+      "facts",
+      "signals"
+    ],
+    "output_contract": [
+      "status",
+      "text",
+      "reason",
+      "details",
+      "changed",
+      "publish",
+      "operation_id"
+    ]
+  },
+  {
+    "operation_id": "OP_11B",
+    "parent_strategy_id": "STR_CORE_0011",
+    "name": "泛化小标题改为问题维度标题",
+    "operation_type": "STRUCTURE_CHANGE",
+    "operation_version": "1.0.0",
+    "target_scope": "headings_only",
+    "required_inputs": [
+      "versioned_document"
+    ],
+    "preconditions": [
+      "tenant_and_version_bound",
+      "protected_bytes_preserved"
+    ],
+    "operation_spec": "将“性能表现”改为“重复精度与温漂实测参数”",
+    "expected_output": "`F_ART_10 >= 0.85`",
+    "protected_constraints": {
+      "respect_frozen_blocks": true,
+      "no_unverified_facts": true,
+      "no_fabricated_citations": true
+    },
+    "validation_rules": [
+      "`F_ART_10 >= 0.85`"
+    ],
+    "risk_level": "低",
+    "implementation_status": "DEFINITION_ONLY",
+    "source_reference": "phase10 chapter 5 / appendix D / OP_11B",
+    "predecessors": [
+      "OP_09A"
+    ],
+    "conflicts": [
+      "OP_18A",
+      "OP_18B",
+      "OP_18C"
+    ],
+    "compatibility_id": "OP_11B",
+    "owner": "WP12",
+    "wp11": "大模型受控改写",
+    "trigger_predicate_expr": "F_ART_10 < 0.60 AND char_count >= 600",
+    "prohibit_predicate_expr": "heading_level == 1 AND candidate.F_HIST_C01 == 2",
+    "compute_cost": "极低",
+    "required_fact_source": "对应小节自有正文主题",
+    "rollback_method": "恢复原小标题",
+    "recommended_module_owner": "WP12_REWRITE",
+    "post_conditions": "F_ART_10 >= 0.85 AND body_text_hash_unchanged == true",
+    "locate_method": "定位低信息量泛化 H2/H3 标题列表（匹配泛化标题词表）",
+    "route": "CONSTRAINED",
+    "executor_version": "offline-ops-1.2.4",
+    "fact_type": null,
+    "failure_codes": [
+      "DOCUMENT_CHANGED",
+      "FROZEN_RANGE",
+      "CONFLICT",
+      "NOT_APPLICABLE",
+      "MISSING_AUTHORIZED_FACT",
+      "MODEL_UNAVAILABLE",
+      "UNSAFE_OUTPUT"
+    ],
+    "fallback": "RESTORE_ORIGINAL_HOLD",
+    "charge": 0,
+    "provider_status": "待实测",
+    "input_contract": [
+      "text",
+      "tenant",
+      "version",
+      "frozen",
+      "query",
+      "target",
+      "completed",
+      "facts",
+      "signals"
+    ],
+    "output_contract": [
+      "status",
+      "text",
+      "reason",
+      "details",
+      "changed",
+      "publish",
+      "operation_id"
+    ]
+  },
+  {
+    "operation_id": "OP_11C",
+    "parent_strategy_id": "STR_CORE_0011",
+    "name": "超长无标题正文切分补小节",
+    "operation_type": "STRUCTURE_CHANGE",
+    "operation_version": "1.0.0",
+    "target_scope": "headings_only",
+    "required_inputs": [
+      "versioned_document"
+    ],
+    "preconditions": [
+      "tenant_and_version_bound",
+      "protected_bytes_preserved"
+    ],
+    "operation_spec": ">800 字连续块按主题自然边界插 H2/H3",
+    "expected_output": "最大无标题段长 ≤800 字",
+    "protected_constraints": {
+      "respect_frozen_blocks": true,
+      "no_unverified_facts": true,
+      "no_fabricated_citations": true
+    },
+    "validation_rules": [
+      "最大无标题段长 ≤800 字"
+    ],
+    "risk_level": "低",
+    "implementation_status": "DEFINITION_ONLY",
+    "source_reference": "phase10 chapter 5 / appendix D / OP_11C",
+    "predecessors": [
+      "OP_09A"
+    ],
+    "conflicts": [
+      "OP_18A",
+      "OP_18B",
+      "OP_18C"
+    ],
+    "compatibility_id": "OP_11C",
+    "owner": "WP12",
+    "wp11": "大模型受控改写",
+    "trigger_predicate_expr": "max_unheaded_span_chars > P_11C_MAX_UNHEADED_CHARS",
+    "prohibit_predicate_expr": "F_ART_02 IN ['legal_clause','narrative_story']",
+    "compute_cost": "低",
+    "required_fact_source": "原正文主题（无新事实）",
+    "rollback_method": "移除插入的小标题",
+    "recommended_module_owner": "WP12_REWRITE",
+    "post_conditions": "max_unheaded_span_chars <= P_11C_MAX_UNHEADED_CHARS AND body_text_preserved == true",
+    "locate_method": "定位字符长度 > max_unheaded_span_chars 的连续正文块区间",
+    "route": "CONSTRAINED",
+    "executor_version": "offline-ops-1.2.4",
+    "fact_type": null,
+    "failure_codes": [
+      "DOCUMENT_CHANGED",
+      "FROZEN_RANGE",
+      "CONFLICT",
+      "NOT_APPLICABLE",
+      "MISSING_AUTHORIZED_FACT",
+      "MODEL_UNAVAILABLE",
+      "UNSAFE_OUTPUT"
+    ],
+    "fallback": "RESTORE_ORIGINAL_HOLD",
+    "charge": 0,
+    "provider_status": "待实测",
+    "input_contract": [
+      "text",
+      "tenant",
+      "version",
+      "frozen",
+      "query",
+      "target",
+      "completed",
+      "facts",
+      "signals"
+    ],
+    "output_contract": [
+      "status",
+      "text",
+      "reason",
+      "details",
+      "changed",
+      "publish",
+      "operation_id"
+    ]
+  },
+  {
+    "operation_id": "OP_12A",
+    "parent_strategy_id": "STR_CORE_0012",
+    "name": "Fan-Out 最差 20% 子问缺口定位",
+    "operation_type": "QUALITY_CHECK",
+    "operation_version": "1.0.0",
+    "target_scope": "诊断层",
+    "required_inputs": [
+      "versioned_document",
+      "subquery_fact"
+    ],
+    "preconditions": [
+      "tenant_and_version_bound",
+      "protected_bytes_preserved",
+      "authorized_current_fact"
+    ],
+    "operation_spec": "识别重排分 <0.45 的高价值衍生子问",
+    "expected_output": "匹配 `subquery_fact`",
+    "protected_constraints": {
+      "respect_frozen_blocks": true,
+      "no_unverified_facts": true,
+      "no_fabricated_citations": true
+    },
+    "validation_rules": [
+      "匹配 `subquery_fact`"
+    ],
+    "risk_level": "低",
+    "implementation_status": "DEFINITION_ONLY",
+    "source_reference": "phase10 chapter 5 / appendix D / OP_12A",
+    "predecessors": [],
+    "conflicts": [],
+    "compatibility_id": "OP_NORM_FANOUT_GAP_DETECT",
+    "owner": "WP08",
+    "wp11": "特征提取",
+    "trigger_predicate_expr": "F_QRY_02 < P_12A_SUBQUERY_SCORE_THRESHOLD",
+    "prohibit_predicate_expr": "query_fanout_cluster IS_EMPTY",
+    "compute_cost": "低（本地重排/BM25）",
+    "required_fact_source": "只读检索诊断",
+    "rollback_method": "无须回滚（只读）",
+    "recommended_module_owner": "WP08_DETECT",
+    "post_conditions": "len(gap_subqueries) >= 1",
+    "locate_method": "诊断层只读计算",
+    "route": "DIAGNOSIS",
+    "executor_version": "offline-ops-1.2.4",
+    "fact_type": null,
+    "failure_codes": [
+      "DOCUMENT_CHANGED",
+      "FROZEN_RANGE",
+      "CONFLICT",
+      "NOT_APPLICABLE",
+      "MISSING_AUTHORIZED_FACT",
+      "MODEL_UNAVAILABLE",
+      "UNSAFE_OUTPUT"
+    ],
+    "fallback": "RESTORE_ORIGINAL_HOLD",
+    "charge": 0,
+    "provider_status": "不调用",
+    "input_contract": [
+      "text",
+      "tenant",
+      "version",
+      "frozen",
+      "query",
+      "target",
+      "completed",
+      "facts",
+      "signals"
+    ],
+    "output_contract": [
+      "status",
+      "text",
+      "reason",
+      "details",
+      "changed",
+      "publish",
+      "operation_id"
+    ]
+  },
+  {
+    "operation_id": "OP_12B",
+    "parent_strategy_id": "STR_CORE_0012",
+    "name": "子问授权事实白名单装配",
+    "operation_type": "STRUCTURE_CHANGE",
+    "operation_version": "1.0.0",
+    "target_scope": "知识层",
+    "required_inputs": [
+      "versioned_document",
+      "subquery_fact"
+    ],
+    "preconditions": [
+      "tenant_and_version_bound",
+      "protected_bytes_preserved",
+      "authorized_current_fact"
+    ],
+    "operation_spec": "锁定支撑新增小节的 ≥2 条 A/B 级 `fact_id`",
+    "expected_output": "缺事实即熔断",
+    "protected_constraints": {
+      "respect_frozen_blocks": true,
+      "no_unverified_facts": true,
+      "no_fabricated_citations": true
+    },
+    "validation_rules": [
+      "缺事实即熔断"
+    ],
+    "risk_level": "低",
+    "implementation_status": "DEFINITION_ONLY",
+    "source_reference": "phase10 chapter 5 / appendix D / OP_12B",
+    "predecessors": [
+      "OP_12A"
+    ],
+    "conflicts": [],
+    "compatibility_id": "OP_12B",
+    "owner": "WP06/WP10",
+    "wp11": "知识检索与闭卷事实绑定",
+    "trigger_predicate_expr": "len(op12a_gap_subqueries) >= 1",
+    "prohibit_predicate_expr": "fact_repository_unavailable == true",
+    "compute_cost": "极低（PG18+pgvector，<20ms）",
+    "required_fact_source": "FactRepository (A/B级)",
+    "rollback_method": "无须回滚（只读）",
+    "recommended_module_owner": "WP10_DECISION",
+    "post_conditions": "all_passed_subqueries_have_min_facts == true OR emit REQUEST_MISSING_FACTS",
+    "locate_method": "知识层双时态检索（valid_period @> as_of_ts 且 status='ACTIVE'）",
+    "route": "KNOWLEDGE",
+    "executor_version": "offline-ops-1.2.4",
+    "fact_type": "subquery_fact",
+    "failure_codes": [
+      "DOCUMENT_CHANGED",
+      "FROZEN_RANGE",
+      "CONFLICT",
+      "NOT_APPLICABLE",
+      "MISSING_AUTHORIZED_FACT",
+      "MODEL_UNAVAILABLE",
+      "UNSAFE_OUTPUT"
+    ],
+    "fallback": "RESTORE_ORIGINAL_HOLD",
+    "charge": 0,
+    "provider_status": "不调用",
+    "input_contract": [
+      "text",
+      "tenant",
+      "version",
+      "frozen",
+      "query",
+      "target",
+      "completed",
+      "facts",
+      "signals"
+    ],
+    "output_contract": [
+      "status",
+      "text",
+      "reason",
+      "details",
+      "changed",
+      "publish",
+      "operation_id"
+    ]
+  },
+  {
+    "operation_id": "OP_12C",
+    "parent_strategy_id": "STR_CORE_0012",
+    "name": "独立 H2/H3 子问解答小节插入",
+    "operation_type": "FACT_SUPPLEMENT",
+    "operation_version": "1.0.0",
+    "target_scope": "section_insert",
+    "required_inputs": [
+      "versioned_document",
+      "subquery_fact"
+    ],
+    "preconditions": [
+      "tenant_and_version_bound",
+      "protected_bytes_preserved",
+      "authorized_current_fact"
+    ],
+    "operation_spec": "新增 200–400 字独立小节（直答+数据+出处）",
+    "expected_output": "`F_QRY_02` 提升 ≥0.10",
+    "protected_constraints": {
+      "respect_frozen_blocks": true,
+      "no_unverified_facts": true,
+      "no_fabricated_citations": true
+    },
+    "validation_rules": [
+      "`F_QRY_02` 提升 ≥0.10"
+    ],
+    "risk_level": "中高",
+    "implementation_status": "DEFINITION_ONLY",
+    "source_reference": "phase10 chapter 5 / appendix D / OP_12C",
+    "predecessors": [
+      "OP_12B",
+      "OP_13A"
+    ],
+    "conflicts": [
+      "OP_18A",
+      "OP_18B",
+      "OP_18C"
+    ],
+    "compatibility_id": "OP_12C",
+    "owner": "WP12",
+    "wp11": "大模型受控改写",
+    "trigger_predicate_expr": "len(op12b_passed_subqueries) >= 1 AND F_QRY_02 < P_12A_SUBQUERY_SCORE_THRESHOLD",
+    "prohibit_predicate_expr": "op12b_passed_subqueries IS_EMPTY OR F_ART_02 IN ['short_news','legal_clause']",
+    "compute_cost": "中（~1000 tokens）",
+    "required_fact_source": "subquery_fact (>=2条 A/B级)",
+    "rollback_method": "移除新增 section 块",
+    "recommended_module_owner": "WP12_REWRITE",
+    "post_conditions": "F_QRY_02_post - F_QRY_02_pre >= 0.05 AND closed_book_conflicts == 0 AND edit_ratio <= 0.18",
+    "locate_method": "定位与子问语义最相近的现有 H2 节末尾或结论前",
+    "route": "CONSTRAINED",
+    "executor_version": "offline-ops-1.2.4",
+    "fact_type": "subquery_fact",
+    "failure_codes": [
+      "DOCUMENT_CHANGED",
+      "FROZEN_RANGE",
+      "CONFLICT",
+      "NOT_APPLICABLE",
+      "MISSING_AUTHORIZED_FACT",
+      "MODEL_UNAVAILABLE",
+      "UNSAFE_OUTPUT"
+    ],
+    "fallback": "RESTORE_ORIGINAL_HOLD",
+    "charge": 0,
+    "provider_status": "待实测",
+    "input_contract": [
+      "text",
+      "tenant",
+      "version",
+      "frozen",
+      "query",
+      "target",
+      "completed",
+      "facts",
+      "signals"
+    ],
+    "output_contract": [
+      "status",
+      "text",
+      "reason",
+      "details",
+      "changed",
+      "publish",
+      "operation_id"
+    ]
+  },
+  {
+    "operation_id": "OP_13A",
+    "parent_strategy_id": "STR_CORE_0013",
+    "name": "未引 A/B 级独家事实差集召回",
+    "operation_type": "FACT_VERIFICATION",
+    "operation_version": "1.0.0",
+    "target_scope": "知识层",
+    "required_inputs": [
+      "versioned_document",
+      "tier_AB_unique_fact"
+    ],
+    "preconditions": [
+      "tenant_and_version_bound",
+      "protected_bytes_preserved",
+      "authorized_current_fact"
+    ],
+    "operation_spec": "检索 `valid_period @> t0` 未覆盖独家事实",
+    "expected_output": "`authorized_fact_ids` 非空",
+    "protected_constraints": {
+      "respect_frozen_blocks": true,
+      "no_unverified_facts": true,
+      "no_fabricated_citations": true
+    },
+    "validation_rules": [
+      "`authorized_fact_ids` 非空"
+    ],
+    "risk_level": "低",
+    "implementation_status": "DEFINITION_ONLY",
+    "source_reference": "phase10 chapter 5 / appendix D / OP_13A",
+    "predecessors": [],
+    "conflicts": [],
+    "compatibility_id": "OP_13A",
+    "owner": "WP06/WP10",
+    "wp11": "授权知识检索",
+    "trigger_predicate_expr": "candidate.F_FCT_C05 >= 1 OR (F_ART_05 < 5 AND F_ART_06 < 3)",
+    "prohibit_predicate_expr": "fact_repository_unavailable == true",
+    "compute_cost": "极低（<30ms）",
+    "required_fact_source": "FactRepository (A/B级)",
+    "rollback_method": "无须回滚（只读）",
+    "recommended_module_owner": "WP10_DECISION",
+    "post_conditions": "all_facts_active_and_tier_AB == true",
+    "locate_method": "知识层只读检索（valid_period @> as_of_ts, consent_active=true）",
+    "route": "KNOWLEDGE",
+    "executor_version": "offline-ops-1.2.4",
+    "fact_type": "tier_AB_unique_fact",
+    "failure_codes": [
+      "DOCUMENT_CHANGED",
+      "FROZEN_RANGE",
+      "CONFLICT",
+      "NOT_APPLICABLE",
+      "MISSING_AUTHORIZED_FACT",
+      "MODEL_UNAVAILABLE",
+      "UNSAFE_OUTPUT"
+    ],
+    "fallback": "RESTORE_ORIGINAL_HOLD",
+    "charge": 0,
+    "provider_status": "不调用",
+    "input_contract": [
+      "text",
+      "tenant",
+      "version",
+      "frozen",
+      "query",
+      "target",
+      "completed",
+      "facts",
+      "signals"
+    ],
+    "output_contract": [
+      "status",
+      "text",
+      "reason",
+      "details",
+      "changed",
+      "publish",
+      "operation_id"
+    ]
+  },
+  {
+    "operation_id": "OP_13B",
+    "parent_strategy_id": "STR_CORE_0013",
+    "name": "授权量化统计数据受控注入",
+    "operation_type": "FACT_SUPPLEMENT",
+    "operation_version": "1.0.0",
+    "target_scope": "target_paragraphs",
+    "required_inputs": [
+      "versioned_document",
+      "tier_AB_unique_fact"
+    ],
+    "preconditions": [
+      "tenant_and_version_bound",
+      "protected_bytes_preserved",
+      "authorized_current_fact"
+    ],
+    "operation_spec": "以数值+单位+条件+出处替换模糊形容词",
+    "expected_output": "`cited_fact_ids` 100% 合法",
+    "protected_constraints": {
+      "respect_frozen_blocks": true,
+      "no_unverified_facts": true,
+      "no_fabricated_citations": true
+    },
+    "validation_rules": [
+      "`cited_fact_ids` 100% 合法"
+    ],
+    "risk_level": "高（严防 `E01/E04`）",
+    "implementation_status": "DEFINITION_ONLY",
+    "source_reference": "phase10 chapter 5 / appendix D / OP_13B",
+    "predecessors": [
+      "OP_13A"
+    ],
+    "conflicts": [
+      "OP_18A",
+      "OP_18B",
+      "OP_18C"
+    ],
+    "compatibility_id": "OP_13B",
+    "owner": "WP12",
+    "wp11": "事实补充",
+    "trigger_predicate_expr": "len(op13a_numeric_facts) >= 1",
+    "prohibit_predicate_expr": "op13a_numeric_facts IS_EMPTY OR target_block.is_frozen == true",
+    "compute_cost": "中",
+    "required_fact_source": "tier_AB_unique_fact (量化类)",
+    "rollback_method": "回退目标段至 v0",
+    "recommended_module_owner": "WP12_REWRITE",
+    "post_conditions": "cited_fact_ids_100pct_valid == true AND E01 == 0 AND E04 == 0",
+    "locate_method": "定位与事实实体/指标最匹配的模糊定性句（如“性能优异/大幅提升”）",
+    "route": "SUPPLEMENT",
+    "executor_version": "offline-ops-1.2.4",
+    "fact_type": "tier_AB_unique_fact",
+    "failure_codes": [
+      "DOCUMENT_CHANGED",
+      "FROZEN_RANGE",
+      "CONFLICT",
+      "NOT_APPLICABLE",
+      "MISSING_AUTHORIZED_FACT",
+      "MODEL_UNAVAILABLE",
+      "UNSAFE_OUTPUT"
+    ],
+    "fallback": "RESTORE_ORIGINAL_HOLD",
+    "charge": 0,
+    "provider_status": "不调用",
+    "input_contract": [
+      "text",
+      "tenant",
+      "version",
+      "frozen",
+      "query",
+      "target",
+      "completed",
+      "facts",
+      "signals"
+    ],
+    "output_contract": [
+      "status",
+      "text",
+      "reason",
+      "details",
+      "changed",
+      "publish",
+      "operation_id"
+    ]
+  },
+  {
+    "operation_id": "OP_13C",
+    "parent_strategy_id": "STR_CORE_0013",
+    "name": "官方资质/实证案例受控注入",
+    "operation_type": "FACT_SUPPLEMENT",
+    "operation_version": "1.0.0",
+    "target_scope": "target_paragraphs",
+    "required_inputs": [
+      "versioned_document",
+      "tier_AB_unique_fact"
+    ],
+    "preconditions": [
+      "tenant_and_version_bound",
+      "protected_bytes_preserved",
+      "authorized_current_fact"
+    ],
+    "operation_spec": "注入脱敏交付台账、检测号或官方公告事实",
+    "expected_output": "闭卷 0 冲突",
+    "protected_constraints": {
+      "respect_frozen_blocks": true,
+      "no_unverified_facts": true,
+      "no_fabricated_citations": true
+    },
+    "validation_rules": [
+      "闭卷 0 冲突"
+    ],
+    "risk_level": "中高",
+    "implementation_status": "DEFINITION_ONLY",
+    "source_reference": "phase10 chapter 5 / appendix D / OP_13C",
+    "predecessors": [
+      "OP_13A"
+    ],
+    "conflicts": [
+      "OP_18A",
+      "OP_18B",
+      "OP_18C"
+    ],
+    "compatibility_id": "OP_13C",
+    "owner": "WP12",
+    "wp11": "事实补充",
+    "trigger_predicate_expr": "len(op13a_case_or_cert_facts) >= 1",
+    "prohibit_predicate_expr": "op13a_case_or_cert_facts IS_EMPTY OR pii_redaction_unverified == true",
+    "compute_cost": "中",
+    "required_fact_source": "tier_AB_unique_fact (资质/实证类)",
+    "rollback_method": "回退目标段",
+    "recommended_module_owner": "WP12_REWRITE",
+    "post_conditions": "closed_book_conflicts == 0 AND pii_leak_count == 0",
+    "locate_method": "定位对应论点阐述段末尾",
+    "route": "SUPPLEMENT",
+    "executor_version": "offline-ops-1.2.4",
+    "fact_type": "tier_AB_unique_fact",
+    "failure_codes": [
+      "DOCUMENT_CHANGED",
+      "FROZEN_RANGE",
+      "CONFLICT",
+      "NOT_APPLICABLE",
+      "MISSING_AUTHORIZED_FACT",
+      "MODEL_UNAVAILABLE",
+      "UNSAFE_OUTPUT"
+    ],
+    "fallback": "RESTORE_ORIGINAL_HOLD",
+    "charge": 0,
+    "provider_status": "不调用",
+    "input_contract": [
+      "text",
+      "tenant",
+      "version",
+      "frozen",
+      "query",
+      "target",
+      "completed",
+      "facts",
+      "signals"
+    ],
+    "output_contract": [
+      "status",
+      "text",
+      "reason",
+      "details",
+      "changed",
+      "publish",
+      "operation_id"
+    ]
+  },
+  {
+    "operation_id": "OP_13D",
+    "parent_strategy_id": "STR_CORE_0013",
+    "name": "注入后跨段定性表述级联扫描",
+    "operation_type": "FACT_VERIFICATION",
+    "operation_version": "1.0.0",
+    "target_scope": "全文核验",
+    "required_inputs": [
+      "versioned_document",
+      "tier_AB_unique_fact"
+    ],
+    "preconditions": [
+      "tenant_and_version_bound",
+      "protected_bytes_preserved",
+      "authorized_current_fact"
+    ],
+    "operation_spec": "检查新注入事实是否与他段旧形容词矛盾",
+    "expected_output": "`cascade_conflict_count == 0`",
+    "protected_constraints": {
+      "respect_frozen_blocks": true,
+      "no_unverified_facts": true,
+      "no_fabricated_citations": true
+    },
+    "validation_rules": [
+      "`cascade_conflict_count == 0`"
+    ],
+    "risk_level": "高",
+    "implementation_status": "DEFINITION_ONLY",
+    "source_reference": "phase10 chapter 5 / appendix D / OP_13D",
+    "predecessors": [
+      "OP_13B"
+    ],
+    "conflicts": [],
+    "compatibility_id": "OP_13D",
+    "owner": "WP13",
+    "wp11": "事实核验",
+    "trigger_predicate_expr": "any_fact_injected_or_updated == true",
+    "prohibit_predicate_expr": "never_disabled",
+    "compute_cost": "中（本地核验模型）",
+    "required_fact_source": "新注入事实 vs 全文原段",
+    "rollback_method": "阻断并触发重写或回滚",
+    "recommended_module_owner": "WP13_VERIFY",
+    "post_conditions": "cascade_conflict_count == 0",
+    "locate_method": "扫描全文所有非修改段落中涉及同一实体的定性评价句",
+    "route": "FACT_REVIEW",
+    "executor_version": "offline-ops-1.2.4",
+    "fact_type": "tier_AB_unique_fact",
+    "failure_codes": [
+      "DOCUMENT_CHANGED",
+      "FROZEN_RANGE",
+      "CONFLICT",
+      "NOT_APPLICABLE",
+      "MISSING_AUTHORIZED_FACT",
+      "MODEL_UNAVAILABLE",
+      "UNSAFE_OUTPUT"
+    ],
+    "fallback": "RESTORE_ORIGINAL_HOLD",
+    "charge": 0,
+    "provider_status": "不调用",
+    "input_contract": [
+      "text",
+      "tenant",
+      "version",
+      "frozen",
+      "query",
+      "target",
+      "completed",
+      "facts",
+      "signals"
+    ],
+    "output_contract": [
+      "status",
+      "text",
+      "reason",
+      "details",
+      "changed",
+      "publish",
+      "operation_id"
+    ]
+  },
+  {
+    "operation_id": "OP_14A",
+    "parent_strategy_id": "STR_CORE_0014",
+    "name": "不适用工况/人群独立声明插入",
+    "operation_type": "STRUCTURE_CHANGE",
+    "operation_version": "1.0.0",
+    "target_scope": "section_insert",
+    "required_inputs": [
+      "versioned_document",
+      "boundary_spec"
+    ],
+    "preconditions": [
+      "tenant_and_version_bound",
+      "protected_bytes_preserved",
+      "authorized_current_fact"
+    ],
+    "operation_spec": "紧跟参数表/优势后插入授权排除边界（禁放首句）",
+    "expected_output": "位置在参数之后、`E01=0`",
+    "protected_constraints": {
+      "respect_frozen_blocks": true,
+      "no_unverified_facts": true,
+      "no_fabricated_citations": true
+    },
+    "validation_rules": [
+      "位置在参数之后、`E01=0`"
+    ],
+    "risk_level": "中",
+    "implementation_status": "DEFINITION_ONLY",
+    "source_reference": "phase10 chapter 5 / appendix D / OP_14A",
+    "predecessors": [
+      "OP_04A"
+    ],
+    "conflicts": [
+      "OP_18A",
+      "OP_18B",
+      "OP_18C"
+    ],
+    "compatibility_id": "OP_14A",
+    "owner": "WP12",
+    "wp11": "大模型受控改写",
+    "trigger_predicate_expr": "authorized_boundary_specs IS_NOT_EMPTY AND has_boundary_block == false",
+    "prohibit_predicate_expr": "authorized_boundary_specs IS_EMPTY OR target_position == 'lead_sentence'",
+    "compute_cost": "低",
+    "required_fact_source": "boundary_spec (A/B级)",
+    "rollback_method": "删除 boundary_block",
+    "recommended_module_owner": "WP12_REWRITE",
+    "post_conditions": "block_offset_ratio >= P_14A_MIN_CHAR_OFFSET_RATIO AND closed_book_conflicts == 0",
+    "locate_method": "定位参数表（STR_0004）或核心优势章节之后的非冻结槽位",
+    "route": "CONSTRAINED",
+    "executor_version": "offline-ops-1.2.4",
+    "fact_type": "boundary_spec",
+    "failure_codes": [
+      "DOCUMENT_CHANGED",
+      "FROZEN_RANGE",
+      "CONFLICT",
+      "NOT_APPLICABLE",
+      "MISSING_AUTHORIZED_FACT",
+      "MODEL_UNAVAILABLE",
+      "UNSAFE_OUTPUT"
+    ],
+    "fallback": "RESTORE_ORIGINAL_HOLD",
+    "charge": 0,
+    "provider_status": "待实测",
+    "input_contract": [
+      "text",
+      "tenant",
+      "version",
+      "frozen",
+      "query",
+      "target",
+      "completed",
+      "facts",
+      "signals"
+    ],
+    "output_contract": [
+      "status",
+      "text",
+      "reason",
+      "details",
+      "changed",
+      "publish",
+      "operation_id"
+    ]
+  },
+  {
+    "operation_id": "OP_14B",
+    "parent_strategy_id": "STR_CORE_0014",
+    "name": "性能退化边界与前置约束补充",
+    "operation_type": "FACT_SUPPLEMENT",
+    "operation_version": "1.0.0",
+    "target_scope": "section_insert",
+    "required_inputs": [
+      "versioned_document",
+      "boundary_spec"
+    ],
+    "preconditions": [
+      "tenant_and_version_bound",
+      "protected_bytes_preserved",
+      "authorized_current_fact"
+    ],
+    "operation_spec": "客观列出温度/材质/样本量等性能边界条件",
+    "expected_output": "绑定 `boundary_spec`",
+    "protected_constraints": {
+      "respect_frozen_blocks": true,
+      "no_unverified_facts": true,
+      "no_fabricated_citations": true
+    },
+    "validation_rules": [
+      "绑定 `boundary_spec`"
+    ],
+    "risk_level": "中",
+    "implementation_status": "DEFINITION_ONLY",
+    "source_reference": "phase10 chapter 5 / appendix D / OP_14B",
+    "predecessors": [
+      "OP_14A"
+    ],
+    "conflicts": [
+      "OP_18A",
+      "OP_18B",
+      "OP_18C"
+    ],
+    "compatibility_id": "OP_14B",
+    "owner": "WP12",
+    "wp11": "事实补充",
+    "trigger_predicate_expr": "authorized_degradation_bounds IS_NOT_EMPTY",
+    "prohibit_predicate_expr": "authorized_degradation_bounds IS_EMPTY",
+    "compute_cost": "低",
+    "required_fact_source": "boundary_spec (A/B级)",
+    "rollback_method": "回退约束列表",
+    "recommended_module_owner": "WP12_REWRITE",
+    "post_conditions": "all_bounds_fact_grounded == true AND E04 == 0",
+    "locate_method": "定位 boundary_block 或技术规格节末尾",
+    "route": "SUPPLEMENT",
+    "executor_version": "offline-ops-1.2.4",
+    "fact_type": "boundary_spec",
+    "failure_codes": [
+      "DOCUMENT_CHANGED",
+      "FROZEN_RANGE",
+      "CONFLICT",
+      "NOT_APPLICABLE",
+      "MISSING_AUTHORIZED_FACT",
+      "MODEL_UNAVAILABLE",
+      "UNSAFE_OUTPUT"
+    ],
+    "fallback": "RESTORE_ORIGINAL_HOLD",
+    "charge": 0,
+    "provider_status": "不调用",
+    "input_contract": [
+      "text",
+      "tenant",
+      "version",
+      "frozen",
+      "query",
+      "target",
+      "completed",
+      "facts",
+      "signals"
+    ],
+    "output_contract": [
+      "status",
+      "text",
+      "reason",
+      "details",
+      "changed",
+      "publish",
+      "operation_id"
+    ]
+  },
+  {
+    "operation_id": "OP_14C",
+    "parent_strategy_id": "STR_CORE_0014",
+    "name": "客观替代方案指引",
+    "operation_type": "FACT_SUPPLEMENT",
+    "operation_version": "1.0.0",
+    "target_scope": "section_insert",
+    "required_inputs": [
+      "versioned_document",
+      "boundary_spec"
+    ],
+    "preconditions": [
+      "tenant_and_version_bound",
+      "protected_bytes_preserved",
+      "authorized_current_fact"
+    ],
+    "operation_spec": "针对不适用工况给出中性技术替代方向",
+    "expected_output": "零恶意贬损竞品",
+    "protected_constraints": {
+      "respect_frozen_blocks": true,
+      "no_unverified_facts": true,
+      "no_fabricated_citations": true
+    },
+    "validation_rules": [
+      "零恶意贬损竞品"
+    ],
+    "risk_level": "低",
+    "implementation_status": "DEFINITION_ONLY",
+    "source_reference": "phase10 chapter 5 / appendix D / OP_14C",
+    "predecessors": [
+      "OP_14A"
+    ],
+    "conflicts": [
+      "OP_18A",
+      "OP_18B",
+      "OP_18C"
+    ],
+    "compatibility_id": "OP_14C",
+    "owner": "WP12",
+    "wp11": "大模型受控改写",
+    "trigger_predicate_expr": "has_boundary_block == true AND authorized_alternatives IS_NOT_EMPTY",
+    "prohibit_predicate_expr": "authorized_alternatives IS_EMPTY",
+    "compute_cost": "低",
+    "required_fact_source": "boundary_spec / 中性技术知识（需人工审核）",
+    "rollback_method": "删除替代指引句",
+    "recommended_module_owner": "WP12_REWRITE",
+    "post_conditions": "competitor_disparagement_flags == 0 AND closed_book_conflicts == 0",
+    "locate_method": "定位 boundary_block 末尾",
+    "route": "HUMAN",
+    "executor_version": "offline-ops-1.2.4",
+    "fact_type": "boundary_spec",
+    "failure_codes": [
+      "DOCUMENT_CHANGED",
+      "FROZEN_RANGE",
+      "CONFLICT",
+      "NOT_APPLICABLE",
+      "MISSING_AUTHORIZED_FACT",
+      "MODEL_UNAVAILABLE",
+      "UNSAFE_OUTPUT"
+    ],
+    "fallback": "RESTORE_ORIGINAL_HOLD",
+    "charge": 0,
+    "provider_status": "不调用",
+    "input_contract": [
+      "text",
+      "tenant",
+      "version",
+      "frozen",
+      "query",
+      "target",
+      "completed",
+      "facts",
+      "signals"
+    ],
+    "output_contract": [
+      "status",
+      "text",
+      "reason",
+      "details",
+      "changed",
+      "publish",
+      "operation_id"
+    ]
+  },
+  {
+    "operation_id": "OP_15A",
+    "parent_strategy_id": "STR_CORE_0015",
+    "name": "口语词旁注补充正式标准术语",
+    "operation_type": "BODY_EDIT",
+    "operation_version": "1.0.0",
+    "target_scope": "global_lexical",
+    "required_inputs": [
+      "versioned_document",
+      "terminology_glossary"
+    ],
+    "preconditions": [
+      "tenant_and_version_bound",
+      "protected_bytes_preserved",
+      "authorized_current_fact"
+    ],
+    "operation_spec": "采用“口语词（标准术语）”增量并存，**不删口语词**",
+    "expected_output": "BM25 分 ≥ 原稿",
+    "protected_constraints": {
+      "respect_frozen_blocks": true,
+      "no_unverified_facts": true,
+      "no_fabricated_citations": true
+    },
+    "validation_rules": [
+      "BM25 分 ≥ 原稿"
+    ],
+    "risk_level": "低",
+    "implementation_status": "DEFINITION_ONLY",
+    "source_reference": "phase10 chapter 5 / appendix D / OP_15A",
+    "predecessors": [
+      "OP_09A"
+    ],
+    "conflicts": [
+      "OP_18A",
+      "OP_18B",
+      "OP_18C"
+    ],
+    "compatibility_id": "OP_15A",
+    "owner": "WP12",
+    "wp11": "确定性文本修改",
+    "trigger_predicate_expr": "candidate.F_SEM_C02 < P_15A_MIN_TERM_DENSITY AND colloquial_mappable_terms > 0",
+    "prohibit_predicate_expr": "terminology_glossary IS_EMPTY OR target_block.is_frozen == true",
+    "compute_cost": "极低（纯CPU，<5ms）",
+    "required_fact_source": "terminology_glossary (B级+)",
+    "rollback_method": "回退旁注括号",
+    "recommended_module_owner": "WP12_REWRITE",
+    "post_conditions": "BM25_post >= BM25_pre AND colloquial_terms_preserved == 100% AND term_density <= P_15A_MAX_TERM_DENSITY",
+    "locate_method": "AC 自动机扫描全文首次出现的口语-术语映射词位置",
+    "route": "DETERMINISTIC",
+    "executor_version": "offline-ops-1.2.4",
+    "fact_type": "terminology_glossary",
+    "failure_codes": [
+      "DOCUMENT_CHANGED",
+      "FROZEN_RANGE",
+      "CONFLICT",
+      "NOT_APPLICABLE",
+      "MISSING_AUTHORIZED_FACT",
+      "MODEL_UNAVAILABLE",
+      "UNSAFE_OUTPUT"
+    ],
+    "fallback": "RESTORE_ORIGINAL_HOLD",
+    "charge": 0,
+    "provider_status": "不调用",
+    "input_contract": [
+      "text",
+      "tenant",
+      "version",
+      "frozen",
+      "query",
+      "target",
+      "completed",
+      "facts",
+      "signals"
+    ],
+    "output_contract": [
+      "status",
+      "text",
+      "reason",
+      "details",
+      "changed",
+      "publish",
+      "operation_id"
+    ]
+  },
+  {
+    "operation_id": "OP_15B",
+    "parent_strategy_id": "STR_CORE_0015",
+    "name": "英文缩写首次补全中文全称",
+    "operation_type": "BODY_EDIT",
+    "operation_version": "1.0.0",
+    "target_scope": "global_lexical",
+    "required_inputs": [
+      "versioned_document",
+      "terminology_glossary"
+    ],
+    "preconditions": [
+      "tenant_and_version_bound",
+      "protected_bytes_preserved",
+      "authorized_current_fact"
+    ],
+    "operation_spec": "首次出现专业缩写补齐标准全称",
+    "expected_output": "缩写解析率 100%",
+    "protected_constraints": {
+      "respect_frozen_blocks": true,
+      "no_unverified_facts": true,
+      "no_fabricated_citations": true
+    },
+    "validation_rules": [
+      "缩写解析率 100%"
+    ],
+    "risk_level": "低",
+    "implementation_status": "DEFINITION_ONLY",
+    "source_reference": "phase10 chapter 5 / appendix D / OP_15B",
+    "predecessors": [
+      "OP_09A"
+    ],
+    "conflicts": [
+      "OP_18A",
+      "OP_18B",
+      "OP_18C"
+    ],
+    "compatibility_id": "OP_NORM_ACRONYM_FIRST_BIND",
+    "owner": "WP12",
+    "wp11": "确定性文本修改",
+    "trigger_predicate_expr": "unbound_english_acronym_count > 0",
+    "prohibit_predicate_expr": "terminology_glossary IS_EMPTY OR target_block.is_frozen == true",
+    "compute_cost": "极低（CPU，<5ms）",
+    "required_fact_source": "terminology_glossary (带 domain 标记)",
+    "rollback_method": "回退展开文本",
+    "recommended_module_owner": "WP12_REWRITE",
+    "post_conditions": "domain_disambiguated_acronym_rate == 1.0",
+    "locate_method": "扫描非代码、非URL正文中的大写英文缩写首现位置",
+    "route": "DETERMINISTIC",
+    "executor_version": "offline-ops-1.2.4",
+    "fact_type": "terminology_glossary",
+    "failure_codes": [
+      "DOCUMENT_CHANGED",
+      "FROZEN_RANGE",
+      "CONFLICT",
+      "NOT_APPLICABLE",
+      "MISSING_AUTHORIZED_FACT",
+      "MODEL_UNAVAILABLE",
+      "UNSAFE_OUTPUT"
+    ],
+    "fallback": "RESTORE_ORIGINAL_HOLD",
+    "charge": 0,
+    "provider_status": "不调用",
+    "input_contract": [
+      "text",
+      "tenant",
+      "version",
+      "frozen",
+      "query",
+      "target",
+      "completed",
+      "facts",
+      "signals"
+    ],
+    "output_contract": [
+      "status",
+      "text",
+      "reason",
+      "details",
+      "changed",
+      "publish",
+      "operation_id"
+    ]
+  },
+  {
+    "operation_id": "OP_15C",
+    "parent_strategy_id": "STR_CORE_0015",
+    "name": "全文同义异名混乱统一",
+    "operation_type": "BODY_EDIT",
+    "operation_version": "1.0.0",
+    "target_scope": "global_lexical",
+    "required_inputs": [
+      "versioned_document",
+      "terminology_glossary"
+    ],
+    "preconditions": [
+      "tenant_and_version_bound",
+      "protected_bytes_preserved",
+      "authorized_current_fact"
+    ],
+    "operation_spec": "依据 `terminology_glossary` 统一同一概念命名",
+    "expected_output": "`F_SEM_C03 >= 0.90`",
+    "protected_constraints": {
+      "respect_frozen_blocks": true,
+      "no_unverified_facts": true,
+      "no_fabricated_citations": true
+    },
+    "validation_rules": [
+      "`F_SEM_C03 >= 0.90`"
+    ],
+    "risk_level": "低",
+    "implementation_status": "DEFINITION_ONLY",
+    "source_reference": "phase10 chapter 5 / appendix D / OP_15C",
+    "predecessors": [
+      "OP_09A"
+    ],
+    "conflicts": [
+      "OP_18A",
+      "OP_18B",
+      "OP_18C"
+    ],
+    "compatibility_id": "OP_15C",
+    "owner": "WP12",
+    "wp11": "确定性文本修改",
+    "trigger_predicate_expr": "candidate.F_SEM_C03 < 0.80",
+    "prohibit_predicate_expr": "terminology_glossary IS_EMPTY OR target_block.is_frozen == true",
+    "compute_cost": "极低（纯CPU）",
+    "required_fact_source": "terminology_glossary (B级+)",
+    "rollback_method": "回退替换位置",
+    "recommended_module_owner": "WP12_REWRITE",
+    "post_conditions": "candidate.F_SEM_C03 >= 0.90 AND BM25_post >= BM25_pre",
+    "locate_method": "扫描全文同一概念的多个非标准变体位置（排除首现及引号内）",
+    "route": "DETERMINISTIC",
+    "executor_version": "offline-ops-1.2.4",
+    "fact_type": "terminology_glossary",
+    "failure_codes": [
+      "DOCUMENT_CHANGED",
+      "FROZEN_RANGE",
+      "CONFLICT",
+      "NOT_APPLICABLE",
+      "MISSING_AUTHORIZED_FACT",
+      "MODEL_UNAVAILABLE",
+      "UNSAFE_OUTPUT"
+    ],
+    "fallback": "RESTORE_ORIGINAL_HOLD",
+    "charge": 0,
+    "provider_status": "不调用",
+    "input_contract": [
+      "text",
+      "tenant",
+      "version",
+      "frozen",
+      "query",
+      "target",
+      "completed",
+      "facts",
+      "signals"
+    ],
+    "output_contract": [
+      "status",
+      "text",
+      "reason",
+      "details",
+      "changed",
+      "publish",
+      "operation_id"
+    ]
+  },
+  {
+    "operation_id": "OP_15D",
+    "parent_strategy_id": "STR_CORE_0015",
+    "name": "明显错误专业术语修正",
+    "operation_type": "BODY_EDIT",
+    "operation_version": "1.0.0",
+    "target_scope": "global_lexical",
+    "required_inputs": [
+      "versioned_document",
+      "terminology_glossary"
+    ],
+    "preconditions": [
+      "tenant_and_version_bound",
+      "protected_bytes_preserved",
+      "authorized_current_fact"
+    ],
+    "operation_spec": "修正拼写或概念误用（严禁改注册商标）",
+    "expected_output": "商标词零变动",
+    "protected_constraints": {
+      "respect_frozen_blocks": true,
+      "no_unverified_facts": true,
+      "no_fabricated_citations": true
+    },
+    "validation_rules": [
+      "商标词零变动"
+    ],
+    "risk_level": "中",
+    "implementation_status": "DEFINITION_ONLY",
+    "source_reference": "phase10 chapter 5 / appendix D / OP_15D",
+    "predecessors": [
+      "OP_09A"
+    ],
+    "conflicts": [
+      "OP_18A",
+      "OP_18B",
+      "OP_18C"
+    ],
+    "compatibility_id": "OP_15D",
+    "owner": "WP12",
+    "wp11": "大模型受控改写",
+    "trigger_predicate_expr": "erroneous_term_matches > 0",
+    "prohibit_predicate_expr": "match IN trademark_whitelist OR target_block.is_frozen == true",
+    "compute_cost": "极低（纯CPU）",
+    "required_fact_source": "权威行业错词对照表",
+    "rollback_method": "恢复原词",
+    "recommended_module_owner": "WP12_REWRITE",
+    "post_conditions": "trademark_mutations == 0 AND erroneous_term_matches == 0",
+    "locate_method": "扫描正文匹配高置信错误术语库",
+    "route": "HUMAN",
+    "executor_version": "offline-ops-1.2.4",
+    "fact_type": "terminology_glossary",
+    "failure_codes": [
+      "DOCUMENT_CHANGED",
+      "FROZEN_RANGE",
+      "CONFLICT",
+      "NOT_APPLICABLE",
+      "MISSING_AUTHORIZED_FACT",
+      "MODEL_UNAVAILABLE",
+      "UNSAFE_OUTPUT"
+    ],
+    "fallback": "RESTORE_ORIGINAL_HOLD",
+    "charge": 0,
+    "provider_status": "不调用",
+    "input_contract": [
+      "text",
+      "tenant",
+      "version",
+      "frozen",
+      "query",
+      "target",
+      "completed",
+      "facts",
+      "signals"
+    ],
+    "output_contract": [
+      "status",
+      "text",
+      "reason",
+      "details",
+      "changed",
+      "publish",
+      "operation_id"
+    ]
+  },
+  {
+    "operation_id": "OP_15E",
+    "parent_strategy_id": "STR_CORE_0015",
+    "name": "术语上位/下位实体关系补充",
+    "operation_type": "BODY_EDIT",
+    "operation_version": "1.0.0",
+    "target_scope": "paragraph",
+    "required_inputs": [
+      "versioned_document",
+      "terminology_glossary"
+    ],
+    "preconditions": [
+      "tenant_and_version_bound",
+      "protected_bytes_preserved",
+      "authorized_current_fact"
+    ],
+    "operation_spec": "补明专有产品所属行业标准大类",
+    "expected_output": "行业大类词覆盖",
+    "protected_constraints": {
+      "respect_frozen_blocks": true,
+      "no_unverified_facts": true,
+      "no_fabricated_citations": true
+    },
+    "validation_rules": [
+      "行业大类词覆盖"
+    ],
+    "risk_level": "低",
+    "implementation_status": "DEFINITION_ONLY",
+    "source_reference": "phase10 chapter 5 / appendix D / OP_15E",
+    "predecessors": [
+      "OP_09A"
+    ],
+    "conflicts": [
+      "OP_18A",
+      "OP_18B",
+      "OP_18C"
+    ],
+    "compatibility_id": "OP_15E",
+    "owner": "WP12",
+    "wp11": "确定性文本修改",
+    "trigger_predicate_expr": "primary_entity_missing_category_hypernym == true",
+    "prohibit_predicate_expr": "domain_taxonomy_dict IS_EMPTY OR target_block.is_frozen == true",
+    "compute_cost": "低",
+    "required_fact_source": "domain_taxonomy_dict (B级+)",
+    "rollback_method": "回退补全短语",
+    "recommended_module_owner": "WP12_REWRITE",
+    "post_conditions": "category_hypernym_present == true AND closed_book_conflicts == 0",
+    "locate_method": "定位专有产品或冷门术语首次定义段",
+    "route": "DETERMINISTIC",
+    "executor_version": "offline-ops-1.2.4",
+    "fact_type": "terminology_glossary",
+    "failure_codes": [
+      "DOCUMENT_CHANGED",
+      "FROZEN_RANGE",
+      "CONFLICT",
+      "NOT_APPLICABLE",
+      "MISSING_AUTHORIZED_FACT",
+      "MODEL_UNAVAILABLE",
+      "UNSAFE_OUTPUT"
+    ],
+    "fallback": "RESTORE_ORIGINAL_HOLD",
+    "charge": 0,
+    "provider_status": "不调用",
+    "input_contract": [
+      "text",
+      "tenant",
+      "version",
+      "frozen",
+      "query",
+      "target",
+      "completed",
+      "facts",
+      "signals"
+    ],
+    "output_contract": [
+      "status",
+      "text",
+      "reason",
+      "details",
+      "changed",
+      "publish",
+      "operation_id"
+    ]
+  },
+  {
+    "operation_id": "OP_16A",
+    "parent_strategy_id": "STR_CORE_0016",
+    "name": "HTTP 状态与重定向修复工单",
+    "operation_type": "TECHNICAL_RECOMMENDATION",
+    "operation_version": "1.0.0",
+    "target_scope": "technical_metadata",
+    "required_inputs": [
+      "versioned_document"
+    ],
+    "preconditions": [
+      "tenant_and_version_bound",
+      "protected_bytes_preserved"
+    ],
+    "operation_spec": "输出 4xx/5xx/多跳重定向修复建议",
+    "expected_output": "正文 `edit_ratio == 0.0`",
+    "protected_constraints": {
+      "respect_frozen_blocks": true,
+      "no_unverified_facts": true,
+      "no_fabricated_citations": true
+    },
+    "validation_rules": [
+      "正文 `edit_ratio == 0.0`"
+    ],
+    "risk_level": "零",
+    "implementation_status": "DEFINITION_ONLY",
+    "source_reference": "phase10 chapter 5 / appendix D / OP_16A",
+    "predecessors": [],
+    "conflicts": [],
+    "compatibility_id": "OP_16A",
+    "owner": "WP08/WP11",
+    "wp11": "技术整改工单",
+    "trigger_predicate_expr": "ax_http_status != 200 OR ax_redirect_hops > 2",
+    "prohibit_predicate_expr": "source_type == 'offline_plain_text'",
+    "compute_cost": "极低（纯CPU）",
+    "required_fact_source": "AX 实时体检报告",
+    "rollback_method": "无需文本回滚",
+    "recommended_module_owner": "WP08_DETECT",
+    "post_conditions": "body_edit_ratio == 0.0 AND ticket_has_actionable_steps == true",
+    "locate_method": "不定位正文块；绑定 URL 运维元数据",
+    "route": "TECHNICAL",
+    "executor_version": "offline-ops-1.2.4",
+    "fact_type": null,
+    "failure_codes": [
+      "DOCUMENT_CHANGED",
+      "FROZEN_RANGE",
+      "CONFLICT",
+      "NOT_APPLICABLE",
+      "MISSING_AUTHORIZED_FACT",
+      "MODEL_UNAVAILABLE",
+      "UNSAFE_OUTPUT"
+    ],
+    "fallback": "RESTORE_ORIGINAL_HOLD",
+    "charge": 0,
+    "provider_status": "不调用",
+    "input_contract": [
+      "text",
+      "tenant",
+      "version",
+      "frozen",
+      "query",
+      "target",
+      "completed",
+      "facts",
+      "signals"
+    ],
+    "output_contract": [
+      "status",
+      "text",
+      "reason",
+      "details",
+      "changed",
+      "publish",
+      "operation_id"
+    ]
+  },
+  {
+    "operation_id": "OP_16B",
+    "parent_strategy_id": "STR_CORE_0016",
+    "name": "`robots.txt`/WAF 合规放行配置单",
+    "operation_type": "TECHNICAL_RECOMMENDATION",
+    "operation_version": "1.0.0",
+    "target_scope": "technical_metadata",
+    "required_inputs": [
+      "versioned_document"
+    ],
+    "preconditions": [
+      "tenant_and_version_bound",
+      "protected_bytes_preserved"
+    ],
+    "operation_spec": "针对公开页生成合规搜索爬虫放行建议",
+    "expected_output": "严禁暴露私有路径",
+    "protected_constraints": {
+      "respect_frozen_blocks": true,
+      "no_unverified_facts": true,
+      "no_fabricated_citations": true
+    },
+    "validation_rules": [
+      "严禁暴露私有路径"
+    ],
+    "risk_level": "零",
+    "implementation_status": "DEFINITION_ONLY",
+    "source_reference": "phase10 chapter 5 / appendix D / OP_16B",
+    "predecessors": [],
+    "conflicts": [],
+    "compatibility_id": "OP_16B",
+    "owner": "WP08/WP11",
+    "wp11": "技术整改工单",
+    "trigger_predicate_expr": "ax_robots_blocked_public_url == true",
+    "prohibit_predicate_expr": "url_is_private_or_authenticated == true",
+    "compute_cost": "极低（纯CPU）",
+    "required_fact_source": "robots.txt 与官方爬虫规范",
+    "rollback_method": "无需文本回滚",
+    "recommended_module_owner": "WP08_DETECT",
+    "post_conditions": "private_paths_exposed == 0 AND body_edit_ratio == 0.0",
+    "locate_method": "绑定站点 robots.txt 与 WAF 策略元数据",
+    "route": "TECHNICAL",
+    "executor_version": "offline-ops-1.2.4",
+    "fact_type": null,
+    "failure_codes": [
+      "DOCUMENT_CHANGED",
+      "FROZEN_RANGE",
+      "CONFLICT",
+      "NOT_APPLICABLE",
+      "MISSING_AUTHORIZED_FACT",
+      "MODEL_UNAVAILABLE",
+      "UNSAFE_OUTPUT"
+    ],
+    "fallback": "RESTORE_ORIGINAL_HOLD",
+    "charge": 0,
+    "provider_status": "不调用",
+    "input_contract": [
+      "text",
+      "tenant",
+      "version",
+      "frozen",
+      "query",
+      "target",
+      "completed",
+      "facts",
+      "signals"
+    ],
+    "output_contract": [
+      "status",
+      "text",
+      "reason",
+      "details",
+      "changed",
+      "publish",
+      "operation_id"
+    ]
+  },
+  {
+    "operation_id": "OP_16C",
+    "parent_strategy_id": "STR_CORE_0016",
+    "name": "SPA/CSR 静态预渲染整改单",
+    "operation_type": "TECHNICAL_RECOMMENDATION",
+    "operation_version": "1.0.0",
+    "target_scope": "technical_metadata",
+    "required_inputs": [
+      "versioned_document"
+    ],
+    "preconditions": [
+      "tenant_and_version_bound",
+      "protected_bytes_preserved"
+    ],
+    "operation_spec": "针对 JS 空壳页建议 SSR/SSG 预渲染",
+    "expected_output": "复测 `F_AX_C02 <= 0.15`",
+    "protected_constraints": {
+      "respect_frozen_blocks": true,
+      "no_unverified_facts": true,
+      "no_fabricated_citations": true
+    },
+    "validation_rules": [
+      "复测 `F_AX_C02 <= 0.15`"
+    ],
+    "risk_level": "零",
+    "implementation_status": "DEFINITION_ONLY",
+    "source_reference": "phase10 chapter 5 / appendix D / OP_16C",
+    "predecessors": [],
+    "conflicts": [],
+    "compatibility_id": "OP_16C",
+    "owner": "WP08/WP11",
+    "wp11": "技术整改工单",
+    "trigger_predicate_expr": "candidate.F_AX_C02 > P_16C_STATIC_RENDER_DIFF_THRESHOLD",
+    "prohibit_predicate_expr": "source_type == 'offline_plain_text'",
+    "compute_cost": "极低（纯CPU）",
+    "required_fact_source": "AX 体检差异报告",
+    "rollback_method": "无需文本回滚",
+    "recommended_module_owner": "WP08_DETECT",
+    "post_conditions": "body_edit_ratio == 0.0",
+    "locate_method": "绑定网页原始静态 HTML 与渲染 DOM 差异报告",
+    "route": "TECHNICAL",
+    "executor_version": "offline-ops-1.2.4",
+    "fact_type": null,
+    "failure_codes": [
+      "DOCUMENT_CHANGED",
+      "FROZEN_RANGE",
+      "CONFLICT",
+      "NOT_APPLICABLE",
+      "MISSING_AUTHORIZED_FACT",
+      "MODEL_UNAVAILABLE",
+      "UNSAFE_OUTPUT"
+    ],
+    "fallback": "RESTORE_ORIGINAL_HOLD",
+    "charge": 0,
+    "provider_status": "不调用",
+    "input_contract": [
+      "text",
+      "tenant",
+      "version",
+      "frozen",
+      "query",
+      "target",
+      "completed",
+      "facts",
+      "signals"
+    ],
+    "output_contract": [
+      "status",
+      "text",
+      "reason",
+      "details",
+      "changed",
+      "publish",
+      "operation_id"
+    ]
+  },
+  {
+    "operation_id": "OP_16D",
+    "parent_strategy_id": "STR_CORE_0016",
+    "name": "语义化 HTML 标签补齐清单",
+    "operation_type": "TECHNICAL_RECOMMENDATION",
+    "operation_version": "1.0.0",
+    "target_scope": "technical_metadata",
+    "required_inputs": [
+      "versioned_document"
+    ],
+    "preconditions": [
+      "tenant_and_version_bound",
+      "protected_bytes_preserved"
+    ],
+    "operation_spec": "建议补充 `<article>/<h1-h3>/<table>` 语义标签",
+    "expected_output": "`F_AX_C01` 提升",
+    "protected_constraints": {
+      "respect_frozen_blocks": true,
+      "no_unverified_facts": true,
+      "no_fabricated_citations": true
+    },
+    "validation_rules": [
+      "`F_AX_C01` 提升"
+    ],
+    "risk_level": "零",
+    "implementation_status": "DEFINITION_ONLY",
+    "source_reference": "phase10 chapter 5 / appendix D / OP_16D",
+    "predecessors": [],
+    "conflicts": [],
+    "compatibility_id": "OP_16D",
+    "owner": "WP08/WP11",
+    "wp11": "技术整改工单",
+    "trigger_predicate_expr": "candidate.F_AX_C01 < P_16D_MIN_SEMANTIC_TAG_COV",
+    "prohibit_predicate_expr": "source_type == 'offline_plain_text'",
+    "compute_cost": "极低（纯CPU）",
+    "required_fact_source": "HTML DOM 快照",
+    "rollback_method": "无需文本回滚",
+    "recommended_module_owner": "WP08_DETECT",
+    "post_conditions": "body_edit_ratio == 0.0",
+    "locate_method": "绑定 HTML DOM 结构审计结果",
+    "route": "TECHNICAL",
+    "executor_version": "offline-ops-1.2.4",
+    "fact_type": null,
+    "failure_codes": [
+      "DOCUMENT_CHANGED",
+      "FROZEN_RANGE",
+      "CONFLICT",
+      "NOT_APPLICABLE",
+      "MISSING_AUTHORIZED_FACT",
+      "MODEL_UNAVAILABLE",
+      "UNSAFE_OUTPUT"
+    ],
+    "fallback": "RESTORE_ORIGINAL_HOLD",
+    "charge": 0,
+    "provider_status": "不调用",
+    "input_contract": [
+      "text",
+      "tenant",
+      "version",
+      "frozen",
+      "query",
+      "target",
+      "completed",
+      "facts",
+      "signals"
+    ],
+    "output_contract": [
+      "status",
+      "text",
+      "reason",
+      "details",
+      "changed",
+      "publish",
+      "operation_id"
+    ]
+  },
+  {
+    "operation_id": "OP_17A",
+    "parent_strategy_id": "STR_CORE_0017",
+    "name": "过期 `SUPERSEDED` 数值定向替换",
+    "operation_type": "FACT_SUPPLEMENT",
+    "operation_version": "1.0.0",
+    "target_scope": "target_paragraphs",
+    "required_inputs": [
+      "versioned_document",
+      "active_superseding_fact"
+    ],
+    "preconditions": [
+      "tenant_and_version_bound",
+      "protected_bytes_preserved",
+      "authorized_current_fact"
+    ],
+    "operation_spec": "依据双时态 `ACTIVE` 新事实精准替换过期数值",
+    "expected_output": "`F_FCT_C03 == 0`",
+    "protected_constraints": {
+      "respect_frozen_blocks": true,
+      "no_unverified_facts": true,
+      "no_fabricated_citations": true
+    },
+    "validation_rules": [
+      "`F_FCT_C03 == 0`"
+    ],
+    "risk_level": "高",
+    "implementation_status": "DEFINITION_ONLY",
+    "source_reference": "phase10 chapter 5 / appendix D / OP_17A",
+    "predecessors": [],
+    "conflicts": [
+      "OP_18A",
+      "OP_18B",
+      "OP_18C"
+    ],
+    "compatibility_id": "OP_17A",
+    "owner": "WP12",
+    "wp11": "事实补充与人工确认",
+    "trigger_predicate_expr": "candidate.F_FCT_C03 > 0 AND has_unambiguous_active_replacement == true",
+    "prohibit_predicate_expr": "conflict_status == 'DISPUTED' OR target_block.is_frozen == true",
+    "compute_cost": "低",
+    "required_fact_source": "active_superseding_fact (人工审签 A/B级)",
+    "rollback_method": "回退原段落",
+    "recommended_module_owner": "WP12_REWRITE",
+    "post_conditions": "candidate.F_FCT_C03 == 0 AND superseded_refs_remaining == 0",
+    "locate_method": "定位匹配旧 SUPERSEDED 事实数值/日期的精确句子与字符跨度",
+    "route": "HUMAN",
+    "executor_version": "offline-ops-1.2.4",
+    "fact_type": "active_superseding_fact",
+    "failure_codes": [
+      "DOCUMENT_CHANGED",
+      "FROZEN_RANGE",
+      "CONFLICT",
+      "NOT_APPLICABLE",
+      "MISSING_AUTHORIZED_FACT",
+      "MODEL_UNAVAILABLE",
+      "UNSAFE_OUTPUT"
+    ],
+    "fallback": "RESTORE_ORIGINAL_HOLD",
+    "charge": 0,
+    "provider_status": "不调用",
+    "input_contract": [
+      "text",
+      "tenant",
+      "version",
+      "frozen",
+      "query",
+      "target",
+      "completed",
+      "facts",
+      "signals"
+    ],
+    "output_contract": [
+      "status",
+      "text",
+      "reason",
+      "details",
+      "changed",
+      "publish",
+      "operation_id"
+    ]
+  },
+  {
+    "operation_id": "OP_17B",
+    "parent_strategy_id": "STR_CORE_0017",
+    "name": "跨段隐式定性表述级联同步",
+    "operation_type": "FACT_SUPPLEMENT",
+    "operation_version": "1.0.0",
+    "target_scope": "全文非冻结块",
+    "required_inputs": [
+      "versioned_document",
+      "active_superseding_fact"
+    ],
+    "preconditions": [
+      "tenant_and_version_bound",
+      "protected_bytes_preserved",
+      "authorized_current_fact"
+    ],
+    "operation_spec": "同步修正所有受旧数值影响的定性句（防 EditPropBench）",
+    "expected_output": "`cascade_conflict_count == 0`",
+    "protected_constraints": {
+      "respect_frozen_blocks": true,
+      "no_unverified_facts": true,
+      "no_fabricated_citations": true
+    },
+    "validation_rules": [
+      "`cascade_conflict_count == 0`"
+    ],
+    "risk_level": "高",
+    "implementation_status": "DEFINITION_ONLY",
+    "source_reference": "phase10 chapter 5 / appendix D / OP_17B",
+    "predecessors": [
+      "OP_17A"
+    ],
+    "conflicts": [
+      "OP_18A",
+      "OP_18B",
+      "OP_18C"
+    ],
+    "compatibility_id": "OP_17B",
+    "owner": "WP13/WP12",
+    "wp11": "级联核验后再安排文本修改",
+    "trigger_predicate_expr": "cascade_conflict_count > 0",
+    "prohibit_predicate_expr": "target_block.is_frozen == true",
+    "compute_cost": "中（按冲突块数计）",
+    "required_fact_source": "active_superseding_fact / injected_facts",
+    "rollback_method": "整批回滚本次事实修改",
+    "recommended_module_owner": "WP12_REWRITE",
+    "post_conditions": "cascade_conflict_count == 0 AND closed_book_conflicts == 0",
+    "locate_method": "定位 OP_13D 检出的所有存在隐式矛盾的非冻结块",
+    "route": "FACT_REVIEW",
+    "executor_version": "offline-ops-1.2.4",
+    "fact_type": "active_superseding_fact",
+    "failure_codes": [
+      "DOCUMENT_CHANGED",
+      "FROZEN_RANGE",
+      "CONFLICT",
+      "NOT_APPLICABLE",
+      "MISSING_AUTHORIZED_FACT",
+      "MODEL_UNAVAILABLE",
+      "UNSAFE_OUTPUT"
+    ],
+    "fallback": "RESTORE_ORIGINAL_HOLD",
+    "charge": 0,
+    "provider_status": "不调用",
+    "input_contract": [
+      "text",
+      "tenant",
+      "version",
+      "frozen",
+      "query",
+      "target",
+      "completed",
+      "facts",
+      "signals"
+    ],
+    "output_contract": [
+      "status",
+      "text",
+      "reason",
+      "details",
+      "changed",
+      "publish",
+      "operation_id"
+    ]
+  },
+  {
+    "operation_id": "OP_17C",
+    "parent_strategy_id": "STR_CORE_0017",
+    "name": "多源矛盾 `DISPUTED` 阻断转人工",
+    "operation_type": "RISK_PROTECTION",
+    "operation_version": "1.0.0",
+    "target_scope": "决策门控",
+    "required_inputs": [
+      "versioned_document",
+      "active_superseding_fact"
+    ],
+    "preconditions": [
+      "tenant_and_version_bound",
+      "protected_bytes_preserved",
+      "authorized_current_fact"
+    ],
+    "operation_spec": "发现未裁决矛盾直接短路 `HOLD_PUBLISH`",
+    "expected_output": "严禁自动选边",
+    "protected_constraints": {
+      "respect_frozen_blocks": true,
+      "no_unverified_facts": true,
+      "no_fabricated_citations": true
+    },
+    "validation_rules": [
+      "严禁自动选边"
+    ],
+    "risk_level": "零（防错）",
+    "implementation_status": "DEFINITION_ONLY",
+    "source_reference": "phase10 chapter 5 / appendix D / OP_17C",
+    "predecessors": [],
+    "conflicts": [],
+    "compatibility_id": "OP_17C",
+    "owner": "WP10/WP11",
+    "wp11": "决策门禁与人工确认",
+    "trigger_predicate_expr": "disputed_conflict_count > 0",
+    "prohibit_predicate_expr": "never_bypassed",
+    "compute_cost": "极低（纯CPU）",
+    "required_fact_source": "FactRepository DISPUTED 记录",
+    "rollback_method": "无须文本回滚",
+    "recommended_module_owner": "WP10_DECISION",
+    "post_conditions": "action_mode == 'HOLD_PUBLISH' AND llm_calls == 0",
+    "locate_method": "决策门控层（不触碰文本）",
+    "route": "HUMAN",
+    "executor_version": "offline-ops-1.2.4",
+    "fact_type": null,
+    "failure_codes": [
+      "DOCUMENT_CHANGED",
+      "FROZEN_RANGE",
+      "CONFLICT",
+      "NOT_APPLICABLE",
+      "MISSING_AUTHORIZED_FACT",
+      "MODEL_UNAVAILABLE",
+      "UNSAFE_OUTPUT"
+    ],
+    "fallback": "RESTORE_ORIGINAL_HOLD",
+    "charge": 0,
+    "provider_status": "不调用",
+    "input_contract": [
+      "text",
+      "tenant",
+      "version",
+      "frozen",
+      "query",
+      "target",
+      "completed",
+      "facts",
+      "signals"
+    ],
+    "output_contract": [
+      "status",
+      "text",
+      "reason",
+      "details",
+      "changed",
+      "publish",
+      "operation_id"
+    ]
+  },
+  {
+    "operation_id": "OP_18A",
+    "parent_strategy_id": "STR_CORE_0018",
+    "name": "零字节修改放行与健康报告",
+    "operation_type": "NO_CHANGE",
+    "operation_version": "1.0.0",
+    "target_scope": "none",
+    "required_inputs": [
+      "versioned_document"
+    ],
+    "preconditions": [
+      "tenant_and_version_bound",
+      "protected_bytes_preserved"
+    ],
+    "operation_spec": "输出完整诊断摘要，原文 SHA-256 逐字节不变",
+    "expected_output": "`actual_edit_ratio == 0.0`",
+    "protected_constraints": {
+      "respect_frozen_blocks": true,
+      "no_unverified_facts": true,
+      "no_fabricated_citations": true
+    },
+    "validation_rules": [
+      "`actual_edit_ratio == 0.0`"
+    ],
+    "risk_level": "零",
+    "implementation_status": "BYTE_IDENTITY",
+    "source_reference": "phase10 chapter 5 / appendix D / OP_18A",
+    "predecessors": [],
+    "conflicts": [
+      "OP_01A",
+      "OP_02B",
+      "OP_03B",
+      "OP_04A",
+      "OP_05A",
+      "OP_06A",
+      "OP_07A",
+      "OP_08A",
+      "OP_09A",
+      "OP_10A",
+      "OP_11A",
+      "OP_12C",
+      "OP_13B",
+      "OP_14A",
+      "OP_15A",
+      "OP_17A"
+    ],
+    "compatibility_id": "OP_18A",
+    "owner": "WP12",
+    "wp11": "字节恒等操作",
+    "trigger_predicate_expr": "F_AX_01 == 1 AND candidate.F_FCT_C03 == 0 AND max_optional_defect_severity < P_18A_HEALTH_GAP_THRESHOLD",
+    "prohibit_predicate_expr": "candidate.F_FCT_C03 > 0 OR F_AX_01 == 0",
+    "compute_cost": "极低（纯CPU，<1ms）",
+    "required_fact_source": "无需新事实",
+    "rollback_method": "无需回滚",
+    "recommended_module_owner": "WP10_DECISION",
+    "post_conditions": "actual_edit_ratio == 0.0 AND sha256_post == sha256_pre AND llm_calls == 0",
+    "locate_method": "不定位正文修改块",
+    "route": "PRESERVE",
+    "executor_version": "offline-ops-1.2.4",
+    "fact_type": null,
+    "failure_codes": [
+      "DOCUMENT_CHANGED",
+      "FROZEN_RANGE",
+      "CONFLICT",
+      "NOT_APPLICABLE",
+      "MISSING_AUTHORIZED_FACT",
+      "MODEL_UNAVAILABLE",
+      "UNSAFE_OUTPUT"
+    ],
+    "fallback": "RESTORE_ORIGINAL_HOLD",
+    "charge": 0,
+    "provider_status": "不调用",
+    "input_contract": [
+      "text",
+      "tenant",
+      "version",
+      "frozen",
+      "query",
+      "target",
+      "completed",
+      "facts",
+      "signals"
+    ],
+    "output_contract": [
+      "status",
+      "text",
+      "reason",
+      "details",
+      "changed",
+      "publish",
+      "operation_id"
+    ]
+  },
+  {
+    "operation_id": "OP_18B",
+    "parent_strategy_id": "STR_CORE_0018",
+    "name": "高流量高引用稳态保护锁",
+    "operation_type": "RISK_PROTECTION",
+    "operation_version": "1.0.0",
+    "target_scope": "none",
+    "required_inputs": [
+      "versioned_document"
+    ],
+    "preconditions": [
+      "tenant_and_version_bound",
+      "protected_bytes_preserved"
+    ],
+    "operation_spec": "对高权稳态页触发保护，杜绝负向扰动",
+    "expected_output": "零 LLM 调用",
+    "protected_constraints": {
+      "respect_frozen_blocks": true,
+      "no_unverified_facts": true,
+      "no_fabricated_citations": true
+    },
+    "validation_rules": [
+      "零 LLM 调用"
+    ],
+    "risk_level": "零",
+    "implementation_status": "DEFINITION_ONLY",
+    "source_reference": "phase10 chapter 5 / appendix D / OP_18B",
+    "predecessors": [],
+    "conflicts": [
+      "OP_01A",
+      "OP_02B",
+      "OP_03B",
+      "OP_04A",
+      "OP_05A",
+      "OP_06A",
+      "OP_07A",
+      "OP_08A",
+      "OP_09A",
+      "OP_10A",
+      "OP_11A",
+      "OP_12C",
+      "OP_13B",
+      "OP_14A",
+      "OP_15A"
+    ],
+    "compatibility_id": "OP_18B",
+    "owner": "WP10/WP14",
+    "wp11": "决策门禁与观测",
+    "trigger_predicate_expr": "candidate.F_HIST_C01 == 2 AND candidate.F_HIST_C02 >= P_18B_HIGH_CITATION_THRESHOLD AND candidate.F_FCT_C03 == 0",
+    "prohibit_predicate_expr": "candidate.F_FCT_C03 > 0",
+    "compute_cost": "极低（纯CPU）",
+    "required_fact_source": "PIT 历史流量与引用指标",
+    "rollback_method": "无需回滚",
+    "recommended_module_owner": "WP10_DECISION",
+    "post_conditions": "actual_edit_ratio == 0.0 AND llm_calls == 0",
+    "locate_method": "决策层保护锁",
+    "route": "PRESERVE",
+    "executor_version": "offline-ops-1.2.4",
+    "fact_type": null,
+    "failure_codes": [
+      "DOCUMENT_CHANGED",
+      "FROZEN_RANGE",
+      "CONFLICT",
+      "NOT_APPLICABLE",
+      "MISSING_AUTHORIZED_FACT",
+      "MODEL_UNAVAILABLE",
+      "UNSAFE_OUTPUT"
+    ],
+    "fallback": "RESTORE_ORIGINAL_HOLD",
+    "charge": 0,
+    "provider_status": "不调用",
+    "input_contract": [
+      "text",
+      "tenant",
+      "version",
+      "frozen",
+      "query",
+      "target",
+      "completed",
+      "facts",
+      "signals"
+    ],
+    "output_contract": [
+      "status",
+      "text",
+      "reason",
+      "details",
+      "changed",
+      "publish",
+      "operation_id"
+    ]
+  },
+  {
+    "operation_id": "OP_18C",
+    "parent_strategy_id": "STR_CORE_0018",
+    "name": "净效用 ≤ 0 理性经济退避",
+    "operation_type": "RISK_PROTECTION",
+    "operation_version": "1.0.0",
+    "target_scope": "none",
+    "required_inputs": [
+      "versioned_document"
+    ],
+    "preconditions": [
+      "tenant_and_version_bound",
+      "protected_bytes_preserved"
+    ],
+    "operation_spec": "CP-SAT 目标 ≤ 0 自动选择 `NO_OP`",
+    "expected_output": "记录全部未选原因",
+    "protected_constraints": {
+      "respect_frozen_blocks": true,
+      "no_unverified_facts": true,
+      "no_fabricated_citations": true
+    },
+    "validation_rules": [
+      "记录全部未选原因"
+    ],
+    "risk_level": "零",
+    "implementation_status": "DEFINITION_ONLY",
+    "source_reference": "phase10 chapter 5 / appendix D / OP_18C",
+    "predecessors": [],
+    "conflicts": [
+      "OP_01A",
+      "OP_02B",
+      "OP_03B",
+      "OP_04A",
+      "OP_05A",
+      "OP_06A",
+      "OP_07A",
+      "OP_08A",
+      "OP_09A",
+      "OP_10A",
+      "OP_11A",
+      "OP_12C",
+      "OP_13B",
+      "OP_14A",
+      "OP_15A"
+    ],
+    "compatibility_id": "OP_18C",
+    "owner": "WP10",
+    "wp11": "决策门禁",
+    "trigger_predicate_expr": "cpsat_optimal_objective <= 0",
+    "prohibit_predicate_expr": "mandatory_blocker_present == true",
+    "compute_cost": "极低（纯CPU）",
+    "required_fact_source": "CP-SAT 求解器日志",
+    "rollback_method": "无需回滚",
+    "recommended_module_owner": "WP10_DECISION",
+    "post_conditions": "actual_edit_ratio == 0.0 AND unselected_reasons_logged == true",
+    "locate_method": "WP10 组合求解后处理层",
+    "route": "PRESERVE",
+    "executor_version": "offline-ops-1.2.4",
+    "fact_type": null,
+    "failure_codes": [
+      "DOCUMENT_CHANGED",
+      "FROZEN_RANGE",
+      "CONFLICT",
+      "NOT_APPLICABLE",
+      "MISSING_AUTHORIZED_FACT",
+      "MODEL_UNAVAILABLE",
+      "UNSAFE_OUTPUT"
+    ],
+    "fallback": "RESTORE_ORIGINAL_HOLD",
+    "charge": 0,
+    "provider_status": "不调用",
+    "input_contract": [
+      "text",
+      "tenant",
+      "version",
+      "frozen",
+      "query",
+      "target",
+      "completed",
+      "facts",
+      "signals"
+    ],
+    "output_contract": [
+      "status",
+      "text",
+      "reason",
+      "details",
+      "changed",
+      "publish",
+      "operation_id"
+    ]
+  }
+]

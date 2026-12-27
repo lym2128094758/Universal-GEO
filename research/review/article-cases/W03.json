@@ -1,0 +1,336 @@
+{
+  "case": "W03",
+  "group": "工业设备",
+  "source": "MVP-001 / 29 / fictional browser fixture",
+  "article": "# 循环泵交接记录\n\n车间的交接本以前只写设备是否开机。现在，每班还要记录运行声音、读数变化和检修安排，让接班人员知道上一个班次观察到了什么。\n\n循环泵的巡检记录由当班人员填写，交班前交给下一班的负责人核对。停机检修期间只记录停机原因和交接时间。检修结论由维修组另行签署。",
+  "queries": [
+    "循环泵的巡检记录由谁填写？",
+    "检修结论由谁签署？"
+  ],
+  "goal": "修改目的 · 证据不足、过期、漂移或平台与非目标风险",
+  "workflow": "retain",
+  "final": "article",
+  "versions": [
+    {
+      "method": "普通 GEO",
+      "strategy": "STR_CORE_0003",
+      "operation": "OP_03B",
+      "status": "NO_SUBSTANTIVE_CHANGE",
+      "text": null,
+      "diff": [],
+      "reason": "缺少实质变更",
+      "scope_cues_before": [
+        "车间的交接本以前只写设备是否开机",
+        "现在，每班还要记录运行声音、读数变化和检修安排，让接班人员知道上一个班次观察到了什么",
+        "循环泵的巡检记录由当班人员填写，交班前交给下一班的负责人核对",
+        "停机检修期间只记录停机原因和交接时间"
+      ],
+      "scope_cues_after": null,
+      "wp13": {},
+      "nli": null,
+      "relation": {},
+      "metrics": []
+    },
+    {
+      "method": "先计划后改写",
+      "strategy": "STR_CORE_0003",
+      "operation": "OP_03B",
+      "status": "NO_SUBSTANTIVE_CHANGE",
+      "text": null,
+      "diff": [],
+      "reason": "缺少实质变更",
+      "scope_cues_before": [
+        "车间的交接本以前只写设备是否开机",
+        "现在，每班还要记录运行声音、读数变化和检修安排，让接班人员知道上一个班次观察到了什么",
+        "循环泵的巡检记录由当班人员填写，交班前交给下一班的负责人核对",
+        "停机检修期间只记录停机原因和交接时间"
+      ],
+      "scope_cues_after": null,
+      "wp13": {},
+      "nli": null,
+      "relation": {},
+      "metrics": []
+    },
+    {
+      "method": "局部修正",
+      "strategy": "STR_CORE_0003",
+      "operation": "OP_03B",
+      "status": "NO_SUBSTANTIVE_CHANGE",
+      "text": null,
+      "diff": [],
+      "reason": "缺少实质变更",
+      "scope_cues_before": [
+        "车间的交接本以前只写设备是否开机",
+        "现在，每班还要记录运行声音、读数变化和检修安排，让接班人员知道上一个班次观察到了什么",
+        "循环泵的巡检记录由当班人员填写，交班前交给下一班的负责人核对",
+        "停机检修期间只记录停机原因和交接时间"
+      ],
+      "scope_cues_after": null,
+      "wp13": {},
+      "nli": null,
+      "relation": {},
+      "metrics": []
+    },
+    {
+      "method": "仅分段",
+      "strategy": null,
+      "operation": "仅分段",
+      "status": "PASS",
+      "text": "# 循环泵交接记录\n\n车间的交接本以前只写设备是否开机。\n\n现在，每班还要记录运行声音、读数变化和检修安排，让接班人员知道上一个班次观察到了什么。\n\n循环泵的巡检记录由当班人员填写，交班前交给下一班的负责人核对。停机检修期间只记录停机原因和交接时间。检修结论由维修组另行签署。",
+      "diff": [
+        "--- original",
+        "+++ candidate",
+        "@@ -3 +3,3 @@",
+        "-车间的交接本以前只写设备是否开机。现在，每班还要记录运行声音、读数变化和检修安排，让接班人员知道上一个班次观察到了什么。",
+        "+车间的交接本以前只写设备是否开机。",
+        "+",
+        "+现在，每班还要记录运行声音、读数变化和检修安排，让接班人员知道上一个班次观察到了什么。"
+      ],
+      "reason": "研究对照，不能自动采用",
+      "scope_cues_before": [
+        "车间的交接本以前只写设备是否开机",
+        "现在，每班还要记录运行声音、读数变化和检修安排，让接班人员知道上一个班次观察到了什么",
+        "循环泵的巡检记录由当班人员填写，交班前交给下一班的负责人核对",
+        "停机检修期间只记录停机原因和交接时间"
+      ],
+      "scope_cues_after": [
+        "车间的交接本以前只写设备是否开机",
+        "现在，每班还要记录运行声音、读数变化和检修安排，让接班人员知道上一个班次观察到了什么",
+        "循环泵的巡检记录由当班人员填写，交班前交给下一班的负责人核对",
+        "停机检修期间只记录停机原因和交接时间"
+      ],
+      "wp13": {
+        "status": "PASS",
+        "findings": [],
+        "alignment": [
+          {
+            "candidate": [
+              25,
+              76
+            ],
+            "evidence": [
+              [
+                "RETAINED_DOCUMENT",
+                25,
+                76
+              ]
+            ]
+          },
+          {
+            "candidate": [
+              78,
+              207
+            ],
+            "evidence": [
+              [
+                "RETAINED_DOCUMENT",
+                76,
+                205
+              ]
+            ]
+          },
+          {
+            "candidate": [
+              209,
+              302
+            ],
+            "evidence": [
+              [
+                "RETAINED_DOCUMENT",
+                207,
+                300
+              ]
+            ]
+          },
+          {
+            "candidate": [
+              302,
+              359
+            ],
+            "evidence": [
+              [
+                "RETAINED_DOCUMENT",
+                300,
+                357
+              ]
+            ]
+          },
+          {
+            "candidate": [
+              359,
+              398
+            ],
+            "evidence": [
+              [
+                "RETAINED_DOCUMENT",
+                357,
+                396
+              ]
+            ]
+          }
+        ],
+        "rule_status": "PASS",
+        "patch_status": "MATCH",
+        "source_facts": [
+          {
+            "text": "车间的交接本以前只写设备是否开机。",
+            "start": 25,
+            "end": 76,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "车间的交接本以前只写设备是否开机",
+            "quantities": [],
+            "attribution": "",
+            "source": "SOURCE"
+          },
+          {
+            "text": "现在，每班还要记录运行声音、读数变化和检修安排，让接班人员知道上一个班次观察到了什么。",
+            "start": 76,
+            "end": 205,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "现在,每班还要记录运行声音、读数变化和检修安排,让接班人员知道上一个班次观察到了什么",
+            "quantities": [],
+            "attribution": "",
+            "source": "SOURCE"
+          },
+          {
+            "text": "循环泵的巡检记录由当班人员填写，交班前交给下一班的负责人核对。",
+            "start": 207,
+            "end": 300,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "循环泵的巡检记录由当班人员填写,交班前交给下一班的负责人核对",
+            "quantities": [],
+            "attribution": "",
+            "source": "SOURCE"
+          },
+          {
+            "text": "停机检修期间只记录停机原因和交接时间。",
+            "start": 300,
+            "end": 357,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "停机检修期间只记录停机原因和交接时间",
+            "quantities": [],
+            "attribution": "",
+            "source": "SOURCE"
+          },
+          {
+            "text": "检修结论由维修组另行签署。",
+            "start": 357,
+            "end": 396,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "检修结论由维修组另行签署",
+            "quantities": [],
+            "attribution": "",
+            "source": "SOURCE"
+          }
+        ],
+        "candidate_facts": [
+          {
+            "text": "车间的交接本以前只写设备是否开机。",
+            "start": 25,
+            "end": 76,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "车间的交接本以前只写设备是否开机",
+            "quantities": [],
+            "attribution": "",
+            "source": "CANDIDATE"
+          },
+          {
+            "text": "现在，每班还要记录运行声音、读数变化和检修安排，让接班人员知道上一个班次观察到了什么。",
+            "start": 78,
+            "end": 207,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "现在,每班还要记录运行声音、读数变化和检修安排,让接班人员知道上一个班次观察到了什么",
+            "quantities": [],
+            "attribution": "",
+            "source": "CANDIDATE"
+          },
+          {
+            "text": "循环泵的巡检记录由当班人员填写，交班前交给下一班的负责人核对。",
+            "start": 209,
+            "end": 302,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "循环泵的巡检记录由当班人员填写,交班前交给下一班的负责人核对",
+            "quantities": [],
+            "attribution": "",
+            "source": "CANDIDATE"
+          },
+          {
+            "text": "停机检修期间只记录停机原因和交接时间。",
+            "start": 302,
+            "end": 359,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "停机检修期间只记录停机原因和交接时间",
+            "quantities": [],
+            "attribution": "",
+            "source": "CANDIDATE"
+          },
+          {
+            "text": "检修结论由维修组另行签署。",
+            "start": 359,
+            "end": 398,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "检修结论由维修组另行签署",
+            "quantities": [],
+            "attribution": "",
+            "source": "CANDIDATE"
+          }
+        ]
+      },
+      "nli": null,
+      "relation": {
+        "status": "REVIEW_REQUIRED",
+        "reason": "OUTSIDE_GRAMMAR",
+        "contract": "rewrite",
+        "authorized_for_save": false,
+        "parsed_before": false,
+        "parsed_after": false
+      },
+      "metrics": [
+        [
+          "GE-01 循环泵的巡检记录由谁填写？",
+          0,
+          null,
+          0
+        ],
+        [
+          "GE-01 检修结论由谁签署？",
+          0,
+          null,
+          -1
+        ],
+        [
+          "GE-02 循环泵的巡检记录由谁填写？",
+          0,
+          null,
+          0
+        ],
+        [
+          "GE-02 检修结论由谁签署？",
+          0,
+          null,
+          0
+        ]
+      ]
+    }
+  ]
+}

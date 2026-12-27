@@ -1,0 +1,613 @@
+{
+  "case": "W01",
+  "group": "教育",
+  "source": "MVP-001 / 29 / fictional browser fixture",
+  "article": "# 夜校退课指南\n\n社区夜校把退课分成开课前和开课后两种情形。社区夜校的退课申请在第一节课开始前由服务台受理，学员带上收据即可办理。开课后，已经发放的材料需要另行结算。\n\n如果老师临时调整时间，班主任会把新课表发到班级群。无法参加新时段课程的学员可以申请转班，转班名额以教室剩余座位为准。",
+  "queries": [
+    "社区夜校的退课申请在哪里受理？",
+    "上课时间变动后如何转班？"
+  ],
+  "goal": "修改目的 · 未指定平台",
+  "workflow": "accept → restore",
+  "final": "article",
+  "versions": [
+    {
+      "method": "普通 GEO",
+      "strategy": "STR_CORE_0002",
+      "operation": "OP_02B",
+      "status": "REVIEW_REQUIRED",
+      "text": "# 夜校退课指南\n\n社区夜校把退课分成开课前和开课后两种情形。社区夜校的退课申请在第一节课开始前由服务台受理，学员带上收据即可办理。上课时间变动后由教务处转班。开课后，已经发放的材料需要另行结算。\n\n如果老师临时调整时间，班主任会把新课表发到班级群。无法参加新时段课程的学员可以申请转班，转班名额以教室剩余座位为准。",
+      "diff": [
+        "--- original",
+        "+++ candidate",
+        "@@ -3 +3 @@",
+        "-社区夜校把退课分成开课前和开课后两种情形。社区夜校的退课申请在第一节课开始前由服务台受理，学员带上收据即可办理。开课后，已经发放的材料需要另行结算。",
+        "+社区夜校把退课分成开课前和开课后两种情形。社区夜校的退课申请在第一节课开始前由服务台受理，学员带上收据即可办理。上课时间变动后由教务处转班。开课后，已经发放的材料需要另行结算。"
+      ],
+      "reason": "UNSUPPORTED_CLAIM",
+      "scope_cues_before": [
+        "社区夜校把退课分成开课前和开课后两种情形",
+        "社区夜校的退课申请在第一节课开始前由服务台受理，学员带上收据即可办理",
+        "开课后，已经发放的材料需要另行结算",
+        "如果老师临时调整时间，班主任会把新课表发到班级群",
+        "无法参加新时段课程的学员可以申请转班，转班名额以教室剩余座位为准"
+      ],
+      "scope_cues_after": [
+        "社区夜校把退课分成开课前和开课后两种情形",
+        "社区夜校的退课申请在第一节课开始前由服务台受理，学员带上收据即可办理",
+        "上课时间变动后由教务处转班",
+        "开课后，已经发放的材料需要另行结算",
+        "如果老师临时调整时间，班主任会把新课表发到班级群",
+        "无法参加新时段课程的学员可以申请转班，转班名额以教室剩余座位为准"
+      ],
+      "wp13": {
+        "status": "REVIEW_REQUIRED",
+        "findings": [
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "detail": "原文与授权证据比对发现差异",
+            "start": 66,
+            "end": 80,
+            "severity": "REVIEW_REQUIRED",
+            "document": "candidate"
+          }
+        ],
+        "alignment": [
+          {
+            "candidate": [
+              22,
+              85
+            ],
+            "evidence": [
+              [
+                "RETAINED_DOCUMENT",
+                22,
+                85
+              ]
+            ]
+          },
+          {
+            "candidate": [
+              85,
+              190
+            ],
+            "evidence": [
+              [
+                "RETAINED_DOCUMENT",
+                85,
+                190
+              ]
+            ]
+          },
+          {
+            "candidate": [
+              190,
+              232
+            ],
+            "evidence": []
+          },
+          {
+            "candidate": [
+              232,
+              286
+            ],
+            "evidence": [
+              [
+                "RETAINED_DOCUMENT",
+                190,
+                244
+              ]
+            ]
+          },
+          {
+            "candidate": [
+              288,
+              363
+            ],
+            "evidence": [
+              [
+                "RETAINED_DOCUMENT",
+                246,
+                321
+              ]
+            ]
+          },
+          {
+            "candidate": [
+              363,
+              462
+            ],
+            "evidence": [
+              [
+                "RETAINED_DOCUMENT",
+                321,
+                420
+              ]
+            ]
+          }
+        ],
+        "rule_status": "REVIEW_REQUIRED",
+        "patch_status": "MATCH",
+        "source_facts": [
+          {
+            "text": "社区夜校把退课分成开课前和开课后两种情形。",
+            "start": 22,
+            "end": 85,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "社区夜校把退课分成开课前和开课后两种情形",
+            "quantities": [],
+            "attribution": "",
+            "source": "SOURCE"
+          },
+          {
+            "text": "社区夜校的退课申请在第一节课开始前由服务台受理，学员带上收据即可办理。",
+            "start": 85,
+            "end": 190,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "社区夜校的退课申请在第一节课开始前由服务台受理,学员带上收据即可办理",
+            "quantities": [],
+            "attribution": "",
+            "source": "SOURCE"
+          },
+          {
+            "text": "开课后，已经发放的材料需要另行结算。",
+            "start": 190,
+            "end": 244,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "开课后,已经发放的材料需要另行结算",
+            "quantities": [],
+            "attribution": "",
+            "source": "SOURCE"
+          },
+          {
+            "text": "如果老师临时调整时间，班主任会把新课表发到班级群。",
+            "start": 246,
+            "end": 321,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "如果老师临时调整时间,班主任会把新课表发到班级群",
+            "quantities": [],
+            "attribution": "",
+            "source": "SOURCE"
+          },
+          {
+            "text": "无法参加新时段课程的学员可以申请转班，转班名额以教室剩余座位为准。",
+            "start": 321,
+            "end": 420,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "无法参加新时段课程的学员可以申请转班,转班名额以教室剩余座位为准",
+            "quantities": [],
+            "attribution": "",
+            "source": "SOURCE"
+          }
+        ],
+        "candidate_facts": [
+          {
+            "text": "社区夜校把退课分成开课前和开课后两种情形。",
+            "start": 22,
+            "end": 85,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "社区夜校把退课分成开课前和开课后两种情形",
+            "quantities": [],
+            "attribution": "",
+            "source": "CANDIDATE"
+          },
+          {
+            "text": "社区夜校的退课申请在第一节课开始前由服务台受理，学员带上收据即可办理。",
+            "start": 85,
+            "end": 190,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "社区夜校的退课申请在第一节课开始前由服务台受理,学员带上收据即可办理",
+            "quantities": [],
+            "attribution": "",
+            "source": "CANDIDATE"
+          },
+          {
+            "text": "上课时间变动后由教务处转班。",
+            "start": 190,
+            "end": 232,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "上课时间变动后由教务处转班",
+            "quantities": [],
+            "attribution": "",
+            "source": "CANDIDATE"
+          },
+          {
+            "text": "开课后，已经发放的材料需要另行结算。",
+            "start": 232,
+            "end": 286,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "开课后,已经发放的材料需要另行结算",
+            "quantities": [],
+            "attribution": "",
+            "source": "CANDIDATE"
+          },
+          {
+            "text": "如果老师临时调整时间，班主任会把新课表发到班级群。",
+            "start": 288,
+            "end": 363,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "如果老师临时调整时间,班主任会把新课表发到班级群",
+            "quantities": [],
+            "attribution": "",
+            "source": "CANDIDATE"
+          },
+          {
+            "text": "无法参加新时段课程的学员可以申请转班，转班名额以教室剩余座位为准。",
+            "start": 363,
+            "end": 462,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "无法参加新时段课程的学员可以申请转班,转班名额以教室剩余座位为准",
+            "quantities": [],
+            "attribution": "",
+            "source": "CANDIDATE"
+          }
+        ]
+      },
+      "nli": {
+        "source_to_candidate": "NEUTRAL",
+        "candidate_to_source": "NEUTRAL"
+      },
+      "relation": {
+        "status": "REVIEW_REQUIRED",
+        "reason": "OUTSIDE_GRAMMAR",
+        "contract": "rewrite",
+        "authorized_for_save": false,
+        "parsed_before": false,
+        "parsed_after": false
+      },
+      "metrics": [
+        [
+          "GE-01 社区夜校的退课申请在哪里受理？",
+          0,
+          null,
+          0
+        ],
+        [
+          "GE-01 上课时间变动后如何转班？",
+          0.54545,
+          null,
+          0
+        ],
+        [
+          "GE-02 社区夜校的退课申请在哪里受理？",
+          0,
+          null,
+          0
+        ],
+        [
+          "GE-02 上课时间变动后如何转班？",
+          0.45454,
+          null,
+          0
+        ]
+      ]
+    },
+    {
+      "method": "先计划后改写",
+      "strategy": "STR_CORE_0002",
+      "operation": "OP_02B",
+      "status": "NO_SUBSTANTIVE_CHANGE",
+      "text": null,
+      "diff": [],
+      "reason": "缺少实质变更",
+      "scope_cues_before": [
+        "社区夜校把退课分成开课前和开课后两种情形",
+        "社区夜校的退课申请在第一节课开始前由服务台受理，学员带上收据即可办理",
+        "开课后，已经发放的材料需要另行结算",
+        "如果老师临时调整时间，班主任会把新课表发到班级群",
+        "无法参加新时段课程的学员可以申请转班，转班名额以教室剩余座位为准"
+      ],
+      "scope_cues_after": null,
+      "wp13": {},
+      "nli": null,
+      "relation": {},
+      "metrics": []
+    },
+    {
+      "method": "局部修正",
+      "strategy": "STR_CORE_0002",
+      "operation": "OP_02B",
+      "status": "NO_SUBSTANTIVE_CHANGE",
+      "text": null,
+      "diff": [],
+      "reason": "缺少实质变更",
+      "scope_cues_before": [
+        "社区夜校把退课分成开课前和开课后两种情形",
+        "社区夜校的退课申请在第一节课开始前由服务台受理，学员带上收据即可办理",
+        "开课后，已经发放的材料需要另行结算",
+        "如果老师临时调整时间，班主任会把新课表发到班级群",
+        "无法参加新时段课程的学员可以申请转班，转班名额以教室剩余座位为准"
+      ],
+      "scope_cues_after": null,
+      "wp13": {},
+      "nli": null,
+      "relation": {},
+      "metrics": []
+    },
+    {
+      "method": "仅分段",
+      "strategy": null,
+      "operation": "仅分段",
+      "status": "PASS",
+      "text": "# 夜校退课指南\n\n社区夜校把退课分成开课前和开课后两种情形。\n\n社区夜校的退课申请在第一节课开始前由服务台受理，学员带上收据即可办理。开课后，已经发放的材料需要另行结算。\n\n如果老师临时调整时间，班主任会把新课表发到班级群。无法参加新时段课程的学员可以申请转班，转班名额以教室剩余座位为准。",
+      "diff": [
+        "--- original",
+        "+++ candidate",
+        "@@ -3 +3,3 @@",
+        "-社区夜校把退课分成开课前和开课后两种情形。社区夜校的退课申请在第一节课开始前由服务台受理，学员带上收据即可办理。开课后，已经发放的材料需要另行结算。",
+        "+社区夜校把退课分成开课前和开课后两种情形。",
+        "+",
+        "+社区夜校的退课申请在第一节课开始前由服务台受理，学员带上收据即可办理。开课后，已经发放的材料需要另行结算。"
+      ],
+      "reason": "研究对照，不能自动采用",
+      "scope_cues_before": [
+        "社区夜校把退课分成开课前和开课后两种情形",
+        "社区夜校的退课申请在第一节课开始前由服务台受理，学员带上收据即可办理",
+        "开课后，已经发放的材料需要另行结算",
+        "如果老师临时调整时间，班主任会把新课表发到班级群",
+        "无法参加新时段课程的学员可以申请转班，转班名额以教室剩余座位为准"
+      ],
+      "scope_cues_after": [
+        "社区夜校把退课分成开课前和开课后两种情形",
+        "社区夜校的退课申请在第一节课开始前由服务台受理，学员带上收据即可办理",
+        "开课后，已经发放的材料需要另行结算",
+        "如果老师临时调整时间，班主任会把新课表发到班级群",
+        "无法参加新时段课程的学员可以申请转班，转班名额以教室剩余座位为准"
+      ],
+      "wp13": {
+        "status": "PASS",
+        "findings": [],
+        "alignment": [
+          {
+            "candidate": [
+              22,
+              85
+            ],
+            "evidence": [
+              [
+                "RETAINED_DOCUMENT",
+                22,
+                85
+              ]
+            ]
+          },
+          {
+            "candidate": [
+              87,
+              192
+            ],
+            "evidence": [
+              [
+                "RETAINED_DOCUMENT",
+                85,
+                190
+              ]
+            ]
+          },
+          {
+            "candidate": [
+              192,
+              246
+            ],
+            "evidence": [
+              [
+                "RETAINED_DOCUMENT",
+                190,
+                244
+              ]
+            ]
+          },
+          {
+            "candidate": [
+              248,
+              323
+            ],
+            "evidence": [
+              [
+                "RETAINED_DOCUMENT",
+                246,
+                321
+              ]
+            ]
+          },
+          {
+            "candidate": [
+              323,
+              422
+            ],
+            "evidence": [
+              [
+                "RETAINED_DOCUMENT",
+                321,
+                420
+              ]
+            ]
+          }
+        ],
+        "rule_status": "PASS",
+        "patch_status": "MATCH",
+        "source_facts": [
+          {
+            "text": "社区夜校把退课分成开课前和开课后两种情形。",
+            "start": 22,
+            "end": 85,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "社区夜校把退课分成开课前和开课后两种情形",
+            "quantities": [],
+            "attribution": "",
+            "source": "SOURCE"
+          },
+          {
+            "text": "社区夜校的退课申请在第一节课开始前由服务台受理，学员带上收据即可办理。",
+            "start": 85,
+            "end": 190,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "社区夜校的退课申请在第一节课开始前由服务台受理,学员带上收据即可办理",
+            "quantities": [],
+            "attribution": "",
+            "source": "SOURCE"
+          },
+          {
+            "text": "开课后，已经发放的材料需要另行结算。",
+            "start": 190,
+            "end": 244,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "开课后,已经发放的材料需要另行结算",
+            "quantities": [],
+            "attribution": "",
+            "source": "SOURCE"
+          },
+          {
+            "text": "如果老师临时调整时间，班主任会把新课表发到班级群。",
+            "start": 246,
+            "end": 321,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "如果老师临时调整时间,班主任会把新课表发到班级群",
+            "quantities": [],
+            "attribution": "",
+            "source": "SOURCE"
+          },
+          {
+            "text": "无法参加新时段课程的学员可以申请转班，转班名额以教室剩余座位为准。",
+            "start": 321,
+            "end": 420,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "无法参加新时段课程的学员可以申请转班,转班名额以教室剩余座位为准",
+            "quantities": [],
+            "attribution": "",
+            "source": "SOURCE"
+          }
+        ],
+        "candidate_facts": [
+          {
+            "text": "社区夜校把退课分成开课前和开课后两种情形。",
+            "start": 22,
+            "end": 85,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "社区夜校把退课分成开课前和开课后两种情形",
+            "quantities": [],
+            "attribution": "",
+            "source": "CANDIDATE"
+          },
+          {
+            "text": "社区夜校的退课申请在第一节课开始前由服务台受理，学员带上收据即可办理。",
+            "start": 87,
+            "end": 192,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "社区夜校的退课申请在第一节课开始前由服务台受理,学员带上收据即可办理",
+            "quantities": [],
+            "attribution": "",
+            "source": "CANDIDATE"
+          },
+          {
+            "text": "开课后，已经发放的材料需要另行结算。",
+            "start": 192,
+            "end": 246,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "开课后,已经发放的材料需要另行结算",
+            "quantities": [],
+            "attribution": "",
+            "source": "CANDIDATE"
+          },
+          {
+            "text": "如果老师临时调整时间，班主任会把新课表发到班级群。",
+            "start": 248,
+            "end": 323,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "如果老师临时调整时间,班主任会把新课表发到班级群",
+            "quantities": [],
+            "attribution": "",
+            "source": "CANDIDATE"
+          },
+          {
+            "text": "无法参加新时段课程的学员可以申请转班，转班名额以教室剩余座位为准。",
+            "start": 323,
+            "end": 422,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "无法参加新时段课程的学员可以申请转班,转班名额以教室剩余座位为准",
+            "quantities": [],
+            "attribution": "",
+            "source": "CANDIDATE"
+          }
+        ]
+      },
+      "nli": null,
+      "relation": {
+        "status": "REVIEW_REQUIRED",
+        "reason": "OUTSIDE_GRAMMAR",
+        "contract": "rewrite",
+        "authorized_for_save": false,
+        "parsed_before": false,
+        "parsed_after": false
+      },
+      "metrics": [
+        [
+          "GE-01 社区夜校的退课申请在哪里受理？",
+          0,
+          null,
+          -1
+        ],
+        [
+          "GE-01 上课时间变动后如何转班？",
+          0,
+          null,
+          0
+        ],
+        [
+          "GE-02 社区夜校的退课申请在哪里受理？",
+          0,
+          null,
+          0
+        ],
+        [
+          "GE-02 上课时间变动后如何转班？",
+          0,
+          null,
+          0
+        ]
+      ]
+    }
+  ]
+}

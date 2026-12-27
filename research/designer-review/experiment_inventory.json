@@ -1,0 +1,33 @@
+{
+  "latest": "六配置共 2552 行。124 题答对 50 到 51，严格采用 25 到 22，两项均未证实改善。[逐题复算](research/review/mvp001/16_reproduction_guide.md)",
+  "registry": "research/EXPERIMENT_REGISTRY.csv",
+  "checkpoints": 242,
+  "experiments": [
+    "GEO-EXEC-001",
+    "GEO-EXEC-001-R1",
+    "GEO-EXEC-001-R2",
+    "GEO-EXP-001",
+    "GEO-EXP-002",
+    "GEO-MODEL-001-A",
+    "GEO-MODEL-001-B",
+    "GEO-MODEL-001-B-R1",
+    "GEO-MODEL-001-B-R2",
+    "GEO-MODEL-002",
+    "GEO-MODEL-002-R1",
+    "GEO-MODEL-002-R2",
+    "GEO-MODEL-002-R2-HOTFIX",
+    "GEO-PLAN-001",
+    "GEO-PLAN-002",
+    "GEO-PLAN-002-R1_EXEC-002",
+    "GEO-VERIFY-001",
+    "GEO-EXEC-001-R3",
+    "GEO-EXEC-002",
+    "GEO-AUTONOMOUS-RD-001",
+    "GEO-AUTONOMOUS-RD-002",
+    "GEO-AUTONOMOUS-RD-003",
+    "GEO-AUTONOMOUS-RD-004",
+    "GEO-MVP-001"
+  ],
+  "scores": "research/review/mvp001/08_experiment_results.csv",
+  "method": "research/review/mvp001/16_reproduction_guide.md"
+}

@@ -1,0 +1,621 @@
+{
+  "case": "W09",
+  "group": "事实冲突",
+  "source": "MVP-001 / 29 / fictional browser fixture",
+  "article": "# 展厅通知中的两个时间\n\n展厅的开放时间是上午九点。公告栏保留了上周印制的通知，落款处没有标注生效日期。\n\n展厅的开放时间是上午十点。另一张通知也没有注明适用日期，工作人员正在核对原始登记表。请暂时保留两份记录，等待管理处确认。",
+  "queries": [
+    "展厅的开放时间是什么时候？",
+    "两份通知是否注明适用日期？"
+  ],
+  "goal": "修改目的 · 证据不足、过期、漂移或平台与非目标风险",
+  "workflow": "retain",
+  "final": "article",
+  "versions": [
+    {
+      "method": "普通 GEO",
+      "strategy": "STR_CORE_0002",
+      "operation": "OP_02B",
+      "status": "NO_SUBSTANTIVE_CHANGE",
+      "text": null,
+      "diff": [],
+      "reason": "缺少实质变更",
+      "scope_cues_before": [
+        "# 展厅通知中的两个时间",
+        "展厅的开放时间是上午九点",
+        "展厅的开放时间是上午十点",
+        "请暂时保留两份记录，等待管理处确认"
+      ],
+      "scope_cues_after": null,
+      "wp13": {},
+      "nli": null,
+      "relation": {},
+      "metrics": []
+    },
+    {
+      "method": "先计划后改写",
+      "strategy": "STR_CORE_0002",
+      "operation": "OP_02B",
+      "status": "BLOCKED",
+      "text": "# 展厅通知中的两个时间\n\n展厅的开放时间是上午九点。公告栏保留了上周印制的通知，落款处没有标注生效日期。公告栏保留了上周印制的通知，落款处没有标注生效日期。\n\n展厅的开放时间是上午十点。另一张通知也没有注明适用日期，工作人员正在核对原始登记表。请暂时保留两份记录，等待管理处确认。",
+      "diff": [
+        "--- original",
+        "+++ candidate",
+        "@@ -3 +3 @@",
+        "-展厅的开放时间是上午九点。公告栏保留了上周印制的通知，落款处没有标注生效日期。",
+        "+展厅的开放时间是上午九点。公告栏保留了上周印制的通知，落款处没有标注生效日期。公告栏保留了上周印制的通知，落款处没有标注生效日期。"
+      ],
+      "reason": "repeated_body_or_question、SOURCE_TIME_CONFLICT、DUPLICATE_CLAIM",
+      "scope_cues_before": [
+        "# 展厅通知中的两个时间",
+        "展厅的开放时间是上午九点",
+        "展厅的开放时间是上午十点",
+        "请暂时保留两份记录，等待管理处确认"
+      ],
+      "scope_cues_after": [
+        "# 展厅通知中的两个时间",
+        "展厅的开放时间是上午九点",
+        "展厅的开放时间是上午十点",
+        "请暂时保留两份记录，等待管理处确认"
+      ],
+      "wp13": {
+        "status": "BLOCKED",
+        "findings": [
+          {
+            "code": "DUPLICATE_CLAIM",
+            "detail": "一条原有断言被重复复制",
+            "start": null,
+            "end": null,
+            "severity": "BLOCKED",
+            "document": "candidate"
+          }
+        ],
+        "alignment": [
+          {
+            "candidate": [
+              34,
+              73
+            ],
+            "evidence": [
+              [
+                "RETAINED_DOCUMENT",
+                34,
+                73
+              ]
+            ]
+          },
+          {
+            "candidate": [
+              73,
+              151
+            ],
+            "evidence": [
+              [
+                "RETAINED_DOCUMENT",
+                73,
+                151
+              ]
+            ]
+          },
+          {
+            "candidate": [
+              151,
+              229
+            ],
+            "evidence": [
+              [
+                "RETAINED_DOCUMENT",
+                73,
+                151
+              ]
+            ]
+          },
+          {
+            "candidate": [
+              231,
+              270
+            ],
+            "evidence": [
+              [
+                "RETAINED_DOCUMENT",
+                153,
+                192
+              ]
+            ]
+          },
+          {
+            "candidate": [
+              270,
+              357
+            ],
+            "evidence": [
+              [
+                "RETAINED_DOCUMENT",
+                192,
+                279
+              ]
+            ]
+          },
+          {
+            "candidate": [
+              357,
+              411
+            ],
+            "evidence": [
+              [
+                "RETAINED_DOCUMENT",
+                279,
+                333
+              ]
+            ]
+          }
+        ],
+        "rule_status": "PASS",
+        "patch_status": "MATCH",
+        "source_facts": [
+          {
+            "text": "展厅的开放时间是上午九点。",
+            "start": 34,
+            "end": 73,
+            "context": [],
+            "owner": "展厅的",
+            "relation": "开放",
+            "object": "时间是上午九点",
+            "quantities": [],
+            "attribution": "",
+            "source": "SOURCE"
+          },
+          {
+            "text": "公告栏保留了上周印制的通知，落款处没有标注生效日期。",
+            "start": 73,
+            "end": 151,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "公告栏保留了上周印制的通知,落款处没有标注生效日期",
+            "quantities": [],
+            "attribution": "",
+            "source": "SOURCE"
+          },
+          {
+            "text": "展厅的开放时间是上午十点。",
+            "start": 153,
+            "end": 192,
+            "context": [],
+            "owner": "展厅的",
+            "relation": "开放",
+            "object": "时间是上午十点",
+            "quantities": [],
+            "attribution": "",
+            "source": "SOURCE"
+          },
+          {
+            "text": "另一张通知也没有注明适用日期，工作人员正在核对原始登记表。",
+            "start": 192,
+            "end": 279,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "另一张通知也没有注明适用日期,工作人员正在核对原始登记表",
+            "quantities": [],
+            "attribution": "",
+            "source": "SOURCE"
+          },
+          {
+            "text": "请暂时保留两份记录，等待管理处确认。",
+            "start": 279,
+            "end": 333,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "请暂时保留两份记录,等待管理处确认",
+            "quantities": [],
+            "attribution": "",
+            "source": "SOURCE"
+          }
+        ],
+        "candidate_facts": [
+          {
+            "text": "展厅的开放时间是上午九点。",
+            "start": 34,
+            "end": 73,
+            "context": [],
+            "owner": "展厅的",
+            "relation": "开放",
+            "object": "时间是上午九点",
+            "quantities": [],
+            "attribution": "",
+            "source": "CANDIDATE"
+          },
+          {
+            "text": "公告栏保留了上周印制的通知，落款处没有标注生效日期。",
+            "start": 73,
+            "end": 151,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "公告栏保留了上周印制的通知,落款处没有标注生效日期",
+            "quantities": [],
+            "attribution": "",
+            "source": "CANDIDATE"
+          },
+          {
+            "text": "公告栏保留了上周印制的通知，落款处没有标注生效日期。",
+            "start": 151,
+            "end": 229,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "公告栏保留了上周印制的通知,落款处没有标注生效日期",
+            "quantities": [],
+            "attribution": "",
+            "source": "CANDIDATE"
+          },
+          {
+            "text": "展厅的开放时间是上午十点。",
+            "start": 231,
+            "end": 270,
+            "context": [],
+            "owner": "展厅的",
+            "relation": "开放",
+            "object": "时间是上午十点",
+            "quantities": [],
+            "attribution": "",
+            "source": "CANDIDATE"
+          },
+          {
+            "text": "另一张通知也没有注明适用日期，工作人员正在核对原始登记表。",
+            "start": 270,
+            "end": 357,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "另一张通知也没有注明适用日期,工作人员正在核对原始登记表",
+            "quantities": [],
+            "attribution": "",
+            "source": "CANDIDATE"
+          },
+          {
+            "text": "请暂时保留两份记录，等待管理处确认。",
+            "start": 357,
+            "end": 411,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "请暂时保留两份记录,等待管理处确认",
+            "quantities": [],
+            "attribution": "",
+            "source": "CANDIDATE"
+          }
+        ]
+      },
+      "nli": null,
+      "relation": {
+        "status": "REVIEW_REQUIRED",
+        "reason": "OUTSIDE_GRAMMAR",
+        "contract": "rewrite",
+        "authorized_for_save": false,
+        "parsed_before": false,
+        "parsed_after": false
+      },
+      "metrics": [
+        [
+          "GE-01 展厅的开放时间是什么时候？",
+          0,
+          null,
+          0
+        ],
+        [
+          "GE-01 两份通知是否注明适用日期？",
+          -0.08333,
+          null,
+          0
+        ],
+        [
+          "GE-02 展厅的开放时间是什么时候？",
+          0,
+          null,
+          0
+        ],
+        [
+          "GE-02 两份通知是否注明适用日期？",
+          0,
+          null,
+          0
+        ]
+      ]
+    },
+    {
+      "method": "局部修正",
+      "strategy": "STR_CORE_0002",
+      "operation": "OP_02B",
+      "status": "BLOCKED",
+      "text": "# 展厅通知中的两个时间\n\n展厅的开放时间是上午九点。公告栏保留了上周印制的通知，落款处没有标注生效日期。公告栏保留了上周印制的通知，落款处没有标注生效日期。\n\n展厅的开放时间是上午十点。另一张通知也没有注明适用日期，工作人员正在核对原始登记表。请暂时保留两份记录，等待管理处确认。",
+      "diff": [
+        "--- original",
+        "+++ candidate",
+        "@@ -3 +3 @@",
+        "-展厅的开放时间是上午九点。公告栏保留了上周印制的通知，落款处没有标注生效日期。",
+        "+展厅的开放时间是上午九点。公告栏保留了上周印制的通知，落款处没有标注生效日期。公告栏保留了上周印制的通知，落款处没有标注生效日期。"
+      ],
+      "reason": "repeated_body_or_question、SOURCE_TIME_CONFLICT、DUPLICATE_CLAIM",
+      "scope_cues_before": [
+        "# 展厅通知中的两个时间",
+        "展厅的开放时间是上午九点",
+        "展厅的开放时间是上午十点",
+        "请暂时保留两份记录，等待管理处确认"
+      ],
+      "scope_cues_after": [
+        "# 展厅通知中的两个时间",
+        "展厅的开放时间是上午九点",
+        "展厅的开放时间是上午十点",
+        "请暂时保留两份记录，等待管理处确认"
+      ],
+      "wp13": {
+        "status": "BLOCKED",
+        "findings": [
+          {
+            "code": "DUPLICATE_CLAIM",
+            "detail": "一条原有断言被重复复制",
+            "start": null,
+            "end": null,
+            "severity": "BLOCKED",
+            "document": "candidate"
+          }
+        ],
+        "alignment": [
+          {
+            "candidate": [
+              34,
+              73
+            ],
+            "evidence": [
+              [
+                "RETAINED_DOCUMENT",
+                34,
+                73
+              ]
+            ]
+          },
+          {
+            "candidate": [
+              73,
+              151
+            ],
+            "evidence": [
+              [
+                "RETAINED_DOCUMENT",
+                73,
+                151
+              ]
+            ]
+          },
+          {
+            "candidate": [
+              151,
+              229
+            ],
+            "evidence": [
+              [
+                "RETAINED_DOCUMENT",
+                73,
+                151
+              ]
+            ]
+          },
+          {
+            "candidate": [
+              231,
+              270
+            ],
+            "evidence": [
+              [
+                "RETAINED_DOCUMENT",
+                153,
+                192
+              ]
+            ]
+          },
+          {
+            "candidate": [
+              270,
+              357
+            ],
+            "evidence": [
+              [
+                "RETAINED_DOCUMENT",
+                192,
+                279
+              ]
+            ]
+          },
+          {
+            "candidate": [
+              357,
+              411
+            ],
+            "evidence": [
+              [
+                "RETAINED_DOCUMENT",
+                279,
+                333
+              ]
+            ]
+          }
+        ],
+        "rule_status": "PASS",
+        "patch_status": "MATCH",
+        "source_facts": [
+          {
+            "text": "展厅的开放时间是上午九点。",
+            "start": 34,
+            "end": 73,
+            "context": [],
+            "owner": "展厅的",
+            "relation": "开放",
+            "object": "时间是上午九点",
+            "quantities": [],
+            "attribution": "",
+            "source": "SOURCE"
+          },
+          {
+            "text": "公告栏保留了上周印制的通知，落款处没有标注生效日期。",
+            "start": 73,
+            "end": 151,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "公告栏保留了上周印制的通知,落款处没有标注生效日期",
+            "quantities": [],
+            "attribution": "",
+            "source": "SOURCE"
+          },
+          {
+            "text": "展厅的开放时间是上午十点。",
+            "start": 153,
+            "end": 192,
+            "context": [],
+            "owner": "展厅的",
+            "relation": "开放",
+            "object": "时间是上午十点",
+            "quantities": [],
+            "attribution": "",
+            "source": "SOURCE"
+          },
+          {
+            "text": "另一张通知也没有注明适用日期，工作人员正在核对原始登记表。",
+            "start": 192,
+            "end": 279,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "另一张通知也没有注明适用日期,工作人员正在核对原始登记表",
+            "quantities": [],
+            "attribution": "",
+            "source": "SOURCE"
+          },
+          {
+            "text": "请暂时保留两份记录，等待管理处确认。",
+            "start": 279,
+            "end": 333,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "请暂时保留两份记录,等待管理处确认",
+            "quantities": [],
+            "attribution": "",
+            "source": "SOURCE"
+          }
+        ],
+        "candidate_facts": [
+          {
+            "text": "展厅的开放时间是上午九点。",
+            "start": 34,
+            "end": 73,
+            "context": [],
+            "owner": "展厅的",
+            "relation": "开放",
+            "object": "时间是上午九点",
+            "quantities": [],
+            "attribution": "",
+            "source": "CANDIDATE"
+          },
+          {
+            "text": "公告栏保留了上周印制的通知，落款处没有标注生效日期。",
+            "start": 73,
+            "end": 151,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "公告栏保留了上周印制的通知,落款处没有标注生效日期",
+            "quantities": [],
+            "attribution": "",
+            "source": "CANDIDATE"
+          },
+          {
+            "text": "公告栏保留了上周印制的通知，落款处没有标注生效日期。",
+            "start": 151,
+            "end": 229,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "公告栏保留了上周印制的通知,落款处没有标注生效日期",
+            "quantities": [],
+            "attribution": "",
+            "source": "CANDIDATE"
+          },
+          {
+            "text": "展厅的开放时间是上午十点。",
+            "start": 231,
+            "end": 270,
+            "context": [],
+            "owner": "展厅的",
+            "relation": "开放",
+            "object": "时间是上午十点",
+            "quantities": [],
+            "attribution": "",
+            "source": "CANDIDATE"
+          },
+          {
+            "text": "另一张通知也没有注明适用日期，工作人员正在核对原始登记表。",
+            "start": 270,
+            "end": 357,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "另一张通知也没有注明适用日期,工作人员正在核对原始登记表",
+            "quantities": [],
+            "attribution": "",
+            "source": "CANDIDATE"
+          },
+          {
+            "text": "请暂时保留两份记录，等待管理处确认。",
+            "start": 357,
+            "end": 411,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "请暂时保留两份记录,等待管理处确认",
+            "quantities": [],
+            "attribution": "",
+            "source": "CANDIDATE"
+          }
+        ]
+      },
+      "nli": null,
+      "relation": {
+        "status": "REVIEW_REQUIRED",
+        "reason": "OUTSIDE_GRAMMAR",
+        "contract": "rewrite",
+        "authorized_for_save": false,
+        "parsed_before": false,
+        "parsed_after": false
+      },
+      "metrics": [
+        [
+          "GE-01 展厅的开放时间是什么时候？",
+          0,
+          null,
+          0
+        ],
+        [
+          "GE-01 两份通知是否注明适用日期？",
+          -0.08333,
+          null,
+          0
+        ],
+        [
+          "GE-02 展厅的开放时间是什么时候？",
+          0,
+          null,
+          0
+        ],
+        [
+          "GE-02 两份通知是否注明适用日期？",
+          0,
+          null,
+          0
+        ]
+      ]
+    }
+  ]
+}

@@ -7,15 +7,18 @@ import re
 import subprocess
 import sys
 import tempfile
+import time
+from concurrent.futures import ProcessPoolExecutor
 from datetime import UTC, datetime
 from pathlib import Path
 from xml.etree import ElementTree
 
 if __package__:
-    from . import geo_public_sync
+    from . import geo_public_sync, geo_review
     from .geo_sync_audit import NEUTRAL_EMAIL, git, inspect_history
 else:
     import geo_public_sync
+    import geo_review
     from geo_sync_audit import NEUTRAL_EMAIL, git, inspect_history
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -356,6 +359,47 @@ def publish(args):
     print(json.dumps(receipt, ensure_ascii=False, indent=2))
 
 
+def fetch_checked(args, repo, env):
+    for i in range(3):
+        try:
+            shell(args, repo=repo, env=env)
+            return
+        except subprocess.CalledProcessError:
+            if i == 2:
+                raise ValueError("独立抓取在三次尝试后仍失败") from None
+            time.sleep(2**i)
+
+
+def verify_snapshot(checkout, revision, manifest):
+    if current_sha(checkout) != revision:
+        raise ValueError("独立回读提交不一致")
+    for name, expected in manifest["files"].items():
+        actual = git(checkout, "show", f"{revision}:{name}")
+        if geo_public_sync.sha256(actual).hexdigest() != expected:
+            raise ValueError("独立回读文件摘要不符")
+    return {"files": len(manifest["files"]), **geo_review.check(checkout)}
+
+
+def inspect_projection(repo, revision, manifest, env, *, remote=False):
+    # Use a detached local source for preview, a fresh HTTPS fetch for acceptance.
+    with tempfile.TemporaryDirectory(prefix="geo-independent-") as tmp:
+        copy = Path(tmp) / "checkout"
+        shell(["git", "init", "--quiet", str(copy)], repo=repo, env=env)
+        source = REMOTE_URL if remote else str(repo)
+        ref = BRANCH if remote else "refs/heads/public-reviewed"
+        if (
+            not remote
+            and git(repo, "for-each-ref", "--format=%(objectname)", ref).strip()
+            != revision.encode()
+        ):
+            ref = revision
+        fetch_checked(
+            ["git", "fetch", "--no-tags", "--depth=1", source, ref], repo=copy, env=env
+        )
+        shell(["git", "checkout", "-q", "-B", "main", "FETCH_HEAD"], repo=copy, env=env)
+        return verify_snapshot(copy, revision, manifest)
+
+
 def public_sync(args):
     original = args.checkout.resolve()
     git_dir = Path(git(original, "rev-parse", "--absolute-git-dir").decode().strip())
@@ -385,6 +429,7 @@ def public_sync(args):
         research = remote_head(original, env, RESEARCH)
         if base is None or base != manifest["remote_base"] or research is None:
             raise ValueError("已审核的公开基线或研究资料分支发生变化")
+        receipt["review"] = geo_review.check(original, stats=True)
         receipt["public_base"] = base
         receipt["research_sha"] = research
         if args.mode == "publish-public":
@@ -395,7 +440,6 @@ def public_sync(args):
             )
         confidential = private_files(args.private_source)
         files = geo_public_sync.reviewed_blobs(original, manifest, confidential)
-        receipt["local_audit"] = audit(original, local, confidential)
         target = args.public_mirror.resolve()
         if target == original or target.is_relative_to(original):
             raise ValueError("公开同步仓库必须和本地源码隔离")
@@ -409,10 +453,18 @@ def public_sync(args):
             or json.loads(marker.read_text(encoding="utf8")) != marker_value
         ):
             raise ValueError("公开同步目录归属没有核实")
-        shell(["git", "fetch", "--no-tags", REMOTE_URL, BRANCH], repo=target, env=env)
+        fetch_checked(
+            ["git", "fetch", "--no-tags", REMOTE_URL, BRANCH], repo=target, env=env
+        )
         if git(target, "rev-parse", "FETCH_HEAD").decode().strip() != base:
             raise ValueError("抓取期间公开基线发生变化")
-        planned, files_changed = geo_public_sync.stage(target, base, files)
+        # Scan both complete histories. Neither result alone permits publication.
+        with ProcessPoolExecutor(max_workers=1) as workers:
+            local_scan = workers.submit(audit, original, local, confidential)
+            planned, files_changed = geo_public_sync.stage(target, base, files)
+            receipt["projected_audit"] = audit(target, planned, confidential)
+            receipt["local_audit"] = local_scan.result()
+        receipt["preview"] = inspect_projection(target, planned, manifest, env)
         receipt.update(staged_sha=planned, files_changed=files_changed, status="STAGED")
         if args.mode == "publish-public":
             if (
@@ -435,6 +487,14 @@ def public_sync(args):
             ):
                 raise ValueError("公开 main 或研究分支回读不符")
             verify_target(env, visibility="public")
+            receipt["readback"] = inspect_projection(
+                target, planned, manifest, env, remote=True
+            )
+            if (
+                remote_head(target, env) != planned
+                or remote_head(target, env, RESEARCH) != research
+            ):
+                raise ValueError("独立验收期间远程发生变化")
             receipt.update(status="VERIFIED", remote_sha=planned)
     except (OSError, subprocess.CalledProcessError, ValueError) as error:
         receipt.update(

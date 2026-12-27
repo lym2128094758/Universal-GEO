@@ -10,4 +10,4 @@
 
 发布前检查默认只看保存版本生成的预览。实际 HTML、状态、响应头、robots、站点地图和渲染文字需由授权人员提供快照。发布后登记只能创建本地证据与人工排期。没有真实发布或自动查询。
 
-参见 scripts/mvp_engine.py、scripts/mvp_stats.py、scripts/mvp_platform.py、scripts/mvp_publish.py。公开同步规则不包含 Web 前端脚本，完整工作台请使用已审核本地交接包。
+参见 scripts/mvp_engine.py、scripts/mvp_stats.py、scripts/mvp_platform.py、scripts/mvp_publish.py。本轮已核对前端文件并补齐 deep3.js。[虚构案例与截图](../research/review/article-cases/README.md)。

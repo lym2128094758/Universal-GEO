@@ -1,0 +1,173 @@
+{
+  "archive_members_checked": 159,
+  "direct": [
+    {
+      "name": "GEO-phase02.md",
+      "bytes": 103884,
+      "sha256": "351db87a561a3dacb534c1fd359418fcb8e56bba2b27852565d1753dd119fcf0",
+      "location": "https://github.com/lym2128094758/Universal-GEO/blob/58b622994131d0c2c88efdc99dc231a80e01ba41/research/GEO-phase02.md"
+    },
+    {
+      "name": "GEO-phase03.md",
+      "bytes": 158148,
+      "sha256": "3866d23b0da061f7b52c37ed76b9c86f8915585b3041dd8a3d8ff049d9c23961",
+      "location": "https://github.com/lym2128094758/Universal-GEO/blob/58b622994131d0c2c88efdc99dc231a80e01ba41/research/GEO-phase03.md"
+    },
+    {
+      "name": "GEO-phase04.md",
+      "bytes": 170171,
+      "sha256": "8c86f5fe6935b91bbd496541ab2bf3c9c2ed1e428b0655e98584c9cfdcad30b0",
+      "location": "https://github.com/lym2128094758/Universal-GEO/blob/58b622994131d0c2c88efdc99dc231a80e01ba41/research/GEO-phase04.md"
+    },
+    {
+      "name": "GEO-phase05.md",
+      "bytes": 246350,
+      "sha256": "7c544f332cfab5fff71422bcfe6d893201508c79f03a81e86a365f4001b6c373",
+      "location": "https://github.com/lym2128094758/Universal-GEO/blob/58b622994131d0c2c88efdc99dc231a80e01ba41/research/GEO-phase05.md"
+    },
+    {
+      "name": "GEO-phase07.md",
+      "bytes": 845382,
+      "sha256": "71aa8d0c34c81fed3d1ca804efb7d8cc3e82cf41b0d45e06eb123648f8965051",
+      "location": "https://github.com/lym2128094758/Universal-GEO/blob/58b622994131d0c2c88efdc99dc231a80e01ba41/research/GEO-phase07.md"
+    },
+    {
+      "name": "GEO-phase08.md",
+      "bytes": 339469,
+      "sha256": "49537973532de1447833271a59b8508bc8427af19fe44aa3458a3429c72e4f46",
+      "location": "https://github.com/lym2128094758/Universal-GEO/blob/58b622994131d0c2c88efdc99dc231a80e01ba41/research/GEO-phase08.md"
+    },
+    {
+      "name": "GEO-phase09-01.md",
+      "bytes": 935846,
+      "sha256": "bc6c20b6f076a5d8c85cbfd250f08f7d889472196aa5a5d6d6c0cd0955a3ea3c",
+      "location": "https://github.com/lym2128094758/Universal-GEO/blob/58b622994131d0c2c88efdc99dc231a80e01ba41/research/GEO-phase09-01.md"
+    },
+    {
+      "name": "GEO-phase09-02.md",
+      "bytes": 498032,
+      "sha256": "1467a44b3e2a646689bdf9e157cd5453c27199f1cf03b83e72f1705156a7da56",
+      "location": "https://github.com/lym2128094758/Universal-GEO/blob/58b622994131d0c2c88efdc99dc231a80e01ba41/research/GEO-phase09-02.md"
+    },
+    {
+      "name": "GEO-phase10.md",
+      "bytes": 534289,
+      "sha256": "c7cc64184f1960f18f0fcc251d7e8204e2a7f1520fc045340ce0698003443799",
+      "location": "https://github.com/lym2128094758/Universal-GEO/blob/58b622994131d0c2c88efdc99dc231a80e01ba41/research/GEO-phase10.md"
+    },
+    {
+      "name": "GEO-phase11A.md",
+      "bytes": 660655,
+      "sha256": "941545d622648ee9fe8b836b52626f1ec70957df87624a2edb0d4f29093c4d5b",
+      "location": "https://github.com/lym2128094758/Universal-GEO/blob/58b622994131d0c2c88efdc99dc231a80e01ba41/research/GEO-phase11A.md"
+    },
+    {
+      "name": "GEO-phase11C.md",
+      "bytes": 608051,
+      "sha256": "3f012e2611623b7a233ea71289084ebe3290c09f96f33623d2bb6adfe40ac018",
+      "location": "https://github.com/lym2128094758/Universal-GEO/blob/58b622994131d0c2c88efdc99dc231a80e01ba41/research/GEO-phase11C.md"
+    },
+    {
+      "name": "GEO-phase11D.md",
+      "bytes": 208698,
+      "sha256": "e25a77f8e3c9d64153ca9e701cbcbdc5cbcef4fc6ecdf5864a8fa4d6c8edc805",
+      "location": "https://github.com/lym2128094758/Universal-GEO/blob/58b622994131d0c2c88efdc99dc231a80e01ba41/research/GEO-phase11D.md"
+    },
+    {
+      "name": "GEO-phase12-R1.txt",
+      "bytes": 170990,
+      "sha256": "eb4226c8037399d5e9b459a78536ae9ba03b31062a27103099ca7cc60bd7422c",
+      "location": "https://github.com/lym2128094758/Universal-GEO/blob/58b622994131d0c2c88efdc99dc231a80e01ba41/research/GEO-phase12-R1.txt"
+    },
+    {
+      "name": "GEO-phase12-initial.txt",
+      "bytes": 154191,
+      "sha256": "1e23e45f265e393f18eb1069bd24c4479ce45f8f40a53bb640922881ee172805",
+      "location": "https://github.com/lym2128094758/Universal-GEO/blob/58b622994131d0c2c88efdc99dc231a80e01ba41/research/GEO-phase12-initial.txt"
+    },
+    {
+      "name": "GEO-phase13.md",
+      "bytes": 62658,
+      "sha256": "d42048d89ca5238e4fe7fce9546a4ab767a2f674ec0dbad704ca8afab5a878d1",
+      "location": "https://github.com/lym2128094758/Universal-GEO/blob/58b622994131d0c2c88efdc99dc231a80e01ba41/research/GEO-phase13.md"
+    },
+    {
+      "name": "GEO-phase14-R1.txt",
+      "bytes": 72002,
+      "sha256": "c245695a2563204f4bd03b086aa2f45d1dd7e24516e1f9993571243c8f857e6f",
+      "location": "https://github.com/lym2128094758/Universal-GEO/blob/58b622994131d0c2c88efdc99dc231a80e01ba41/research/GEO-phase14-R1.txt"
+    },
+    {
+      "name": "GEO-phase14-notes.md",
+      "bytes": 2568,
+      "sha256": "6fb2629ca813808d70b23d83dacc0c98f7035adc4a93f2f4edb8019f73607307",
+      "location": "https://github.com/lym2128094758/Universal-GEO/blob/58b622994131d0c2c88efdc99dc231a80e01ba41/research/GEO-phase14-notes.md"
+    },
+    {
+      "name": "GEO-phase15.txt",
+      "bytes": 93313,
+      "sha256": "9b42c8121582004f330803f65bbbd5bc7cee4a01aee9205865e589fbf5d1512e",
+      "location": "https://github.com/lym2128094758/Universal-GEO/blob/58b622994131d0c2c88efdc99dc231a80e01ba41/research/GEO-phase15.txt"
+    }
+  ],
+  "11A-R1": [
+    [
+      "最终验收报告",
+      "review/history/11a-r1-00.md"
+    ],
+    [
+      "第十一阶段A原始问题审计",
+      "review/history/11a-r1-01.md"
+    ],
+    [
+      "WP09与研究关系逐条差异",
+      "review/history/11a-r1-02.md"
+    ],
+    [
+      "18条策略真实触发能力审计",
+      "review/history/11a-r1-03.md"
+    ],
+    [
+      "62项操作工程归属复核",
+      "review/history/11a-r1-04.md"
+    ],
+    [
+      "87项参数一致性与标定方案",
+      "review/history/11a-r1-05.md"
+    ],
+    [
+      "平台证据重新裁决",
+      "review/history/11a-r1-06.md"
+    ],
+    [
+      "文献主张与证据索引",
+      "review/history/11a-r1-07.md"
+    ],
+    [
+      "NO_OP与事实安全状态机",
+      "review/history/11a-r1-08.md"
+    ],
+    [
+      "组合实验可识别性审计",
+      "review/history/11a-r1-09.md"
+    ],
+    [
+      "WP10工程兼容与禁止事项",
+      "review/history/11a-r1-10.md"
+    ],
+    [
+      "WP11至WP13后续交付清单",
+      "review/history/11a-r1-11.md"
+    ],
+    [
+      "负责人待决策事项",
+      "review/history/11a-r1-12.md"
+    ]
+  ],
+  "missing": [
+    "11B",
+    "14-initial",
+    "16",
+    "17"
+  ]
+}

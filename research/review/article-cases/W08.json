@@ -1,0 +1,33 @@
+{
+  "case": "W08",
+  "group": "无优化必要",
+  "source": "MVP-001 / 29 / fictional browser fixture",
+  "article": "# 小院开放时间\n\n小院每天上午九点开门。",
+  "queries": [
+    "小院几点开门？",
+    "小院每天都开门吗？"
+  ],
+  "goal": "无合适编辑位置 · 证据不足、过期、漂移或平台与非目标风险",
+  "workflow": "retain",
+  "final": "article",
+  "versions": [
+    {
+      "method": "保留原稿",
+      "strategy": null,
+      "operation": "保留原稿",
+      "status": "NO_SLOT",
+      "text": null,
+      "diff": [],
+      "reason": "无可编辑证据",
+      "scope_cues_before": [
+        "# 小院开放时间",
+        "小院每天上午九点开门"
+      ],
+      "scope_cues_after": null,
+      "wp13": {},
+      "nli": null,
+      "relation": {},
+      "metrics": []
+    }
+  ]
+}

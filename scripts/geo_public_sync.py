@@ -9,19 +9,23 @@ from pathlib import PurePosixPath
 
 if __package__:
     from .geo_sync_audit import (
+        CAPTURES,
         NEUTRAL_EMAIL,
         excluded_path,
         git,
         inspect_text,
         protected_sentences,
+        reviewed_capture,
     )
 else:
     from geo_sync_audit import (
+        CAPTURES,
         NEUTRAL_EMAIL,
         excluded_path,
         git,
         inspect_text,
         protected_sentences,
+        reviewed_capture,
     )
 
 from detect_secrets.settings import default_settings
@@ -31,6 +35,17 @@ SHA = re.compile(r"[0-9a-f]{40}")
 DIGEST = re.compile(r"[0-9a-f]{64}")
 PUBLIC_TOP_LEVEL = frozenset(
     {
+        "DESIGNER_START_HERE.md",
+        "SYSTEM_ARCHITECTURE.md",
+        "MODULE_STATUS.md",
+        "ARTICLE_OPTIMIZATION_STATUS.md",
+        "SAFETY_STATUS.md",
+        "RESEARCH_INDEX.md",
+        "OPEN_PROBLEMS.md",
+        "CURRENT_DECISIONS.md",
+        "NEXT_WORK_PACKAGE.md",
+        "REPRODUCE.md",
+        "PUBLICATION_MANIFEST.md",
         "MASTER_REPORT.md",
         "DEVELOPMENT_PROGRESS.md",
         "EXPERIMENT_STATUS.md",
@@ -47,6 +62,8 @@ PUBLIC_AREAS = {
     "tests/": {".py"},
     "scripts/": {".py"},
     "docs/": {".md"},
+    "research/review/": {".csv", ".json"},
+    "research/designer-review/": {".json"},
     "research/results/": {".json", ".csv"},
     "research/": {".md"},
 }
@@ -66,9 +83,19 @@ def safe_path(value):
         or protected_areas.intersection(part.casefold() for part in path.parts)
     ):
         return False
-    return value in PUBLIC_TOP_LEVEL or any(
-        value.startswith(prefix) and path.suffix in endings
-        for prefix, endings in PUBLIC_AREAS.items()
+    return (
+        value in PUBLIC_TOP_LEVEL
+        or value in CAPTURES
+        or value
+        in {
+            "src/geo/studio/web/deep3.js",
+            "research/RESEARCH_VERSION_MATRIX.csv",
+            "research/EXPERIMENT_REGISTRY.csv",
+        }
+        or any(
+            value.startswith(prefix) and path.suffix in endings
+            for prefix, endings in PUBLIC_AREAS.items()
+        )
     )
 
 
@@ -125,6 +152,11 @@ def reviewed_blobs(source, manifest, confidential):
             raw = git(source, "show", f"{revision}:{name}")
             if sha256(raw).hexdigest() != digest:
                 raise ValueError("公开白名单校验值与本地文件不一致")
+            if name in CAPTURES:
+                if not reviewed_capture(name, raw):
+                    raise ValueError("未经核验的截图")
+                allowed[name] = (metadata[:6], raw)
+                continue
             try:
                 content = raw.decode("utf-8-sig")
             except UnicodeDecodeError:

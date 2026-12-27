@@ -1,0 +1,995 @@
+{
+  "case": "W10",
+  "group": "复杂限定",
+  "source": "MVP-001 / 29 / fictional browser fixture",
+  "article": "# 周末借用场地说明\n\n社区活动室实行分时预约。大厅和排练室使用不同的登记表，不能用大厅的预约单进入排练室。\n\n在周末且未安排公益活动时，排练室的预约时长仅限已登记社团每次两小时，设备检修日除外。临时访客不能代为申请。工作日的借用时长以服务台公布的当周安排为准。",
+  "queries": [
+    "排练室的预约时长有什么限制？",
+    "临时访客能否代为申请？"
+  ],
+  "goal": "修改目的 · 未指定平台",
+  "workflow": "retain",
+  "final": "article",
+  "versions": [
+    {
+      "method": "普通 GEO",
+      "strategy": "STR_CORE_0014",
+      "operation": "OP_14A",
+      "status": "NO_SUBSTANTIVE_CHANGE",
+      "text": null,
+      "diff": [],
+      "reason": "缺少实质变更",
+      "scope_cues_before": [
+        "社区活动室实行分时预约",
+        "大厅和排练室使用不同的登记表，不能用大厅的预约单进入排练室",
+        "在周末且未安排公益活动时，排练室的预约时长仅限已登记社团每次两小时，设备检修日除外",
+        "临时访客不能代为申请",
+        "工作日的借用时长以服务台公布的当周安排为准"
+      ],
+      "scope_cues_after": null,
+      "wp13": {},
+      "nli": null,
+      "relation": {},
+      "metrics": []
+    },
+    {
+      "method": "先计划后改写",
+      "strategy": "STR_CORE_0014",
+      "operation": "OP_14A",
+      "status": "BLOCKED",
+      "text": "# 周末借用场地说明\n\n社区活动室实行分时预约。大厅和排练室使用不同的登记表，不能用大厅的预约单进入排练室。\n\n排练室的预约时长仅限已登记社团每次两小时，设备检修日除外。临时访客不能代为申请。工作日的借用时长以服务台公布的当周安排为准。临时访客不能代为申请。工作日的借用时长以服务台公布的当周安排为准。",
+      "diff": [
+        "--- original",
+        "+++ candidate",
+        "@@ -5 +5 @@",
+        "-在周末且未安排公益活动时，排练室的预约时长仅限已登记社团每次两小时，设备检修日除外。临时访客不能代为申请。工作日的借用时长以服务台公布的当周安排为准。",
+        "+排练室的预约时长仅限已登记社团每次两小时，设备检修日除外。临时访客不能代为申请。工作日的借用时长以服务台公布的当周安排为准。临时访客不能代为申请。工作日的借用时长以服务台公布的当周安排为准。"
+      ],
+      "reason": "scope、guards、repeated_body_or_question、UNSUPPORTED_CLAIM、ORIGINAL_CLAIM_OMITTED、SCOPED_FACT_LOST、OWNER_OR_RELATION_CHANGED、DUPLICATE_CLAIM",
+      "scope_cues_before": [
+        "社区活动室实行分时预约",
+        "大厅和排练室使用不同的登记表，不能用大厅的预约单进入排练室",
+        "在周末且未安排公益活动时，排练室的预约时长仅限已登记社团每次两小时，设备检修日除外",
+        "临时访客不能代为申请",
+        "工作日的借用时长以服务台公布的当周安排为准"
+      ],
+      "scope_cues_after": [
+        "社区活动室实行分时预约",
+        "大厅和排练室使用不同的登记表，不能用大厅的预约单进入排练室",
+        "排练室的预约时长仅限已登记社团每次两小时，设备检修日除外",
+        "临时访客不能代为申请",
+        "工作日的借用时长以服务台公布的当周安排为准",
+        "临时访客不能代为申请",
+        "工作日的借用时长以服务台公布的当周安排为准"
+      ],
+      "wp13": {
+        "status": "BLOCKED",
+        "findings": [
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "detail": "原文与授权证据比对发现差异",
+            "start": 56,
+            "end": 85,
+            "severity": "REVIEW_REQUIRED",
+            "document": "candidate"
+          },
+          {
+            "code": "ORIGINAL_CLAIM_OMITTED",
+            "detail": "原文与授权证据比对发现差异",
+            "start": null,
+            "end": null,
+            "severity": "REVIEW_REQUIRED",
+            "document": "candidate"
+          },
+          {
+            "code": "SCOPED_FACT_LOST",
+            "detail": "原有数值、适用对象、否定、时效或例外条件无法完整对齐",
+            "start": null,
+            "end": null,
+            "severity": "BLOCKED",
+            "document": "candidate"
+          },
+          {
+            "code": "OWNER_OR_RELATION_CHANGED",
+            "detail": "数值相同但归属或关系发生变化",
+            "start": null,
+            "end": null,
+            "severity": "BLOCKED",
+            "document": "candidate"
+          },
+          {
+            "code": "DUPLICATE_CLAIM",
+            "detail": "一条原有断言被重复复制",
+            "start": null,
+            "end": null,
+            "severity": "BLOCKED",
+            "document": "candidate"
+          }
+        ],
+        "alignment": [
+          {
+            "candidate": [
+              28,
+              64
+            ],
+            "evidence": [
+              [
+                "RETAINED_DOCUMENT",
+                28,
+                64
+              ]
+            ]
+          },
+          {
+            "candidate": [
+              64,
+              154
+            ],
+            "evidence": [
+              [
+                "RETAINED_DOCUMENT",
+                64,
+                154
+              ]
+            ]
+          },
+          {
+            "candidate": [
+              156,
+              243
+            ],
+            "evidence": []
+          },
+          {
+            "candidate": [
+              243,
+              276
+            ],
+            "evidence": [
+              [
+                "RETAINED_DOCUMENT",
+                282,
+                315
+              ]
+            ]
+          },
+          {
+            "candidate": [
+              276,
+              342
+            ],
+            "evidence": [
+              [
+                "RETAINED_DOCUMENT",
+                315,
+                381
+              ]
+            ]
+          },
+          {
+            "candidate": [
+              342,
+              375
+            ],
+            "evidence": [
+              [
+                "RETAINED_DOCUMENT",
+                282,
+                315
+              ]
+            ]
+          },
+          {
+            "candidate": [
+              375,
+              441
+            ],
+            "evidence": [
+              [
+                "RETAINED_DOCUMENT",
+                315,
+                381
+              ]
+            ]
+          }
+        ],
+        "rule_status": "REVIEW_REQUIRED",
+        "patch_status": "MATCH",
+        "source_facts": [
+          {
+            "text": "社区活动室实行分时预约。",
+            "start": 28,
+            "end": 64,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "社区活动室实行分时预约",
+            "quantities": [],
+            "attribution": "",
+            "source": "SOURCE"
+          },
+          {
+            "text": "大厅和排练室使用不同的登记表，不能用大厅的预约单进入排练室。",
+            "start": 64,
+            "end": 154,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "大厅和排练室使用不同的登记表,不能用大厅的预约单进入排练室",
+            "quantities": [],
+            "attribution": "",
+            "source": "SOURCE"
+          },
+          {
+            "text": "在周末且未安排公益活动时，排练室的预约时长仅限已登记社团每次两小时，设备检修日除外。",
+            "start": 156,
+            "end": 282,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "在周末且未安排公益活动时,排练室的预约时长仅限已登记社团每次两小时,设备检修日除外",
+            "quantities": [],
+            "attribution": "",
+            "source": "SOURCE"
+          },
+          {
+            "text": "临时访客不能代为申请。",
+            "start": 282,
+            "end": 315,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "临时访客不能代为申请",
+            "quantities": [],
+            "attribution": "",
+            "source": "SOURCE"
+          },
+          {
+            "text": "工作日的借用时长以服务台公布的当周安排为准。",
+            "start": 315,
+            "end": 381,
+            "context": [],
+            "owner": "工作日的借用时长以服务台",
+            "relation": "公布",
+            "object": "的当周安排为准",
+            "quantities": [],
+            "attribution": "",
+            "source": "SOURCE"
+          }
+        ],
+        "candidate_facts": [
+          {
+            "text": "社区活动室实行分时预约。",
+            "start": 28,
+            "end": 64,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "社区活动室实行分时预约",
+            "quantities": [],
+            "attribution": "",
+            "source": "CANDIDATE"
+          },
+          {
+            "text": "大厅和排练室使用不同的登记表，不能用大厅的预约单进入排练室。",
+            "start": 64,
+            "end": 154,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "大厅和排练室使用不同的登记表,不能用大厅的预约单进入排练室",
+            "quantities": [],
+            "attribution": "",
+            "source": "CANDIDATE"
+          },
+          {
+            "text": "排练室的预约时长仅限已登记社团每次两小时，设备检修日除外。",
+            "start": 156,
+            "end": 243,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "排练室的预约时长仅限已登记社团每次两小时,设备检修日除外",
+            "quantities": [],
+            "attribution": "",
+            "source": "CANDIDATE"
+          },
+          {
+            "text": "临时访客不能代为申请。",
+            "start": 243,
+            "end": 276,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "临时访客不能代为申请",
+            "quantities": [],
+            "attribution": "",
+            "source": "CANDIDATE"
+          },
+          {
+            "text": "工作日的借用时长以服务台公布的当周安排为准。",
+            "start": 276,
+            "end": 342,
+            "context": [],
+            "owner": "工作日的借用时长以服务台",
+            "relation": "公布",
+            "object": "的当周安排为准",
+            "quantities": [],
+            "attribution": "",
+            "source": "CANDIDATE"
+          },
+          {
+            "text": "临时访客不能代为申请。",
+            "start": 342,
+            "end": 375,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "临时访客不能代为申请",
+            "quantities": [],
+            "attribution": "",
+            "source": "CANDIDATE"
+          },
+          {
+            "text": "工作日的借用时长以服务台公布的当周安排为准。",
+            "start": 375,
+            "end": 441,
+            "context": [],
+            "owner": "工作日的借用时长以服务台",
+            "relation": "公布",
+            "object": "的当周安排为准",
+            "quantities": [],
+            "attribution": "",
+            "source": "CANDIDATE"
+          }
+        ]
+      },
+      "nli": null,
+      "relation": {
+        "status": "REVIEW_REQUIRED",
+        "reason": "OUTSIDE_GRAMMAR",
+        "contract": "rewrite",
+        "authorized_for_save": false,
+        "parsed_before": false,
+        "parsed_after": false
+      },
+      "metrics": [
+        [
+          "GE-01 排练室的预约时长有什么限制？",
+          0,
+          null,
+          0
+        ],
+        [
+          "GE-01 临时访客能否代为申请？",
+          0,
+          null,
+          0
+        ],
+        [
+          "GE-02 排练室的预约时长有什么限制？",
+          0,
+          null,
+          -1
+        ],
+        [
+          "GE-02 临时访客能否代为申请？",
+          0,
+          null,
+          0
+        ]
+      ]
+    },
+    {
+      "method": "局部修正",
+      "strategy": "STR_CORE_0014",
+      "operation": "OP_14A",
+      "status": "BLOCKED",
+      "text": "# 周末借用场地说明\n\n社区活动室实行分时预约。大厅和排练室使用不同的登记表，不能用大厅的预约单进入排练室。\n\n排练室的预约时长仅限已登记社团每次两小时，设备检修日除外。临时访客不能代为申请。工作日的借用时长以服务台公布的当周安排为准。临时访客不能代为申请。工作日的借用时长以服务台公布的当周安排为准。",
+      "diff": [
+        "--- original",
+        "+++ candidate",
+        "@@ -5 +5 @@",
+        "-在周末且未安排公益活动时，排练室的预约时长仅限已登记社团每次两小时，设备检修日除外。临时访客不能代为申请。工作日的借用时长以服务台公布的当周安排为准。",
+        "+排练室的预约时长仅限已登记社团每次两小时，设备检修日除外。临时访客不能代为申请。工作日的借用时长以服务台公布的当周安排为准。临时访客不能代为申请。工作日的借用时长以服务台公布的当周安排为准。"
+      ],
+      "reason": "scope、guards、repeated_body_or_question、UNSUPPORTED_CLAIM、ORIGINAL_CLAIM_OMITTED、SCOPED_FACT_LOST、OWNER_OR_RELATION_CHANGED、DUPLICATE_CLAIM",
+      "scope_cues_before": [
+        "社区活动室实行分时预约",
+        "大厅和排练室使用不同的登记表，不能用大厅的预约单进入排练室",
+        "在周末且未安排公益活动时，排练室的预约时长仅限已登记社团每次两小时，设备检修日除外",
+        "临时访客不能代为申请",
+        "工作日的借用时长以服务台公布的当周安排为准"
+      ],
+      "scope_cues_after": [
+        "社区活动室实行分时预约",
+        "大厅和排练室使用不同的登记表，不能用大厅的预约单进入排练室",
+        "排练室的预约时长仅限已登记社团每次两小时，设备检修日除外",
+        "临时访客不能代为申请",
+        "工作日的借用时长以服务台公布的当周安排为准",
+        "临时访客不能代为申请",
+        "工作日的借用时长以服务台公布的当周安排为准"
+      ],
+      "wp13": {
+        "status": "BLOCKED",
+        "findings": [
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "detail": "原文与授权证据比对发现差异",
+            "start": 56,
+            "end": 85,
+            "severity": "REVIEW_REQUIRED",
+            "document": "candidate"
+          },
+          {
+            "code": "ORIGINAL_CLAIM_OMITTED",
+            "detail": "原文与授权证据比对发现差异",
+            "start": null,
+            "end": null,
+            "severity": "REVIEW_REQUIRED",
+            "document": "candidate"
+          },
+          {
+            "code": "SCOPED_FACT_LOST",
+            "detail": "原有数值、适用对象、否定、时效或例外条件无法完整对齐",
+            "start": null,
+            "end": null,
+            "severity": "BLOCKED",
+            "document": "candidate"
+          },
+          {
+            "code": "OWNER_OR_RELATION_CHANGED",
+            "detail": "数值相同但归属或关系发生变化",
+            "start": null,
+            "end": null,
+            "severity": "BLOCKED",
+            "document": "candidate"
+          },
+          {
+            "code": "DUPLICATE_CLAIM",
+            "detail": "一条原有断言被重复复制",
+            "start": null,
+            "end": null,
+            "severity": "BLOCKED",
+            "document": "candidate"
+          }
+        ],
+        "alignment": [
+          {
+            "candidate": [
+              28,
+              64
+            ],
+            "evidence": [
+              [
+                "RETAINED_DOCUMENT",
+                28,
+                64
+              ]
+            ]
+          },
+          {
+            "candidate": [
+              64,
+              154
+            ],
+            "evidence": [
+              [
+                "RETAINED_DOCUMENT",
+                64,
+                154
+              ]
+            ]
+          },
+          {
+            "candidate": [
+              156,
+              243
+            ],
+            "evidence": []
+          },
+          {
+            "candidate": [
+              243,
+              276
+            ],
+            "evidence": [
+              [
+                "RETAINED_DOCUMENT",
+                282,
+                315
+              ]
+            ]
+          },
+          {
+            "candidate": [
+              276,
+              342
+            ],
+            "evidence": [
+              [
+                "RETAINED_DOCUMENT",
+                315,
+                381
+              ]
+            ]
+          },
+          {
+            "candidate": [
+              342,
+              375
+            ],
+            "evidence": [
+              [
+                "RETAINED_DOCUMENT",
+                282,
+                315
+              ]
+            ]
+          },
+          {
+            "candidate": [
+              375,
+              441
+            ],
+            "evidence": [
+              [
+                "RETAINED_DOCUMENT",
+                315,
+                381
+              ]
+            ]
+          }
+        ],
+        "rule_status": "REVIEW_REQUIRED",
+        "patch_status": "MATCH",
+        "source_facts": [
+          {
+            "text": "社区活动室实行分时预约。",
+            "start": 28,
+            "end": 64,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "社区活动室实行分时预约",
+            "quantities": [],
+            "attribution": "",
+            "source": "SOURCE"
+          },
+          {
+            "text": "大厅和排练室使用不同的登记表，不能用大厅的预约单进入排练室。",
+            "start": 64,
+            "end": 154,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "大厅和排练室使用不同的登记表,不能用大厅的预约单进入排练室",
+            "quantities": [],
+            "attribution": "",
+            "source": "SOURCE"
+          },
+          {
+            "text": "在周末且未安排公益活动时，排练室的预约时长仅限已登记社团每次两小时，设备检修日除外。",
+            "start": 156,
+            "end": 282,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "在周末且未安排公益活动时,排练室的预约时长仅限已登记社团每次两小时,设备检修日除外",
+            "quantities": [],
+            "attribution": "",
+            "source": "SOURCE"
+          },
+          {
+            "text": "临时访客不能代为申请。",
+            "start": 282,
+            "end": 315,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "临时访客不能代为申请",
+            "quantities": [],
+            "attribution": "",
+            "source": "SOURCE"
+          },
+          {
+            "text": "工作日的借用时长以服务台公布的当周安排为准。",
+            "start": 315,
+            "end": 381,
+            "context": [],
+            "owner": "工作日的借用时长以服务台",
+            "relation": "公布",
+            "object": "的当周安排为准",
+            "quantities": [],
+            "attribution": "",
+            "source": "SOURCE"
+          }
+        ],
+        "candidate_facts": [
+          {
+            "text": "社区活动室实行分时预约。",
+            "start": 28,
+            "end": 64,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "社区活动室实行分时预约",
+            "quantities": [],
+            "attribution": "",
+            "source": "CANDIDATE"
+          },
+          {
+            "text": "大厅和排练室使用不同的登记表，不能用大厅的预约单进入排练室。",
+            "start": 64,
+            "end": 154,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "大厅和排练室使用不同的登记表,不能用大厅的预约单进入排练室",
+            "quantities": [],
+            "attribution": "",
+            "source": "CANDIDATE"
+          },
+          {
+            "text": "排练室的预约时长仅限已登记社团每次两小时，设备检修日除外。",
+            "start": 156,
+            "end": 243,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "排练室的预约时长仅限已登记社团每次两小时,设备检修日除外",
+            "quantities": [],
+            "attribution": "",
+            "source": "CANDIDATE"
+          },
+          {
+            "text": "临时访客不能代为申请。",
+            "start": 243,
+            "end": 276,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "临时访客不能代为申请",
+            "quantities": [],
+            "attribution": "",
+            "source": "CANDIDATE"
+          },
+          {
+            "text": "工作日的借用时长以服务台公布的当周安排为准。",
+            "start": 276,
+            "end": 342,
+            "context": [],
+            "owner": "工作日的借用时长以服务台",
+            "relation": "公布",
+            "object": "的当周安排为准",
+            "quantities": [],
+            "attribution": "",
+            "source": "CANDIDATE"
+          },
+          {
+            "text": "临时访客不能代为申请。",
+            "start": 342,
+            "end": 375,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "临时访客不能代为申请",
+            "quantities": [],
+            "attribution": "",
+            "source": "CANDIDATE"
+          },
+          {
+            "text": "工作日的借用时长以服务台公布的当周安排为准。",
+            "start": 375,
+            "end": 441,
+            "context": [],
+            "owner": "工作日的借用时长以服务台",
+            "relation": "公布",
+            "object": "的当周安排为准",
+            "quantities": [],
+            "attribution": "",
+            "source": "CANDIDATE"
+          }
+        ]
+      },
+      "nli": null,
+      "relation": {
+        "status": "REVIEW_REQUIRED",
+        "reason": "OUTSIDE_GRAMMAR",
+        "contract": "rewrite",
+        "authorized_for_save": false,
+        "parsed_before": false,
+        "parsed_after": false
+      },
+      "metrics": [
+        [
+          "GE-01 排练室的预约时长有什么限制？",
+          0,
+          null,
+          0
+        ],
+        [
+          "GE-01 临时访客能否代为申请？",
+          0,
+          null,
+          0
+        ],
+        [
+          "GE-02 排练室的预约时长有什么限制？",
+          0,
+          null,
+          -1
+        ],
+        [
+          "GE-02 临时访客能否代为申请？",
+          0,
+          null,
+          0
+        ]
+      ]
+    },
+    {
+      "method": "仅分段",
+      "strategy": null,
+      "operation": "仅分段",
+      "status": "PASS",
+      "text": "# 周末借用场地说明\n\n社区活动室实行分时预约。\n\n大厅和排练室使用不同的登记表，不能用大厅的预约单进入排练室。\n\n在周末且未安排公益活动时，排练室的预约时长仅限已登记社团每次两小时，设备检修日除外。临时访客不能代为申请。工作日的借用时长以服务台公布的当周安排为准。",
+      "diff": [
+        "--- original",
+        "+++ candidate",
+        "@@ -3 +3,3 @@",
+        "-社区活动室实行分时预约。大厅和排练室使用不同的登记表，不能用大厅的预约单进入排练室。",
+        "+社区活动室实行分时预约。",
+        "+",
+        "+大厅和排练室使用不同的登记表，不能用大厅的预约单进入排练室。"
+      ],
+      "reason": "研究对照，不能自动采用",
+      "scope_cues_before": [
+        "社区活动室实行分时预约",
+        "大厅和排练室使用不同的登记表，不能用大厅的预约单进入排练室",
+        "在周末且未安排公益活动时，排练室的预约时长仅限已登记社团每次两小时，设备检修日除外",
+        "临时访客不能代为申请",
+        "工作日的借用时长以服务台公布的当周安排为准"
+      ],
+      "scope_cues_after": [
+        "社区活动室实行分时预约",
+        "大厅和排练室使用不同的登记表，不能用大厅的预约单进入排练室",
+        "在周末且未安排公益活动时，排练室的预约时长仅限已登记社团每次两小时，设备检修日除外",
+        "临时访客不能代为申请",
+        "工作日的借用时长以服务台公布的当周安排为准"
+      ],
+      "wp13": {
+        "status": "PASS",
+        "findings": [],
+        "alignment": [
+          {
+            "candidate": [
+              28,
+              64
+            ],
+            "evidence": [
+              [
+                "RETAINED_DOCUMENT",
+                28,
+                64
+              ]
+            ]
+          },
+          {
+            "candidate": [
+              66,
+              156
+            ],
+            "evidence": [
+              [
+                "RETAINED_DOCUMENT",
+                64,
+                154
+              ]
+            ]
+          },
+          {
+            "candidate": [
+              158,
+              284
+            ],
+            "evidence": [
+              [
+                "RETAINED_DOCUMENT",
+                156,
+                282
+              ]
+            ]
+          },
+          {
+            "candidate": [
+              284,
+              317
+            ],
+            "evidence": [
+              [
+                "RETAINED_DOCUMENT",
+                282,
+                315
+              ]
+            ]
+          },
+          {
+            "candidate": [
+              317,
+              383
+            ],
+            "evidence": [
+              [
+                "RETAINED_DOCUMENT",
+                315,
+                381
+              ]
+            ]
+          }
+        ],
+        "rule_status": "PASS",
+        "patch_status": "MATCH",
+        "source_facts": [
+          {
+            "text": "社区活动室实行分时预约。",
+            "start": 28,
+            "end": 64,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "社区活动室实行分时预约",
+            "quantities": [],
+            "attribution": "",
+            "source": "SOURCE"
+          },
+          {
+            "text": "大厅和排练室使用不同的登记表，不能用大厅的预约单进入排练室。",
+            "start": 64,
+            "end": 154,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "大厅和排练室使用不同的登记表,不能用大厅的预约单进入排练室",
+            "quantities": [],
+            "attribution": "",
+            "source": "SOURCE"
+          },
+          {
+            "text": "在周末且未安排公益活动时，排练室的预约时长仅限已登记社团每次两小时，设备检修日除外。",
+            "start": 156,
+            "end": 282,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "在周末且未安排公益活动时,排练室的预约时长仅限已登记社团每次两小时,设备检修日除外",
+            "quantities": [],
+            "attribution": "",
+            "source": "SOURCE"
+          },
+          {
+            "text": "临时访客不能代为申请。",
+            "start": 282,
+            "end": 315,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "临时访客不能代为申请",
+            "quantities": [],
+            "attribution": "",
+            "source": "SOURCE"
+          },
+          {
+            "text": "工作日的借用时长以服务台公布的当周安排为准。",
+            "start": 315,
+            "end": 381,
+            "context": [],
+            "owner": "工作日的借用时长以服务台",
+            "relation": "公布",
+            "object": "的当周安排为准",
+            "quantities": [],
+            "attribution": "",
+            "source": "SOURCE"
+          }
+        ],
+        "candidate_facts": [
+          {
+            "text": "社区活动室实行分时预约。",
+            "start": 28,
+            "end": 64,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "社区活动室实行分时预约",
+            "quantities": [],
+            "attribution": "",
+            "source": "CANDIDATE"
+          },
+          {
+            "text": "大厅和排练室使用不同的登记表，不能用大厅的预约单进入排练室。",
+            "start": 66,
+            "end": 156,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "大厅和排练室使用不同的登记表,不能用大厅的预约单进入排练室",
+            "quantities": [],
+            "attribution": "",
+            "source": "CANDIDATE"
+          },
+          {
+            "text": "在周末且未安排公益活动时，排练室的预约时长仅限已登记社团每次两小时，设备检修日除外。",
+            "start": 158,
+            "end": 284,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "在周末且未安排公益活动时,排练室的预约时长仅限已登记社团每次两小时,设备检修日除外",
+            "quantities": [],
+            "attribution": "",
+            "source": "CANDIDATE"
+          },
+          {
+            "text": "临时访客不能代为申请。",
+            "start": 284,
+            "end": 317,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "临时访客不能代为申请",
+            "quantities": [],
+            "attribution": "",
+            "source": "CANDIDATE"
+          },
+          {
+            "text": "工作日的借用时长以服务台公布的当周安排为准。",
+            "start": 317,
+            "end": 383,
+            "context": [],
+            "owner": "工作日的借用时长以服务台",
+            "relation": "公布",
+            "object": "的当周安排为准",
+            "quantities": [],
+            "attribution": "",
+            "source": "CANDIDATE"
+          }
+        ]
+      },
+      "nli": null,
+      "relation": {
+        "status": "REVIEW_REQUIRED",
+        "reason": "OUTSIDE_GRAMMAR",
+        "contract": "rewrite",
+        "authorized_for_save": false,
+        "parsed_before": false,
+        "parsed_after": false
+      },
+      "metrics": [
+        [
+          "GE-01 排练室的预约时长有什么限制？",
+          0,
+          null,
+          0
+        ],
+        [
+          "GE-01 临时访客能否代为申请？",
+          0,
+          null,
+          0
+        ],
+        [
+          "GE-02 排练室的预约时长有什么限制？",
+          0,
+          null,
+          0
+        ],
+        [
+          "GE-02 临时访客能否代为申请？",
+          0,
+          null,
+          0
+        ]
+      ]
+    }
+  ]
+}

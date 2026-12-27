@@ -4,6 +4,7 @@ import re
 import subprocess
 import sys
 from collections import Counter
+from hashlib import sha256
 from pathlib import Path
 
 from detect_secrets.core.scan import _process_line_based_plugins
@@ -62,6 +63,26 @@ SENSITIVE_FOLDERS = {
     "raw-responses",
     "raw-requests",
 }
+
+
+# Only the two reviewed fictional Studio captures are allowed, byte for byte.
+CAPTURES = {
+    "research/review/article-cases/accepted.png": {
+        "sha256": "81cf6f94cfda1d0116394c8a1ddbeb7316b39f52f3e48429e269decfa824fac3"
+    },
+    "research/review/article-cases/result.png": {
+        "sha256": "2303e994a61a8993f4d0d14c6b0a021fc531e0e83e6962fa8abb73f93713312d"
+    },
+}
+
+
+def reviewed_capture(name, raw):
+    return (
+        name in CAPTURES
+        and raw.startswith(b"\x89PNG\r\n\x1a\n")
+        and sha256(raw).hexdigest() == CAPTURES[name]["sha256"]
+        and not any(rule.search(raw.decode("latin1")) for rule in HARD_MARKERS.values())
+    )
 
 
 def git(repo, *args, data=None):
@@ -164,8 +185,13 @@ def inspect_worktree(repo, paths):
                 findings.append({"path": name, "type": "excluded-path"})
                 continue
             try:
-                text = file.read_text(encoding="utf-8-sig")
-            except (OSError, UnicodeDecodeError):
+                raw = file.read_bytes()
+                if reviewed_capture(name, raw):
+                    continue
+                if name in CAPTURES:
+                    raise ValueError("unapproved capture")
+                text = raw.decode("utf-8-sig")
+            except (OSError, ValueError):
                 findings.append({"path": name, "type": "unreadable-or-binary"})
                 continue
             detected, _reviewed = inspect_text(name, text)
@@ -231,6 +257,12 @@ def inspect_history(repo, ref, *, private_files=()):
             if len(raw) != size or stream.stdout.read(1) != b"\n":
                 raise ValueError("Incomplete Git object")
             counts[kind.decode()] += 1
+            if reviewed_capture(path, raw):
+                reviewed_digests += 1
+                continue
+            if path in CAPTURES:
+                findings.append({"path": path, "type": "capture-drift"})
+                continue
             try:
                 content = raw.decode("utf-8-sig")
             except UnicodeDecodeError:

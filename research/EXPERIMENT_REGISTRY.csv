@@ -1,0 +1,267 @@
+id,research_report,repo_code,metric_or_scope,source,offline_check
+GEO-EXEC-001,review/history/GEO-EXEC-001.md,scripts/evaluate_exec001_context.py,验收报告内分项,原轮次隔离数据,python -m pytest -q tests/unit/test_exec001_context.py
+GEO-EXEC-001-R1,review/history/GEO-EXEC-001-R1.md,scripts/audit_exec001_r1_attribution.py,验收报告内分项,原轮次隔离数据,python -m pytest -q tests/unit/test_exec001_r1_context.py
+GEO-EXEC-001-R2,review/history/GEO-EXEC-001-R2.md,scripts/study_exec001_r2_budget.py,验收报告内分项,原轮次隔离数据,python -m pytest -q tests/unit/test_exec001_r2_context.py
+GEO-EXP-001,review/history/GEO-EXP-001.md,scripts/run_geo_exp001_preflight.py,验收报告内分项,原轮次隔离数据,python -m pytest -q tests/unit/test_exp001.py
+GEO-EXP-002,review/history/GEO-EXP-002.md,scripts/run_geo_exp002.py,验收报告内分项,原轮次隔离数据,python -m pytest -q tests/unit/test_exp002_fact_metrics.py
+GEO-MODEL-001-A,review/history/GEO-MODEL-001-A.md,tests/unit/test_inkstone.py,验收报告内分项,原轮次隔离数据,python -m pytest -q tests/unit/test_inkstone.py
+GEO-MODEL-001-B,review/history/GEO-MODEL-001-B.md,tests/unit/test_inkstone_probe.py,验收报告内分项,原轮次隔离数据,python -m pytest -q tests/unit/test_inkstone_probe.py
+GEO-MODEL-001-B-R1,review/history/GEO-MODEL-001-B-R1.md,tests/unit/test_inkstone_probe.py,验收报告内分项,原轮次隔离数据,python -m pytest -q tests/unit/test_inkstone_probe.py
+GEO-MODEL-001-B-R2,review/history/GEO-MODEL-001-B-R2.md,tests/unit/test_inkstone_probe.py,验收报告内分项,原轮次隔离数据,python -m pytest -q tests/unit/test_inkstone_probe.py
+GEO-MODEL-002,review/history/GEO-MODEL-002.md,scripts/geo_model002_retrieval.py,验收报告内分项,原轮次隔离数据,python -m pytest -q tests/unit/test_geo_model002_protocol.py
+GEO-MODEL-002-R1,review/history/GEO-MODEL-002-R1.md,scripts/geo_model002_r1_retrieval.py,验收报告内分项,原轮次隔离数据,python -m pytest -q tests/unit/test_geo_model002_r1_assurance.py
+GEO-MODEL-002-R2,review/history/GEO-MODEL-002-R2.md,scripts/geo_model002_r2_audit.py,验收报告内分项,原轮次隔离数据,python -m pytest -q tests/unit/test_geo_model002_r2.py
+GEO-MODEL-002-R2-HOTFIX,review/history/GEO-MODEL-002-R2-HOTFIX.md,scripts/geo_model002_r2_hotfix.py,验收报告内分项,原轮次隔离数据,python -m pytest -q tests/unit/test_geo_model002_hotfix.py
+GEO-PLAN-001,review/history/GEO-PLAN-001.md,scripts/study_geo_plan001.py,验收报告内分项,原轮次隔离数据,python -m pytest -q tests/unit/test_shadow_planner.py
+GEO-PLAN-002,review/history/GEO-PLAN-002.md,scripts/study_geo_plan002_search.py,验收报告内分项,原轮次隔离数据,python -m pytest -q tests/unit/test_plan002_state.py
+GEO-PLAN-002-R1_EXEC-002,review/history/GEO-PLAN-002-R1_EXEC-002.md,scripts/study_geo_plan002_search.py,验收报告内分项,原轮次隔离数据,python -m pytest -q tests/unit/test_plan002_checkpoints.py
+GEO-VERIFY-001,review/history/GEO-VERIFY-001.md,scripts/evaluate_geo_verify001.py,验收报告内分项,原轮次隔离数据,python -m pytest -q tests/unit/test_build_verify.py
+GEO-EXEC-001-R3,review/history/GEO-PLAN-001.md,tests/unit/test_exec001_r3_context.py,可信续轮或安全回归,合并验收,python -m pytest -q tests/unit/test_exec001_r3_context.py
+GEO-EXEC-002,review/history/GEO-PLAN-002-R1_EXEC-002.md,tests/unit/test_plan002_state.py,可信续轮或安全回归,合并验收,python -m pytest -q tests/unit/test_plan002_state.py
+GEO-AUTONOMOUS-RD-001,autonomous-rd-checkpoint.md,src/geo/build_planning,执行与证据,阶段冻结回放,python -m pytest -q tests/unit/test_build_planning.py
+GEO-AUTONOMOUS-RD-002,rd2-reproduction.md,scripts/rd2_audit225.py,查询可见率,阶段冻结回放,python -m pytest -q tests/unit/test_rd2_replay.py
+GEO-AUTONOMOUS-RD-003,rd3-reproduction.md,scripts/rd3_runner.py,跨来源与安全,阶段冻结回放,python -m pytest -q tests/unit/test_rd3_model.py
+GEO-AUTONOMOUS-RD-004,RD4.md,scripts/rd4_planning474.py,族均增益、反例与回答,阶段冻结回放,python -m pytest -q tests/unit/test_rd4_planning.py
+GEO-MVP-001,MVP_ACCEPTANCE.md,scripts/mvp_engine.py,正确回答、严格采用,阶段冻结回放,python scripts/geo_review.py check
+BUILD-001,../DEVELOPMENT_PROGRESS.md,src/geo,固定代码和原始交付物，实测 62 项操作及逆向补丁,checkpoint_only,python scripts/geo_review.py check
+BUILD-002,../DEVELOPMENT_PROGRESS.md,src/geo,联合验收证据与研究边界，续接文档图工作包,checkpoint_only,python scripts/geo_review.py check
+BUILD-003,../DEVELOPMENT_PROGRESS.md,src/geo,文档证据图、查询分解和独立候选特征,checkpoint_only,python scripts/geo_review.py check
+BUILD-004,../DEVELOPMENT_PROGRESS.md,src/geo,隔离研究策略编译、组合核验与参数标定,checkpoint_only,python scripts/geo_review.py check
+BUILD-005,../DEVELOPMENT_PROGRESS.md,src/geo,接入实验样本质控与独立统计和轨迹复算,checkpoint_only,python scripts/geo_review.py check
+BUILD-006,../DEVELOPMENT_PROGRESS.md,src/geo,按可见预测和计算预算复核有界规划,checkpoint_only,python scripts/geo_review.py check
+BUILD-007,../DEVELOPMENT_PROGRESS.md,src/geo,作用域监测、证据衰减和撤权回放,checkpoint_only,python scripts/geo_review.py check
+BUILD-008,../DEVELOPMENT_PROGRESS.md,src/geo,接入本机推理、能力探测与取消及资源释放,checkpoint_only,python scripts/geo_review.py check
+BUILD-009,../DEVELOPMENT_PROGRESS.md,src/geo,工作台搜索、筛选导出、Markdown 编辑与精确冻结,checkpoint_only,python scripts/geo_review.py check
+BUILD-010,../DEVELOPMENT_PROGRESS.md,src/geo,长文解析复用、实验批量复核和日志轮转,checkpoint_only,python scripts/geo_review.py check
+BUILD-011,../DEVELOPMENT_PROGRESS.md,src/geo,独立复核八项缺陷并保留失败证据,checkpoint_only,python scripts/geo_review.py check
+BUILD-012,../DEVELOPMENT_PROGRESS.md,src/geo,锁定合成实验、重跑检索并独立复算九张表,checkpoint_only,python scripts/geo_review.py check
+BUILD-013,../DEVELOPMENT_PROGRESS.md,src/geo,按完整父本重建差异快照并在独立库验收,checkpoint_only,python scripts/geo_review.py check
+BUILD-014,../DEVELOPMENT_PROGRESS.md,src/geo,本机模型取消、超时和缓存事务隔离,checkpoint_only,python scripts/geo_review.py check
+BUILD-015,../DEVELOPMENT_PROGRESS.md,src/geo,防止异步项目错位、草稿污染及保存中修改丢失,checkpoint_only,python scripts/geo_review.py check
+BUILD-016,../DEVELOPMENT_PROGRESS.md,src/geo,统一撤权、原文数值边界与研究作用域绑定,checkpoint_only,python scripts/geo_review.py check
+BUILD-017,../DEVELOPMENT_PROGRESS.md,src/geo,接入带前导依赖与完整原文约束的六项正文操作,checkpoint_only,python scripts/geo_review.py check
+BUILD-018,../DEVELOPMENT_PROGRESS.md,src/geo,按冻结指纹重建历史候选并提供只读核对表,checkpoint_only,python scripts/geo_review.py check
+BUILD-019,../DEVELOPMENT_PROGRESS.md,src/geo,从新目录独立重跑冻结检索并核验源码和统计,checkpoint_only,python scripts/geo_review.py check
+BUILD-020,../DEVELOPMENT_PROGRESS.md,src/geo,让生命周期扫描和任务完成在同一事务内提交,checkpoint_only,python scripts/geo_review.py check
+BUILD-021,../DEVELOPMENT_PROGRESS.md,src/geo,恢复短暂断连后的调度、轮询与心跳,checkpoint_only,python scripts/geo_review.py check
+BUILD-022,../DEVELOPMENT_PROGRESS.md,src/geo,分时负载、断连恢复与跨模块验收,checkpoint_only,python scripts/geo_review.py check
+BUILD-023,../DEVELOPMENT_PROGRESS.md,src/geo,在预览、执行和接受前重查绑定来源及文章版本,checkpoint_only,python scripts/geo_review.py check
+BUILD-024,../DEVELOPMENT_PROGRESS.md,src/geo,区分漂移漏检、短暂恢复、复发与右删失,checkpoint_only,python scripts/geo_review.py check
+BUILD-025,../DEVELOPMENT_PROGRESS.md,src/geo,恢复实验前复算预注册分组并拒绝清单错配,checkpoint_only,python scripts/geo_review.py check
+BUILD-026,../DEVELOPMENT_PROGRESS.md,src/geo,统一校验冻结选区与原文证据的整数位置,checkpoint_only,python scripts/geo_review.py check
+BUILD-027,../DEVELOPMENT_PROGRESS.md,src/geo,原件校验与并发导入的不可覆盖写入,checkpoint_only,python scripts/geo_review.py check
+BUILD-028,../DEVELOPMENT_PROGRESS.md,src/geo,保护文件导入期间的新输入和后选文件,checkpoint_only,python scripts/geo_review.py check
+BUILD-029,../DEVELOPMENT_PROGRESS.md,src/geo,草稿保留多查询并恢复格式和冻结区,checkpoint_only,python scripts/geo_review.py check
+BUILD-030,../DEVELOPMENT_PROGRESS.md,src/geo,在项目首页恢复尚未提交首版的新文章,checkpoint_only,python scripts/geo_review.py check
+BUILD-031,../DEVELOPMENT_PROGRESS.md,src/geo,恢复导入原件关联并支持历史草稿另存副本,checkpoint_only,python scripts/geo_review.py check
+BUILD-032,../DEVELOPMENT_PROGRESS.md,src/geo,隔离坏文件导入并为解析失败提供具体提示,checkpoint_only,python scripts/geo_review.py check
+BUILD-033,../DEVELOPMENT_PROGRESS.md,src/geo,避免保存按钮和快捷键并发重复提交,checkpoint_only,python scripts/geo_review.py check
+BUILD-034,../DEVELOPMENT_PROGRESS.md,src/geo,复核并发原件、草稿实录与离线交付,checkpoint_only,python scripts/geo_review.py check
+BUILD-035,../DEVELOPMENT_PROGRESS.md,src/geo,重复保存只复用已核对的原件位置摘要,checkpoint_only,python scripts/geo_review.py check
+BUILD-036,../DEVELOPMENT_PROGRESS.md,src/geo,参数或审核对象变更时撤销过期计划入口,checkpoint_only,python scripts/geo_review.py check
+BUILD-037,../DEVELOPMENT_PROGRESS.md,src/geo,分开逐轮与累计指标并列明配对查询数,checkpoint_only,python scripts/geo_review.py check
+BUILD-038,../DEVELOPMENT_PROGRESS.md,src/geo,离开编辑器前核对最新草稿快照,checkpoint_only,python scripts/geo_review.py check
+BUILD-039,../DEVELOPMENT_PROGRESS.md,src/geo,按实际打开的草稿序号保护双窗口首版提交,checkpoint_only,python scripts/geo_review.py check
+BUILD-040,../DEVELOPMENT_PROGRESS.md,src/geo,冲突后把本地修改另存为独立草稿,checkpoint_only,python scripts/geo_review.py check
+BUILD-041,../DEVELOPMENT_PROGRESS.md,src/geo,合并复核逐轮指标与双窗口草稿交付,checkpoint_only,python scripts/geo_review.py check
+BUILD-042,../DEVELOPMENT_PROGRESS.md,src/geo,保护已有文章尚未复核的草稿,checkpoint_only,python scripts/geo_review.py check
+BUILD-043,../DEVELOPMENT_PROGRESS.md,src/geo,按推荐结果打开优化对照并明确审批轮次,checkpoint_only,python scripts/geo_review.py check
+BUILD-044,../DEVELOPMENT_PROGRESS.md,src/geo,在恢复页核对中断导入的暂存状态,checkpoint_only,python scripts/geo_review.py check
+BUILD-045,../DEVELOPMENT_PROGRESS.md,src/geo,合并复验并交付已有文章草稿修复,checkpoint_only,python scripts/geo_review.py check
+BUILD-046,../DEVELOPMENT_PROGRESS.md,src/geo,完整复验 12 项受约束操作的本机模型链路,checkpoint_only,python scripts/geo_review.py check
+BUILD-047,../DEVELOPMENT_PROGRESS.md,src/geo,实测提示补充授权事实对候选核验的影响,checkpoint_only,python scripts/geo_review.py check
+BUILD-048,../DEVELOPMENT_PROGRESS.md,src/geo,复算限定条件与原数字主张的独立裁决,checkpoint_only,python scripts/geo_review.py check
+BUILD-049,../DEVELOPMENT_PROGRESS.md,src/geo,固化受约束模型离线复算与审查交付,checkpoint_only,python scripts/geo_review.py check
+BUILD-050,../DEVELOPMENT_PROGRESS.md,src/geo,在读取与解码前检查导入文件大小,checkpoint_only,python scripts/geo_review.py check
+BUILD-051,../DEVELOPMENT_PROGRESS.md,src/geo,在 PDF 提取期间限定正文大小,checkpoint_only,python scripts/geo_review.py check
+BUILD-052,../DEVELOPMENT_PROGRESS.md,src/geo,合并验收模型运行时与有界文件导入,checkpoint_only,python scripts/geo_review.py check
+BUILD-053,../DEVELOPMENT_PROGRESS.md,src/geo,分块复核已缓存的原件,checkpoint_only,python scripts/geo_review.py check
+BUILD-054,../DEVELOPMENT_PROGRESS.md,src/geo,合并验收与更新导入及审批交付,checkpoint_only,python scripts/geo_review.py check
+BUILD-055,../DEVELOPMENT_PROGRESS.md,src/geo,合并多查询局部评估的重复解析,checkpoint_only,python scripts/geo_review.py check
+BUILD-056,../DEVELOPMENT_PROGRESS.md,src/geo,组合优化历史按页浏览和按需读取,checkpoint_only,python scripts/geo_review.py check
+BUILD-057,../DEVELOPMENT_PROGRESS.md,src/geo,组合优化启动时按需读取作用域选项,checkpoint_only,python scripts/geo_review.py check
+BUILD-058,../DEVELOPMENT_PROGRESS.md,src/geo,接纳优化结果前保护待恢复草稿,checkpoint_only,python scripts/geo_review.py check
+BUILD-059,../DEVELOPMENT_PROGRESS.md,src/geo,历史运行回显既有裁决并防止重复提交,checkpoint_only,python scripts/geo_review.py check
+BUILD-060,../DEVELOPMENT_PROGRESS.md,src/geo,复核最新交付的完整工程基线,checkpoint_only,python scripts/geo_review.py check
+BUILD-061,../DEVELOPMENT_PROGRESS.md,src/geo,实测合成扫描 PDF 的中英文页级识别,checkpoint_only,python scripts/geo_review.py check
+BUILD-062,../DEVELOPMENT_PROGRESS.md,src/geo,在本机推理页接入扫描 PDF 单页识别,checkpoint_only,python scripts/geo_review.py check
+BUILD-063,../DEVELOPMENT_PROGRESS.md,src/geo,复算扫描 OCR 对数字与限定语的影响,checkpoint_only,python scripts/geo_review.py check
+BUILD-065,../DEVELOPMENT_PROGRESS.md,src/geo,验收最新核心研发基线,checkpoint_only,python scripts/geo_review.py check
+BUILD-066,../DEVELOPMENT_PROGRESS.md,src/geo,核对六模块实际链路与冻结架构,checkpoint_only,python scripts/geo_review.py check
+BUILD-067,../DEVELOPMENT_PROGRESS.md,src/geo,在实际工作台运行中保存版本化局部收益,checkpoint_only,python scripts/geo_review.py check
+BUILD-068,../DEVELOPMENT_PROGRESS.md,src/geo,接入显式术语层级并固化操作覆盖矩阵,checkpoint_only,python scripts/geo_review.py check
+BUILD-069,../DEVELOPMENT_PROGRESS.md,src/geo,把正式句级绑定接入工作台并重跑真实五问,checkpoint_only,python scripts/geo_review.py check
+BUILD-070,../DEVELOPMENT_PROGRESS.md,src/geo,让两步规划根据实际候选正文重新召回,checkpoint_only,python scripts/geo_review.py check
+BUILD-071,../DEVELOPMENT_PROGRESS.md,src/geo,用本机模型复核双向命题并留存语义分歧,checkpoint_only,python scripts/geo_review.py check
+BUILD-072,../DEVELOPMENT_PROGRESS.md,src/geo,让正文对照实验保留零增益与授权终态,checkpoint_only,python scripts/geo_review.py check
+BUILD-073,../DEVELOPMENT_PROGRESS.md,src/geo,让规划、检索与人工裁决关联影子资格,checkpoint_only,python scripts/geo_review.py check
+BUILD-074,../DEVELOPMENT_PROGRESS.md,src/geo,复验真实文章同一运行的保留原稿链路,checkpoint_only,python scripts/geo_review.py check
+BUILD-075,../DEVELOPMENT_PROGRESS.md,src/geo,把固定证据检索差分接入工作台与运行记录,checkpoint_only,python scripts/geo_review.py check
+BUILD-076,../DEVELOPMENT_PROGRESS.md,src/geo,接入独家量化事实及版本化只读授权前置,checkpoint_only,python scripts/geo_review.py check
+BUILD-077,../DEVELOPMENT_PROGRESS.md,src/geo,实测本机回答的来源引用及证据采用,checkpoint_only,python scripts/geo_review.py check
+BUILD-078,../DEVELOPMENT_PROGRESS.md,src/geo,核对独家事实写入后的全文数值与单位冲突,checkpoint_only,python scripts/geo_review.py check
+BUILD-079,../DEVELOPMENT_PROGRESS.md,src/geo,封住无据目标问句并复核固定收益反例,checkpoint_only,python scripts/geo_review.py check
+BUILD-080,../DEVELOPMENT_PROGRESS.md,src/geo,冻结六行业文章族的五档预算切分对照,checkpoint_only,python scripts/geo_review.py check
+BUILD-081,../DEVELOPMENT_PROGRESS.md,src/geo,在同篇原稿上复算策略开启与前置顺序,checkpoint_only,python scripts/geo_review.py check
+BUILD-082,../DEVELOPMENT_PROGRESS.md,src/geo,复验同一万字长文上的实际改文与回退,checkpoint_only,python scripts/geo_review.py check
+BUILD-083,../DEVELOPMENT_PROGRESS.md,src/geo,用竞争候选和独立路径枚举复验长文规划,checkpoint_only,python scripts/geo_review.py check
+BUILD-084,../DEVELOPMENT_PROGRESS.md,src/geo,启用共同决策时间预算并验证真实负收益前置,checkpoint_only,python scripts/geo_review.py check
+BUILD-085,../DEVELOPMENT_PROGRESS.md,src/geo,复现段首代词的授权、模型分歧与独立核验边界,checkpoint_only,python scripts/geo_review.py check
+BUILD-086,../DEVELOPMENT_PROGRESS.md,src/geo,接入经人工脱敏核对的独家匿名案例,checkpoint_only,python scripts/geo_review.py check
+BUILD-087,../DEVELOPMENT_PROGRESS.md,src/geo,验证参数表的逐行原文投影,checkpoint_only,python scripts/geo_review.py check
+BUILD-088,../DEVELOPMENT_PROGRESS.md,src/geo,接入参数表的独立整稿核验,checkpoint_only,python scripts/geo_review.py check
+BUILD-089,../DEVELOPMENT_PROGRESS.md,src/geo,在候选审核显示参数表逐行原句,checkpoint_only,python scripts/geo_review.py check
+BUILD-090,../DEVELOPMENT_PROGRESS.md,src/geo,拦截参数表注的主体与数值错绑,checkpoint_only,python scripts/geo_review.py check
+BUILD-091,../DEVELOPMENT_PROGRESS.md,src/geo,独立核验表注与授权原表行,checkpoint_only,python scripts/geo_review.py check
+BUILD-092,../DEVELOPMENT_PROGRESS.md,src/geo,完成工况表注工作台接线,checkpoint_only,python scripts/geo_review.py check
+BUILD-093,../DEVELOPMENT_PROGRESS.md,src/geo,接入多指标参数表及逐格核验,checkpoint_only,python scripts/geo_review.py check
+BUILD-094,../DEVELOPMENT_PROGRESS.md,src/geo,关联跨段事实与有效来源,checkpoint_only,python scripts/geo_review.py check
+BUILD-095,../DEVELOPMENT_PROGRESS.md,src/geo,审计执行器并接入授权定义句,checkpoint_only,python scripts/geo_review.py check
+BUILD-096,../DEVELOPMENT_PROGRESS.md,src/geo,扩展真实正文搜索及共享预算,checkpoint_only,python scripts/geo_review.py check
+BUILD-097,../DEVELOPMENT_PROGRESS.md,src/geo,登记收益证据并复算反操纵,checkpoint_only,python scripts/geo_review.py check
+BUILD-098,../DEVELOPMENT_PROGRESS.md,src/geo,冻结六行业 GEO 合成基准,checkpoint_only,python scripts/geo_review.py check
+BUILD-099,../DEVELOPMENT_PROGRESS.md,src/geo,完成八组离线全链路对照,checkpoint_only,python scripts/geo_review.py check
+BUILD-100,../DEVELOPMENT_PROGRESS.md,src/geo,登记第一次系统综合验收,checkpoint_only,python scripts/geo_review.py check
+BUILD-101,../DEVELOPMENT_PROGRESS.md,src/geo,登记查询核验实测和后续工作,checkpoint_only,python scripts/geo_review.py check
+BUILD-102,../DEVELOPMENT_PROGRESS.md,src/geo,登记多指标表注结果与问答队列,checkpoint_only,python scripts/geo_review.py check
+BUILD-103,../DEVELOPMENT_PROGRESS.md,src/geo,完成正文问答和参数摘要验收,checkpoint_only,python scripts/geo_review.py check
+BUILD-104,../DEVELOPMENT_PROGRESS.md,src/geo,登记多源规划和撤权复验,checkpoint_only,python scripts/geo_review.py check
+BUILD-105,panel-build105-protocol.md,src/geo,登记离线对照与缺失人工标签,checkpoint_only,python scripts/geo_review.py check
+BUILD-106,../DEVELOPMENT_PROGRESS.md,src/geo,登记地点问答验收与独立评审队列,checkpoint_only,python scripts/geo_review.py check
+BUILD-107,../DEVELOPMENT_PROGRESS.md,src/geo,登记独立评审验收与漂移队列,checkpoint_only,python scripts/geo_review.py check
+BUILD-108,../DEVELOPMENT_PROGRESS.md,src/geo,登记漂移复验与影子快照队列,checkpoint_only,python scripts/geo_review.py check
+BUILD-109,../DEVELOPMENT_PROGRESS.md,src/geo,登记影子快照恢复与负载队列,checkpoint_only,python scripts/geo_review.py check
+BUILD-110,../DEVELOPMENT_PROGRESS.md,src/geo,验收精确源码回归和三分钟工作台负载,checkpoint_only,python scripts/geo_review.py check
+BUILD-111,../DEVELOPMENT_PROGRESS.md,src/geo,登记切分隔离以及影子审批任务,checkpoint_only,python scripts/geo_review.py check
+BUILD-112,../DEVELOPMENT_PROGRESS.md,src/geo,登记影子审批和检索复核队列,checkpoint_only,python scripts/geo_review.py check
+BUILD-113,../DEVELOPMENT_PROGRESS.md,src/geo,登记检索视图回退和改稿证据,checkpoint_only,python scripts/geo_review.py check
+BUILD-114,../DEVELOPMENT_PROGRESS.md,src/geo,登记实际改稿的可辨识范围,checkpoint_only,python scripts/geo_review.py check
+BUILD-116,../DEVELOPMENT_PROGRESS.md,src/geo,逐题复盘冻结零收益与证据排名,checkpoint_only,python scripts/geo_review.py check
+BUILD-117,../DEVELOPMENT_PROGRESS.md,src/geo,登记数据来源分层和待验范围,checkpoint_only,python scripts/geo_review.py check
+BUILD-118,../DEVELOPMENT_PROGRESS.md,src/geo,登记模型审计与本机对照,checkpoint_only,python scripts/geo_review.py check
+BUILD-119,../DEVELOPMENT_PROGRESS.md,src/geo,登记两套实验协议与回读结果,checkpoint_only,python scripts/geo_review.py check
+BUILD-120,../DEVELOPMENT_PROGRESS.md,src/geo,登记真实浏览器和迁移回退,checkpoint_only,python scripts/geo_review.py check
+BUILD-121,../DEVELOPMENT_PROGRESS.md,src/geo,登记逐策略初筛和真实改稿边界,checkpoint_only,python scripts/geo_review.py check
+BUILD-122,../DEVELOPMENT_PROGRESS.md,src/geo,登记查询来源与独立数据范围,checkpoint_only,python scripts/geo_review.py check
+BUILD-123,../DEVELOPMENT_PROGRESS.md,src/geo,登记第十五阶段工程队列,checkpoint_only,python scripts/geo_review.py check
+BUILD-124,family-statistics-build124.md,src/geo,登记同视图统计与测试边界,checkpoint_only,python scripts/geo_review.py check
+BUILD-125,../DEVELOPMENT_PROGRESS.md,src/geo,登记源核对、实测和许可边界,checkpoint_only,python scripts/geo_review.py check
+BUILD-126,controls-build126.md,src/geo,分开记录四项诊断验收,checkpoint_only,python scripts/geo_review.py check
+BUILD-127,../DEVELOPMENT_PROGRESS.md,src/geo,登记真实评测分母和缺测,checkpoint_only,python scripts/geo_review.py check
+BUILD-128,conclusion-anchor-build128.md,src/geo,登记候选可用性及核验停点,checkpoint_only,python scripts/geo_review.py check
+BUILD-129,real-state-planning-build129.md,src/geo,登记单步和多轮真实对照,checkpoint_only,python scripts/geo_review.py check
+BUILD-130,feedback-build130.md,src/geo,登记影子数据与生命周期资格,checkpoint_only,python scripts/geo_review.py check
+BUILD-131,gain-calibration-build131.md,src/geo,登记观测收益及事前保守预测,checkpoint_only,python scripts/geo_review.py check
+BUILD-132,factorial-build132.md,src/geo,登记组合顺序与未执行分母,checkpoint_only,python scripts/geo_review.py check
+BUILD-133,duretrieval-build133.md,src/geo,登记中文检索基准及供数边界,checkpoint_only,python scripts/geo_review.py check
+BUILD-134,../DEVELOPMENT_PROGRESS.md,src/geo,登记独立人工资格和科研验收,checkpoint_only,python scripts/geo_review.py check
+BUILD-135,mdn-strategy-build135.md,src/geo,更新正式策略通过数量与研究边界,checkpoint_only,python scripts/geo_review.py check
+BUILD-136,../DEVELOPMENT_PROGRESS.md,src/geo,登记独立预览和精确全量基线,checkpoint_only,python scripts/geo_review.py check
+BUILD-137,registry-leakage-build137.md,src/geo,汇总第十五阶段交付和待证据事项,checkpoint_only,python scripts/geo_review.py check
+BUILD-138,epa-comparison-build138.md,src/geo,比较公开参数表与工况表注的引文效果,checkpoint_only,python scripts/geo_review.py check
+BUILD-139,../DEVELOPMENT_PROGRESS.md,src/geo,实测三种盲化多来源竞争协议,checkpoint_only,python scripts/geo_review.py check
+BUILD-140,../DEVELOPMENT_PROGRESS.md,src/geo,冻结自然文章语料与困难集,checkpoint_only,python scripts/geo_review.py check
+BUILD-141,../DEVELOPMENT_PROGRESS.md,src/geo,复核正式自动选稿与单策略对照,checkpoint_only,python scripts/geo_review.py check
+BUILD-142,../DEVELOPMENT_PROGRESS.md,src/geo,重放引文与字面采用指标,checkpoint_only,python scripts/geo_review.py check
+BUILD-143,../DEVELOPMENT_PROGRESS.md,src/geo,核对组合约束并重放九种规划,checkpoint_only,python scripts/geo_review.py check
+BUILD-144,../DEVELOPMENT_PROGRESS.md,src/geo,复核互斥留出影子收益,checkpoint_only,python scripts/geo_review.py check
+BUILD-145,competition-acceptance-build145.md,src/geo,核对全部七十个完整留出文档,checkpoint_only,python scripts/geo_review.py check
+BUILD-146,core-optimization-audit-build146.md,src/geo,审计实际自动优化和修复围栏误改,checkpoint_only,python scripts/geo_review.py check
+BUILD-147,../DEVELOPMENT_PROGRESS.md,src/geo,建立原文区间智能诊断,checkpoint_only,python scripts/geo_review.py check
+BUILD-148,../DEVELOPMENT_PROGRESS.md,src/geo,按作用域生成独立编辑机会,checkpoint_only,python scripts/geo_review.py check
+BUILD-149,../DEVELOPMENT_PROGRESS.md,src/geo,接通保真授权与本机语义候选轨道,checkpoint_only,python scripts/geo_review.py check
+BUILD-150,../DEVELOPMENT_PROGRESS.md,src/geo,核对五条策略的原文状态槽,checkpoint_only,python scripts/geo_review.py check
+BUILD-151,../DEVELOPMENT_PROGRESS.md,src/geo,回放语义事实和限定守卫,checkpoint_only,python scripts/geo_review.py check
+BUILD-152,../DEVELOPMENT_PROGRESS.md,src/geo,实测独立自然摘录的六臂优化,checkpoint_only,python scripts/geo_review.py check
+BUILD-153,../DEVELOPMENT_PROGRESS.md,src/geo,交付完整文章候选及核验对照,checkpoint_only,python scripts/geo_review.py check
+BUILD-154,core-optimization-acceptance-build154.md,src/geo,验收影子决策和可辨识收益,checkpoint_only,python scripts/geo_review.py check
+BUILD-155,autonomous-rd-checkpoint.md,src/geo/build_planning,分离私有镜像与公开研究白名单,checkpoint_only,python scripts/geo_review.py check
+BUILD-156,autonomous-path-audit-build156.md,src/geo/build_planning,区分正式入口和实际执行,checkpoint_only,python scripts/geo_review.py check
+BUILD-157,autonomous-design-crosswalk-build157.md,src/geo/build_planning,核对冻结研究与工程差异,checkpoint_only,python scripts/geo_review.py check
+BUILD-158,autonomous-experiment-audit-build158.md,src/geo/build_planning,修正复核中的独立样本表述,checkpoint_only,python scripts/geo_review.py check
+BUILD-159,autonomous-semantic-audit-build159.md,src/geo/build_planning,重放真实语义改稿的首个失败闸,checkpoint_only,python scripts/geo_review.py check
+BUILD-160,autonomous-rd-checkpoint.md,src/geo/build_planning,增加无损文档位置投影,checkpoint_only,python scripts/geo_review.py check
+BUILD-161,autonomous-rd-checkpoint.md,src/geo/build_planning,增加带原文位置的多标签分类,checkpoint_only,python scripts/geo_review.py check
+BUILD-163,autonomous-rd-checkpoint.md,src/geo/build_planning,增加查询子问题与显式需求,checkpoint_only,python scripts/geo_review.py check
+BUILD-165,autonomous-rd-checkpoint.md,src/geo/build_planning,扩展并分离新诊断线索,checkpoint_only,python scripts/geo_review.py check
+BUILD-166,autonomous-rd-checkpoint.md,src/geo/build_planning,对齐事实和机会进出工作台,checkpoint_only,python scripts/geo_review.py check
+BUILD-167,autonomous-rd-checkpoint.md,src/geo/build_planning,复诊旧队列并冻结三十个新全文,checkpoint_only,python scripts/geo_review.py check
+BUILD-168,autonomous-rd-checkpoint.md,src/geo/build_planning,连结六十二项操作的真实路由,checkpoint_only,python scripts/geo_review.py check
+BUILD-171,autonomous-rd-checkpoint.md,src/geo/build_planning,检查点，独立指标未定位,checkpoint_only,python scripts/geo_review.py check
+BUILD-176,autonomous-rd-checkpoint.md,src/geo/build_planning,检查点，独立指标未定位,checkpoint_only,python scripts/geo_review.py check
+BUILD-177,autonomous-rd-checkpoint.md,src/geo/build_planning,冻结真实中文文章并验证安全多候选,checkpoint_only,python scripts/geo_review.py check
+BUILD-178,autonomous-rd-checkpoint.md,src/geo/build_planning,单列语义核验层及硬门分流,checkpoint_only,python scripts/geo_review.py check
+BUILD-179,autonomous-rd-checkpoint.md,src/geo/build_planning,实测本机独立中文推断,checkpoint_only,python scripts/geo_review.py check
+BUILD-180,autonomous-rd-checkpoint.md,src/geo/build_planning,真实改写绑定原文关键片段,checkpoint_only,python scripts/geo_review.py check
+BUILD-181,autonomous-rd-checkpoint.md,src/geo/build_planning,比较中文反例和模型单独判定,checkpoint_only,python scripts/geo_review.py check
+BUILD-182,autonomous-rd-checkpoint.md,src/geo/build_planning,说明语义核验误拒和自然金标缺口,checkpoint_only,python scripts/geo_review.py check
+BUILD-183,autonomous-rd-checkpoint.md,src/geo/build_planning,检查点，独立指标未定位,checkpoint_only,python scripts/geo_review.py check
+BUILD-184,autonomous-rd-checkpoint.md,src/geo/build_planning,检查点，独立指标未定位,checkpoint_only,python scripts/geo_review.py check
+BUILD-185,autonomous-rd-checkpoint.md,src/geo/build_planning,检查点，独立指标未定位,checkpoint_only,python scripts/geo_review.py check
+BUILD-187,autonomous-rd-checkpoint.md,src/geo/build_planning,检查点，独立指标未定位,checkpoint_only,python scripts/geo_review.py check
+BUILD-189,autonomous-rd-checkpoint.md,src/geo/build_planning,检查点，独立指标未定位,checkpoint_only,python scripts/geo_review.py check
+BUILD-190,autonomous-rd-checkpoint.md,src/geo/build_planning,检查点，独立指标未定位,checkpoint_only,python scripts/geo_review.py check
+BUILD-191,autonomous-rd-checkpoint.md,src/geo/build_planning,检查点，独立指标未定位,checkpoint_only,python scripts/geo_review.py check
+BUILD-192,autonomous-rd-checkpoint.md,src/geo/build_planning,检查点，独立指标未定位,checkpoint_only,python scripts/geo_review.py check
+BUILD-193,autonomous-rd-checkpoint.md,src/geo/build_planning,检查点，独立指标未定位,checkpoint_only,python scripts/geo_review.py check
+BUILD-194,autonomous-rd-checkpoint.md,src/geo/build_planning,检查点，独立指标未定位,checkpoint_only,python scripts/geo_review.py check
+BUILD-195,autonomous-rd-checkpoint.md,src/geo/build_planning,研究状态依赖绑定原证据和撤权,checkpoint_only,python scripts/geo_review.py check
+BUILD-196,autonomous-rd-checkpoint.md,src/geo/build_planning,检查点，独立指标未定位,checkpoint_only,python scripts/geo_review.py check
+BUILD-197,autonomous-rd-checkpoint.md,src/geo/build_planning,检查点，独立指标未定位,checkpoint_only,python scripts/geo_review.py check
+BUILD-199,autonomous-rd-checkpoint.md,src/geo/build_planning,检查点，独立指标未定位,checkpoint_only,python scripts/geo_review.py check
+BUILD-200,autonomous-rd-checkpoint.md,src/geo/build_planning,实测具有区分度的真实文档分支,checkpoint_only,python scripts/geo_review.py check
+BUILD-202,autonomous-rd-checkpoint.md,src/geo/build_planning,绑定时点的影子反馈与文章族统计,checkpoint_only,python scripts/geo_review.py check
+BUILD-204,autonomous-rd-checkpoint.md,src/geo/build_planning,划分互斥文章族的策略价值回放,checkpoint_only,python scripts/geo_review.py check
+BUILD-205,autonomous-rd-checkpoint.md,src/geo/build_planning,检查点，独立指标未定位,checkpoint_only,python scripts/geo_review.py check
+BUILD-208,autonomous-rd-checkpoint.md,src/geo/build_planning,回放十类生命周期漂移场景,checkpoint_only,python scripts/geo_review.py check
+BUILD-209,autonomous-rd-checkpoint.md,src/geo/build_planning,从真实负收益生成待验研究卡,checkpoint_only,python scripts/geo_review.py check
+BUILD-211,autonomous-rd-checkpoint.md,src/geo/build_planning,检查点，独立指标未定位,checkpoint_only,python scripts/geo_review.py check
+BUILD-212,autonomous-rd-checkpoint.md,src/geo/build_planning,检查点，独立指标未定位,checkpoint_only,python scripts/geo_review.py check
+BUILD-213,autonomous-rd-checkpoint.md,src/geo/build_planning,检查点，独立指标未定位,checkpoint_only,python scripts/geo_review.py check
+BUILD-214,autonomous-rd-checkpoint.md,src/geo/build_planning,检查点，独立指标未定位,checkpoint_only,python scripts/geo_review.py check
+BUILD-215,autonomous-rd-checkpoint.md,src/geo/build_planning,本机复现入口增量检查点,checkpoint_only,python scripts/geo_review.py check
+BUILD-218,autonomous-rd-checkpoint.md,src/geo/build_planning,把生成续跑缓存绑定到冻结实验,checkpoint_only,python scripts/geo_review.py check
+BUILD-219,autonomous-rd-checkpoint.md,src/geo/build_planning,检查点，独立指标未定位,checkpoint_only,python scripts/geo_review.py check
+BUILD-221,rd2-reproduction.md,scripts/rd2_audit225.py,至 222 约束章节选段并复核语义改稿事实保留,checkpoint_only,python scripts/geo_review.py check
+BUILD-222,section-review-build222.md,scripts/rd2_audit225.py,检查点，独立指标未定位,checkpoint_only,python scripts/geo_review.py check
+BUILD-223,clause-controls-build223.md,scripts/rd2_audit225.py,实测句内受限改写与中文数量反例,checkpoint_only,python scripts/geo_review.py check
+BUILD-224,han-counts-build224.md,scripts/rd2_audit225.py,区分中文数量歧义并核对显式主体归属,checkpoint_only,python scripts/geo_review.py check
+BUILD-225,rd2-audit225.md,scripts/rd2_audit225.py,复测正式自动计划并按证据拆分留用损失,checkpoint_only,python scripts/geo_review.py check
+BUILD-233,rd2-reproduction.md,scripts/rd2_audit225.py,扩展原文事实血缘与并列数量调序影子核验,checkpoint_only,python scripts/geo_review.py check
+BUILD-243,rd2-reproduction.md,scripts/rd2_audit225.py,在工作台按保护范围对照局部候选,checkpoint_only,python scripts/geo_review.py check
+BUILD-251,rd2-reproduction.md,scripts/rd2_audit225.py,对照本地润色与受约束改写的实际回执,checkpoint_only,python scripts/geo_review.py check
+BUILD-263,rd2-reproduction.md,scripts/rd2_audit225.py,固定默认独立推理批次并隔离缓存,checkpoint_only,python scripts/geo_review.py check
+BUILD-271,rd2-visibility271.md,scripts/rd2_audit225.py,按文章族复测三种切分与五档预算,checkpoint_only,python scripts/geo_review.py check
+BUILD-279,rd2-reproduction.md,scripts/rd2_audit225.py,区分跨段证据损失并隔离规划标签,checkpoint_only,python scripts/geo_review.py check
+BUILD-287,rd2-reproduction.md,scripts/rd2_audit225.py,隔离历史邻例与留后回放并核验晋级限制,checkpoint_only,python scripts/geo_review.py check
+BUILD-293,rd2-reproduction.md,scripts/rd2_audit225.py,复核双模型协议偏差与严格外框解析,checkpoint_only,python scripts/geo_review.py check
+BUILD-297,rd2-reproduction.md,scripts/rd2_audit225.py,支持脱离 Git 历史的源码包独立复现,checkpoint_only,python scripts/geo_review.py check
+BUILD-300,rd2-reproduction.md,scripts/rd2_audit225.py,增加语义关系风险提示并验证引文损失,checkpoint_only,python scripts/geo_review.py check
+BUILD-301,rd3-reproduction.md,scripts/rd3_runner.py,逐篇核对正式退出与研究候选来源,checkpoint_only,python scripts/geo_review.py check
+BUILD-309,rd3-literature309.md,scripts/rd3_runner.py,绑定实验基线输入并核对七个研究仓库,checkpoint_only,python scripts/geo_review.py check
+BUILD-317,rd3-reproduction.md,scripts/rd3_runner.py,按版本投影文内证据并隔离正文问题与评价标签,checkpoint_only,python scripts/geo_review.py check
+BUILD-327,rd3-reproduction.md,scripts/rd3_runner.py,让正文证据驱动隔离候选并逐项核对字节范围,checkpoint_only,python scripts/geo_review.py check
+BUILD-337,rd3-reproduction.md,scripts/rd3_runner.py,串行执行双模型正文编辑与独立核验,checkpoint_only,python scripts/geo_review.py check
+BUILD-351,rd3-reproduction.md,scripts/rd3_runner.py,对比成对语义反例的整稿审查与双向蕴含,checkpoint_only,python scripts/geo_review.py check
+BUILD-361,rd3-reproduction.md,scripts/rd3_runner.py,分离句级覆盖、上下文损失和查询回显效应,checkpoint_only,python scripts/geo_review.py check
+BUILD-371,rd3-reproduction.md,scripts/rd3_runner.py,分离多来源回答、证据采用和引用归属,checkpoint_only,python scripts/geo_review.py check
+BUILD-383,rd3-reproduction.md,scripts/rd3_runner.py,用同一批原文及两种问答测量规划差距,checkpoint_only,python scripts/geo_review.py check
+BUILD-390,rd3-reproduction.md,scripts/rd3_runner.py,按文章族隔离收益预测与策略证据账本,checkpoint_only,python scripts/geo_review.py check
+BUILD-395,rd3-reproduction.md,scripts/rd3_runner.py,将依赖顺序的调序送审并检验引用评分漏洞,checkpoint_only,python scripts/geo_review.py check
+BUILD-398,rd3-reproduction.md,scripts/rd3_runner.py,接入只读正文证据审查和工作台导出,checkpoint_only,python scripts/geo_review.py check
+BUILD-399,rd3-reproduction.md,scripts/rd3_runner.py,分离歧义送审与跨问题保护的代价,checkpoint_only,python scripts/geo_review.py check
+BUILD-400,rd3-reproduction.md,scripts/rd3_runner.py,固化第三轮复现入口与证据边界,checkpoint_only,python scripts/geo_review.py check
+BUILD-401,rd3-transfer401.md,scripts/rd3_runner.py,核对新页面迁移及最终包独立回归,checkpoint_only,python scripts/geo_review.py check
+BUILD-402,RD4.md,scripts/rd4_planning474.py,按族重建第三轮配对和十处构题错配,checkpoint_only,python scripts/geo_review.py check
+BUILD-421,RD4.md,scripts/rd4_planning474.py,按族配对复算多问题干预和负迁移,checkpoint_only,python scripts/geo_review.py check
+BUILD-431,RD4.md,scripts/rd4_planning474.py,分离文章投影与问题标注并固定来源版本,checkpoint_only,python scripts/geo_review.py check
+BUILD-441,RD4.md,scripts/rd4_planning474.py,接入证据绑定计划和双模型局部重写,checkpoint_only,python scripts/geo_review.py check
+BUILD-453,RD4.md,scripts/rd4_planning474.py,复查双向蕴含误判并核对条件关系,checkpoint_only,python scripts/geo_review.py check
+BUILD-463,RD4.md,scripts/rd4_planning474.py,对比多来源向量检索与预算竞争,checkpoint_only,python scripts/geo_review.py check
+BUILD-468,RD4.md,scripts/rd4_planning474.py,检查点，独立指标未定位,checkpoint_only,python scripts/geo_review.py check
+BUILD-471,RD4.md,scripts/rd4_planning474.py,核对双模型回答与引用采用,checkpoint_only,python scripts/geo_review.py check
+BUILD-474,RD4.md,scripts/rd4_planning474.py,用可逆标注的实测结果比较两步选择,checkpoint_only,python scripts/geo_review.py check
+BUILD-483,RD4.md,scripts/rd4_planning474.py,分离族留出与跨来源影子回放,checkpoint_only,python scripts/geo_review.py check
+BUILD-496,RD4.md,scripts/rd4_planning474.py,工作台多查询试验连接本机计划改写与复核,checkpoint_only,python scripts/geo_review.py check
+BUILD-500,RD4.md,scripts/rd4_planning474.py,检查点，独立指标未定位,checkpoint_only,python scripts/geo_review.py check
+BUILD-501,RD4.md,scripts/rd4_planning474.py,记录独立全量验收与交叉裁判误判,checkpoint_only,python scripts/geo_review.py check

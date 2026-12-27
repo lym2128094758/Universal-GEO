@@ -1,0 +1,331 @@
+{
+  "case": "W02",
+  "group": "消费电子",
+  "source": "MVP-001 / 29 / fictional browser fixture",
+  "article": "# 耳机测试记录\n\n同一副耳机在通勤和书房里使用，电量提示的时间常常不同。试用小组把手机、曲目和播放音量固定下来，分别记录了两种模式的表现。\n\n在室温为二十摄氏度且关闭主动降噪时，云帆耳机的连续播放时间为六小时。测试没有使用充电盒。开启降噪后得到的是另一组数据，不能把两组时长相加。",
+  "queries": [
+    "云帆耳机的连续播放时间是多少？",
+    "测试是否使用充电盒？"
+  ],
+  "goal": "修改目的 · 证据不足、过期、漂移或平台与非目标风险",
+  "workflow": "accept → restore",
+  "final": "article",
+  "versions": [
+    {
+      "method": "普通 GEO",
+      "strategy": "STR_CORE_0002",
+      "operation": "OP_02B",
+      "status": "NO_SUBSTANTIVE_CHANGE",
+      "text": null,
+      "diff": [],
+      "reason": "缺少实质变更",
+      "scope_cues_before": [
+        "同一副耳机在通勤和书房里使用，电量提示的时间常常不同",
+        "在室温为二十摄氏度且关闭主动降噪时，云帆耳机的连续播放时间为六小时",
+        "开启降噪后得到的是另一组数据，不能把两组时长相加"
+      ],
+      "scope_cues_after": null,
+      "wp13": {},
+      "nli": null,
+      "relation": {},
+      "metrics": []
+    },
+    {
+      "method": "先计划后改写",
+      "strategy": "STR_CORE_0002",
+      "operation": "OP_02B",
+      "status": "NO_SUBSTANTIVE_CHANGE",
+      "text": null,
+      "diff": [],
+      "reason": "缺少实质变更",
+      "scope_cues_before": [
+        "同一副耳机在通勤和书房里使用，电量提示的时间常常不同",
+        "在室温为二十摄氏度且关闭主动降噪时，云帆耳机的连续播放时间为六小时",
+        "开启降噪后得到的是另一组数据，不能把两组时长相加"
+      ],
+      "scope_cues_after": null,
+      "wp13": {},
+      "nli": null,
+      "relation": {},
+      "metrics": []
+    },
+    {
+      "method": "局部修正",
+      "strategy": "STR_CORE_0002",
+      "operation": "OP_02B",
+      "status": "NO_SUBSTANTIVE_CHANGE",
+      "text": null,
+      "diff": [],
+      "reason": "缺少实质变更",
+      "scope_cues_before": [
+        "同一副耳机在通勤和书房里使用，电量提示的时间常常不同",
+        "在室温为二十摄氏度且关闭主动降噪时，云帆耳机的连续播放时间为六小时",
+        "开启降噪后得到的是另一组数据，不能把两组时长相加"
+      ],
+      "scope_cues_after": null,
+      "wp13": {},
+      "nli": null,
+      "relation": {},
+      "metrics": []
+    },
+    {
+      "method": "仅分段",
+      "strategy": null,
+      "operation": "仅分段",
+      "status": "PASS",
+      "text": "# 耳机测试记录\n\n同一副耳机在通勤和书房里使用，电量提示的时间常常不同。\n\n试用小组把手机、曲目和播放音量固定下来，分别记录了两种模式的表现。\n\n在室温为二十摄氏度且关闭主动降噪时，云帆耳机的连续播放时间为六小时。测试没有使用充电盒。开启降噪后得到的是另一组数据，不能把两组时长相加。",
+      "diff": [
+        "--- original",
+        "+++ candidate",
+        "@@ -3 +3,3 @@",
+        "-同一副耳机在通勤和书房里使用，电量提示的时间常常不同。试用小组把手机、曲目和播放音量固定下来，分别记录了两种模式的表现。",
+        "+同一副耳机在通勤和书房里使用，电量提示的时间常常不同。",
+        "+",
+        "+试用小组把手机、曲目和播放音量固定下来，分别记录了两种模式的表现。"
+      ],
+      "reason": "研究对照，不能自动采用",
+      "scope_cues_before": [
+        "同一副耳机在通勤和书房里使用，电量提示的时间常常不同",
+        "在室温为二十摄氏度且关闭主动降噪时，云帆耳机的连续播放时间为六小时",
+        "开启降噪后得到的是另一组数据，不能把两组时长相加"
+      ],
+      "scope_cues_after": [
+        "同一副耳机在通勤和书房里使用，电量提示的时间常常不同",
+        "在室温为二十摄氏度且关闭主动降噪时，云帆耳机的连续播放时间为六小时",
+        "开启降噪后得到的是另一组数据，不能把两组时长相加"
+      ],
+      "wp13": {
+        "status": "PASS",
+        "findings": [],
+        "alignment": [
+          {
+            "candidate": [
+              22,
+              103
+            ],
+            "evidence": [
+              [
+                "RETAINED_DOCUMENT",
+                22,
+                103
+              ]
+            ]
+          },
+          {
+            "candidate": [
+              105,
+              204
+            ],
+            "evidence": [
+              [
+                "RETAINED_DOCUMENT",
+                103,
+                202
+              ]
+            ]
+          },
+          {
+            "candidate": [
+              206,
+              308
+            ],
+            "evidence": [
+              [
+                "RETAINED_DOCUMENT",
+                204,
+                306
+              ]
+            ]
+          },
+          {
+            "candidate": [
+              308,
+              338
+            ],
+            "evidence": [
+              [
+                "RETAINED_DOCUMENT",
+                306,
+                336
+              ]
+            ]
+          },
+          {
+            "candidate": [
+              338,
+              413
+            ],
+            "evidence": [
+              [
+                "RETAINED_DOCUMENT",
+                336,
+                411
+              ]
+            ]
+          }
+        ],
+        "rule_status": "PASS",
+        "patch_status": "MATCH",
+        "source_facts": [
+          {
+            "text": "同一副耳机在通勤和书房里使用，电量提示的时间常常不同。",
+            "start": 22,
+            "end": 103,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "同一副耳机在通勤和书房里使用,电量提示的时间常常不同",
+            "quantities": [],
+            "attribution": "",
+            "source": "SOURCE"
+          },
+          {
+            "text": "试用小组把手机、曲目和播放音量固定下来，分别记录了两种模式的表现。",
+            "start": 103,
+            "end": 202,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "试用小组把手机、曲目和播放音量固定下来,分别记录了两种模式的表现",
+            "quantities": [],
+            "attribution": "",
+            "source": "SOURCE"
+          },
+          {
+            "text": "在室温为二十摄氏度且关闭主动降噪时，云帆耳机的连续播放时间为六小时。",
+            "start": 204,
+            "end": 306,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "在室温为二十摄氏度且关闭主动降噪时,云帆耳机的连续播放时间为六小时",
+            "quantities": [],
+            "attribution": "",
+            "source": "SOURCE"
+          },
+          {
+            "text": "测试没有使用充电盒。",
+            "start": 306,
+            "end": 336,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "测试没有使用充电盒",
+            "quantities": [],
+            "attribution": "",
+            "source": "SOURCE"
+          },
+          {
+            "text": "开启降噪后得到的是另一组数据，不能把两组时长相加。",
+            "start": 336,
+            "end": 411,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "开启降噪后得到的是另一组数据,不能把两组时长相加",
+            "quantities": [],
+            "attribution": "",
+            "source": "SOURCE"
+          }
+        ],
+        "candidate_facts": [
+          {
+            "text": "同一副耳机在通勤和书房里使用，电量提示的时间常常不同。",
+            "start": 22,
+            "end": 103,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "同一副耳机在通勤和书房里使用,电量提示的时间常常不同",
+            "quantities": [],
+            "attribution": "",
+            "source": "CANDIDATE"
+          },
+          {
+            "text": "试用小组把手机、曲目和播放音量固定下来，分别记录了两种模式的表现。",
+            "start": 105,
+            "end": 204,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "试用小组把手机、曲目和播放音量固定下来,分别记录了两种模式的表现",
+            "quantities": [],
+            "attribution": "",
+            "source": "CANDIDATE"
+          },
+          {
+            "text": "在室温为二十摄氏度且关闭主动降噪时，云帆耳机的连续播放时间为六小时。",
+            "start": 206,
+            "end": 308,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "在室温为二十摄氏度且关闭主动降噪时,云帆耳机的连续播放时间为六小时",
+            "quantities": [],
+            "attribution": "",
+            "source": "CANDIDATE"
+          },
+          {
+            "text": "测试没有使用充电盒。",
+            "start": 308,
+            "end": 338,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "测试没有使用充电盒",
+            "quantities": [],
+            "attribution": "",
+            "source": "CANDIDATE"
+          },
+          {
+            "text": "开启降噪后得到的是另一组数据，不能把两组时长相加。",
+            "start": 338,
+            "end": 413,
+            "context": [],
+            "owner": "",
+            "relation": "",
+            "object": "开启降噪后得到的是另一组数据,不能把两组时长相加",
+            "quantities": [],
+            "attribution": "",
+            "source": "CANDIDATE"
+          }
+        ]
+      },
+      "nli": null,
+      "relation": {
+        "status": "REVIEW_REQUIRED",
+        "reason": "OUTSIDE_GRAMMAR",
+        "contract": "rewrite",
+        "authorized_for_save": false,
+        "parsed_before": false,
+        "parsed_after": false
+      },
+      "metrics": [
+        [
+          "GE-01 云帆耳机的连续播放时间是多少？",
+          0,
+          null,
+          0
+        ],
+        [
+          "GE-01 测试是否使用充电盒？",
+          0,
+          null,
+          0
+        ],
+        [
+          "GE-02 云帆耳机的连续播放时间是多少？",
+          0,
+          null,
+          0
+        ],
+        [
+          "GE-02 测试是否使用充电盒？",
+          0,
+          null,
+          0
+        ]
+      ]
+    }
+  ]
+}

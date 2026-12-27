@@ -1,0 +1,74 @@
+[
+  {
+    "module": "文章理解与知识库",
+    "input": "租户、文档、来源与授权",
+    "workflow": "授权校验 → 版本留存 → 分块与特征 → 证据绑定",
+    "output": "可追溯声明、查询和证据图",
+    "tables": "tenants / source_articles / article_versions / factual_claims / knowledge_document_versions / fact_candidates",
+    "code": "src/geo/studio/query_evidence.py",
+    "verified": "按版本定位和限定抽取，10 篇可诊断",
+    "interface": "网页快照导入、外部事实确认接口",
+    "simulation": "冲突场景仅隔离演练",
+    "gap": "跨来源裁决、双时态历史完整性仍需来源授权和人工判断"
+  },
+  {
+    "module": "策略执行与治理",
+    "input": "诊断、上下文、策略版本与证据",
+    "workflow": "适用条件 → 排除 → 冲突及前置 → 可执行路由",
+    "output": "受限操作集合与审批状态",
+    "tables": "geo_strategies / strategy_graph_edges / strategy_operations / strategy_research_evidence / strategy_use_policies",
+    "code": "src/geo/build_strategy/engine.py",
+    "verified": "18 条注册，42 项操作有执行器",
+    "interface": "版本更新、审核及状态迁移",
+    "simulation": "过期与重新激活回放",
+    "gap": "缺全策略自然稿可执行证明，依赖审签、版本与证据等级"
+  },
+  {
+    "module": "优化决策与收益",
+    "input": "可选动作、问题、预算与保护约束",
+    "workflow": "估分 → 冲突约束搜索 → 正文探查 → 回退",
+    "output": "计划、成本与预期收益",
+    "tables": "optimization_decision_requests / optimization_plans / optimization_plan_reviews",
+    "code": "src/geo/build_planning/search.py",
+    "verified": "276 族离线比较，MVP 87 个绑定计划",
+    "interface": "生产价值与平台权重输入",
+    "simulation": "CP-SAT、DP、组合与反事实归因",
+    "gap": "缺独立目标、实测转移和跨期收益，需同池随机对照"
+  },
+  {
+    "module": "生成与独立核验",
+    "input": "原始版本、计划、证据及锁",
+    "workflow": "局部生成 → 补丁拼装 → WP13 → NLI → 复核",
+    "output": "候选、阻断依据与原文回退",
+    "tables": "generation_runs / wp12_generation_attempts / ai_responses / retained_article_objects",
+    "code": "src/geo/studio/mvp_drafts.py",
+    "verified": "79 族实改，语义正式采用 0",
+    "interface": "复核登记、授权补充与保存接口",
+    "simulation": "合成等价与危险挑战，排版保存恢复 2 篇",
+    "gap": "需要可信签审、跨句核验、版本回滚及独立自然稿标签"
+  },
+  {
+    "module": "实验与平台观测",
+    "input": "分组、查询、候选、来源及平台快照",
+    "workflow": "随机化或配对 → 检索生成 → 归因 → 漂移监测",
+    "output": "逐题端点、区间与回访清单",
+    "tables": "controlled_experiments / ai_responses / audit_logs",
+    "code": "src/geo/build_lab/mvp_engine.py",
+    "verified": "六配置实跑，2552 行，39 份快照可解析",
+    "interface": "发布、抓取、索引及人工观测登记",
+    "simulation": "模拟突变、反操纵和功效研究",
+    "gap": "真实发布、收录和商业引用未验收，需外部授权和独立观测"
+  },
+  {
+    "module": "学习与策略发现",
+    "input": "实验反馈、证据等级、授权范围",
+    "workflow": "分族 → 影子更新 → 失效检测 → 人工晋级",
+    "output": "研究建议与待复验策略",
+    "tables": "strategy_transition_evidence / geo_strategies / audit_logs",
+    "code": "src/geo/build_learning/research.py",
+    "verified": "同源及跨来源回放，业务入训 0",
+    "interface": "审批、归档、撤回及再验证",
+    "simulation": "离线反馈、漂移警报、策略发现",
+    "gap": "缺长期反馈、独立验证与可回滚在线更新，未经人工审批不晋级"
+  }
+]
