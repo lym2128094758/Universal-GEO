@@ -1,0 +1,61 @@
+{
+  "schema": "competition-natural-freeze-v1",
+  "natural_excerpt_families": {
+    "held_out": 70,
+    "development": 30
+  },
+  "human_authored_comprehension_queries": {
+    "held_out": 210,
+    "development": 90
+  },
+  "unique_competitor_excerpt_families": {
+    "held_out": 1000,
+    "development": 1000
+  },
+  "competitor_sources": {
+    "cmrc": 1973,
+    "miracl": 27
+  },
+  "full_article_families_separate": {
+    "held_out": 70,
+    "development": 30
+  },
+  "full_markdown_catalog_records": 1063,
+  "full_article_revision": "958911e",
+  "near_duplicate_audit_mdn": {
+    "near_duplicate_candidate_pairs": 11
+  },
+  "excluded_prior_cmrc_target_families": 12,
+  "prior_mdn_slugs_excluded_where_present": 43,
+  "difficulty_only_from_original": {
+    "ALL_ANNOTATED_SPANS_IN_BACK_HALF": 88,
+    "OUTSIDE_TOP5": 5
+  },
+  "challenge_query_count": 92,
+  "lexical_intent_candidates_unreviewed": {
+    "FACTUAL_UNAUDITED": 299,
+    "COMPARISON": 1
+  },
+  "fully_labeled_ten_intents": false,
+  "verified_industry_domains": [
+    "software_technical_documentation"
+  ],
+  "hashed_local_artifacts": {
+    "excerpt-competitors.jsonl": {
+      "file_sha256": "7996fcfd16dc5fddc20ed4981e4e8337759488903a9c4dfab7a85036db622daa"
+    },
+    "excerpt-queries.jsonl": {
+      "file_sha256": "ef503a0d28ad7e4deabe746bec80cb2c4132e6b4401fc89294dd84f631cc5484"
+    },
+    "excerpt-targets.jsonl": {
+      "file_sha256": "e697ba1ba0ddf557d67eeeef46b89dfafa15a9f3c8c99ea28eadfeb6fef04b65"
+    },
+    "full-article-catalog.jsonl": {
+      "file_sha256": "c24f1e99a691aad3aa92c775fd6accf3e19e98f19ab2d4babc57b8757197ca3d"
+    },
+    "full-article-targets.jsonl": {
+      "file_sha256": "0d0dbe3de0419db80d8025e3486a6258d8bddb177f6f0d31d1bc61522d70fc8d"
+    }
+  },
+  "relevance_boundary": "CMRC labeled target only; unjudged rivals and cross-source completeness unknown"
+}

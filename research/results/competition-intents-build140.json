@@ -1,0 +1,17 @@
+{
+  "challenge_rows": 10,
+  "intents": [
+    "AUDIENCE",
+    "CONDITION",
+    "FACT",
+    "MULTI_PROPERTY",
+    "MULTI_SOURCE",
+    "MULTI_SPAN",
+    "NO_ANSWER_IN_FIXED_SOURCE",
+    "PRICE",
+    "RECOMMENDATION",
+    "REVERSE_CONDITION"
+  ],
+  "natural_questions_modified": 0,
+  "added_to_holdout_denominator": 0
+}
