@@ -1,0 +1,19 @@
+{
+  "source_model": "MoritzLaurer/mDeBERTa-v3-base-xnli-multilingual-nli-2mil7",
+  "revision_prefix": "b5113eb",
+  "artifact_license": "MIT",
+  "precision": "PUBLISHER_ONNX_DYNAMIC_QUANTIZED",
+  "device": "CPU",
+  "local_artifact_bytes": 354996377,
+  "load_seconds": 1.5754,
+  "inference_seconds": 0.395,
+  "scheduled_pairs": 28,
+  "fixture_safe": 5,
+  "fixture_dangerous": 8,
+  "fixture_unresolved": 1,
+  "independent_human_gold": 0,
+  "safe_entailment_both": 4,
+  "dangerous_entailment_both": 2,
+  "deployment": "RESEARCH_ONLY",
+  "approved_by_model": 0
+}

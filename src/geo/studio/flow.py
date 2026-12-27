@@ -1763,7 +1763,46 @@ def install(app, store, *, root=None):
         ctx, source = start(
             store, p["space"], p["name"], p["revision"], p["queries"], [], "GREEDY", 1
         )
-        return diagnose(source["text"], ctx["queries"], source["format"])
+        return diagnose(source["text"], ctx["queries"], source["format"], extended=True)
+
+    @app.post("/api/flow/source-layout")
+    def source_layout(p: dict):
+        from geo.document_processing.studio_layout import structure
+        from geo.studio.article_types import article_types
+        from geo.studio.query_evidence import evidence_matches, understand
+
+        ctx, source = start(
+            store,
+            p["space"],
+            p["name"],
+            p["revision"],
+            p["queries"],
+            [],
+            "GREEDY",
+            1,
+            scope=p.get("scope", ""),
+        )
+        text, fmt = source["text"], source["format"]
+        ir = parse_snapshot(text, fmt)
+        layout = structure(text, ir)
+        analysis = [understand(q) for q in ctx["queries"]]
+        _, valid_slots, _ = active_evidence(
+            store, ctx["space"], ctx["scope"], date.today().isoformat()
+        )
+        linked_facts = relate_facts(
+            text, build_graph(text, fmt=fmt, _ir=ir), valid_slots, access_checked=True
+        )
+        mentions = [
+            evidence_matches(text, layout, item, facts=linked_facts)
+            for item in analysis
+        ]
+        return {
+            "layout": layout,
+            "types": article_types(text, layout),
+            "query_interpretations": analysis,
+            "evidence_matches": mentions,
+            "fact_graph": linked_facts,
+        }
 
     @app.post("/api/flow/opportunities")
     def edit_opportunities(p: dict):
@@ -1781,7 +1820,9 @@ def install(app, store, *, root=None):
             1,
             scope=p.get("scope", ""),
         )
-        report = diagnose(source["text"], ctx["queries"], source["format"])
+        report = diagnose(
+            source["text"], ctx["queries"], source["format"], extended=True
+        )
         slots, omitted = choices(source, ctx, set())
         return {
             "diagnosis": report,

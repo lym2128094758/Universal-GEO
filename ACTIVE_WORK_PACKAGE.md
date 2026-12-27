@@ -1,3 +1,3 @@
-# GEO-AUTONOMOUS-RD-001 · BUILD-155
+# GEO-AUTONOMOUS-RD-001 · 在途
 
-按专项 155–220 队列执行。公开 GitHub 采用 [逐文件审查](docs/github-sync.md)。本机研发状态和原始材料在授权成果目录。
+已恢复白名单公开同步，继续本机逐项研发。以成果目录的 AUTONOMOUS_RD_QUEUE.json 为专项进度源。优先处理语义核验错拒、可比较候选及新自然资料。

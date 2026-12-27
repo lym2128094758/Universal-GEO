@@ -159,3 +159,5 @@ BUILD-153 · 12 个新完整自然文档和另列负收益摘录，生成 HTML�
 BUILD-154 · 8 个影子拟合族、16 个留出族，五基线实跑。复杂规划优势无可识别证据。 [影子决策与收益可识别性](research/results/core-shadow-build154.json)
 
 BUILD-155 · 公开入口通过精确摘要和默认拒绝测试，历史研究分支独立保留。 [同步规范](docs/github-sync.md)
+
+GEO-AUTONOMOUS-RD-001 · 已回读公开研究快照，复核旧语义失败、21 类可溯源诊断、原文约束的开放生成和独立中文 NLI。真实语义正式留用仍为 0。 [诊断](research/results/autonomous-diagnosis-build167.json) · [安全实测](research/results/autonomous-safety-benchmark-build181.json)

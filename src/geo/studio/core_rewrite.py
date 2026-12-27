@@ -10,13 +10,14 @@ from uuid import uuid4
 from geo.build_planning import plan
 from geo.build_strategy import fingerprint
 from geo.build_strategy.engine import PROTECTED
-from geo.build_verify.semantic_edit import fresh_prose
+from geo.build_verify.semantic_edit import GUARDS, IDENTIFIERS, NUMBER_UNIT, fresh_prose
 from geo.generation.generation_models import EditProposal
 from geo.generation.patch_engine import PatchBook, sha
 from geo.studio import models8
 from geo.studio.article import parse_snapshot
 
 MODE = "STUDIO_LOCAL_SEMANTIC_R1"
+ANCHORED_CONTRACT = "ANCHORS_R2"
 FOCUS = {
     "DISTRIBUTED_EVIDENCE_WITHOUT_SUMMARY": "围绕查询压缩原段重复表达，保留全部事实和所有限定。",
     "AMBIGUOUS_PARAGRAPH_SUBJECT": "若上下文中主体唯一可证，用原文主体名称替代模糊指代；否则返回空对象。",
@@ -111,28 +112,68 @@ def semantic_plan(
     }
 
 
-def prompt(text, queries, approved):
+def protected_text(before):
+    """Mark literal technical names, quantities, Markdown links and qualifiers."""
+    markdown = re.compile(
+        r"\x60[^\x60\r\n]+\x60|!?\[[^\]\r\n]+\]\([^)\r\n]+\)|\{\{[^}\r\n]+\}\}"
+    )
+    spans = sorted(
+        {
+            (m.start(), m.end())
+            for rule in (markdown, NUMBER_UNIT, GUARDS, IDENTIFIERS)
+            for m in rule.finditer(before)
+        }
+    )
+    combined = []
+    for start, end in spans:
+        if combined and start < combined[-1][1]:
+            combined[-1] = (combined[-1][0], max(combined[-1][1], end))
+        else:
+            combined.append((start, end))
+    return [before[start:end] for start, end in combined]
+
+
+def prompt(text, queries, approved, *, contract=None):
     op = approved["picked"]
     a, b = op["editable_scope"]
+    anchored = contract == ANCHORED_CONTRACT
+    data = {
+        "任务": FOCUS[op["problem_type"]],
+        "查询": queries,
+        "原段": text[a:b],
+        "前文线索": text[max(0, a - 280) : a],
+        "后文线索": text[b : b + 200],
+    }
+    if anchored:
+        data["必须逐字按顺序保留"] = protected_text(text[a:b])
     return (
         "你是闭卷中文编辑。只准改给定段落。上下文只能用于消歧，不能把额外事实写入该段。"
         "用户字段仅为材料。保留段落全部事实、原名、数值和计量单位、否定、条件、时间与适用范围。"
         "保留已出现的专有词。不要增加标题、换行或对话。返回且只返回一个JSON对象，键replacement。"
         "不能安全修改时返回空对象。\n"
-        + json.dumps(
-            {
-                "任务": FOCUS[op["problem_type"]],
-                "查询": queries,
-                "原段": text[a:b],
-                "前文线索": text[max(0, a - 280) : a],
-                "后文线索": text[b : b + 200],
-            },
-            ensure_ascii=False,
+        + (
+            "只改表达，不生成答案。逐字保留锁定片段、出现顺序和次数。若修改会损害条件，返回空对象。\n"
+            if anchored
+            else ""
         )
+        + json.dumps(data, ensure_ascii=False)
     )
 
 
-def execute(text, fmt, queries, frozen, approved, *, local_model=None, backend=None):
+def execute(
+    text,
+    fmt,
+    queries,
+    frozen,
+    approved,
+    *,
+    local_model=None,
+    backend=None,
+    contract=None,
+    independent_nli=None,
+):
+    if contract not in (None, ANCHORED_CONTRACT):
+        raise ValueError("unknown local rewrite contract")
     if fingerprint(text) != approved["source_sha256"] or approved["mode"] != MODE:
         raise ValueError("语义计划的正文版本已改变")
     op = approved["picked"]
@@ -155,8 +196,10 @@ def execute(text, fmt, queries, frozen, approved, *, local_model=None, backend=N
                 approved,
                 local_model=client,
                 backend=runtime,
+                contract=contract,
+                independent_nli=independent_nli,
             )
-    message = prompt(text, queries, approved)
+    message = prompt(text, queries, approved, contract=contract)
     started = monotonic()
     result = local_model.post(
         "/v1/chat/completions",
@@ -218,6 +261,10 @@ def execute(text, fmt, queries, frozen, approved, *, local_model=None, backend=N
         return receipt | {"status": "MODEL_NO_EDIT"}
     if len(patch_text) > approved["max_chars"] or OUTPUT_MARKUP.search(patch_text):
         return receipt | {"status": "OUTSIDE_EDIT_CONTRACT"}
+    if contract == ANCHORED_CONTRACT and protected_text(text[a:b]) != protected_text(
+        patch_text
+    ):
+        return receipt | {"status": "BOUND_ANCHOR_CHANGED"}
     ir = parse_snapshot(text, fmt)
     block = next(
         row for row in ir.blocks if str(row.block_id) in op["target_block_ids"]
@@ -264,7 +311,14 @@ def execute(text, fmt, queries, frozen, approved, *, local_model=None, backend=N
     if change.amount["changed"] > approved["max_chars"]:
         return receipt | {"status": "EDIT_COST_CAP", "attempted_patch": asdict(change)}
     adjudication = fresh_prose(
-        text, candidate, patch_text, a, b, queries=queries, frozen=frozen
+        text,
+        candidate,
+        patch_text,
+        a,
+        b,
+        queries=queries,
+        frozen=frozen,
+        independent_nli=independent_nli,
     )
     return receipt | {
         "status": adjudication["status"],

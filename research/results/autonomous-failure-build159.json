@@ -1,0 +1,31 @@
+{
+  "semantic_model_calls": 11,
+  "semantic_reconstructed_writes": 8,
+  "semantic_wp13_result_replay_match": 8,
+  "first_stop": {
+    "BASE_WP13_HARD_BLOCK": 6,
+    "MODEL_RETURNED_NO_CHANGE": 2,
+    "ADDITIONAL_LOCAL_FACT_GUARD": 1,
+    "INDEPENDENT_SEMANTIC_CONFIRMATION_REQUIRED": 1,
+    "OUTPUT_OUTSIDE_PATCH_CONTRACT": 1
+  },
+  "primary_gate_document_counts": {
+    "ORIGINAL_CLAIM_OMITTED": 6,
+    "SCOPED_FACT_LOST": 3,
+    "UNSUPPORTED_CLAIM": 7,
+    "TABLE_OR_CITATION_CHANGED": 4,
+    "OWNER_OR_RELATION_CHANGED": 1
+  },
+  "local_guard_document_counts": {
+    "QUANTITY_OR_UNIT_CHANGED": 1,
+    "QUALIFIER_OR_NEGATION_CHANGED": 3,
+    "EXPLICIT_IDENTIFIER_CHANGED": 4
+  },
+  "ordinary_model_document_pairs": 12,
+  "ordinary_replay_match": 12,
+  "ordinary_result": {
+    "BLOCKED": 12
+  },
+  "independently_adjudicated_semantic_equivalence": null,
+  "historical_approved_semantic_candidates": 0
+}

@@ -5,6 +5,7 @@ from collections import Counter
 
 from geo.build_strategy import fingerprint
 from geo.build_verify import verify
+from geo.verification.numeric_normalizer import normalize
 
 NUMBER_UNIT = re.compile(
     r"[-+－＋]?\d+(?:[.,，．]\d+)*(?:\s?(?:%|％|个百分点|万元|元|GB|MB|kW|千瓦|"
@@ -16,6 +17,14 @@ GUARDS = re.compile(
     r"之前|之后|至少|至多|以上|以下|且|或者"
 )
 IDENTIFIERS = re.compile(r"[A-Za-z][A-Za-z0-9_+./-]{2,}|[\"“《][^\"”》\n]{2,36}[\"”》]")
+
+
+def canonical_locked_text(text):
+    """Prove only whole-slot literal parallels under the existing unit normalizer."""
+    text = normalize(text)
+    text = re.sub(r"不低于(?=[0-9])", "至少", text)
+    text = re.sub(r"不高于(?=[0-9])", "至多", text)
+    return re.sub(r"\n[ \t]*\n+", "\n\n", text.strip())
 
 
 def fresh_prose(
@@ -39,20 +48,60 @@ def fresh_prose(
         patches=[{"start": start, "end": end, "before": before, "after": replacement}],
     )
     evidence = []
+    stages = {
+        "L0_SOURCE_AND_PATCH": "PASS",
+        "L1_LOCAL_MARKERS": "PASS",
+        "L2_FACTS_AND_SOURCE": base["status"],
+        "L3_INDEPENDENT_NLI": "NOT_RUN",
+        "L4_CROSS_BLOCK_CONTEXT": "NOT_INDEPENDENTLY_CONFIRMED",
+        "L5_HUMAN_REVIEW": "PENDING",
+    }
+    patch_blockers = {
+        "SOURCE_HASH_MISMATCH",
+        "EMPTY_CANDIDATE",
+        "CONTINUATION_FROZEN_RANGE_UNRESOLVED",
+        "FROZEN_RANGE",
+        "PATCH_MISMATCH",
+        "PATCH_REPLAY_MISMATCH",
+    }
+    structural = [
+        finding["code"]
+        for finding in base["findings"]
+        if finding["code"] in patch_blockers
+        or "PATCH" in finding["code"]
+        or "FROZEN" in finding["code"]
+    ]
+    if structural:
+        stages["L0_SOURCE_AND_PATCH"] = "BLOCKED"
+    canonical_aligned = base["status"] == "PASS" and canonical_locked_text(
+        before
+    ) == canonical_locked_text(replacement)
     for code, pattern in (
         ("QUANTITY_OR_UNIT_CHANGED", NUMBER_UNIT),
         ("QUALIFIER_OR_NEGATION_CHANGED", GUARDS),
         ("EXPLICIT_IDENTIFIER_CHANGED", IDENTIFIERS),
     ):
-        if Counter(pattern.findall(before)) != Counter(pattern.findall(replacement)):
+        if not canonical_aligned and Counter(pattern.findall(before)) != Counter(
+            pattern.findall(replacement)
+        ):
             evidence.append(code)
+    if evidence:
+        stages["L1_LOCAL_MARKERS"] = "BLOCKED"
     directional = None
     if independent_nli is not None and not evidence and base["status"] != "BLOCKED":
         directional = {
             "source_to_candidate": independent_nli.infer(before, replacement).label,
             "candidate_to_source": independent_nli.infer(replacement, before).label,
         }
-        if "CONTRADICTION" in {value.upper() for value in directional.values()}:
+        labels = {value.upper() for value in directional.values()}
+        stages["L3_INDEPENDENT_NLI"] = (
+            "CONTRADICTION"
+            if "CONTRADICTION" in labels
+            else "MUTUAL_ENTAILMENT_REVIEW_ONLY"
+            if labels == {"ENTAILMENT"}
+            else "UNRESOLVED"
+        )
+        if "CONTRADICTION" in labels:
             evidence.append("INDEPENDENT_CONTRADICTION")
     if evidence or base["status"] == "BLOCKED":
         status = "BLOCKED"
@@ -63,7 +112,9 @@ def fresh_prose(
         "status": status,
         "wp13": base,
         "guard_findings": evidence,
+        "whole_slot_controlled_equivalence": canonical_aligned,
         "independent_nli": directional,
+        "stages": stages,
         "generator_is_adjudicator": False,
         "authorized_for_save": False,
     }

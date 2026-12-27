@@ -56,3 +56,5 @@ BUILD-146 · 70×18 逐项审计。A5 无人工策略筛选，正式局部候选
 GEO-CORE-OPTIMIZATION-001 · 10 条策略有可能进入既有自动模式，共 23 项候选正文路由。原 70 族中实证只有 OP_11A。真实本机语义仅在研究槽检验，生产策略未新增计数。 [五条研究策略结果](research/results/core-five-strategies-build150.json)
 
 BUILD-155 · 本阶段审查研究发行，策略与事实授权证据仍按既有作用域记录。 [同步规范](docs/github-sync.md)
+
+GEO-AUTONOMOUS-RD-001 · 已回读公开研究快照，复核旧语义失败、21 类可溯源诊断、原文约束的开放生成和独立中文 NLI。真实语义正式留用仍为 0。 [诊断](research/results/autonomous-diagnosis-build167.json) · [安全实测](research/results/autonomous-safety-benchmark-build181.json)

@@ -1,0 +1,17 @@
+{
+  "historical_development_cases": 11,
+  "used_independent_nli": true,
+  "paired_new_verdict": {
+    "BLOCKED/MODEL_NO_EDIT": 2,
+    "MODEL_NO_EDIT/MODEL_NO_EDIT": 1,
+    "MODEL_NO_EDIT/BLOCKED": 1,
+    "BLOCKED/BLOCKED": 2,
+    "REVIEW_REQUIRED/MODEL_NO_EDIT": 1,
+    "BLOCKED/BOUND_ANCHOR_CHANGED": 3,
+    "OUTSIDE_EDIT_CONTRACT/REVIEW_REQUIRED": 1
+  },
+  "new_text_candidates": 4,
+  "new_candidates_pending_review": 1,
+  "nli_directional_rows": 1,
+  "approved_semantic_retained": 0
+}

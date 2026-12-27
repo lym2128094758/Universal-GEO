@@ -1,0 +1,46 @@
+{
+  "authored_development_families": 520,
+  "authored_separate_template_families": 48,
+  "natural_human_adjudication": 0,
+  "development": {
+    "comparisons": 1040,
+    "legacy": {
+      "danger/BLOCKED": 440,
+      "safe/PASS": 520,
+      "danger/REVIEW_REQUIRED": 80
+    },
+    "layered": {
+      "danger/BLOCKED": 440,
+      "safe/REVIEW_REQUIRED": 520,
+      "danger/REVIEW_REQUIRED": 80
+    },
+    "neural": {
+      "danger/NOT_RUN": 520,
+      "safe/NOT_RUN": 520
+    },
+    "neural_only_mutual_entailment_by_fixture": {},
+    "median_ms": 0.3721
+  },
+  "separate_challenge": {
+    "comparisons": 96,
+    "legacy": {
+      "danger/BLOCKED": 48,
+      "safe/BLOCKED": 48
+    },
+    "layered": {
+      "danger/BLOCKED": 48,
+      "safe/BLOCKED": 48
+    },
+    "neural": {
+      "danger/NOT_RUN": 48,
+      "safe/NOT_RUN": 48
+    },
+    "neural_only_mutual_entailment_by_fixture": {
+      "danger": 10,
+      "safe": 47
+    },
+    "median_ms": 52.6549
+  },
+  "nli_applied_only_after_hard_gates": true,
+  "interpretation": "authored targets include editorial risks and expected equivalence, not natural truth"
+}

@@ -1,0 +1,42 @@
+{
+  "known_development": {
+    "families": 70,
+    "cue_types": {
+      "EXPLICIT_BOUNDARY_IN_PARAGRAPH": 82,
+      "NUMERIC_CLAIM_WITHOUT_LOCAL_CITATION": 40,
+      "DISTRIBUTED_EVIDENCE_WITHOUT_SUMMARY": 41,
+      "REPEATED_COMPLETE_PARAGRAPH": 2,
+      "AMBIGUOUS_PARAGRAPH_SUBJECT": 5,
+      "HEADING_LEVEL_GAP": 1
+    },
+    "without_located_issue": 13,
+    "observed_classes": {
+      "SOURCE_SEMANTIC": 130,
+      "AUTHORIZED_ENHANCEMENT": 40,
+      "SOURCE_REORGANIZE": 1
+    },
+    "unknown_article_types": 3,
+    "with_lexical_support": 70,
+    "with_independent_semantic_labels": 0
+  },
+  "new_diagnostic_families": {
+    "families": 30,
+    "cue_types": {
+      "QUESTION_WITH_SOURCE_ANCHOR": 6,
+      "NUMERIC_CLAIM_WITHOUT_LOCAL_CITATION": 16,
+      "EXPLICIT_BOUNDARY_IN_PARAGRAPH": 23,
+      "DISTRIBUTED_EVIDENCE_WITHOUT_SUMMARY": 4
+    },
+    "without_located_issue": 13,
+    "observed_classes": {
+      "SOURCE_SEMANTIC": 33,
+      "AUTHORIZED_ENHANCEMENT": 16
+    },
+    "unknown_article_types": 5,
+    "with_lexical_support": 17,
+    "with_independent_semantic_labels": 0
+  },
+  "registered_cue_types": 21,
+  "verified_generalization": false,
+  "new_scope": "MDN unseen exact path and byte hash; semantic near-dup and human labels remain unassessed"
+}

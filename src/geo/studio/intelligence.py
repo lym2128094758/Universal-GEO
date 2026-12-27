@@ -6,6 +6,9 @@ from collections import Counter
 from geo.application.hybrid_retrieval import tokenize
 from geo.build_strategy.engine import CONCLUSION
 from geo.studio.article import QUANTITY, analyze
+from geo.studio.diagnostic_extensions import FACT_TYPES as EXTRA_FACTS
+from geo.studio.diagnostic_extensions import SPECS as EXTRA_SPECS
+from geo.studio.diagnostic_extensions import additional_cues
 
 VERSION = "article-intelligence-v1"
 QUERY_TYPES = (
@@ -104,6 +107,10 @@ FACT_TYPES = {
 }
 
 
+SPECS.update(EXTRA_SPECS)
+FACT_TYPES.update(EXTRA_FACTS)
+
+
 def _query(query):
     return {
         "query": query,
@@ -117,7 +124,7 @@ def _query(query):
     }
 
 
-def diagnose(text, queries, fmt="markdown"):
+def diagnose(text, queries, fmt="markdown", *, extended=False):
     """Keep frozen feature extractors independent of new cues and never assert a fact."""
     version = analyze(text, queries[0] if queries else "", fmt)
     blocks = [
@@ -263,8 +270,10 @@ def diagnose(text, queries, fmt="markdown"):
                 "semantic_answer_sufficiency": None,
             }
         )
+    if extended:
+        additional_cues(text, blocks, paragraphs, queries, emit)
     return {
-        "version": VERSION,
+        "version": VERSION + ("+extended" if extended else ""),
         "article_version_id": version["Document"]["version"],
         "source_sha256": version["Document"]["hash"],
         "signals": signals,
