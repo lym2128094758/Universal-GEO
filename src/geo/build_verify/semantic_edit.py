@@ -5,15 +5,12 @@ from collections import Counter
 
 from geo.build_strategy import fingerprint
 from geo.build_verify import verify
+from geo.build_verify.han_counts import compare as compare_counts
 from geo.verification.numeric_normalizer import normalize
 
 NUMBER_UNIT = re.compile(
     r"[-+－＋]?\d+(?:[.,，．]\d+)*(?:\s?(?:%|％|个百分点|万元|元|GB|MB|kW|千瓦|"
     r"小时|分钟|个月|℃|公斤|千克|人次|人|天|年|月|日|台|个))?"
-)
-# Literal count + classifier only. Preserve order and multiplicity for free rewrites.
-HAN_COUNT = re.compile(
-    r"[零〇一二两兩三四五六七八九十百千万萬亿億]+(?:个月|個月|个|個|台|臺|件|辆|輛|座|条|條|名|箱|套|张|張|人次|公斤|千克|小时|小時|分钟|分鐘|天|年|次)"
 )
 GUARDS = re.compile(
     r"不得|不能|不允许|不适用|不超过|不低于|不包括|未达到|无须|无需|尚未|未必|不可|"
@@ -116,7 +113,10 @@ def fresh_prose(
             pattern.findall(replacement)
         ):
             evidence.append(code)
-    if HAN_COUNT.findall(before) != HAN_COUNT.findall(replacement):
+    counts = compare_counts(before, replacement)
+    if counts["explicit_binding_change"]:
+        evidence.append("EXPLICIT_COUNT_SUBJECT_CHANGED")
+    if counts["count_change"]:
         evidence.append("CHINESE_COUNT_OR_CLASSIFIER_CHANGED")
     if missing_causal_context(before, replacement) and any(
         row["code"] == "ORIGINAL_CLAIM_OMITTED" for row in base["findings"]
@@ -158,6 +158,9 @@ def fresh_prose(
         "semantic_review_eligible": status == "REVIEW_REQUIRED",
         "wp13": base,
         "guard_findings": evidence,
+        "review_flags": ["AMBIGUOUS_COUNT_OR_COMPOUND"]
+        if counts["ambiguous_change"]
+        else [],
         "whole_slot_controlled_equivalence": canonical_aligned,
         "independent_nli": directional,
         "stages": stages,

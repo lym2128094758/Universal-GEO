@@ -1,0 +1,69 @@
+{
+  "synthetic_bindings": {
+    "spurious": 0,
+    "intact": 96,
+    "altered": 1752,
+    "detected": 1752,
+    "altered_with_same_order": 87,
+    "intact_but_order_changed": 87
+  },
+  "history": {
+    "159-semantic": {
+      "changed": 8,
+      "explicit_binding_change": 0,
+      "count_change": 1,
+      "ambiguous_change": 0
+    },
+    "159-ordinary": {
+      "changed": 12,
+      "explicit_binding_change": 0,
+      "count_change": 6,
+      "ambiguous_change": 0
+    },
+    "176": {
+      "changed": 3,
+      "explicit_binding_change": 0,
+      "count_change": 0,
+      "ambiguous_change": 0
+    },
+    "180": {
+      "changed": 4,
+      "explicit_binding_change": 0,
+      "count_change": 0,
+      "ambiguous_change": 0
+    },
+    "222": {
+      "changed": 3,
+      "explicit_binding_change": 0,
+      "count_change": 1,
+      "ambiguous_change": 0
+    },
+    "223-fragments": {
+      "changed": 6,
+      "explicit_binding_change": 0,
+      "count_change": 1,
+      "ambiguous_change": 0
+    }
+  },
+  "prose": {
+    "families": 123,
+    "with_match": 119,
+    "literal_matches": 2552,
+    "with_ambiguous_match": 16
+  },
+  "ambiguous": {
+    "零件": 18,
+    "一次能源": 2,
+    "一名词": 1,
+    "一次性": 5
+  },
+  "interventions": {
+    "families": 116,
+    "wp13": {
+      "BLOCKED": 43,
+      "REVIEW_REQUIRED": 73
+    },
+    "count_guard": 116,
+    "blocked": 116
+  }
+}
