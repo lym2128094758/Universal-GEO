@@ -11,6 +11,10 @@ NUMBER_UNIT = re.compile(
     r"[-+－＋]?\d+(?:[.,，．]\d+)*(?:\s?(?:%|％|个百分点|万元|元|GB|MB|kW|千瓦|"
     r"小时|分钟|个月|℃|公斤|千克|人次|人|天|年|月|日|台|个))?"
 )
+# Literal count + classifier only. Preserve order and multiplicity for free rewrites.
+HAN_COUNT = re.compile(
+    r"[零〇一二两兩三四五六七八九十百千万萬亿億]+(?:个月|個月|个|個|台|臺|件|辆|輛|座|条|條|名|箱|套|张|張|人次|公斤|千克|小时|小時|分钟|分鐘|天|年|次)"
+)
 GUARDS = re.compile(
     r"不得|不能|不允许|不适用|不超过|不低于|不包括|未达到|无须|无需|尚未|未必|不可|"
     r"禁止|不会|不支持|除非|除外|例外|仅|只在|须|必须|前提|否则|如果|同时|截至|"
@@ -112,6 +116,8 @@ def fresh_prose(
             pattern.findall(replacement)
         ):
             evidence.append(code)
+    if HAN_COUNT.findall(before) != HAN_COUNT.findall(replacement):
+        evidence.append("CHINESE_COUNT_OR_CLASSIFIER_CHANGED")
     if missing_causal_context(before, replacement) and any(
         row["code"] == "ORIGINAL_CLAIM_OMITTED" for row in base["findings"]
     ):

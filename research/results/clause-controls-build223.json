@@ -1,0 +1,58 @@
+{
+  "aggregate": {
+    "families": 6,
+    "calls": 6,
+    "statuses": {
+      "BLOCKED": 2,
+      "REVIEW_REQUIRED": 3,
+      "NUMBER_CHANGED": 1
+    },
+    "staged": 5,
+    "wp13": {
+      "BLOCKED": 2,
+      "REVIEW_REQUIRED": 3
+    },
+    "nli": {
+      "NOT_RUN": 2,
+      "UNRESOLVED": 2,
+      "MUTUAL_ENTAILMENT_REVIEW_ONLY": 1
+    },
+    "human_reviews": 0,
+    "formal_saves": 0,
+    "published_articles": 0
+  },
+  "controls": {
+    "observed": {
+      "n": 6,
+      "count_guard": 1,
+      "gate": {
+        "STAGED": 5,
+        "NUMBER_CHANGED": 1
+      },
+      "wp13": {
+        "BLOCKED": 2,
+        "REVIEW_REQUIRED": 4
+      },
+      "fragment_mutual": 5,
+      "paragraph_mutual": 1,
+      "paragraph_contradiction": 0,
+      "fragment_contradiction": 0
+    },
+    "counterfactual": {
+      "n": 6,
+      "count_guard": 1,
+      "gate": {
+        "OUTSIDE_CLAUSE_CONTRACT": 5,
+        "NUMBER_CHANGED": 1
+      },
+      "wp13": {
+        "BLOCKED": 2,
+        "REVIEW_REQUIRED": 4
+      },
+      "fragment_mutual": 0,
+      "paragraph_mutual": 0,
+      "paragraph_contradiction": 3,
+      "fragment_contradiction": 5
+    }
+  }
+}
