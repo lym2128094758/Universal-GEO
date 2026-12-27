@@ -168,3 +168,23 @@ BUILD-144 · 9/5/14 族互斥。影子选择最多实观 1 增 13 平，18 策�
 BUILD-145 · 整理六模块、18 条策略、62 个操作、失败与复现索引。全文 A/B 有效字面引用持平，32 次本机回答有 30 次可解析。校正消融锚点从 3/4 到 0/4。 [多来源竞争综合验收](research/competition-acceptance-build145.md)
 
 待续方向为同族多稿对照的人工盲审、六行业自然全文、同事实竞争标签及正式多策略组合。BUILD-115 的 36 组保持冻结。
+
+BUILD-146 · 70×18 逐项审计。A5 无人工策略筛选，正式局部候选器只出现 OP_11A，模型语义编辑为零。 [正式路径及缺口](research/core-optimization-audit-build146.md)
+
+## GEO-CORE-OPTIMIZATION-001
+
+BUILD-147 · 12 类规则线索，70 族观察到六类和 171 个位置，冻结特征保留。 [文章智能诊断](research/results/core-diagnostics-build147.json)
+
+BUILD-148 · 四类机会独立分流，隔离实库验证缺费用和安全标题可以同时进入各自路径。 [作用域化编辑机会](research/results/core-opportunities-build148.json)
+
+BUILD-149 · A/C 使用已治理正式路线。B 由真实本机模型产出局部正文，经 WP12 补丁和独立 WP13。 [三种优化模式和隔离局部模型改写](research/core-optimization-acceptance-build154.md)
+
+BUILD-150 · 12 摘录、12 完整族，三条研究策略发生真实生成，两条缺实际执行。 [五条策略原文状态回放](research/results/core-five-strategies-build150.json)
+
+BUILD-151 · 14 组构造样本执行局部守卫与 WP13；8 个构造危险全阻断，5 个待审。 [独立语义事实守卫](research/results/core-semantic-guard-build151.json)
+
+BUILD-152 · 12 个新鲜摘录族开始 A–F 实测，原稿、普通模型、普通 GEO、单步正式、局部研究候选和多轮正式分臂。 [自然文章端到端对照](research/results/core-natural-build152.json)
+
+BUILD-153 · 12 个新完整自然文档和另列负收益摘录，生成 HTML、Markdown 与完整本机案卷。 [全文报告和真实候选案例](research/results/core-full-dossier-build153.json)
+
+BUILD-154 · 8 个影子拟合族、16 个留出族，五基线实跑。复杂规划优势无可识别证据。 [影子决策与收益可识别性](research/results/core-shadow-build154.json)

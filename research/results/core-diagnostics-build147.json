@@ -1,0 +1,20 @@
+{
+  "families_prior_diagnostic_only": 70,
+  "implemented_cue_types": 12,
+  "observed_cue_types": {
+    "EXPLICIT_BOUNDARY_IN_PARAGRAPH": 82,
+    "NUMERIC_CLAIM_WITHOUT_LOCAL_CITATION": 40,
+    "DISTRIBUTED_EVIDENCE_WITHOUT_SUMMARY": 41,
+    "REPEATED_COMPLETE_PARAGRAPH": 2,
+    "AMBIGUOUS_PARAGRAPH_SUBJECT": 5,
+    "HEADING_LEVEL_GAP": 1
+  },
+  "no_observed_pattern_families": 13,
+  "retained_frozen_features": 20,
+  "opportunity_class_counts": {
+    "SOURCE_SEMANTIC": 130,
+    "AUTHORIZED_ENHANCEMENT": 40,
+    "SOURCE_REORGANIZE": 1
+  },
+  "signals_claimed_as_facts": 0
+}

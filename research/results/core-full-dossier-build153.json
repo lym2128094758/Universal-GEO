@@ -1,0 +1,31 @@
+{
+  "full_families": 12,
+  "source": "fresh MDN outside prior 100 targets and known earlier trials",
+  "groups": {
+    "HEADING_GAP": 3,
+    "SEMANTIC": 6,
+    "NO_OP_CONTROL": 3
+  },
+  "formal_auto": {
+    "NO_OP": 12
+  },
+  "real_semantic_status": {
+    "BLOCKED": 6,
+    "NO_OP": 4,
+    "REVIEW_REQUIRED": 1,
+    "OUTSIDE_EDIT_CONTRACT": 1
+  },
+  "complete_original_and_retained_text_in_local_report": 12,
+  "full_answer_completions": 20,
+  "full_answer_parse_ok": 16,
+  "full_answer_completed_pairs": 6,
+  "full_document_literal_name_probe_families": 12,
+  "supplementary_negative_control_excerpts": 1,
+  "isolated_explicit_review_versions_saved": 3,
+  "external_platform_evaluation": null,
+  "paired_literal_name_probe": {
+    "improved": 1,
+    "tied": 5,
+    "regressed": 0
+  }
+}

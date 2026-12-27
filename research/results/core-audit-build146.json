@@ -1,0 +1,55 @@
+{
+  "independent_article_families": 70,
+  "strategy_article_checks": 1260,
+  "historical_formal_changes": {
+    "OP_11A": 1
+  },
+  "candidate_statuses": {
+    "NO_MATCHED_SLOT_UNRESOLVED": 273,
+    "NO_AUTOMATIC_BODY_ROUTE": 560,
+    "EXPLICIT_CHECKS_WITHOUT_CANDIDATE": 357,
+    "NO_HEADING_GAP_NARROW_RULE": 69,
+    "CONCRETE_CANDIDATE": 1
+  },
+  "frozen_required_results_observed_separately": {
+    "UNKNOWN": 919,
+    "FALSE": 209,
+    "TRUE": 132
+  },
+  "frozen_exclusions_observed_separately": {
+    "UNKNOWN": 280,
+    "FALSE": 980
+  },
+  "unknown_predicates_by_field": {
+    "ctx.existing_conclusion": 70,
+    "ctx.protected_lead": 140,
+    "ctx.protected_genre": 70,
+    "ctx.has_structured_summary": 70,
+    "ctx.high_traffic": 70,
+    "ctx.uncovered_subquery": 70,
+    "query.intent_type": 140,
+    "ctx.has_definition": 70,
+    "x_art.F_ART_09": 140,
+    "x_art.F_ART_13": 70,
+    "ctx.has_price": 70,
+    "x_art.F_ART_03": 70,
+    "ctx.protected_heading": 70,
+    "x_sem.F_QRY_02": 70,
+    "ctx.unique_fact_gap": 70,
+    "ctx.requires_boundary": 70,
+    "ctx.terminology_conflict": 70,
+    "x_ax.F_AX_01": 70,
+    "x_art.F_ART_16": 70,
+    "ctx.superseded_conflict": 70,
+    "ctx.disputed_facts": 70,
+    "x_art.F_ART_07": 23
+  },
+  "registered_operations": 62,
+  "studio_body_routes": 28,
+  "possible_automatic_mode_routes": 23,
+  "distinct_auto_mode_candidate_operations_in_cohort": [
+    "OP_11A"
+  ],
+  "actual_model_semantic_operations_formal": 0,
+  "no_op_heading_only_rule": 69
+}

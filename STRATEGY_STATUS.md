@@ -50,3 +50,9 @@ BUILD-141 正式自动推荐在 4 个留出完整 MDN 族中触发并保存 1 �
 [18 条策略效果矩阵](research/results/competition-strategy-matrix-build145.csv) · [62 项操作逐条矩阵](research/results/competition-operation-matrix-build145.csv) · [专项实验](research/competition-study.md)
 
 BUILD-145 补充实库核对。对 70 个冻结完整 MDN 留出族运行指定标题策略与正式自动推荐，均为 1 个安全保存 v2、69 个无触发。引用对照仍以原先运行的 4 个独立全文族为分母。[正式适用性统计](research/results/competition-full-applicability-build145.json)
+
+BUILD-146 · 70×18 逐项审计。A5 无人工策略筛选，正式局部候选器只出现 OP_11A，模型语义编辑为零。 [正式路径及缺口](research/core-optimization-audit-build146.md)
+
+GEO-CORE-OPTIMIZATION-001 · 10 条策略有可能进入既有自动模式，共 23 项候选正文路由。原 70 族中实证只有 OP_11A。真实本机语义仅在研究槽检验，生产策略未新增计数。 [五条研究策略结果](research/results/core-five-strategies-build150.json)
+
+BUILD-155 · 本阶段审查研究发行，策略与事实授权证据仍按既有作用域记录。 [同步规范](docs/github-sync.md)

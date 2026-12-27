@@ -9,6 +9,7 @@ from functools import lru_cache
 from hashlib import sha256
 from math import ceil, isfinite
 from pathlib import Path
+from uuid import UUID
 
 from geo.build_strategy.extractive_summary import TITLE, summary_points
 from geo.build_strategy.faq_repair import PLACEHOLDER, source_pair
@@ -19,6 +20,7 @@ from geo.build_strategy.parameter_matrix import (
     parse_matrix,
     render_matrix,
 )
+from geo.document_processing.ir import PASTE_PARSER_VERSION, parse_document
 from geo.strategies.loader import load_seed
 from geo.verification.numeric_normalizer import normalize as normalize_units
 
@@ -908,8 +910,30 @@ def _replacement(code, p, facts):
         )
         return target + " · " + value
     if code == "11A":
-        prior = re.findall(r"(?m)^(#{1,6})\s", t[:a])
-        level = min(6, len(prior[-1]) + 1 if prior else 1)
+        ir = parse_document(
+            t.encode(),
+            "markdown",
+            version_id=UUID(int=0),
+            tenant_id=UUID(int=0),
+            source_uri="internal:heading-check",
+            parser_version=PASTE_PARSER_VERSION,
+        )
+        require(
+            not any(
+                row.block_type == "CODE" and row.source_start <= a < row.source_end
+                for row in ir.blocks
+                if row.source_start is not None
+            ),
+            "NON_PROSE_TARGET",
+        )
+        prior = [
+            row.heading_level
+            for row in ir.blocks
+            if row.heading_level
+            and row.source_start is not None
+            and row.source_start < a
+        ]
+        level = min(6, prior[-1] + 1 if prior else 1)
         m = HEADING.match(target)
         require(
             (m and len(m[0].strip()) > level) or re.fullmatch(r"\*\*[^*]+\*\*", target),

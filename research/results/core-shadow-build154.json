@@ -1,0 +1,33 @@
+{
+  "all_independent_families": 24,
+  "shadow_fit_families": 8,
+  "shadow_held_out_families": 16,
+  "held_out_cohorts": {
+    "NATURAL_FULL_MARKDOWN": 4,
+    "NATURAL_CMRC_EXCERPT": 12
+  },
+  "simple_baselines": {
+    "NO_OP": {
+      "0": 16
+    },
+    "RANDOM_LEGAL": {
+      "0": 16
+    },
+    "FIXED_SINGLE": {
+      "0": 16
+    },
+    "ISSUE_TYPE_RULE": {
+      "0": 16
+    },
+    "HISTORICAL_MEAN": {
+      "0": 16
+    }
+  },
+  "predicted_multiple_opportunities": 1,
+  "safe_multi_edit_measurement_ready_families": 0,
+  "distinct_realized_safe_utility_families": 0,
+  "comparison": "NOT_IDENTIFIED_WITH_CURRENT_PAIRED_MEASUREMENTS",
+  "outcome_prediction_advantage": null,
+  "production_training_imports": 0,
+  "production_weight_updates": 0
+}

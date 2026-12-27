@@ -1554,6 +1554,168 @@
         "真实平台、跨行业独立全文样本及独立语义评审缺测。"
       ],
       "commit_ref": "git log --grep=BUILD-145"
+    },
+    {
+      "id": "BUILD-146",
+      "priority": "P0",
+      "title": "正式自动优化真实性审计",
+      "status": "TESTED",
+      "scope": "GEO-CORE-OPTIMIZATION-001",
+      "acceptance": "70×18 审计，修复代码围栏伪标题",
+      "dependencies": [
+        "BUILD-145"
+      ],
+      "evidence": [
+        "research/core-optimization-audit-build146.md"
+      ],
+      "blockers": [
+        "正式 Studio 分流与冻结 DSL 特征供给尚未统一。"
+      ],
+      "commit_ref": "git log --grep=BUILD-146"
+    },
+    {
+      "id": "BUILD-147",
+      "priority": "P0",
+      "title": "文章智能诊断",
+      "status": "TESTED",
+      "scope": "GEO-CORE-OPTIMIZATION-001",
+      "acceptance": "12 类规则线索，70 族观察到六类和 171 个位置，冻结特征保留。",
+      "dependencies": [
+        "BUILD-146"
+      ],
+      "evidence": [
+        "research/results/core-diagnostics-build147.json"
+      ],
+      "blockers": [
+        "独立语义、时间有效性、竞争事实和跨段归属仍未知。"
+      ],
+      "commit_ref": "git log --grep=BUILD-147"
+    },
+    {
+      "id": "BUILD-148",
+      "priority": "P0",
+      "title": "作用域化编辑机会",
+      "status": "TESTED",
+      "scope": "GEO-CORE-OPTIMIZATION-001",
+      "acceptance": "四类机会独立分流，隔离实库验证缺费用和安全标题可以同时进入各自路径。",
+      "dependencies": [
+        "BUILD-147"
+      ],
+      "evidence": [
+        "research/results/core-opportunities-build148.json"
+      ],
+      "blockers": [
+        "精准补料需要有效授权事实或人工回执。"
+      ],
+      "commit_ref": "git log --grep=BUILD-148"
+    },
+    {
+      "id": "BUILD-149",
+      "priority": "P0",
+      "title": "三种优化模式和隔离局部模型改写",
+      "status": "TESTED",
+      "scope": "GEO-CORE-OPTIMIZATION-001",
+      "acceptance": "A/C 使用已治理正式路线。B 由真实本机模型产出局部正文，经 WP12 补丁和独立 WP13。",
+      "dependencies": [
+        "BUILD-148"
+      ],
+      "evidence": [
+        "research/core-optimization-acceptance-build154.md"
+      ],
+      "blockers": [
+        "B 要推进到完整正式 WP11 目录，语义候选独立复核缺测。"
+      ],
+      "commit_ref": "git log --grep=BUILD-149"
+    },
+    {
+      "id": "BUILD-150",
+      "priority": "P0",
+      "title": "五条策略原文状态回放",
+      "status": "TESTED",
+      "scope": "GEO-CORE-OPTIMIZATION-001",
+      "acceptance": "12 摘录、12 完整族，三条研究策略发生真实生成，两条缺实际执行。",
+      "dependencies": [
+        "BUILD-149"
+      ],
+      "evidence": [
+        "research/results/core-five-strategies-build150.json"
+      ],
+      "blockers": [
+        "每条 20 个独立适用族及全部正式语义写入尚未完成。"
+      ],
+      "commit_ref": "git log --grep=BUILD-150"
+    },
+    {
+      "id": "BUILD-151",
+      "priority": "P0",
+      "title": "独立语义事实守卫",
+      "status": "TESTED",
+      "scope": "GEO-CORE-OPTIMIZATION-001",
+      "acceptance": "14 组构造样本执行局部守卫与 WP13；8 个构造危险全阻断，5 个待审。",
+      "dependencies": [
+        "BUILD-150"
+      ],
+      "evidence": [
+        "research/results/core-semantic-guard-build151.json"
+      ],
+      "blockers": [
+        "独立专用 NLI 权重和真实人工金标缺失。"
+      ],
+      "commit_ref": "git log --grep=BUILD-151"
+    },
+    {
+      "id": "BUILD-152",
+      "priority": "P0",
+      "title": "自然文章端到端对照",
+      "status": "TESTED",
+      "scope": "GEO-CORE-OPTIMIZATION-001",
+      "acceptance": "12 个新鲜摘录族开始 A–F 实测，原稿、普通模型、普通 GEO、单步正式、局部研究候选和多轮正式分臂。",
+      "dependencies": [
+        "BUILD-151"
+      ],
+      "evidence": [
+        "research/results/core-natural-build152.json"
+      ],
+      "blockers": [
+        "六行业全文、真实平台评测和完整的正式组合臂缺证据。"
+      ],
+      "commit_ref": "git log --grep=BUILD-152"
+    },
+    {
+      "id": "BUILD-153",
+      "priority": "P0",
+      "title": "全文报告和真实候选案例",
+      "status": "TESTED",
+      "scope": "GEO-CORE-OPTIMIZATION-001",
+      "acceptance": "12 个新完整自然文档和另列负收益摘录，生成 HTML、Markdown 与完整本机案卷。",
+      "dependencies": [
+        "BUILD-152"
+      ],
+      "evidence": [
+        "research/results/core-full-dossier-build153.json"
+      ],
+      "blockers": [
+        "仅软件技术全文；独立语义确认和真实平台引用缺测。"
+      ],
+      "commit_ref": "git log --grep=BUILD-153"
+    },
+    {
+      "id": "BUILD-154",
+      "priority": "P0",
+      "title": "影子决策与收益可识别性",
+      "status": "TESTED",
+      "scope": "GEO-CORE-OPTIMIZATION-001",
+      "acceptance": "8 个影子拟合族、16 个留出族，五基线实跑。复杂规划优势无可识别证据。",
+      "dependencies": [
+        "BUILD-153"
+      ],
+      "evidence": [
+        "research/results/core-shadow-build154.json"
+      ],
+      "blockers": [
+        "无同族足量且不同收益的可比安全候选。"
+      ],
+      "commit_ref": "git log --grep=BUILD-154"
     }
   ],
   "instruction_record": "D:/gpt/outputs/GEO-SYSTEM-BUILD-065/指令和源码标识.json"

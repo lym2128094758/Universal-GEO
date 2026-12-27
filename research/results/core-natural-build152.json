@@ -1,0 +1,125 @@
+{
+  "independent_natural_excerpt_families": 12,
+  "cohorts": {
+    "NATURAL": 3,
+    "CHALLENGE": 3,
+    "CONTROL": 3,
+    "NATURAL_RISK": 3
+  },
+  "diagnostic_problem_types": {
+    "NUMERIC_CLAIM_WITHOUT_LOCAL_CITATION": 8,
+    "QUESTION_WITH_SOURCE_ANCHOR": 9,
+    "EXPLICIT_BOUNDARY_IN_PARAGRAPH": 3
+  },
+  "natural_full_articles": 0,
+  "human_semantic_gold": 0,
+  "external_platform_calls": 0,
+  "mode_by_arm": {
+    "A": "ORIGINAL",
+    "B": "PLAIN_MODEL",
+    "C": "GENERIC_GEO_MODEL",
+    "D": "FORMAL_STUDIO_SINGLE_STEP",
+    "E": "ONE_RESEARCH_SEMANTIC_SLOT",
+    "F": "FORMAL_DOCUMENT_LOOKAHEAD_TWO_STEPS"
+  },
+  "independent_factual_error_labels": null,
+  "paired_retrieval_and_cost": {
+    "A": {
+      "tied": 12
+    },
+    "B": {
+      "tied": 12,
+      "candidate_regressed": 6,
+      "prompt_tokens": 3969,
+      "completion_tokens": 3743,
+      "candidate_tied": 6
+    },
+    "C": {
+      "tied": 12,
+      "candidate_tied": 9,
+      "prompt_tokens": 4249,
+      "completion_tokens": 1446,
+      "candidate_regressed": 1
+    },
+    "D": {
+      "tied": 12
+    },
+    "E": {
+      "tied": 12,
+      "candidate_tied": 1,
+      "wp12_patch_characters": 244,
+      "prompt_tokens": 1187,
+      "completion_tokens": 509
+    },
+    "F": {
+      "tied": 12
+    }
+  },
+  "arms": {
+    "A": {
+      "assigned": 12,
+      "measured": 12,
+      "statuses": {
+        "PASS": 12
+      },
+      "changed_candidates": 0,
+      "changed_retained": 0,
+      "local_model_calls_known": 0
+    },
+    "B": {
+      "assigned": 12,
+      "measured": 12,
+      "statuses": {
+        "BLOCKED": 12
+      },
+      "changed_candidates": 12,
+      "changed_retained": 0,
+      "local_model_calls_known": 12
+    },
+    "C": {
+      "assigned": 12,
+      "measured": 12,
+      "statuses": {
+        "BLOCKED": 10,
+        "PASS": 2
+      },
+      "changed_candidates": 10,
+      "changed_retained": 0,
+      "local_model_calls_known": 12
+    },
+    "D": {
+      "assigned": 12,
+      "measured": 12,
+      "statuses": {
+        "NO_OP": 12
+      },
+      "changed_candidates": 0,
+      "changed_retained": 0,
+      "local_model_calls_known": 0
+    },
+    "E": {
+      "assigned": 12,
+      "measured": 12,
+      "statuses": {
+        "NO_OP": 9,
+        "BLOCKED": 1,
+        "MODEL_NO_EDIT": 2
+      },
+      "changed_candidates": 1,
+      "changed_retained": 0,
+      "local_model_calls_known": 3
+    },
+    "F": {
+      "assigned": 12,
+      "measured": 12,
+      "statuses": {
+        "NO_OP": 12
+      },
+      "changed_candidates": 0,
+      "changed_retained": 0,
+      "local_model_calls_known": 0
+    }
+  },
+  "generation_probe_families": 4,
+  "shadow_candidate_answer_families": 1
+}

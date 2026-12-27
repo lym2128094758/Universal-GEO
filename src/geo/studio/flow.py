@@ -5,6 +5,7 @@ import io
 import json
 import re
 import zipfile
+from bisect import bisect_right
 from collections import Counter, deque
 from datetime import UTC, date, datetime
 from difflib import SequenceMatcher
@@ -13,10 +14,12 @@ from math import ceil
 from time import monotonic
 from uuid import uuid4
 
+import httpx
 from fastapi import HTTPException
 from sqlalchemy import text as sql
 from sqlalchemy.exc import IntegrityError
 
+from geo.application.content_errors import ContentError
 from geo.build_planning import plan
 from geo.build_planning.adaptive import adaptive_plan
 from geo.build_planning.local_evaluation import (
@@ -49,6 +52,7 @@ from geo.studio.table_note import (
 from geo.verification.independent_shadow import Evidence
 
 OPS = {o["operation_id"]: o for o in catalog()["operations"]}
+SOURCE_ONLY = frozenset(("OP_01A", "OP_01B", "OP_02B", "OP_04D", "OP_11A"))
 ALLOWED = [
     "01A",
     "01B",
@@ -78,7 +82,7 @@ EXECUTION_CONTRACT = {
     "executor": EXECUTOR_VERSION,
     "evaluation": EVALUATION_VERSION,
     "prediction": PREDICTION_VERSION,
-    "studio_routes": "138",
+    "studio_routes": "146",
 }
 MODES = (
     "自动推荐",
@@ -264,7 +268,7 @@ def conclusion_entity_anchor(text, start, conclusion):
     return re.split("[：:，,]", conclusion, maxsplit=1)[-1][:2]
 
 
-def choices(state, context, blocked):
+def choices(state, context, blocked, *, trace=None):
     t = state["text"]
     version = fingerprint(t)
     base = {
@@ -293,8 +297,12 @@ def choices(state, context, blocked):
         if safe_prose
         and state["format"] == "markdown"
         and not state["done"]
-        and context.get("mode") in ("人工指定", "单策略实验")
-        and OPS["OP_02B"]["parent_strategy_id"] in context["strategies"]
+        and (
+            context.get("optimization_track") == "A"
+            and not context["strategies"]
+            or context.get("mode") in ("人工指定", "单策略实验")
+            and OPS["OP_02B"]["parent_strategy_id"] in context["strategies"]
+        )
         else None
     )
     faq_matches = (
@@ -306,6 +314,16 @@ def choices(state, context, blocked):
         and OPS["OP_03C"]["parent_strategy_id"] in context["strategies"]
         else []
     )
+    code_spans = (
+        [
+            (b.source_start, b.source_end)
+            for b in parse_snapshot(t, "markdown").blocks
+            if b.block_type == "CODE" and b.source_start is not None
+        ]
+        if state["format"] == "markdown" and not safe_prose
+        else []
+    )
+    code_starts = [a for a, _ in code_spans]
     faq_offsets = {(match.start(), match.end()) for match in faq_matches}
     targets = (
         sorted([*spans(t), *faq_matches], key=lambda match: match.span())
@@ -313,6 +331,14 @@ def choices(state, context, blocked):
         else spans(t)
     )
     for m in targets:
+        preceding_code = bisect_right(code_starts, m.start()) - 1
+        if preceding_code >= 0 and code_spans[preceding_code][1] > m.start():
+            continue
+        if (
+            preceding_code + 1 < len(code_starts)
+            and code_starts[preceding_code + 1] < m.end()
+        ):
+            continue
         target = m[0]
         previous_depth = heading_depth
         heading = re.match(r"^(#{1,6})\s", t[m.start() : m.start() + 7])
@@ -375,6 +401,11 @@ def choices(state, context, blocked):
             op = "OP_" + code
             spec = OPS[op]
             sid = spec["parent_strategy_id"]
+            if context.get("optimization_track") == "A" and op not in SOURCE_ONLY:
+                continue
+            events = trace[op] if trace is not None else None
+            if events is not None:
+                events["SCANNED_SLOT"] += 1
             if (
                 sid in context["paused"]
                 or context["strategies"]
@@ -508,6 +539,13 @@ def choices(state, context, blocked):
                     facts = providers[:1]
                     alternate_facts = [f["fact_id"] for f in providers[1:]]
                 if len(facts) != 1:
+                    if events is not None:
+                        reason = (
+                            "MISSING_BOUND_FACT"
+                            if not facts
+                            else "AMBIGUOUS_BOUND_FACT"
+                        )
+                        events[reason] += 1
                     continue
                 f = facts[0]
                 if (code in ("05A", "06C") or code in recall17.FOLLOW) and f.get(
@@ -549,6 +587,9 @@ def choices(state, context, blocked):
                     continue
                 if code in ("07B", "08B") and ("截至" in target or "来源：" in target):
                     continue
+            if context.get("optimization_track") == "C" and not facts:
+                omitted[op] = "OPTIMIZATION_TRACK_BOUNDARY"
+                continue
             data = {
                 **base,
                 "facts": facts,
@@ -637,6 +678,8 @@ def choices(state, context, blocked):
                 if code == "09D" and f["value"] not in q:
                     continue
                 result = execute(op, {**data, "query": q})
+                if events is not None:
+                    events["EXECUTOR_" + (result["reason"] or result["status"])] += 1
                 if result["changed"]:
                     hits.append(q)
                     picked = result
@@ -666,6 +709,8 @@ def choices(state, context, blocked):
                 **({"note_metric": note["metric"]} if code == "04C" else {}),
             }
             if len(found) >= 32:
+                if events is not None:
+                    events["CANDIDATE_LIMIT"] += 1
                 return found, omitted
     return found, omitted
 
@@ -1076,6 +1121,7 @@ def start(
     runtime_ms=0,
     node_budget=0,
     edit_budget=0,
+    optimization_track=None,
 ):
     doc = document(store, space, name, revision)
     if doc["format"] not in ("markdown", "text"):
@@ -1100,6 +1146,7 @@ def start(
         or not 0 <= edit_budget <= 200000
         or algorithm not in (*ALGORITHMS, "AUTO", *DOCUMENT_POLICIES)
         or mode not in MODES
+        or optimization_track not in (None, "A", "C")
     ):
         raise ValueError("策略或预算无效")
     if (
@@ -1123,6 +1170,7 @@ def start(
         "runtime_ms": runtime_ms,
         "node_budget": node_budget,
         "edit_budget": edit_budget,
+        "optimization_track": optimization_track,
         "stamp": stamp,
         "facts": facts,
         "paused": sorted(paused),
@@ -1708,6 +1756,136 @@ def install(app, store, *, root=None):
 
             body["origin"] = checked_origin(root or ROOT, space, body["origin"])
 
+    @app.post("/api/flow/intelligence")
+    def intelligence(p: dict):
+        from geo.studio.intelligence import diagnose
+
+        ctx, source = start(
+            store, p["space"], p["name"], p["revision"], p["queries"], [], "GREEDY", 1
+        )
+        return diagnose(source["text"], ctx["queries"], source["format"])
+
+    @app.post("/api/flow/opportunities")
+    def edit_opportunities(p: dict):
+        from geo.studio.intelligence import diagnose
+        from geo.studio.opportunities import opportunities
+
+        ctx, source = start(
+            store,
+            p["space"],
+            p["name"],
+            p["revision"],
+            p["queries"],
+            [],
+            "GREEDY",
+            1,
+            scope=p.get("scope", ""),
+        )
+        report = diagnose(source["text"], ctx["queries"], source["format"])
+        slots, omitted = choices(source, ctx, set())
+        return {
+            "diagnosis": report,
+            "excluded": omitted,
+            "opportunities": opportunities(
+                report,
+                candidate_picks=slots.values(),
+                facts=ctx["facts"],
+                frozen=source["frozen"],
+            ),
+        }
+
+    @app.post("/api/flow/semantic/plan")
+    def semantic_plan(p: dict):
+        from geo.studio import core_rewrite
+        from geo.studio.intelligence import diagnose
+        from geo.studio.opportunities import opportunities
+
+        ctx, source = start(
+            store,
+            p["space"],
+            p["name"],
+            p["revision"],
+            p["queries"],
+            [],
+            "GREEDY",
+            1,
+            scope=p.get("scope", ""),
+        )
+        report = diagnose(source["text"], ctx["queries"], source["format"])
+        choices_for_review = opportunities(
+            report, frozen=source["frozen"], facts=ctx["facts"]
+        )
+        plan = core_rewrite.semantic_plan(
+            source["text"],
+            source["format"],
+            ctx["queries"],
+            choices_for_review,
+            source["frozen"],
+            max_chars=p.get("edit_budget", 340),
+        )
+        stored = {k: ctx[k] for k in ("name", "revision", "queries", "scope", "stamp")}
+        store.save(ctx["space"], "semantic_plan", plan["id"], stored | {"plan": plan})
+        return plan
+
+    @app.post("/api/flow/semantic/run")
+    def semantic_run(p: dict):
+        from geo.studio import core_rewrite
+
+        space, key = p["space"], p["plan"]
+        records = store.read(space, "semantic_plan", key)
+        if not records or p.get("approve") is not True:
+            raise PermissionError()
+        record = records[0]["body"]
+        name, revision, queries = record["name"], record["revision"], record["queries"]
+        scope = record["scope"]
+        source = document(store, space, name, revision)
+        require_resolved_draft(store, space, name, revision, source)
+        if resources(store, space, scope)[2] != record["stamp"]:
+            raise Conflict("authorization changed")
+        saved = store.read(space, "semantic_candidate", key)
+        if saved:
+            result = saved[0]["body"]
+            if result["status"] == "RUNNING":
+                raise Conflict("语义候选仍在处理中")
+            return result
+        store.save(space, "semantic_candidate", key, {"status": "RUNNING"})
+        try:
+            result = core_rewrite.execute(
+                source["text"],
+                source["format"],
+                queries,
+                source["frozen"],
+                record["plan"],
+            )
+            current = document(store, space, name, revision)
+            if (
+                current["text"] != source["text"]
+                or resources(store, space, scope)[2] != record["stamp"]
+            ):
+                raise Conflict("authorization or source changed")
+        except Conflict:
+            store.save(
+                space, "semantic_candidate", key, {"status": "STALE_RESULT"}, base=1
+            )
+            raise
+        except (httpx.HTTPError, ContentError, ValueError, KeyError) as error:
+            result = {
+                "status": "MODEL_OR_CONTRACT_UNAVAILABLE",
+                "candidate": None,
+                "error_type": type(error).__name__,
+            }
+        result.update(
+            {
+                "retained": source["text"],
+                "source_revision": revision,
+                "publication": False,
+            }
+        )
+        if result.get("candidate"):
+            result["diff"] = short_diff(source["text"], result["candidate"])
+        store.save(space, "semantic_candidate", key, result, base=1)
+        return result
+
     @app.post("/api/flow/plan")
     def propose(p: dict):
         args = {
@@ -1727,6 +1905,7 @@ def install(app, store, *, root=None):
         args["runtime_ms"] = p.get("runtime_ms", 0)
         args["node_budget"] = p.get("node_budget", 0)
         args["edit_budget"] = p.get("edit_budget", 0)
+        args["optimization_track"] = p.get("optimization_track")
         ctx, state = start(store, **args)
         proposal = simulate(ctx, state, preview=True)
         save_flow(

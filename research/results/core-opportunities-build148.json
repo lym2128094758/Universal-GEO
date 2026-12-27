@@ -1,0 +1,10 @@
+{
+  "same_diagnostic_families": 70,
+  "classes": {
+    "SOURCE_SEMANTIC": 130,
+    "AUTHORIZED_ENHANCEMENT": 40,
+    "SOURCE_REORGANIZE": 1
+  },
+  "authorization_source": "Studio resources and bound version",
+  "unblocking_scope": "per observed block; global guards carried separately"
+}

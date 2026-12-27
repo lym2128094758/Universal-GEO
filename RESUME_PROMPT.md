@@ -12,3 +12,5 @@
 第十五阶段接续时，使用 [综合验收](research/real-v2-acceptance.md)、[语料与用途表](research/corpus/dataset-benchmark-registry.json) 和 [核心队列](CORE_DEVELOPMENT_QUEUE.md)。独立双审返回后使用冻结批次和独立回执核对；若现有资源缺少完整可编辑原文，先在已授权来源寻找匹配的文体与事实证据，再开展注册策略因子试验。遵循原有事实锁和 WP13。
 
 GEO-COMPETITION-001 接续时先读取 [GEO-COMPETITION-001 综合验收](research/competition-acceptance-build145.md) 和 [复现索引](research/competition-replay.md)。按来源族审查意图、局部换段和正式版本，保留独立对照、资源阻塞、事实授权与回退记录。
+
+GEO-CORE-OPTIMIZATION-001 接续时读取 [BUILD-154 验收](research/core-optimization-acceptance-build154.md) 和 [复现](research/core-optimization-replay.md)。沿用正式策略前置和权限，补齐独立语义与可比较的多候选。

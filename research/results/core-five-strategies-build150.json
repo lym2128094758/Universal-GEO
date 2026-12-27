@@ -1,0 +1,63 @@
+{
+  "strategy_scope": {
+    "STR_CORE_0001": "来源存在结论与必要限定；槽可审查，原冻结前置保持原路径",
+    "STR_CORE_0002": "已有证据可抽取且原稿未见摘要；源句可追溯，事实压缩待独立确认",
+    "STR_CORE_0003": "定位答案锚点不自动授权新增事实；原文证据辅助的研究候选保持待核验",
+    "STR_CORE_0010": "正文可给出实体锚点时不伪造 OP_09A 已执行；明确主体需独立确认",
+    "STR_CORE_0014": "正文已有条件时保留原文限定；新的适用范围仍须有经审核的授权事实"
+  },
+  "family_counts": {
+    "STR_CORE_0001": {
+      "raw_cue_families": 0,
+      "research_slot_families": 0,
+      "selected_families": 0,
+      "long_natural_source_over_1500": 0
+    },
+    "STR_CORE_0002": {
+      "raw_cue_families": 4,
+      "research_slot_families": 4,
+      "selected_families": 4,
+      "long_natural_source_over_1500": 4,
+      "real_Qwen_calls": 4,
+      "changed_candidates": 4,
+      "independently_saved_semantic": 0,
+      "selected_BLOCKED": 4
+    },
+    "STR_CORE_0003": {
+      "raw_cue_families": 11,
+      "research_slot_families": 4,
+      "selected_families": 4,
+      "long_natural_source_over_1500": 1,
+      "real_Qwen_calls": 4,
+      "changed_candidates": 2,
+      "independently_saved_semantic": 0,
+      "selected_BLOCKED": 2,
+      "selected_MODEL_NO_EDIT": 2
+    },
+    "STR_CORE_0010": {
+      "raw_cue_families": 2,
+      "research_slot_families": 1,
+      "selected_families": 0,
+      "long_natural_source_over_1500": 2
+    },
+    "STR_CORE_0014": {
+      "raw_cue_families": 10,
+      "research_slot_families": 6,
+      "selected_families": 3,
+      "long_natural_source_over_1500": 7,
+      "real_Qwen_calls": 3,
+      "changed_candidates": 2,
+      "independently_saved_semantic": 0,
+      "selected_BLOCKED": 1,
+      "selected_REVIEW_REQUIRED": 1,
+      "selected_OUTSIDE_EDIT_CONTRACT": 1
+    }
+  },
+  "total_family_denominator_by_source": {
+    "NATURAL_CMRC_EXCERPT": 12,
+    "NATURAL_FULL_MARKDOWN": 12
+  },
+  "natural_applicability_target_per_strategy": 20,
+  "frozen_predecessor_rule_edits": 0,
+  "policy": "research source-state offers only, product operation IDs not credited"
+}

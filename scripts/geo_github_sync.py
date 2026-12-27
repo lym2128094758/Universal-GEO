@@ -1,4 +1,4 @@
-"""Test, inspect, project and verify Universal GEO's private GitHub main."""
+"""Test, inspect, project and verify Universal GEO's GitHub main with explicit private and public modes."""
 
 import argparse
 import json
@@ -12,8 +12,10 @@ from pathlib import Path
 from xml.etree import ElementTree
 
 if __package__:
+    from . import geo_public_sync
     from .geo_sync_audit import NEUTRAL_EMAIL, git, inspect_history
 else:
+    import geo_public_sync
     from geo_sync_audit import NEUTRAL_EMAIL, git, inspect_history
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -22,6 +24,8 @@ REMOTE_URL = f"https://github.com/{SLUG}.git"
 REPOSITORY_ID = 1512139008
 BRANCH = "refs/heads/main"
 MIRROR = ROOT.with_name("universal-geo-github-sync.git")
+PUBLIC_MIRROR = ROOT.with_name("universal-geo-public-reviewed.git")
+RESEARCH = "refs/heads/research/recovered-archive-20261227"
 PRIVATE_CASE = Path("E:/RAG/真实文章测试/GEO-CASE-001/03_原始文章.md")
 REVIEW_FILES = (
     "MASTER_REPORT.md",
@@ -62,21 +66,23 @@ def auth_environment():
     return env
 
 
-def verify_target(env):
+def verify_target(env, *, visibility="private"):
+    if visibility not in ("private", "public"):
+        raise ValueError("无效 GitHub 可见性")
     remote = json.loads(shell(["gh", "api", f"repos/{SLUG}"], env=env))
     if not (
         remote["id"] == REPOSITORY_ID
         and remote["full_name"] == SLUG
         and remote["owner"]["login"] == SLUG.split("/")[0]
         and remote["clone_url"] == REMOTE_URL
-        and remote["private"] is True
-        and remote["visibility"] == "private"
+        and remote["private"] is (visibility == "private")
+        and remote["visibility"] == visibility
         and remote["default_branch"] == "main"
         and remote["archived"] is False
         and remote["permissions"]["push"] is True
     ):
-        raise ValueError("无法确认指定私有仓库与 main 推送权限")
-    return {"full_name": SLUG, "private": True, "id": REPOSITORY_ID}
+        raise ValueError("仓库身份、当前模式可见性或 main 推送权限未确认")
+    return {"full_name": SLUG, "private": visibility == "private", "id": REPOSITORY_ID}
 
 
 def write_json(path, value):
@@ -183,16 +189,16 @@ def project_history(source, target, revision):
     return projected
 
 
-def remote_head(repo, env):
+def remote_head(repo, env, ref=BRANCH):
     output = (
-        shell(["git", "ls-remote", "--refs", REMOTE_URL, BRANCH], repo=repo, env=env)
+        shell(["git", "ls-remote", "--refs", REMOTE_URL, ref], repo=repo, env=env)
         .decode()
         .strip()
     )
     if not output:
         return None
-    sha, ref = output.split()
-    if ref != BRANCH or not re.fullmatch(r"[0-9a-f]{40}", sha):
+    sha, found_ref = output.split()
+    if found_ref != ref or not re.fullmatch(r"[0-9a-f]{40}", sha):
         raise ValueError("意外的远程引用")
     return sha
 
@@ -350,12 +356,118 @@ def publish(args):
     print(json.dumps(receipt, ensure_ascii=False, indent=2))
 
 
+def public_sync(args):
+    original = args.checkout.resolve()
+    git_dir = Path(git(original, "rev-parse", "--absolute-git-dir").decode().strip())
+    statefile = git_dir / "geo-github-public-sync.json"
+    local = current_sha(original)
+    receipt = {
+        "repo": SLUG,
+        "status": "PENDING",
+        "visibility": "public",
+        "local_sha": local,
+        "checked_at": datetime.now(UTC).isoformat(),
+    }
+    try:
+        if not args.manifest:
+            raise ValueError("公开模式必须指定已审核的精确白名单")
+        manifest = geo_public_sync.load_manifest(args.manifest)
+        if manifest["local_revision"] != local:
+            raise ValueError("公开白名单的本机提交已经变化")
+        if (
+            git(original, "status", "--porcelain")
+            or git(original, "symbolic-ref", "HEAD").decode().strip() != BRANCH
+        ):
+            raise ValueError("公开同步要求干净的本机 main")
+        env = auth_environment()
+        receipt["repo_check"] = verify_target(env, visibility="public")
+        base = remote_head(original, env)
+        research = remote_head(original, env, RESEARCH)
+        if base is None or base != manifest["remote_base"] or research is None:
+            raise ValueError("已审核的公开基线或研究资料分支发生变化")
+        receipt["public_base"] = base
+        receipt["research_sha"] = research
+        if args.mode == "publish-public":
+            receipt["tests"] = test_exact_tree(args.tests, original)
+            shell(
+                [sys.executable, "-m", "ruff", "check", "src", "tests", "scripts"],
+                repo=original,
+            )
+        confidential = private_files(args.private_source)
+        files = geo_public_sync.reviewed_blobs(original, manifest, confidential)
+        receipt["local_audit"] = audit(original, local, confidential)
+        target = args.public_mirror.resolve()
+        if target == original or target.is_relative_to(original):
+            raise ValueError("公开同步仓库必须和本地源码隔离")
+        marker = target / "geo-public-repository.json"
+        marker_value = {"remote": REMOTE_URL, "local": str(original), "mode": "public"}
+        if not target.exists():
+            shell(["git", "init", "--bare", str(target)], repo=original)
+            write_json(marker, marker_value)
+        if (
+            not marker.is_file()
+            or json.loads(marker.read_text(encoding="utf8")) != marker_value
+        ):
+            raise ValueError("公开同步目录归属没有核实")
+        shell(["git", "fetch", "--no-tags", REMOTE_URL, BRANCH], repo=target, env=env)
+        if git(target, "rev-parse", "FETCH_HEAD").decode().strip() != base:
+            raise ValueError("抓取期间公开基线发生变化")
+        planned, files_changed = geo_public_sync.stage(target, base, files)
+        receipt.update(staged_sha=planned, files_changed=files_changed, status="STAGED")
+        if args.mode == "publish-public":
+            if (
+                current_sha(original) != local
+                or git(original, "status", "--porcelain")
+                or remote_head(target, env) != base
+                or remote_head(target, env, RESEARCH) != research
+            ):
+                raise ValueError("推送前源码或远程基线已改变")
+            verify_target(env, visibility="public")
+            if planned != base:
+                shell(
+                    ["git", "push", REMOTE_URL, f"{planned}:{BRANCH}"],
+                    repo=target,
+                    env=env,
+                )
+            if (
+                remote_head(target, env) != planned
+                or remote_head(target, env, RESEARCH) != research
+            ):
+                raise ValueError("公开 main 或研究分支回读不符")
+            verify_target(env, visibility="public")
+            receipt.update(status="VERIFIED", remote_sha=planned)
+    except (OSError, subprocess.CalledProcessError, ValueError) as error:
+        receipt.update(
+            status="PENDING",
+            failure_type=type(error).__name__,
+            stage_failure=str(error)
+            if isinstance(error, ValueError)
+            else "执行步骤失败",
+        )
+        write_json(statefile, receipt)
+        raise
+    write_json(statefile, receipt)
+    print(json.dumps(receipt, ensure_ascii=False, indent=2))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--checkout", type=Path, default=ROOT)
     parser.add_argument("--mirror", type=Path, default=MIRROR)
     parser.add_argument("--private-source", type=Path, action="append", default=[])
-    parser.add_argument("mode", choices=("audit", "publish", "status"))
+    parser.add_argument("--public-mirror", type=Path, default=PUBLIC_MIRROR)
+    parser.add_argument("--manifest", type=Path)
+    parser.add_argument(
+        "mode",
+        choices=(
+            "audit",
+            "publish",
+            "status",
+            "stage-public",
+            "publish-public",
+            "status-public",
+        ),
+    )
     parser.add_argument("tests", nargs="*")
     args = parser.parse_args()
     try:
@@ -366,11 +478,15 @@ def main():
                 private_files(args.private_source),
             )
             print(json.dumps(result, ensure_ascii=False, indent=2))
-        elif args.mode == "status":
+        elif args.mode in {"status", "status-public"}:
             env = auth_environment()
-            target = verify_target(env)
+            target = verify_target(
+                env, visibility="public" if args.mode == "status-public" else "private"
+            )
             target["remote_sha"] = remote_head(args.checkout, env)
             print(json.dumps(target, ensure_ascii=False, indent=2))
+        elif args.mode in {"stage-public", "publish-public"}:
+            public_sync(args)
         else:
             publish(args)
     except (OSError, subprocess.CalledProcessError, ValueError) as error:

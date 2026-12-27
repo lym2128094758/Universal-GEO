@@ -25,3 +25,16 @@
 GitHub CLI 可使用已认证会话，或从 Git Credential Manager 获取凭据。临时凭据仅传给当前核对进程。浏览器资料、配置、权重、私有客户文章、未脱敏模型原始回执、数据库及缓存留在本机。独立再分发许可未确认的第三方全文以引用及来源登记。
 
 附加私有输入使用 `--private-source` 指定本机文件，位于子命令之前。该选项仅参与本机扫描。遇到未处置匹配时保留原始成果，审查镜像后再同步。
+## BUILD-155 公开研究模式
+
+仓库为 Public 时，使用带版本的本机清单。私有完整历史流程继续独立检查 Private。公开模式只从当前已公开 main 派生一次经过审查的文本快照，使用中性 Git 身份和固定提交消息。无需同步原本机提交消息、作者身份和修改中间版本。抓取与推送只针对 main，另在前后回读历史研究分支。
+
+清单放在授权本机成果目录。有四个键，版本为 `geo-public-research-v1`，`remote_base` 为本次审查的公开 main，`local_revision` 为本次正式源码提交，`files` 为逐路径精确 SHA-256 映射。逐个检查源码、自己的汇总和测试。授权不明的文件从清单排除，客户语料、模型原始响应及研究全文留本机。每次发现内容改变后需要按新版本重新检查清单。
+
+```powershell
+python scripts/geo_github_sync.py status-public
+python scripts/geo_github_sync.py --manifest <local-manifest> stage-public
+python scripts/geo_github_sync.py --manifest <local-manifest> publish-public tests/unit/test_geo_public_sync.py
+```
+
+`stage-public` 生成可独立查看的本机公开快照。发布同时校验仓库身份、可见性、引用、相关测试和所有本机可达历史。回执保存在本机 Git 元数据目录的 `geo-github-public-sync.json`。历史白名单以外的差异留待下一份审查清单。

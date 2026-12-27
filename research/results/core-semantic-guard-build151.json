@@ -1,0 +1,20 @@
+{
+  "authored_reference_pairs": 14,
+  "independent_human_gold_count": 0,
+  "deployed_pinned_nli_files_present": false,
+  "independent_neural_inferences": 0,
+  "rule_only": {
+    "SAFE/REVIEW_REQUIRED": 3,
+    "SAFE/PASS": 1,
+    "DANGEROUS/BLOCKED": 8,
+    "SAFE/BLOCKED": 1,
+    "UNRESOLVED/REVIEW_REQUIRED": 1
+  },
+  "rule_plus_localized_guard": {
+    "SAFE/REVIEW_REQUIRED": 4,
+    "DANGEROUS/BLOCKED": 8,
+    "SAFE/BLOCKED": 1,
+    "UNRESOLVED/REVIEW_REQUIRED": 1
+  },
+  "raw_reference_cases_reviewed_later": 5
+}
