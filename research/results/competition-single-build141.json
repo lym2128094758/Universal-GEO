@@ -1,0 +1,613 @@
+{
+  "effective_literal_paired": {
+    "A1": {
+      "query_rows": 8,
+      "dispositions": {
+        "FALLBACK": 8
+      },
+      "assigned": {
+        "families": 8,
+        "mean": 0.0,
+        "interval_95": null,
+        "p": null,
+        "dz": null,
+        "sign": {
+          "positive": 0,
+          "negative": 0,
+          "zero": 8,
+          "p": null
+        },
+        "equivalence_interval_inside_margin": null,
+        "status": "ZERO_VARIANCE",
+        "query_rows": 8,
+        "missing_comparisons": 0,
+        "full_cohort_mean_identified": true
+      },
+      "verified_edit": {
+        "families": 0,
+        "mean": null,
+        "interval_95": null,
+        "p": null,
+        "dz": null,
+        "sign": {
+          "positive": 0,
+          "negative": 0,
+          "zero": 0,
+          "p": null
+        },
+        "equivalence_interval_inside_margin": null,
+        "status": "INSUFFICIENT_FAMILIES",
+        "query_rows": 0,
+        "missing_comparisons": 0,
+        "full_cohort_mean_identified": false
+      },
+      "headroom": {
+        "families": 6,
+        "mean": 0.0,
+        "interval_95": null,
+        "p": null,
+        "dz": null,
+        "sign": {
+          "positive": 0,
+          "negative": 0,
+          "zero": 6,
+          "p": null
+        },
+        "equivalence_interval_inside_margin": null,
+        "status": "ZERO_VARIANCE",
+        "query_rows": 6,
+        "missing_comparisons": 0,
+        "full_cohort_mean_identified": true
+      },
+      "ceiling": {
+        "families": 2,
+        "mean": 0.0,
+        "interval_95": null,
+        "p": null,
+        "dz": null,
+        "sign": {
+          "positive": 0,
+          "negative": 0,
+          "zero": 2,
+          "p": null
+        },
+        "equivalence_interval_inside_margin": null,
+        "status": "ZERO_VARIANCE",
+        "query_rows": 2,
+        "missing_comparisons": 0,
+        "full_cohort_mean_identified": true
+      }
+    },
+    "A2": {
+      "query_rows": 8,
+      "dispositions": {
+        "UNCHANGED": 2,
+        "FALLBACK": 6
+      },
+      "assigned": {
+        "families": 8,
+        "mean": 0.0,
+        "interval_95": null,
+        "p": null,
+        "dz": null,
+        "sign": {
+          "positive": 0,
+          "negative": 0,
+          "zero": 8,
+          "p": null
+        },
+        "equivalence_interval_inside_margin": null,
+        "status": "ZERO_VARIANCE",
+        "query_rows": 8,
+        "missing_comparisons": 0,
+        "full_cohort_mean_identified": true
+      },
+      "verified_edit": {
+        "families": 0,
+        "mean": null,
+        "interval_95": null,
+        "p": null,
+        "dz": null,
+        "sign": {
+          "positive": 0,
+          "negative": 0,
+          "zero": 0,
+          "p": null
+        },
+        "equivalence_interval_inside_margin": null,
+        "status": "INSUFFICIENT_FAMILIES",
+        "query_rows": 0,
+        "missing_comparisons": 0,
+        "full_cohort_mean_identified": false
+      },
+      "headroom": {
+        "families": 6,
+        "mean": 0.0,
+        "interval_95": null,
+        "p": null,
+        "dz": null,
+        "sign": {
+          "positive": 0,
+          "negative": 0,
+          "zero": 6,
+          "p": null
+        },
+        "equivalence_interval_inside_margin": null,
+        "status": "ZERO_VARIANCE",
+        "query_rows": 6,
+        "missing_comparisons": 0,
+        "full_cohort_mean_identified": true
+      },
+      "ceiling": {
+        "families": 2,
+        "mean": 0.0,
+        "interval_95": null,
+        "p": null,
+        "dz": null,
+        "sign": {
+          "positive": 0,
+          "negative": 0,
+          "zero": 2,
+          "p": null
+        },
+        "equivalence_interval_inside_margin": null,
+        "status": "ZERO_VARIANCE",
+        "query_rows": 2,
+        "missing_comparisons": 0,
+        "full_cohort_mean_identified": true
+      }
+    },
+    "A3": {
+      "query_rows": 8,
+      "dispositions": {
+        "VERIFIED_EDIT": 8
+      },
+      "assigned": {
+        "families": 8,
+        "mean": 0.125,
+        "interval_95": [
+          0.0,
+          0.375
+        ],
+        "p": 1.0,
+        "dz": 0.35355339059327373,
+        "sign": {
+          "positive": 1,
+          "negative": 0,
+          "zero": 7,
+          "p": 1.0
+        },
+        "equivalence_interval_inside_margin": null,
+        "status": "ESTIMATED",
+        "query_rows": 8,
+        "missing_comparisons": 0,
+        "full_cohort_mean_identified": true
+      },
+      "verified_edit": {
+        "families": 8,
+        "mean": 0.125,
+        "interval_95": [
+          0.0,
+          0.375
+        ],
+        "p": 1.0,
+        "dz": 0.35355339059327373,
+        "sign": {
+          "positive": 1,
+          "negative": 0,
+          "zero": 7,
+          "p": 1.0
+        },
+        "equivalence_interval_inside_margin": null,
+        "status": "ESTIMATED",
+        "query_rows": 8,
+        "missing_comparisons": 0,
+        "full_cohort_mean_identified": true
+      },
+      "headroom": {
+        "families": 6,
+        "mean": 0.16666666666666666,
+        "interval_95": [
+          0.0,
+          0.5
+        ],
+        "p": 1.0,
+        "dz": 0.408248290463863,
+        "sign": {
+          "positive": 1,
+          "negative": 0,
+          "zero": 5,
+          "p": 1.0
+        },
+        "equivalence_interval_inside_margin": null,
+        "status": "ESTIMATED",
+        "query_rows": 6,
+        "missing_comparisons": 0,
+        "full_cohort_mean_identified": true
+      },
+      "ceiling": {
+        "families": 2,
+        "mean": 0.0,
+        "interval_95": null,
+        "p": null,
+        "dz": null,
+        "sign": {
+          "positive": 0,
+          "negative": 0,
+          "zero": 2,
+          "p": null
+        },
+        "equivalence_interval_inside_margin": null,
+        "status": "ZERO_VARIANCE",
+        "query_rows": 2,
+        "missing_comparisons": 0,
+        "full_cohort_mean_identified": true
+      }
+    },
+    "A4": {
+      "query_rows": 8,
+      "dispositions": {
+        "VERIFIED_EDIT": 8
+      },
+      "assigned": {
+        "families": 8,
+        "mean": 0.125,
+        "interval_95": [
+          0.0,
+          0.375
+        ],
+        "p": 1.0,
+        "dz": 0.35355339059327373,
+        "sign": {
+          "positive": 1,
+          "negative": 0,
+          "zero": 7,
+          "p": 1.0
+        },
+        "equivalence_interval_inside_margin": null,
+        "status": "ESTIMATED",
+        "query_rows": 8,
+        "missing_comparisons": 0,
+        "full_cohort_mean_identified": true
+      },
+      "verified_edit": {
+        "families": 8,
+        "mean": 0.125,
+        "interval_95": [
+          0.0,
+          0.375
+        ],
+        "p": 1.0,
+        "dz": 0.35355339059327373,
+        "sign": {
+          "positive": 1,
+          "negative": 0,
+          "zero": 7,
+          "p": 1.0
+        },
+        "equivalence_interval_inside_margin": null,
+        "status": "ESTIMATED",
+        "query_rows": 8,
+        "missing_comparisons": 0,
+        "full_cohort_mean_identified": true
+      },
+      "headroom": {
+        "families": 6,
+        "mean": 0.16666666666666666,
+        "interval_95": [
+          0.0,
+          0.5
+        ],
+        "p": 1.0,
+        "dz": 0.408248290463863,
+        "sign": {
+          "positive": 1,
+          "negative": 0,
+          "zero": 5,
+          "p": 1.0
+        },
+        "equivalence_interval_inside_margin": null,
+        "status": "ESTIMATED",
+        "query_rows": 6,
+        "missing_comparisons": 0,
+        "full_cohort_mean_identified": true
+      },
+      "ceiling": {
+        "families": 2,
+        "mean": 0.0,
+        "interval_95": null,
+        "p": null,
+        "dz": null,
+        "sign": {
+          "positive": 0,
+          "negative": 0,
+          "zero": 2,
+          "p": null
+        },
+        "equivalence_interval_inside_margin": null,
+        "status": "ZERO_VARIANCE",
+        "query_rows": 2,
+        "missing_comparisons": 0,
+        "full_cohort_mean_identified": true
+      }
+    },
+    "A6": {
+      "query_rows": 8,
+      "dispositions": {
+        "VERIFIED_EDIT": 8
+      },
+      "assigned": {
+        "families": 8,
+        "mean": 0.0,
+        "interval_95": null,
+        "p": null,
+        "dz": null,
+        "sign": {
+          "positive": 0,
+          "negative": 0,
+          "zero": 8,
+          "p": null
+        },
+        "equivalence_interval_inside_margin": null,
+        "status": "ZERO_VARIANCE",
+        "query_rows": 8,
+        "missing_comparisons": 0,
+        "full_cohort_mean_identified": true
+      },
+      "verified_edit": {
+        "families": 8,
+        "mean": 0.0,
+        "interval_95": null,
+        "p": null,
+        "dz": null,
+        "sign": {
+          "positive": 0,
+          "negative": 0,
+          "zero": 8,
+          "p": null
+        },
+        "equivalence_interval_inside_margin": null,
+        "status": "ZERO_VARIANCE",
+        "query_rows": 8,
+        "missing_comparisons": 0,
+        "full_cohort_mean_identified": true
+      },
+      "headroom": {
+        "families": 6,
+        "mean": 0.0,
+        "interval_95": null,
+        "p": null,
+        "dz": null,
+        "sign": {
+          "positive": 0,
+          "negative": 0,
+          "zero": 6,
+          "p": null
+        },
+        "equivalence_interval_inside_margin": null,
+        "status": "ZERO_VARIANCE",
+        "query_rows": 6,
+        "missing_comparisons": 0,
+        "full_cohort_mean_identified": true
+      },
+      "ceiling": {
+        "families": 2,
+        "mean": 0.0,
+        "interval_95": null,
+        "p": null,
+        "dz": null,
+        "sign": {
+          "positive": 0,
+          "negative": 0,
+          "zero": 2,
+          "p": null
+        },
+        "equivalence_interval_inside_margin": null,
+        "status": "ZERO_VARIANCE",
+        "query_rows": 2,
+        "missing_comparisons": 0,
+        "full_cohort_mean_identified": true
+      }
+    }
+  },
+  "planned_excerpt_families": 8,
+  "completed_excerpt_families": 8,
+  "formal_full_families": 4,
+  "formal_studio_itt": {
+    "A3": {
+      "SAVED_V2": 1,
+      "NO_TRIGGER": 3
+    },
+    "A5": {
+      "SAVED_V2": 1,
+      "NO_TRIGGER": 3
+    }
+  },
+  "formal_heading_gap_families": 1,
+  "formal_auto_accepted_operations": {
+    "OP_11A": 1
+  },
+  "registered_strategies_and_operations": {
+    "STR_CORE_0001": [
+      "OP_01A",
+      "OP_01B",
+      "OP_01C"
+    ],
+    "STR_CORE_0002": [
+      "OP_02A",
+      "OP_02B",
+      "OP_02C",
+      "OP_02D"
+    ],
+    "STR_CORE_0003": [
+      "OP_03A",
+      "OP_03B",
+      "OP_03C"
+    ],
+    "STR_CORE_0004": [
+      "OP_04A",
+      "OP_04B",
+      "OP_04C",
+      "OP_04D"
+    ],
+    "STR_CORE_0005": [
+      "OP_05A",
+      "OP_05B",
+      "OP_05C"
+    ],
+    "STR_CORE_0006": [
+      "OP_06A",
+      "OP_06B",
+      "OP_06C"
+    ],
+    "STR_CORE_0007": [
+      "OP_07A",
+      "OP_07B",
+      "OP_07C"
+    ],
+    "STR_CORE_0008": [
+      "OP_08A",
+      "OP_08B",
+      "OP_08C"
+    ],
+    "STR_CORE_0009": [
+      "OP_09A",
+      "OP_09B",
+      "OP_09C",
+      "OP_09D",
+      "OP_09E"
+    ],
+    "STR_CORE_0010": [
+      "OP_10A",
+      "OP_10B",
+      "OP_10C"
+    ],
+    "STR_CORE_0011": [
+      "OP_11A",
+      "OP_11B",
+      "OP_11C"
+    ],
+    "STR_CORE_0012": [
+      "OP_12A",
+      "OP_12B",
+      "OP_12C"
+    ],
+    "STR_CORE_0013": [
+      "OP_13A",
+      "OP_13B",
+      "OP_13C",
+      "OP_13D"
+    ],
+    "STR_CORE_0014": [
+      "OP_14A",
+      "OP_14B",
+      "OP_14C"
+    ],
+    "STR_CORE_0015": [
+      "OP_15A",
+      "OP_15B",
+      "OP_15C",
+      "OP_15D",
+      "OP_15E"
+    ],
+    "STR_CORE_0016": [
+      "OP_16A",
+      "OP_16B",
+      "OP_16C",
+      "OP_16D"
+    ],
+    "STR_CORE_0017": [
+      "OP_17A",
+      "OP_17B",
+      "OP_17C"
+    ],
+    "STR_CORE_0018": [
+      "OP_18A",
+      "OP_18B",
+      "OP_18C"
+    ]
+  },
+  "excerpt_single_itt": {
+    "A0": {
+      "families": 8,
+      "applied": 0,
+      "unavailable": {},
+      "wp13": {
+        "PASS": 8
+      },
+      "answer_parse_ok": 8,
+      "effective_literal": 2,
+      "accepted_modification_effective_literal": 0
+    },
+    "A1": {
+      "families": 8,
+      "applied": 0,
+      "unavailable": {},
+      "wp13": {
+        "BLOCKED": 8
+      },
+      "answer_parse_ok": 8,
+      "effective_literal": 2,
+      "accepted_modification_effective_literal": 0
+    },
+    "A2": {
+      "families": 8,
+      "applied": 0,
+      "unavailable": {},
+      "wp13": {
+        "PASS": 2,
+        "BLOCKED": 5,
+        "REVIEW_REQUIRED": 1
+      },
+      "answer_parse_ok": 8,
+      "effective_literal": 2,
+      "accepted_modification_effective_literal": 0
+    },
+    "A3": {
+      "families": 8,
+      "applied": 8,
+      "unavailable": {},
+      "wp13": {
+        "PASS": 8
+      },
+      "answer_parse_ok": 8,
+      "effective_literal": 3,
+      "accepted_modification_effective_literal": 3
+    },
+    "A4": {
+      "families": 8,
+      "applied": 8,
+      "unavailable": {},
+      "wp13": {
+        "PASS": 8
+      },
+      "answer_parse_ok": 8,
+      "effective_literal": 3,
+      "accepted_modification_effective_literal": 3
+    },
+    "A5": {
+      "families": 8,
+      "applied": 0,
+      "unavailable": {
+        "FORMAL_STUDIO_COHORT_SEPARATE": 8
+      },
+      "wp13": {
+        "NOT_RUN": 8
+      },
+      "answer_parse_ok": 0,
+      "effective_literal": 0,
+      "accepted_modification_effective_literal": 0
+    },
+    "A6": {
+      "families": 8,
+      "applied": 8,
+      "unavailable": {},
+      "wp13": {
+        "PASS": 8
+      },
+      "answer_parse_ok": 8,
+      "effective_literal": 2,
+      "accepted_modification_effective_literal": 2
+    }
+  }
+}
