@@ -1765,6 +1765,31 @@ def install(app, store, *, root=None):
         )
         return diagnose(source["text"], ctx["queries"], source["format"], extended=True)
 
+    @app.post("/api/flow/multi-trial")
+    def multi_trial(p: dict):
+        from geo.studio.rd4_trial import preview
+
+        if type(p.get("generate", False)) is not bool:
+            raise HTTPException(422, "本机推理开关无效")
+        ctx, source = start(
+            store,
+            p["space"],
+            p["name"],
+            p["revision"],
+            p["queries"],
+            [],
+            "GREEDY",
+            1,
+            scope=p.get("scope", ""),
+        )
+        report = preview(
+            source, ctx["queries"], ctx["paused"], p.get("generate", False)
+        )
+        document(store, p["space"], p["name"], p["revision"])
+        if resources(store, p["space"], ctx["scope"])[2] != ctx["stamp"]:
+            raise Conflict("strategy snapshot changed")
+        return report | {"source_revision": p["revision"]}
+
     @app.post("/api/flow/evidence-trial")
     def evidence_trial(p: dict):
         from geo.studio.rd3_editor import trial
