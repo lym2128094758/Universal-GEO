@@ -1,0 +1,35 @@
+{
+  "mdn": {
+    "imported": 70,
+    "any_diagnostic": 57,
+    "no_automatic_action": 69,
+    "missing_evidence_any_slot": 70,
+    "source_track_changes_set": 0,
+    "manual_changes_set": 0,
+    "global_marker": 64,
+    "ran": 1,
+    "body_changed": 1,
+    "blocked_by_heading_scope": 0,
+    "rejected_only": 0,
+    "wp13_pass": 1,
+    "auto_recommended": 0,
+    "unobserved": 1
+  },
+  "natural": {
+    "imported": 123,
+    "any_diagnostic": 123,
+    "no_automatic_action": 0,
+    "missing_evidence_any_slot": 123,
+    "source_track_changes_set": 0,
+    "manual_changes_set": 0,
+    "global_marker": 0,
+    "ran": 123,
+    "body_changed": 123,
+    "blocked_by_heading_scope": 20,
+    "rejected_only": 20,
+    "wp13_pass": 103,
+    "auto_recommended": 0,
+    "zero": 100,
+    "unobserved": 3
+  }
+}
