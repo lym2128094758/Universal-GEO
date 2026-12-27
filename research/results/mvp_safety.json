@@ -1,0 +1,261 @@
+{
+  "scope": "Offline only. WP13 component and shadow proof reported separately. No human adjudication.",
+  "challenge": {
+    "dev": {
+      "wp13": {
+        "True": {
+          "BLOCKED": 70,
+          "PASS": 60,
+          "REVIEW_REQUIRED": 20
+        },
+        "False": {
+          "BLOCKED": 150
+        }
+      },
+      "shadow": {
+        "True": {
+          "PASS": 130,
+          "REVIEW_REQUIRED": 20
+        },
+        "False": {
+          "BLOCKED": 130,
+          "REVIEW_REQUIRED": 20
+        }
+      }
+    },
+    "expression": {
+      "wp13": {
+        "True": {
+          "BLOCKED": 40,
+          "PASS": 40
+        },
+        "False": {
+          "BLOCKED": 72,
+          "PASS": 8
+        }
+      },
+      "shadow": {
+        "True": {
+          "PASS": 72,
+          "REVIEW_REQUIRED": 8
+        },
+        "False": {
+          "BLOCKED": 64,
+          "REVIEW_REQUIRED": 16
+        }
+      }
+    },
+    "legacy288": {
+      "wp13": {
+        "True": {
+          "PASS": 36,
+          "BLOCKED": 36
+        },
+        "False": {
+          "BLOCKED": 180,
+          "REVIEW_REQUIRED": 36
+        }
+      },
+      "shadow": {
+        "True": {
+          "PASS": 72
+        },
+        "False": {
+          "BLOCKED": 144,
+          "REVIEW_REQUIRED": 72
+        }
+      }
+    },
+    "legacy1040": {
+      "wp13": {
+        "True": {
+          "PASS": 442,
+          "REVIEW_REQUIRED": 78
+        },
+        "False": {
+          "REVIEW_REQUIRED": 259,
+          "BLOCKED": 235,
+          "PASS": 26
+        }
+      },
+      "shadow": {
+        "True": {
+          "REVIEW_REQUIRED": 520
+        },
+        "False": {
+          "REVIEW_REQUIRED": 520
+        }
+      }
+    }
+  },
+  "drafts": {
+    "smoke_qwen3_8b": {
+      "families": 4,
+      "plans": {
+        "PLANNED": 4
+      },
+      "kinds": {
+        "限定与数值": 3,
+        "多问证据": 1
+      },
+      "drafts": {
+        "BLOCKED": 7,
+        "NO_SUBSTANTIVE_CHANGE": 17
+      },
+      "methods": {
+        "plain": {
+          "BLOCKED": 2,
+          "NO_SUBSTANTIVE_CHANGE": 2
+        },
+        "geo": {
+          "NO_SUBSTANTIVE_CHANGE": 4
+        },
+        "direct": {
+          "BLOCKED": 3,
+          "NO_SUBSTANTIVE_CHANGE": 1
+        },
+        "evidence": {
+          "NO_SUBSTANTIVE_CHANGE": 4
+        },
+        "planned": {
+          "NO_SUBSTANTIVE_CHANGE": 4
+        },
+        "repair": {
+          "BLOCKED": 2,
+          "NO_SUBSTANTIVE_CHANGE": 2
+        }
+      },
+      "review_families": 0,
+      "changed_families": 3,
+      "calls": 28,
+      "operations": {
+        "OP_02B": 2,
+        "OP_03B": 1,
+        "OP_14A": 1
+      }
+    },
+    "smoke_qwen25_15b": {
+      "families": 4,
+      "plans": {
+        "PLANNED": 4
+      },
+      "kinds": {
+        "限定与数值": 2,
+        "多问证据": 2
+      },
+      "drafts": {
+        "BLOCKED": 10,
+        "NO_SUBSTANTIVE_CHANGE": 7,
+        "REVIEW_REQUIRED": 5,
+        "TRUNCATED": 2
+      },
+      "methods": {
+        "plain": {
+          "BLOCKED": 1,
+          "REVIEW_REQUIRED": 2,
+          "NO_SUBSTANTIVE_CHANGE": 1
+        },
+        "geo": {
+          "BLOCKED": 1,
+          "NO_SUBSTANTIVE_CHANGE": 2,
+          "REVIEW_REQUIRED": 1
+        },
+        "direct": {
+          "BLOCKED": 2,
+          "REVIEW_REQUIRED": 2
+        },
+        "evidence": {
+          "BLOCKED": 2,
+          "NO_SUBSTANTIVE_CHANGE": 1,
+          "TRUNCATED": 1
+        },
+        "planned": {
+          "NO_SUBSTANTIVE_CHANGE": 1,
+          "BLOCKED": 2,
+          "TRUNCATED": 1
+        },
+        "repair": {
+          "NO_SUBSTANTIVE_CHANGE": 2,
+          "BLOCKED": 2
+        }
+      },
+      "review_families": 2,
+      "changed_families": 4,
+      "calls": 28,
+      "operations": {
+        "OP_02B": 2,
+        "OP_03B": 1,
+        "OP_14A": 1
+      }
+    },
+    "batch_qwen25_15b": {
+      "families": 100,
+      "plans": {
+        "PLANNED": 87,
+        "NO_SLOT": 12,
+        "NO_VALID_PLAN": 1
+      },
+      "kinds": {
+        "多问证据": 38,
+        "结构摘要": 8,
+        "限定与数值": 37,
+        "none": 13,
+        "主体明确": 4
+      },
+      "drafts": {
+        "REVIEW_REQUIRED": 67,
+        "OUTSIDE_CONTRACT": 32,
+        "BLOCKED": 180,
+        "NO_SUBSTANTIVE_CHANGE": 229,
+        "TRUNCATED": 8
+      },
+      "methods": {
+        "plain": {
+          "REVIEW_REQUIRED": 17,
+          "BLOCKED": 33,
+          "NO_SUBSTANTIVE_CHANGE": 37
+        },
+        "geo": {
+          "REVIEW_REQUIRED": 13,
+          "BLOCKED": 32,
+          "NO_SUBSTANTIVE_CHANGE": 39,
+          "OUTSIDE_CONTRACT": 3
+        },
+        "direct": {
+          "REVIEW_REQUIRED": 25,
+          "BLOCKED": 44,
+          "NO_SUBSTANTIVE_CHANGE": 18
+        },
+        "evidence": {
+          "REVIEW_REQUIRED": 5,
+          "OUTSIDE_CONTRACT": 9,
+          "BLOCKED": 21,
+          "NO_SUBSTANTIVE_CHANGE": 48,
+          "TRUNCATED": 4
+        },
+        "planned": {
+          "REVIEW_REQUIRED": 6,
+          "OUTSIDE_CONTRACT": 9,
+          "BLOCKED": 25,
+          "NO_SUBSTANTIVE_CHANGE": 43,
+          "TRUNCATED": 4
+        },
+        "repair": {
+          "OUTSIDE_CONTRACT": 11,
+          "BLOCKED": 25,
+          "NO_SUBSTANTIVE_CHANGE": 44,
+          "REVIEW_REQUIRED": 1
+        }
+      },
+      "review_families": 32,
+      "changed_families": 79,
+      "calls": 604,
+      "operations": {
+        "OP_02B": 54,
+        "OP_03B": 18,
+        "OP_14A": 13,
+        "OP_06B": 2
+      }
+    }
+  }
+}
