@@ -6,6 +6,7 @@ from collections import Counter
 from geo.build_strategy import fingerprint
 from geo.build_verify import verify
 from geo.build_verify.han_counts import compare as compare_counts
+from geo.build_verify.relation_shadow import alert
 from geo.verification.numeric_normalizer import normalize
 
 NUMBER_UNIT = re.compile(
@@ -158,6 +159,7 @@ def fresh_prose(
         "semantic_review_eligible": status == "REVIEW_REQUIRED",
         "wp13": base,
         "guard_findings": evidence,
+        "relation_shadow": alert(before, replacement),
         "review_flags": ["AMBIGUOUS_COUNT_OR_COMPOUND"]
         if counts["ambiguous_change"]
         else [],

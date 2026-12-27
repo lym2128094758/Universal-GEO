@@ -15,3 +15,7 @@
 5. python -m pytest -q --junitxml=results.xml。单独运行 tests/integration/studio_candidates_rd2_browser.py 需要本机 Chromium 与 Playwright。首轮 ZIP 无 Git 元数据，复现实验现在以运行源码摘要锁定，不从上层目录借用提交。本机审查包对应提交另记在验收文件中。
 
 仅有代码时可复核单测、构造输入和脱敏汇总。作业级回放需要上述合法本机输入。所有代理指标均与真实平台和人工有效性分开。
+
+## BUILD-300 复查
+
+先执行 python scripts/rd2_contrast300.py ROOT NLI 核对自编句对，开发、验证和留出三组在本次分析后全部降为开发回归。关系提示为事后观察，不能宣称样本外有效。运行 python scripts/rd2_answers300.py ROOT 可在 271 原始账本上重建 15 族的 30 次抽取实验。仅纳入单块主指标下降族。模型只看分配后的材料和问题，评分程序独立读取参考首句，目标要求逐字引自指定材料且包含完整参考首句。未实施正确性人工判定。原始实验先在本机验收目录运行，归档代码使用 BUILD-300 子目录。

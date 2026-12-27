@@ -1,0 +1,25 @@
+{
+  "A0": {
+    "parsed": 15,
+    "literal": 15,
+    "target": 10,
+    "available": 15,
+    "elapsed": 26.91899999996531
+  },
+  "A6": {
+    "parsed": 15,
+    "literal": 15,
+    "target": 8,
+    "available": 11,
+    "elapsed": 54.29900000002817
+  },
+  "tokens": 11896,
+  "target_pairs": {
+    "11": 7,
+    "10": 3,
+    "00": 4,
+    "01": 1
+  },
+  "scope": "15 selected single-passage losses, one local generator, exact attribution proxy only",
+  "preregistered_primary": false
+}
