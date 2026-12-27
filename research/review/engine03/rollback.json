@@ -1,0 +1,31 @@
+{
+  "models": [
+    {
+      "step": 1,
+      "sha256": "92fbf13e8994a09196d1a7fbef0d5cf3c9072e4f37cd6d2ca759272d949d6765"
+    },
+    {
+      "step": 2,
+      "sha256": "9f9c2bd240cc87dc2ab9fe3934b9a0063329e26c87b2cbbf3a0a648a459f860a"
+    },
+    {
+      "step": 3,
+      "sha256": "92fbf13e8994a09196d1a7fbef0d5cf3c9072e4f37cd6d2ca759272d949d6765"
+    }
+  ],
+  "predictions": [
+    {
+      "step": 1,
+      "sha256": "7c4eca669c837d4d62832274e55bf6b2617e14ab121c1ca6fc5c84ef6e304826"
+    },
+    {
+      "step": 2,
+      "sha256": "886c115743c1f0149905008a5441e17ba0d8417a28b3e10ec29715c9c539c845"
+    },
+    {
+      "step": 3,
+      "sha256": "7c4eca669c837d4d62832274e55bf6b2617e14ab121c1ca6fc5c84ef6e304826"
+    }
+  ],
+  "tested_pairs": 17
+}

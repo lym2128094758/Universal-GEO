@@ -94,6 +94,13 @@ export async function deepPage(c) {
   act.eCopy=async()=>{const t=await send("export",payload());await navigator.clipboard.writeText(t.instruction);note("已复制，发送前请再次核对原句。")};
   act.eFile=async()=>download("GEO-交接单.json",await send("export",payload()));
   act.eShow=()=>{$("#eIsolate").innerHTML=hint("未经批准的全文，仅供比对")+c.pre(plan.retained)+c.pre(value("eRaw"))};
+  let latestFeedbackIndex=0;
+  const feedbackBox=()=>'<h3>记录复核意见</h3>'+hint("只记录当前版本的意见，不改变审批或策略，不进入训练。")+
+   bar(select("eReason",["保留原文","人工重写","退回","复核争议","拒绝","平台反馈","实验观测"]),"请勿填写个人信息")+area("eComment","",2)+btn("eLog","登记反馈");
+  act.eLog=async()=>{
+    const v=await api("flow/engine-feedback",{space,name:doc.name,task:plan.task,revision:plan.revision,step:step.step,index:latestFeedbackIndex,kind:value("eReason"),note:value("eComment")});
+    note(v.duplicate?"该意见已经登记":v.status);
+  };
   const compare=async(action,extra={})=>{
     note("正在本机核验…");
     try{step=await send(action,{...payload(),...extra})}catch(e){note("未组装，原稿不变。"+e.message);throw e}
@@ -104,7 +111,7 @@ export async function deepPage(c) {
     act.eView(0);note("点击方法查看全文和逐段修改。");
   };
   act.eRun=()=>compare("deterministic");act.eLocal=()=>compare("local");act.ePaste=()=>compare("paste",{raw:value("eRaw")});
-  act.eView=i=>{const v=step.options[i];$("#eDiff").innerHTML=hint("待审预览 · "+v.why)+table("问题|原稿|候选|变化",v.queries.map(q=>[h(q.query),q.before.toFixed(3),q.after.toFixed(3),q.delta.toFixed(3)]))+details("逐处差异和依据",v.patches.map(z=>({修改前:z.before,修改后:z.after,字节:z.bytes,证据:z.evidence})))+"<h3>完整原稿</h3>"+c.pre(plan.retained)+"<h3>完整候选</h3>"+c.pre(v.text)};
+  act.eView=i=>{latestFeedbackIndex=Number(i);const v=step.options[i];$("#eDiff").innerHTML=hint("待审预览 · "+v.why)+table("问题|原稿|候选|变化",v.queries.map(q=>[h(q.query),q.before.toFixed(3),q.after.toFixed(3),q.delta.toFixed(3)]))+details("逐处差异和依据",v.patches.map(z=>({修改前:z.before,修改后:z.after,字节:z.bytes,证据:z.evidence})))+"<h3>完整原稿</h3>"+c.pre(plan.retained)+"<h3>完整候选</h3>"+c.pre(v.text)+feedbackBox()};
   act.eReview=async i=>{await send("review",{...payload(),step:step.step,index:Number(i)});note("已提交待审，未批准、未保存")};
   act.eSave=async i=>{if(confirm("仅插入换行，确认保存新版本？")){plan=await send("save_layout",{...payload(),step:step.step,index:Number(i)});drawPlan();note("已确认排版，可导出或恢复。")}};
   act.eFinal=async()=>download("GEO-已确认排版.json",await send("approved",task()));

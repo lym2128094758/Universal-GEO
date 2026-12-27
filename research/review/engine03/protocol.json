@@ -1,0 +1,92 @@
+{
+  "code": [
+    {
+      "name": "scripts/core002_generate.py",
+      "sha256": "14bdead9b4b5111997d90f4791858e74224396c6c33ff81101eeef6750a8871e"
+    },
+    {
+      "name": "scripts/core002_pool.py",
+      "sha256": "83aee1224a12202c70176658e71057298effb6d9deac3f14ebfe0a1b0a732e2d"
+    },
+    {
+      "name": "scripts/core002_trial.py",
+      "sha256": "848dc8459426096b75fd0d34fe8606b1830762eca1fb93799d626602d76c3478"
+    },
+    {
+      "name": "scripts/engine_evaluate.py",
+      "sha256": "850fd8490b044a611280d5fb1bea3c00d2f95db51f70126fb974a8232765a337"
+    },
+    {
+      "name": "scripts/engine_trial.py",
+      "sha256": "a34dadb3169d00bae74a4892478db8c1157329964c675eff0d7a1546f75338df"
+    },
+    {
+      "name": "scripts/rd4_matrix421.py",
+      "sha256": "81db6e413cbc0415361eda155c8517cf373185806bc7b8006c761ce3e38f6a8c"
+    },
+    {
+      "name": "scripts/rd4_score471.py",
+      "sha256": "5b6f721d8f6757ee57e572c525f65ddedcfcfb5e9b69334c685e768412b0b706"
+    },
+    {
+      "name": "src/geo/studio/core002_patch.py",
+      "sha256": "b276e912a7dd0b6f2032861cd3db1246c0d1daadf754a72cf3a5bb31bb4f93c4"
+    },
+    {
+      "name": "src/geo/studio/engine_shadow.py",
+      "sha256": "0fd6d217c3e605cfe51c0b6717e21d5c13e95e6a575dafc09e7a38102be6a1c7"
+    },
+    {
+      "name": "src/geo/studio/mvp_drafts.py",
+      "sha256": "9bc2e54aabf03e9b026e1afc4f099ecbe6c6f6c5cc60470809c4ebdd197a8614"
+    }
+  ],
+  "eligibility": "WP13 PASS, shadow PASS, changed, executable; otherwise original. A13 frozen conservative. No body mixing. Model ablation advisory only.",
+  "hypothesis": "A13 vs A0, A3 with same safety gates",
+  "id": "ENGINE-E3",
+  "inputs": [
+    {
+      "name": "design.json",
+      "sha256": "90c5f0884fb07bc6b6028b591091cdd4f0e59d63c9a30b7c44b897ce3b55322a"
+    },
+    {
+      "name": "hidden-local.json",
+      "sha256": "3dbc5e139fa3dfb916253afd57c916c8e4f20c5630cf088f4d24b8fd2a8e58bd"
+    },
+    {
+      "name": "keys-local.json",
+      "sha256": "c7782b3670d62522514c4282d5543a53b7905f6c293f6990534006be128cd201"
+    }
+  ],
+  "limit": 165,
+  "models": [
+    {
+      "name": "bge",
+      "sha256": "16de7ea1146ca427e14938ec3e9abfdcaff0e6ac76434cd693ac35d761250bcb"
+    },
+    {
+      "name": "bge_tokenizer",
+      "sha256": "249df0778f236f6ece390de0de746838ef25b9d6954b68c2ee71249e0a9d8fd4"
+    },
+    {
+      "name": "qwen25_15b",
+      "sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e"
+    },
+    {
+      "name": "qwen3_8b",
+      "sha256": "a3de86cd1c132c822487ededd47a324c50491393e6565cd14bafa40d0b8e686f"
+    }
+  ],
+  "other": "Second natural hidden when available. First 18 panel ex-post raw/safe joint oracle and design transfer; first 6 six engines. A14 rule and M05 same pool. GE01 fixed and GE02 BM25 alternate Qwen3 on first two only. Synthetic negatives and title controls exploratory.",
+  "precision": "95 families: worst-case binary proportion half-width about 10 pp. Paired uncertainty from observed discordance.",
+  "primary": "First natural hidden alias correct and strict adoption. Parse failures zero. One article per family. GE-02 paragraph 256 two cyclic same stratum competitors.",
+  "sample": 95,
+  "seed": 137,
+  "source": "DRCD development, prior title and 5-gram exclusions, all remaining qualified clusters, no user material",
+  "statistics": "Paired family percentile bootstrap and sign permutation 5000 draws seed 402. Holm 4 tests. One version per family. Oracle ties prefer A0 then cheapest. No early efficacy stop. Zero new paid calls.",
+  "strata": "hard = design target sentence absent from first 256 characters or length > 1000; others ordinary",
+  "temperature": 0,
+  "model_sha256": "b87652c7e00fd485a0c3e265590d96e2e91287b711d958a7ba0cef83f407a941",
+  "design_sha256": "cd506bad5a8c93437e3a5f71c91507b1724690a0832798a231fd27a61240bc2b",
+  "preregistration_hash": "dcd13f6ddd1f7a5ae22702377bf36d4f3b58daccb6b5772b9e67d21ad33bf577"
+}

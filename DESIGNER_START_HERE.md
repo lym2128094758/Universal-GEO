@@ -1,7 +1,7 @@
 # Universal GEO · 总设计师审查
 
 <!-- review:start -->
-**GEO-ENGINE-02 · GEO-ENGINE-01 / 84dab9c**　已训练收益预测和候选排序两个专用模型，仅供影子对照。[训练报告](research/review/engine02/README.md) · [工作台](research/review/engine01/README.md) · [任务书](docs/roadmap/GEO-ENGINE-V1.md)
+**GEO-ENGINE-03 · GEO-ENGINE-02 / 2631318**　三轮离线引擎已接入工作台。语义稿须待审，仅排版支持确认保存。[使用路径](research/review/engine01/README.md) · [两个模型](research/review/engine02/README.md) · [任务书](docs/roadmap/GEO-ENGINE-V1.md)
 <!-- review:end -->
 
 系统尝试在保留原文事实和适用条件的前提下，让搜索回答更容易找到并正确引用证据。当前最值得审查的是一次实际改稿，随后检查另一道问题有没有受损。

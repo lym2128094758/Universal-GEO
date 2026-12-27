@@ -44,6 +44,7 @@ try{
   await p.waitForFunction(()=>document.querySelector('#eRaw').value.includes('设在'));
   const r=await post('ePaste');save('fixture-result',r);assert.ok(!r.options[0].authorized_for_save);
   await p.locator('#eDiff').waitFor();await shot('paste');
+  await p.fill('#eComment','工程演练，核对地点和出发时间');const trial=await post('eLog','flow/engine-feedback');assert.equal(trial.training,false);assert.equal((await post('eLog','flow/engine-feedback')).duplicate,true);
   const result=await post('eRun');save('deterministic',result);if(process.env.GEO_LONG_FIXTURE==='1')assert.equal(result.shadow.state,'SHADOW');
   await p.locator('[data-act=eReview]').first().waitFor();await post('eReview');
   await p.reload();await p.waitForSelector('#project');await deep();const opened=await post('eOpen');assert.equal(opened.history.length,2);

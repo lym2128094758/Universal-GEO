@@ -1,7 +1,7 @@
 # 六模块功能矩阵
 
 <!-- review:start -->
-**GEO-ENGINE-02 · GEO-ENGINE-01 / 84dab9c**　119 个计划触达 4 项操作，研究映射与正式执行分列。[18 策略](research/review/core002/strategies.csv) · [62 操作](research/review/core002/operations.csv)
+**GEO-ENGINE-03 · GEO-ENGINE-02 / 2631318**　119 个计划触达 4 项操作，研究映射与正式执行分列。[18 策略](research/review/core002/strategies.csv) · [62 操作](research/review/core002/operations.csv)
 <!-- review:end -->
 
 [输入输出、原始子模块和流程图](SYSTEM_ARCHITECTURE.md) · [结构化矩阵](research/designer-review/system_inventory.json)。表名来自迁移，包含关联表。研究回放并不一定写这些表。各模块仍缺独立生产业务验收。

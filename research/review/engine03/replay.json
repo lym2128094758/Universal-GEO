@@ -1,0 +1,53 @@
+{
+  "active_states": {
+    "S2_CANDIDATE_DSL": 18
+  },
+  "early": 98,
+  "families": [
+    70,
+    15,
+    14
+  ],
+  "fixture_alerts": [
+    {
+      "production_changed": false,
+      "state": "HOLD_FOR_REVIEW",
+      "trigger": "过期"
+    },
+    {
+      "production_changed": false,
+      "state": "HOLD_FOR_REVIEW",
+      "trigger": "平台版本变化"
+    },
+    {
+      "production_changed": false,
+      "state": "HOLD_FOR_REVIEW",
+      "trigger": "负漂移"
+    },
+    {
+      "production_changed": false,
+      "state": "HOLD_FOR_REVIEW",
+      "trigger": "授权撤销"
+    },
+    {
+      "production_changed": false,
+      "state": "HOLD_FOR_REVIEW",
+      "trigger": "策略暂停"
+    },
+    {
+      "production_changed": false,
+      "state": "HOLD_FOR_REVIEW",
+      "trigger": "复核争议"
+    }
+  ],
+  "increment": 24,
+  "mae_after": 0.12978653454853054,
+  "mae_before": 0.1457019020092485,
+  "production_updates": 0,
+  "prospective": false,
+  "real_labels": 0,
+  "recommendation": "HUMAN_REVIEW_ONLY",
+  "rollback": true,
+  "source": "retrospective timestamp replay",
+  "untouched": 17
+}

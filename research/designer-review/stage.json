@@ -1,10 +1,10 @@
 {
-  "stage": "GEO-ENGINE-02",
-  "baseline": "GEO-ENGINE-01 / 84dab9c",
-  "progress": "已训练收益预测和候选排序两个专用模型，仅供影子对照。[训练报告](research/review/engine02/README.md) · [工作台](research/review/engine01/README.md) · [任务书](docs/roadmap/GEO-ENGINE-V1.md)",
-  "experiments": "99 族 139 对，收益模型误差高于零预测，成对排序未超过固定短答。[折外结果](research/review/engine02/evaluation.json)",
+  "stage": "GEO-ENGINE-03",
+  "baseline": "GEO-ENGINE-02 / 2631318",
+  "progress": "三轮离线引擎已接入工作台。语义稿须待审，仅排版支持确认保存。[使用路径](research/review/engine01/README.md) · [两个模型](research/review/engine02/README.md) · [任务书](docs/roadmap/GEO-ENGINE-V1.md)",
+  "experiments": "95 族答对与严格引用分别为新版 25/10、原稿 22/8、固定短答 24/9。四项差异均未证实。[实验与复算](research/review/engine03/README.md)",
   "capabilities": "119 个计划触达 4 项操作，研究映射与正式执行分列。[18 策略](research/review/core002/strategies.csv) · [62 操作](research/review/core002/operations.csv)",
-  "failures": "两类模型均未显示相对简单基线的稳定优势。缺少独立意图、诊断、适用性标签。",
+  "failures": "95 族不足 120。第二步 62 条路径均重复提问。暂无人工金标、语义自动采用或真实平台证据。",
   "cases": "十个虚构案例已在浏览器回放。另有授权回贴夹具和本机真实千问复验。[案例](research/review/engine01/README.md)",
-  "open": "第三轮仅使用已隔离的独立留出族。反馈只在离线账本中演练，不改正式权重。"
+  "open": "优先独立盲审 40 组，补全语义安全标签，另采未见文章复核选择效果。不得复用本轮留出。"
 }

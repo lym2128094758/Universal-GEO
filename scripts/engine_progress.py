@@ -95,7 +95,7 @@ def audit(root):
             raise ValueError("wrong plan")
     for name in NAMES:
         a = read(root / name / "acceptance.json")
-        if a["state"] == "PASSED":
+        if a["state"] == "PASSED" or a.get("checks", {}).get("engineering") == "PASSED":
             if (
                 a["input_manifest"] != data["plan"]
                 or not a.get("source_revision")
@@ -111,10 +111,27 @@ def audit(root):
                 or sha(report) != a.get("junit_sha256")
             ):
                 raise ValueError("wrong suite")
-            if not a["steps"] or any(
-                z["state"] not in {"PASSED", "NOT_APPLICABLE"} for z in a["steps"]
+            if not a["steps"] or (
+                a["state"] == "PASSED"
+                and any(
+                    z["state"] not in {"PASSED", "NOT_APPLICABLE"} for z in a["steps"]
+                )
             ):
                 raise ValueError("incomplete stage")
+            for item in a.get("artifacts", []):
+                f = (root / name / item["path"]).resolve()
+                if (
+                    not f.is_relative_to((root / name).resolve())
+                    or not f.read_bytes().strip()
+                    or sha(f) != item["sha256"]
+                ):
+                    raise ValueError("stage artifact drift")
+            if a["round"] != "FINAL":
+                snapshot = read(root / name / "snapshot.json")
+                if snapshot["revision"] != a["source_revision"] or snapshot[
+                    "archive_sha256"
+                ] != sha(root / name / ("source-" + snapshot["revision"][:9] + ".zip")):
+                    raise ValueError("snapshot drift")
             for k, h in a.get("bindings", {}).items():
                 if sha(root / k) != h:
                     raise ValueError("model or data mismatch")

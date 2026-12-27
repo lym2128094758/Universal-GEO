@@ -1,0 +1,189 @@
+{
+  "verified": true,
+  "rows": 4088,
+  "assignments": 2270,
+  "unique": 782,
+  "reused": 1488,
+  "kinds": {
+    "A10": 17,
+    "answer": 782,
+    "evidence": 90,
+    "plain": 90,
+    "direct": 90,
+    "A8": 17,
+    "plan": 90,
+    "repair": 78,
+    "planned": 90,
+    "A9": 17,
+    "A11": 17,
+    "A7": 17,
+    "A12": 17,
+    "geo": 90
+  },
+  "cost": {
+    "generate/qwen25_15b": {
+      "requests": 720,
+      "elapsed_s": 281.78399999972316,
+      "tokens": 254219
+    },
+    "answer/qwen25_15b": {
+      "requests": 776,
+      "elapsed_s": 419.2950000000419,
+      "tokens": 325559
+    },
+    "answer/qwen3_8b": {
+      "requests": 6,
+      "elapsed_s": 30.26600000000326,
+      "tokens": 2288
+    }
+  },
+  "selected": {
+    "A0": 46,
+    "A3": 24,
+    "A6": 25
+  },
+  "policy": {
+    "A0": {
+      "correct": 22,
+      "adopted": 8,
+      "parsed": 83,
+      "change": 0,
+      "hit": 42
+    },
+    "A1": {
+      "correct": 22,
+      "adopted": 8,
+      "parsed": 83,
+      "change": 0,
+      "hit": 42
+    },
+    "A2": {
+      "correct": 22,
+      "adopted": 8,
+      "parsed": 83,
+      "change": 0,
+      "hit": 42
+    },
+    "A3": {
+      "correct": 24,
+      "adopted": 9,
+      "parsed": 87,
+      "change": 80,
+      "hit": 60
+    },
+    "A4": {
+      "correct": 22,
+      "adopted": 8,
+      "parsed": 83,
+      "change": 0,
+      "hit": 42
+    },
+    "A5": {
+      "correct": 22,
+      "adopted": 8,
+      "parsed": 83,
+      "change": 0,
+      "hit": 42
+    },
+    "A6": {
+      "correct": 22,
+      "adopted": 8,
+      "parsed": 87,
+      "change": 33,
+      "hit": 41
+    },
+    "A13": {
+      "correct": 25,
+      "adopted": 10,
+      "parsed": 87,
+      "change": 49,
+      "hit": 47
+    },
+    "model": {
+      "correct": 23,
+      "adopted": 8,
+      "parsed": 83,
+      "change": 2,
+      "hit": 43
+    },
+    "random": {
+      "correct": 24,
+      "adopted": 9,
+      "parsed": 85,
+      "change": 44,
+      "hit": 44
+    },
+    "rule": {
+      "correct": 24,
+      "adopted": 9,
+      "parsed": 88,
+      "change": 76,
+      "hit": 58
+    }
+  },
+  "raw": {
+    "A0": {
+      "n": 95,
+      "correct": 22,
+      "adopted": 8,
+      "parsed": 83,
+      "fact": 20
+    },
+    "A1": {
+      "n": 95,
+      "correct": 19,
+      "adopted": 5,
+      "parsed": 84,
+      "fact": 19
+    },
+    "A13": {
+      "n": 95,
+      "correct": 25,
+      "adopted": 10,
+      "parsed": 87,
+      "fact": 22
+    },
+    "A2": {
+      "n": 95,
+      "correct": 22,
+      "adopted": 9,
+      "parsed": 84,
+      "fact": 21
+    },
+    "A3": {
+      "n": 95,
+      "correct": 23,
+      "adopted": 9,
+      "parsed": 88,
+      "fact": 27
+    },
+    "A4": {
+      "n": 95,
+      "correct": 21,
+      "adopted": 8,
+      "parsed": 83,
+      "fact": 20
+    },
+    "A5": {
+      "n": 95,
+      "correct": 20,
+      "adopted": 7,
+      "parsed": 83,
+      "fact": 21
+    },
+    "A6": {
+      "n": 95,
+      "correct": 20,
+      "adopted": 7,
+      "parsed": 87,
+      "fact": 16
+    }
+  },
+  "paid_requests": 0,
+  "models": [
+    "qwen25_15b",
+    "qwen3_8b"
+  ],
+  "human_votes": 0,
+  "preregistration_hash": "dcd13f6ddd1f7a5ae22702377bf36d4f3b58daccb6b5772b9e67d21ad33bf577"
+}

@@ -1751,6 +1751,9 @@ def install(app, store, *, root=None):
 
     install_mvp(app, store)
     install_engine(app, store)
+    from geo.studio.engine_feedback import install as install_engine_feedback
+
+    install_engine_feedback(app, store)
     retrieval075.install(app, store)
 
     def validate_origin(space, body):

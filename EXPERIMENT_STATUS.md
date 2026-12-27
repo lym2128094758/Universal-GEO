@@ -1,7 +1,7 @@
 # 实验状态
 
 <!-- review:start -->
-**GEO-ENGINE-02 · GEO-ENGINE-01 / 84dab9c**　99 族 139 对，收益模型误差高于零预测，成对排序未超过固定短答。[折外结果](research/review/engine02/evaluation.json)
+**GEO-ENGINE-03 · GEO-ENGINE-02 / 2631318**　95 族答对与严格引用分别为新版 25/10、原稿 22/8、固定短答 24/9。四项差异均未证实。[实验与复算](research/review/engine03/README.md)
 <!-- review:end -->
 
 **GEO-MVP-001 · ACCEPTANCE**　内部辅助试用。交接源码 4411618，工程 0.1.0，迁移 0026_studio。独立全量 1503、原 Chromium 14、补测 16 均通过，历史 1491 标识全部保留。新工作台 10 例分段完成。六引擎重算 2552 行一致，主比较未证实收益。正式语义采用 0，新增付费 0。详见 research/MVP_ACCEPTANCE.md。
