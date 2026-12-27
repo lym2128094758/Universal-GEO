@@ -1765,6 +1765,25 @@ def install(app, store, *, root=None):
         )
         return diagnose(source["text"], ctx["queries"], source["format"], extended=True)
 
+    @app.post("/api/flow/candidate-review")
+    def candidate_review(p: dict):
+        from geo.studio.candidate_review import review
+
+        ctx, source = start(
+            store,
+            p["space"],
+            p["name"],
+            p["revision"],
+            p["queries"],
+            [],
+            "GREEDY",
+            1,
+            scope=p.get("scope", ""),
+        )
+        return review(
+            source["text"], source["format"], ctx["queries"], source["frozen"]
+        ) | {"source_revision": p["revision"]}
+
     @app.post("/api/flow/source-layout")
     def source_layout(p: dict):
         from geo.document_processing.studio_layout import structure

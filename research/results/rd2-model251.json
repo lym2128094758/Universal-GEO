@@ -1,0 +1,30 @@
+{
+  "A1": {
+    "calls": 6,
+    "states": {
+      "BLOCKED": 5,
+      "REVIEW_REQUIRED": 1
+    },
+    "seconds": 35.859,
+    "tokens": 1370
+  },
+  "A2": {
+    "calls": 6,
+    "states": {
+      "BLOCKED": 4,
+      "REVIEW_REQUIRED": 2
+    },
+    "seconds": 20.436,
+    "tokens": 1457
+  },
+  "A4": {
+    "calls": 6,
+    "states": {
+      "BLOCKED": 3,
+      "LOCK_CHANGED": 1,
+      "REVIEW_REQUIRED": 2
+    },
+    "seconds": 13.454,
+    "tokens": 2316
+  }
+}

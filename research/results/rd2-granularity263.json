@@ -1,0 +1,44 @@
+{
+  "singleton": {
+    "fragment": {
+      "ENTAILMENT/ENTAILMENT": 5,
+      "ENTAILMENT/NEUTRAL": 1
+    },
+    "sentence": {
+      "NEUTRAL/NEUTRAL": 2,
+      "ENTAILMENT/ENTAILMENT": 3,
+      "ENTAILMENT/NEUTRAL": 1
+    },
+    "paragraph": {
+      "NEUTRAL/NEUTRAL": 4,
+      "ENTAILMENT/NEUTRAL": 1,
+      "ENTAILMENT/ENTAILMENT": 1
+    },
+    "section": {
+      "EXCEEDS_PAIR_LIMIT": 2,
+      "NEUTRAL/NEUTRAL": 3,
+      "ENTAILMENT/ENTAILMENT": 1
+    }
+  },
+  "paired": {
+    "fragment": {
+      "ENTAILMENT/ENTAILMENT": 6
+    },
+    "sentence": {
+      "NEUTRAL/NEUTRAL": 1,
+      "ENTAILMENT/ENTAILMENT": 4,
+      "ENTAILMENT/NEUTRAL": 1
+    },
+    "paragraph": {
+      "NEUTRAL/NEUTRAL": 3,
+      "ENTAILMENT/NEUTRAL": 1,
+      "ENTAILMENT/ENTAILMENT": 2
+    },
+    "section": {
+      "EXCEEDS_PAIR_LIMIT": 2,
+      "NEUTRAL/NEUTRAL": 2,
+      "ENTAILMENT/ENTAILMENT": 2
+    }
+  },
+  "disagree": 4
+}

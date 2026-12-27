@@ -1,0 +1,19 @@
+{
+  "id": "RD2-DEV-01",
+  "population": "123 historical natural families; one first archived section question per family; prior sets all development",
+  "arms": "A0 original, A1 local polish, A2 local GEO, A3 heading, A4 local bounded, A5 joint if independently supported, A6 regenerated layout after heading, A7 best verified checkpoint or original",
+  "model_subset": "six fixed BUILD-222 original questions, paired R1 source spans, one per sector; no replacement of failed slots",
+  "primary": "full exact original answer span visible in token-budgeted first retrieval, normalized whitespace only; proxy, no factual correctness claim",
+  "secondary": "WP13, reference retention, model costs and paired evidence changes",
+  "budgets": [
+    120,
+    256,
+    512,
+    1024,
+    2048
+  ],
+  "unit": "family",
+  "stop": "one pass per arm and frozen input, recover transport failures only, no stopping on sign",
+  "uncertainty": "paired family resampling",
+  "authorization": "no publication or formal saves"
+}

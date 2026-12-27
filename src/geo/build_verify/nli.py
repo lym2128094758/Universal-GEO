@@ -61,7 +61,7 @@ def pooled(results):
 class OfflineNLI:
     real_model = True
 
-    def __init__(self, folder, *, batch_size=8, cache_size=256):
+    def __init__(self, folder, *, batch_size=1, cache_size=256):
         folder = Path(folder).resolve(strict=True)
         config = json.loads((folder / "config.json").read_bytes())
         self.classes = labels(config)
@@ -73,7 +73,9 @@ class OfflineNLI:
         ):
             raise ValueError("Invalid NLI batch or context settings")
         self.batch = batch_size
-        self.cache_size = cache_size
+        # Quantized inference can change a borderline label when its batch peers
+        # change. Only singleton execution may populate the pair-keyed cache.
+        self.cache_size = cache_size if batch_size == 1 else 0
         self.cache = OrderedDict()
         self.stats = Counter()
         files = [
@@ -84,6 +86,7 @@ class OfflineNLI:
             with path.open("rb") as stream:
                 hashes.append(file_digest(stream, "sha256").hexdigest())
         self.version = "local-nli:" + ":".join(hashes)
+        self.inference_contract = f"{self.version}/batch-{batch_size}"
         self.stats["artifact_bytes"] = sum(path.stat().st_size for path in files)
         import onnxruntime as ort
         from tokenizers import Tokenizer

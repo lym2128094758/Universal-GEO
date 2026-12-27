@@ -1,0 +1,922 @@
+{
+  "n": 123,
+  "sectors": {
+    "travel": 27,
+    "enterprise_software": 21,
+    "industrial_equipment": 17,
+    "daily_services": 18,
+    "consumer_electronics": 22,
+    "education": 18
+  },
+  "changed": {
+    "A3": 103,
+    "A6": 122,
+    "A7": 0
+  },
+  "second_step_changes": 118,
+  "comparisons": {
+    "A0/fixed/120": {
+      "n": 123,
+      "wins": 0,
+      "losses": 0,
+      "absolute_hits": 4,
+      "paired_ci": [
+        0.0,
+        0.0
+      ],
+      "edited_n": 0,
+      "edited_ci": [
+        null,
+        null
+      ]
+    },
+    "A3/fixed/120": {
+      "n": 123,
+      "wins": 0,
+      "losses": 0,
+      "absolute_hits": 4,
+      "paired_ci": [
+        0.0,
+        0.0
+      ],
+      "edited_n": 103,
+      "edited_ci": [
+        0.0,
+        0.0
+      ]
+    },
+    "A6/fixed/120": {
+      "n": 123,
+      "wins": 0,
+      "losses": 0,
+      "absolute_hits": 4,
+      "paired_ci": [
+        0.0,
+        0.0
+      ],
+      "edited_n": 122,
+      "edited_ci": [
+        0.0,
+        0.0
+      ]
+    },
+    "A7/fixed/120": {
+      "n": 123,
+      "wins": 0,
+      "losses": 0,
+      "absolute_hits": 4,
+      "paired_ci": [
+        0.0,
+        0.0
+      ],
+      "edited_n": 0,
+      "edited_ci": [
+        null,
+        null
+      ]
+    },
+    "A0/fixed/256": {
+      "n": 123,
+      "wins": 0,
+      "losses": 0,
+      "absolute_hits": 22,
+      "paired_ci": [
+        0.0,
+        0.0
+      ],
+      "edited_n": 0,
+      "edited_ci": [
+        null,
+        null
+      ]
+    },
+    "A3/fixed/256": {
+      "n": 123,
+      "wins": 1,
+      "losses": 0,
+      "absolute_hits": 23,
+      "paired_ci": [
+        0.0,
+        0.02439
+      ],
+      "edited_n": 103,
+      "edited_ci": [
+        0.0,
+        0.029126
+      ]
+    },
+    "A6/fixed/256": {
+      "n": 123,
+      "wins": 1,
+      "losses": 0,
+      "absolute_hits": 23,
+      "paired_ci": [
+        0.0,
+        0.02439
+      ],
+      "edited_n": 122,
+      "edited_ci": [
+        0.0,
+        0.02459
+      ]
+    },
+    "A7/fixed/256": {
+      "n": 123,
+      "wins": 0,
+      "losses": 0,
+      "absolute_hits": 22,
+      "paired_ci": [
+        0.0,
+        0.0
+      ],
+      "edited_n": 0,
+      "edited_ci": [
+        null,
+        null
+      ]
+    },
+    "A0/fixed/512": {
+      "n": 123,
+      "wins": 0,
+      "losses": 0,
+      "absolute_hits": 64,
+      "paired_ci": [
+        0.0,
+        0.0
+      ],
+      "edited_n": 0,
+      "edited_ci": [
+        null,
+        null
+      ]
+    },
+    "A3/fixed/512": {
+      "n": 123,
+      "wins": 0,
+      "losses": 1,
+      "absolute_hits": 63,
+      "paired_ci": [
+        -0.02439,
+        0.0
+      ],
+      "edited_n": 103,
+      "edited_ci": [
+        -0.029126,
+        0.0
+      ]
+    },
+    "A6/fixed/512": {
+      "n": 123,
+      "wins": 0,
+      "losses": 2,
+      "absolute_hits": 62,
+      "paired_ci": [
+        -0.04065,
+        0.0
+      ],
+      "edited_n": 122,
+      "edited_ci": [
+        -0.040984,
+        0.0
+      ]
+    },
+    "A7/fixed/512": {
+      "n": 123,
+      "wins": 0,
+      "losses": 0,
+      "absolute_hits": 64,
+      "paired_ci": [
+        0.0,
+        0.0
+      ],
+      "edited_n": 0,
+      "edited_ci": [
+        null,
+        null
+      ]
+    },
+    "A0/fixed/1024": {
+      "n": 123,
+      "wins": 0,
+      "losses": 0,
+      "absolute_hits": 74,
+      "paired_ci": [
+        0.0,
+        0.0
+      ],
+      "edited_n": 0,
+      "edited_ci": [
+        null,
+        null
+      ]
+    },
+    "A3/fixed/1024": {
+      "n": 123,
+      "wins": 0,
+      "losses": 0,
+      "absolute_hits": 74,
+      "paired_ci": [
+        0.0,
+        0.0
+      ],
+      "edited_n": 103,
+      "edited_ci": [
+        0.0,
+        0.0
+      ]
+    },
+    "A6/fixed/1024": {
+      "n": 123,
+      "wins": 0,
+      "losses": 2,
+      "absolute_hits": 72,
+      "paired_ci": [
+        -0.04065,
+        0.0
+      ],
+      "edited_n": 122,
+      "edited_ci": [
+        -0.040984,
+        0.0
+      ]
+    },
+    "A7/fixed/1024": {
+      "n": 123,
+      "wins": 0,
+      "losses": 0,
+      "absolute_hits": 74,
+      "paired_ci": [
+        0.0,
+        0.0
+      ],
+      "edited_n": 0,
+      "edited_ci": [
+        null,
+        null
+      ]
+    },
+    "A0/fixed/2048": {
+      "n": 123,
+      "wins": 0,
+      "losses": 0,
+      "absolute_hits": 82,
+      "paired_ci": [
+        0.0,
+        0.0
+      ],
+      "edited_n": 0,
+      "edited_ci": [
+        null,
+        null
+      ]
+    },
+    "A3/fixed/2048": {
+      "n": 123,
+      "wins": 0,
+      "losses": 0,
+      "absolute_hits": 82,
+      "paired_ci": [
+        0.0,
+        0.0
+      ],
+      "edited_n": 103,
+      "edited_ci": [
+        0.0,
+        0.0
+      ]
+    },
+    "A6/fixed/2048": {
+      "n": 123,
+      "wins": 0,
+      "losses": 2,
+      "absolute_hits": 80,
+      "paired_ci": [
+        -0.04065,
+        0.0
+      ],
+      "edited_n": 122,
+      "edited_ci": [
+        -0.040984,
+        0.0
+      ]
+    },
+    "A7/fixed/2048": {
+      "n": 123,
+      "wins": 0,
+      "losses": 0,
+      "absolute_hits": 82,
+      "paired_ci": [
+        0.0,
+        0.0
+      ],
+      "edited_n": 0,
+      "edited_ci": [
+        null,
+        null
+      ]
+    },
+    "A0/paragraph/120": {
+      "n": 123,
+      "wins": 0,
+      "losses": 0,
+      "absolute_hits": 13,
+      "paired_ci": [
+        0.0,
+        0.0
+      ],
+      "edited_n": 0,
+      "edited_ci": [
+        null,
+        null
+      ]
+    },
+    "A3/paragraph/120": {
+      "n": 123,
+      "wins": 1,
+      "losses": 0,
+      "absolute_hits": 14,
+      "paired_ci": [
+        0.0,
+        0.02439
+      ],
+      "edited_n": 103,
+      "edited_ci": [
+        0.0,
+        0.029126
+      ]
+    },
+    "A6/paragraph/120": {
+      "n": 123,
+      "wins": 1,
+      "losses": 6,
+      "absolute_hits": 8,
+      "paired_ci": [
+        -0.081301,
+        0.0
+      ],
+      "edited_n": 122,
+      "edited_ci": [
+        -0.090164,
+        0.0
+      ]
+    },
+    "A7/paragraph/120": {
+      "n": 123,
+      "wins": 0,
+      "losses": 0,
+      "absolute_hits": 13,
+      "paired_ci": [
+        0.0,
+        0.0
+      ],
+      "edited_n": 0,
+      "edited_ci": [
+        null,
+        null
+      ]
+    },
+    "A0/paragraph/256": {
+      "n": 123,
+      "wins": 0,
+      "losses": 0,
+      "absolute_hits": 29,
+      "paired_ci": [
+        0.0,
+        0.0
+      ],
+      "edited_n": 0,
+      "edited_ci": [
+        null,
+        null
+      ]
+    },
+    "A3/paragraph/256": {
+      "n": 123,
+      "wins": 0,
+      "losses": 0,
+      "absolute_hits": 29,
+      "paired_ci": [
+        0.0,
+        0.0
+      ],
+      "edited_n": 103,
+      "edited_ci": [
+        0.0,
+        0.0
+      ]
+    },
+    "A6/paragraph/256": {
+      "n": 123,
+      "wins": 0,
+      "losses": 15,
+      "absolute_hits": 14,
+      "paired_ci": [
+        -0.186992,
+        -0.065041
+      ],
+      "edited_n": 122,
+      "edited_ci": [
+        -0.188525,
+        -0.065574
+      ]
+    },
+    "A7/paragraph/256": {
+      "n": 123,
+      "wins": 0,
+      "losses": 0,
+      "absolute_hits": 29,
+      "paired_ci": [
+        0.0,
+        0.0
+      ],
+      "edited_n": 0,
+      "edited_ci": [
+        null,
+        null
+      ]
+    },
+    "A0/paragraph/512": {
+      "n": 123,
+      "wins": 0,
+      "losses": 0,
+      "absolute_hits": 45,
+      "paired_ci": [
+        0.0,
+        0.0
+      ],
+      "edited_n": 0,
+      "edited_ci": [
+        null,
+        null
+      ]
+    },
+    "A3/paragraph/512": {
+      "n": 123,
+      "wins": 0,
+      "losses": 0,
+      "absolute_hits": 45,
+      "paired_ci": [
+        0.0,
+        0.0
+      ],
+      "edited_n": 103,
+      "edited_ci": [
+        0.0,
+        0.0
+      ]
+    },
+    "A6/paragraph/512": {
+      "n": 123,
+      "wins": 0,
+      "losses": 25,
+      "absolute_hits": 20,
+      "paired_ci": [
+        -0.276423,
+        -0.138211
+      ],
+      "edited_n": 122,
+      "edited_ci": [
+        -0.278689,
+        -0.139344
+      ]
+    },
+    "A7/paragraph/512": {
+      "n": 123,
+      "wins": 0,
+      "losses": 0,
+      "absolute_hits": 45,
+      "paired_ci": [
+        0.0,
+        0.0
+      ],
+      "edited_n": 0,
+      "edited_ci": [
+        null,
+        null
+      ]
+    },
+    "A0/paragraph/1024": {
+      "n": 123,
+      "wins": 0,
+      "losses": 0,
+      "absolute_hits": 59,
+      "paired_ci": [
+        0.0,
+        0.0
+      ],
+      "edited_n": 0,
+      "edited_ci": [
+        null,
+        null
+      ]
+    },
+    "A3/paragraph/1024": {
+      "n": 123,
+      "wins": 0,
+      "losses": 0,
+      "absolute_hits": 59,
+      "paired_ci": [
+        0.0,
+        0.0
+      ],
+      "edited_n": 103,
+      "edited_ci": [
+        0.0,
+        0.0
+      ]
+    },
+    "A6/paragraph/1024": {
+      "n": 123,
+      "wins": 0,
+      "losses": 34,
+      "absolute_hits": 25,
+      "paired_ci": [
+        -0.357724,
+        -0.203252
+      ],
+      "edited_n": 122,
+      "edited_ci": [
+        -0.360656,
+        -0.196721
+      ]
+    },
+    "A7/paragraph/1024": {
+      "n": 123,
+      "wins": 0,
+      "losses": 0,
+      "absolute_hits": 59,
+      "paired_ci": [
+        0.0,
+        0.0
+      ],
+      "edited_n": 0,
+      "edited_ci": [
+        null,
+        null
+      ]
+    },
+    "A0/paragraph/2048": {
+      "n": 123,
+      "wins": 0,
+      "losses": 0,
+      "absolute_hits": 82,
+      "paired_ci": [
+        0.0,
+        0.0
+      ],
+      "edited_n": 0,
+      "edited_ci": [
+        null,
+        null
+      ]
+    },
+    "A3/paragraph/2048": {
+      "n": 123,
+      "wins": 0,
+      "losses": 0,
+      "absolute_hits": 82,
+      "paired_ci": [
+        0.0,
+        0.0
+      ],
+      "edited_n": 103,
+      "edited_ci": [
+        0.0,
+        0.0
+      ]
+    },
+    "A6/paragraph/2048": {
+      "n": 123,
+      "wins": 1,
+      "losses": 53,
+      "absolute_hits": 30,
+      "paired_ci": [
+        -0.512195,
+        -0.333333
+      ],
+      "edited_n": 122,
+      "edited_ci": [
+        -0.52459,
+        -0.336066
+      ]
+    },
+    "A7/paragraph/2048": {
+      "n": 123,
+      "wins": 0,
+      "losses": 0,
+      "absolute_hits": 82,
+      "paired_ci": [
+        0.0,
+        0.0
+      ],
+      "edited_n": 0,
+      "edited_ci": [
+        null,
+        null
+      ]
+    },
+    "A0/section/120": {
+      "n": 123,
+      "wins": 0,
+      "losses": 0,
+      "absolute_hits": 34,
+      "paired_ci": [
+        0.0,
+        0.0
+      ],
+      "edited_n": 0,
+      "edited_ci": [
+        null,
+        null
+      ]
+    },
+    "A3/section/120": {
+      "n": 123,
+      "wins": 0,
+      "losses": 0,
+      "absolute_hits": 34,
+      "paired_ci": [
+        0.0,
+        0.0
+      ],
+      "edited_n": 103,
+      "edited_ci": [
+        0.0,
+        0.0
+      ]
+    },
+    "A6/section/120": {
+      "n": 123,
+      "wins": 0,
+      "losses": 0,
+      "absolute_hits": 34,
+      "paired_ci": [
+        0.0,
+        0.0
+      ],
+      "edited_n": 122,
+      "edited_ci": [
+        0.0,
+        0.0
+      ]
+    },
+    "A7/section/120": {
+      "n": 123,
+      "wins": 0,
+      "losses": 0,
+      "absolute_hits": 34,
+      "paired_ci": [
+        0.0,
+        0.0
+      ],
+      "edited_n": 0,
+      "edited_ci": [
+        null,
+        null
+      ]
+    },
+    "A0/section/256": {
+      "n": 123,
+      "wins": 0,
+      "losses": 0,
+      "absolute_hits": 75,
+      "paired_ci": [
+        0.0,
+        0.0
+      ],
+      "edited_n": 0,
+      "edited_ci": [
+        null,
+        null
+      ]
+    },
+    "A3/section/256": {
+      "n": 123,
+      "wins": 0,
+      "losses": 0,
+      "absolute_hits": 75,
+      "paired_ci": [
+        0.0,
+        0.0
+      ],
+      "edited_n": 103,
+      "edited_ci": [
+        0.0,
+        0.0
+      ]
+    },
+    "A6/section/256": {
+      "n": 123,
+      "wins": 0,
+      "losses": 1,
+      "absolute_hits": 74,
+      "paired_ci": [
+        -0.02439,
+        0.0
+      ],
+      "edited_n": 122,
+      "edited_ci": [
+        -0.02459,
+        0.0
+      ]
+    },
+    "A7/section/256": {
+      "n": 123,
+      "wins": 0,
+      "losses": 0,
+      "absolute_hits": 75,
+      "paired_ci": [
+        0.0,
+        0.0
+      ],
+      "edited_n": 0,
+      "edited_ci": [
+        null,
+        null
+      ]
+    },
+    "A0/section/512": {
+      "n": 123,
+      "wins": 0,
+      "losses": 0,
+      "absolute_hits": 89,
+      "paired_ci": [
+        0.0,
+        0.0
+      ],
+      "edited_n": 0,
+      "edited_ci": [
+        null,
+        null
+      ]
+    },
+    "A3/section/512": {
+      "n": 123,
+      "wins": 0,
+      "losses": 0,
+      "absolute_hits": 89,
+      "paired_ci": [
+        0.0,
+        0.0
+      ],
+      "edited_n": 103,
+      "edited_ci": [
+        0.0,
+        0.0
+      ]
+    },
+    "A6/section/512": {
+      "n": 123,
+      "wins": 0,
+      "losses": 0,
+      "absolute_hits": 89,
+      "paired_ci": [
+        0.0,
+        0.0
+      ],
+      "edited_n": 122,
+      "edited_ci": [
+        0.0,
+        0.0
+      ]
+    },
+    "A7/section/512": {
+      "n": 123,
+      "wins": 0,
+      "losses": 0,
+      "absolute_hits": 89,
+      "paired_ci": [
+        0.0,
+        0.0
+      ],
+      "edited_n": 0,
+      "edited_ci": [
+        null,
+        null
+      ]
+    },
+    "A0/section/1024": {
+      "n": 123,
+      "wins": 0,
+      "losses": 0,
+      "absolute_hits": 105,
+      "paired_ci": [
+        0.0,
+        0.0
+      ],
+      "edited_n": 0,
+      "edited_ci": [
+        null,
+        null
+      ]
+    },
+    "A3/section/1024": {
+      "n": 123,
+      "wins": 0,
+      "losses": 0,
+      "absolute_hits": 105,
+      "paired_ci": [
+        0.0,
+        0.0
+      ],
+      "edited_n": 103,
+      "edited_ci": [
+        0.0,
+        0.0
+      ]
+    },
+    "A6/section/1024": {
+      "n": 123,
+      "wins": 0,
+      "losses": 0,
+      "absolute_hits": 105,
+      "paired_ci": [
+        0.0,
+        0.0
+      ],
+      "edited_n": 122,
+      "edited_ci": [
+        0.0,
+        0.0
+      ]
+    },
+    "A7/section/1024": {
+      "n": 123,
+      "wins": 0,
+      "losses": 0,
+      "absolute_hits": 105,
+      "paired_ci": [
+        0.0,
+        0.0
+      ],
+      "edited_n": 0,
+      "edited_ci": [
+        null,
+        null
+      ]
+    },
+    "A0/section/2048": {
+      "n": 123,
+      "wins": 0,
+      "losses": 0,
+      "absolute_hits": 113,
+      "paired_ci": [
+        0.0,
+        0.0
+      ],
+      "edited_n": 0,
+      "edited_ci": [
+        null,
+        null
+      ]
+    },
+    "A3/section/2048": {
+      "n": 123,
+      "wins": 0,
+      "losses": 0,
+      "absolute_hits": 113,
+      "paired_ci": [
+        0.0,
+        0.0
+      ],
+      "edited_n": 103,
+      "edited_ci": [
+        0.0,
+        0.0
+      ]
+    },
+    "A6/section/2048": {
+      "n": 123,
+      "wins": 0,
+      "losses": 0,
+      "absolute_hits": 113,
+      "paired_ci": [
+        0.0,
+        0.0
+      ],
+      "edited_n": 122,
+      "edited_ci": [
+        0.0,
+        0.0
+      ]
+    },
+    "A7/section/2048": {
+      "n": 123,
+      "wins": 0,
+      "losses": 0,
+      "absolute_hits": 113,
+      "paired_ci": [
+        0.0,
+        0.0
+      ],
+      "edited_n": 0,
+      "edited_ci": [
+        null,
+        null
+      ]
+    }
+  },
+  "split_candidates": {
+    "PASS": 414
+  }
+}
