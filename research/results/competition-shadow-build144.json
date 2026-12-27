@@ -1,0 +1,204 @@
+{
+  "mode": "OFFLINE_SHADOW_LOCAL_RETRIEVAL",
+  "observed_training_source": "verified single punctuation edits",
+  "registered_strategy_effect_training": 0,
+  "business_training_imports": 0,
+  "production_weight_writes": 0,
+  "authority_commits": 0,
+  "policy_scores": {
+    "validation": {
+      "NO_OP": {
+        "families": 5,
+        "mean": 0.0,
+        "interval_95": null,
+        "p": null,
+        "dz": null,
+        "sign": {
+          "positive": 0,
+          "negative": 0,
+          "zero": 5,
+          "p": null
+        },
+        "equivalence_interval_inside_margin": null,
+        "status": "ZERO_VARIANCE",
+        "selected_modified_article": 0
+      },
+      "DEV_MEAN": {
+        "families": 5,
+        "mean": 0.0,
+        "interval_95": null,
+        "p": null,
+        "dz": null,
+        "sign": {
+          "positive": 0,
+          "negative": 0,
+          "zero": 5,
+          "p": null
+        },
+        "equivalence_interval_inside_margin": null,
+        "status": "ZERO_VARIANCE",
+        "selected_modified_article": 3
+      },
+      "SHRUNK_CONTEXT": {
+        "families": 5,
+        "mean": 0.0,
+        "interval_95": null,
+        "p": null,
+        "dz": null,
+        "sign": {
+          "positive": 0,
+          "negative": 0,
+          "zero": 5,
+          "p": null
+        },
+        "equivalence_interval_inside_margin": null,
+        "status": "ZERO_VARIANCE",
+        "selected_modified_article": 3
+      },
+      "NEAREST": {
+        "families": 5,
+        "mean": 0.0,
+        "interval_95": null,
+        "p": null,
+        "dz": null,
+        "sign": {
+          "positive": 0,
+          "negative": 0,
+          "zero": 5,
+          "p": null
+        },
+        "equivalence_interval_inside_margin": null,
+        "status": "ZERO_VARIANCE",
+        "selected_modified_article": 3
+      },
+      "EMPIRICAL_LCB": {
+        "families": 5,
+        "mean": 0.0,
+        "interval_95": null,
+        "p": null,
+        "dz": null,
+        "sign": {
+          "positive": 0,
+          "negative": 0,
+          "zero": 5,
+          "p": null
+        },
+        "equivalence_interval_inside_margin": null,
+        "status": "ZERO_VARIANCE",
+        "selected_modified_article": 0
+      }
+    },
+    "test": {
+      "NO_OP": {
+        "families": 14,
+        "mean": 0.0,
+        "interval_95": null,
+        "p": null,
+        "dz": null,
+        "sign": {
+          "positive": 0,
+          "negative": 0,
+          "zero": 14,
+          "p": null
+        },
+        "equivalence_interval_inside_margin": null,
+        "status": "ZERO_VARIANCE",
+        "selected_modified_article": 0
+      },
+      "DEV_MEAN": {
+        "families": 14,
+        "mean": 0.07142857142857142,
+        "interval_95": [
+          0,
+          0.21428571428571427
+        ],
+        "p": 1.0,
+        "dz": 0.26726124191242434,
+        "sign": {
+          "positive": 1,
+          "negative": 0,
+          "zero": 13,
+          "p": 1.0
+        },
+        "equivalence_interval_inside_margin": null,
+        "status": "ESTIMATED",
+        "selected_modified_article": 7
+      },
+      "SHRUNK_CONTEXT": {
+        "families": 14,
+        "mean": 0.07142857142857142,
+        "interval_95": [
+          0,
+          0.21428571428571427
+        ],
+        "p": 1.0,
+        "dz": 0.26726124191242434,
+        "sign": {
+          "positive": 1,
+          "negative": 0,
+          "zero": 13,
+          "p": 1.0
+        },
+        "equivalence_interval_inside_margin": null,
+        "status": "ESTIMATED",
+        "selected_modified_article": 7
+      },
+      "NEAREST": {
+        "families": 14,
+        "mean": 0.07142857142857142,
+        "interval_95": [
+          0,
+          0.21428571428571427
+        ],
+        "p": 1.0,
+        "dz": 0.26726124191242434,
+        "sign": {
+          "positive": 1,
+          "negative": 0,
+          "zero": 13,
+          "p": 1.0
+        },
+        "equivalence_interval_inside_margin": null,
+        "status": "ESTIMATED",
+        "selected_modified_article": 7
+      },
+      "EMPIRICAL_LCB": {
+        "families": 14,
+        "mean": 0.0,
+        "interval_95": null,
+        "p": null,
+        "dz": null,
+        "sign": {
+          "positive": 0,
+          "negative": 0,
+          "zero": 14,
+          "p": null
+        },
+        "equivalence_interval_inside_margin": null,
+        "status": "ZERO_VARIANCE",
+        "selected_modified_article": 0
+      }
+    }
+  },
+  "observed_training_edit_outcomes": {
+    "neutral": 19,
+    "negative": 5,
+    "positive": 1
+  },
+  "train_families": 9,
+  "validation_families": 5,
+  "test_families": 14,
+  "snapshot_clock": "2026-12-27T05:22:53.472550+00:00",
+  "expiry": "2027-01-26T05:22:53.472550+00:00",
+  "evidence": "verified local context, observed answer adoption absent",
+  "combination_effect": null,
+  "drift": {
+    "status": "INSUFFICIENT_FAMILIES_OR_VARIANCE",
+    "reference_families": 9,
+    "observed_families": 14
+  },
+  "lifecycle_profiles": 18,
+  "lifecycle_states": {
+    "S2_CANDIDATE_DSL": 18
+  }
+}
