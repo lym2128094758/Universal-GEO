@@ -1,0 +1,21 @@
+{
+  "independent_families": 24,
+  "research_only": true,
+  "candidate_styles": [
+    "EXACT_LAYOUT_SPLIT"
+  ],
+  "paired_safe_candidates": 98,
+  "no_safe_candidate": 7,
+  "one_safe_candidate": 0,
+  "multiple_safe_candidates": 17,
+  "multiple_distinct_observed_coverage": 6,
+  "no_op": 22,
+  "selected_modified": 2,
+  "selected_quote_coverage": {
+    "improved": 0,
+    "unchanged": 23,
+    "regressed": 1
+  },
+  "approved_live_versions": 0,
+  "actual_platform_effect": null
+}

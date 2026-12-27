@@ -1,0 +1,33 @@
+{
+  "source_domains": [
+    "zh.wikipedia.org",
+    "zh.wikivoyage.org"
+  ],
+  "attempted_source_titles": 179,
+  "downloaded_revision_html": 165,
+  "article_families_with_minimum_evidence_projection": 123,
+  "duplicate_page_ids_removed": 3,
+  "family_counts_by_topic": {
+    "travel": 27,
+    "enterprise_software": 21,
+    "industrial_equipment": 17,
+    "daily_services": 18,
+    "consumer_electronics": 22,
+    "education": 18
+  },
+  "family_splits": {
+    "held_out": 68,
+    "development": 55
+  },
+  "source_section_template_queries": 357,
+  "genuine_logged_queries_in_this_addition": 0,
+  "source_failure_types": {
+    "HTTP_404": 14
+  },
+  "full_raw_page_html_saved_locally": true,
+  "derived_text_has_excluded_html_tables_and_media": true,
+  "cross_source_semantic_near_duplicate_checked": false,
+  "human_relevance_annotations": 0,
+  "raw_mirror_allowed": false,
+  "license_attribution": "CC BY-SA 4.0 snapshot metadata kept per page"
+}

@@ -1,0 +1,24 @@
+{
+  "development_family_slots": 8,
+  "held_out_families": 16,
+  "eligible_training_family_count": 7,
+  "historical_value_independent_rollup": [
+    {
+      "operation": "RESEARCH_LAYOUT_SPLIT",
+      "evidence": "LOCAL_LEXICAL",
+      "independent_families": 7,
+      "family_weighted_mean": -0.041666666666666664,
+      "negative_families": 2,
+      "positive_families": 0,
+      "mean_cost": 2.0,
+      "causal_effect": null,
+      "platform_lift": null
+    }
+  ],
+  "held_out_mean_gain": 0.0,
+  "held_out_selected_edits": 0,
+  "business_training_rows": 0,
+  "counterfactual_propensity_proven": false,
+  "assignment": "deterministic research no production writes",
+  "training_split_caveat": "family split only from one measured epoch; no distinct evaluation period"
+}

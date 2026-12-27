@@ -1,0 +1,29 @@
+{
+  "input_natural_families": 24,
+  "recurrence": {
+    "False": 5,
+    "True": 1
+  },
+  "research_cards": [
+    {
+      "research_identifier": "RESEARCH_RETRIEVAL_RETENTION_CHECK",
+      "registered_strategy": false,
+      "promotion": "PENDING_FROZEN_TEST",
+      "nearest_operation": "OP_11C",
+      "nearest_operation_route": "CONSTRAINED",
+      "scope": "candidate selection after exact source-reordered formatting",
+      "observed_departure": "same two-character format edit can remove observed context support in sparse retrieval",
+      "independent_source_families_with_loss": 6,
+      "hypothesis": "enforce predeclared evidence retention before recommending a layout improvement",
+      "dsl_compatibility_placeholder": {
+        "op": "GE",
+        "field": "ctx.char_count",
+        "value": 55
+      },
+      "gate_predicate_not_proven": true,
+      "scope_suggested_only": true,
+      "benefit_validation": "new-source experiment, blinded candidate selection and fixed source evidence are required"
+    }
+  ],
+  "formal_registry_writes": 0
+}

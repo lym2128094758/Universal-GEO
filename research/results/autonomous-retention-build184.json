@@ -1,0 +1,11 @@
+{
+  "natural_development_families": 24,
+  "matched_retrieval_candidates": 98,
+  "retained_original_count": 24,
+  "dispositions": {
+    "TIE_PREFERS_ORIGINAL": 80,
+    "OBSERVED_REGRESSION": 18
+  },
+  "scope": "offline replay with preadjudicated spans for safety retention, not prospective effect",
+  "production_changes": 0
+}

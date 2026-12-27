@@ -1,0 +1,126 @@
+{
+  "source_families": 6,
+  "topics": [
+    "consumer_electronics",
+    "daily_services",
+    "education",
+    "enterprise_software",
+    "industrial_equipment",
+    "travel"
+  ],
+  "measured_bm25": {
+    "3/120": {
+      "families": 6,
+      "visible": 5,
+      "literal_anchor": 2
+    },
+    "3/256": {
+      "families": 6,
+      "visible": 5,
+      "literal_anchor": 2
+    },
+    "3/512": {
+      "families": 6,
+      "visible": 6,
+      "literal_anchor": 3
+    },
+    "3/1024": {
+      "families": 6,
+      "visible": 6,
+      "literal_anchor": 3
+    },
+    "3/2048": {
+      "families": 6,
+      "visible": 6,
+      "literal_anchor": 3
+    },
+    "5/120": {
+      "families": 6,
+      "visible": 5,
+      "literal_anchor": 2
+    },
+    "5/256": {
+      "families": 6,
+      "visible": 5,
+      "literal_anchor": 2
+    },
+    "5/512": {
+      "families": 6,
+      "visible": 6,
+      "literal_anchor": 3
+    },
+    "5/1024": {
+      "families": 6,
+      "visible": 6,
+      "literal_anchor": 3
+    },
+    "5/2048": {
+      "families": 6,
+      "visible": 6,
+      "literal_anchor": 3
+    },
+    "10/120": {
+      "families": 6,
+      "visible": 5,
+      "literal_anchor": 2
+    },
+    "10/256": {
+      "families": 6,
+      "visible": 5,
+      "literal_anchor": 2
+    },
+    "10/512": {
+      "families": 6,
+      "visible": 6,
+      "literal_anchor": 3
+    },
+    "10/1024": {
+      "families": 6,
+      "visible": 6,
+      "literal_anchor": 3
+    },
+    "10/2048": {
+      "families": 6,
+      "visible": 6,
+      "literal_anchor": 3
+    },
+    "20/120": {
+      "families": 6,
+      "visible": 3,
+      "literal_anchor": 2
+    },
+    "20/256": {
+      "families": 6,
+      "visible": 3,
+      "literal_anchor": 3
+    },
+    "20/512": {
+      "families": 6,
+      "visible": 4,
+      "literal_anchor": 3
+    },
+    "20/1024": {
+      "families": 6,
+      "visible": 6,
+      "literal_anchor": 3
+    },
+    "20/2048": {
+      "families": 6,
+      "visible": 6,
+      "literal_anchor": 3
+    }
+  },
+  "local_generation_count": 18,
+  "local_parse_by_protocol": {
+    "FIXED/PARSE_OK": 4,
+    "REINDEXED/PARSE_OK": 5,
+    "ALIASES_PRESERVED_REMOVAL/PARSE_OK": 6,
+    "REINDEXED/MISSING": 1,
+    "FIXED/MISSING": 2
+  },
+  "literal_evidence_matches": {},
+  "no_op_source_only": true,
+  "comparison_other_retrievers": null,
+  "human_semantic_support": null,
+  "report_scope": "original-only mixed wiki articles and real excerpts; operating intent still needs labels"
+}

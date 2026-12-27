@@ -1,0 +1,116 @@
+{
+  "families": 6,
+  "prepared_rivals_per_case": 5,
+  "embedding_cache_texts": 525,
+  "evaluations": 120,
+  "methods": [
+    "bge_m3_pgvector",
+    "bm25",
+    "rrf",
+    "rrf_lexical_rerank"
+  ],
+  "context_channels": {
+    "bge_m3_pgvector/120": {
+      "families": 6,
+      "visible": 6,
+      "literal_anchor": 3
+    },
+    "bge_m3_pgvector/256": {
+      "families": 6,
+      "visible": 6,
+      "literal_anchor": 4
+    },
+    "bge_m3_pgvector/512": {
+      "families": 6,
+      "visible": 6,
+      "literal_anchor": 4
+    },
+    "bge_m3_pgvector/1024": {
+      "families": 6,
+      "visible": 6,
+      "literal_anchor": 4
+    },
+    "bge_m3_pgvector/2048": {
+      "families": 6,
+      "visible": 6,
+      "literal_anchor": 5
+    },
+    "bm25/120": {
+      "families": 6,
+      "visible": 5,
+      "literal_anchor": 2
+    },
+    "bm25/256": {
+      "families": 6,
+      "visible": 5,
+      "literal_anchor": 2
+    },
+    "bm25/512": {
+      "families": 6,
+      "visible": 6,
+      "literal_anchor": 3
+    },
+    "bm25/1024": {
+      "families": 6,
+      "visible": 6,
+      "literal_anchor": 3
+    },
+    "bm25/2048": {
+      "families": 6,
+      "visible": 6,
+      "literal_anchor": 3
+    },
+    "rrf/120": {
+      "families": 6,
+      "visible": 6,
+      "literal_anchor": 3
+    },
+    "rrf/256": {
+      "families": 6,
+      "visible": 6,
+      "literal_anchor": 3
+    },
+    "rrf/512": {
+      "families": 6,
+      "visible": 6,
+      "literal_anchor": 3
+    },
+    "rrf/1024": {
+      "families": 6,
+      "visible": 6,
+      "literal_anchor": 5
+    },
+    "rrf/2048": {
+      "families": 6,
+      "visible": 6,
+      "literal_anchor": 5
+    },
+    "rrf_lexical_rerank/120": {
+      "families": 6,
+      "visible": 5,
+      "literal_anchor": 3
+    },
+    "rrf_lexical_rerank/256": {
+      "families": 6,
+      "visible": 5,
+      "literal_anchor": 3
+    },
+    "rrf_lexical_rerank/512": {
+      "families": 6,
+      "visible": 6,
+      "literal_anchor": 3
+    },
+    "rrf_lexical_rerank/1024": {
+      "families": 6,
+      "visible": 6,
+      "literal_anchor": 5
+    },
+    "rrf_lexical_rerank/2048": {
+      "families": 6,
+      "visible": 6,
+      "literal_anchor": 5
+    }
+  },
+  "dedicated_model_reranker": null,
+  "semantic_nli_for_answer": null
+}

@@ -1,0 +1,10 @@
+{
+  "independent_families": 24,
+  "no_production_exposures": true,
+  "probability_sums_verified": true,
+  "shadow_non_noop_assignments": 1,
+  "fully_settled_lexical_candidate_table": true,
+  "offline_realized_mean_gain": 0.0,
+  "unobserved_off_policy_platform_effect": null,
+  "propensity_for_historical_deterministic_decisions": null
+}

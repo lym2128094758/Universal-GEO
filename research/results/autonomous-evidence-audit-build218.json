@@ -1,0 +1,16 @@
+{
+  "source_versions_checked": 123,
+  "unique_probe_assignments_checked": 357,
+  "unique_context_assignments_checked": 120,
+  "generation_receipts_regraded": 18,
+  "complete_drafts_replayed": 12,
+  "exact_answer_and_target_quote": {
+    "FIXED": 0,
+    "REINDEXED": 0,
+    "ALIASES_PRESERVED_REMOVAL": 0
+  },
+  "generation_run_count": 0,
+  "legacy_receipts_lacked_original_prompt_hash": true,
+  "cross_dataset_semantic_leakage_checked": false,
+  "human_blind_review": false
+}

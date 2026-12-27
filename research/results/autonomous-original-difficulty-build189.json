@@ -1,0 +1,38 @@
+{
+  "natural_article_records": 123,
+  "source_family_groups": 123,
+  "split_clusters": {
+    "development": 50,
+    "held_out": 73
+  },
+  "duplicate_audit": {},
+  "question_split": {
+    "development": 148,
+    "held_out": 209
+  },
+  "existing_competitor_excerpts_after_exact_title_exclusion": 1000,
+  "natural_article_competitor_records": 123,
+  "difficulty_based_on_original": {
+    "EVIDENCE_OUTSIDE_256_PREFIX": 341,
+    "BELOW_ORIGINAL_TOP5": 1,
+    "EVIDENCE_AFTER_HALF": 41
+  },
+  "prefix_counts_by_budget": {
+    "development": {
+      "512": 37,
+      "1024": 100,
+      "2048": 141,
+      "256": 7
+    },
+    "held_out": {
+      "512": 59,
+      "1024": 142,
+      "2048": 188,
+      "256": 9,
+      "120": 1
+    }
+  },
+  "source_derived_probes_not_actual_queries": true,
+  "original_rank_source_pool": "same target split plus common frozen archival rivals",
+  "cross_dataset_semantic_contamination_unproven": true
+}

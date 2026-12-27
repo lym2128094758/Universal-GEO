@@ -1,0 +1,17 @@
+{
+  "natural_original_comparisons": 12,
+  "topic_counts": {
+    "education": 2,
+    "industrial_equipment": 2,
+    "consumer_electronics": 2,
+    "daily_services": 2,
+    "enterprise_software": 2,
+    "travel": 2
+  },
+  "candidate_documents_wp13_pass": 12,
+  "isolated_retained_modified": 0,
+  "source_type": "public page HTML prose projection derived from natural documents",
+  "model_answer_probes_reported_separately": true,
+  "real_business_evidence": null,
+  "publications": 0
+}
