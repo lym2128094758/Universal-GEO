@@ -1,0 +1,25 @@
+source,rows,families,questions,requests,unscored,repeated_assignments,permission,labels,use
+MVP,2552,104,208,977,0,1575,local research,mixed official/proxy,audit only; old reuse
+GEO-EXEC-001-R1,,,,,,,report only,"mixed, unaligned",exclude: no comparable source/gate/time binding
+GEO-EXEC-001-R2,,,,,,,report only,"mixed, unaligned",exclude: no comparable source/gate/time binding
+GEO-EXEC-001,,,,,,,report only,"mixed, unaligned",exclude: no comparable source/gate/time binding
+GEO-EXP-001,,,,,,,report only,"mixed, unaligned",exclude: no comparable source/gate/time binding
+GEO-EXP-002,,,,,,,report only,"mixed, unaligned",exclude: no comparable source/gate/time binding
+GEO-MODEL-001-A,,,,,,,report only,"mixed, unaligned",exclude: no comparable source/gate/time binding
+GEO-MODEL-001-B-R1,,,,,,,report only,"mixed, unaligned",exclude: no comparable source/gate/time binding
+GEO-MODEL-001-B-R2,,,,,,,report only,"mixed, unaligned",exclude: no comparable source/gate/time binding
+GEO-MODEL-001-B,,,,,,,report only,"mixed, unaligned",exclude: no comparable source/gate/time binding
+GEO-MODEL-002-R1,,,,,,,report only,"mixed, unaligned",exclude: no comparable source/gate/time binding
+GEO-MODEL-002-R2-HOTFIX,,,,,,,report only,"mixed, unaligned",exclude: no comparable source/gate/time binding
+GEO-MODEL-002-R2,,,,,,,report only,"mixed, unaligned",exclude: no comparable source/gate/time binding
+GEO-MODEL-002,,,,,,,report only,"mixed, unaligned",exclude: no comparable source/gate/time binding
+GEO-PLAN-001,,,,,,,report only,"mixed, unaligned",exclude: no comparable source/gate/time binding
+GEO-PLAN-002-R1_EXEC-002,,,,,,,report only,"mixed, unaligned",exclude: no comparable source/gate/time binding
+GEO-PLAN-002,,,,,,,report only,"mixed, unaligned",exclude: no comparable source/gate/time binding
+GEO-VERIFY-001,,,,,,,report only,"mixed, unaligned",exclude: no comparable source/gate/time binding
+RD1,,,,,,,audit only,overlap or mixed,exclude: incompatible outcome or split
+RD2,,,,,,,audit only,overlap or mixed,exclude: incompatible outcome or split
+RD3,,,,,,,audit only,overlap or mixed,exclude: incompatible outcome or split
+RD4,,,,,,,audit only,overlap or mixed,exclude: incompatible outcome or split
+CORE-002,6612,132,210,668,4686,1258,local derived only,"official aliases, automatic score",first hidden A3/A6 vs A0 parsed safe pairs
+ENGINE-01,10,10,,,,,fictional,no human,integration only

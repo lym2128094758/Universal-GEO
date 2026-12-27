@@ -17,6 +17,7 @@ from geo.studio.core002_patch import (
     statements,
 )
 from geo.studio.engine_constraints import boundaries, validated_edit
+from geo.studio.engine_shadow import advise
 from geo.studio.mvp_api import conflicts, layout
 from geo.studio.rd4_workbench import eligible, strict
 from geo.studio.store import Conflict
@@ -459,6 +460,7 @@ def transact(store, p):
             "request": req,
             "step": len(history) + 1,
             "options": options,
+            "shadow": advise(r["retained"], r["queries"], options),
             "action": action,
         }
         st.save(s, "engine_step", key, result, len(history))

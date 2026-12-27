@@ -1,0 +1,43 @@
+{
+  "before": [
+    "length",
+    "paragraphs",
+    "sentences",
+    "digits",
+    "limits",
+    "query_length",
+    "overlap",
+    "first_position"
+  ],
+  "estimator": "ridge 12 and pairwise logistic l2 0.15",
+  "evaluation_only": [
+    "hidden",
+    "answers",
+    "correct",
+    "adopted",
+    "rank_oracle",
+    "target",
+    "human",
+    "request"
+  ],
+  "fold_seed": 3102,
+  "permitted": "offline shadow only",
+  "post_generation": [
+    "short",
+    "joint",
+    "length",
+    "paragraphs",
+    "sentences",
+    "digits",
+    "limits",
+    "query_length",
+    "overlap",
+    "growth",
+    "extra_blocks",
+    "first_position",
+    "short_by_length",
+    "short_by_rank"
+  ],
+  "production_change": false,
+  "unit": "family"
+}

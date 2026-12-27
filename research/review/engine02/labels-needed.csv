@@ -1,0 +1,4 @@
+task,group,rater,independent_label,allowed
+M01,,,,意图类别或未知
+M02,,,,重复、证据不足或限定不清，可多选
+M03,,,,逐操作硬资格内可编辑性，未试留空

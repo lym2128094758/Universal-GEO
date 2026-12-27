@@ -267,3 +267,4 @@ BUILD-500,RD4.md,scripts/rd4_planning474.py,检查点，独立指标未定位,ch
 BUILD-501,RD4.md,scripts/rd4_planning474.py,记录独立全量验收与交叉裁判误判,checkpoint_only,python scripts/geo_review.py check
 GEO-CORE-002,review/core002/README.md,scripts/core002_stats.py,132 族和 668 次唯一作答,冻结本机盲测,python -m pytest -q tests/unit/test_core002.py
 GEO-ENGINE-01,review/engine01/README.md,src/geo/studio/engine_v1.py,确定性与本地生成及人工交接,工作台隔离复验,python -m pytest -q tests/unit/test_core002.py
+GEO-ENGINE-02,review/engine02/README.md,scripts/engine_train.py,99 族，139 条有效配对,分组五折,python -m pytest -q tests/unit/test_engine_train.py

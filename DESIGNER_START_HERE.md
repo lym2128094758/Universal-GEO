@@ -1,7 +1,7 @@
 # Universal GEO · 总设计师审查
 
 <!-- review:start -->
-**GEO-ENGINE-01 · GEO-GITHUB-002 / CORE-002**　已完成隔离工作台三条路径演练。只允许确认分段保存，语义稿待审。[第一轮验收](research/review/engine01/README.md) · [三轮任务书](docs/roadmap/GEO-ENGINE-V1.md)
+**GEO-ENGINE-02 · GEO-ENGINE-01 / 84dab9c**　已训练收益预测和候选排序两个专用模型，仅供影子对照。[训练报告](research/review/engine02/README.md) · [工作台](research/review/engine01/README.md) · [任务书](docs/roadmap/GEO-ENGINE-V1.md)
 <!-- review:end -->
 
 系统尝试在保留原文事实和适用条件的前提下，让搜索回答更容易找到并正确引用证据。当前最值得审查的是一次实际改稿，随后检查另一道问题有没有受损。

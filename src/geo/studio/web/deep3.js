@@ -98,6 +98,8 @@ export async function deepPage(c) {
     note("正在本机核验…");
     try{step=await send(action,{...payload(),...extra})}catch(e){note("未组装，原稿不变。"+e.message);throw e}
     $("#eResults").innerHTML='<h3>完整对照 · 第 '+step.step+' 版</h3>'+hint("GE-02 显示 256 预算下的词面覆盖差，不能代表回答正确率。")+
+     hint("影子预测 · "+(step.shadow.state==="SHADOW"?"仅供研究，未改变任何审批":"保留原稿 · "+step.shadow.reason))+
+     (step.shadow.rows?table("候选|预测收益|排序分|影子资格",step.shadow.rows.map(y=>[h(step.options[y.index].method),y.gain==null?"—":y.gain.toFixed(3),y.rank==null?"—":y.rank.toFixed(3),h(y.reason)]))+hint("分组验证平均绝对误差 "+step.shadow.uncertainty.toFixed(3)+"。预测值是正确与严格引用的平均变化，不是实测结果。"):"")+
      table("方法|状态|整稿核验|操作",step.options.map((v,i)=>[btn("eView",v.method,i),h(v.status),h(v.wp13),v.status==="LAYOUT_ONLY"?btn("eSave","确认仅分段并保存",i):v.status==="REVIEW_REQUIRED"?btn("eReview","提交复核",i):"保留原稿"]))+'<div id=eDiff></div>';
     act.eView(0);note("点击方法查看全文和逐段修改。");
   };

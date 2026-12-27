@@ -1,10 +1,10 @@
 {
-  "stage": "GEO-ENGINE-01",
-  "baseline": "GEO-GITHUB-002 / CORE-002",
-  "progress": "已完成隔离工作台三条路径演练。只允许确认分段保存，语义稿待审。[第一轮验收](research/review/engine01/README.md) · [三轮任务书](docs/roadmap/GEO-ENGINE-V1.md)",
-  "experiments": "132 族隐藏题，原稿答对 45、严格引用 17，新自选 50、17，固定短答 58、24。[逐题复算](research/review/core002/README.md)",
+  "stage": "GEO-ENGINE-02",
+  "baseline": "GEO-ENGINE-01 / 84dab9c",
+  "progress": "已训练收益预测和候选排序两个专用模型，仅供影子对照。[训练报告](research/review/engine02/README.md) · [工作台](research/review/engine01/README.md) · [任务书](docs/roadmap/GEO-ENGINE-V1.md)",
+  "experiments": "99 族 139 对，收益模型误差高于零预测，成对排序未超过固定短答。[折外结果](research/review/engine02/evaluation.json)",
   "capabilities": "119 个计划触达 4 项操作，研究映射与正式执行分列。[18 策略](research/review/core002/strategies.csv) · [62 操作](research/review/core002/operations.csv)",
-  "failures": "选择器未超过固定短答。时间限制漏检已加检查，语义签审与商业验证缺失。",
+  "failures": "两类模型均未显示相对简单基线的稳定优势。缺少独立意图、诊断、适用性标签。",
   "cases": "十个虚构案例已在浏览器回放。另有授权回贴夹具和本机真实千问复验。[案例](research/review/engine01/README.md)",
-  "open": "优先审计历史标签、训练收益与排序模型，再开展独立留出和反馈验证。"
+  "open": "第三轮仅使用已隔离的独立留出族。反馈只在离线账本中演练，不改正式权重。"
 }

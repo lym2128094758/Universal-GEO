@@ -1,0 +1,56 @@
+{
+  "official": "NO_OP",
+  "suggestion": "NO_OP",
+  "baseline": "NO_OP",
+  "training": false,
+  "rows": [
+    {
+      "index": 0,
+      "reason": "NO_OP"
+    },
+    {
+      "index": 1,
+      "gain": 0.033848194146460925,
+      "rank": 0.9472968766330577,
+      "eligible": false,
+      "reason": "REVIEW_OR_LOSS"
+    },
+    {
+      "index": 2,
+      "reason": "NO_TRAINING_SUPPORT"
+    },
+    {
+      "index": 3,
+      "reason": "NO_TRAINING_SUPPORT"
+    },
+    {
+      "index": 4,
+      "reason": "NO_TRAINING_SUPPORT"
+    },
+    {
+      "index": 5,
+      "gain": 0.03103221471061638,
+      "rank": 0.9277391754645203,
+      "eligible": false,
+      "reason": "REVIEW_OR_LOSS"
+    },
+    {
+      "index": 6,
+      "reason": "NO_TRAINING_SUPPORT"
+    },
+    {
+      "index": 7,
+      "reason": "NO_TRAINING_SUPPORT"
+    },
+    {
+      "index": 8,
+      "reason": "NO_TRAINING_SUPPORT"
+    },
+    {
+      "index": 9,
+      "reason": "NO_TRAINING_SUPPORT"
+    }
+  ],
+  "state": "SHADOW",
+  "uncertainty": 0.21198848489912303
+}

@@ -1,7 +1,7 @@
 # 研发进度
 
 <!-- review:start -->
-**GEO-ENGINE-01 · GEO-GITHUB-002 / CORE-002**　已完成隔离工作台三条路径演练。只允许确认分段保存，语义稿待审。[第一轮验收](research/review/engine01/README.md) · [三轮任务书](docs/roadmap/GEO-ENGINE-V1.md)
+**GEO-ENGINE-02 · GEO-ENGINE-01 / 84dab9c**　已训练收益预测和候选排序两个专用模型，仅供影子对照。[训练报告](research/review/engine02/README.md) · [工作台](research/review/engine01/README.md) · [任务书](docs/roadmap/GEO-ENGINE-V1.md)
 <!-- review:end -->
 
 **GEO-MVP-001 · ACCEPTANCE**　内部辅助试用。交接源码 4411618，工程 0.1.0，迁移 0026_studio。独立全量 1503、原 Chromium 14、补测 16 均通过，历史 1491 标识全部保留。新工作台 10 例分段完成。六引擎重算 2552 行一致，主比较未证实收益。正式语义采用 0，新增付费 0。详见 research/MVP_ACCEPTANCE.md。

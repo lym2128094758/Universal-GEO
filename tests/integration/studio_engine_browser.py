@@ -20,7 +20,7 @@ const act=k=>p.locator('[data-act='+k+']').first().click();
 const post=async(k,route='flow/engine',expected=200)=>{const waiting=p.waitForResponse(r=>new URL(r.url()).pathname==='/api/'+route,{timeout:490000});await act(k);const r=await waiting;const z=await r.json();events.push([k,r.status()]);assert.equal(r.status(),expected,k+' '+(z.detail||''));return z};
 const save=(name,v)=>fs.writeFileSync(path.join(out,name+'.json'),JSON.stringify(v,null,2));
 const shot=name=>p.screenshot({path:path.join(out,name+'.png')});
-const article="维修站接收上门维修预约。上门维修的预约取消入口位于订单详情页，师傅出发后该入口会关闭。改期成功后，新的上门时间以确认短信为准。";
+const article=(process.env.GEO_LONG_FIXTURE==="1"?"维修站每周核对服务记录。值班室保存工单，住户可以在办理改期前核对预约内容。服务清单区分维修和预约。".repeat(5)+"\n\n":"")+"维修站接收上门维修预约。上门维修的预约取消入口位于订单详情页，师傅出发后该入口会关闭。改期成功后，新的上门时间以确认短信为准。";
 const qs=["上门维修的预约取消入口在哪里？","改期后怎样确认新的上门时间？"];
 try{
  await p.goto(origin+'/');await p.waitForSelector('#project');
@@ -44,7 +44,7 @@ try{
   await p.waitForFunction(()=>document.querySelector('#eRaw').value.includes('设在'));
   const r=await post('ePaste');save('fixture-result',r);assert.ok(!r.options[0].authorized_for_save);
   await p.locator('#eDiff').waitFor();await shot('paste');
-  const result=await post('eRun');save('deterministic',result);
+  const result=await post('eRun');save('deterministic',result);if(process.env.GEO_LONG_FIXTURE==='1')assert.equal(result.shadow.state,'SHADOW');
   await p.locator('[data-act=eReview]').first().waitFor();await post('eReview');
   await p.reload();await p.waitForSelector('#project');await deep();const opened=await post('eOpen');assert.equal(opened.history.length,2);
   const slots=p.locator('.eSlot');if(await slots.count()>1)await slots.last().uncheck();
