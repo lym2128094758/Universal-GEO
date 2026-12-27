@@ -46,7 +46,7 @@ def canonical(url):
     return urlunsplit((u.scheme, domain + port, u.path or "/", urlencode(pairs), ""))
 
 
-def snapshot(record):
+def snapshot(record, *, local=False):
     r = dict(record)
     for field in ("online", "authorized"):
         if isinstance(r.get(field), str):
@@ -60,8 +60,9 @@ def snapshot(record):
         raise ValueError("missing metadata")
     date.fromisoformat(r["date"])
     if (
-        r["platform"] not in PLATFORMS
-        or r["product"] not in PRODUCTS
+        r["platform"] not in (("本地模拟GE",) if local else PLATFORMS)
+        or r["product"] not in (("Local",) if local else PRODUCTS)
+        or (local and r["online"] is not False)
         or r["mode"] not in MODES
         or not isinstance(r["online"], bool)
     ):
