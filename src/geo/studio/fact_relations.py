@@ -2,11 +2,13 @@
 
 import re
 from collections import defaultdict
+from hashlib import sha256
 
 from geo.studio.docgraph3 import MEASURE
+from geo.studio.parallel_facts import annotate, parallel_facts
 from geo.verification.numeric_normalizer import normalize
 
-VERSION = "article-facts-1"
+VERSION = "article-facts-2"
 _NAME = r"[一-鿿A-Za-z0-9-]{2,32}?"
 _PERIOD = r"(?:19|20)[0-9]{2}年(?:至(?:19|20)[0-9]{2}年)?"
 _ATTRIBUTE = re.compile(
@@ -242,6 +244,8 @@ def _relations(facts):
 
 def project(text, graph, slots=(), *, access_checked=False):
     """Keep candidate relationships distinct from active source authorizations."""
+    if sha256(text.encode()).hexdigest() != graph["sha256"]:
+        raise ValueError("WP08 source digest mismatch")
     blocks = {item["id"]: item for item in graph["paragraphs"]}
     facts = []
     for sentence in graph["sentences"]:
@@ -249,6 +253,8 @@ def project(text, graph, slots=(), *, access_checked=False):
             continue
         if fact := _from_sentence(sentence):
             facts.append(fact)
+        elif blocks[sentence["paragraph_id"]]["kind"] == "PARAGRAPH":
+            facts.extend(parallel_facts(sentence))
     for block in graph["paragraphs"]:
         if (
             block["kind"] == "TABLE_CELL"
@@ -280,6 +286,7 @@ def project(text, graph, slots=(), *, access_checked=False):
         "source_sha256": graph["sha256"],
         "facts": facts,
         "relationships": edges,
+        "evidence_dependencies": annotate(text, graph, facts),
         "pair_window_limited": limited,
         "publication": False,
     }

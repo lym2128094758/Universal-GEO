@@ -1,0 +1,23 @@
+{
+  "build224_shadow": {
+    "unchanged_REVIEW_REQUIRED": 9,
+    "danger_BLOCKED": 1752,
+    "safe_PROVEN_PERMUTATION": 87
+  },
+  "natural": {
+    "n": 123,
+    "families_with_facts": 68,
+    "facts": 143,
+    "parallel": 0,
+    "sentences": 24095,
+    "dependencies": 389
+  },
+  "mdn": {
+    "n": 70,
+    "families_with_facts": 8,
+    "facts": 10,
+    "parallel": 0,
+    "sentences": 3185,
+    "dependencies": 26
+  }
+}
