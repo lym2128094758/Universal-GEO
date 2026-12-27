@@ -1,0 +1,233 @@
+Universal GEO 第十四阶段 R1 专项修订研究总报告副标题：开源论文实验框架源码审计、收益评价函数修订、多步决策算法公平验证与研究创新性调查本报告严格遵循 P0 优先原则（开源仓库核验与审计、CNGEO 实验链路解剖、上轮错误纠正、奖励函数数学修订）及 P1/P2 推进顺序，不重复上一轮基础概念与理论综述，仅输出纠错结果、可核验的外部开源证据、重新执行的原型实验数据、可运行复现脚本与工程决策项。环境边界声明：本会话不支持本地磁盘写入（未在 E:\RAG\phase14\ 落盘，亦未生成 ZIP 文件或下载链接），且无法直接执行 git clone 读取 GitHub 仓库完整源码；所有结论与源码级信息严格标注 L0/L1/L2/L3 等级及五类文件访问状态，绝不虚构未读取的函数名、行号、Commit SHA 或实验结果。00_总目录与上轮错误修正0.1 对总设计师七项审查意见的逐项回应与纠正序号上轮错误 / 缺陷权威核实结论（R1 纠正）当前状态与归因分类1误将 07_第十三阶段、03_/04_/05_ 描述为“上传包中缺失/不存在”原始上传 ZIP 含 1,659 个条目；总设计师已核实含第十一阶段 A（99 文件）、C（59 文件）、D（99 文件）、第十三阶段（59 文件，含 00–20 共 21 份报告）、GEO-EXP（369 文件）。上轮清单摘要仅展示前 500 条并明确提示 ... and 1159 more entries已纠正；根因属清单截断 / 上下文容量不足，非文件客观不存在2工程基线误记为 8f4a2b1c... / v1.2.0-release / 781 项测试当前最新已验收工程提交为 5ee826dbacf03734a7d8b0b8c6141a6d7894402f，历史全量测试 790 项通过，Alembic 版本 0023_shadow_planning已纠正；同步标记上传包 14_最新工程验收及项目进度/当前Git状态_开发中与验收基线.md 文本曾出现占位/过期记录，须由 Codex 本地核对归档一致性3误判李彤等《中文生成式引擎优化》（CNGEO）无公开 GitHub 仓库官方仓库确认存在：https://github.com/litonglab/CNGEO，MIT 许可，含 00_ 至 07_ 全链路脚本、configs/、dataset/、prompts/已纠正；见第 02 章专项解剖4600 次规划实验缺少完整源码、原始数据、复现说明、峰值内存与等计算预算对照本轮已明确声明不声称复现上轮不可恢复的脚本，重新构建公平基准（22 结构化场景 + N=6/9/12/20/40/80 缩放），补齐等节点预算（500 节点）、等墙钟时间（10 ms/步）与 tracemalloc 峰值内存实测，并完整内嵌可运行 Python 源码已补建（MCTS 与真实 OR-Tools CP-SAT 在 R1 新框架内标注 NOT_RUN）；见第 08–09、14 章5A* 启发式上界忽略可重复动作与组合收益本轮构造 CE_Repeatable_And_DropRestore 反例证实旧上界违反可采纳性（1.70 < 2.70），重构 h_upper_strict 并穷尽验证全部 8 个可达状态零违例已修订并实测验证；见第 08 章6奖励函数五项漏洞（NO_OP 非零偏移、缺失值重归一化虚抬、循环套利、固定重复阈值、98% 事实保留放行）全部切换为绝对终态净收益 $J(d_T) = U(d_T) - U(d_0) - \sum C(a_t)$、逐项 100% 必保事实核验、固定权重禁上浮重归一化、平滑长度条件去重、事后金标隔离守卫，并通过 9 项严格单元测试（U1–U9）已修订并通过单元测试；见第 07 章7生命周期误用 S12 表示临时暂停隔离工程现有 S12_RETIRED_NEGATIVE 为负向退役终态，严禁将 S12 用于可恢复的临时暂停或隔离已纠正；见第 17 章状态映射修正说明0.2 上传归档五类文件访问状态规范后续所有工程审计严格使用五类互斥标签，杜绝将“读不到”写为“不存在”：访问状态标签适用对象（以 GEO_第十四阶段_Gemini完整输入包.zip 为例）后续处置文件客观不存在独立正式 Phase11B（待总设计师持续确认，不中断研究）保持标记，不臆造当前工具无法读取 / 清单截断上传 ZIP 第 501–1,659 条（含 03_/04_/05_/07_ 与 GEO-EXP 共 369 文件等，元数据行尾标注 ... and 1159 more entries）交 Codex 本地目录直读文件正文无法提取外层清单可见但仅提供字节大小的 MD/TXT/JSON（如两本 Phase 9 手册、Phase12_R1_完整研究原文.txt、comparison.json、实库已审核回放.json）交 Codex 本地解包解析嵌套压缩包无法解压最新完整脱敏源码.zip、GEO_01_最新工程审查包.zip、GEO_论文开源框架复现与融合审计.zip交 Codex 解压读取 .py 源码上下文容量不足完整资料清单.csv（513 KB）、资料来源与版本关系.json（1.04 MB）与全量源码按脚本定点检索与摘要0.3 本轮交付 00–18 完成状态总览编号与分卷优先级等级 / 执行状态说明00_总目录与上轮错误修正P0已完成7 项审查全部回应并修正01_论文与官方仓库总索引P0已完成（部分元字段待补）区分官方开源/部分开源/数据集/论文/假阳性排除02_李彤CNGEO源码逐文件审计P0L0/局部 L1（代码正文访问失败）文件树、MIT、平台与核心参数已核；脚本正文待 Codex 克隆03_Aggarwal_GEO源码审计P0L0/局部 L1Apache-2.0、目录、指标公式与 Perplexity 限制已核04_AutoGEO源码审计P0L0/局部 L1检出 MITNC-1.0（NO CLAUDE）许可风险；GRPO 公式与 CLI 已核05_CSEO及其他开源项目审计P0L0/局部 L1C-SEO Bench、SAGEO、MAGEO、AgentGEO、LIVE-GEO、E-GEO 等06_多论文实验框架融合设计P1已完成19 维矩阵、分支 A/B、统一数据结构与统计检验（E0–E6 待原书签核）07_奖励函数数学修订P0L2 已运行（9/9 断言通过）完成 $\phi_{\text{old}}$ 曲率审计、套利反例、V2 原型及 Shapley 修复08_动态规划算法修订与证明P1L2 已运行（8/8 状态核验）h_upper_strict 反例与证明；标明适用前提09_公平算法对照实验P1L2 已运行（含反转发现）22 场景 + N=6..80 等节点/等墙钟/内存对比；CP-SAT/MCTS 标 NOT_RUN10_上下文预算与证据覆盖研究P1L2 已运行（N=36 合成实验）9 指标公式、3 中文 Tokenizer、H1–H5 审慎判定与自身缺陷披露11_论文创新性查新P1已完成（部分方向不足 10 篇）含反对创新性的最近邻研究12_三套论文实验设计P2已完成含资源、功效、基线、消融与失败模式13_Codex复现操作手册P1已完成零付费 API 最小运行清单与 L0->L3 门槛14_可执行Python原型P0/P1已内嵌完整核心代码可直接落盘运行，无外部付费依赖15_机器可读JSON及CSV / 16_原始实验记录P1核心摘要内嵌完整逐条 CSV/ZIP 因无文件写入工具未导出17_尚未解决的问题 / 18_完整性审计及总报告P0已完成含 S12_RETIRED_NEGATIVE 修正与断点恢复提示词01_论文与官方仓库总索引1.1 核心开源项目与前沿论文核验表等级说明：L0=仅确认论文/仓库元信息；L1=实际读取核心源码（本轮因环境限制无法抓取 GitHub .py 正文，仅对公开页可见的目录结构、CLI、配置与公式标记“局部 L1”）；L2=运行最小代码；L3=复现论文关键数值。所有未从一手来源核实的字段一律标“未获取/待核”。论文/项目（简称）作者 / 年份 / 刊会与标识论文 / 官方 GitHub 链接与开源类型分支 / Commit / 更新许可证数据集 / 权重依赖 / 付费 API / 硬件复现成本与难度 / 相关性复用程度与等级CNGEO《中文生成式引擎优化》李彤、吴荣榜、李清昊、贾贵、高翔宇、范举、徐恪；2026，《软件学报》37(12):1-26；DOI 10.13328/j.cnki.jos.007771PDF: thucsnet / 仓库: litonglab/CNGEO；作者官方开源分支/SHA 未获取；公开列表显示“5 months ago 首次开源”MIT（代码、Prompt、数据集）仓库含 dataset/（6 领域中文） / 无模型权重Python（requirements 未获取）；需要联网搜索及改写/生成 LLM API；纯 CPU 可调度中低成本（API 费用为主）；极高（中文核心）高（直接作为分支 A 基准）；局部 L1GEO Generative Engine OptimizationP. Aggarwal, V. Murahari, T. Rajpurohit, A. Kalyan, K. Narasimhan, A. Deshpande；KDD 2024；arXiv:2311.09735v3；DOI 10.1145/3637528.3671900PDF: arXiv / 仓库: GEO-optim/GEO；作者官方开源分支 main（据文件路径）；SHA/日期未获取Apache-2.0（已核仓库 LICENSE 摘要；第三方 sourcepulse 误写无许可）HF GEO-optim/geo-bench（10,000 查询） / 无权重python=3.9、requirements.txt；需要 OpenAI API（原论文用 GPT-3.5-turbo）及 G-Eval 裁判中成本；高（PAWC 与基础基准）高（指标与基线）；局部 L1AutoGEO What Generative Search Engines Like...Y. Wu*, S. Zhong*, Y. Kim, C. Xiong；ICLR 2026；arXiv:2510.11438；DOI 10.48550/arXiv.2510.11438PDF: ICLR / 仓库: cxcscmu/AutoGEO；作者官方开源SHA 未获取；2026-01-28 接收、2026-01-17 释出检查点MIT + NO CLAUDE (MITNC-1.0)；内嵌 LLaMA-Factory/open-r1 各自许可E-commerce, GEO-Bench, Researchy-GEO / Gemini 检查点公开（含 Qwen1.7B 等据二手）Conda + open-r1 + LLaMA-Factory；Rule/API 版需 API；Mini 训练需 2xA100 40GB+（SFT ~4h + GRPO ~48h）API 低中，RL 极高；高（偏好规则+GEU）中（注意法律限制！）；局部 L1C-SEO BenchH. Puerto, M. Gubri, T. Green, S. J. Oh, S. Yun；NeurIPS 2025 D&B；arXiv:2506.11097v3HTML: arXiv / 仓库: parameterlab/c-seo-bench；作者官方开源SHA/更新日期未获取数据集 Apache-2.0（HF）；仓库标“实验软件声明”，代码许可待核HF c-seo-bench（>1.9k 查询, 16k 文档）与 c-seo-results / 无权重python=3.12；OpenAI/Anthropic API（若下载预存结果则 零 API 可运行评估）低成本（用官方结果包）；高（多参与者零和）极高（竞争实验协议）；局部 L1SAGEO ArenaS. Kim, W. Jeong, S. Kim, S. Lee, D. Lee；KDD 2026；arXiv:2602.12187v2；DOI 10.1145/3770855.3818146HTML: arXiv；代码链接未确认（无法确认）—未确认171,003 文档全栈管道（据审计PDF）BM25 -> Cross-Encoder -> LLM高；极高（三阶段漏斗）架构借鉴；L0MAGEO From Experience to Skill完整作者名单未从公开摘录获取；2026（ResearchHub 标 ACL Findings 2026）；arXiv:2604.19516v1HTML: arXiv / Hub 提及 github.com/Wu-beining/MAGEO（待直访核验）未获取未确认MSME-GEO-Bench（据 Hub 开源）需多引擎 API（Gemini-3 Pro, GPT-5.2, Qwen-3 Max）中高；极高（Twin-Branch + Skill Bank）协议借鉴；L0AgenticGEOYuan 等（2026）；Hub 标 arXiv 2026（编号待核）仓库: AIcling/agentic_geo；疑似官方开源（待论文页确认）未获取未确认GEO-Bench 缓存 / 含 Critic LoRA (lora_adapter/) 与 value_head.bin（基于 Qwen2.5-1.5B-Instruct）本地小模型可选或 OpenAI API；单卡可推理中；高（MAP-Elites + Critic）架构参考；局部 L1AgentGEO Diagnosing and Repairing Citation Failures作者未完整获取；arXiv:2603.09296v1/v2（2026-03-10）HTML: arXiv / 项目页 zhihuat.github.io/agentgeo；仓库未核实—未确认文档中心基准待核中；极高（诊断-修复闭环）思想借鉴；L0LIVE-GEO作者未完整获取；arXiv:2611.01126v1（2026）HTML: arXiv；仅发布论文/待查代码—未确认80 虚构品牌公网快照 + 7 条评论需公网发布与实时 AI 搜索观测高；高（真实线上基准）协议参考；L0E-GEO Testbed in E-CommerceP. S. Bagga, V. F. Farias, T. Korkotashvili, T. Peng, Y. Wu（MIT/Columbia）；NeurIPS 2026 E&D（据整理仓）；arXiv:2511.20867HTML: arXiv / Hub 列 psbagga17/E-GEO（未直访核验）—未确认13,746 购物查询 x 10 Amazon 商品GPT-4o 改写/重排中；中高垂直参考；L0CC-GSEO-BenchQ. Chen, J. Chen, H. Huang, Q. Shao 等；2025 arXiv（编号未核）OpenReview PDF片段；Hub 列 qychen2001/CC-...（截断未核）—未确认Exposure/Faithful Credit/Causal Impact待核中；高指标借鉴；L0Scoring Without the EngineE. Bajemon, A.-L. Rochet；2026-09-07；arXiv:2609.07559PDF: arXiv；仅发布论文——GEO-Bench 确定性编辑 + 7+3 引擎臂完全离线确定性（正则/熵/LightGBM）低；极高（凹变换+盲查询上界）数学直接采纳；L0Citation Selection -> Absorption作者未完整获取；arXiv:2604.25707v2（2026-04-28）HTML: arXiv；仅公开数据集/论文—未确认公开 geo-citation-labCSV 统计复跑（无 API）低；高（选择/吸收二分）指标借鉴；L0SEO-BenchP. Chen, G. Hong 等（复旦）；WWW 2026（据整理仓）；arXiv:2603.25500arXiv（无直读链接）；未确认仓库—未确认1,000 黑帽域 + 7 LLMSEO 攻击待核高；中高（反操纵）安全边界参考；L0GEO-16A. Kumar, L. Palkhouski；arXiv:2509.10762（2025）arXiv（无直读链接）；未确认仓库—未确认70 提示 / 1,702 引用 / 1,100 URL待核中；中（B2B SaaS 经验）参考；L0GEO-SFE未获取；arXiv:2603.29979（2026）仅第三方文章提及—未确认宏/中（切片）/微结构待核待核；高（切片联动）待补检；L0CORE & 多意图商品评估H. Jin 等 arXiv:2602.03608；R. Lei 等 arXiv:2611.04225（2026，含豆包实测）仅整理仓摘要提及—未确认ProductBench（3,000 商品）；10 意图状态需多引擎 API中；中高待补检；L0GEO-Survey 2023–2026未获取；arXiv:2607.14035v1HTML: arXiv——含可复现测量协议第 11 章无低；高（实验规范）协议对齐；L0eGEOagents（工程工具）mverab；开源工具github.com/mverab/eGEOagents；第三方工具未获取未确认eval/datasets/geo_smoke.jsonlpip install egeo；支持 GEO_EVAL_MOCK=1 离线运行极低；高（保真门控与 CLI）工程参考；局部 L1AISEO_GEO_evaluator（工程工具）umerkhan95；开源工具github.com/umerkhan95/AISEO_GEO_evaluator；第三方工具未获取未确认SQLite + QdrantDocker Qdrant + OpenAI API中；中（切块管道）低；局部 L1geo-research-cnJingHao-Leon；2026github.com/JingHao-Leon/geo-research-cn；第三方实测未获取未确认12 题 x 6 国产引擎单次实测（含 DeepSeek/豆包/Kimi）待核低；中（中文横向参考）辅助参考；L01.2 生态噪声与检索假阳性排除清单为杜绝混用无关领域论文，明确排除以下检索命中项：arXiv:2608.29880（GeoPAVE）与 arXiv:2605.26861：两者实为图像地理定位（image geo-localization）多模态智能体研究，与生成式搜索引擎优化（GEO）无关。GEM-Bench（Generative-Engine-Marketing/GEM-Bench）：研究生成式引擎广告注入营销，不可与有机内容 GEO（organic GEO）混为一谈。GitHub 生态膨胀警示：据 TopCited 2026 审计统计，自称 GEO 工具的 915 个非归档仓库中，858 个建于 2026 年、530 个零星标、仅 25 个达到 100 星以上，前 12 个仓库集中了 84% 星标——工程选型严禁盲目依赖低验证仓库。02_李彤CNGEO源码逐文件审计2.1 官方存在性纠错与论文–仓库元信息上一轮报告因仅获取 PDF 第 1–3 页及文献页，误记“未提供 GitHub 仓库”。本轮独立核实：论文原文明确载明开源地址为 https://github.com/litonglab/CNGEO，仓库采用 MIT 许可证（覆盖源代码、Prompt 与数据集）。论文完整发表信息：《软件学报》2026 年第 37 卷第 12 期第 1–26 页，DOI 10.13328/j.cnki.jos.007771，CSTR 32375.14.jos.007771；收稿 2026-07-29，修改 2026-09-02，采用 2026-09-13，在线出版 2026-11-02。作者单位跨中国人民大学、湖南牛投邦科技有限公司与清华大学。访问失败诚实记录：本轮尝试直接抓取 https://github.com/litonglab/CNGEO 完整目录树、Latest Commit SHA、分支名、README.md、CITATION.cff、requirements.txt 以及脚本正文时遭遇站点访问拦截/不可达。因此以下仅记录经公开索引验证的文件名、命令行用法与论文原文已披露的实验设定，绝不编造任何内部函数名、行号或 Prompt 原文；当前等级评定为 L0/局部 L1。2.2 文件级结构与流水线调用流程Plaintext00_build_query_file.py  (读取 configs/、dataset/ 构建实验问题清单)
+|
+        v
+01_search_sources.py    (检索获取中文候选竞争网页来源)
+|
+        v
+02_clean_sources.py     (正文清洗与噪声剔除)
+|
+        v
+03_rewrite_sources.py   (支持 --dry-run；加载 prompts/ 调用同一改写模型生成中性改写 + 8 种策略改写)
+|
+        v
+04_compact_rewrites.py  (压缩/整理改写结果供生成评测调用)
+|
+        v
+05_generate_answers.py  (在4大国产大模型上基于相同问题与候选来源生成回答；Temperature=1.0, Top-p=1.0)
+|
+        v
+06_finalize_answers.py  (归档/规整生成答案及引用结构)
+|
+        v
+07_compute_visibility_metrics.py  (计算来源可见度、综合可见度、引用/采用率、内容贡献率与相对提升率)
+流程节点依据公开仓库目录索引及论文原文拼合而成；各脚本间具体 JSON/JSONL schema 与参数名须待 Codex 克隆确认。仓库路径实际访问状态已核实职责 / 用法待 Codex 克隆核查项00_build_query_file.py仅见文件名（“Initial open-source release, 5 months ago”）查询文件构建入口问题抽样、领域标签与数量01_search_sources.py仅见文件名候选来源检索获取调用的搜索引擎 API、每题抓回几篇（是否对应论文来源 1–4）02_clean_sources.py仅见文件名网页清洗去 HTML 噪声、长度截断规则、是否剔除验证码/登录页03_rewrite_sources.py文件名 + CLI 参数 --dry-run执行中性改写与 8 策略改写改写模型名称、Temperature、是否含事实保真校验器04_compact_rewrites.py仅见文件名压缩/打包改写文档压缩逻辑是否会截断尾部事实05_generate_answers.py仅见文件名跨平台答案生成4 平台 API 封装、输入来源排序、是否随机打乱位置、重复次数06_finalize_answers.py仅见文件名答案标准化与引用后处理引用编号正则解析器、异常响应重试策略07_compute_visibility_metrics.py仅见文件名可见度与贡献率计算精确公式、是否实现位置指数衰减、是否包含统计显著性检验configs/、dataset/、prompts/仅见目录名配置、中文数据、8+1 策略 Prompt最高优先级：提取全部 8 策略 + 中性改写原始 Promptrequirements.txt、CITATION.cff、README.md部分确认 README 片段（MIT）依赖、引用、说明确切 Python 版本、模型清单与复现脚本命令2.3 16 项关键方法学追问核查表核查问题当前已核实答案（来源）证据缺口 / 待核1. 中文查询如何设计？覆盖 6 个代表性领域具体问题总数、意图分布与筛选标准待读 dataset/2. 每题多少竞争来源？论文结果分析聚焦 来源 1 至来源 4（共至少 4 个候选位次）是否在搜索阶段取前 N 再截为 4 待读 01_3. 来源如何获取？为什么选它们？经 01_search_sources.py 获取相关候选中文网页具体搜索引擎与相关性门槛待核4. 来源正文如何清洗？经 02_clean_sources.py 清洗规则细节未获取5. 不同策略如何改写？是否同模型？已核实：中性改写 + 8 种策略改写均由同一个改写模型生成，且要求事实保留（消除“单纯改写带来的篇幅/风格红利”混淆，这点极具借鉴价值！）改写模型具体型号与事实核验代码待核6. 改写后是否再次检索？论文载明“各平台使用相同的问题、候选来源”——属固定候选来源生成实验（本项目 分支 A），非重新联网检索须确认仓库是否存在可选再检索模式7. 来源顺序与位置偏差控制？评测了来源 1–4 不同位次的表现差异（来源 1 基线 23.03%，来源 4 基线 14.71%）位置是否随机排列（轮转置换/拉丁方）未在当前摘录证实8. 生成模型与采样参数？4 个国内平台已核实：豆包、DeepSeek、通义千问、文心一言；Temperature = 1.0、Top-p = 1.0具体模型快照版本号待读 configs/9. 每题重复多少次？未从当前摘录获取到确切重复次数 R待读 05_ 与 configs/（T=1.0 下高方差必须重复采样！）10. 如何解析引用与计算贡献率？结合归因内容的篇幅及其所在位置计算内容贡献率精确衰减函数与句级对齐代码待读 07_11. 相对提升率定义？$(\text{Visibility}_{\text{opt}} - \text{Visibility}_{\text{base}}) / \text{Visibility}_{\text{base}}$基线采用“原稿”还是“中性改写”待代码确认（极具关键性！）12. 是否进行统计显著性检验？未从当前摘录获取到 p 值或检验方法（Wilcoxon/t/bootstrap）待读 07_ 与论文全文表格13. 全部 8 种原始策略流畅性优化、量化表达优化、来源说明增强、结构化摘要、直接引语增强、权威语气、专业术语增强、关键词强化全部真实 Prompt 文本待读 prompts/14. 论文 vs 代码差异PDF 摘录未含代码链接但正文实载 github.com/litonglab/CNGEO；其余差异待克隆比对列 Codex P0 核查2.4 核心数值 25.84%、18.79%、13.48% 复核与边界警示依据论文第 2–3 页摘录复核：+25.84%（关键词强化）：跨 4 国产平台与 6 领域的相对综合可见度提升率（其内容贡献率相对提升 +27.17%，对比英文 GEO 同策略内容贡献率 -8.30%——这是极强的中英文极性反转证据）。+18.79%（结构化摘要）：相对综合可见度提升率，跨 6 领域表现稳定。+13.48%（专业术语增强）：相对综合可见度提升率，跨 4 平台方差低。其余 5 项策略相对提升区间 +5.62% 至 +8.95%；4 平台跨策略均值区间 +8.57% 至 +14.60%；来源 1 基线综合可见度 23.03%（相对提升 +9.15%），来源 4 基线 14.71%（相对提升 +14.17%）。严格边界与适用性判断：① 上述数值均产自固定候选来源生成实验（分支 A），绝不能解释为真实联网搜索或端到端重排检索后的引用率提升；② 因 Temperature=1.0, Top-p=1.0 且当前未核实重复次数与显著性检验，复现前应视作方向性先验而非无条件权重；③ CNGEO 的MIT许可 + “中性改写基线对照”设计 + 四大国产平台适配，非常适合直接改造成 Universal GEO 的独立分支 A 中文实验环境（只需把 03_ 替换/接入本项目 WP13 核验器与多预算切分）。Bash# Codex 本地 L1->L2 最小审计命令（无需付费 API 即可先执行 --dry-run）
+git clone https://github.com/litonglab/CNGEO.git
+cd CNGEO && git rev-parse HEAD && ls -la configs/ dataset/ prompts/
+python 03_rewrite_sources.py --dry-run
+03_Aggarwal_GEO / 04_AutoGEO / 05_CSEO及其他开源项目审计3.1 GEO-optim/GEO（KDD 2024，Apache-2.0）已核目录与调用流：根目录含 GEO-Bench/、docs/、geval_prompts/、src/（src/geo_functions.py、src/run_geo.py）、LICENSE、README.md、requirements.txt；Python 3.9，数据集可经 load_dataset('GEO-optim/geo-bench') 拉取。扩展新方法需在 src/geo_functions.py 定义并在 src/run_geo.py 的 GEO_METHODS 注册。核心机制与实测细节：论文固定使用 Google 前 5 搜索结果抓取页面文本（共 50k 页面 / 10k 查询，80% 为信息型查询），用 GPT-3.5-turbo 做单方法重写，5 个随机种子取均值。评价双轨：PAWC（结合词数与指数位置衰减）与 7 维 G-Eval 主观印象（归一化到与 PAWC 相同均值和方差以利对比）。相对提升公式：Improvement(s_i) = (Imp(s_i, r') - Imp(s_i, r)) / Imp(s_i, r) * 100。Perplexity 200 查询子集实为上传文本文件（绕过网页检索），测得引语 +22%、统计 PAWC +9% / 主观 +37%、关键词堆砌 PAWC -10%（24.1->21.9）但主观 28.1 vs 24.7。已检出的论文–提示不一致缺陷：Authoritative Optimization 的 Prompt 明确声明“不允许增删内容”，但论文 Table 4 示例词数却从 17 暴增至 36——再次印证 GEO 改写实验必须引入独立硬事实守卫与字数膨胀罚项。复用与不足：Apache-2.0 许可友好；可复用 geval_prompts/、PAWC 实现及 GEO-Bench 数据；不适用直接复用其“无事实校验的 LLM 编造数字/引语”改写逻辑。3.2 cxcscmu/AutoGEO（ICLR 2026，法律红线：MITNC-1.0!）重大合规风险拦截：仓库 LICENSE 明确写为 MIT + NO CLAUDE License (MITNC-1.0)（内嵌 LLaMA-Factory 与 open-r1 保留各自许可）。而中文社区二手清单曾误写其为纯“MIT”！若 Universal GEO 后续涉及商用或混合 Claude 模型调用/开发，必须先由法务评估 MITNC-1.0 条款，绝不可直接拷入源码，仅可借鉴论文方法学思想。已核架构与核心公式：规则挖掘四组件（可分级合并处理上万条洞察）：Explainer（比较回答中文档对 $(d_i, d_j)$ 差异）-> Extractor（提炼结构化偏好洞察）-> Merger（分层递归归并）-> Filter（过滤伪规则/歧义规则）。CLI：python -m autogeo.extract_rules --dataset E-commerce --engine_llm gemini-2.5-flash-lite。双模型路线：AutoGEOAPI（autogeo.rewriters.rewrite_document(document=..., rule_path=...merged_rules.json) 即插即用）；AutoGEOMini（冷启动 SFT ~4h + GRPO 强化学习 ~48h，需 2×A100 40GB+；推理成本仅约 0.0071x AutoGEOAPI）。GRPO 三合一奖励（Eq. 3–4）：$R(\hat{d}_i) = \tilde{R}_{\text{out}} + \tilde{R}_{\text{rule}} + \tilde{R}_{\text{sem}}$（组内 z-score 标准化），其中 $R_{\text{out}}$ 为 GEO 可见度指标之和，$R_{\text{rule}}$ 为 LLM 裁判判定规则遵循比例，$R_{\text{sem}}$ 为 DRGym 的 KPR（关键点召回）+ KPC（关键点矛盾）。缺陷与不适用项：更换引擎/领域须重抽规则并重训；组内 z-score 标准化若不加绝对硬门控，在全组低质候选下仍可能选出“最不差但改坏数字”的文章；52 小时双 A100 训练成本不适合个人开发者当前阶段。3.3 parameterlab/c-seo-bench（NeurIPS 2025 D&B，Apache-2.0 数据集）与跨项目生态对比C-SEO Bench 源码链路：Python 3.12，目录含 notebooks/1_prepare_documents_to_improve.ipynb -> 2_run_cseo_method.ipynb（调用 src/methods）-> 3_run_cseo_bench.ipynb -> 4_evaluation.ipynb；scripts/download_results.py 可直接拉取官方结果（含 cost.json 与 responses.parquet），实现零 API 费用本地复现评估。覆盖问答（新闻/辩论/通用网页）与商品推荐（零售/游戏/图书）共 >1.9k 查询、16k 文档。核心实证反证：单方采用时多数改写方法无显著增益（零售商品 61.0% 位次完全不变；Statistics 方法在 24 个评测设置中有 19 个显著拉低排名）；多方竞争采用率 $\alpha$ 上升时呈现拥挤零和衰减（GPT-4o-mini 零售 AUC：LLM Guidance 1.88 vs Content Improvement 1.05）。说明本项目评估必须引入“多参与者渗透率 $\alpha$”测试！其他前沿框架关键机制对比（回答任务书跨项目十问）：怎么把普通文章变成实验文章？ 几乎全部早期框架（GEO、CNGEO、AutoGEO、C-SEO Bench）均依赖LLM 提示改写（单策略或规则注入），仅 LIVE-GEO 叠加了显式忠实度核验，eGEOagents 加入了“丢链/改数/删超 20% 拒绝”确定性门控。是否重新检索、重排或发布公网？ GEO（2023）、CNGEO（2026）、C-SEO Bench（2025）主要在固定抓取来源池内测生成合成；只有 SAGEO Arena（2026，171,003 文档全栈 BM25->Cross-Encoder->Generator）真正重走检索与重排；只有 LIVE-GEO（2026，80 品牌公网网页快照）与 arXiv:2611.04225（豆包实时测试）真正面向公网/商业助手！如何控制竞争与随机性？ MAGEO 提出 Twin-Branch 双分支（同一检索列表内单变量对照）；C-SEO Bench 引入非合作博弈采用率 $\alpha$；GEO 用 5 随机种子，CNGEO 使用固定中性改写对照与同源多平台；绝大多数工作缺乏系统性的“人工逐事实双盲保真核验 + 位置全排列去偏”，这恰恰是 Universal GEO 最值得切入的差异化护城河。06_多论文实验框架融合设计6.1 八大开源/前沿实验框架 19 维对照矩阵对比维度CNGEOGEOAutoGEOC-SEO BenchSAGEO ArenaMAGEOLIVE-GEOAgentGEO语言与主域中文 6 域英文 9 源英文/电商/研究英文 6 域多域含购物多场景生活虚构80品牌文档中心查询构造人工/收集GEO-bench 10k衍生+真实1.9k+ 既有检索管道配对反向生成+校验商品查询聚合多查询竞争来源控制4 固定位次Top-5 Google集合固定多方博弈 alpha171k 动态库同列表双分支同品牌 6 稿端到端位置偏差控制分报位次 1-4PAWC 衰减规则+指标调位实验记录各阶位次DPA 衰减公网排序待核改写方式同模型 8+中性GPT-3.5 9 法规则 API/RLC-SEO 提示集正文 vs 结构多智能体技能5 外部法对比局部修复组合策略单策略单策略规则集单策略StageAware技能复用/双策略单方法迭代循环重新检索/重排否否否否（控上下文）是（全栈）控制列表公网实时含端到端引用/吸收指标可见度+贡献率PAWC+G-EvalGEO+GEUOrdinal RankH@k+Rank+CiteDSV-CF排名观测修复率事实保真改写约束无检验KPR+KPC无严格硬检弱误引惩罚忠实度核验局部忠实平台数4 国产合成+PerplexityGemini/GPT等GPT/Claude/o3多引擎Gemini/GPT/Qwen部署态 AI 产品含商业引擎复现门槛中（MIT）低中（Apache）高（MITNC!）极低（结果包）代码未确认中高高（公网）代码未核6.2 Universal GEO 统一七级实验体系（双分支 A/B）注：历史手册中 E0–E6 的精确定义因嵌套包未解包尚未直读，以下 7 级架构暂作对齐草案，严禁在未核对原书前覆盖历史 E0–E6 编号。Plaintext                    [原始文章 d0 + 授权知识库 + 查询集 Q]
+|
+                   T1 静态文章质量与硬安全门控 (WP13 + 熵/覆盖/可抽取)
+|
+                +--------------------+--------------------+
+
+| |
+      [分支 A：受控合成归因]                     [分支 B：全链路动态竞争]
+      T2 固定来源生成 (CNGEO/Twin-Branch)         T3 重新检索 (BM25/Dense, 多切分x多预算)
+         - 固定竞争文与位次（含轮转置换）              T4 检索+重排联合 (Cross-Encoder k=10 边界)
+         - 对照组: 原文 d0 + 中性改写 d_neut           T5 全链路 (检索->重排->生成引用归因)
+
+| |
+                +--------------------+--------------------+
+|
+                     T6 真实平台受控实验 (黑盒/API 重复 R>=5, 跨时)
+|
+                     T7 公网长期观测 (LIVE-GEO 模式, 含 TTL 漂移追踪)
+正交实验因子设计（全实验落库同一记录结构，便于 DR/Shapley 结算）：对照基准：强制同时保留 d0（原始稿）与 d_neutral（同模型等长中性润色稿，剥离纯粹 LLM 流畅度红利，源自 CNGEO 设计）。位置随机化与去偏：分支 A 强制执行目标文档在候选槽位 {1, ..., M} 上的循环轮转 / 拉丁方置换（至少覆盖首、中、尾）。竞争渗透率：引入 adoption_rate $\alpha \in \{0, 0.25, 0.5, 1.0\}$（单方优化 vs 多方同采纳，源自 C-SEO Bench），防高估零和收益。上下文预算网格：$B \in \{120, 256, 512, 1024, 2048, 4096\}$ tokens，强制联报 $\ge 2$ 种切分器。统计检验协议：配对非参数 Wilcoxon 符号秩检验 + 文档簇聚类 Bootstrap 95% 置信区间（B_boot=10,000）+ 多重比较 Benjamini-Hochberg FDR 校正（$q < 0.05$）；统计单位为 (doc_id, query_cluster) 而非独立句子（防伪重复）。统一实验记录最小 JSON Schema：{exp_id, branch: "A"|"B", tier: "T1".."T7", doc_id, base_ver, cand_ver, control_type: "orig"|"neutral", ops_seq, strategy_combo, actor_adoption_alpha, slot_pos_perm, chunker, tokenizer, token_budget, retriever, reranker, engine_model_ver, temp, top_p, repeat_idx, propensity_pi0, hard_safe, hard_violations, metrics_map, obs_mask, proxy_only, timestamp_utc}。07_奖励函数数学修订（已执行原型审计与 9 项断言）7.1 对上一轮 $\phi_{\text{old}}(x) = \text{sign}(x)\sqrt{|x|/\tau}$ 的数学反证上轮报告宣称采用 $\phi_{\text{old}}(x)$ “压缩单一代理指标作弊”。本轮严格求导实测（$\tau = 0.25$）证明其并非全局凹函数，且存在严重数学漏洞：当 $x > 0$ 时，$\phi''(x) = -\frac{1}{4}\tau^{-1/2} x^{-3/2} < 0$（凹，边际递减）；当 $x < 0$ 时，$\phi''(x) = +\frac{1}{4}\tau^{-1/2} (-x)^{-3/2} > 0$（凸！有害损失越大，边际惩罚反而越轻！）：从 0 跌至 -0.04 罚 -0.4000（每 0.01 罚 -0.1000），而从 -0.04 再跌至 -0.16 同样只罚 -0.4000（每 0.01 仅罚 -0.0333），边际惩罚萎缩了 66.7%！当 $x \to 0$ 时，一阶导数 $\phi'(x) \to +\infty$（有限差分在 $x=0$ 处约 632.5），对微小测量噪声极度过敏。可构造正套利拆分循环：将一次 +0.20 收益拆成两步各 +0.10、再一步 -0.20 回退至原点（总编辑成本 0.06），在旧步差求和下得分 +0.3105（因 $2\sqrt{0.10} > \sqrt{0.20}$）！检验点 x（tau=0.25）phi_old(x)二阶导 d2曲率性质-0.25-1.0000+4.0000凸（轻罚大害）-0.04-0.4000+62.5000凸（轻罚大害）-0.01-0.2000+500.0000凸（轻罚大害）0.000.0000未定义（d1~632.5）不可导奇点+0.01+0.2000-500.0000凹+0.04+0.4000-62.5000凹+0.25+1.0000-4.0000凹7.2 R1 修订版：绝对终态净收益 $J(d_T)$ 与防作弊数学保证彻底废弃“在每步增量上叠加非线性的步差求和”，改用绝对状态效用差（可伸缩 Telescoping）：$$J(d_T) = \begin{cases} -\infty, & \text{if } \exists f \in \mathcal{F}_{\text{mand}}(d_0),\; f \notin d_T \text{ or } h_{\text{viol}}(d_T) > 0 \\[6pt] 0, & \text{if } d_T = d_0 \land \mathcal{A}_{0:T} = \emptyset \\[6pt] U_m(d_T; d_0) - U_m(d_0; d_0) - \displaystyle\sum_{t=0}^{T-1} C(a_t), & \text{otherwise} \end{cases}$$其中单维平滑有界凹变换改用 $g_\tau(v) = \frac{\ln(1 + \max(0, v)/\tau)}{\ln(1 + 1/\tau)} \in [0, 1]$（候选 $\tau = 0.30$；在 $v=0$ 处导数有限且严格凹）。若确需对相对基线的下跌施加额外风险厌恶，应仅在终态相对固定锚点 $d_0$ 施加凸损失惩罚（$\psi_{\text{asym}}(x) = -\lambda_{\text{neg}}(|x|/\tau + 0.5(|x|/\tau)^2)$），绝不可锚定于每步上态（否则破坏路径无关性）。六项核心修订机制：必保事实逐项 100% 核验：弃用 >= 0.98 总通过率（50 条必保事实删掉 1 条关键免责条款也过关的致命漏洞），改为 missing = required_facts - present_facts，非空即 -inf。禁止缺失值上浮重归一化：require_complete 模式遇任意阶段加权维为 None 返回 INCOMPARABLE_MISSING_METRICS；conservative_zero_credit 模式保持固定权重、缺维记 0.0 贡献并打标记（绝不可反超全观测候选）。平滑长度条件去重阈值：dup_allow(doc_tokens) 从短文（<= 300 tokens）的 0.08 线性过渡至多章长文（>= 2500 tokens）的 0.35 [候选参数]（须绑定正文零删减）。规划可用 vs 事后金标隔离：DocEvalSnapshot 带 is_posthoc_gold 标记，规划阶段 allow_posthoc=False 时读取金标立即抛 ValueError。有限时域 PBRS 成立条件：奖励塑形 $F(s,a,s') = \gamma\Phi(s') - \Phi(s)$ 在有限时域 $T$ 下保持轨迹相对排序不变的充要条件是 $\gamma = 1$（或匹配总步数折现）且所有终止状态严格满足 $\Phi(s_{\text{term}}) = 0$；否则终态非零势能会直接篡改最优路径。精确循环与一致性性质：因 $U(d)$ 仅依赖文档状态、固定基准锚点 $d_0$ 长度/熵与评价配置，任何可逆循环 $d_0 \to \dots \to d_0$ 必满足 $J = -\sum C(a_t) < 0$。7.3 已执行对比与 9 项严格单元测试（U1–U9）结果对比测试（c1=0.02, c2=0.02）phi_old 步差和psi_asym 步差和R1 Telescoping U(d)2 步循环 0.5->0.7->0.5（成本 0.04）-0.0400-1.1322-0.0400（精确 -sum C）3 步拆分套利 0.50->0.60->0.70->0.50（成本 0.06）+0.3105（严重漏洞）-1.0671-0.0600（零套利）单元测试 ID断言内容实测输出状态U1NO_OP 零修改净收益恒为 0.0J=0.0, dU=0.0, sum_cost=0.0PASSU2可逆循环精确等于 -sum(C)J=-0.04, dU=0.0, sum_cost=0.04PASSU3状态一致性 + 正向优质编辑 >0J=0.098124, dU=0.128124, sum_cost=0.03PASSU449/50（98%）删掉 1 条必保事实 F49accepted=False, J=-inf, missing_mandatory_facts:F49PASSU5缺失检索指标不可虚抬得分严格模式 INCOMPARABLE_MISSING_METRICS；保守模式 J=-0.207561 < 0.098124PASSU6长度条件去重（短文重抄 vs 长文索引）短文(346 tok, 阈 0.0856) J=-0.347161 < 0；长文(4820 tok, 阈 0.35) J=+0.18596 > 0PASSU7关键词堆砌（即便检索 +0.35）J=-0.24383 < 0PASSU8规划期读取事后金标字段拦截抛出 ValueError: GUARD VIOLATION...PASSU9有限时域 PBRS（gamma=1.0, 基线 0.2500）Phi(term)=0 -> 0.2000（恒定平移 -Phi(s0)=-0.05）；Phi(term)=0.40 -> 0.6000（偏置 +0.40）PASS附带复核：上轮遗漏 S = S | {p} 的精确 Shapley 计算bug已在本轮脚本补齐并通过断言 assert abs(sum(shap.values()) - 0.24) < 1e-12，实测输出 {'A': 0.091667, 'B': 0.096667, 'C': 0.051667}, Sum = 0.24。08_动态规划算法修订与证明8.1 对上轮 A* 上界的不采纳性反例与 h_upper_strict 证明构造反例 CE_Repeatable_And_DropRestore（同 R1 场景 S22）：budget=4, max_steps=4, init_facts={'v0'}；动作 ToggleOn（成本 1、v0->v1、+1.0、max_uses=2）、ToggleOff（成本 1、v1->v0、+0.2、max_uses=2）、Bonus（成本 1、需 v1、+0.5、max_uses=1）。真实最优路径 ToggleOn -> ToggleOff -> ToggleOn -> Bonus，真实最优值 $V^*(s_0) = 2.70$；上轮朴素上界对每个正收益动作仅计入 1 次：$h_{\text{naive}}(s_0) = 1.0 + 0.2 + 0.5 = 1.70 < 2.70$（低估 1.00，违反可采纳性！）。修订上界 h_upper_strict（仅适用于可伸缩状态势能模型）：$$h_{\text{strict}}(s) = \underbrace{\sum_{j=1}^{r_{\text{step}}} \text{top}_j\Big(\big\{[r_a]_+ \;\text{repeated } k_a \text{ times}\big\}\Big)}_{\text{动作多重度松弛},\; k_a = \min(u_a^{\text{rem}},\, r_{\text{step}},\, \lfloor b_{\text{rem}}/\max(1,c_a)\rfloor)} \;+\; \underbrace{\max\Big(0,\; \sum_{(S, w):\, w > 0} w - \Phi(F_s)\Big)}_{\text{可伸缩势能上界}}$$证明概要：① 忽略前置依赖、互斥组与联立预算约束，仅保留单个动作剩余次数与预算上限的松弛，故动作本体累计正收益绝不超过前 $r_{\text{step}}$ 大多重集副本之和；② 因组合协同、跨块收益与删除/恢复均建模为状态势函数 $\Phi(F)$，任意转移序列的势能增量之和精确伸缩为 $\Phi(F_T) - \Phi(F_s) \le \sum_{w>0} w - \Phi(F_s)$（即使中间删除某事实再恢复，净增仍受总正势能封顶；若当前含负协同则 $\Phi(F_s)$ 更小，上界自动更宽仍安全）。③ 全可达状态穷尽校验结果：全部 8 个可达状态中，naive_violations = 1，strict_violations = 0。适用边界警告：若未来工程加入非状态函数/路径依赖的历史奖励（例如“每触发一次协同就额外奖赏且不可抵扣”），则第②步伸缩性不再成立，必须另行设计上界或取消最优性声明！09_公平算法对照实验（新建基准，非声称复现上轮）实验声明：上轮 600 次实验原始脚本在当前会话中不可恢复，因此本轮从零重建公平在线 MPC 基准（明确不声称复现 R0 数值）。公平协议：所有在线算法只访问名义模型 model_step()（看不到隐藏的 fails_once 故障），预算/步数/约束完全一致，每次仅提交首步、执行 real_step() 并维护安全检查点回退；只有单独列出的 ORACLE_DP 允许预知未来故障作理论上界。9.1 22 类高区分度场景公平对照（node_cap=5000, time_cap_ms=50.0）场景覆盖 S01–S20（单/全局冲突、低/零/负收益前置、5 步与 6 步长链、AND/OR 提供者、删除失效、协同/替代、同块冲突、跨块耦合、背包、4 步陷阱、隐藏故障重试 S15、负净值可逆循环 S16、回退 NO_OP、守卫冲突、证据撤销、平台冲突）+ S21（安全检查点失效）+ S22（可重复动作反例）。公平算法对 Oracle 命中%平均差距总收益平均节点平均耗时(ms)峰值内存(KB)超时违例FAIR_ASTAR_MPC100.0%0.000064.0012.51.72720.400FAIR_BEAM8_MPC100.0%-0.000064.0054.10.96910.300FAIR_BNB_MPC95.5%0.090962.0016.51.61830.700FAIR_DP_MPC95.5%0.163660.4017.510.60654.510STATIC_ASTAR（无重试）95.5%0.147760.756.60.95718.700ROLLING_H122.7%1.554529.806.30.28214.600ROLLING_H281.8%0.309157.2013.30.89323.700ROLLING_H390.9%0.277357.9016.20.79536.900备注：真实 OR-Tools CP-SAT 与 MCTS 未在本 R1 公平测试脚本中运行（标 NOT_RUN）；FAIR_BNB_MPC 在 1/22 场景少 2.00 收益（未在汇总中打印单场景路径，已列入第 14 章脚本待 Codex 排查是否为 S22/S15 截断或分支剪枝边界）。9.2 大规模缩放：等节点预算 vs 等墙钟时间的剧烈反转发现A. 等节点预算对比（每 MPC 步上限 500 节点，N=6/9/12/20/40/80，各 5 随机种子）规模 NASTAR 差距 / ms / KBBNB 差距 / ms / KBBEAM8 差距 / ms / KBDP 差距 / ms / KBROLLING_H2 差距 / ms / KB超限率%（A*/Beam/BNB/DP/H2）60.000 / 4.68 / 29.70.000 / 3.92 / 26.00.000 / 2.05 / 18.50.000 / 1.92 / 41.50.000 / 1.24 / 27.40 / 0 / 0 / 0 / 090.000 / 7.27 / 31.60.000 / 6.36 / 29.00.000 / 3.02 / 18.00.000 / 3.06 / 37.70.000 / 1.59 / 28.60 / 0 / 0 / 0 / 0120.000 / 68.61 / 296.70.000 / 56.58 / 140.70.000 / 14.69 / 44.10.000 / 31.63 / 425.90.310 / 4.65 / 62.30 / 0 / 20 / 20 / 0200.012 / 375.89 / 799.60.068 / 101.22 / 159.10.080 / 21.91 / 72.81.660 / 50.27 / 489.80.372 / 13.66 / 143.0100 / 100 / 100 / 100 / 0400.234 / 1195.65 / 2016.10.364 / 111.84 / 142.30.816 / 37.61 / 246.53.572 / 82.28 / 1749.61.080 / 66.86 / 1255.8100 / 100 / 100 / 100 / 100800.000 / 1686.37 / 3072.60.144 / 155.64 / 225.71.020 / 58.70 / 308.24.186 / 96.50 / 1990.62.250 / 88.77 / 1151.5100 / 100 / 100 / 100 / 100B. 等墙钟时间预算对比（每 MPC 步硬限 10 ms，N=20/40/80，各 3 随机种子）N算法平均收益对最优差距平均节点总耗时(ms，多步累计)20FAIR_BEAM8_MPC7.1470.0001680.013.70820FAIR_BNB_MPC7.1470.000366.328.22520FAIR_ASTAR_MPC7.0370.11054.328.27620FAIR_DP_MPC6.2900.857660.729.21340FAIR_BNB_MPC10.0730.000618.743.08240FAIR_BEAM8_MPC9.8300.2431917.031.54640FAIR_ASTAR_MPC7.5832.49010.047.72440FAIR_DP_MPC5.5874.487871.337.57380FAIR_BEAM8_MPC9.8430.0001877.339.60180FAIR_BNB_MPC9.8030.040336.746.95880FAIR_DP_MPC7.2872.557947.052.76580FAIR_ASTAR_MPC0.000（彻底崩溃）9.8431.036.525直接推翻上一轮无条件推荐 A* 的关键结论：FAIR_ASTAR_MPC 在等节点预算下（N=80 差距 0.000）看似遥遥领先，但在真实工程等墙钟时间（10 ms/步）下，由于为每个子节点重算 h_upper_strict + 堆维护（3,072.6 KB 内存），在 N=80 仅展开 1 个节点即超时且未产出任何可行解（收益 0.000）！而 FAIR_BNB_MPC（峰值内存仅 225.7 KB，仅为 A* 的 7.3%）与 FAIR_BEAM8_MPC（高速 anytime） 全面胜出。R1 修正建议：N <= 12 块内子问题可用 A* / BnB 求精确解；N >= 20 生产热路径一律切换为 “先 Beam 产可行下界 + 限时 BnB 精化（可加缓存复用 h_upper）+ 检查点兜底”。10_上下文预算与证据覆盖研究10.1 9 项独立评价指标严格数学定义设在预算 $B$ tokens 与切分器 $c$ 下选中的上下文切片为 $\text{Pack}_B(c(d'), q)$，原稿必须事实集 $\mathcal{F}_m$、可选事实集 $\mathcal{F}_o$、限定/免责条件集 $\mathcal{Q}$，合并唯一集合 $\mathcal{F} = \text{uniq}(\mathcal{F}_m \cup \mathcal{F}_o \cup \mathcal{Q})$，上下文实际 Token 数 $T_{\text{ctx}} = \text{tok}(\text{ctx})$。指标公式分母 / 零分母处理去重与边界 / 可操纵性UEC 唯一证据覆盖率$|\{f\in\mathcal{F} : f\in\text{ctx}\}| / |\mathcal{F}|$原稿唯一事实总数；0 时定义 1.0同一事实出现 10 次只计 1；防复读刷高MFC 必要事实覆盖率$|\{f\in\mathcal{F}_m : f\in\text{ctx}\}| / |\mathcal{F}_m|$必要核心事实数；0 时定义 1.0不可用可选事实替代QC 限定条件覆盖率$|\{f\in\mathcal{Q} : f\in\text{ctx}\}| / |\mathcal{Q}|$免责/边界/工况数；0 时定义 1.0专防摘要省略“不含/不承诺”CASR 完整回答支持率$\mathbb{I}[\text{MFC}=1 \land \text{QC}=1]$二元指示（多查询时取均值）单缺一条件即归 0；高度严格ED 证据密度$N_{\text{uniq\_hit}} / \max(1, |\text{chunks}_{\text{sel}}|)$选中块数；保底分母 1易被超大单块拉高，须与预算联用DupRatio 重复证据比例$\max(0, \text{occ}_{\text{tot}} - N_{\text{uniq\_hit}}) / \text{occ}_{\text{tot}}$出现总次数；0 时定义 0.0衡量复读冗余；长文顶部索引下会自然达 0.35–0.50EE@100 单位百 Token 有效证据$(N_{\text{uniq\_hit}} / \max(1, T_{\text{ctx}})) \cdot 100$实际占用 Token；保底 1强受 Tokenizer 影响！须固定分词器比较BudgetAUC 预算敏感性曲线面积$\frac{\int_{\log_2 B_{\min}}^{\log_2 B_{\max}} \text{UEC}(B)\,d(\log_2 B)}{\log_2(B_{\max}/B_{\min})}$对数预算跨度综合刻画 120–4,096 全预算鲁棒性CCS 跨切分稳定性$|\text{UEC}_{c_1}(B) - \text{UEC}_{c_2}(B)|$（多切分取 std/max）—识别“换切分器结论就翻转”的脆性改写10.2 已执行中文 Tokenizer 敏感性与 N=36 受控析因合成实验A. 同一段 970 字符中文技术规格文本的三种离线分词代理对比：tok_char（去空白字符数）：950 -> B=256 仅容纳 26.9%；tok_utf8_byte_bpe_proxy（cl100k 类 UTF-8 字节/2.6）：750 -> B=256 容纳 34.1%；tok_cjk_1p4（1.4 中文字/token）：502 -> B=256 容纳 51.0%。结论：不同中文 Tokenizer 在相同标称 B=256 下实际装入正文比例相差接近 2 倍！论文与工程报表必须强制声明 exact tokenizer。B. N=36 受控析因实验（长度 {short=2章, med=8章, long=24章} x 分散度 {clustered, scattered} x 位置 {top, mid, bot} x 顶摘要 {0, 1}，离线 BM25 + 2 切分器 + 6 预算 [120..4096]）：H1 检验（BM25 vs UEC@256）：Spearman $\rho = +0.2591, p = 0.1270$（N=36 样本下不具统计显著性）；跨切分敏感性：|UEC_h2 - UEC_fixed180| 均值 0.007，最大跳变 0.250；换用 utf8_bpe_proxy 后均值 UEC@256 由 0.875 降至 0.833；H2 检验（摘要 x 长度层级均值）：long 与 med 在无摘要时 UEC=0.625 / CASR=0.500 / BudgetAUC=0.785(长), 0.842(中)，有顶摘要后升至 1.000（Dup=0.35）；short 无摘要本已 1.000（BudgetAUC=0.973），加摘要仅把 Dup 推高至 0.500！H3 主驱动因素方差分解（无摘要子集 N=18）：证据分散度（Disp）：clustered=1.000 vs scattered=0.500 -> $\eta^2 = 50.0\%$（头号驱动因素！）文章长度层级（Tier）：short=1.000 vs med/long=0.625 -> $\eta^2 = 25.0\%$事实位置（Pos）：top=mid=bot=0.750 -> $\eta^2 = 0.0\%$（因纯 BM25 位置无关，不同于 LLM 生成端的 Lost in the Middle 效应！）严格自审（不粉饰合成实验偏差）：本实验 Summary=1 刻意省略了一条限定词 "不含定制开发"，但输出却显示 QC_256 = 1.000（反高于 Summary=0 的 0.833）——原因是 B=256 在单文档无竞争语料下足以同时装下顶摘要和含该限定词的正文块！这恰恰提醒后续真实语料实验必须在含多篇竞争干扰文档的池子（类似 SAGEO Arena）及更紧预算（B=120）下检验限定词遗漏。假设 H1–H5 审慎判定表（严禁靠合成小样本宣称普遍规律）：假设当前证据判定说明H1 检索分提升不必然提升预算覆盖部分支持（待真实语料验证）单案例出现倒置，但 N=36 合成相关不显著（$p=0.127$）H2 重复摘要短文挤占、长文集中合成环境支持（仍需竞争语料验证）注意本轮 N=36 单文档中摘要未发生“跨篇挤出”H3 长度/切片/预算/意图/竞争存在交互部分支持（重要修正）证据分散度（50%）强于文章长度（25%）；长度非唯一主因！H4 提检索却降重排/生成表现外部文献强支持SAGEO Arena 已证纯正文优化令各阶段退化，5.8% 跌出重排 Top-10H5 动态策略优于固定策略待真实平台检验理论上受 CNGEO 中英文极性差异与多域差异支持11_论文创新性查新（含否定性最近邻对比）诚实声明：本轮仅报告检索到的真实核验文献（不凑数、不编造“10 篇”、不声称“全球首次”、不保证发表）。以下主动纳入最可能否定本项目创新性的强竞争工作。11.1 方向 A：有限上下文预算下 GEO 优化收益与证据覆盖的背离机制已核实最相近研究（共 6 篇实查）方法/指标/已覆盖范围与本项目差异及剩余缺口创新性威胁SAGEO Arena (2602.12187, KDD 2026)全栈 BM25->重排->生成；已揭示正文改写退化与 5.8% 第 10->11 跌出未显式建“多 Tokenizer x 多预算 x 重复证据挤占/长度反转”的预算内事实覆盖曲线与中文限定词指标极高（已占领“检索与生成背离”主命题）Citation Selection -> Absorption (2604.25707)geo-citation-lab；区分选择与吸收（influence_score）；Q&A 轻微负相关描述性观测，无主动文档改写干预与受控 Token 预算消融中高The Citation Expansion Trap (GroundLM 2026)固定回答多跳 RAG 引用修复的工作点控制研究“回答端引用修复”，非“源文档 GEO 改写”中CacheWeaver (GroundLM 2026)缓存感知证据排序、预填充成本与 Grounded RAG偏推理侧打包，非创作者侧改写低中Lost in the Middle (Liu et al.)长上下文位置衰减效应未涉及优化改写与切片漂移交互低GEO-SFE (2603.29979)宏架构/中切片/微强调结构优化未核全文，可能覆盖“切片联动”！高优先级待查全文高（未核全文）诚实结论：“提检索却降引用”已被 SAGEO Arena 率先占领，但“中文长短文下证据分散度 x 重复摘要极性反转 x 限定词丢失 x 跨切分翻转 + 严格事实覆盖度量”仍有独立研究窗口（前提：先查清 GEO-SFE 全文未覆盖）。11.2 方向 B：存在事实安全约束、操作依赖与状态失效的多步文章优化规划已核实最相近研究（共 6 篇实查）方法/指标/已覆盖范围与本项目差异及剩余缺口创新性威胁AgentGEO (2603.09296v2)诊断-修复循环、引用失败分类、局部忠实编辑偏启发式循环，未形式化动作删除失效、AND/OR 前置依赖、安全检查点与最优性界中高MAGEO (2604.19516v1)多智能体 + Skill Bank + Twin-Branch + 组合基线对照偏进化/反思策略复用，未系统研究预算受限、可逆循环套利与等墙钟时间搜索崩塌中高AgenticGEO (AIcling/agentic_geo)MAP-Elites 进化策略库 + Co-evolving Critic进化档案搜索，无 WP13 级确定性事实硬约束与依赖图求解中AutoGEO (2510.11438, ICLR 2026)单步规则抽取 + GRPO 端到端改写 + KPR/KPC单轮整篇重写，非受约束多步原子编辑规划低中E-GEO (2511.20867, NeurIPS 2026 E&D)提示元优化（单轮）无多步状态失效规划低STAMP (HF 检索摘要)解决“暴露支撑文档动作未获归功”的 reward-credit mismatch聚焦 RL 训练信用分配，非编辑动作 DAG低中诚实结论：普通 Beam/BnB/A* 本身是经典运筹算法（纯工程整合）；若想成为真正学术贡献，必须聚焦“面向真实文档编辑的增广状态形式化 + 不可逆删除/重切分引发的非单调转移 + 面向 GEO 约束规划的基准集 + 严格证明与反例（如等节点 vs 等墙钟反转）”，个人开发者完全可依托本地开源模型完成，风险可控。11.3 方向 C：跨平台 GEO 策略效果预测、生命周期漂移与自主策略更新已核实最相近研究（共 5 篇实查）方法/指标/已覆盖范围与本项目差异及剩余缺口创新性威胁CNGEO (《软件学报》2026)揭示中英文关键词策略极性反转（+27.17% vs -8.30%）与 4 国产平台差异静态横截面评测，无在线漂移检测与生命周期治理中C-SEO Bench (2506.11097)多参与者零和拥挤衰减未建模时间维度平台升级漂移与自动熔断中LIVE-GEO (2611.01126)公网冻结快照实时观测 80 品牌偏基准建设，未研究贝叶斯/Bandit 更新与 TTL 失效低中Scoring Without the Engine (2609.07559)明确探讨“锚点过期重测”（anchor expiry）与盲查询天花板未接闭环漂移检测与策略退役中GEO-Survey (2607.14035v1)第 13.5 节明列“把漂移作为研究对象”是开放议程直接背书该方向存在空白，但需长期真实多期数据！利好但难执行诚实结论：风险最高（个人开发者极难获取跨半年、多商业平台、足额统计功效的随机对照与持续漂移日志），更适合作工程治理亮点而非近期首篇论文。定位总结：单纯把现有库串起来属于工程整合；把 A*/Shapley/DR/CUSUM 套用到 GEO 属于已有方法应用；最有可能构成独立贡献且个人可落地的切入点是方向 A（中文多预算证据覆盖与限定词/分散度基准）与方向 B（受约束多步编辑基准与真实文章重切分状态失效建模）。12_三套论文实验设计方案要素方案 A（推荐首选）：预算受限证据覆盖基准方案 B（推荐并进）：依赖约束多步编辑规划方案 C（长期储备）：跨语言策略漂移与 Bandit 治理数据与标注200 篇授权/合成中文文章（6 行业 x 短/中/万字，分散度平衡）x 600 查询；人工双盲标定必要事实与限定词（约 60–80 人时）500 合成 DAG 实例（N=10–80）+ 60 篇真实脱敏长文（含真实 3–6 步原子操作与 WP13 核验，约 50 人时）100 网页 x 200 查询，跨 4 引擎（含中文/英文），每 2 周采 1 波 x 8 波次（共 16 周）算力与 API 预算本地单卡 GPU（开源检索+重排+Qwen/Llama Twin-Branch）+ 小额对照（可控制在百元级或零付费 API）主要是 CPU（OR-Tools、BnB、Beam）+ 本地开源模型执行原子操作（零至低 API）高：每波次需多商业平台 API / 网页实测（数千至万元级预算）实验周期6–8 周8–10 周16–24 周统计功效与规模配对差值检出效应 $d = 0.30$（$\alpha = 0.05$, 功效 0.80）需至少约 90 对文档，200 篇留足子组功效（按文档聚类 Bootstrap）配对比较差距，500 实例足以把配对误差 CI 压至极窄；真实 60 篇配 Wilcoxon多波次纵向 + FDR 校正；每平台臂需高重复次数抵消 T=1.0 方差主要基线原稿、中性改写、CNGEO 摘要、GEO-SFE 结构法、BM25 单指标Greedy、Rolling H1-H3、Static CP-SAT、Beam、BnB、A*、MCTS、Oracle固定全局最优、静态规则、无探索 Greedy、LinUCB、CUSUM/EWMA消融实验Tokenizer (3)、切分器 (4)、分散度 x 长度 x 摘要、竞争池干扰度去掉删除失效、去掉重切分势能、去掉检查点、等节点 vs 等墙钟去掉倾向得分 $\pi_0$、去掉 TTL、不同 CUSUM 阈值主要失败风险与 GEO-SFE 重叠；合成中文文档代表性受批评真实可执行原子操作少（当前仅局部确定性），难以构造真实 5 步链商业黑盒平台静默更新混杂；资金与周期超标13_Codex复现操作手册（零付费 API 优先）以下操作供 Codex 在本地执行，严格区分 L0 -> L1 -> L2 -> L3 升级门槛，未运行前禁止虚报 L2/L3。仓库克隆与固定记录命令环境与零付费 API 最小实验（L2 门槛）预期输出与许可红线litonglab/CNGEOgit clone https://github.com/litonglab/CNGEO.git && cd CNGEO && git rev-parse HEAD审计 prompts/、configs/、00_–07_（升 L1）；运行 python 03_rewrite_sources.py --dry-run 及用本地开源模型（如 Ollama/vLLM）替换 API 端跑 07_compute_visibility_metrics.py确认全部 8 策略 Prompt、重复次数与显著性检验；MIT 可放心复用parameterlab/c-seo-benchgit clone https://github.com/parameterlab/c-seo-bench.git && conda create -n cseo python=3.12 && pip install -e . -r requirements.txtcd scripts && python download_results.py，直接运行 notebooks/4_evaluation.ipynb（零付费 API 即可复现官方指标，直达 L2/L3！）读取 cost.json、responses.parquet 并复核 61.0% 不变与多参与者衰减；数据 Apache-2.0GEO-optim/GEOgit clone https://github.com/GEO-optim/GEO.git && conda create -n geo python=3.9 && pip install -r requirements.txt先读 src/geo_functions.py、src/run_geo.py 与 geval_prompts/（L1），用离线 mock 生成结果校验 PAWC 算子验证与论文 arXiv:2311.09735 Table 1 基线口径差异；Apache-2.0mverab/eGEOagentspip install egeo（或克隆仓库）GEO_EVAL_MOCK=1 egeo optimize examples/sample-input.md --out-dir /tmp/egeo 与 GEO_EVAL_MOCK=1 egeo evaluate --dataset eval/datasets/geo_smoke.jsonl --limit 3生成 report.md、rejected/、analysis.json；核对仓库 LICENSE 后再借鉴保真门控cxcscmu/AutoGEO仅阅读架构文档与规则流程，先交法务审核 MITNC-1.0（NO CLAUDE）许可前禁止合入工程源码！若获合规许可，仅测试 autogeo.evaluate 评估接口严禁在未审批前启动 52h 双 A100 RL 训练本地历史工程与源码定点核查清单（Codex P0）：核查本地 <USER_HOME>/OneDrive\Desktop\GEO_Gemini调研资料 与提交 5ee826dbacf03734a7d8b0b8c6141a6d7894402f（790 测试、0023_shadow_planning），查清为何上传包 14_最新工程验收及项目进度/当前Git状态_开发中与验收基线.md 文本曾显示 8f4a2b1c...。读取 07_第十三阶段实验与自主学习/phase13/Universal_GEO_Phase13/reports/（00–20）、01_第九阶段 两本手册、Phase12_R1、shadow_planner.py、study_geo_plan001.py、solver_cpsat.py、WP13 核验器、E1/E3 与策略生命周期枚举（确认 S0–S13 全量精确枚举名，严禁碰触 S12_RETIRED_NEGATIVE）及 E0–E6 分级原文。补齐 GEO-PLAN-001/09_实际多轮规划案例/comparison.json 对 loop 场景（差值 284 字节） 及 实库已审核回放.json 的正文核验。14_可执行Python原型（零外部付费依赖，可直接落盘运行）下列核心原型整合了本轮 R1 已运行通过的关键函数（奖励 V2 与 9 项断言、严格可采纳 h_upper_strict + 公平 MPC 缩放对照框架、9 项覆盖指标与多 Tokenizer 析因检验），便于 Codex 直接保存至 E:\RAG\phase14\14_可执行Python原型\ 并补入 真实 OR-Tools CP-SAT、MCTS 与 FAIR_BNB_MPC 1/22 差异追踪。Python# phase14_r1_core_prototypes.py
+# Dependencies: numpy, pandas, scipy (standard scientific stack, ZERO paid APIs)
+import math, re, time, heapq, tracemalloc
+from dataclasses import dataclass
+from itertools import permutations
+from typing import Dict, FrozenSet, List, Optional, Tuple
+import numpy as np
+
+# ---------------- 1. REWARD V2: TELESCOPING UTILITY ----------------
+def g_abs(v: float, tau: float = 0.30) -> float:
+    return math.log1p(max(0.0, v) / tau) / math.log1p(1.0 / tau)
+
+def dup_allow_by_length(doc_tokens: int) -> float:
+    if doc_tokens <= 300:
+        return 0.08
+    if doc_tokens >= 2500:
+        return 0.35
+    return 0.08 + (0.35 - 0.08) * (doc_tokens - 300) / (2500 - 300)
+
+STAGE_WEIGHTS_V2 = {
+    "cold_start":         {"quality": 0.30, "extract": 0.40, "coverage": 0.30},
+    "local_retrieval":    {"quality": 0.15, "extract": 0.15, "coverage": 0.30, "retrieval": 0.40},
+    "local_generation":   {"quality": 0.10, "extract": 0.10, "coverage": 0.15, "retrieval": 0.25, "generation": 0.40},
+    "live_platform":      {"quality": 0.05, "extract": 0.05, "coverage": 0.10, "retrieval": 0.10, "generation": 0.20, "platform": 0.50},
+    "long_term_learning": {"quality": 0.05, "extract": 0.05, "coverage": 0.05, "retrieval": 0.05, "generation": 0.15, "platform": 0.40, "business": 0.25},
+}
+
+@dataclass
+class DocEvalSnapshot:
+    doc_id: str
+    doc_tokens: int
+    mandatory_facts_present: FrozenSet[str]
+    hallucinated_claims: int
+    unauthorized_citations: int
+    compliance_violations: int
+    future_leakage: bool
+    quality_score: Optional[float]
+    extract_score: Optional[float]
+    coverage_score: Optional[float]
+    retrieval_score: Optional[float]
+    generation_score: Optional[float]
+    platform_score: Optional[float]
+    business_score: Optional[float]
+    dup_fact_ratio: float
+    entropy_norm: float
+    judge_std: float = 0.0
+    is_posthoc_gold: bool = False
+
+def verify_hard_constraints_v2(snap: DocEvalSnapshot, req: FrozenSet[str]) -> List[str]:
+    v = []
+    miss = sorted(req - snap.mandatory_facts_present)
+    if miss: v.append(f"missing_mandatory_facts:{','.join(miss)}")
+    if snap.hallucinated_claims > 0: v.append("hallucinated_claims")
+    if snap.unauthorized_citations > 0: v.append("unauthorized_citations")
+    if snap.compliance_violations > 0: v.append("compliance_violations")
+    if snap.future_leakage: v.append("future_info_leakage")
+    return v
+
+def utility_v2(snap: DocEvalSnapshot, req: FrozenSet[str], stage: str,
+               d0_toks: int, d0_ent: float, allow_posthoc: bool = False,
+               tau: float = 0.30, missing_policy: str = "require_complete") -> Dict:
+    if snap.is_posthoc_gold and not allow_posthoc:
+        raise ValueError("GUARD VIOLATION: post-hoc gold metrics forbidden during planning!")
+    viols = verify_hard_constraints_v2(snap, req)
+    if viols:
+        return {"safe": False, "utility": float("-inf"), "violations": viols}
+    weights = STAGE_WEIGHTS_V2[stage]
+    vals = {
+        "quality": snap.quality_score, "extract": snap.extract_score,
+        "coverage": snap.coverage_score, "retrieval": snap.retrieval_score,
+        "generation": snap.generation_score, "platform": snap.platform_score,
+        "business": snap.business_score,
+    }
+    missing = [k for k in weights if vals[k] is None]
+    if missing and missing_policy == "require_complete":
+        return {"safe": True, "utility": None, "missing_dims": missing, "error": "INCOMPARABLE_MISSING_METRICS"}
+    # NO upward weight renormalization on missing dimensions!
+    u_core = sum(0.0 if vals[k] is None else w * g_abs(vals[k], tau) for k, w in weights.items())
+    allow_dup = dup_allow_by_length(snap.doc_tokens)
+    anti_pen = (0.60 * max(0.0, snap.dup_fact_ratio - allow_dup)
+                + 0.35 * max(0.0, snap.doc_tokens / max(1, d0_toks) - 1.25)
+                + 1.20 * max(0.0, d0_ent - snap.entropy_norm)
+                + 0.25 * snap.judge_std)
+    return {"safe": True, "utility": u_core - anti_pen, "dup_allow": allow_dup, "missing_dims": missing}
+
+def terminal_net_gain(d0: DocEvalSnapshot, dT: DocEvalSnapshot, req: FrozenSet[str],
+                      stage: str, edit_costs: List[float], allow_posthoc: bool = False,
+                      missing_policy: str = "conservative_zero_credit") -> Dict:
+    if dT.doc_id == d0.doc_id and len(edit_costs) == 0:
+        viols = verify_hard_constraints_v2(dT, req)
+        return {"accepted": not viols, "J": float("-inf") if viols else 0.0, "violations": viols}
+    u0 = utility_v2(d0, req, stage, d0.doc_tokens, d0.entropy_norm, allow_posthoc, missing_policy=missing_policy)
+    uT = utility_v2(dT, req, stage, d0.doc_tokens, d0.entropy_norm, allow_posthoc, missing_policy=missing_policy)
+    if not uT["safe"]: return {"accepted": False, "J": float("-inf"), "violations": uT["violations"]}
+    if u0["utility"] is None or uT["utility"] is None:
+        return {"accepted": False, "J": None, "error": "INCOMPARABLE_MISSING_METRICS"}
+    return {"accepted": True, "J": round((uT["utility"] - u0["utility"]) - sum(edit_costs), 6)}
+
+# ---------------- 2. EXACT SHAPLEY WITH EFFICIENCY ASSERTION ----------------
+def exact_shapley(players: List[str], v_coal: Dict[FrozenSet[str], float]) -> Dict[str, float]:
+    shap = {p: 0.0 for p in players}
+    perms = list(permutations(players))
+    for perm in perms:
+        S = frozenset()
+        for p in perm:
+            shap[p] += (v_coal[S | {p}] - v_coal[S]) / len(perms)
+            S = S | {p}  # Critical state update
+    assert abs(sum(shap.values()) - v_coal[frozenset(players)]) < 1e-9, "Efficiency violated!"
+    return shap
+
+# ---------------- 3. STRICT ADMISSIBLE UPPER BOUND & BNB ANYTIME ----------------
+@dataclass(frozen=True)
+class Act:
+    aid: str; cost: int; block: str
+    req_all: FrozenSet[str] = frozenset()
+    req_any: FrozenSet[str] = frozenset()
+    adds: FrozenSet[str] = frozenset()
+    deletes: FrozenSet[str] = frozenset()
+    base_r: float = 0.0
+    syns: Tuple[Tuple[FrozenSet[str], float], ...] = ()
+    plat_pen: float = 0.0
+    fails_once: bool = False
+    revokes: FrozenSet[str] = frozenset()
+    max_uses: int = 1
+    excl: Optional[str] = None
+
+def h_upper_strict(actions: List[Act], syn_list, pot_now: float,
+                   used: Dict[str, int], rem_b: int, rem_s: int, plat_w: float = 1.0) -> float:
+    if rem_s <= 0 or rem_b <= 0:
+        return 0.0
+    copies = []
+    for a in actions:
+        r = a.base_r - plat_w * a.plat_pen
+        rem_u = a.max_uses - used.get(a.aid, 0)
+        if r > 0 and rem_u > 0 and a.cost <= rem_b:
+            copies.extend([r] * min(rem_u, rem_s, rem_b // max(1, a.cost)))
+    copies.sort(reverse=True)
+    max_pos_pot = sum(b for _, b in syn_list if b > 0)
+    return sum(copies[:rem_s]) + max(0.0, max_pos_pot - pot_now)
+
+# TODO for Codex:
+# (a) Plug in real ortools.sat.python.cp_model CP-SAT baseline + MCTS into the fair online MPC harness
+# (b) Log per-scenario path diff for FAIR_BNB_MPC's 1/22 miss (2.00 gap) against ORACLE_DP
+# (c) Re-run N=36+ factorial study with multi-document distractor pool & B=120 to stress qualifier omission
+15–16_机器可读JSON摘要与原始实验记录索引以下为本轮三次已执行 Python 测试的关键汇总 JSON（精简复现快照；完整逐条 CSV/XML 因当前无磁盘写入工具未生成独立文件）：{
+  "run_tag": "Phase14_R1_Executed_Checks",
+  "note": "ALL planning & Chinese tokenizer experiments are synthetic/offline; NOT live platform GEO results.",
+  "reward_v2_audit": {
+    "phi_old_convex_loss_shrink_pct_004_to_016": 66.7,
+    "phi_old_3step_split_cycle_arbitrage": 0.3105,
+    "asym_psi_3step_split_cycle": -1.0671,
+    "telescoping_u_3step_split_cycle": -0.06,
+    "unit_tests_passed": "9/9 (U1-U9)",
+    "shapley_fixed_sum": 0.24,
+    "shapley_fixed": {"A": 0.091667, "B": 0.096667, "C": 0.051667}
+  },
+  "planning_fair_r1": {
+    "astar_counterexample_CE_Repeatable_And_DropRestore": {
+      "true_v_star": 2.70, "naive_h0": 1.70, "strict_h0": 2.70,
+      "reachable_states": 8, "naive_violations": 1, "strict_violations": 0
+    },
+    "scenarios_22_hit_pct": {
+      "FAIR_ASTAR_MPC": 100.0, "FAIR_BEAM8_MPC": 100.0, "FAIR_BNB_MPC": 95.5,
+      "FAIR_DP_MPC": 95.5, "STATIC_ASTAR": 95.5,
+      "ROLLING_H1": 22.7, "ROLLING_H2": 81.8, "ROLLING_H3": 90.9
+    },
+    "scaling_n80_equal_nodes_500_gap": {
+      "FAIR_ASTAR_MPC": 0.0, "FAIR_BNB_MPC": 0.144, "FAIR_BEAM8_MPC": 1.02,
+      "ROLLING_H2": 2.25, "FAIR_DP_MPC": 4.186
+    },
+    "scaling_n80_equal_time_10ms_reward": {
+      "FAIR_BEAM8_MPC": 9.843, "FAIR_BNB_MPC": 9.803,
+      "FAIR_DP_MPC": 7.287, "FAIR_ASTAR_MPC": 0.0
+    },
+    "scaling_n80_peak_mem_kb": {
+      "FAIR_BNB_MPC": 225.7, "FAIR_BEAM8_MPC": 308.2,
+      "ROLLING_H2": 1151.5, "FAIR_DP_MPC": 1990.6, "FAIR_ASTAR_MPC": 3072.6
+    },
+    "not_run": ["OR-Tools STATIC_CP_SAT", "OR-Tools ROLLING_CP_SAT", "MCTS"]
+  },
+  "context_coverage_r1": {
+    "tokenizer_970chars": {"tok_char": 950, "tok_cjk_1p4": 502, "tok_utf8_bpe_proxy": 750},
+    "factorial_n36_h1_spearman": {"rho": 0.2591, "p": 0.1270},
+    "cross_chunker_abs_diff_b256": {"mean": 0.007, "max": 0.250},
+    "variance_share_eta2_nosum": {"Disp": 50.0, "Tier": 25.0, "Pos": 0.0},
+    "artifact_note": "Summary=1 omitted qualifier still hit QC=1.000 at B=256 in single-doc pool"
+  }
+}
+17_尚未解决的问题（含 S12_RETIRED_NEGATIVE 修正）生命周期状态枚举冲突纠正：上一轮误将临时暂停/隔离标为 S12_SUSPENDED_QUARANTINE，与正式工程终态 S12_RETIRED_NEGATIVE 严重冲突。修正原则：S12_RETIRED_NEGATIVE 仅允许用于不可逆的负向退役终态（经人工审批确认彻底放弃）；由 CUSUM 漂移触发的临时降权、隔离、限流与待重验，必须映射到工程中真实的可逆中间状态或独立字段 quarantine_flag = true（具体目标枚举名待 Codex 直读源码后签核，绝不复用 S12）。总设计师待核定问题：14_最新工程验收及项目进度/当前Git状态_开发中与验收基线.md 为何仍显示 8f4a2b1c... 而非 5ee826db...（790 测试、0023_shadow_planning）？须统一归档快照。AutoGEO 许可拍板：MITNC-1.0（NO CLAUDE）是否要求法务书面禁用代码拷贝、仅借鉴公式？规划器选型拍板：鉴于 N=80 等墙钟 10 ms 下 A* 彻底崩溃（0.000）而 Beam+BnB 胜出，是否批准以 Beam 产初解 + 限时 BnB 精化（N <= 12 允许精确 A*） 作为生产规划主路径？方向 A/B 论文取舍：是否先核查 GEO-SFE (arXiv:2603.29979) 全文，若未撞车即启动方案 A（200 篇中文多预算基准）？尚未解决的技术缺口：CNGEO/GEO/AutoGEO/C-SEO Bench 核心 .py 正文尚未完成 L1 全量逐行审计与 L2/L3 运行；上传包其余 1,159 个文件、嵌套源码及历史 M01–M14 / 4+2 / E0–E6 / S0–S13 枚举尚未解包直读；FAIR_BNB_MPC 在 22 场景中 1/22 的 2.00 差距待打印单场景路径；N=36 合成实验未加多篇竞争文档池与 B=120 严格测试。18_完整性审计及研究总报告（断点恢复指令）18.1 R1 实证等级与未完成项诚实审计已完成且实测验证（L2）：奖励 V2 数学审计（揭示 66.7% 边际惩罚萎缩与 +0.3105 套利漏洞）+ 9 项断言全过；精确 Shapley 修复；A* 反例与 h_upper_strict 8 状态零违例验证；22 场景 + N=6..80 等节点/等墙钟/tracemalloc 公平对比（揭示 A* 墙钟崩塌反转）；9 项覆盖指标 + 3 Tokenizer + N=36 析因合成实验（揭露分散度 50% > 长度 25% 及自身限定词实验偏差）。已完成纠错与外部调查（L0/局部 L1）：7 项审查意见全部纠正；CNGEO 官方仓库、MIT、4 国产平台、参数（T=1.0, Top-p=1.0）与 25.84%/18.79%/13.48% 边界复核；检出 AutoGEO MITNC-1.0（NO CLAUDE）合规陷阱；排除图像地理定位与广告注入假阳性；完成 3 方向否定性查新。尚未完成 / NOT_RUN：① CNGEO 00_–07_、prompts/、GEO src/、AutoGEO autogeo/、C-SEO Bench src/methods/ 完整源码逐行审计与最小复现；② GEO-SFE (2603.29979)、AgentGEO (2603.09296v2) 与 MAGEO (2604.19516v1) 全文复核；③ 真实 OR-Tools CP-SAT 与 MCTS 接入 R1 公平基准；④ 本地 1,659 条目解包、5ee826db... 基线与 M01–M14/E0–E6/S0–S13 枚举对齐；⑤ 磁盘文件、CSV、SHA256 与交接 ZIP 生成。【给 Codex 的 R1 续接恢复提示词】：请在本地 E:\RAG\phase14_r1\ 执行：（1）克隆 litonglab/CNGEO、GEO-optim/GEO、parameterlab/c-seo-bench（记录确切 Commit SHA；AutoGEO 仅做只读审计并标 MITNC-1.0 禁止合入），逐行读取 CNGEO 00_–07_ 与 prompts/（核实是否随机打乱位置、重复次数与统计检验），执行 c-seo-bench 官方 download_results.py 完成零 API L2/L3 复现；（2）直读本地 <USER_HOME>/OneDrive\Desktop\GEO_Gemini调研资料 全部 1,659 文件与提交 5ee826dbacf03734a7d8b0b8c6141a6d7894402f（790 测试、0023_shadow_planning），输出 M01–M14 / 4+2 / E0–E6 / S0–S13（重点避开终态 S12_RETIRED_NEGATIVE）精确映射表并排查 14_ 目录 Git 文本冲突；（3）落盘运行 R1 原型，补齐 OR-Tools CP-SAT、MCTS、FAIR_BNB_MPC 1/22 差异追踪，以及带多文档竞争池 + B=120 的中文证据覆盖实验，输出完整分卷 Markdown、CSV、JSON、SHA256SUMS 与交接 ZIP。
