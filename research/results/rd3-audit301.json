@@ -1,0 +1,95 @@
+{
+  "exits": {
+    "NO_ACTION": 69,
+    "MISSING": 4,
+    "TIE": 100,
+    "WP13_REJECT": 20
+  },
+  "actions": {
+    "OP_11A": {
+      "SCANNED_SLOT": 3643,
+      "EXECUTOR_NOT_A_HEADING_GAP": 54,
+      "articles": 193,
+      "EXECUTOR_CANDIDATE": 129
+    },
+    "OP_09A": {
+      "SCANNED_SLOT": 3643,
+      "MISSING_BOUND_FACT": 3643,
+      "articles": 193
+    },
+    "OP_05C": {
+      "SCANNED_SLOT": 12561,
+      "MISSING_BOUND_FACT": 12561,
+      "articles": 193
+    },
+    "OP_06A": {
+      "SCANNED_SLOT": 12561,
+      "MISSING_BOUND_FACT": 3654,
+      "articles": 193
+    },
+    "OP_07B": {
+      "SCANNED_SLOT": 12561,
+      "MISSING_BOUND_FACT": 12561,
+      "articles": 193
+    },
+    "OP_07C": {
+      "SCANNED_SLOT": 12561,
+      "articles": 193,
+      "MISSING_BOUND_FACT": 2
+    },
+    "OP_08A": {
+      "SCANNED_SLOT": 12561,
+      "MISSING_BOUND_FACT": 12561,
+      "articles": 193
+    },
+    "OP_08B": {
+      "SCANNED_SLOT": 12561,
+      "MISSING_BOUND_FACT": 12561,
+      "articles": 193
+    },
+    "OP_09B": {
+      "SCANNED_SLOT": 12561,
+      "MISSING_BOUND_FACT": 12561,
+      "articles": 193
+    },
+    "OP_13B": {
+      "SCANNED_SLOT": 10506,
+      "MISSING_BOUND_FACT": 10506,
+      "articles": 129
+    },
+    "OP_13C": {
+      "SCANNED_SLOT": 10506,
+      "MISSING_BOUND_FACT": 10506,
+      "articles": 129
+    },
+    "OP_06C": {
+      "SCANNED_SLOT": 144,
+      "MISSING_BOUND_FACT": 144,
+      "articles": 56
+    },
+    "OP_04B": {
+      "SCANNED_SLOT": 1,
+      "MISSING_BOUND_FACT": 1,
+      "articles": 1
+    },
+    "OP_04D": {
+      "SCANNED_SLOT": 1,
+      "articles": 1
+    },
+    "OP_07A": {
+      "SCANNED_SLOT": 1,
+      "MISSING_BOUND_FACT": 1,
+      "articles": 1
+    }
+  },
+  "retained": 0,
+  "A_same": 193,
+  "model_calls": 66,
+  "paragraph_256": {
+    "A0": 29,
+    "A3": 29,
+    "A6": 14,
+    "A7": 29
+  },
+  "split_pass": 414
+}
