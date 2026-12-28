@@ -1,0 +1,18 @@
+{
+  "answer_observations": null,
+  "attempts_by_outcome": {
+    "ERR_PROVIDER_HTTP_429": 175,
+    "completed": 222
+  },
+  "body_pairs": 480,
+  "calls": 397,
+  "distinct_call_ids": 397,
+  "distinct_traces": 299,
+  "duplicate_prompt_count": null,
+  "eligible_to_train": 0,
+  "models": [
+    "deepseek-v4.1-flash-1214"
+  ],
+  "pair_rows": 56610,
+  "unique_controls": 7830
+}
