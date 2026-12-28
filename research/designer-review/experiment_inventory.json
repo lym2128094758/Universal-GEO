@@ -1,5 +1,5 @@
 {
-  "latest": "24 族反馈回放，21 对有效增量，验证 MAE 0.12897→0.13133，已回滚并逐项比对。",
+  "latest": "Chromium 六行业 18 篇、54 问、230 份候选，6 份草稿，1 次排版确认及恢复。",
   "registry": "research/EXPERIMENT_REGISTRY.csv",
   "checkpoints": 242,
   "experiments": [
@@ -54,7 +54,8 @@
     "GEO-V4-05",
     "GEO-V4-06",
     "GEO-V4-07",
-    "GEO-V4-08"
+    "GEO-V4-08",
+    "GEO-V4-09"
   ],
   "scores": "research/review/mvp001/08_experiment_results.csv",
   "method": "research/review/mvp001/16_reproduction_guide.md"

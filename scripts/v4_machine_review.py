@@ -4,11 +4,11 @@ import json
 import os
 import random
 import sys
-import time
 from pathlib import Path
 
 from geo.build_verify.nli import OfflineNLI
-from geo.studio.engine_v4_review import REASONS, VERSION, digest, review_pair
+from geo.studio.engine_v4_local import invoke_local
+from geo.studio.engine_v4_review import VERSION, digest, review_pair
 from scripts.rd4_models441 import serial
 
 
@@ -46,46 +46,6 @@ def schedule(base, out):
     freeze = {"seed": 42108, "panel": digest(panel), "jobs": jobs, "version": VERSION}
     put(out / "schedule-local.json", freeze)
     return panel, jobs
-
-
-def invoke_local(c, role, prompt):
-    schema = {
-        "type": "object",
-        "properties": {
-            "pick": {"type": "string", "enum": ["左", "右", "相当", "不明"]},
-            "reason": {"type": "string", "enum": REASONS[role]},
-        },
-        "required": ["pick", "reason"],
-        "additionalProperties": False,
-    }
-    body = {
-        "messages": [{"role": "user", "content": prompt}],
-        "temperature": 0,
-        "seed": 137,
-        "max_tokens": 80,
-        "stream": False,
-        "chat_template_kwargs": {"enable_thinking": False},
-        "response_format": {"type": "json_object", "schema": schema},
-    }
-    start = time.monotonic()
-    response = c.post("/v1/chat/completions", json=body, timeout=100)
-    response.raise_for_status()
-    obj = response.json()
-    choice = obj["choices"][0]
-    if choice["finish_reason"] != "stop":
-        raise ValueError("incomplete review")
-    result = json.loads(choice["message"]["content"])
-    if (
-        result.get("pick") not in ["左", "右", "相当", "不明"]
-        or result.get("reason") not in REASONS[role]
-    ):
-        raise ValueError("schema")
-    return {
-        "answer": result,
-        "elapsed": time.monotonic() - start,
-        "usage": obj["usage"],
-        "raw": choice["message"]["content"],
-    }
 
 
 def main(base, out, limit):

@@ -57,13 +57,13 @@ export async function deepPage(c) {
   engine.innerHTML='<h2>文章优化 · 本地计划</h2>'+hint("先保存文章，填写上方至少两个问题。只用原文事实。改稿先核验。仅分段可直接确认，原句问答需项目审核员批准。")+
    bar(select("eGoal",["保留限定并突出答案","梳理适用边界","核对数值和工况","用明确主体表述"]),'<label>保护段号<input id=eProtect placeholder="如 1,3"></label>')+
    details("核对段号（按非空行）",doc.text.split("\n").filter(x=>x.length).map((x,i)=>[i+1,x]))+
-   '<label><input type=checkbox id=eGrant>我确认有权向外部模型提供选定原句，且已检查隐私。系统不会自动发送。</label>'+
-   bar(primary("ePlan","分析并生成计划"),btn("eOpen","恢复上次计划"),primary("labOpen","策略实验室"))+'<div id=labPanel></div><div id=eActions></div><div id=eTicket></div><div id=eResults></div><div id=eNote role=status></div>';
+   '<label><input type=checkbox id=eGrant>我确认有权向外部模型提供选定原句和目标问题，且已检查隐私。系统不会自动发送。</label>'+
+   bar(primary("ePlan","分析并生成计划"),btn("eOpen","恢复上次计划"),btn("labOpen","策略实验室"),primary("v4Run","第四代 · 比较候选"))+'<div id=v4Panel></div><div id=labPanel></div><div id=eActions></div><div id=eTicket></div><div id=eResults></div><div id=eNote role=status></div>';
   let plan,ticket,step;
   const note=s=>{$("#eNote").textContent=s},task=()=>({task:plan.task}),payload=()=>({...task(),slots:ticket.slots,digest:ticket.digest});
   const remember=()=>sessionStorage.setItem(ek,plan.task);
   function drawPlan(){
-    $("#labPanel").replaceChildren();run3=null;
+    $("#labPanel").replaceChildren();run3=null;$("#v4Panel").replaceChildren();v4=null;inspect("文章优化计划",hint("版本 "+plan.revision+" · "+plan.state)+details("目标问题",plan.queries));
     ticket=null;step=null;$("#eResults").replaceChildren();$("#eTicket").replaceChildren();
     $("#eActions").innerHTML=hint("版本 "+plan.revision+" · "+plan.state+" · "+(plan.external?"允许最小片段交接":"仅本机处理")+" · "+plan.reasons.join("，"))+
      (plan.diagnosis?details("段落、句子和问题定位",plan.diagnosis):"")+
@@ -81,6 +81,10 @@ export async function deepPage(c) {
   act.eOpen=async()=>{
    const key=sessionStorage.getItem(ek);if(!key)throw Error("此窗口没有保存的任务");
    const x=await send("reopen",{task:key});plan=x.plan;drawPlan();
+   if(plan.state==="OPEN"){
+     $("#dq").value=plan.queries.join("\n");
+     $("#v4Panel").innerHTML=bar(btn("v4History","查看第四代历史与反馈"))+'<div id="v4Past"></div>';
+   }
    if(x.history.length)$("#eResults").innerHTML=details("各版候选与检查记录",x.history);
    if(plan.state==="OPEN"){const draft=await send("get_revision",task());if(draft.body){$("#eResults").insertAdjacentHTML("beforeend",editor(draft.body.text));presentDraft(draft)}}
    note("已恢复计划。重新确认槽位后可以继续核验。");
@@ -147,6 +151,106 @@ export async function deepPage(c) {
   act.eApprove=()=>decide("approve_revision");act.eReturn=()=>decide("return_revision");
   act.eDownload=async()=>{const fmt=value("eFmt"),x=await send("approved",{...task(),format:fmt});saveFile("已确认-v"+x.revision+"."+fmt,new Blob([Uint8Array.from(atob(x.file),c=>c.charCodeAt(0))]))};
 
+  let v4=null,focus4=0;
+  const local4=(action,more={})=>api("flow/engine-v4",{space,name:doc.name,revision:rev,task:plan.task,action,...more});
+  function ready4(){
+    if(!plan||plan.state!=="OPEN")throw Error("请先分析并生成计划");
+    if(JSON.stringify(value("dq").split("\n").map(x=>x.trim()).filter(Boolean))!==JSON.stringify(plan.queries))
+      throw Error("问题已变化，请重新分析并生成计划");
+  }
+  const at4=()=>({run:v4.run,index:focus4});
+  const number4=n=>(n>0?"+":"")+n.toFixed(3);
+  const body4=s=>'<pre style="max-height:30em;white-space:pre-wrap;overflow-wrap:anywhere">'+h(s)+'</pre>';
+  function show4(data){
+    v4=data;
+    const z=data.body;
+    $("#v4Panel").innerHTML='<h2>第四代引擎 · 第 '+data.run+' 次比较</h2>'+
+      hint("系统建议 · "+z.reason)+
+      table("问题|意图|原文位置 · 从零计|证据原句",z.diagnosis.map(x=>[h(x.query),h(x.intent),x.span?h(x.span.join(" – ")):"未定位",h(x.evidence||"待补证")]))+
+      hint("下表比较可见问题的本地检索变化。正数表示改善。整稿和操作核验都通过后，改稿仍须单独审核。")+
+      table("选择方案|操作核验|整稿|最弱题变化|平均变化|编辑成本",z.candidates.map((x,i)=>[
+        btn("v4View",(x.id===z.selected_id?"推荐 · ":"")+x.name,i),h(x.proof.state),x.wp13?"通过":"未通过",number4(Math.min(...x.scores)),number4(x.scores.reduce((a,b)=>a+b,0)/x.scores.length),x.cost.toFixed(3)]))+
+      bar(btn("v4Export","导出比较记录"),btn("v4History","历史反馈与策略变化"))+
+      '<section id="v4Pair"></section><section id="v4Past"></section>';
+    const selected=z.candidates.findIndex(x=>x.id===z.selected_id);
+    act.v4View(Math.max(0,selected));$("#v4Panel").scrollIntoView({block:"start"});
+  }
+  act.v4Run=async()=>{
+    if(!plan)await act.ePlan();ready4();
+    show4(await local4("run"));
+  };
+  act.v4View=i=>{
+    focus4=Number(i);
+    const z=v4.body,x=z.candidates[focus4],changed=x.text!==z.original;
+    inspect("第四代 · "+x.name,hint("当前比较 "+v4.run+" · "+(x.eligible?"可参加排序":"仅展示风险"))+
+      hint(x.id===z.selected_id?z.reason:"此方案未被选中。点击推荐项查看最终选择。")+
+      "<h3>原文证据定位</h3>"+z.diagnosis.map(q=>hint(q.query)+(q.span?hint(q.evidence)+btn("locate","定位原句",q.span[0]):hint("没有定位到原句。"))).join("")+
+      details("核验摘要",{操作:x.proof.state,整稿:x.wp13,依据:x.gate_reason}));
+    $("#v4Pair").innerHTML='<h3>'+h(x.name)+' · '+h(x.risk)+'</h3>'+
+      '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:14px"><section><h3>完整原稿</h3>'+body4(z.original)+'</section><section><h3>完整候选</h3>'+body4(x.text)+'</section></div>'+
+      (changed?table("原文行|改前|改后",x.diff.map(d=>[d.source_lines[1]<d.source_lines[0]?"新增":h(d.source_lines.join("–")),body4(d.before),body4(d.after)])):hint("当前方案保留全文。"))+
+      table("跨问题影响|原分|改后|变化",z.diagnosis.map((q,j)=>[h(q.query),q.baseline.toFixed(3),x.search[j].value.toFixed(3),number4(x.scores[j])]))+
+      details("事实、区间、操作证明与风险",{区间:x.ranges,证明:x.proof,整稿:x.wp13,关系:x.gate,原因:x.gate_reason})+
+      bar(btn("v4Sim","模拟四种检索"),changed?btn("v4Judge","运行本机机器评审"):"",x.eligible&&changed?primary("v4Draft","保存并核验草稿"):"")+
+      hint("机器建议不授予保存权限。选择本机千问时，使用下方计划中已勾选的原句。")+
+      bar(plan.actions.length?btn("v4Local","本机千问试改所选原句"):"",x.external?btn("v4Copy","复制网页模型指令"):"")+
+      (plan.external?'<details id="v4Transfer"><summary>网页模型回贴与全文核验</summary><div id="v4Instruction"></div><label for="v4Raw">粘贴槽数组或完整候选正文</label>'+area("v4Raw","",5)+bar(x.external?btn("v4Paste","核验槽数组"):"",btn("v4Full","核验候选全文"))+'</details>':hint("未获外发授权。可继续本机比较。"))+
+      '<div role="status" id="v4Review"></div><div id="v4Trial"></div><details id="v4Feedback"><summary>记录当前方案的反馈</summary>'+
+      select("v4Kind",["退回","保留原文","复核争议","实验观测"])+'<label for="v4Memo">说明 · 请勿填写个人信息</label>'+area("v4Memo","",2)+btn("v4Note","登记反馈")+'<div role="status" id="v4Receipt"></div></details>';
+  };
+  const capture4=async(action,extra={})=>{
+    ready4();const panel=$("#v4Pair"),id=focus4,run=v4.run;
+    const result=await local4(action,{...at4(),...extra});
+    if(!panel.isConnected||id!==focus4||run!==v4.run)throw Error("已切换候选，请在历史中查看结果");
+    return result;
+  };
+  act.v4Copy=async()=>{
+    const ticket4=await capture4("handoff");
+    $("#v4Transfer").open=true;$("#v4Instruction").innerHTML=body4(ticket4.instruction)+details("返回格式",ticket4.example);
+    await navigator.clipboard.writeText(ticket4.instruction);note("指令已复制。发送前请再次检查原句和问题。");
+  };
+  act.v4Paste=async()=>show4(await capture4("paste",{raw:value("v4Raw")}));
+  act.v4Full=async()=>{ready4();show4(await local4("full",{raw:value("v4Raw")}))};
+  act.v4Local=async()=>{ready4();await act.eTicket();await act.eLocal();$("#eResults").scrollIntoView()};
+  act.v4Draft=async()=>{
+    ready4();const job=plan.task,run=v4.run,i=focus4;
+    const existing=await send("get_revision",task());
+    if(plan.task!==job||v4.run!==run||i!==focus4)throw Error("方案已切换，请重新选择");
+    if(existing.body&&!confirm("保存新修订？上个草稿版本会留档。"))return;
+    const draft=await capture4("draft",{base:existing.revision||0});
+    $("#eResults").innerHTML=editor(draft.body.text);
+    presentDraft(draft);$("#eResults").scrollIntoView({block:"start"});
+  };
+  act.v4Judge=async()=>{
+    const box=$("#v4Review");box.textContent="正在本机分别核对事实、上下文和自然度…";
+    try{
+      const event=await capture4("judge"),r=event.evaluation;
+      box.innerHTML='<h3>机器意见 · '+h(r.status)+'</h3>'+hint("A 和 C 同属千问家族，B 使用本机语义模型，D 执行程序校验，E 按规则仲裁。NOT_RUN 表示未执行。")+
+        table("评审|结论|理由|建议",["A","B","C","D","E"].map(k=>{const q=r.roles[k];return [k,h(q.status),h(q.reason),h(q.advice)]}))+details("十八维检查与运行信息",r)+(event.shadow_event?details("策略影子记录 · 未入训，未晋级",event.shadow_event):"");
+    }catch(e){box.textContent="未能取得评审结果。";throw e}
+  };
+  act.v4Sim=async()=>{
+    const r=await capture4("simulate");
+    $("#v4Trial").innerHTML=hint("同题、同预算 256，比较四种本地检索下的词面覆盖。未调用回答模型，不能推算引用率。")+
+      table("模拟引擎|问题|原文|候选|变化",r.measures.map(x=>[h(x.engine),h(x.question),x.before.toFixed(3),x.after.toFixed(3),number4(x.after-x.before)]));
+  };
+  act.v4Note=async()=>{
+    const r=await capture4("feedback",{kind:value("v4Kind"),note:value("v4Memo")});
+    $("#v4Receipt").textContent=r.duplicate?"已登记过这条意见":"已登记，未进入训练。";
+  };
+  act.v4History=async()=>{
+    ready4();const z=await local4("history");
+    $("#v4Past").innerHTML="<h3>本计划的策略选择记录</h3>"+
+      table("比较|方式|推荐策略|依据",z.runs.map(x=>[btn("v4Read","恢复 "+x.run,x.run),h(x.method),h(x.selected),h(x.reason)]))+
+      "<h3>当前计划反馈</h3>"+table("时间|方案|处置|意见",z.feedback.map(x=>[h(x.at),h(x.method),h(x.kind),h(x.note)]))+
+      "<h3>项目策略暂停记录</h3>"+table("策略|版本|状态|时间",z.profiles.map(x=>[h(x.strategy),x.revision,x.paused?"已暂停":"启用",h(x.at)]))+
+      details("已归档的机器评审",z.evaluations)+details("历史模拟",z.simulations);
+    $("#v4Past").scrollIntoView();
+  };
+  act.v4Read=async n=>{ready4();show4(await local4("read",{run:Number(n)}))};
+  act.v4Export=async()=>{ready4();download("第四代引擎-待审对照.json",await local4("export",{run:v4.run}))};
+
+
   const lab=(action,opts={})=>api("flow/strategy-lab",{space,name:doc.name,revision:rev,task:plan.task,action,...opts});
   let run3=null;
   const labIds=()=>Array.from($("#labPanel").querySelectorAll(".labPick:checked")).sort((a,b)=>Number(a.dataset.order)-Number(b.dataset.order)).map(x=>Number(x.value));
@@ -205,7 +309,7 @@ export async function deepPage(c) {
   act.eFinal=async()=>download("GEO-已确认排版.json",await send("approved",task()));
   act.eRestore=async()=>{await send("restore",task());await c.refresh()};
   act.eKeep=async()=>{plan=await send("retain",task());drawPlan();note("已保留原稿")};
-  act.eRevoke=async()=>{await send("revoke",task());sessionStorage.removeItem(ek);engine.replaceChildren();engine.textContent="任务已撤销，不再允许交接或取回。"};
+  act.eRevoke=async()=>{await send("revoke",task());sessionStorage.removeItem(ek);engine.replaceChildren();inspect("计划已撤销",hint("已停止交接和历史回读。"));engine.textContent="任务已撤销，不再允许交接或取回。"};
 
   let result;
   act.deepExport=()=>{if(result)download("本地诊断.json",result)};

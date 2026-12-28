@@ -1,7 +1,7 @@
 # Universal GEO 总设计师报告
 
 <!-- review:start -->
-**GEO-V4-08 · 本地 a628d59**　[GEO-V4-08 · 策略生命周期及自主更新](research/review/engine-v4/08.md)。24 族反馈回放，21 对有效增量，验证 MAE 0.12897→0.13133，已回滚并逐项比对。
+**GEO-V4-09 · 本地 aeee8e7**　[GEO-V4-09 · 实际工作台与业务交付](research/review/engine-v4/09.md)。Chromium 六行业 18 篇、54 问、230 份候选，6 份草稿，1 次排版确认及恢复。
 <!-- review:end -->
 
 **GEO-MVP-001 · ACCEPTANCE**　内部辅助试用。交接源码 4411618，工程 0.1.0，迁移 0026_studio。独立全量 1503、原 Chromium 14、补测 16 均通过，历史 1491 标识全部保留。新工作台 10 例分段完成。六引擎重算 2552 行一致，主比较未证实收益。正式语义采用 0，新增付费 0。详见 research/MVP_ACCEPTANCE.md。
