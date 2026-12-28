@@ -1,7 +1,7 @@
 # Universal GEO · 总设计师审查
 
 <!-- review:start -->
-**GEO-ENGINE-V2-B · 本地 a7aa815**　原句及段落问答进入扩展研究池。[留出与回放](research/review/engine-v2-b/README.md)
+**GEO-ENGINE-V2-C · 本地 b331234**　三轮已运行，本地受限问答可演练，未达到生产验收。[25 项答复](research/review/engine-v2-c/answers.md) · [任务书](docs/roadmap/GEO-ENGINE-V2.md)
 <!-- review:end -->
 
 系统尝试在保留原文事实和适用条件的前提下，让搜索回答更容易找到并正确引用证据。当前最值得审查的是一次实际改稿，随后检查另一道问题有没有受损。

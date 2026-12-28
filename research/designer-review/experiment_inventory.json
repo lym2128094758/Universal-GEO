@@ -1,5 +1,5 @@
 {
-  "latest": "回放 95 族，另封存 30 族与独立评估 120 族。候选数与作答收益分别评价。",
+  "latest": "原稿 31/8，固定短答 42/19，旧规则 39/15，扩展规则 41/17。相对原稿仅严格引用通过四项 Holm 校正。[证据](research/review/engine-v2-c/README.md)",
   "registry": "research/EXPERIMENT_REGISTRY.csv",
   "checkpoints": 242,
   "experiments": [

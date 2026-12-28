@@ -1,7 +1,7 @@
 # 实验状态
 
 <!-- review:start -->
-**GEO-ENGINE-V2-B · 本地 a7aa815**　回放 95 族，另封存 30 族与独立评估 120 族。候选数与作答收益分别评价。
+**GEO-ENGINE-V2-C · 本地 b331234**　原稿 31/8，固定短答 42/19，旧规则 39/15，扩展规则 41/17。相对原稿仅严格引用通过四项 Holm 校正。[证据](research/review/engine-v2-c/README.md)
 <!-- review:end -->
 
 **GEO-MVP-001 · ACCEPTANCE**　内部辅助试用。交接源码 4411618，工程 0.1.0，迁移 0026_studio。独立全量 1503、原 Chromium 14、补测 16 均通过，历史 1491 标识全部保留。新工作台 10 例分段完成。六引擎重算 2552 行一致，主比较未证实收益。正式语义采用 0，新增付费 0。详见 research/MVP_ACCEPTANCE.md。

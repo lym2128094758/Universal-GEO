@@ -1,0 +1,118 @@
+{
+  "A3": {
+    "EWMA": {
+      "threshold": 1.15,
+      "first": null,
+      "alerts": [],
+      "peak": 0.5447557854588472,
+      "latest": -0.20825232720738637,
+      "recovered": false
+    },
+    "CUSUM": {
+      "threshold": 6.0,
+      "first": null,
+      "alerts": [],
+      "peak": 2.6017179750467347,
+      "latest": 0.0,
+      "recovered": false
+    },
+    "WINDOW": {
+      "threshold": 3.25,
+      "first": null,
+      "alerts": [],
+      "peak": 0.7786123674935468,
+      "latest": -0.6471583314232078,
+      "recovered": false
+    },
+    "CHANGE_POINT": {
+      "threshold": 4.1,
+      "first": null,
+      "alerts": [],
+      "peak": 2.6653946176983756,
+      "latest": 0.9639587923492544,
+      "recovered": false
+    },
+    "PSI": {
+      "threshold": 0.95,
+      "first": null,
+      "alerts": [],
+      "peak": 0.09719648094321764,
+      "latest": 0.0424228078471275,
+      "recovered": false
+    },
+    "KS": {
+      "threshold": 1.75,
+      "first": null,
+      "alerts": [],
+      "peak": 0.8567165008968018,
+      "latest": 0.6694342890728499,
+      "recovered": false
+    },
+    "BAYES": {
+      "threshold": 0.999,
+      "first": null,
+      "alerts": [],
+      "peak": 0.5270404521669302,
+      "latest": 0.005655266449436536,
+      "recovered": false
+    }
+  },
+  "A6": {
+    "EWMA": {
+      "threshold": 1.15,
+      "first": null,
+      "alerts": [],
+      "peak": 0.4845614625417127,
+      "latest": 0.2613089388516852,
+      "recovered": false
+    },
+    "CUSUM": {
+      "threshold": 6.0,
+      "first": null,
+      "alerts": [],
+      "peak": 1.3299828439912558,
+      "latest": 0.0,
+      "recovered": false
+    },
+    "WINDOW": {
+      "threshold": 3.25,
+      "first": null,
+      "alerts": [],
+      "peak": 1.0127099265578654,
+      "latest": 1.0127099265578654,
+      "recovered": false
+    },
+    "CHANGE_POINT": {
+      "threshold": 4.1,
+      "first": null,
+      "alerts": [],
+      "peak": 2.305723774923147,
+      "latest": 2.305723774923147,
+      "recovered": false
+    },
+    "PSI": {
+      "threshold": 0.95,
+      "first": null,
+      "alerts": [],
+      "peak": 0.25620512488003816,
+      "latest": 0.25620512488003816,
+      "recovered": false
+    },
+    "KS": {
+      "threshold": 1.75,
+      "first": null,
+      "alerts": [],
+      "peak": 0.44136741475237473,
+      "latest": 0.44136741475237473,
+      "recovered": false
+    },
+    "BAYES": {
+      "threshold": 0.999,
+      "first": null,
+      "alerts": [],
+      "peak": 0.8488738395149497,
+      "latest": 0.8488738395149497,
+      "recovered": false
+    }
+  }
+}

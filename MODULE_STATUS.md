@@ -1,7 +1,7 @@
 # 六模块功能矩阵
 
 <!-- review:start -->
-**GEO-ENGINE-V2-B · 本地 a7aa815**　120 族中 95 族有至少三份不同正文，但入排只覆盖问答一种操作映射。
+**GEO-ENGINE-V2-C · 本地 b331234**　120 族平均 3.65 个可排序正文，95 族至少三份，集中在一种问答操作映射。模型未晋升。
 <!-- review:end -->
 
 [输入输出、原始子模块和流程图](SYSTEM_ARCHITECTURE.md) · [结构化矩阵](research/designer-review/system_inventory.json)。表名来自迁移，包含关联表。研究回放并不一定写这些表。各模块仍缺独立生产业务验收。
