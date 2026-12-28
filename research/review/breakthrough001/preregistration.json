@@ -1,0 +1,101 @@
+{
+  "H1": "sole primary: first hidden natural question strict adopted, A3 policy minus original, two-sided exact discordant sign at .05, require positive delta",
+  "H2": "secondary first correct",
+  "H3": "secondary second hidden adopted, available pairs",
+  "H4": "secondary original-position E06 vs gap F13, identical families with gap, first adopted",
+  "H5": "exploratory length <=1000 vs longer, BM25 vs fixed order (retrieval coverage separately); no confirmatory subgroup claims",
+  "choices": "Only two design questions. A0, raw E06, A3 per V2 eligibility, ordinary GEO first slot raw/gated, A7 V2 conservative, V3 auto, simple = A3 (highest correct+adopted among historical V2 A3,A4,A7, matched policy); raw gap. Additional common policy: both legacy checks PASS, complete design anchors and actual nonspace change else A0. No write permissions.",
+  "environment": "GE-02 paragraph 256 two same-stratum cyclic peers, fixed ordering, standard prompt and rd4_score471 alias/quote. GE-01 secondary.",
+  "iterations": 30000,
+  "model": "Qwen2.5 1.5B Q4_K_M pinned RD4-P1. seed 137 temp 0 answer 165. Additional Qwen3 8B first 4 per sector on A0 and A3.",
+  "multiplicity": "One primary. Holm over H2-H4; all others descriptive. Family paired bootstrap 10000 seed 73027. Report failures as zero and both parsed sensitivity.",
+  "population": "DRCD official training, filtered as V2 preparation, also remove V2/V3 whole design and registered questions. First 34 per topic after seeded shuffle, up to 204. Do not balance on outcomes. CMRC previously indexed: separate historical transfer only, first 24 eligible disjoint from earlier main trials, never pool.",
+  "power": [
+    {
+      "expected_difference": 0.07777777777777778,
+      "n": 120,
+      "power": 0.4757
+    },
+    {
+      "expected_difference": 0.07222222222222222,
+      "n": 120,
+      "power": 0.3768666666666667
+    },
+    {
+      "expected_difference": 0.03888888888888889,
+      "n": 120,
+      "power": 0.12573333333333334
+    },
+    {
+      "expected_difference": 0.07777777777777778,
+      "n": 180,
+      "power": 0.675
+    },
+    {
+      "expected_difference": 0.07222222222222222,
+      "n": 180,
+      "power": 0.5617333333333333
+    },
+    {
+      "expected_difference": 0.03888888888888889,
+      "n": 180,
+      "power": 0.1928
+    },
+    {
+      "expected_difference": 0.07777777777777778,
+      "n": 204,
+      "power": 0.7396
+    },
+    {
+      "expected_difference": 0.07222222222222222,
+      "n": 204,
+      "power": 0.6246666666666667
+    },
+    {
+      "expected_difference": 0.03888888888888889,
+      "n": 204,
+      "power": 0.21723333333333333
+    },
+    {
+      "expected_difference": 0.07777777777777778,
+      "n": 300,
+      "power": 0.9035333333333333
+    },
+    {
+      "expected_difference": 0.07222222222222222,
+      "n": 300,
+      "power": 0.8137666666666666
+    },
+    {
+      "expected_difference": 0.03888888888888889,
+      "n": 300,
+      "power": 0.3290666666666667
+    },
+    {
+      "expected_difference": 0.07777777777777778,
+      "n": 400,
+      "power": 0.9672333333333333
+    },
+    {
+      "expected_difference": 0.07222222222222222,
+      "n": 400,
+      "power": 0.9151666666666667
+    },
+    {
+      "expected_difference": 0.03888888888888889,
+      "n": 400,
+      "power": 0.43906666666666666
+    }
+  ],
+  "seed": 18501,
+  "stop": "Freeze before answers. Exhaust sample once, cache resume only on resource interruption or error. No optional stopping or model changes. Missing results stay missing, incomplete primary not tested.",
+  "code_revision": "abbadac",
+  "pinned_files": [
+    "scripts/engine_v2_pool.py",
+    "scripts/engine_v3_trial.py",
+    "scripts/rd4_score471.py",
+    "src/geo/build_lab/mvp_engine.py",
+    "src/geo/studio/engine_v3_lab.py",
+    "src/geo/studio/rd4_interventions.py"
+  ]
+}

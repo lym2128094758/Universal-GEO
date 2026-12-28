@@ -1,7 +1,7 @@
 # 研发进度
 
 <!-- review:start -->
-**GEO-BREAKTHROUGH-001-02 · 本地 8e28524**　[专项 02 · 180个文章族逐层决策损失审计](research/review/breakthrough001/02.md)。180 族中 155 族无联合合格稿，4 族无定位，5 族代理下降，11 族收益为零，5 族实改。
+**GEO-BREAKTHROUGH-001-03 · 本地 223476a**　[专项 03 · 固定短答作用机制与独立消融](research/review/breakthrough001/03.md)。24 族 504 项消融。仅换行严格引用 6，固定短答 5，原稿 1。
 <!-- review:end -->
 
 **GEO-MVP-001 · ACCEPTANCE**　内部辅助试用。交接源码 4411618，工程 0.1.0，迁移 0026_studio。独立全量 1503、原 Chromium 14、补测 16 均通过，历史 1491 标识全部保留。新工作台 10 例分段完成。六引擎重算 2552 行一致，主比较未证实收益。正式语义采用 0，新增付费 0。详见 research/MVP_ACCEPTANCE.md。

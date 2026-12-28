@@ -1,5 +1,9 @@
 # 后续研发
 
+## GEO-BREAKTHROUGH-001-03
+
+检索阶段与生成阶段的收益分解
+
 ## GEO-BREAKTHROUGH-001-02
 
 固定短答作用机制与独立消融

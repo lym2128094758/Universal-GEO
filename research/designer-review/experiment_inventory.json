@@ -1,5 +1,5 @@
 {
-  "latest": "180 族中 155 族无联合合格稿，4 族无定位，5 族代理下降，11 族收益为零，5 族实改。",
+  "latest": "24 族 504 项消融。仅换行严格引用 6，固定短答 5，原稿 1。",
   "registry": "research/EXPERIMENT_REGISTRY.csv",
   "checkpoints": 242,
   "experiments": [
@@ -35,7 +35,8 @@
     "GEO-ENGINE-V3-B",
     "GEO-ENGINE-V3-C",
     "GEO-BREAKTHROUGH-001-01",
-    "GEO-BREAKTHROUGH-001-02"
+    "GEO-BREAKTHROUGH-001-02",
+    "GEO-BREAKTHROUGH-001-03"
   ],
   "scores": "research/review/mvp001/08_experiment_results.csv",
   "method": "research/review/mvp001/16_reproduction_guide.md"

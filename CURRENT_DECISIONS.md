@@ -1,5 +1,9 @@
 # 当前决策
 
+## GEO-BREAKTHROUGH-001-03
+
+[专项 03 · 固定短答作用机制与独立消融](research/review/breakthrough001/03.md)。小样本结果不能确证词面或邻近的独立因果效应。
+
 ## GEO-BREAKTHROUGH-001-02
 
 [专项 02 · 180个文章族逐层决策损失审计](research/review/breakthrough001/02.md)。落选的 16 篇中首题答对 3 胜 1 负，严格引用全平。无法据此估计真实误拒。
