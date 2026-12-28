@@ -1,12 +1,12 @@
 {
-  "stage": "GEO-V4-05",
-  "baseline": "本地 ac3472b",
-  "progress": "[GEO-V4-05 · 专用模型与稀疏收益学习](research/review/engine-v4/05.md)。56610 条历史对照完成复算。98 份可观测测试改稿 Hurdle MAE 0.19822，恒零 0.17857。",
-  "experiments": "56610 条历史对照完成复算。98 份可观测测试改稿 Hurdle MAE 0.19822，恒零 0.17857。",
+  "stage": "GEO-V4-06",
+  "baseline": "本地 1b7b750",
+  "progress": "[GEO-V4-06 · 多保真实验与主动学习](research/review/engine-v4/06.md)。等额 90 对、10 个配对种子，MF-EVI 平均发现 12.0 个非零对，随机 10.1。",
+  "experiments": "等额 90 对、10 个配对种子，MF-EVI 平均发现 12.0 个非零对，随机 10.1。",
   "capabilities": "离线研究。模型和新核验器不取得写入权限。",
-  "failures": "缺失不补零，20 个完整族两阶段选择净收益 −0.025，未超过固定短答。",
+  "failures": "有效样本单位成本上升，未证明节省费用。历史采样概率未知。",
   "cases": "全文、题面及回执只留本机。机器弱标不作真人金标。",
-  "open": "多保真实验与主动学习",
+  "open": "模拟生成式搜索引擎与独立实验",
   "modules": 6,
   "strategies": 18,
   "operations": 62

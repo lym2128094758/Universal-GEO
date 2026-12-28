@@ -1,7 +1,7 @@
 # Universal GEO 总设计师报告
 
 <!-- review:start -->
-**GEO-V4-05 · 本地 ac3472b**　[GEO-V4-05 · 专用模型与稀疏收益学习](research/review/engine-v4/05.md)。56610 条历史对照完成复算。98 份可观测测试改稿 Hurdle MAE 0.19822，恒零 0.17857。
+**GEO-V4-06 · 本地 1b7b750**　[GEO-V4-06 · 多保真实验与主动学习](research/review/engine-v4/06.md)。等额 90 对、10 个配对种子，MF-EVI 平均发现 12.0 个非零对，随机 10.1。
 <!-- review:end -->
 
 **GEO-MVP-001 · ACCEPTANCE**　内部辅助试用。交接源码 4411618，工程 0.1.0，迁移 0026_studio。独立全量 1503、原 Chromium 14、补测 16 均通过，历史 1491 标识全部保留。新工作台 10 例分段完成。六引擎重算 2552 行一致，主比较未证实收益。正式语义采用 0，新增付费 0。详见 research/MVP_ACCEPTANCE.md。

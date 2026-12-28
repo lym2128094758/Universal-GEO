@@ -1,0 +1,9 @@
+level,name,origin,held,rows,valid,score
+0,program,checked,,60,60,
+1,BM25,historical_panel,,60,60,0.5333333333333333
+2,BGE-M3,historical_panel,,60,60,0.6
+3,RRF-rerank,historical_panel,,60,60,0.4166666666666667
+4,Qwen2.5-1.5B,historical_panel,,60,60,0.15
+5,Qwen3-8B,historical_panel,,60,60,0.35
+6,independent-review,separate_blind_review,109,109,109,
+7,external-or-human,disabled,,0,0,
