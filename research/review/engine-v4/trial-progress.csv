@@ -1,0 +1,4 @@
+queue,model,done,expected
+main,qwen25_15b,260,260
+main,qwen3_8b,36,36
+supplement,qwen25_15b,40,40

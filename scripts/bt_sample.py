@@ -14,7 +14,9 @@ from scripts.rd3_sources317 import grams
 from scripts.rd4_sources431 import FORBID, norm, official
 
 
-def prepare(base, target):
+def prepare(
+    base, target, *, extra=(), per_topic=34, seed=18501, prefix="B", total=None
+):
     d = base / "GEO-MVP-001"
     old = d.parent / "GEO-AUTONOMOUS-RD-004"
 
@@ -100,6 +102,7 @@ def prepare(base, target):
         prior,
         next(base.glob("GEO-ENGINE-V2/10_*/sealed")),
         next(base.glob("GEO-ENGINE-V3/18_*/sealed")),
+        *extra,
     ]:
         h = read(path / "hidden-local.json")
         key = read(path / "keys-local.json")
@@ -116,7 +119,7 @@ def prepare(base, target):
         == "5e6268091ab98f0bb858f03c77fba85e23b31e49a91638e4f22d0d8ec703f79a"  # pragma: allowlist secret - public DRCD file checksum
     )
     seq = list(official(read(source), "DRCD"))
-    random.Random(18501).shuffle(seq)
+    random.Random(seed).shuffle(seq)
     stats = Counter()
     docs = []
     keys = {}
@@ -160,9 +163,9 @@ def prepare(base, target):
         put(title, t)
         scores = {k: len(re.findall(v, title * 3 + t[:500])) for k, v in groups.items()}
         sector = max(scores, key=scores.get)
-        if not scores[sector] or sum(d["sector"] == sector for d in docs) >= 34:
+        if not scores[sector] or sum(d["sector"] == sector for d in docs) >= per_topic:
             continue
-        k = f"B{len(docs) + 1:03}"
+        k = f"{prefix}{len(docs) + 1:03}"
         docs.append(
             {
                 "id": k,
@@ -177,7 +180,7 @@ def prepare(base, target):
         used.update(norm(v["query"]) for v in qs[:4])
         keys[k] = {"title": title, "source": sha(source)}
         answers[k] = {"hidden": qs[2:4], "design": qs[:2]}
-        if len(docs) == 204:
+        if len(docs) == (total or per_topic * len(groups)):
             break
     print(len(docs), stats, Counter(x["sector"] for x in docs))
     freeze(

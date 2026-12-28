@@ -1,0 +1,8 @@
+queue,model,kind,distinct_calls,tokens,seconds,not_stopped
+main,qwen25_15b,answer,1453,595508,848.9629999999852,115
+main,qwen25_15b,geo,249,59109,78.24600000002465,0
+main,qwen25_15b,plain,249,48790,100.06800000000658,0
+main,qwen3_8b,answer,126,46226,208.29099999999744,0
+supplement,qwen25_15b,answer,198,81171,138.9969999999921,25
+supplement,qwen25_15b,geo,40,9419,12.918000000001484,0
+supplement,qwen25_15b,plain,40,7523,31.34599999999773,0

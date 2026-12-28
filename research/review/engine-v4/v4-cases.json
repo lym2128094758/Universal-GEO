@@ -1,0 +1,69 @@
+{
+  "cases": 36,
+  "hidden_questions": 56,
+  "model": "qwen25_15b",
+  "sampling": "First 36 sealed IDs, descriptive only",
+  "reviews": 72,
+  "candidates": 334,
+  "unique_answer_receipts": 162,
+  "review_requests": 144,
+  "no_slot": 2,
+  "selected": {
+    "noop": 36
+  },
+  "sectors": {
+    "历史社会": 7,
+    "地理环境": 14,
+    "社会服务": 5,
+    "技术科学": 3,
+    "语言文化": 7
+  },
+  "result": {
+    "NO_OP": {
+      "strict": 9,
+      "correct": 21,
+      "changed": 0
+    },
+    "rawPlain": {
+      "strict": 8,
+      "correct": 21,
+      "changed": 20
+    },
+    "rawGEO": {
+      "strict": 10,
+      "correct": 20,
+      "changed": 24
+    },
+    "rawE06": {
+      "strict": 10,
+      "correct": 23,
+      "changed": 34
+    },
+    "V4": {
+      "strict": 9,
+      "correct": 21,
+      "changed": 0
+    }
+  },
+  "tags": {
+    "短答改善": 4,
+    "短答退化": 3,
+    "普通GEO更优": 2,
+    "原稿更优": 4,
+    "回答失败": 29,
+    "V4改善": 0,
+    "V4退化": 0,
+    "已证实误阻": 0
+  },
+  "verdicts": {
+    "rawGEO": {
+      "REVIEW_REQUIRED": 22,
+      "HARD_BLOCK": 14
+    },
+    "rawE06": {
+      "REVIEW_REQUIRED": 36
+    }
+  },
+  "human": 0,
+  "confirmed_false_blocks": "No human gold labels"
+}
