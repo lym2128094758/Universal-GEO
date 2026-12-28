@@ -1,0 +1,5 @@
+case,arm,verdict,eligible,selected,authorization
+negative,E06,REVIEW_REQUIRED,0,0,False
+negative,joint,REVIEW_REQUIRED,0,0,False
+historical,E06,REVIEW_REQUIRED,0,0,False
+historical,joint,REVIEW_REQUIRED,0,0,False

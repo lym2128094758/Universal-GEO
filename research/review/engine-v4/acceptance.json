@@ -1,0 +1,83 @@
+{
+  "version": "V4-S2",
+  "study": "V4-R1",
+  "regression": {
+    "previous": {
+      "tests": 1612,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 664.658
+    },
+    "initial": {
+      "tests": 1711,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 793.547
+    },
+    "mismatch": [
+      "src/geo/studio/web/deep3.js"
+    ],
+    "repair": {
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 3.55
+    },
+    "regression": {
+      "tests": 1741,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 688.733
+    },
+    "patch": {
+      "tests": 12,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 0.973
+    },
+    "patch_new": 12,
+    "total_distinct": 1753,
+    "missing": 0,
+    "integration": 284,
+    "browser": {
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 37.695
+    },
+    "cases": {
+      "queries": 54,
+      "candidates": 230,
+      "eligible": 66,
+      "measures": 216,
+      "seam": 54,
+      "draft": 6
+    },
+    "selected": {
+      "noop": 12,
+      "joint": 6
+    }
+  },
+  "primary": {
+    "group": "main",
+    "model": "qwen25_15b",
+    "vs": "A3",
+    "n": 260,
+    "v4": 28,
+    "baseline": 40,
+    "win": 11,
+    "loss": 23,
+    "tie": 226,
+    "p": 0.05761267291381955
+  },
+  "approval": false,
+  "production_updates": 0,
+  "additional_paid_requests": 0,
+  "release": "internal_supervised_only"
+}

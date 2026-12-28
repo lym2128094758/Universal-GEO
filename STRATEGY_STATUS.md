@@ -1,8 +1,13 @@
 # 策略与原子操作状态
 
 <!-- review:start -->
-**GEO-V4-10 · 本地 7b43d23**　离线研究。模型和新核验器不取得写入权限。
+**GEO-V4-FINAL · 本地 79103fa**　离线研究。模型和新核验器不取得写入权限。
 <!-- review:end -->
+
+## 第四代联合验收
+
+[18 条父策略](research/review/engine-v4/parents.csv) · [62 项登记](research/review/engine-v4/atoms.csv)。主组产生正文的父策略 9 条，另有 NO_OP。研究编辑不计作生产原子调度。
+
 
 **GEO-MVP-001 · ACCEPTANCE**　内部辅助试用。交接源码 4411618，工程 0.1.0，迁移 0026_studio。独立全量 1503、原 Chromium 14、补测 16 均通过，历史 1491 标识全部保留。新工作台 10 例分段完成。六引擎重算 2552 行一致，主比较未证实收益。正式语义采用 0，新增付费 0。详见 research/MVP_ACCEPTANCE.md。
 

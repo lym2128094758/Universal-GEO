@@ -52,7 +52,7 @@ for(const [j,[sector,kind,article,qs]]of data.entries()){
  await post('save','save');await p.waitForFunction(()=>document.querySelector('footer').innerText.includes('已保存 v1'));
  await deep();await p.check('#eGrant');const plan=await post('ePlan');
  const original=await v('v4Run');let result=original.body;
- assert.equal(result.original,article);assert.ok(result.diagnosis.length===qs.length);assert.ok(result.candidates.length>1);assert.equal(result.selector_version,"V4-S1");
+ assert.equal(result.original,article);assert.ok(result.diagnosis.length===qs.length);assert.ok(result.candidates.length>1);assert.equal(result.selector_version,"V4-S2");
  assert.ok(result.candidates.filter(x=>x.operation==="seam").every(x=>!x.external&&x.ranges.length===0));
  assert.ok(result.candidates.every(x=>!x.authorized_for_save&&!("prompt" in x)&&x.scores.length===qs.length));
  await p.waitForSelector('[data-act=v4View]');

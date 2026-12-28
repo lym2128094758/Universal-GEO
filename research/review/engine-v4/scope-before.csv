@@ -1,0 +1,5 @@
+case,arm,verdict,eligible,selected,authorization
+negative,E06,AUTO_PASS,1,1,False
+negative,joint,AUTO_PASS,0,0,False
+historical,E06,AUTO_PASS,1,1,False
+historical,joint,AUTO_PASS,0,0,False

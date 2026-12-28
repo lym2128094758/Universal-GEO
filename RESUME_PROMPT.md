@@ -1,5 +1,9 @@
 # Universal GEO 持续研发恢复说明
 
+## 第四代联合验收
+
+优先阅读 [V4 联合验收](research/review/engine-v4/FINAL.md)。R1、S1、S2 证据分开，禁止按测试结果调阈值。后续按既有精确白名单、全历史审计、镜像提交与远程回读机制继续。未授权的原文、原始回执和权重不得进入镜像。
+
 以 [总设计师入口](DESIGNER_START_HERE.md) 和 [审查发布规范](PUBLICATION_MANIFEST.md) 为准。阶段结束更新 stage.json 及相应证据，运行 python scripts/geo_review.py refresh，提交后经精确白名单 publish-public，核对独立 readback。
 
 1. 在正式本机工程目录读取 [总设计师报告](MASTER_REPORT.md)，再核对 [核心队列](CORE_DEVELOPMENT_QUEUE.md)、`CORE_DEVELOPMENT_QUEUE.json`、[在途任务](ACTIVE_WORK_PACKAGE.md) 与 Git 状态。优先继续已有真实证据的在途任务。

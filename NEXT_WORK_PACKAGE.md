@@ -1,5 +1,9 @@
 # 后续研发
 
+## GEO-V4-FINAL
+
+[GEO-V4-FINAL · 联合验收与独立复现](research/review/engine-v4/FINAL.md)。第十八阶段原始生成器未找到，未复现 72/300000。缺真实业务授权、真人金标、万字稿和异构模型验证，仅限人工复核试用。
+
 ## GEO-V4-10
 
 [GEO-V4-10 · 科研创新及论文实验](research/review/engine-v4/10.md)。探索结果最小 Holm p=0.171875。缺独立真实盲标，不能主张首创或普遍有效。

@@ -1,8 +1,13 @@
 # 六模块功能矩阵
 
 <!-- review:start -->
-**GEO-V4-10 · 本地 7b43d23**　离线研究。模型和新核验器不取得写入权限。
+**GEO-V4-FINAL · 本地 79103fa**　离线研究。模型和新核验器不取得写入权限。
 <!-- review:end -->
+
+## 第四代联合验收
+
+[六模块实测矩阵](research/review/engine-v4/capabilities.csv)。查询、诊断、编辑、核验、模拟、影子回滚已运行，真实客户收益和生产自动升级仍缺证据。
+
 
 [输入输出、原始子模块和流程图](SYSTEM_ARCHITECTURE.md) · [结构化矩阵](research/designer-review/system_inventory.json)。表名来自迁移，包含关联表。研究回放并不一定写这些表。各模块仍缺独立生产业务验收。
 

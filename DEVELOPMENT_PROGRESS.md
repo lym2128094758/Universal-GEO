@@ -1,7 +1,7 @@
 # 研发进度
 
 <!-- review:start -->
-**GEO-V4-10 · 本地 7b43d23**　[GEO-V4-10 · 科研创新及论文实验](research/review/engine-v4/10.md)。三个论文方案及 44 个可复算比较。优先研究操作感知核验。
+**GEO-V4-FINAL · 本地 79103fa**　[GEO-V4-FINAL · 联合验收与独立复现](research/review/engine-v4/FINAL.md)。全量 1741 项及新增 12 项通过，原 1612 个测试标识完整。260 族首题 V4 为 28 次，合规固定短答 40 次，未达到预注册优效目标。工作台 S2 已复验。
 <!-- review:end -->
 
 **GEO-MVP-001 · ACCEPTANCE**　内部辅助试用。交接源码 4411618，工程 0.1.0，迁移 0026_studio。独立全量 1503、原 Chromium 14、补测 16 均通过，历史 1491 标识全部保留。新工作台 10 例分段完成。六引擎重算 2552 行一致，主比较未证实收益。正式语义采用 0，新增付费 0。详见 research/MVP_ACCEPTANCE.md。

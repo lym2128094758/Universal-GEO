@@ -295,3 +295,4 @@ GEO-V4-07,review/engine-v4/07.md,scripts/v4_panorama.py,260 族主试验 V4 28/2
 GEO-V4-08,review/engine-v4/08.md,src/geo/studio/v4_lifecycle.py,24 族反馈回放，21 对有效增量，验证 MAE 0.12897→0.13133，已回滚并逐项比对。,离线研究,python -m pytest -q tests/unit/test_v4_lifecycle.py
 GEO-V4-09,review/engine-v4/09.md,src/geo/studio/engine_v4_api.py,Chromium 六行业 18 篇、54 问、230 份候选，6 份草稿，1 次排版确认及恢复。,离线研究,python scripts/geo_review.py check
 GEO-V4-10,review/engine-v4/10.md,scripts/v4_paper.py,三个论文方案及 44 个可复算比较。优先研究操作感知核验。,离线研究,python -m pytest -q tests/unit/test_v4_paper.py
+GEO-V4-FINAL,review/engine-v4/FINAL.md,src/geo/studio/engine_v4_scope.py,全量 1741 项及新增 12 项通过，原 1612 个测试标识完整。260 族首题 V4 为 28 次，合规固定短答 40 次，未达到预注册优效目标。工作台 S2 已复验。,离线研究,python -m pytest -q tests/unit/test_v4_scope.py

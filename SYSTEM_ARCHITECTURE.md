@@ -1,5 +1,9 @@
 # 冻结架构和工程分工
 
+## 第四代联合验收
+
+[第四代引擎](research/review/engine-v4/FINAL.md) 由 engine_v4_api 调用 engine_v4_scope.preview，经 S1 分段、冻结 R1 预览、独立 WP13 与 OAVA 回放、S2 问句适用性检查后选稿。草稿沿用原授权路径，旧版本仅供历史审查。模型回执不获得保存权限。
+
 [第九阶段两本手册](research/HISTORICAL_RESEARCH_INDEX.md)使用四个逻辑系统，生产决策、自有数据与知识、模型训练评估、独立研究发现。下图沿用 BUILD-001、002 验收矩阵的六个工程模块。生产系统的二十项原始职责另列于下，跨模块共用存储、版本和审批。箭头为数据依赖，虚线表示需经人工与授权的反馈。
 
 ```mermaid

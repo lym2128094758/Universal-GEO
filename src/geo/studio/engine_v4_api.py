@@ -12,7 +12,7 @@ from geo.studio.engine_v3_api import active
 from geo.studio.engine_v3_lab import slices, stops
 from geo.studio.engine_v4 import compile_slot, paste
 from geo.studio.engine_v4_local import machine
-from geo.studio.engine_v4_plan import expanded
+from geo.studio.engine_v4_scope import VERSION, preview
 from geo.studio.store import Conflict
 
 
@@ -191,9 +191,9 @@ def handle(store, p):
                 ),
                 None,
             )
-            result = expanded(t, qs, frozen=plan["frozen"], extra=extra)
+            result = preview(t, qs, frozen=plan["frozen"], extra=extra)
         else:
-            result = expanded(
+            result = preview(
                 t,
                 qs,
                 extra=p.get("raw"),
@@ -250,6 +250,7 @@ def handle(store, p):
         if op == "draft":
             if (
                 reason
+                or body.get("selector_version") != VERSION
                 or row["text"] == t
                 or not row["eligible"]
                 or not row["wp13"]

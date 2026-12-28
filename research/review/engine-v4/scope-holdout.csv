@@ -1,0 +1,15 @@
+case,arm,verdict,eligible,selected,authorization
+historic2,E06,REVIEW_REQUIRED,0,0,False
+historic2,joint,REVIEW_REQUIRED,0,0,False
+historic3,E06,REVIEW_REQUIRED,0,0,False
+historic3,joint,REVIEW_REQUIRED,0,0,False
+negative2,E06,REVIEW_REQUIRED,0,0,False
+negative2,joint,REVIEW_REQUIRED,0,0,False
+cap,E06,REVIEW_REQUIRED,0,0,False
+cap,joint,REVIEW_REQUIRED,0,0,False
+floor,E06,REVIEW_REQUIRED,0,0,False
+floor,joint,REVIEW_REQUIRED,0,0,False
+ceiling,E06,REVIEW_REQUIRED,0,0,False
+ceiling,joint,REVIEW_REQUIRED,0,0,False
+valid,E06,AUTO_PASS,1,1,False
+valid,joint,AUTO_PASS,0,0,False
