@@ -1,12 +1,12 @@
 {
-  "stage": "GEO-BREAKTHROUGH-001-11",
-  "baseline": "本地 c5060d9",
-  "progress": "[专项 11 · 人工标注与最小复核工作量](research/review/breakthrough001/11.md)。109 组分批盲审通过 Chromium 空白验收，可从 5 组开始。",
-  "experiments": "109 组分批盲审通过 Chromium 空白验收，可从 5 组开始。",
+  "stage": "GEO-BREAKTHROUGH-001-12",
+  "baseline": "本地 49dc95e",
+  "progress": "[专项 12 · 科研创新与第四代引擎设计输入](research/review/breakthrough001/12.md)。主终点严格引用 24→36。175 篇保留稿换历史短答为 29 胜、14 负、132 平。七方向和 25 问均有逐项证据。",
+  "experiments": "主终点严格引用 24→36。175 篇保留稿换历史短答为 29 胜、14 负、132 平。七方向和 25 问均有逐项证据。",
   "capabilities": "仅离线影子研究。保存、发布与生产权重不变。",
-  "failures": "真人评分仍为零，不能估计自然度和真实误拒。",
+  "failures": "真人金标与真实查询仍缺，商业因果和语义等价未证实。第四代仅设计。",
   "cases": "原始文章、题目、模型回执与评审映射仅保留本机。",
-  "open": "科研创新与第四代引擎设计输入",
+  "open": "联合验收后停止。等待真人金标及新授权来源，不启动第四代。",
   "modules": 6,
   "strategies": 18,
   "operations": 62

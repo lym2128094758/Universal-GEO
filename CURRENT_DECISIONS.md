@@ -1,5 +1,9 @@
 # 当前决策
 
+## GEO-BREAKTHROUGH-001-12
+
+[专项 12 · 科研创新与第四代引擎设计输入](research/review/breakthrough001/12.md)。真人金标与真实查询仍缺，商业因果和语义等价未证实。第四代仅设计。
+
 ## GEO-BREAKTHROUGH-001-11
 
 [专项 11 · 人工标注与最小复核工作量](research/review/breakthrough001/11.md)。真人评分仍为零，不能估计自然度和真实误拒。
