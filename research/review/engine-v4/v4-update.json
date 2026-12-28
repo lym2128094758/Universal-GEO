@@ -1,0 +1,29 @@
+{
+  "active": "initial",
+  "additional_pairs": 21,
+  "credits": 24,
+  "decay_trace": [
+    "S9_MONITORING",
+    "S10_DECAY_ALERT",
+    "S11_REVERIFY_OR_REVISE",
+    "S13_DORMANT_ARCHIVE"
+  ],
+  "discovery_trace": [
+    "S0_LATENT_PATTERN",
+    "S1_HYPOTHESIS",
+    "S2_CANDIDATE_DSL",
+    "S3_NOVELTY_AUDIT"
+  ],
+  "duplicates_detected": 5,
+  "increment_degraded": true,
+  "matched": 23,
+  "missing_approval": "DENIED",
+  "model_reviews_invoked": 0,
+  "old_pairs": 146,
+  "production_updates": 0,
+  "real_human_reviews": 0,
+  "retrained_pairs_after_withdrawal": 166,
+  "rollback_predictions_equal": true,
+  "validation_families": 18,
+  "withdrawn_families": 1
+}

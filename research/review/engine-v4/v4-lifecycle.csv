@@ -1,0 +1,17 @@
+scenario,fixture,industry,state,flags,kept,ewma,cusum,negative_run,production
+cold,True,industry-A,HOLD,COLD_START,0,0.0,0.0,0,False
+initial,True,industry-A,SHADOW,,5,0.1525390625,0,0,False
+negative_shift,True,industry-A,HOLD,EFFECT_DECAY,11,-0.21945776939392092,1.62,6,False
+platform_change,True,industry-A,HOLD,ALGORITHM_CHANGED,5,0.1525390625,0,0,False
+model_change,True,industry-A,HOLD,PLATFORM_MODEL_CHANGED|MODEL_VERSION_CHANGED,5,0.1525390625,0,0,False
+cross_a,True,industry-A,SHADOW,,5,0.1525390625,0,0,False
+cross_b,True,industry-B,HOLD,EFFECT_DECAY,6,-0.164404296875,1.0199999999999998,6,False
+evidence_expired,True,industry-A,HOLD,STALE_EVIDENCE,5,0.1525390625,0,0,False
+review_due,True,industry-A,HOLD,REVIEW_DUE,5,0.1525390625,0,0,False
+consent_lost,True,industry-A,HOLD,CONSENT_REVOKED|COLD_START,0,0.0,0.0,0,False
+expired_sample,True,industry-A,HOLD,COLD_START,0,0.0,0.0,0,False
+revoked_sample,True,industry-A,HOLD,COLD_START,2,0.08750000000000001,0,0,False
+paused,True,industry-A,HOLD,PAUSED,5,0.1525390625,0,0,False
+new_scope,True,industry-A,HOLD,ARTICLE_TYPE_CHANGED,5,0.1525390625,0,0,False
+parameter_change,True,industry-A,HOLD,PARAMETER_VERSION_CHANGED,5,0.1525390625,0,0,False
+revalidated_research,True,industry-A,SHADOW,,5,0.1525390625,0,0,False

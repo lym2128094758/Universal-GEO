@@ -1,5 +1,5 @@
 {
-  "latest": "260 族主试验 V4 28/260 对合规固定短答 40/260，双侧 p=0.05761。另 40 族单列，36 族双模型。",
+  "latest": "24 族反馈回放，21 对有效增量，验证 MAE 0.12897→0.13133，已回滚并逐项比对。",
   "registry": "research/EXPERIMENT_REGISTRY.csv",
   "checkpoints": 242,
   "experiments": [
@@ -53,7 +53,8 @@
     "GEO-V4-04",
     "GEO-V4-05",
     "GEO-V4-06",
-    "GEO-V4-07"
+    "GEO-V4-07",
+    "GEO-V4-08"
   ],
   "scores": "research/review/mvp001/08_experiment_results.csv",
   "method": "research/review/mvp001/16_reproduction_guide.md"
