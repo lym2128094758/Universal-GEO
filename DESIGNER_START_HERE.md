@@ -1,7 +1,7 @@
 # Universal GEO · 总设计师审查
 
 <!-- review:start -->
-**GEO-BREAKTHROUGH-001-10 · 本地 fea7aa8**　[专项 10 · 固定短答独立预注册复验](research/review/breakthrough001/10.md)。204 个新族首隐藏题严格引用 24→36，15 胜 3 负，双侧 p=.00754。
+**GEO-BREAKTHROUGH-001-11 · 本地 c5060d9**　[专项 11 · 人工标注与最小复核工作量](research/review/breakthrough001/11.md)。109 组分批盲审通过 Chromium 空白验收，可从 5 组开始。
 <!-- review:end -->
 
 系统尝试在保留原文事实和适用条件的前提下，让搜索回答更容易找到并正确引用证据。当前最值得审查的是一次实际改稿，随后检查另一道问题有没有受损。

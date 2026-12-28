@@ -282,3 +282,4 @@ GEO-BREAKTHROUGH-001-07,review/breakthrough001/07.md,scripts/bt_queries.py,前�
 GEO-BREAKTHROUGH-001-08,review/breakthrough001/08.md,scripts/bt_ceiling.py,12 族六类 54 个改稿仅 1 个联合通过。整稿答对加引用上界 17→10，实选 9。,离线研究,python -m pytest -q tests/unit/test_bt_ceiling.py
 GEO-BREAKTHROUGH-001-09,review/breakthrough001/09.md,scripts/bt_labels.py,471 个实际改稿中 395 个零收益。62 对解析缺失，96 对同输入，237 对可解析异输入平局。,离线研究,python -m pytest -q tests/unit/test_bt_labels.py
 GEO-BREAKTHROUGH-001-10,review/breakthrough001/10.md,scripts/bt_sample.py,204 个新族首隐藏题严格引用 24→36，15 胜 3 负，双侧 p=.00754。,离线研究,python -m pytest -q tests/unit/test_bt_trial.py
+GEO-BREAKTHROUGH-001-11,review/breakthrough001/11.md,scripts/bt_human.py,109 组分批盲审通过 Chromium 空白验收，可从 5 组开始。,离线研究,python -m pytest -q tests/unit/test_bt_human.py

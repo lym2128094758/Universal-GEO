@@ -1,7 +1,7 @@
 # 研发进度
 
 <!-- review:start -->
-**GEO-BREAKTHROUGH-001-10 · 本地 fea7aa8**　[专项 10 · 固定短答独立预注册复验](research/review/breakthrough001/10.md)。204 个新族首隐藏题严格引用 24→36，15 胜 3 负，双侧 p=.00754。
+**GEO-BREAKTHROUGH-001-11 · 本地 c5060d9**　[专项 11 · 人工标注与最小复核工作量](research/review/breakthrough001/11.md)。109 组分批盲审通过 Chromium 空白验收，可从 5 组开始。
 <!-- review:end -->
 
 **GEO-MVP-001 · ACCEPTANCE**　内部辅助试用。交接源码 4411618，工程 0.1.0，迁移 0026_studio。独立全量 1503、原 Chromium 14、补测 16 均通过，历史 1491 标识全部保留。新工作台 10 例分段完成。六引擎重算 2552 行一致，主比较未证实收益。正式语义采用 0，新增付费 0。详见 research/MVP_ACCEPTANCE.md。

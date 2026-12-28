@@ -1,7 +1,7 @@
 # 失败与不显著结果
 
 <!-- review:start -->
-**GEO-BREAKTHROUGH-001-10 · 本地 fea7aa8**　其他三项未通过 Holm。8B 与历史 CMRC 各 24 族，未证实泛化。
+**GEO-BREAKTHROUGH-001-11 · 本地 c5060d9**　真人评分仍为零，不能估计自然度和真实误拒。
 <!-- review:end -->
 
 |观察|可复查的证据|边界|

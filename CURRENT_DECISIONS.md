@@ -1,5 +1,9 @@
 # 当前决策
 
+## GEO-BREAKTHROUGH-001-11
+
+[专项 11 · 人工标注与最小复核工作量](research/review/breakthrough001/11.md)。真人评分仍为零，不能估计自然度和真实误拒。
+
 ## GEO-BREAKTHROUGH-001-10
 
 [专项 10 · 固定短答独立预注册复验](research/review/breakthrough001/10.md)。其他三项未通过 Holm。8B 与历史 CMRC 各 24 族，未证实泛化。
