@@ -284,3 +284,4 @@ GEO-BREAKTHROUGH-001-09,review/breakthrough001/09.md,scripts/bt_labels.py,471 �
 GEO-BREAKTHROUGH-001-10,review/breakthrough001/10.md,scripts/bt_sample.py,204 个新族首隐藏题严格引用 24→36，15 胜 3 负，双侧 p=.00754。,离线研究,python -m pytest -q tests/unit/test_bt_trial.py
 GEO-BREAKTHROUGH-001-11,review/breakthrough001/11.md,scripts/bt_human.py,109 组分批盲审通过 Chromium 空白验收，可从 5 组开始。,离线研究,python -m pytest -q tests/unit/test_bt_human.py
 GEO-BREAKTHROUGH-001-12,review/breakthrough001/12.md,scripts/bt_synthesis.py,主终点严格引用 24→36。175 篇保留稿换历史短答为 29 胜、14 负、132 平。七方向和 25 问均有逐项证据。,离线研究,python -m pytest -q tests/unit/test_bt_synthesis.py
+GEO-V4-00,review/engine-v4/00.md,scripts/v4_baseline.py,核准历史 1612 个测试 ID、2253 份不同候选和 204 族引用 24→36。,离线研究,python -m pytest -q tests/unit/test_v4_baseline.py

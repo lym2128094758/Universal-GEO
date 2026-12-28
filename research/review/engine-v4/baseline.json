@@ -1,0 +1,59 @@
+{
+  "qwen25_15b": {
+    "n": 204,
+    "original": 24,
+    "fixed": 36,
+    "win": 15,
+    "loss": 3,
+    "tie": 186,
+    "p": 0.007537841796875
+  },
+  "qwen3_8b": {
+    "n": 24,
+    "original": 5,
+    "fixed": 7,
+    "win": 2,
+    "loss": 0,
+    "tie": 22,
+    "p": 0.5
+  },
+  "cmrc": {
+    "n": 24,
+    "original": 4,
+    "fixed": 7,
+    "win": 3,
+    "loss": 0,
+    "tie": 21,
+    "p": 0.25
+  },
+  "funnel": {
+    "raw": 2605,
+    "unique": 2253,
+    "joint": 21,
+    "rank": 16,
+    "positive": 5
+  },
+  "safe_proved": {
+    "joint": 25,
+    "operation": 285,
+    "nli": 169
+  },
+  "mae": {
+    "zero": 0.11464968152866242,
+    "hierarchical": 0.15275052403870887,
+    "multi": 0.1524021389242501
+  },
+  "wp13": 382,
+  "structure": 943,
+  "families": 180,
+  "edited": 5,
+  "uncertain_review": 150,
+  "danger_block": 300,
+  "reviews": 109,
+  "original_human_votes": 0,
+  "retrieval_rows": 56610,
+  "retrieval_zero": 54479,
+  "strategies": 18,
+  "atoms": 62,
+  "engines": 6
+}

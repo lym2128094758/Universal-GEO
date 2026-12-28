@@ -1,7 +1,7 @@
 # 研发进度
 
 <!-- review:start -->
-**GEO-BREAKTHROUGH-001 · 联合验收 · 本地 d2202633**　[专项结果与 25 问](research/review/breakthrough001/12.md) · [联合验收](research/review/breakthrough001/README.md)。全量 1612 通过，历史 1593 项无缺失，新增 19 项。
+**GEO-V4-00 · 本地 f381423**　[GEO-V4-00 · 历史工程与第十八阶段研究审计](research/review/engine-v4/00.md)。核准历史 1612 个测试 ID、2253 份不同候选和 204 族引用 24→36。
 <!-- review:end -->
 
 **GEO-MVP-001 · ACCEPTANCE**　内部辅助试用。交接源码 4411618，工程 0.1.0，迁移 0026_studio。独立全量 1503、原 Chromium 14、补测 16 均通过，历史 1491 标识全部保留。新工作台 10 例分段完成。六引擎重算 2552 行一致，主比较未证实收益。正式语义采用 0，新增付费 0。详见 research/MVP_ACCEPTANCE.md。

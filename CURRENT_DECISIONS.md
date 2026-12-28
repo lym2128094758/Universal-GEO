@@ -1,5 +1,9 @@
 # 当前决策
 
+## GEO-V4-00
+
+[GEO-V4-00 · 历史工程与第十八阶段研究审计](research/review/engine-v4/00.md)。冻结旧面板不作新留出，前轮 109 组仍无真人评分。
+
 ## GEO-BREAKTHROUGH-001-12
 
 [专项 12 · 科研创新与第四代引擎设计输入](research/review/breakthrough001/12.md)。真人金标与真实查询仍缺，商业因果和语义等价未证实。第四代仅设计。

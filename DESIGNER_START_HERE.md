@@ -1,7 +1,7 @@
 # Universal GEO · 总设计师审查
 
 <!-- review:start -->
-**GEO-BREAKTHROUGH-001 · 联合验收 · 本地 d2202633**　[专项结果与 25 问](research/review/breakthrough001/12.md) · [联合验收](research/review/breakthrough001/README.md)。全量 1612 通过，历史 1593 项无缺失，新增 19 项。
+**GEO-V4-00 · 本地 f381423**　[GEO-V4-00 · 历史工程与第十八阶段研究审计](research/review/engine-v4/00.md)。核准历史 1612 个测试 ID、2253 份不同候选和 204 族引用 24→36。
 <!-- review:end -->
 
 系统尝试在保留原文事实和适用条件的前提下，让搜索回答更容易找到并正确引用证据。当前最值得审查的是一次实际改稿，随后检查另一道问题有没有受损。
