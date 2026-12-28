@@ -1,0 +1,17 @@
+mode,arm,n,hit,correct,adopted,parsed,quote_without_use,attribution_error,wrong_source,abstain
+content,A0,12,12,5,5,11,6,0,0,0
+content,A3,12,12,5,5,12,7,0,0,0
+extra,A0,12,6,2,2,12,8,2,0,0
+extra,A3,12,9,3,3,12,7,2,0,0
+fixed,A0,12,5,1,1,12,8,3,0,0
+fixed,A3,12,3,2,0,12,4,7,0,0
+fusion,A0,12,5,1,1,12,10,1,0,0
+fusion,A3,12,7,2,2,12,5,5,0,0
+negative,A0,12,0,0,0,7,7,0,0,0
+negative,A3,12,0,0,0,10,8,2,0,0
+replace,A0,12,5,1,1,12,8,3,0,0
+replace,A3,12,3,3,0,11,5,4,0,0
+requery,A0,12,6,2,2,12,8,2,0,0
+requery,A3,12,9,3,3,12,7,2,0,0
+short,A0,12,1,1,1,11,8,2,0,0
+short,A3,12,3,2,2,12,10,0,0,0

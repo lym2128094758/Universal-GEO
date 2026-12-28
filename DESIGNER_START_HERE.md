@@ -1,7 +1,7 @@
 # Universal GEO · 总设计师审查
 
 <!-- review:start -->
-**GEO-BREAKTHROUGH-001-03 · 本地 223476a**　[专项 03 · 固定短答作用机制与独立消融](research/review/breakthrough001/03.md)。24 族 504 项消融。仅换行严格引用 6，固定短答 5，原稿 1。
+**GEO-BREAKTHROUGH-001-04 · 本地 5e71010**　[专项 04 · 检索阶段与生成阶段的收益分解](research/review/breakthrough001/04.md)。12 族 192 项分解。重新检索的引用从 2 到 3，仅加答字标签为 5 到 5。
 <!-- review:end -->
 
 系统尝试在保留原文事实和适用条件的前提下，让搜索回答更容易找到并正确引用证据。当前最值得审查的是一次实际改稿，随后检查另一道问题有没有受损。

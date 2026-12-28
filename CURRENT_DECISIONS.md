@@ -1,5 +1,9 @@
 # 当前决策
 
+## GEO-BREAKTHROUGH-001-04
+
+[专项 04 · 检索阶段与生成阶段的收益分解](research/review/breakthrough001/04.md)。两臂各 12 道合成无答案题均未按协议拒答。
+
 ## GEO-BREAKTHROUGH-001-03
 
 [专项 03 · 固定短答作用机制与独立消融](research/review/breakthrough001/03.md)。小样本结果不能确证词面或邻近的独立因果效应。
