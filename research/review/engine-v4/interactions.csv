@@ -1,0 +1,7 @@
+first,second,first_gate,second_gate,whole,eligible,release
+entity,E06,REVIEW,PASS,REVIEW,False,False
+parameter,table,BLOCK,BLOCK,BLOCK,False,False
+evidence,bullet,BLOCK,BLOCK,BLOCK,False,False
+conditional_qa,lead,PASS,REVIEW,REVIEW,False,False
+section,index,REVIEW,BLOCK,BLOCK,False,False
+multi,lead,BLOCK,REVIEW,BLOCK,False,False

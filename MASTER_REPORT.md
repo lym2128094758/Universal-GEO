@@ -1,7 +1,7 @@
 # Universal GEO 总设计师报告
 
 <!-- review:start -->
-**GEO-V4-03 · 本地 8ff8ffa**　[GEO-V4-03 · 固定短答作用机制及有效策略工程](research/review/engine-v4/03.md)。12 族因子实验首隐藏题原稿 1/12、短答 4/12。260 族选稿均保留原稿。
+**GEO-V4-04 · 本地 f8914e8**　[GEO-V4-04 · 多策略组合与多目标稳健决策](research/review/engine-v4/04.md)。24 族真实正文规划，两步比贪心多选 1 族。新分段路径另 18 族有 8 族入选。
 <!-- review:end -->
 
 **GEO-MVP-001 · ACCEPTANCE**　内部辅助试用。交接源码 4411618，工程 0.1.0，迁移 0026_studio。独立全量 1503、原 Chromium 14、补测 16 均通过，历史 1491 标识全部保留。新工作台 10 例分段完成。六引擎重算 2552 行一致，主比较未证实收益。正式语义采用 0，新增付费 0。详见 research/MVP_ACCEPTANCE.md。

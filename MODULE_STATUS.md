@@ -1,7 +1,7 @@
 # 六模块功能矩阵
 
 <!-- review:start -->
-**GEO-V4-03 · 本地 8ff8ffa**　离线研究。模型和新核验器不取得写入权限。
+**GEO-V4-04 · 本地 f8914e8**　离线研究。模型和新核验器不取得写入权限。
 <!-- review:end -->
 
 [输入输出、原始子模块和流程图](SYSTEM_ARCHITECTURE.md) · [结构化矩阵](research/designer-review/system_inventory.json)。表名来自迁移，包含关联表。研究回放并不一定写这些表。各模块仍缺独立生产业务验收。
