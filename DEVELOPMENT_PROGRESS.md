@@ -1,7 +1,7 @@
 # 研发进度
 
 <!-- review:start -->
-**GEO-ENGINE-V2-A · 本地 3f4ca6e**　工作台增加可追溯草稿和受限原句问答复核。通用语义审批仍关闭。[V2 交付边界](research/review/engine-v2-a/README.md)
+**GEO-ENGINE-V2-B · 本地 a7aa815**　原句及段落问答进入扩展研究池。[留出与回放](research/review/engine-v2-b/README.md)
 <!-- review:end -->
 
 **GEO-MVP-001 · ACCEPTANCE**　内部辅助试用。交接源码 4411618，工程 0.1.0，迁移 0026_studio。独立全量 1503、原 Chromium 14、补测 16 均通过，历史 1491 标识全部保留。新工作台 10 例分段完成。六引擎重算 2552 行一致，主比较未证实收益。正式语义采用 0，新增付费 0。详见 research/MVP_ACCEPTANCE.md。

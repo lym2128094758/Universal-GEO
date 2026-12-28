@@ -1,10 +1,10 @@
 {
-  "stage": "GEO-ENGINE-V2-A",
-  "baseline": "本地 3f4ca6e",
-  "progress": "工作台增加可追溯草稿和受限原句问答复核。通用语义审批仍关闭。[V2 交付边界](research/review/engine-v2-a/README.md)",
-  "experiments": "95 族答对与严格引用分别为新版 25/10、原稿 22/8、固定短答 24/9。四项差异均未证实。[实验与复算](research/review/engine03/README.md)",
-  "capabilities": "119 个计划触达 4 项操作，研究映射与正式执行分列。[18 策略](research/review/core002/strategies.csv) · [62 操作](research/review/core002/operations.csv)",
-  "failures": "千问回包句末标点缺失被拦截。真实审批体系、跨段语义和客户采用未验收。",
+  "stage": "GEO-ENGINE-V2-B",
+  "baseline": "本地 a7aa815",
+  "progress": "原句及段落问答进入扩展研究池。[留出与回放](research/review/engine-v2-b/README.md)",
+  "experiments": "回放 95 族，另封存 30 族与独立评估 120 族。候选数与作答收益分别评价。",
+  "capabilities": "120 族中 95 族有至少三份不同正文，但入排只覆盖问答一种操作映射。",
+  "failures": "前移和摘要无入排，双槽无通过。未验证自动审批或商业效果。",
   "cases": "24 篇虚构用例，另以隔离身份通过浏览器演练审批、导出和恢复。没有取得真实人工结论。",
-  "open": "分离安全候选生成与模型收益，避免将覆盖代理当成真正作答。"
+  "open": "核对冻结选择后的逐题收益，并单列三种计数口径。"
 }

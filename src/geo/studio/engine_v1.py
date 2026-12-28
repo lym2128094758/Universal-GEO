@@ -20,6 +20,7 @@ from geo.studio.engine_constraints import boundaries, validated_edit
 from geo.studio.engine_delivery import change, export_file, instructions, proof
 from geo.studio.engine_shadow import advise
 from geo.studio.mvp_api import conflicts, layout
+from geo.studio.pool_v2 import additions, diagnose
 from geo.studio.rd4_workbench import eligible, strict
 from geo.studio.store import Conflict
 
@@ -104,7 +105,9 @@ def compile_plan(doc, ctx, protected, goal, external):
         "reasons": reasons,
         "external": share,
         "scope": ctx["scope"],
-        "version": 1,
+        "version": 2,
+        "format": doc["format"],
+        "diagnosis": diagnose(t, qs),
         "retained": t,
         "inventory": facts(t),
         "state": "OPEN",
@@ -303,6 +306,48 @@ def deterministic(plan, ticket):
         a = v["patch"]["start"]
         p = patch(t, a, a, "\n\n", "SPLIT_PARAGRAPH", "仅分段")
         rows.append(evaluate(plan, replay(t, p), [p], "layout"))
+    if (
+        plan.get("version") == 2
+        and not plan["frozen"]
+        and len(selected) == len(plan["actions"])
+    ):
+        seen = {x["text"] for x in rows}
+        for z in additions(t, plan["queries"], plan["format"]):
+            if z["text"] in seen or z["name"].startswith(("lead", "summary")):
+                continue
+            # Only previously confirmed source slots can be assembled.
+            if z["name"] == "two_slots" and len(selected) == 2:
+                rebuilt = t
+                for u in sorted(selected, key=lambda u: u["span"][0], reverse=True):
+                    a, b = u["span"]
+                    rebuilt = (
+                        rebuilt[:a]
+                        + "\n\n问："
+                        + u["query"]
+                        + "\n答："
+                        + u["text"]
+                        + "\n\n"
+                        + rebuilt[b:]
+                    )
+                if rebuilt == z["text"]:
+                    rows.append(evaluate(plan, rebuilt, [z["patch"]], "两处独立问答"))
+        for u in selected:
+            a, b = u["block_span"]
+            block = t[a:b]
+            if (
+                block == u["text"]
+                or len(block) > 900
+                or u["query"] in t
+                or re.search(r"[<>\x60|\[\]]", block + u["query"])
+                or plan["format"] == "html"
+            ):
+                continue
+            proposal = "\n\n问：" + u["query"] + "\n答：" + block + "\n\n"
+            p = patch(t, a, b, proposal, "QUESTION_ANSWER", "段落问答")
+            body = replay(t, p)
+            if body not in seen and replay(body, p, undo=True) == t:
+                seen.add(body)
+                rows.append(evaluate(plan, body, [p], "段落问答（仅预览）"))
     return rows
 
 

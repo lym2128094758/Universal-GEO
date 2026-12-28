@@ -65,6 +65,7 @@ export async function deepPage(c) {
   function drawPlan(){
     ticket=null;step=null;$("#eResults").replaceChildren();$("#eTicket").replaceChildren();
     $("#eActions").innerHTML=hint("版本 "+plan.revision+" · "+plan.state+" · "+(plan.external?"允许最小片段交接":"仅本机处理")+" · "+plan.reasons.join("，"))+
+     (plan.diagnosis?details("段落、句子和问题定位",plan.diagnosis):"")+
      (plan.state==="OPEN"&&plan.actions.length?plan.actions.map((u,i)=>'<label><input type=checkbox class=eSlot checked value="'+h(u.slot)+'">第 '+(i+1)+' 步 · '+h(u.operation)+' · '+h(u.query)+'</label>'+c.pre(u.text)+hint(u.why+" · "+u.cost+" 字 · "+u.risk)+details("定位和事实限制",{字节:u.bytes,条件:u.locks})).join("")+bar(select("eMode",["保真","语义","结构"]),select("eStyle",["专业","简洁","分段","结构化","修订"]),primary("eTicket","确认所选动作"),btn("eKeep","保留原稿")):"")+
      (["SAVED_LAYOUT","SAVED_REVIEWED"].includes(plan.state)?bar(btn("eFinal","导出版本记录"),select("eFmt",["docx","md","txt"]),btn("eDownload","导出确认稿"),btn("eRestore","恢复原稿")):"")+
      (plan.state!=="REVOKED"?btn("eRevoke","撤销此任务授权"):"");

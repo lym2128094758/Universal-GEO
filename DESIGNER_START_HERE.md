@@ -1,7 +1,7 @@
 # Universal GEO · 总设计师审查
 
 <!-- review:start -->
-**GEO-ENGINE-V2-A · 本地 3f4ca6e**　工作台增加可追溯草稿和受限原句问答复核。通用语义审批仍关闭。[V2 交付边界](research/review/engine-v2-a/README.md)
+**GEO-ENGINE-V2-B · 本地 a7aa815**　原句及段落问答进入扩展研究池。[留出与回放](research/review/engine-v2-b/README.md)
 <!-- review:end -->
 
 系统尝试在保留原文事实和适用条件的前提下，让搜索回答更容易找到并正确引用证据。当前最值得审查的是一次实际改稿，随后检查另一道问题有没有受损。

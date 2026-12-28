@@ -1,0 +1,212 @@
+[
+  {
+    "id": "A1",
+    "title": "建立正式人工审核工作流",
+    "depends": "基线复算、授权与版本",
+    "state": "PARTIAL",
+    "evidence": [
+      "research/review/engine-v2-a/README.md"
+    ],
+    "reason": "Studio 保存原句问答通过隔离演练，未连通生产审批服务"
+  },
+  {
+    "id": "A2",
+    "title": "完整文章编辑器",
+    "depends": "基线复算、授权与版本",
+    "state": "PARTIAL",
+    "evidence": [
+      "research/review/engine-v2-a/README.md"
+    ],
+    "reason": "全文对比、逐行恢复、草稿重开，复杂跨段对齐未验收"
+  },
+  {
+    "id": "A3",
+    "title": "建立四种执行方式",
+    "depends": "基线复算、授权与版本",
+    "state": "PARTIAL",
+    "evidence": [
+      "research/review/engine-v2-a/README.md"
+    ],
+    "reason": "本机模型被拦截，手动片段和确定性回放通过，全文外发关闭"
+  },
+  {
+    "id": "A4",
+    "title": "专业优化指令编译器",
+    "depends": "基线复算、授权与版本",
+    "state": "PARTIAL",
+    "evidence": [
+      "research/review/engine-v2-a/README.md"
+    ],
+    "reason": "五种指令样式，未接入客户事实库与平台定制"
+  },
+  {
+    "id": "A5",
+    "title": "三种优化强度",
+    "depends": "基线复算、授权与版本",
+    "state": "PARTIAL",
+    "evidence": [
+      "research/review/engine-v2-a/README.md"
+    ],
+    "reason": "三档指令，写入仍共用更严的原句门禁"
+  },
+  {
+    "id": "A6",
+    "title": "最终文章导出",
+    "depends": "基线复算、授权与版本",
+    "state": "PARTIAL",
+    "evidence": [
+      "research/review/engine-v2-a/README.md"
+    ],
+    "reason": "TXT、MD、DOCX 回读通过，原生表格、PDF 和完整报告导出未验收"
+  },
+  {
+    "id": "A7",
+    "title": "第一轮独立验收",
+    "depends": "基线复算、授权与版本",
+    "state": "PARTIAL",
+    "evidence": [
+      "research/review/engine-v2-a/README.md"
+    ],
+    "reason": "24 篇离线处理与代表性浏览器演练，未逐篇人工签审"
+  },
+  {
+    "id": "B1",
+    "title": "重新审计18条策略与62项原子操作",
+    "depends": "A 轮核验与候选指纹",
+    "state": "PARTIAL",
+    "evidence": [
+      "research/review/engine-v2-b/README.md"
+    ],
+    "reason": "18/62 定义、历史漏斗和三队列已核对，生命周期未逐项实测"
+  },
+  {
+    "id": "B2",
+    "title": "优先打通12类核心策略",
+    "depends": "A 轮核验与候选指纹",
+    "state": "PARTIAL",
+    "evidence": [
+      "research/review/engine-v2-b/README.md"
+    ],
+    "reason": "三类研究映射，一类入排，未激活十二类"
+  },
+  {
+    "id": "B3",
+    "title": "建立多层文章诊断",
+    "depends": "A 轮核验与候选指纹",
+    "state": "PARTIAL",
+    "evidence": [
+      "research/review/engine-v2-b/README.md"
+    ],
+    "reason": "已定位段落与信号，术语和有效性仍不完整"
+  },
+  {
+    "id": "B4",
+    "title": "多样化候选生成",
+    "depends": "A 轮核验与候选指纹",
+    "state": "PARTIAL",
+    "evidence": [
+      "research/review/engine-v2-b/README.md"
+    ],
+    "reason": "问答宽度增加，实质跨策略多样性不足"
+  },
+  {
+    "id": "B5",
+    "title": "策略组合和顺序优化",
+    "depends": "A 轮核验与候选指纹",
+    "state": "PARTIAL",
+    "evidence": [
+      "research/review/engine-v2-b/README.md"
+    ],
+    "reason": "重复题防护已加，双槽零通过，八种组合未闭合"
+  },
+  {
+    "id": "B6",
+    "title": "文章事实与语义关系验证",
+    "depends": "A 轮核验与候选指纹",
+    "state": "PARTIAL",
+    "evidence": [
+      "research/review/engine-v2-b/README.md"
+    ],
+    "reason": "新增危险对照，缺独立人工安全样本"
+  },
+  {
+    "id": "B7",
+    "title": "多候选能力验收",
+    "depends": "A 轮核验与候选指纹",
+    "state": "PARTIAL",
+    "evidence": [
+      "research/review/engine-v2-b/README.md"
+    ],
+    "reason": "95 回放和 120 留出实测，为百科主题非商业行业"
+  },
+  {
+    "id": "C1",
+    "title": "历史数据仓库恢复",
+    "depends": "B 轮适用性与候选去重",
+    "state": "PENDING",
+    "evidence": []
+  },
+  {
+    "id": "C2",
+    "title": "训练数据质量与隔离",
+    "depends": "B 轮适用性与候选去重",
+    "state": "PENDING",
+    "evidence": []
+  },
+  {
+    "id": "C3",
+    "title": "M01查询意图识别模型",
+    "depends": "B 轮适用性与候选去重",
+    "state": "PENDING",
+    "evidence": []
+  },
+  {
+    "id": "C4",
+    "title": "M02文章问题诊断模型",
+    "depends": "B 轮适用性与候选去重",
+    "state": "PENDING",
+    "evidence": []
+  },
+  {
+    "id": "C5",
+    "title": "M03策略适用性模型",
+    "depends": "B 轮适用性与候选去重",
+    "state": "PENDING",
+    "evidence": []
+  },
+  {
+    "id": "C6",
+    "title": "M04第二代收益预测模型",
+    "depends": "B 轮适用性与候选去重",
+    "state": "PENDING",
+    "evidence": []
+  },
+  {
+    "id": "C7",
+    "title": "M05第二代候选排序模型",
+    "depends": "B 轮适用性与候选去重",
+    "state": "PENDING",
+    "evidence": []
+  },
+  {
+    "id": "C8",
+    "title": "M06至M10后续能力",
+    "depends": "B 轮适用性与候选去重",
+    "state": "PENDING",
+    "evidence": []
+  },
+  {
+    "id": "C9",
+    "title": "实验反馈与自主学习",
+    "depends": "B 轮适用性与候选去重",
+    "state": "PENDING",
+    "evidence": []
+  },
+  {
+    "id": "C10",
+    "title": "策略生命周期",
+    "depends": "B 轮适用性与候选去重",
+    "state": "PENDING",
+    "evidence": []
+  }
+]

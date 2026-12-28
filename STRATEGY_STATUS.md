@@ -1,7 +1,7 @@
 # 策略与原子操作状态
 
 <!-- review:start -->
-**GEO-ENGINE-V2-A · 本地 3f4ca6e**　119 个计划触达 4 项操作，研究映射与正式执行分列。[18 策略](research/review/core002/strategies.csv) · [62 操作](research/review/core002/operations.csv)
+**GEO-ENGINE-V2-B · 本地 a7aa815**　120 族中 95 族有至少三份不同正文，但入排只覆盖问答一种操作映射。
 <!-- review:end -->
 
 **GEO-MVP-001 · ACCEPTANCE**　内部辅助试用。交接源码 4411618，工程 0.1.0，迁移 0026_studio。独立全量 1503、原 Chromium 14、补测 16 均通过，历史 1491 标识全部保留。新工作台 10 例分段完成。六引擎重算 2552 行一致，主比较未证实收益。正式语义采用 0，新增付费 0。详见 research/MVP_ACCEPTANCE.md。
