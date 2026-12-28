@@ -1,5 +1,9 @@
 # 当前决策
 
+## GEO-ENGINE-V3-C
+
+第三代 A、B 已独立回读。C 完成训练、跨引擎复验及空白盲审流程。[总设计师三十问](research/review/engine-v3-c/answers.md) · [实验报告](research/review/engine-v3-c/README.md)。
+
 ## GEO-ENGINE-V3-B
 
 策略实验室已接入本机工作台，按原始版本诊断、执行、比较并恢复。详见[实验室记录](research/review/engine-v3-b/README.md)。

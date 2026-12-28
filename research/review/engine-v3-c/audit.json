@@ -1,0 +1,18 @@
+{
+  "bodies": 591,
+  "response_keys": 433,
+  "new_keys": 158,
+  "development_status": {
+    "original": 120,
+    "observed_zero": 333,
+    "positive": 40,
+    "unparsed": 78,
+    "negative": 20
+  },
+  "blind_keys": 838,
+  "main_groups": 180,
+  "development_groups": 120,
+  "new_labels_in_fit": 0,
+  "weights_promoted": false,
+  "cold_replay": "7 training tables and 7 endpoint tables SHA256 equal"
+}

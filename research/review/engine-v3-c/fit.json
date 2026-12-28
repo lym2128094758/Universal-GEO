@@ -1,0 +1,30 @@
+{
+  "rows": 591,
+  "families": 120,
+  "arms": {
+    "ORIGINAL": 120,
+    "QA": 438,
+    "LEAD": 24,
+    "BIND": 9
+  },
+  "methods_per_family": {
+    "2": 91,
+    "1": 10,
+    "3": 18,
+    "4": 1
+  },
+  "labels": {
+    "0.0": 395,
+    "0.5": 26,
+    "-0.5": 18,
+    "1.0": 26,
+    "-1.0": 6
+  },
+  "pairs": 245,
+  "ties": 1092,
+  "missed": 57,
+  "ece": 0.04958096119183466,
+  "state": "SHADOW",
+  "production_updates": 0,
+  "paid_calls": 0
+}

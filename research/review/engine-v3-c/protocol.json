@@ -1,0 +1,30 @@
+{
+  "analysis": "10 two-sided exact paired signs, Holm 0.05, paired percentile bootstrap 10000 seed 73027. Sensitivity parsed pairs only. MDE normal 80%. No post-hoc replacement.",
+  "comparisons": [
+    [
+      "V3",
+      "A0"
+    ],
+    [
+      "V3",
+      "A3"
+    ],
+    [
+      "V3",
+      "A7"
+    ],
+    [
+      "V3",
+      "rawA2"
+    ],
+    [
+      "A7",
+      "A0"
+    ]
+  ],
+  "n": 180,
+  "primary": "first hidden natural query, Qwen2.5 1.5B GE-02 paragraph 256, two cyclic same-topic competitors, parsed failure counts as zero; adopted (strict citation) and correct, paired by family",
+  "secondary": "gated ordinary A2, A4, second available hidden, first two per topic Qwen3 8B, six engine retrieval only first two/topic. No business interpretation.",
+  "source": "DRCD",
+  "version": 1
+}

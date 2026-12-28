@@ -1,0 +1,5 @@
+task,recommended_minimum,unit,independent_review,reason
+M01,50,per intent incl ambiguous,2,rare and overlapping intent classes
+M02,50,positive and negative per defect,2,sentence evidence and scope needed
+M03,50,families per feasible method pair,2,observed model response is not suitability
+M04-M05,100,non-ties per major method pair,2,low event support and ranking noise

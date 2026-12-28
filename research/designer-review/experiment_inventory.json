@@ -1,5 +1,5 @@
 {
-  "latest": "18 例生成 372 份预览，按正文去重余 308，进入研究排序 20。一个案例可比较四条组合路径，交互均为零。",
+  "latest": "新 180 族，原稿、固定短答、V2、V3、普通 GEO 原始输出严格引用依次为 20、34、26、20、23。十项主要检验均未通过 Holm 校正。",
   "registry": "research/EXPERIMENT_REGISTRY.csv",
   "checkpoints": 242,
   "experiments": [
@@ -32,7 +32,8 @@
     "GEO-ENGINE-02",
     "GEO-ENGINE-03",
     "GEO-ENGINE-V3-A",
-    "GEO-ENGINE-V3-B"
+    "GEO-ENGINE-V3-B",
+    "GEO-ENGINE-V3-C"
   ],
   "scores": "research/review/mvp001/08_experiment_results.csv",
   "method": "research/review/mvp001/16_reproduction_guide.md"

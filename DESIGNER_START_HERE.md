@@ -1,7 +1,7 @@
 # Universal GEO · 总设计师审查
 
 <!-- review:start -->
-**GEO-ENGINE-V3-B · 本地 9c90920**　策略实验室已接入本机工作台，按原始版本诊断、执行、比较并恢复。详见[实验室记录](research/review/engine-v3-b/README.md)。
+**GEO-ENGINE-V3-C · 本地 64f9675**　第三代 A、B 已独立回读。C 完成训练、跨引擎复验及空白盲审流程。[总设计师三十问](research/review/engine-v3-c/answers.md) · [实验报告](research/review/engine-v3-c/README.md)。
 <!-- review:end -->
 
 系统尝试在保留原文事实和适用条件的前提下，让搜索回答更容易找到并正确引用证据。当前最值得审查的是一次实际改稿，随后检查另一道问题有没有受损。

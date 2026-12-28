@@ -1,0 +1,88 @@
+{
+  "stage": "GEO-ENGINE-V3-C",
+  "tasks": [
+    {
+      "id": "C1",
+      "title": "正式建立训练数据生产机制",
+      "state": "PARTIAL",
+      "reason": "60 个历史试验族键，120 族开发快照。旧零值无法全部归因。",
+      "evidence": [
+        "research/review/engine-v3-c/README.md"
+      ]
+    },
+    {
+      "id": "C2",
+      "title": "建立四层收益标签",
+      "state": "PARTIAL",
+      "reason": "分层记录文章、检索、回答及留空业务字段，缺真实业务标签。",
+      "evidence": [
+        "research/review/engine-v3-c/README.md"
+      ]
+    },
+    {
+      "id": "C3",
+      "title": "M01至M03专业模型修订",
+      "state": "PARTIAL",
+      "reason": "重训三类模型，弱标及多方法机会仍不足。",
+      "evidence": [
+        "research/review/engine-v3-c/README.md"
+      ]
+    },
+    {
+      "id": "C4",
+      "title": "M04第三代收益预测",
+      "state": "VERIFIED",
+      "reason": "实测十项基线与预测器，MAE 未胜恒零。",
+      "evidence": [
+        "research/review/engine-v3-c/README.md"
+      ]
+    },
+    {
+      "id": "C5",
+      "title": "M05第三代候选排序",
+      "state": "PARTIAL",
+      "reason": "245 个非平局对，成对树不及固定短答，LambdaMART 支持不足。",
+      "evidence": [
+        "research/review/engine-v3-c/README.md"
+      ]
+    },
+    {
+      "id": "C6",
+      "title": "策略生命周期与模型反馈",
+      "state": "PARTIAL",
+      "reason": "重演带时间增量及回滚，真实入训为零。",
+      "evidence": [
+        "research/review/engine-v3-c/README.md"
+      ]
+    },
+    {
+      "id": "C7",
+      "title": "跨模型与跨引擎独立复验",
+      "state": "VERIFIED",
+      "reason": "新 180 族、两种本机千问、六种检索引擎。单一自然来源。",
+      "evidence": [
+        "research/review/engine-v3-c/README.md"
+      ]
+    },
+    {
+      "id": "C8",
+      "title": "平台偏好与算法变化适应",
+      "state": "PARTIAL",
+      "reason": "540 条模拟检索观测，位置偏好仅模拟排序。",
+      "evidence": [
+        "research/review/engine-v3-c/README.md"
+      ]
+    },
+    {
+      "id": "C9",
+      "title": "独立人工评审与学习入口",
+      "state": "VERIFIED",
+      "reason": "102 组本机盲审，多人隔离与恢复验证，无代填。",
+      "evidence": [
+        "research/review/engine-v3-c/README.md"
+      ]
+    }
+  ],
+  "production_promotion": false,
+  "paid_calls": 0
+}

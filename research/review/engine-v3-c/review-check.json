@@ -1,0 +1,16 @@
+{
+  "groups": 102,
+  "sizes": [
+    5,
+    10,
+    30,
+    102
+  ],
+  "resume": true,
+  "independent": true,
+  "export_import": true,
+  "blank": true,
+  "ratings": 0,
+  "errors": [],
+  "requests": []
+}
