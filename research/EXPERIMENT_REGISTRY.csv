@@ -276,3 +276,4 @@ GEO-BREAKTHROUGH-001-01,review/breakthrough001/01.md,scripts/bt_history.py,四�
 GEO-BREAKTHROUGH-001-02,review/breakthrough001/02.md,scripts/bt_funnel.py,180 族中 155 族无联合合格稿，4 族无定位，5 族代理下降，11 族收益为零，5 族实改。,离线研究,python -m pytest -q tests/unit/test_bt_funnel.py
 GEO-BREAKTHROUGH-001-03,review/breakthrough001/03.md,scripts/bt_ablation.py,24 族 504 项消融。仅换行严格引用 6，固定短答 5，原稿 1。,离线研究,python -m pytest -q tests/unit/test_bt_ablation.py
 GEO-BREAKTHROUGH-001-04,review/breakthrough001/04.md,scripts/bt_layers.py,12 族 192 项分解。重新检索的引用从 2 到 3，仅加答字标签为 5 到 5。,离线研究,python -m pytest -q tests/unit/test_bt_layers.py
+GEO-BREAKTHROUGH-001-05,review/breakthrough001/05.md,scripts/bt_verifier.py,750 个压力样本复算。动作证明 285/300，联合 25/300，NLI 辅助 169/300。,离线研究,python -m pytest -q tests/unit/test_bt_verifier.py

@@ -1,5 +1,9 @@
 # 后续研发
 
+## GEO-BREAKTHROUGH-001-05
+
+收益过滤条件与决策算法消融
+
 ## GEO-BREAKTHROUGH-001-04
 
 WP13安全验证器冲突与局部修复

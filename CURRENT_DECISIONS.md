@@ -1,5 +1,9 @@
 # 当前决策
 
+## GEO-BREAKTHROUGH-001-05
+
+[专项 05 · WP13安全验证器冲突与局部修复](research/review/breakthrough001/05.md)。标记修复仅影子有效。历史摘要联合通过仍为零，真实误拒需盲审。
+
 ## GEO-BREAKTHROUGH-001-04
 
 [专项 04 · 检索阶段与生成阶段的收益分解](research/review/breakthrough001/04.md)。两臂各 12 道合成无答案题均未按协议拒答。
