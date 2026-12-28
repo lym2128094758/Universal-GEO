@@ -1,5 +1,9 @@
 # 当前决策
 
+## GEO-BREAKTHROUGH-001-07
+
+[专项 07 · 改进真实查询与非目标问题保护](research/review/breakthrough001/07.md)。缺少实际用户查询。低事件数不足以证明关键词探针更优。
+
 ## GEO-BREAKTHROUGH-001-06
 
 [专项 06 · 收益过滤条件与决策算法消融](research/review/breakthrough001/06.md)。放宽非负约束没有稳定改善。部分选稿第二题未观测。

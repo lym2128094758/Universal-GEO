@@ -1,0 +1,16 @@
+probe,n,missing
+core,179,1
+natural,180,0
+prefix,179,1
+keywords,179,1
+autonomous,179,1
+paraphrase,179,1
+alternate,179,1
+related,179,1
+no_answer,180,0
+condition,76,104
+compare,103,77
+time,136,44
+negative,77,103
+cross,87,93
+multiple,168,12

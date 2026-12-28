@@ -1,5 +1,9 @@
 # 后续研发
 
+## GEO-BREAKTHROUGH-001-07
+
+真实策略执行与候选能力上限
+
 ## GEO-BREAKTHROUGH-001-06
 
 改进真实查询与非目标问题保护
