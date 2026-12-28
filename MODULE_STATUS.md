@@ -1,7 +1,7 @@
 # 六模块功能矩阵
 
 <!-- review:start -->
-**GEO-ENGINE-V3-C · 本地 64f9675**　M01 至 M05 五类离线任务均真实拟合。仅影子评估。四层证据分离，旧权重可回滚。
+**GEO-BREAKTHROUGH-001-01 · 本地 3e060a5**　仅离线影子研究。保存、发布与生产权重不变。
 <!-- review:end -->
 
 [输入输出、原始子模块和流程图](SYSTEM_ARCHITECTURE.md) · [结构化矩阵](research/designer-review/system_inventory.json)。表名来自迁移，包含关联表。研究回放并不一定写这些表。各模块仍缺独立生产业务验收。

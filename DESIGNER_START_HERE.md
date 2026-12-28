@@ -1,7 +1,7 @@
 # Universal GEO · 总设计师审查
 
 <!-- review:start -->
-**GEO-ENGINE-V3-C · 本地 64f9675**　第三代 A、B 已独立回读。C 完成训练、跨引擎复验及空白盲审流程。[总设计师三十问](research/review/engine-v3-c/answers.md) · [实验报告](research/review/engine-v3-c/README.md)。
+**GEO-BREAKTHROUGH-001-01 · 本地 3e060a5**　[专项 01 · 前三代引擎及MVP联合复算](research/review/breakthrough001/01.md)。四轮 15 个臂次复算一致。V3 首题严格引用 22 胜 8 负 150 平。
 <!-- review:end -->
 
 系统尝试在保留原文事实和适用条件的前提下，让搜索回答更容易找到并正确引用证据。当前最值得审查的是一次实际改稿，随后检查另一道问题有没有受损。

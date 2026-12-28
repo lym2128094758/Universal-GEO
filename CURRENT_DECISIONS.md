@@ -1,5 +1,9 @@
 # 当前决策
 
+## GEO-BREAKTHROUGH-001-01
+
+[专项 01 · 前三代引擎及MVP联合复算](research/review/breakthrough001/01.md)。属事后探索。第二题引用区间跨零，未合并各轮显著性。
+
 ## GEO-ENGINE-V3-C
 
 第三代 A、B 已独立回读。C 完成训练、跨引擎复验及空白盲审流程。[总设计师三十问](research/review/engine-v3-c/answers.md) · [实验报告](research/review/engine-v3-c/README.md)。

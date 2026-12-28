@@ -1,5 +1,5 @@
 {
-  "latest": "新 180 族，原稿、固定短答、V2、V3、普通 GEO 原始输出严格引用依次为 20、34、26、20、23。十项主要检验均未通过 Holm 校正。",
+  "latest": "四轮 15 个臂次复算一致。V3 首题严格引用 22 胜 8 负 150 平。",
   "registry": "research/EXPERIMENT_REGISTRY.csv",
   "checkpoints": 242,
   "experiments": [
@@ -33,7 +33,8 @@
     "GEO-ENGINE-03",
     "GEO-ENGINE-V3-A",
     "GEO-ENGINE-V3-B",
-    "GEO-ENGINE-V3-C"
+    "GEO-ENGINE-V3-C",
+    "GEO-BREAKTHROUGH-001-01"
   ],
   "scores": "research/review/mvp001/08_experiment_results.csv",
   "method": "research/review/mvp001/16_reproduction_guide.md"

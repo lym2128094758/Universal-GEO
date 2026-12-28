@@ -272,3 +272,4 @@ GEO-ENGINE-03,review/engine03/README.md,scripts/engine_evaluate.py,95 族，782 
 GEO-ENGINE-V3-A,review/engine-v3-a/README.md,scripts/engine_v3_audit.py,120 族 826 候选、750 个压力样本、1828 个历史回放,隔离验证与旧版对照,python -m pytest -q tests/unit/test_engine_v3_guard.py
 GEO-ENGINE-V3-B,review/engine-v3-b/README.md,scripts/engine_v3_cases.py,18 份虚构与边界输入，保守选择及多步对照,隔离验证与旧版对照,python -m pytest -q tests/unit/test_engine_v3_lab.py
 GEO-ENGINE-V3-C,review/engine-v3-c/README.md,scripts/engine_v3_stats.py,DRCD 新 180 族主检验，十项 Holm 均未显著,隔离验证与旧版对照,python -m pytest -q tests/unit/test_engine_v3_research.py
+GEO-BREAKTHROUGH-001-01,review/breakthrough001/01.md,scripts/bt_history.py,四轮 15 个臂次复算一致。V3 首题严格引用 22 胜 8 负 150 平。,离线研究,python -m pytest -q tests/unit/test_bt_history.py
