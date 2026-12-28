@@ -1,7 +1,7 @@
 # Universal GEO · 总设计师审查
 
 <!-- review:start -->
-**GEO-ENGINE-V2-C · 本地 b331234**　三轮已运行，本地受限问答可演练，未达到生产验收。[25 项答复](research/review/engine-v2-c/answers.md) · [任务书](docs/roadmap/GEO-ENGINE-V2.md)
+**GEO-ENGINE-V3-A · 本地 3d3c613**　已从缓存复算 V2，分开记录历史门禁、操作证明和联合结果。[根因审计](research/review/engine-v3-a/README.md) · [任务书](docs/roadmap/GEO-ENGINE-V3.md)
 <!-- review:end -->
 
 系统尝试在保留原文事实和适用条件的前提下，让搜索回答更容易找到并正确引用证据。当前最值得审查的是一次实际改稿，随后检查另一道问题有没有受损。

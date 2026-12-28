@@ -1,10 +1,10 @@
 {
-  "stage": "GEO-ENGINE-V2-C",
-  "baseline": "本地 b331234",
-  "progress": "三轮已运行，本地受限问答可演练，未达到生产验收。[25 项答复](research/review/engine-v2-c/answers.md) · [任务书](docs/roadmap/GEO-ENGINE-V2.md)",
-  "experiments": "原稿 31/8，固定短答 42/19，旧规则 39/15，扩展规则 41/17。相对原稿仅严格引用通过四项 Holm 校正。[证据](research/review/engine-v2-c/README.md)",
-  "capabilities": "120 族平均 3.65 个可排序正文，95 族至少三份，集中在一种问答操作映射。模型未晋升。",
-  "failures": "双槽通过为零，M04 未胜恒零，M05 未胜固定短答。缺少人工金标、真实平台和商业采用记录。",
+  "stage": "GEO-ENGINE-V3-A",
+  "baseline": "本地 3d3c613",
+  "progress": "已从缓存复算 V2，分开记录历史门禁、操作证明和联合结果。[根因审计](research/review/engine-v3-a/README.md) · [任务书](docs/roadmap/GEO-ENGINE-V3.md)",
+  "experiments": "208 份摘要先触发无支持声明。20 份前移在 WP13 后被补充核验拒绝。新增 300 份危险变体无直接通过。",
+  "capabilities": "影子操作协议只验证有界原句变换，仍需整稿检查。",
+  "failures": "合成安全 300 中仅 25 同时满足影子和原门槛。自然问答前提证明过窄，未替换已有执行路径。",
   "cases": "24 篇虚构用例，另以隔离身份通过浏览器演练审批、导出和恢复。没有取得真实人工结论。",
-  "open": "优先可信审批及安全盲核、非问答编辑、跨查询非平局标签。不得把 120 族当新留出再调参。"
+  "open": "使用分离的研究操作身份建设策略实验室。新 180 族仅用于冻结后评价。"
 }

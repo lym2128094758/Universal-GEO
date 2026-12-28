@@ -1,5 +1,5 @@
 {
-  "latest": "原稿 31/8，固定短答 42/19，旧规则 39/15，扩展规则 41/17。相对原稿仅严格引用通过四项 Holm 校正。[证据](research/review/engine-v2-c/README.md)",
+  "latest": "208 份摘要先触发无支持声明。20 份前移在 WP13 后被补充核验拒绝。新增 300 份危险变体无直接通过。",
   "registry": "research/EXPERIMENT_REGISTRY.csv",
   "checkpoints": 242,
   "experiments": [
@@ -30,7 +30,8 @@
     "GEO-CORE-002",
     "GEO-ENGINE-01",
     "GEO-ENGINE-02",
-    "GEO-ENGINE-03"
+    "GEO-ENGINE-03",
+    "GEO-ENGINE-V3-A"
   ],
   "scores": "research/review/mvp001/08_experiment_results.csv",
   "method": "research/review/mvp001/16_reproduction_guide.md"

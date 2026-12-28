@@ -1,0 +1,79 @@
+{
+  "stage": "GEO-ENGINE-V3-A",
+  "tasks": [
+    {
+      "id": "A1",
+      "title": "建立统一事实表示",
+      "state": "PARTIAL",
+      "reason": "句级证据与依赖图已接入，未知实体和关系保留未知",
+      "evidence": [
+        "research/review/engine-v3-a/README.md"
+      ]
+    },
+    {
+      "id": "A2",
+      "title": "区分五类事实验证目标",
+      "state": "PARTIAL",
+      "reason": "五维独立输出，全文一致性限精确变换",
+      "evidence": [
+        "research/review/engine-v3-a/README.md"
+      ]
+    },
+    {
+      "id": "A3",
+      "title": "结论前置专项验证器",
+      "state": "VERIFIED",
+      "reason": "134 份逐稿重建，复查全部 20 份二次拒绝",
+      "evidence": [
+        "research/review/engine-v3-a/README.md"
+      ]
+    },
+    {
+      "id": "A4",
+      "title": "结构化摘要专项验证器",
+      "state": "PARTIAL",
+      "reason": "六种抽取协议，208 份中 77 份有结构证明，联合通过 0",
+      "evidence": [
+        "research/review/engine-v3-a/README.md"
+      ]
+    },
+    {
+      "id": "A5",
+      "title": "独立问答专项验证器",
+      "state": "PARTIAL",
+      "reason": "自然题面与错误前提仍需人工核实",
+      "evidence": [
+        "research/review/engine-v3-a/README.md"
+      ]
+    },
+    {
+      "id": "A6",
+      "title": "其他策略专用验证器",
+      "state": "PARTIAL",
+      "reason": "精确重建与专项条件可运行，未开放外部补充",
+      "evidence": [
+        "research/review/engine-v3-a/README.md"
+      ]
+    },
+    {
+      "id": "A7",
+      "title": "独立安全挑战集",
+      "state": "VERIFIED",
+      "reason": "750 份新增合成及 1828 行旧例，真实金标缺失",
+      "evidence": [
+        "research/review/engine-v3-a/README.md"
+      ]
+    },
+    {
+      "id": "A8",
+      "title": "第一轮验收",
+      "state": "PARTIAL",
+      "reason": "无人工误拒金标，工程与效果分别记录",
+      "evidence": [
+        "research/review/engine-v3-a/README.md"
+      ]
+    }
+  ],
+  "production_promotion": false,
+  "paid_calls": 0
+}
