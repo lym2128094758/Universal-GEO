@@ -1,5 +1,9 @@
 # 后续研发
 
+## GEO-BREAKTHROUGH-001-08
+
+高信息量样本及训练标签研究
+
 ## GEO-BREAKTHROUGH-001-07
 
 真实策略执行与候选能力上限

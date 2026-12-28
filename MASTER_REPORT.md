@@ -1,7 +1,7 @@
 # Universal GEO 总设计师报告
 
 <!-- review:start -->
-**GEO-BREAKTHROUGH-001-07 · 本地 3646d48**　[专项 07 · 改进真实查询与非目标问题保护](research/review/breakthrough001/07.md)。前十字预警在 108 族固定短答的 3 次第二题引用退化上命中 0 次。
+**GEO-BREAKTHROUGH-001-08 · 本地 6bef21c**　[专项 08 · 真实策略执行与候选能力上限](research/review/breakthrough001/08.md)。12 族六类 54 个改稿仅 1 个联合通过。整稿答对加引用上界 17→10，实选 9。
 <!-- review:end -->
 
 **GEO-MVP-001 · ACCEPTANCE**　内部辅助试用。交接源码 4411618，工程 0.1.0，迁移 0026_studio。独立全量 1503、原 Chromium 14、补测 16 均通过，历史 1491 标识全部保留。新工作台 10 例分段完成。六引擎重算 2552 行一致，主比较未证实收益。正式语义采用 0，新增付费 0。详见 research/MVP_ACCEPTANCE.md。

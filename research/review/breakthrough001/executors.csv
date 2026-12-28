@@ -1,0 +1,7 @@
+family,op,valid,proof,wp,save
+T002,bind_block,1,REVIEW,PASS,0
+T003,evidence,0,,,0
+T001,faq,1,REVIEW,PASS,0
+T001,lead,1,REVIEW,REVIEW_REQUIRED,0
+T001,section,1,PROVED,REVIEW_REQUIRED,0
+T001,summary,1,REVIEW,REVIEW_REQUIRED,0

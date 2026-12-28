@@ -279,3 +279,4 @@ GEO-BREAKTHROUGH-001-04,review/breakthrough001/04.md,scripts/bt_layers.py,12 族
 GEO-BREAKTHROUGH-001-05,review/breakthrough001/05.md,scripts/bt_verifier.py,750 个压力样本复算。动作证明 285/300，联合 25/300，NLI 辅助 169/300。,离线研究,python -m pytest -q tests/unit/test_bt_verifier.py
 GEO-BREAKTHROUGH-001-06,review/breakthrough001/06.md,scripts/bt_policy.py,120 族共同候选回放。固定短答 42/19，BT 40/17，首题上限 54/28。,离线研究,python -m pytest -q tests/unit/test_bt_policy.py
 GEO-BREAKTHROUGH-001-07,review/breakthrough001/07.md,scripts/bt_queries.py,前十字预警在 108 族固定短答的 3 次第二题引用退化上命中 0 次。,离线研究,python -m pytest -q tests/unit/test_bt_queries.py
+GEO-BREAKTHROUGH-001-08,review/breakthrough001/08.md,scripts/bt_ceiling.py,12 族六类 54 个改稿仅 1 个联合通过。整稿答对加引用上界 17→10，实选 9。,离线研究,python -m pytest -q tests/unit/test_bt_ceiling.py

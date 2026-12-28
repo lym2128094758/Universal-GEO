@@ -1,5 +1,9 @@
 # 当前决策
 
+## GEO-BREAKTHROUGH-001-08
+
+[专项 08 · 真实策略执行与候选能力上限](research/review/breakthrough001/08.md)。小面板事后上限不可部署，未授权模型稿保存。
+
 ## GEO-BREAKTHROUGH-001-07
 
 [专项 07 · 改进真实查询与非目标问题保护](research/review/breakthrough001/07.md)。缺少实际用户查询。低事件数不足以证明关键词探针更优。

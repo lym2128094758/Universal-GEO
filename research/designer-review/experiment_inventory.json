@@ -1,5 +1,5 @@
 {
-  "latest": "前十字预警在 108 族固定短答的 3 次第二题引用退化上命中 0 次。",
+  "latest": "12 族六类 54 个改稿仅 1 个联合通过。整稿答对加引用上界 17→10，实选 9。",
   "registry": "research/EXPERIMENT_REGISTRY.csv",
   "checkpoints": 242,
   "experiments": [
@@ -40,7 +40,8 @@
     "GEO-BREAKTHROUGH-001-04",
     "GEO-BREAKTHROUGH-001-05",
     "GEO-BREAKTHROUGH-001-06",
-    "GEO-BREAKTHROUGH-001-07"
+    "GEO-BREAKTHROUGH-001-07",
+    "GEO-BREAKTHROUGH-001-08"
   ],
   "scores": "research/review/mvp001/08_experiment_results.csv",
   "method": "research/review/mvp001/16_reproduction_guide.md"

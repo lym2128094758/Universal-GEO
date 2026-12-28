@@ -1,7 +1,7 @@
 # Universal GEO · 总设计师审查
 
 <!-- review:start -->
-**GEO-BREAKTHROUGH-001-07 · 本地 3646d48**　[专项 07 · 改进真实查询与非目标问题保护](research/review/breakthrough001/07.md)。前十字预警在 108 族固定短答的 3 次第二题引用退化上命中 0 次。
+**GEO-BREAKTHROUGH-001-08 · 本地 6bef21c**　[专项 08 · 真实策略执行与候选能力上限](research/review/breakthrough001/08.md)。12 族六类 54 个改稿仅 1 个联合通过。整稿答对加引用上界 17→10，实选 9。
 <!-- review:end -->
 
 系统尝试在保留原文事实和适用条件的前提下，让搜索回答更容易找到并正确引用证据。当前最值得审查的是一次实际改稿，随后检查另一道问题有没有受损。

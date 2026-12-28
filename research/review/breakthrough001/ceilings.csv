@@ -1,0 +1,8 @@
+pool,families,available,queries,correct,adopted,query_upper
+A0,12,12,20,6,3,9
+raw,12,66,20,11,6,17
+structure,12,36,20,11,6,17
+legacy,12,26,20,9,5,14
+joint,12,13,20,7,3,10
+chosen,12,12,20,6,3,9
+deliverable,12,12,20,6,3,9
