@@ -1,0 +1,4 @@
+method,threshold,train_templates,calibration_templates,development_templates,holdout_templates,risk_upper
+logistic,0.2,8,4,4,9,0.527129195498412
+llr,0.2,8,4,4,9,0.527129195498412
+isotonic,0.05,8,4,4,9,0.527129195498412

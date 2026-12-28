@@ -286,3 +286,4 @@ GEO-BREAKTHROUGH-001-11,review/breakthrough001/11.md,scripts/bt_human.py,109 组
 GEO-BREAKTHROUGH-001-12,review/breakthrough001/12.md,scripts/bt_synthesis.py,主终点严格引用 24→36。175 篇保留稿换历史短答为 29 胜、14 负、132 平。七方向和 25 问均有逐项证据。,离线研究,python -m pytest -q tests/unit/test_bt_synthesis.py
 GEO-V4-00,review/engine-v4/00.md,scripts/v4_baseline.py,核准历史 1612 个测试 ID、2253 份不同候选和 204 族引用 24→36。,离线研究,python -m pytest -q tests/unit/test_v4_baseline.py
 GEO-V4-01,review/engine-v4/01.md,src/geo/studio/engine_v4_queue.py,109 组机器盲审、12 组反向和 60 组控制。原任务 109 组全部转审。,离线研究,python -m pytest -q tests/unit/test_v4_review.py
+GEO-V4-02,review/engine-v4/02.md,scripts/v4_oava_audit.py,2253 份历史稿重放，643 份获影子证明。450 份留出中危险 180 份全硬阻，安全 160/180 通过。,离线研究,python -m pytest -q tests/unit/test_engine_v4_oava.py
