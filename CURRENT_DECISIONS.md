@@ -1,5 +1,9 @@
 # 当前决策
 
+## GEO-BREAKTHROUGH-001-10
+
+[专项 10 · 固定短答独立预注册复验](research/review/breakthrough001/10.md)。其他三项未通过 Holm。8B 与历史 CMRC 各 24 族，未证实泛化。
+
 ## GEO-BREAKTHROUGH-001-09
 
 [专项 09 · 高信息量样本及训练标签研究](research/review/breakthrough001/09.md)。岭回归、分层贝叶斯和多任务模型的总体 MAE 均未胜恒零。缺少真人偏好。

@@ -1,7 +1,7 @@
 # 失败与不显著结果
 
 <!-- review:start -->
-**GEO-BREAKTHROUGH-001-09 · 本地 7407761**　岭回归、分层贝叶斯和多任务模型的总体 MAE 均未胜恒零。缺少真人偏好。
+**GEO-BREAKTHROUGH-001-10 · 本地 fea7aa8**　其他三项未通过 Holm。8B 与历史 CMRC 各 24 族，未证实泛化。
 <!-- review:end -->
 
 |观察|可复查的证据|边界|

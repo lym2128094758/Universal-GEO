@@ -1,5 +1,5 @@
 {
-  "latest": "471 个实际改稿中 395 个零收益。62 对解析缺失，96 对同输入，237 对可解析异输入平局。",
+  "latest": "204 个新族首隐藏题严格引用 24→36，15 胜 3 负，双侧 p=.00754。",
   "registry": "research/EXPERIMENT_REGISTRY.csv",
   "checkpoints": 242,
   "experiments": [
@@ -42,7 +42,8 @@
     "GEO-BREAKTHROUGH-001-06",
     "GEO-BREAKTHROUGH-001-07",
     "GEO-BREAKTHROUGH-001-08",
-    "GEO-BREAKTHROUGH-001-09"
+    "GEO-BREAKTHROUGH-001-09",
+    "GEO-BREAKTHROUGH-001-10"
   ],
   "scores": "research/review/mvp001/08_experiment_results.csv",
   "method": "research/review/mvp001/16_reproduction_guide.md"

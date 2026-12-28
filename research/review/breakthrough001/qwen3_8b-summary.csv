@@ -1,0 +1,7 @@
+role,arm,size,n,changed,hit,fixed_hit,correct,adopted,parsed
+0,A0,all,24,0,12,12,15,5,24
+0,A0,long,10,0,4,5,5,0,10
+0,A0,short,14,0,8,7,10,5,14
+0,A3,all,24,19,17,11,16,7,24
+0,A3,long,10,9,6,4,5,2,10
+0,A3,short,14,10,11,7,11,5,14

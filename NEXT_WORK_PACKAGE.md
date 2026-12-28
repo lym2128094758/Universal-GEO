@@ -1,5 +1,9 @@
 # 后续研发
 
+## GEO-BREAKTHROUGH-001-10
+
+人工标注与最小复核工作量
+
 ## GEO-BREAKTHROUGH-001-09
 
 固定短答独立预注册复验
