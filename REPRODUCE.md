@@ -2,7 +2,24 @@
 
 ## 第四代联合验收
 
-在 Python 3.12 下运行 `python -I -S scripts/v4_portable.py` 可用标准库核对首要终点。安装锁定依赖后运行 `python -m scripts.v4_recount research/review/engine-v4` 和 `python -m pytest -q tests/unit/test_v4_scope.py`。工作台在 Windows 运行 `./Start-GEO.ps1`。参照[实验输入与边界](research/review/engine-v4/07.md)和[浏览器验收](research/review/engine-v4/09.md)。公开包不含模型、原文和原始回执。
+在解压后的仓库根目录用 Python 3.12 执行 `python -I -S scripts/v4_portable.py`，只用标准库即可复核首要终点。工作台在 Windows 运行 `./Start-GEO.ps1`。参照[实验输入与边界](research/review/engine-v4/07.md)和[浏览器验收](research/review/engine-v4/09.md)。公开包不含模型、原文和原始回执。
+
+### 在独立环境复算统计
+
+建议使用单独解压的审查包。项目锁定依赖足以运行作用域测试。独立统计程序另需 SciPy，学习实验还用到 scikit-learn。下面的 PowerShell 命令在该副本的虚拟环境内安装研究依赖，不影响工作台环境。已用 Python 3.12.14、NumPy 2.5.5 和本机 uv 缓存离线复验。若没有缓存，首次安装需访问包源。再次执行 uv sync 后需要重新补装研究包。
+
+~~~powershell
+uv sync --locked --extra local-models
+$py = '.\.venv\Scripts\python.exe'
+& $py -m pytest -q tests/unit/test_v4_scope.py
+uv pip install --python $py --no-deps scipy==1.16.3 scikit-learn==1.7.2 joblib==1.5.2 threadpoolctl==3.6.0
+uv pip check --python $py
+& $py -m scripts.v4_recount research/review/engine-v4
+$cases = (Get-ChildItem tests/unit -Filter 'test_*v4*.py').FullName
+& $py -m pytest -q @cases
+~~~
+
+应可从脱敏表复算 15,167 个计分位置、700 个效应、2,355 个请求和 8,700 个文章版本位置。冻结主组首题 28 对 40。此步骤不发起模型请求，也不重做未获授权的数据采集。
 
 仓库根目录用 Python 3.12 运行 `python scripts/geo_review.py check`，只需标准库。安装锁定依赖后用 `python scripts/geo_review.py stats` 比较 288 项原统计。详见[方法与口径](research/review/mvp001/16_reproduction_guide.md)和[程序](scripts/geo_review.py)。全模型重跑依赖授权输入、校验过的本机模型、PostgreSQL 和 pgvector。
 
