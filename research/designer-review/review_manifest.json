@@ -6,8 +6,8 @@
   },
   {
     "path": "ARTICLE_OPTIMIZATION_STATUS.md",
-    "bytes": 903,
-    "sha256": "505dd06d11e9838cc9772bbac13c745557d9496bcd9f30757df3087c5bb45463"
+    "bytes": 978,
+    "sha256": "a829cebbe491ad98f193b2f22142c7799ee7ad66ec54c91930050441d83039e8"
   },
   {
     "path": "CURRENT_DECISIONS.md",
@@ -126,8 +126,8 @@
   },
   {
     "path": "research/designer-review/article_case_inventory.json",
-    "bytes": 1549,
-    "sha256": "2b00098e6dbe2946aa98522db0fe53d39804589103c81d26c22aa132c0ec5ec1"
+    "bytes": 1624,
+    "sha256": "88cf825f49a71490c1198578c0fb6b0e16d66d944e5613bc996c12c9c8b8c3d2"
   },
   {
     "path": "research/designer-review/experiment_inventory.json",
@@ -141,8 +141,8 @@
   },
   {
     "path": "research/designer-review/latest_status.json",
-    "bytes": 1067,
-    "sha256": "05448f41faa7b626f8afb6192fd812a0fcb73247a3c0bc6c4674dd670e49e165"
+    "bytes": 1142,
+    "sha256": "6392ba2e629cf408bb6a7772d861b76f17f488b306ee8d6d39eac3160a7a2db0"
   },
   {
     "path": "research/designer-review/operation_inventory.json",
@@ -161,8 +161,8 @@
   },
   {
     "path": "research/designer-review/stage.json",
-    "bytes": 1011,
-    "sha256": "e07363239f247dd13c73ae05406807800117ac6813208b893e65b5c2f3b23c24"
+    "bytes": 1086,
+    "sha256": "7bf703b9ccd8d84336ca6397d9b5a990d56a1eefd289b73f2102ca3fc9597f49"
   },
   {
     "path": "research/designer-review/strategy_inventory.json",
@@ -811,8 +811,8 @@
   },
   {
     "path": "research/review/engine-v3-c/README.md",
-    "bytes": 5462,
-    "sha256": "491eaa41ca09b948585c47c1ef762e61b561aecea085b1e6c5241c3c10761aae"
+    "bytes": 5692,
+    "sha256": "c7d15fe4961c9e17de2ef07115f2664f574cddae74d6c7fe687a4d3f6a9a7d30"
   },
   {
     "path": "research/review/engine-v3-c/annotation-minimum.csv",
@@ -926,8 +926,8 @@
   },
   {
     "path": "research/review/engine-v3-c/review-check.json",
-    "bytes": 202,
-    "sha256": "8e51ae226b3a250ab765104d3ce6c3348afafa83dbbd6b168b48cb6f49498386"
+    "bytes": 242,
+    "sha256": "cdb13dd7c7f1f22acf4d23a1ead016c9ee36e5aafa2bf422aacab142a2de529e"
   },
   {
     "path": "research/review/engine-v3-c/scores.csv",

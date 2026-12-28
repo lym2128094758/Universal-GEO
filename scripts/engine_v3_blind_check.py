@@ -13,7 +13,8 @@ try{
 const p=await browser.newPage({viewport:{width:1320,height:980}}),errors=[],requests=[];
 const [url,out]=process.argv.slice(1);
 p.on('pageerror',e=>errors.push(e.message));p.on('request',r=>{if(!r.url().startsWith("file:"))requests.push(r.url())});
-await p.goto(url);await p.fill('#who','QA-empty-A');await p.click('#begin');
+const narrow=async()=>{await p.setViewportSize({width:375,height:830});assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth),0);await p.setViewportSize({width:1320,height:980})};
+await p.goto(url);await narrow();await p.fill('#who','QA-empty-A');await p.click('#begin');
 for(const n of ['5','10','30','102']){
  await p.selectOption('#count',n);await p.click('#begin');assert.ok((await p.innerText('#progress')).includes(' / '+n+' '));assert.ok((await p.innerText('#left')).length>10)
 }
@@ -25,8 +26,8 @@ await p.reload();await p.fill('#who','QA-empty-B');await p.click('#begin');asser
 await p.fill('#who','QA-empty-A');await p.click('#begin');assert.equal(await p.innerText('#left'),left);
 p.on('dialog',d=>d.accept());await p.setInputFiles('#load',await file.path());await p.waitForFunction(()=>document.getElementById("count").value==="102");
 assert.equal(await p.inputValue('#f0'),'');assert.equal(await p.inputValue('#reason'),'');assert.deepEqual(errors,[]);assert.deepEqual(requests,[]);
-await p.screenshot({path:path.join(out,"blank-review-local.png")});
-fs.writeFileSync(path.join(out,'review-proof.json'),JSON.stringify({groups:obj.flip.length,sizes:[5,10,30,102],resume:true,independent:true,export_import:true,blank:true,ratings:0,errors,requests}));
+await narrow();await p.screenshot({path:path.join(out,"blank-review-local.png")});
+fs.writeFileSync(path.join(out,'review-proof.json'),JSON.stringify({mobile_width:375,overflow:0,groups:obj.flip.length,sizes:[5,10,30,102],resume:true,independent:true,export_import:true,blank:true,ratings:0,errors,requests}));
 }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1})
 """
