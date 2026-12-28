@@ -1,7 +1,7 @@
 # 研发进度
 
 <!-- review:start -->
-**GEO-V4-09 · 本地 aeee8e7**　[GEO-V4-09 · 实际工作台与业务交付](research/review/engine-v4/09.md)。Chromium 六行业 18 篇、54 问、230 份候选，6 份草稿，1 次排版确认及恢复。
+**GEO-V4-10 · 本地 7b43d23**　[GEO-V4-10 · 科研创新及论文实验](research/review/engine-v4/10.md)。三个论文方案及 44 个可复算比较。优先研究操作感知核验。
 <!-- review:end -->
 
 **GEO-MVP-001 · ACCEPTANCE**　内部辅助试用。交接源码 4411618，工程 0.1.0，迁移 0026_studio。独立全量 1503、原 Chromium 14、补测 16 均通过，历史 1491 标识全部保留。新工作台 10 例分段完成。六引擎重算 2552 行一致，主比较未证实收益。正式语义采用 0，新增付费 0。详见 research/MVP_ACCEPTANCE.md。
