@@ -1,5 +1,9 @@
 # 后续研发
 
+## GEO-BREAKTHROUGH-001-06
+
+改进真实查询与非目标问题保护
+
 ## GEO-BREAKTHROUGH-001-05
 
 收益过滤条件与决策算法消融

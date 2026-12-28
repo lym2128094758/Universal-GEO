@@ -1,7 +1,7 @@
 # Universal GEO · 总设计师审查
 
 <!-- review:start -->
-**GEO-BREAKTHROUGH-001-05 · 本地 682b797**　[专项 05 · WP13安全验证器冲突与局部修复](research/review/breakthrough001/05.md)。750 个压力样本复算。动作证明 285/300，联合 25/300，NLI 辅助 169/300。
+**GEO-BREAKTHROUGH-001-06 · 本地 d0ac059**　[专项 06 · 收益过滤条件与决策算法消融](research/review/breakthrough001/06.md)。120 族共同候选回放。固定短答 42/19，BT 40/17，首题上限 54/28。
 <!-- review:end -->
 
 系统尝试在保留原文事实和适用条件的前提下，让搜索回答更容易找到并正确引用证据。当前最值得审查的是一次实际改稿，随后检查另一道问题有没有受损。

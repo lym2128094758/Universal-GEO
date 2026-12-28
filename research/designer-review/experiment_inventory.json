@@ -1,5 +1,5 @@
 {
-  "latest": "750 个压力样本复算。动作证明 285/300，联合 25/300，NLI 辅助 169/300。",
+  "latest": "120 族共同候选回放。固定短答 42/19，BT 40/17，首题上限 54/28。",
   "registry": "research/EXPERIMENT_REGISTRY.csv",
   "checkpoints": 242,
   "experiments": [
@@ -38,7 +38,8 @@
     "GEO-BREAKTHROUGH-001-02",
     "GEO-BREAKTHROUGH-001-03",
     "GEO-BREAKTHROUGH-001-04",
-    "GEO-BREAKTHROUGH-001-05"
+    "GEO-BREAKTHROUGH-001-05",
+    "GEO-BREAKTHROUGH-001-06"
   ],
   "scores": "research/review/mvp001/08_experiment_results.csv",
   "method": "research/review/mvp001/16_reproduction_guide.md"

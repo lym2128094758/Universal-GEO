@@ -1,12 +1,12 @@
 {
-  "stage": "GEO-BREAKTHROUGH-001-05",
-  "baseline": "本地 682b797",
-  "progress": "[专项 05 · WP13安全验证器冲突与局部修复](research/review/breakthrough001/05.md)。750 个压力样本复算。动作证明 285/300，联合 25/300，NLI 辅助 169/300。",
-  "experiments": "750 个压力样本复算。动作证明 285/300，联合 25/300，NLI 辅助 169/300。",
+  "stage": "GEO-BREAKTHROUGH-001-06",
+  "baseline": "本地 d0ac059",
+  "progress": "[专项 06 · 收益过滤条件与决策算法消融](research/review/breakthrough001/06.md)。120 族共同候选回放。固定短答 42/19，BT 40/17，首题上限 54/28。",
+  "experiments": "120 族共同候选回放。固定短答 42/19，BT 40/17，首题上限 54/28。",
   "capabilities": "仅离线影子研究。保存、发布与生产权重不变。",
-  "failures": "标记修复仅影子有效。历史摘要联合通过仍为零，真实误拒需盲审。",
+  "failures": "放宽非负约束没有稳定改善。部分选稿第二题未观测。",
   "cases": "原始文章、题目、模型回执与评审映射仅保留本机。",
-  "open": "收益过滤条件与决策算法消融",
+  "open": "改进真实查询与非目标问题保护",
   "modules": 6,
   "strategies": 18,
   "operations": 62

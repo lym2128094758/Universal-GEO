@@ -1,7 +1,7 @@
 # 研发进度
 
 <!-- review:start -->
-**GEO-BREAKTHROUGH-001-05 · 本地 682b797**　[专项 05 · WP13安全验证器冲突与局部修复](research/review/breakthrough001/05.md)。750 个压力样本复算。动作证明 285/300，联合 25/300，NLI 辅助 169/300。
+**GEO-BREAKTHROUGH-001-06 · 本地 d0ac059**　[专项 06 · 收益过滤条件与决策算法消融](research/review/breakthrough001/06.md)。120 族共同候选回放。固定短答 42/19，BT 40/17，首题上限 54/28。
 <!-- review:end -->
 
 **GEO-MVP-001 · ACCEPTANCE**　内部辅助试用。交接源码 4411618，工程 0.1.0，迁移 0026_studio。独立全量 1503、原 Chromium 14、补测 16 均通过，历史 1491 标识全部保留。新工作台 10 例分段完成。六引擎重算 2552 行一致，主比较未证实收益。正式语义采用 0，新增付费 0。详见 research/MVP_ACCEPTANCE.md。

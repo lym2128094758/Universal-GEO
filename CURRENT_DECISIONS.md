@@ -1,5 +1,9 @@
 # 当前决策
 
+## GEO-BREAKTHROUGH-001-06
+
+[专项 06 · 收益过滤条件与决策算法消融](research/review/breakthrough001/06.md)。放宽非负约束没有稳定改善。部分选稿第二题未观测。
+
 ## GEO-BREAKTHROUGH-001-05
 
 [专项 05 · WP13安全验证器冲突与局部修复](research/review/breakthrough001/05.md)。标记修复仅影子有效。历史摘要联合通过仍为零，真实误拒需盲审。
