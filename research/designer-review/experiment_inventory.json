@@ -1,5 +1,5 @@
 {
-  "latest": "四轮 15 个臂次复算一致。V3 首题严格引用 22 胜 8 负 150 平。",
+  "latest": "180 族中 155 族无联合合格稿，4 族无定位，5 族代理下降，11 族收益为零，5 族实改。",
   "registry": "research/EXPERIMENT_REGISTRY.csv",
   "checkpoints": 242,
   "experiments": [
@@ -34,7 +34,8 @@
     "GEO-ENGINE-V3-A",
     "GEO-ENGINE-V3-B",
     "GEO-ENGINE-V3-C",
-    "GEO-BREAKTHROUGH-001-01"
+    "GEO-BREAKTHROUGH-001-01",
+    "GEO-BREAKTHROUGH-001-02"
   ],
   "scores": "research/review/mvp001/08_experiment_results.csv",
   "method": "research/review/mvp001/16_reproduction_guide.md"

@@ -1,5 +1,9 @@
 # 当前决策
 
+## GEO-BREAKTHROUGH-001-02
+
+[专项 02 · 180个文章族逐层决策损失审计](research/review/breakthrough001/02.md)。落选的 16 篇中首题答对 3 胜 1 负，严格引用全平。无法据此估计真实误拒。
+
 ## GEO-BREAKTHROUGH-001-01
 
 [专项 01 · 前三代引擎及MVP联合复算](research/review/breakthrough001/01.md)。属事后探索。第二题引用区间跨零，未合并各轮显著性。

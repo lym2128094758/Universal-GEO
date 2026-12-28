@@ -1,12 +1,12 @@
 {
-  "stage": "GEO-BREAKTHROUGH-001-01",
-  "baseline": "本地 3e060a5",
-  "progress": "[专项 01 · 前三代引擎及MVP联合复算](research/review/breakthrough001/01.md)。四轮 15 个臂次复算一致。V3 首题严格引用 22 胜 8 负 150 平。",
-  "experiments": "四轮 15 个臂次复算一致。V3 首题严格引用 22 胜 8 负 150 平。",
+  "stage": "GEO-BREAKTHROUGH-001-02",
+  "baseline": "本地 8e28524",
+  "progress": "[专项 02 · 180个文章族逐层决策损失审计](research/review/breakthrough001/02.md)。180 族中 155 族无联合合格稿，4 族无定位，5 族代理下降，11 族收益为零，5 族实改。",
+  "experiments": "180 族中 155 族无联合合格稿，4 族无定位，5 族代理下降，11 族收益为零，5 族实改。",
   "capabilities": "仅离线影子研究。保存、发布与生产权重不变。",
-  "failures": "属事后探索。第二题引用区间跨零，未合并各轮显著性。",
+  "failures": "落选的 16 篇中首题答对 3 胜 1 负，严格引用全平。无法据此估计真实误拒。",
   "cases": "原始文章、题目、模型回执与评审映射仅保留本机。",
-  "open": "180个文章族逐层决策损失审计",
+  "open": "固定短答作用机制与独立消融",
   "modules": 6,
   "strategies": 18,
   "operations": 62
