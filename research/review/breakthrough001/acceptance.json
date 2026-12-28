@@ -1,0 +1,212 @@
+{
+  "previous": {
+    "tests": 1593,
+    "skipped": 0,
+    "failures": 0,
+    "errors": 0,
+    "seconds": 658.415
+  },
+  "initial": {
+    "tests": 1610,
+    "skipped": 0,
+    "failures": 2,
+    "errors": 0,
+    "seconds": 665.093
+  },
+  "repair": {
+    "tests": 2,
+    "skipped": 0,
+    "failures": 0,
+    "errors": 0,
+    "seconds": 4.614
+  },
+  "full": {
+    "tests": 1612,
+    "skipped": 0,
+    "failures": 0,
+    "errors": 0,
+    "seconds": 664.658
+  },
+  "missing": 0,
+  "added": {
+    "tests": 19,
+    "skipped": 0,
+    "failures": 0,
+    "errors": 0,
+    "seconds": 2.624
+  },
+  "integration_ids": 284,
+  "browser": {
+    "tests": 1,
+    "skipped": 0,
+    "failures": 0,
+    "errors": 0,
+    "seconds": 27.173
+  },
+  "browser_cases": 18,
+  "isolation": {
+    "DRCD": {
+      "n": 204,
+      "title_text_question_intersections": {
+        "MVP": [
+          0,
+          0,
+          0
+        ],
+        "V1": [
+          0,
+          0,
+          0
+        ],
+        "V2": [
+          0,
+          0,
+          0
+        ],
+        "V3": [
+          0,
+          0,
+          0
+        ]
+      },
+      "within_question_duplicates": 0,
+      "lock_mismatches": 0
+    },
+    "CMRC": {
+      "n": 24,
+      "title_text_question_intersections": {
+        "MVP": [
+          0,
+          0,
+          0
+        ],
+        "V1": [
+          0,
+          0,
+          0
+        ],
+        "V2": [
+          0,
+          0,
+          0
+        ],
+        "V3": [
+          0,
+          0,
+          0
+        ],
+        "DRCD": [
+          0,
+          0,
+          0
+        ]
+      },
+      "within_question_duplicates": 0,
+      "lock_mismatches": 0
+    }
+  },
+  "views": {
+    "views": 10,
+    "complete_pairs": 228,
+    "errors": [],
+    "outside": [],
+    "width": 375
+  },
+  "portable": {
+    "qwen25_15b": {
+      "n": 204,
+      "original": 24,
+      "fixed": 36,
+      "win": 15,
+      "loss": 3,
+      "tie": 186,
+      "p": 0.007537841796875
+    },
+    "qwen3_8b": {
+      "n": 24,
+      "original": 5,
+      "fixed": 7,
+      "win": 2,
+      "loss": 0,
+      "tie": 22,
+      "p": 0.5
+    },
+    "cmrc": {
+      "n": 24,
+      "original": 4,
+      "fixed": 7,
+      "win": 3,
+      "loss": 0,
+      "tie": 21,
+      "p": 0.25
+    },
+    "funnel": {
+      "raw": 2605,
+      "unique": 2253,
+      "joint": 21,
+      "rank": 16,
+      "positive": 5
+    },
+    "safe_proved": {
+      "joint": 25,
+      "operation": 285,
+      "nli": 169
+    },
+    "mae": {
+      "zero": 0.11464968152866242,
+      "hierarchical": 0.15275052403870887,
+      "multi": 0.1524021389242501
+    }
+  },
+  "human_review": {
+    "mobile_width": 375,
+    "overflow": 0,
+    "groups": 109,
+    "sizes": [
+      5,
+      10,
+      20,
+      109
+    ],
+    "resume": true,
+    "independent": true,
+    "export_import": true,
+    "blank": true,
+    "ratings": 0,
+    "errors": [],
+    "requests": []
+  },
+  "model_replay": [
+    {
+      "source": "DRCD",
+      "model": "qwen25_15b",
+      "assignments": "3100",
+      "families": "204",
+      "requests": "988",
+      "mismatch": "0"
+    },
+    {
+      "source": "DRCD",
+      "model": "qwen3_8b",
+      "assignments": "48",
+      "families": "24",
+      "requests": "40",
+      "mismatch": "0"
+    },
+    {
+      "source": "CMRC",
+      "model": "qwen25_15b",
+      "assignments": "371",
+      "families": "24",
+      "requests": "120",
+      "mismatch": "0"
+    }
+  ],
+  "public_baseline": "GEO-BREAKTHROUGH-001-12",
+  "shadow_only": true,
+  "paid_api": 0,
+  "production_updates": 0,
+  "human_ratings": 0,
+  "model_tables_reproduced": 4,
+  "public_archive_rerun": true
+}

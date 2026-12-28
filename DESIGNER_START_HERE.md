@@ -1,7 +1,7 @@
 # Universal GEO · 总设计师审查
 
 <!-- review:start -->
-**GEO-BREAKTHROUGH-001-12 · 本地 49dc95e**　[专项 12 · 科研创新与第四代引擎设计输入](research/review/breakthrough001/12.md)。主终点严格引用 24→36。175 篇保留稿换历史短答为 29 胜、14 负、132 平。七方向和 25 问均有逐项证据。
+**GEO-BREAKTHROUGH-001 · 联合验收 · 本地 d2202633**　[专项结果与 25 问](research/review/breakthrough001/12.md) · [联合验收](research/review/breakthrough001/README.md)。全量 1612 通过，历史 1593 项无缺失，新增 19 项。
 <!-- review:end -->
 
 系统尝试在保留原文事实和适用条件的前提下，让搜索回答更容易找到并正确引用证据。当前最值得审查的是一次实际改稿，随后检查另一道问题有没有受损。
