@@ -17,6 +17,7 @@ from geo.studio.core002_patch import (
     statements,
 )
 from geo.studio.engine_constraints import boundaries, validated_edit
+from geo.studio.engine_delivery import change, export_file, instructions, proof
 from geo.studio.engine_shadow import advise
 from geo.studio.mvp_api import conflicts, layout
 from geo.studio.rd4_workbench import eligible, strict
@@ -337,7 +338,7 @@ def transact(store, p):
 
         if action == "revoke":
             return append(r | {"state": "REVOKED", "external": False})
-        if action == "reopen" and r["state"] == "SAVED_LAYOUT":
+        if action == "reopen" and r["state"] in ("SAVED_LAYOUT", "SAVED_REVIEWED"):
             if (
                 rev not in (r["revision"], r["revision"] + 1)
                 or document(st, s, name, r["revision"] + 1)["text"] != r["saved"]
@@ -359,6 +360,8 @@ def transact(store, p):
             return {"plan": r, "history": history}
         if r["state"] != "OPEN":
             raise Conflict("已结束")
+        if action in ("get_revision", "revise", "approve_revision", "return_revision"):
+            return change(st, s, r, doc, p, append)
         if action == "retain":
             return append(r | {"state": "RETAINED"})
         ticket = manifest(r, p["slots"])
@@ -371,6 +374,10 @@ def transact(store, p):
                     "engine_handoff",
                     str(uuid4()),
                     {"task": key, "digest": ticket["digest"]},
+                )
+            if p.get("style"):
+                ticket["instruction"] = instructions(
+                    r, ticket, p.get("mode", "保真"), p["style"]
                 )
             return ticket
         if (
@@ -479,7 +486,7 @@ def approved(store, p):
             raise PermissionError()
         r = z[0]["body"]
         if (
-            r["state"] != "SAVED_LAYOUT"
+            r["state"] not in ("SAVED_LAYOUT", "SAVED_REVIEWED")
             or r["name"] != name
             or r["stamp"] != resources(st, s, r["scope"])[2]
         ):
@@ -489,6 +496,17 @@ def approved(store, p):
         require_resolved_draft(st, s, name, rev, doc)
         if doc["frozen"] or doc["text"] != r["saved"]:
             raise Conflict()
+        reviewed = r["state"] == "SAVED_REVIEWED"
+        if reviewed:
+            a = st.read(s, "engine_review", key + ".draft")
+            if (
+                not a
+                or a[0]["revision"] != r["attestation"]
+                or a[0]["body"]["status"] != "APPROVED"
+                or a[0]["body"]["digest"] != fingerprint(doc["text"])
+                or not proof(r, doc["text"], doc)
+            ):
+                raise PermissionError()
         if p["action"] == "restore":
             st.save(s, "article", name, doc | {"text": r["retained"]}, rev)
             st.save(s, "engine_plan", key, r | {"state": "RESTORED"}, z[0]["revision"])
@@ -499,12 +517,19 @@ def approved(store, p):
             s,
             "engine_export",
             str(uuid4()),
-            {"task": key, "revision": rev, "kind": "layout"},
+            {
+                "task": key,
+                "revision": rev,
+                "kind": "reviewed" if reviewed else "layout",
+            },
         )
         return {
             "revision": rev,
             "text": doc["text"],
-            "approval": "仅确认排版，未批准语义改写",
+            "approval": "受限问答结构已复核"
+            if reviewed
+            else "仅确认排版，未批准语义改写",
+            **(export_file(doc["text"], p["format"]) if p.get("format") else {}),
         }
 
 

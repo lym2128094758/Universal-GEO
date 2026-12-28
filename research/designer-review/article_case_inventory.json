@@ -1,6 +1,6 @@
 {
-  "stage": "GEO-ENGINE-03",
-  "current": "十个虚构案例已在浏览器回放。另有授权回贴夹具和本机真实千问复验。[案例](research/review/engine01/README.md)",
+  "stage": "GEO-ENGINE-V2-A",
+  "current": "24 篇虚构用例，另以隔离身份通过浏览器演练审批、导出和恢复。没有取得真实人工结论。",
   "separate_historical_cases": [
     {
       "case": "K01",

@@ -1,7 +1,7 @@
 # Universal GEO 总设计师报告
 
 <!-- review:start -->
-**GEO-ENGINE-03 · GEO-ENGINE-02 / 2631318**　三轮离线引擎已接入工作台。语义稿须待审，仅排版支持确认保存。[使用路径](research/review/engine01/README.md) · [两个模型](research/review/engine02/README.md) · [任务书](docs/roadmap/GEO-ENGINE-V1.md)
+**GEO-ENGINE-V2-A · 本地 3f4ca6e**　工作台增加可追溯草稿和受限原句问答复核。通用语义审批仍关闭。[V2 交付边界](research/review/engine-v2-a/README.md)
 <!-- review:end -->
 
 **GEO-MVP-001 · ACCEPTANCE**　内部辅助试用。交接源码 4411618，工程 0.1.0，迁移 0026_studio。独立全量 1503、原 Chromium 14、补测 16 均通过，历史 1491 标识全部保留。新工作台 10 例分段完成。六引擎重算 2552 行一致，主比较未证实收益。正式语义采用 0，新增付费 0。详见 research/MVP_ACCEPTANCE.md。

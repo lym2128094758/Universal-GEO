@@ -1,10 +1,10 @@
 {
-  "stage": "GEO-ENGINE-03",
-  "baseline": "GEO-ENGINE-02 / 2631318",
-  "progress": "三轮离线引擎已接入工作台。语义稿须待审，仅排版支持确认保存。[使用路径](research/review/engine01/README.md) · [两个模型](research/review/engine02/README.md) · [任务书](docs/roadmap/GEO-ENGINE-V1.md)",
+  "stage": "GEO-ENGINE-V2-A",
+  "baseline": "本地 3f4ca6e",
+  "progress": "工作台增加可追溯草稿和受限原句问答复核。通用语义审批仍关闭。[V2 交付边界](research/review/engine-v2-a/README.md)",
   "experiments": "95 族答对与严格引用分别为新版 25/10、原稿 22/8、固定短答 24/9。四项差异均未证实。[实验与复算](research/review/engine03/README.md)",
   "capabilities": "119 个计划触达 4 项操作，研究映射与正式执行分列。[18 策略](research/review/core002/strategies.csv) · [62 操作](research/review/core002/operations.csv)",
-  "failures": "95 族不足 120。第二步 62 条路径均重复提问。暂无人工金标、语义自动采用或真实平台证据。",
-  "cases": "十个虚构案例已在浏览器回放。另有授权回贴夹具和本机真实千问复验。[案例](research/review/engine01/README.md)",
-  "open": "优先独立盲审 40 组，补全语义安全标签，另采未见文章复核选择效果。不得复用本轮留出。"
+  "failures": "千问回包句末标点缺失被拦截。真实审批体系、跨段语义和客户采用未验收。",
+  "cases": "24 篇虚构用例，另以隔离身份通过浏览器演练审批、导出和恢复。没有取得真实人工结论。",
+  "open": "分离安全候选生成与模型收益，避免将覆盖代理当成真正作答。"
 }
