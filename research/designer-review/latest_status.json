@@ -1,12 +1,12 @@
 {
-  "stage": "GEO-BREAKTHROUGH-001-08",
-  "baseline": "本地 6bef21c",
-  "progress": "[专项 08 · 真实策略执行与候选能力上限](research/review/breakthrough001/08.md)。12 族六类 54 个改稿仅 1 个联合通过。整稿答对加引用上界 17→10，实选 9。",
-  "experiments": "12 族六类 54 个改稿仅 1 个联合通过。整稿答对加引用上界 17→10，实选 9。",
+  "stage": "GEO-BREAKTHROUGH-001-09",
+  "baseline": "本地 7407761",
+  "progress": "[专项 09 · 高信息量样本及训练标签研究](research/review/breakthrough001/09.md)。471 个实际改稿中 395 个零收益。62 对解析缺失，96 对同输入，237 对可解析异输入平局。",
+  "experiments": "471 个实际改稿中 395 个零收益。62 对解析缺失，96 对同输入，237 对可解析异输入平局。",
   "capabilities": "仅离线影子研究。保存、发布与生产权重不变。",
-  "failures": "小面板事后上限不可部署，未授权模型稿保存。",
+  "failures": "岭回归、分层贝叶斯和多任务模型的总体 MAE 均未胜恒零。缺少真人偏好。",
   "cases": "原始文章、题目、模型回执与评审映射仅保留本机。",
-  "open": "高信息量样本及训练标签研究",
+  "open": "固定短答独立预注册复验",
   "modules": 6,
   "strategies": 18,
   "operations": 62

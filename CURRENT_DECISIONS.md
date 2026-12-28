@@ -1,5 +1,9 @@
 # 当前决策
 
+## GEO-BREAKTHROUGH-001-09
+
+[专项 09 · 高信息量样本及训练标签研究](research/review/breakthrough001/09.md)。岭回归、分层贝叶斯和多任务模型的总体 MAE 均未胜恒零。缺少真人偏好。
+
 ## GEO-BREAKTHROUGH-001-08
 
 [专项 08 · 真实策略执行与候选能力上限](research/review/breakthrough001/08.md)。小面板事后上限不可部署，未授权模型稿保存。

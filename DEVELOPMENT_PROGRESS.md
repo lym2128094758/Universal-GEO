@@ -1,7 +1,7 @@
 # 研发进度
 
 <!-- review:start -->
-**GEO-BREAKTHROUGH-001-08 · 本地 6bef21c**　[专项 08 · 真实策略执行与候选能力上限](research/review/breakthrough001/08.md)。12 族六类 54 个改稿仅 1 个联合通过。整稿答对加引用上界 17→10，实选 9。
+**GEO-BREAKTHROUGH-001-09 · 本地 7407761**　[专项 09 · 高信息量样本及训练标签研究](research/review/breakthrough001/09.md)。471 个实际改稿中 395 个零收益。62 对解析缺失，96 对同输入，237 对可解析异输入平局。
 <!-- review:end -->
 
 **GEO-MVP-001 · ACCEPTANCE**　内部辅助试用。交接源码 4411618，工程 0.1.0，迁移 0026_studio。独立全量 1503、原 Chromium 14、补测 16 均通过，历史 1491 标识全部保留。新工作台 10 例分段完成。六引擎重算 2552 行一致，主比较未证实收益。正式语义采用 0，新增付费 0。详见 research/MVP_ACCEPTANCE.md。
