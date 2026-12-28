@@ -1,5 +1,5 @@
 {
-  "latest": "核准历史 1612 个测试 ID、2253 份不同候选和 204 族引用 24→36。",
+  "latest": "109 组机器盲审、12 组反向和 60 组控制。原任务 109 组全部转审。",
   "registry": "research/EXPERIMENT_REGISTRY.csv",
   "checkpoints": 242,
   "experiments": [
@@ -46,7 +46,8 @@
     "GEO-BREAKTHROUGH-001-10",
     "GEO-BREAKTHROUGH-001-11",
     "GEO-BREAKTHROUGH-001-12",
-    "GEO-V4-00"
+    "GEO-V4-00",
+    "GEO-V4-01"
   ],
   "scores": "research/review/mvp001/08_experiment_results.csv",
   "method": "research/review/mvp001/16_reproduction_guide.md"

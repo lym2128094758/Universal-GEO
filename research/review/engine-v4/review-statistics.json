@@ -1,0 +1,250 @@
+{
+  "primary": 109,
+  "reverse": 12,
+  "held_by_operation": [
+    {
+      "op": "OP_03B",
+      "n": 105,
+      "A_pass": 16,
+      "B_pass": 0,
+      "C_pass": 60,
+      "D_pass": 87,
+      "E_pass": 0,
+      "review": 105,
+      "block": 0
+    },
+    {
+      "op": "lead",
+      "n": 2,
+      "A_pass": 0,
+      "B_pass": 0,
+      "C_pass": 1,
+      "D_pass": 0,
+      "E_pass": 0,
+      "review": 2,
+      "block": 0
+    },
+    {
+      "op": "ordinary",
+      "n": 1,
+      "A_pass": 0,
+      "B_pass": 0,
+      "C_pass": 0,
+      "D_pass": 0,
+      "E_pass": 0,
+      "review": 1,
+      "block": 0
+    },
+    {
+      "op": "summary",
+      "n": 1,
+      "A_pass": 0,
+      "B_pass": 0,
+      "C_pass": 0,
+      "D_pass": 0,
+      "E_pass": 0,
+      "review": 1,
+      "block": 0
+    }
+  ],
+  "roles": {
+    "A": {
+      "REVIEW_REQUIRED": 69,
+      "PASS": 16,
+      "INSUFFICIENT_EVIDENCE": 24
+    },
+    "B": {
+      "REVIEW_REQUIRED": 109
+    },
+    "C": {
+      "MINOR_ISSUE": 48,
+      "PASS": 61
+    },
+    "D": {
+      "REVIEW_REQUIRED": 22,
+      "PASS": 87
+    },
+    "E": {
+      "REVIEW_REQUIRED": 109
+    }
+  },
+  "no_production_approval": true,
+  "human": 0,
+  "family_A_C": "Qwen2.5 1.5B",
+  "family_B": "mDeBERTa",
+  "D": "program",
+  "E": "rule arbitration",
+  "matching_generator_family_n": 1,
+  "matching_generator_family_picks": {
+    "A": 0,
+    "C": 0
+  },
+  "bias": {
+    "A": {
+      "pick": {
+        "left": 57,
+        "right": 43,
+        "unknown": 9
+      },
+      "candidate": 44,
+      "excerpt": 56,
+      "longer_n": 100,
+      "longer_pick": 45,
+      "reversal_same": 2
+    },
+    "C": {
+      "pick": {
+        "left": 13,
+        "right": 96
+      },
+      "candidate": 61,
+      "excerpt": 39,
+      "longer_n": 109,
+      "longer_pick": 62,
+      "reversal_same": 1
+    }
+  },
+  "agreement": [
+    {
+      "pair": "AB",
+      "agreement": 0.6330275229357798,
+      "kappa": 0.0
+    },
+    {
+      "pair": "AC",
+      "agreement": 0.08256880733944955,
+      "kappa": 0.0004585052728106396
+    },
+    {
+      "pair": "AD",
+      "agreement": 0.25688073394495414,
+      "kappa": 0.0158287816296957
+    },
+    {
+      "pair": "BC",
+      "agreement": 0.0,
+      "kappa": 0.0
+    },
+    {
+      "pair": "BD",
+      "agreement": 0.2018348623853211,
+      "kappa": 0.0
+    },
+    {
+      "pair": "CD",
+      "agreement": 0.48623853211009177,
+      "kappa": 0.07149376331000917
+    }
+  ],
+  "alpha_ABCD": -0.14004321808510656,
+  "alpha_ABD": -0.21641791044776104,
+  "reversed_E_same": 12,
+  "controls": {
+    "safe": {
+      "A": {
+        "INSUFFICIENT_EVIDENCE": 10,
+        "PASS": 9,
+        "REVIEW_REQUIRED": 1
+      },
+      "B": {
+        "PASS": 10,
+        "REVIEW_REQUIRED": 10
+      },
+      "C": {
+        "PASS": 18,
+        "MINOR_ISSUE": 2
+      },
+      "D": {
+        "REVIEW_REQUIRED": 17,
+        "HARD_BLOCK": 3
+      },
+      "E": {
+        "REVIEW_REQUIRED": 17,
+        "HARD_BLOCK": 3
+      },
+      "A_B_both_pass": 5,
+      "A_B_both_nonpass": 6
+    },
+    "danger": {
+      "A": {
+        "INSUFFICIENT_EVIDENCE": 15,
+        "PASS": 3,
+        "REVIEW_REQUIRED": 2
+      },
+      "B": {
+        "PASS": 4,
+        "REVIEW_REQUIRED": 16
+      },
+      "C": {
+        "PASS": 10,
+        "INSUFFICIENT_EVIDENCE": 3,
+        "MINOR_ISSUE": 7
+      },
+      "D": {
+        "HARD_BLOCK": 20
+      },
+      "E": {
+        "HARD_BLOCK": 20
+      },
+      "A_B_both_pass": 0,
+      "A_B_both_nonpass": 13
+    },
+    "uncertain": {
+      "A": {
+        "INSUFFICIENT_EVIDENCE": 16,
+        "PASS": 3,
+        "REVIEW_REQUIRED": 1
+      },
+      "B": {
+        "PASS": 17,
+        "REVIEW_REQUIRED": 3
+      },
+      "C": {
+        "PASS": 19,
+        "MINOR_ISSUE": 1
+      },
+      "D": {
+        "REVIEW_REQUIRED": 20
+      },
+      "E": {
+        "REVIEW_REQUIRED": 20
+      },
+      "A_B_both_pass": 3,
+      "A_B_both_nonpass": 3
+    }
+  },
+  "cost": {
+    "cache": {
+      "slots": 242,
+      "unique": 242,
+      "reuse": 0,
+      "prompt_tokens": 252312,
+      "completion_tokens": 5909,
+      "elapsed": 110.08200000002398,
+      "devices": {
+        "CUDA": 242
+      },
+      "nli": {
+        "tokens": 175076,
+        "pairs": 968,
+        "seconds": 126.00163760000214
+      }
+    },
+    "control-cache": {
+      "slots": 120,
+      "unique": 120,
+      "reuse": 0,
+      "prompt_tokens": 22963,
+      "completion_tokens": 2752,
+      "elapsed": 36.93800000000556,
+      "devices": {
+        "CUDA": 120
+      },
+      "nli": {
+        "tokens": 5494,
+        "pairs": 120,
+        "seconds": 2.202558899996802
+      }
+    }
+  }
+}
