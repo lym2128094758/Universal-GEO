@@ -1,5 +1,9 @@
 # 当前决策
 
+## GEO-ENGINE-V3-B
+
+策略实验室已接入本机工作台，按原始版本诊断、执行、比较并恢复。详见[实验室记录](research/review/engine-v3-b/README.md)。
+
 ## GEO-ENGINE-V3-A
 
 已从缓存复算 V2，分开记录历史门禁、操作证明和联合结果。[根因审计](research/review/engine-v3-a/README.md) · [任务书](docs/roadmap/GEO-ENGINE-V3.md)

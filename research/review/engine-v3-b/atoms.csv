@@ -1,0 +1,63 @@
+注册ID,策略,原名,范围,版本,研究映射,兼容,新实验室正式执行
+OP_01A,1,首段核心结论提炼前置,lead_paragraph,1.0.0,R3.lead,仅关联父策略，不能等同执行,未调度生产契约
+OP_01B,1,首段冗余寒暄后移,lead_paragraph,1.0.0,R3.lead,仅关联父策略，不能等同执行,未调度生产契约
+OP_01C,1,主问题-结论主语对齐,lead_paragraph,1.0.0,R3.lead,仅关联父策略，不能等同执行,未调度生产契约
+OP_02A,2,正文核心事实要点抽取,全文只读,1.0.0,R3.summary / R3.bullet / R3.qualified / R3.multi / R3.index / R3.faq,仅关联父策略，不能等同执行,未调度生产契约
+OP_02B,2,文首结构化摘要块插入,lead_paragraph,1.0.0,R3.summary / R3.bullet / R3.qualified / R3.multi / R3.index / R3.faq,仅关联父策略，不能等同执行,未调度生产契约
+OP_02C,2,空泛摘要重写与限长,lead_paragraph,1.0.0,R3.summary / R3.bullet / R3.qualified / R3.multi / R3.index / R3.faq,仅关联父策略，不能等同执行,未调度生产契约
+OP_02D,2,摘要适用范围口径附注,lead_paragraph,1.0.0,R3.summary / R3.bullet / R3.qualified / R3.multi / R3.index / R3.faq,仅关联父策略，不能等同执行,未调度生产契约
+OP_03A,3,薄弱 Fan-Out 子问筛选,诊断层,1.0.0,R3.qa / R3.long_qa,仅关联父策略，不能等同执行,未调度生产契约
+OP_03B,3,事实绑定型单问单答追加,tail_section,1.0.0,R3.qa / R3.long_qa,仅关联父策略，不能等同执行,未调度生产契约
+OP_03C,3,空壳营销 FAQ 事实化改写,faq_item,1.0.0,R3.qa / R3.long_qa,仅关联父策略，不能等同执行,未调度生产契约
+OP_04A,4,散落参数抽取转 GFM 表格,table_insert,1.0.0,R3.table,仅关联父策略，不能等同执行,未调度生产契约
+OP_04B,4,表格列头单位规范化,table,1.0.0,R3.table,仅关联父策略，不能等同执行,未调度生产契约
+OP_04C,4,表注绑定工况与出处,table,1.0.0,R3.table,仅关联父策略，不能等同执行,未调度生产契约
+OP_04D,4,畸形合并表格展平清洗,table,1.0.0,R3.table,仅关联父策略，不能等同执行,未调度生产契约
+OP_05A,5,核心概念标准定义句插入,lead_paragraph,1.0.0,R3.definition,仅关联父策略，不能等同执行,未调度生产契约
+OP_05B,5,模糊比喻介绍改客观定义,paragraph,1.0.0,R3.definition,仅关联父策略，不能等同执行,未调度生产契约
+OP_05C,5,首次缩写与中文全称定义绑定,paragraph,1.0.0,R3.definition,仅关联父策略，不能等同执行,未调度生产契约
+OP_06A,6,孤立数值补齐标准计量单位,target_paragraphs,1.0.0,R3.parameter / R3.bind_block,仅关联父策略，不能等同执行,未调度生产契约
+OP_06B,6,远端工况/样本量前移同句,target_paragraphs,1.0.0,R3.parameter / R3.bind_block,仅关联父策略，不能等同执行,未调度生产契约
+OP_06C,6,相对百分比与绝对百分点显式区分,target_paragraphs,1.0.0,R3.parameter / R3.bind_block,仅关联父策略，不能等同执行,未调度生产契约
+OP_07A,7,表格标题与列头内联年份,table,1.0.0,R3.time,仅关联父策略，不能等同执行,未调度生产契约
+OP_07B,7,时效段首补“截至 YYYY-MM”口径,paragraph,1.0.0,R3.time,仅关联父策略，不能等同执行,未调度生产契约
+OP_07C,7,相对时间词替换为绝对年份,table_and_lead,1.0.0,R3.time,仅关联父策略，不能等同执行,未调度生产契约
+OP_08A,8,文末参考出处内联至主张段,target_paragraphs,1.0.0,R3.evidence,仅关联父策略，不能等同执行,未调度生产契约
+OP_08B,8,出处三要素（机构+名/号+年）补全,target_paragraphs,1.0.0,R3.evidence,仅关联父策略，不能等同执行,未调度生产契约
+OP_08C,8,错配引用剥离修正,target_paragraphs,1.0.0,R3.evidence,仅关联父策略，不能等同执行,未调度生产契约
+OP_09A,9,品牌/产品标准全称补全,metadata_and_headings,1.0.0,R3.entity,仅关联父策略，不能等同执行,未调度生产契约
+OP_09B,9,首次缩写与全称显式绑定,metadata_and_headings,1.0.0,R3.entity,仅关联父策略，不能等同执行,未调度生产契约
+OP_09C,9,标题与首段核心查询词自然对齐,metadata_and_headings,1.0.0,R3.entity,仅关联父策略，不能等同执行,未调度生产契约
+OP_09D,9,主体与核心属性显式关联,lead_paragraph,1.0.0,R3.entity,仅关联父策略，不能等同执行,未调度生产契约
+OP_09E,9,关键词堆砌检测与抑制,global_lexical,1.0.0,R3.entity,仅关联父策略，不能等同执行,未调度生产契约
+OP_10A,10,段首裸代词实体回填,target_paragraphs,1.0.0,R3.section,仅关联父策略，不能等同执行,未调度生产契约
+OP_10B,10,隐式零主语句主语补全,target_paragraphs,1.0.0,R3.section,仅关联父策略，不能等同执行,未调度生产契约
+OP_10C,10,跨段回指词独立语义化,target_paragraphs,1.0.0,R3.section,仅关联父策略，不能等同执行,未调度生产契约
+OP_11A,11,跳级与伪加粗标题规范化,headings_only,1.0.0,R3.title,仅关联父策略，不能等同执行,未调度生产契约
+OP_11B,11,泛化小标题改为问题维度标题,headings_only,1.0.0,R3.title,仅关联父策略，不能等同执行,未调度生产契约
+OP_11C,11,超长无标题正文切分补小节,headings_only,1.0.0,R3.title,仅关联父策略，不能等同执行,未调度生产契约
+OP_12A,12,Fan-Out 最差 20% 子问缺口定位,诊断层,1.0.0,R3.coverage,仅关联父策略，不能等同执行,未调度生产契约
+OP_12B,12,子问授权事实白名单装配,知识层,1.0.0,R3.coverage,仅关联父策略，不能等同执行,未调度生产契约
+OP_12C,12,独立 H2/H3 子问解答小节插入,section_insert,1.0.0,R3.coverage,仅关联父策略，不能等同执行,未调度生产契约
+OP_13A,13,未引 A/B 级独家事实差集召回,知识层,1.0.0,R3.supplement,仅关联父策略，不能等同执行,未调度生产契约
+OP_13B,13,授权量化统计数据受控注入,target_paragraphs,1.0.0,R3.supplement,仅关联父策略，不能等同执行,未调度生产契约
+OP_13C,13,官方资质/实证案例受控注入,target_paragraphs,1.0.0,R3.supplement,仅关联父策略，不能等同执行,未调度生产契约
+OP_13D,13,注入后跨段定性表述级联扫描,全文核验,1.0.0,R3.supplement,仅关联父策略，不能等同执行,未调度生产契约
+OP_14A,14,不适用工况/人群独立声明插入,section_insert,1.0.0,R3.boundary,仅关联父策略，不能等同执行,未调度生产契约
+OP_14B,14,性能退化边界与前置约束补充,section_insert,1.0.0,R3.boundary,仅关联父策略，不能等同执行,未调度生产契约
+OP_14C,14,客观替代方案指引,section_insert,1.0.0,R3.boundary,仅关联父策略，不能等同执行,未调度生产契约
+OP_15A,15,口语词旁注补充正式标准术语,global_lexical,1.0.0,R3.term,仅关联父策略，不能等同执行,未调度生产契约
+OP_15B,15,英文缩写首次补全中文全称,global_lexical,1.0.0,R3.term,仅关联父策略，不能等同执行,未调度生产契约
+OP_15C,15,全文同义异名混乱统一,global_lexical,1.0.0,R3.term,仅关联父策略，不能等同执行,未调度生产契约
+OP_15D,15,明显错误专业术语修正,global_lexical,1.0.0,R3.term,仅关联父策略，不能等同执行,未调度生产契约
+OP_15E,15,术语上位/下位实体关系补充,paragraph,1.0.0,R3.term,仅关联父策略，不能等同执行,未调度生产契约
+OP_16A,16,HTTP 状态与重定向修复工单,technical_metadata,1.0.0,R3.readability,仅关联父策略，不能等同执行,未调度生产契约
+OP_16B,16,`robots.txt`/WAF 合规放行配置单,technical_metadata,1.0.0,R3.readability,仅关联父策略，不能等同执行,未调度生产契约
+OP_16C,16,SPA/CSR 静态预渲染整改单,technical_metadata,1.0.0,R3.readability,仅关联父策略，不能等同执行,未调度生产契约
+OP_16D,16,语义化 HTML 标签补齐清单,technical_metadata,1.0.0,R3.readability,仅关联父策略，不能等同执行,未调度生产契约
+OP_17A,17,过期 `SUPERSEDED` 数值定向替换,target_paragraphs,1.0.0,R3.hold,仅关联父策略，不能等同执行,未调度生产契约
+OP_17B,17,跨段隐式定性表述级联同步,全文非冻结块,1.0.0,R3.hold,仅关联父策略，不能等同执行,未调度生产契约
+OP_17C,17,多源矛盾 `DISPUTED` 阻断转人工,决策门控,1.0.0,R3.hold,仅关联父策略，不能等同执行,未调度生产契约
+OP_18A,18,零字节修改放行与健康报告,none,1.0.0,R3.noop,仅关联父策略，不能等同执行,未调度生产契约
+OP_18B,18,高流量高引用稳态保护锁,none,1.0.0,R3.noop,仅关联父策略，不能等同执行,未调度生产契约
+OP_18C,18,净效用 ≤ 0 理性经济退避,none,1.0.0,R3.noop,仅关联父策略，不能等同执行,未调度生产契约

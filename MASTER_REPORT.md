@@ -1,7 +1,7 @@
 # Universal GEO 总设计师报告
 
 <!-- review:start -->
-**GEO-ENGINE-V3-A · 本地 3d3c613**　已从缓存复算 V2，分开记录历史门禁、操作证明和联合结果。[根因审计](research/review/engine-v3-a/README.md) · [任务书](docs/roadmap/GEO-ENGINE-V3.md)
+**GEO-ENGINE-V3-B · 本地 9c90920**　策略实验室已接入本机工作台，按原始版本诊断、执行、比较并恢复。详见[实验室记录](research/review/engine-v3-b/README.md)。
 <!-- review:end -->
 
 **GEO-MVP-001 · ACCEPTANCE**　内部辅助试用。交接源码 4411618，工程 0.1.0，迁移 0026_studio。独立全量 1503、原 Chromium 14、补测 16 均通过，历史 1491 标识全部保留。新工作台 10 例分段完成。六引擎重算 2552 行一致，主比较未证实收益。正式语义采用 0，新增付费 0。详见 research/MVP_ACCEPTANCE.md。

@@ -1,0 +1,192 @@
+{
+  "cases": [
+    {
+      "sector": "教育",
+      "kind": "常规",
+      "length": 93,
+      "blocked": "",
+      "manual": 1,
+      "candidates": 11,
+      "history": 4
+    },
+    {
+      "sector": "教育",
+      "kind": "专题",
+      "length": 154,
+      "blocked": "",
+      "manual": 1,
+      "candidates": 15,
+      "history": 2
+    },
+    {
+      "sector": "消费电子",
+      "kind": "常规",
+      "length": 93,
+      "blocked": "",
+      "manual": 1,
+      "candidates": 11,
+      "history": 2
+    },
+    {
+      "sector": "消费电子",
+      "kind": "专题",
+      "length": 153,
+      "blocked": "",
+      "manual": 1,
+      "candidates": 15,
+      "history": 2
+    },
+    {
+      "sector": "工业设备",
+      "kind": "常规",
+      "length": 92,
+      "blocked": "",
+      "manual": 1,
+      "candidates": 10,
+      "history": 2
+    },
+    {
+      "sector": "工业设备",
+      "kind": "专题",
+      "length": 153,
+      "blocked": "",
+      "manual": 1,
+      "candidates": 14,
+      "history": 2
+    },
+    {
+      "sector": "企业软件",
+      "kind": "常规",
+      "length": 90,
+      "blocked": "",
+      "manual": 1,
+      "candidates": 11,
+      "history": 2
+    },
+    {
+      "sector": "企业软件",
+      "kind": "专题",
+      "length": 151,
+      "blocked": "",
+      "manual": 1,
+      "candidates": 15,
+      "history": 2
+    },
+    {
+      "sector": "生活服务",
+      "kind": "常规",
+      "length": 105,
+      "blocked": "",
+      "manual": 1,
+      "candidates": 10,
+      "history": 2
+    },
+    {
+      "sector": "生活服务",
+      "kind": "专题",
+      "length": 166,
+      "blocked": "",
+      "manual": 1,
+      "candidates": 14,
+      "history": 2
+    },
+    {
+      "sector": "旅游",
+      "kind": "常规",
+      "length": 87,
+      "blocked": "",
+      "manual": 1,
+      "candidates": 11,
+      "history": 2
+    },
+    {
+      "sector": "旅游",
+      "kind": "专题",
+      "length": 148,
+      "blocked": "",
+      "manual": 1,
+      "candidates": 15,
+      "history": 2
+    },
+    {
+      "sector": "对照",
+      "kind": "保留",
+      "length": 8,
+      "blocked": "无可唯一定位的相关原句，检查重复、表格、保护范围或问题词",
+      "manual": 0,
+      "candidates": 0,
+      "history": 2
+    },
+    {
+      "sector": "对照",
+      "kind": "冲突",
+      "length": 24,
+      "blocked": "同一主体的时间相互冲突，请补充有效日期",
+      "manual": 0,
+      "candidates": 0,
+      "history": 2
+    },
+    {
+      "sector": "对照",
+      "kind": "限定",
+      "length": 51,
+      "blocked": "",
+      "manual": 1,
+      "candidates": 11,
+      "history": 2
+    },
+    {
+      "sector": "对照",
+      "kind": "长稿",
+      "length": 12421,
+      "blocked": "",
+      "manual": 1,
+      "candidates": 10,
+      "history": 2
+    },
+    {
+      "sector": "联合",
+      "kind": "多步",
+      "length": 68,
+      "blocked": "",
+      "manual": 1,
+      "candidates": 13,
+      "history": 4
+    },
+    {
+      "sector": "联合",
+      "kind": "术语",
+      "length": 72,
+      "blocked": "",
+      "manual": 1,
+      "candidates": 15,
+      "history": 2
+    }
+  ],
+  "events": {
+    "submit-200": 1,
+    "save-200": 18,
+    "ePlan-200": 18,
+    "labOpen-200": 19,
+    "labRun-422": 18,
+    "labRun-200": 20,
+    "labAuto-200": 20,
+    "labCompile-200": 2,
+    "ePaste-422": 2,
+    "ePaste-200": 2,
+    "eRun-200": 2,
+    "eReview-200": 2,
+    "eLocal-200": 1,
+    "labExport-200": 18,
+    "eOpen-200": 1,
+    "labHistory-200": 18,
+    "labRead-200": 18,
+    "labReview-200": 1
+  },
+  "external": 0,
+  "review": "INSUFFICIENT_EVIDENCE",
+  "local": [
+    "BLOCKED"
+  ],
+  "human_approval": false
+}

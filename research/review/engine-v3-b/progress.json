@@ -1,0 +1,97 @@
+{
+  "stage": "GEO-ENGINE-V3-B",
+  "tasks": [
+    {
+      "id": "B1",
+      "title": "18条策略恢复与执行能力审计",
+      "state": "PARTIAL",
+      "reason": "18 张卡片绑定正式定义，13 类有去重预览，部分仅加标签。",
+      "evidence": [
+        "research/review/engine-v3-b/README.md"
+      ]
+    },
+    {
+      "id": "B2",
+      "title": "62项操作能力重建",
+      "state": "VERIFIED",
+      "reason": "62 项对照表，研究 R3 与正式契约分离。",
+      "evidence": [
+        "research/review/engine-v3-b/README.md"
+      ]
+    },
+    {
+      "id": "B3",
+      "title": "策略多样性提升",
+      "state": "PARTIAL",
+      "reason": "原句、问答、段落和表格等预览，缺少独立语义真值。",
+      "evidence": [
+        "research/review/engine-v3-b/README.md"
+      ]
+    },
+    {
+      "id": "B4",
+      "title": "策略推荐与执行分离",
+      "state": "VERIFIED",
+      "reason": "自动、指定与枚举经服务端诊断、授权和版本校验。",
+      "evidence": [
+        "research/review/engine-v3-b/README.md"
+      ]
+    },
+    {
+      "id": "B5",
+      "title": "建立专业优化指令编译器V2",
+      "state": "PARTIAL",
+      "reason": "12 份按槽指令，整篇仅核对获授权片段，不提供任意跨段改写。",
+      "evidence": [
+        "research/review/engine-v3-b/README.md"
+      ]
+    },
+    {
+      "id": "B6",
+      "title": "建设策略实验室",
+      "state": "PARTIAL",
+      "reason": "浏览器完成比较、提交、回贴与历史恢复，缺通用语义稿批准。",
+      "evidence": [
+        "research/review/engine-v3-b/README.md"
+      ]
+    },
+    {
+      "id": "B7",
+      "title": "策略单独实验与组合实验",
+      "state": "PARTIAL",
+      "reason": "固定来源与重检索代理已测，主观正确性和严格引用未为每个预览执行。",
+      "evidence": [
+        "research/review/engine-v3-b/README.md"
+      ]
+    },
+    {
+      "id": "B8",
+      "title": "组合策略实际执行",
+      "state": "PARTIAL",
+      "reason": "11 对双向组合，四条同文路径通过可比条件，八条仅观测。",
+      "evidence": [
+        "research/review/engine-v3-b/README.md"
+      ]
+    },
+    {
+      "id": "B9",
+      "title": "多轮规划有效性",
+      "state": "PARTIAL",
+      "reason": "一例八种选法，无独立增益，不外推。",
+      "evidence": [
+        "research/review/engine-v3-b/README.md"
+      ]
+    },
+    {
+      "id": "B10",
+      "title": "第二轮浏览器真实验收",
+      "state": "VERIFIED",
+      "reason": "18 篇 Chromium 操作，含真实本机生成、导出、复核及失败回归。",
+      "evidence": [
+        "research/review/engine-v3-b/README.md"
+      ]
+    }
+  ],
+  "production_promotion": false,
+  "paid_calls": 0
+}

@@ -270,3 +270,4 @@ GEO-ENGINE-01,review/engine01/README.md,src/geo/studio/engine_v1.py,确定性与
 GEO-ENGINE-02,review/engine02/README.md,scripts/engine_train.py,99 族，139 条有效配对,分组五折,python -m pytest -q tests/unit/test_engine_train.py
 GEO-ENGINE-03,review/engine03/README.md,scripts/engine_evaluate.py,95 族，782 个作答请求,封存首题四项配对,python -m pytest -q tests/unit/test_engine_evaluate.py
 GEO-ENGINE-V3-A,review/engine-v3-a/README.md,scripts/engine_v3_audit.py,120 族 826 候选、750 个压力样本、1828 个历史回放,隔离验证与旧版对照,python -m pytest -q tests/unit/test_engine_v3_guard.py
+GEO-ENGINE-V3-B,review/engine-v3-b/README.md,scripts/engine_v3_cases.py,18 份虚构与边界输入，保守选择及多步对照,隔离验证与旧版对照,python -m pytest -q tests/unit/test_engine_v3_lab.py

@@ -1,7 +1,7 @@
 # 六模块功能矩阵
 
 <!-- review:start -->
-**GEO-ENGINE-V3-A · 本地 3d3c613**　影子操作协议只验证有界原句变换，仍需整稿检查。
+**GEO-ENGINE-V3-B · 本地 9c90920**　18 条冻结策略、62 项正式操作与研究操作分别列账。未新增正式写权限。
 <!-- review:end -->
 
 [输入输出、原始子模块和流程图](SYSTEM_ARCHITECTURE.md) · [结构化矩阵](research/designer-review/system_inventory.json)。表名来自迁移，包含关联表。研究回放并不一定写这些表。各模块仍缺独立生产业务验收。

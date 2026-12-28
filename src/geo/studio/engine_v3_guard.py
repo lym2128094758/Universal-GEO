@@ -41,6 +41,7 @@ OPS = {
     "table": 4,
     "definition": 5,
     "parameter": 6,
+    "bind_block": 6,
     "time": 7,
     "evidence": 8,
     "entity": 9,
@@ -66,6 +67,7 @@ RULES = {
     "evidence": r"来源[：:]|据.{2,22}[，：]|《.{2,30}》",
     "table": NUM,
 }
+RULES["bind_block"] = RULES["parameter"]
 QAS = {"qa", "long_qa", "faq", "coverage"}
 FRONT = {"lead", "summary", "qualified", "multi", "index", "bullet", "table"}
 STALE = re.compile(
@@ -198,6 +200,8 @@ def render(t, op, ranges, question=""):
         prev = b
     rest.append(t[prev:])
     a, b = ranges[0]
+    if op == "bind_block":
+        return t[:a] + "\n\n" + pieces[0] + "\n\n" + t[b:]
     if op == "lead":
         return pieces[0] + "\n\n" + t[:a] + t[b:]
     if op in QAS:
@@ -288,6 +292,15 @@ def certify(
             manual.append("MISSING_BINDING")
         if not re.match(r"[\u3400-\u9fffA-Za-z0-9]{2,}", s):
             manual.append("SUBJECT")
+        if op == "bind_block" and (
+            CONTEXT.search(t[b:].lstrip())
+            or REFERENCE.search(t[b:].lstrip())
+            or re.search(
+                r"仅|例外|除外|不得|不适用|但|注意|如下|[：:]\s*$",
+                t[max(0, a - 90) : a] + t[b : b + 60],
+            )
+        ):
+            manual.append("LINKED_SCOPE")
         if op in FRONT or op in QAS:
             if re.search(
                 r"因此|所以|导致|然后|之後|随后|其次|因而|仍然|先后|上述|在此|前述|依次|第一步|最后一步|接著|随后",

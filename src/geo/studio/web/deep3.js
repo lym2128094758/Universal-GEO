@@ -58,11 +58,12 @@ export async function deepPage(c) {
    bar(select("eGoal",["保留限定并突出答案","梳理适用边界","核对数值和工况","用明确主体表述"]),'<label>保护段号<input id=eProtect placeholder="如 1,3"></label>')+
    details("核对段号（按非空行）",doc.text.split("\n").filter(x=>x.length).map((x,i)=>[i+1,x]))+
    '<label><input type=checkbox id=eGrant>我确认有权向外部模型提供选定原句，且已检查隐私。系统不会自动发送。</label>'+
-   bar(primary("ePlan","分析并生成计划"),btn("eOpen","恢复上次计划"))+'<div id=eActions></div><div id=eTicket></div><div id=eResults></div><div id=eNote role=status></div>';
+   bar(primary("ePlan","分析并生成计划"),btn("eOpen","恢复上次计划"),primary("labOpen","策略实验室"))+'<div id=labPanel></div><div id=eActions></div><div id=eTicket></div><div id=eResults></div><div id=eNote role=status></div>';
   let plan,ticket,step;
   const note=s=>{$("#eNote").textContent=s},task=()=>({task:plan.task}),payload=()=>({...task(),slots:ticket.slots,digest:ticket.digest});
   const remember=()=>sessionStorage.setItem(ek,plan.task);
   function drawPlan(){
+    $("#labPanel").replaceChildren();run3=null;
     ticket=null;step=null;$("#eResults").replaceChildren();$("#eTicket").replaceChildren();
     $("#eActions").innerHTML=hint("版本 "+plan.revision+" · "+plan.state+" · "+(plan.external?"允许最小片段交接":"仅本机处理")+" · "+plan.reasons.join("，"))+
      (plan.diagnosis?details("段落、句子和问题定位",plan.diagnosis):"")+
@@ -145,6 +146,58 @@ export async function deepPage(c) {
   }
   act.eApprove=()=>decide("approve_revision");act.eReturn=()=>decide("return_revision");
   act.eDownload=async()=>{const fmt=value("eFmt"),x=await send("approved",{...task(),format:fmt});saveFile("已确认-v"+x.revision+"."+fmt,new Blob([Uint8Array.from(atob(x.file),c=>c.charCodeAt(0))]))};
+
+  const lab=(action,opts={})=>api("flow/strategy-lab",{space,name:doc.name,revision:rev,task:plan.task,action,...opts});
+  let run3=null;
+  const labIds=()=>Array.from($("#labPanel").querySelectorAll(".labPick:checked")).sort((a,b)=>Number(a.dataset.order)-Number(b.dataset.order)).map(x=>Number(x.value));
+  function labRow(x){
+    return ['<label><input class=labPick type=checkbox value="'+x.id+'"> '+h(x.name)+'</label>',h(x.recommended?"建议试验":x.available?"可预览":"不可执行"),h(x.reason),h(x.requires.length?"需先执行 "+x.requires.join("、"):"无"),h(String(x.cost)),details("依据与操作",{目标:x.goal,正式操作:x.atoms,研究预览:x.research,风险:x.risk,版本:x.version,状态:x.lifecycle,收益:"待实测，尚无人工结论"})];
+  }
+  act.labOpen=async()=>{
+    if(!plan)await act.ePlan();
+    const d=await lab("diagnose");run3=null;
+    $("#labPanel").innerHTML='<h2>策略实验室</h2>'+hint("按勾选顺序最多选择三项。实验只产生待审稿，不会改写原文。可在上方调整问题并重新分析。")+
+      details("查看结构与原文事实",d.structure)+details("正式依赖与冲突",d.edges)+
+      table("策略|建议|依据或缺口|前置|相对成本|详情",d.cards.map(labRow))+
+      '<div id=labOrder role=status></div><label>每类最多定位几处'+select("labWidth",["1","2","3"])+'</label>'+
+      bar(primary("labRun","执行所选"),btn("labAuto","自动推荐并比较"),btn("labAll","枚举单项"),btn("labHistory","历史实验"))+
+      (plan.external?bar(select("labStyle",["单项","分段","整篇","逐轮","修复"]),btn("labCompile","编译并复制专业指令")):hint("外部交接未授权。可继续使用确定性比较。"))+
+      (plan.actions.length?bar(btn("labModel","打开本机千问与回贴区")):"")+
+      '<div id=labNote role=status></div><div id=labHist></div><div id=labResult></div>';
+    let n=0;for(const el of $("#labPanel").querySelectorAll(".labPick"))el.onchange=()=>{el.dataset.order=++n;const a=labIds();$("#labOrder").textContent=a.length>1&&a.includes(18)?"策略冲突，保留原稿不能与编辑同时执行":"顺序 "+a.map(i=>d.cards[i-1].name).join(" → ")};
+    $("#labPanel").scrollIntoView({block:"start"});
+  };
+  function showLab(r){
+    run3=r;const z=r.body;
+    $("#labResult").innerHTML='<h3>实验 '+r.revision+' · '+h(z.reason)+'</h3>'+hint('生成 '+z.raw+' 份，去重后 '+z.rows.length+' 份。下表是本地检索代理分数，负数表示退化。引用和人工采用尚未观测。')+
+     details("原稿逐题基线",z.base||[])+details("组合中止原因",z.failures||[])+
+     table("方案|结构证明|整稿|平均变化|非目标探针|比较",z.rows.map((x,i)=>[h(x.op),h(x.gate.shadow),h(x.gate.wp13),x.gain.toFixed(4),x.non_target==null?"无":x.non_target.toFixed(4),btn("labView","查看全文",i)]))+
+     bar(btn("labExport","导出本机实验报告"),btn("labChosen","查看推荐版本"),btn("eKeep","结束任务并保留原稿"))+'<div id=labPair></div>';
+    if(z.rows.length)act.labView("0");
+  }
+  act.labView=i=>{
+    const x=run3.body.rows[Number(i)];
+    $("#labPair").innerHTML='<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:12px"><section><h3>原稿</h3>'+c.pre(plan.retained)+'</section><section><h3>候选稿</h3>'+c.pre(x.text)+'</section></div>'+
+     table("问题|原稿|候选|变化",x.search.map((y,j)=>[h((j>=plan.queries.length?"非目标探针 · ":"")+y.query),run3.body.base[j].value.toFixed(4),y.value.toFixed(4),x.changes[j].toFixed(4)]))+
+     details("风险、证据和分步核验",x.gate)+details("排名和必要原句覆盖",x.search)+
+     (x.gate.shadow!=="BLOCK"&&x.gate.wp13==="PASS"?btn("labReview","保留为草稿并提交复核",i):hint("整稿或证据门禁阻断。仅可比较。"))+'<div id=labStatus role=status></div>';
+  };
+  act.labChosen=()=>{$("#labPair").innerHTML=c.pre(run3.body.chosen)};
+  const trial3=async mode=>showLab(await lab("run",{mode,ids:mode==="manual"?labIds():[],width:Number(value("labWidth"))}));
+  act.labRun=()=>trial3("manual");act.labAll=()=>trial3("enumerate");act.labAuto=()=>trial3("auto");
+  act.labHistory=async()=>{$("#labHist").innerHTML=table("记录|去重方案|结果",(await lab("history")).map(x=>[btn("labRead","恢复 "+x.revision,x.revision),x.count,h(x.reason)]))};
+  act.labRead=async i=>showLab(await lab("read",{run:Number(i)}));
+  act.labExport=async()=>download("策略实验-待审.json",await lab("export",{run:run3.revision}));
+  act.labReview=async i=>{const r=await lab("review",{run:run3.revision,index:Number(i),base:0});$("#labStatus").textContent="草稿 "+r.revision+" · "+r.body.status+"。尚未批准。已有草稿请在修订区读取。"};
+  act.labModel=async()=>{await act.eTicket();$("#eTicket").scrollIntoView()};
+  act.labCompile=async()=>{
+    const slots=Array.from(engine.querySelectorAll(".eSlot:checked"),x=>x.value);
+    const t=await lab("compile",{ids:labIds(),slots,style:value("labStyle")});
+    await navigator.clipboard.writeText(t.instruction);
+    $("#labNote").innerHTML=hint("已复制，模型返回后请在下方交接区按槽核验。")+c.pre(t.instruction)+details("返回格式示例",t.example);
+    await act.eTicket();
+  };
+
   act.eRun=()=>compare("deterministic");act.eLocal=()=>compare("local");act.ePaste=()=>compare("paste",{raw:value("eRaw")});
   act.eView=i=>{latestFeedbackIndex=Number(i);const v=step.options[i];$("#eDiff").innerHTML=hint("待审预览 · "+v.why)+table("问题|原稿|候选|变化",v.queries.map(q=>[h(q.query),q.before.toFixed(3),q.after.toFixed(3),q.delta.toFixed(3)]))+details("逐处差异和依据",v.patches.map(z=>({修改前:z.before,修改后:z.after,字节:z.bytes,证据:z.evidence})))+editor(v.text)+feedbackBox();editState=null;bindDraft()};
   act.eReview=async i=>{await send("review",{...payload(),step:step.step,index:Number(i)});note("已提交待审，未批准、未保存")};

@@ -1,0 +1,417 @@
+[
+  {
+    "id": 1,
+    "name": "结论前置",
+    "goal": "前移完整结论句，保留前置条件，原位置去重",
+    "requires": [],
+    "research": [
+      "R3.lead"
+    ],
+    "version": "R3.1",
+    "lifecycle": "仅研究预览",
+    "human": null,
+    "basis": "configs/strategies/STR_CORE_0001.json",
+    "article": "已保存、有授权、非冻结的本地纯文本或 Markdown",
+    "query": "命中原文连续双字词的设计问题",
+    "limits": "1至3处定位，最多三步。研究版不自动执行有补料、审核或技术工单要求的正式契约。",
+    "verifier": "certify + WP13，仍须正式审批",
+    "fallback": "无证据、原稿变化、冲突、撤销或条件丢失时停用，保留原稿",
+    "attempted": 31,
+    "ranked": 6,
+    "design_gain": 0.0,
+    "todo": "仍缺独立人工、平台和跨来源收益验证"
+  },
+  {
+    "id": 2,
+    "name": "结构化摘要",
+    "goal": "将可独立理解的事实组成不重复提要",
+    "requires": [],
+    "research": [
+      "R3.summary",
+      "R3.bullet",
+      "R3.qualified",
+      "R3.multi",
+      "R3.index",
+      "R3.faq"
+    ],
+    "version": "R3.1",
+    "lifecycle": "仅研究预览",
+    "human": null,
+    "basis": "configs/strategies/STR_CORE_0002.json",
+    "article": "已保存、有授权、非冻结的本地纯文本或 Markdown",
+    "query": "命中原文连续双字词的设计问题",
+    "limits": "1至3处定位，最多三步。研究版不自动执行有补料、审核或技术工单要求的正式契约。",
+    "verifier": "certify + WP13，仍须正式审批",
+    "fallback": "无证据、原稿变化、冲突、撤销或条件丢失时停用，保留原稿",
+    "attempted": 135,
+    "ranked": 1,
+    "design_gain": 0.041666666666666664,
+    "todo": "仍缺独立人工、平台和跨来源收益验证"
+  },
+  {
+    "id": 3,
+    "name": "独立问答块",
+    "goal": "用指定问题和整句答案形成问答",
+    "requires": [
+      13
+    ],
+    "research": [
+      "R3.qa",
+      "R3.long_qa"
+    ],
+    "version": "R3.1",
+    "lifecycle": "仅研究预览",
+    "human": null,
+    "basis": "configs/strategies/STR_CORE_0003.json",
+    "article": "已保存、有授权、非冻结的本地纯文本或 Markdown",
+    "query": "命中原文连续双字词的设计问题",
+    "limits": "1至3处定位，最多三步。研究版不自动执行有补料、审核或技术工单要求的正式契约。",
+    "verifier": "certify + WP13，仍须正式审批",
+    "fallback": "无证据、原稿变化、冲突、撤销或条件丢失时停用，保留原稿",
+    "attempted": 22,
+    "ranked": 2,
+    "design_gain": 0.05126488095238095,
+    "todo": "仍缺独立人工、平台和跨来源收益验证"
+  },
+  {
+    "id": 4,
+    "name": "横向参数对比",
+    "goal": "逐行列出同口径参数，不删工况与单位",
+    "requires": [
+      13
+    ],
+    "research": [
+      "R3.table"
+    ],
+    "version": "R3.1",
+    "lifecycle": "仅研究预览",
+    "human": null,
+    "basis": "configs/strategies/STR_CORE_0004.json",
+    "article": "已保存、有授权、非冻结的本地纯文本或 Markdown",
+    "query": "命中原文连续双字词的设计问题",
+    "limits": "1至3处定位，最多三步。研究版不自动执行有补料、审核或技术工单要求的正式契约。",
+    "verifier": "certify + WP13，仍须正式审批",
+    "fallback": "无证据、原稿变化、冲突、撤销或条件丢失时停用，保留原稿",
+    "attempted": 6,
+    "ranked": 0,
+    "design_gain": null,
+    "todo": "仍缺独立人工、平台和跨来源收益验证"
+  },
+  {
+    "id": 5,
+    "name": "事实定义句",
+    "goal": "保留主语和限定，独立排版定义",
+    "requires": [],
+    "research": [
+      "R3.definition"
+    ],
+    "version": "R3.1",
+    "lifecycle": "仅研究预览",
+    "human": null,
+    "basis": "configs/strategies/STR_CORE_0005.json",
+    "article": "已保存、有授权、非冻结的本地纯文本或 Markdown",
+    "query": "命中原文连续双字词的设计问题",
+    "limits": "1至3处定位，最多三步。研究版不自动执行有补料、审核或技术工单要求的正式契约。",
+    "verifier": "certify + WP13，仍须正式审批",
+    "fallback": "无证据、原稿变化、冲突、撤销或条件丢失时停用，保留原稿",
+    "attempted": 2,
+    "ranked": 0,
+    "design_gain": null,
+    "todo": "仍缺独立人工、平台和跨来源收益验证"
+  },
+  {
+    "id": 6,
+    "name": "数值与条件绑定",
+    "goal": "把数值与工况留在同一完整句内",
+    "requires": [],
+    "research": [
+      "R3.parameter",
+      "R3.bind_block"
+    ],
+    "version": "R3.1",
+    "lifecycle": "仅研究预览",
+    "human": null,
+    "basis": "configs/strategies/STR_CORE_0006.json",
+    "article": "已保存、有授权、非冻结的本地纯文本或 Markdown",
+    "query": "命中原文连续双字词的设计问题",
+    "limits": "1至3处定位，最多三步。研究版不自动执行有补料、审核或技术工单要求的正式契约。",
+    "verifier": "certify + WP13，仍须正式审批",
+    "fallback": "无证据、原稿变化、冲突、撤销或条件丢失时停用，保留原稿",
+    "attempted": 26,
+    "ranked": 11,
+    "design_gain": 0.0,
+    "todo": "仍缺独立人工、平台和跨来源收益验证"
+  },
+  {
+    "id": 7,
+    "name": "时效与年份锚定",
+    "goal": "把生效时间和适用内容并列保留",
+    "requires": [],
+    "research": [
+      "R3.time"
+    ],
+    "version": "R3.1",
+    "lifecycle": "仅研究预览",
+    "human": null,
+    "basis": "configs/strategies/STR_CORE_0007.json",
+    "article": "已保存、有授权、非冻结的本地纯文本或 Markdown",
+    "query": "命中原文连续双字词的设计问题",
+    "limits": "1至3处定位，最多三步。研究版不自动执行有补料、审核或技术工单要求的正式契约。",
+    "verifier": "certify + WP13，仍须正式审批",
+    "fallback": "无证据、原稿变化、冲突、撤销或条件丢失时停用，保留原稿",
+    "attempted": 6,
+    "ranked": 0,
+    "design_gain": null,
+    "todo": "仍缺独立人工、平台和跨来源收益验证"
+  },
+  {
+    "id": 8,
+    "name": "证据就近引用",
+    "goal": "将原引文和已载来源紧邻呈现",
+    "requires": [],
+    "research": [
+      "R3.evidence"
+    ],
+    "version": "R3.1",
+    "lifecycle": "仅研究预览",
+    "human": null,
+    "basis": "configs/strategies/STR_CORE_0008.json",
+    "article": "已保存、有授权、非冻结的本地纯文本或 Markdown",
+    "query": "命中原文连续双字词的设计问题",
+    "limits": "1至3处定位，最多三步。研究版不自动执行有补料、审核或技术工单要求的正式契约。",
+    "verifier": "certify + WP13，仍须正式审批",
+    "fallback": "无证据、原稿变化、冲突、撤销或条件丢失时停用，保留原稿",
+    "attempted": 1,
+    "ranked": 0,
+    "design_gain": null,
+    "todo": "仍缺独立人工、平台和跨来源收益验证"
+  },
+  {
+    "id": 9,
+    "name": "实体名称明确化",
+    "goal": "保留原文全称和已证实的简称",
+    "requires": [],
+    "research": [
+      "R3.entity"
+    ],
+    "version": "R3.1",
+    "lifecycle": "仅研究预览",
+    "human": null,
+    "basis": "configs/strategies/STR_CORE_0009.json",
+    "article": "已保存、有授权、非冻结的本地纯文本或 Markdown",
+    "query": "命中原文连续双字词的设计问题",
+    "limits": "1至3处定位，最多三步。研究版不自动执行有补料、审核或技术工单要求的正式契约。",
+    "verifier": "certify + WP13，仍须正式审批",
+    "fallback": "无证据、原稿变化、冲突、撤销或条件丢失时停用，保留原稿",
+    "attempted": 2,
+    "ranked": 0,
+    "design_gain": null,
+    "todo": "仍缺独立人工、平台和跨来源收益验证"
+  },
+  {
+    "id": 10,
+    "name": "段落语义自包含",
+    "goal": "检查跨段主语与例外，拒绝补猜",
+    "requires": [
+      9
+    ],
+    "research": [
+      "R3.section"
+    ],
+    "version": "R3.1",
+    "lifecycle": "仅研究预览",
+    "human": null,
+    "basis": "configs/strategies/STR_CORE_0010.json",
+    "article": "已保存、有授权、非冻结的本地纯文本或 Markdown",
+    "query": "命中原文连续双字词的设计问题",
+    "limits": "1至3处定位，最多三步。研究版不自动执行有补料、审核或技术工单要求的正式契约。",
+    "verifier": "certify + WP13，仍须正式审批",
+    "fallback": "无证据、原稿变化、冲突、撤销或条件丢失时停用，保留原稿",
+    "attempted": 32,
+    "ranked": 0,
+    "design_gain": null,
+    "todo": "仍缺独立人工、平台和跨来源收益验证"
+  },
+  {
+    "id": 11,
+    "name": "层级标题重构",
+    "goal": "标题只概括段中有证据的内容",
+    "requires": [
+      9
+    ],
+    "research": [
+      "R3.title"
+    ],
+    "version": "R3.1",
+    "lifecycle": "仅研究预览",
+    "human": null,
+    "basis": "configs/strategies/STR_CORE_0011.json",
+    "article": "已保存、有授权、非冻结的本地纯文本或 Markdown",
+    "query": "命中原文连续双字词的设计问题",
+    "limits": "1至3处定位，最多三步。研究版不自动执行有补料、审核或技术工单要求的正式契约。",
+    "verifier": "certify + WP13，仍须正式审批",
+    "fallback": "无证据、原稿变化、冲突、撤销或条件丢失时停用，保留原稿",
+    "attempted": 32,
+    "ranked": 0,
+    "design_gain": null,
+    "todo": "仍缺独立人工、平台和跨来源收益验证"
+  },
+  {
+    "id": 12,
+    "name": "问题覆盖补充",
+    "goal": "只覆盖有明确原句支持的问题",
+    "requires": [
+      13
+    ],
+    "research": [
+      "R3.coverage"
+    ],
+    "version": "R3.1",
+    "lifecycle": "仅研究预览",
+    "human": null,
+    "basis": "configs/strategies/STR_CORE_0012.json",
+    "article": "已保存、有授权、非冻结的本地纯文本或 Markdown",
+    "query": "命中原文连续双字词的设计问题",
+    "limits": "1至3处定位，最多三步。研究版不自动执行有补料、审核或技术工单要求的正式契约。",
+    "verifier": "certify + WP13，仍须正式审批",
+    "fallback": "无证据、原稿变化、冲突、撤销或条件丢失时停用，保留原稿",
+    "attempted": 0,
+    "ranked": 0,
+    "design_gain": null,
+    "todo": "仍缺独立人工、平台和跨来源收益验证"
+  },
+  {
+    "id": 13,
+    "name": "缺失事实补充",
+    "goal": "列出待补证事实，禁止代填",
+    "requires": [],
+    "research": [
+      "R3.supplement"
+    ],
+    "version": "R3.1",
+    "lifecycle": "仅研究预览",
+    "human": null,
+    "basis": "configs/strategies/STR_CORE_0013.json",
+    "article": "已保存、有授权、非冻结的本地纯文本或 Markdown",
+    "query": "命中原文连续双字词的设计问题",
+    "limits": "1至3处定位，最多三步。研究版不自动执行有补料、审核或技术工单要求的正式契约。",
+    "verifier": "certify + WP13，仍须正式审批",
+    "fallback": "无证据、原稿变化、冲突、撤销或条件丢失时停用，保留原稿",
+    "attempted": 0,
+    "ranked": 0,
+    "design_gain": null,
+    "todo": "仍缺独立人工、平台和跨来源收益验证"
+  },
+  {
+    "id": 14,
+    "name": "适用边界与限制条件",
+    "goal": "把例外、限制与适用对象同时呈现",
+    "requires": [],
+    "research": [
+      "R3.boundary"
+    ],
+    "version": "R3.1",
+    "lifecycle": "仅研究预览",
+    "human": null,
+    "basis": "configs/strategies/STR_CORE_0014.json",
+    "article": "已保存、有授权、非冻结的本地纯文本或 Markdown",
+    "query": "命中原文连续双字词的设计问题",
+    "limits": "1至3处定位，最多三步。研究版不自动执行有补料、审核或技术工单要求的正式契约。",
+    "verifier": "certify + WP13，仍须正式审批",
+    "fallback": "无证据、原稿变化、冲突、撤销或条件丢失时停用，保留原稿",
+    "attempted": 11,
+    "ranked": 0,
+    "design_gain": null,
+    "todo": "仍缺独立人工、平台和跨来源收益验证"
+  },
+  {
+    "id": 15,
+    "name": "关键术语规范",
+    "goal": "只使用原文明示的术语对应关系",
+    "requires": [
+      9
+    ],
+    "research": [
+      "R3.term"
+    ],
+    "version": "R3.1",
+    "lifecycle": "仅研究预览",
+    "human": null,
+    "basis": "configs/strategies/STR_CORE_0015.json",
+    "article": "已保存、有授权、非冻结的本地纯文本或 Markdown",
+    "query": "命中原文连续双字词的设计问题",
+    "limits": "1至3处定位，最多三步。研究版不自动执行有补料、审核或技术工单要求的正式契约。",
+    "verifier": "certify + WP13，仍须正式审批",
+    "fallback": "无证据、原稿变化、冲突、撤销或条件丢失时停用，保留原稿",
+    "attempted": 2,
+    "ranked": 0,
+    "design_gain": null,
+    "todo": "仍缺独立人工、平台和跨来源收益验证"
+  },
+  {
+    "id": 16,
+    "name": "技术可读性改善（AX）",
+    "goal": "列出排版问题，不改正文",
+    "requires": [],
+    "research": [
+      "R3.readability"
+    ],
+    "version": "R3.1",
+    "lifecycle": "仅研究预览",
+    "human": null,
+    "basis": "configs/strategies/STR_CORE_0016.json",
+    "article": "已保存、有授权、非冻结的本地纯文本或 Markdown",
+    "query": "命中原文连续双字词的设计问题",
+    "limits": "1至3处定位，最多三步。研究版不自动执行有补料、审核或技术工单要求的正式契约。",
+    "verifier": "certify + WP13，仍须正式审批",
+    "fallback": "无证据、原稿变化、冲突、撤销或条件丢失时停用，保留原稿",
+    "attempted": 0,
+    "ranked": 0,
+    "design_gain": null,
+    "todo": "仍缺独立人工、平台和跨来源收益验证"
+  },
+  {
+    "id": 17,
+    "name": "事实冲突消解",
+    "goal": "并列冲突原文并暂停，不选择真值",
+    "requires": [],
+    "research": [
+      "R3.hold"
+    ],
+    "version": "R3.1",
+    "lifecycle": "仅研究预览",
+    "human": null,
+    "basis": "configs/strategies/STR_CORE_0017.json",
+    "article": "已保存、有授权、非冻结的本地纯文本或 Markdown",
+    "query": "命中原文连续双字词的设计问题",
+    "limits": "1至3处定位，最多三步。研究版不自动执行有补料、审核或技术工单要求的正式契约。",
+    "verifier": "certify + WP13，仍须正式审批",
+    "fallback": "无证据、原稿变化、冲突、撤销或条件丢失时停用，保留原稿",
+    "attempted": 0,
+    "ranked": 0,
+    "design_gain": null,
+    "todo": "仍缺独立人工、平台和跨来源收益验证"
+  },
+  {
+    "id": 18,
+    "name": "保持原文不修改（NO_OP）",
+    "goal": "保持原文不变",
+    "requires": [],
+    "research": [
+      "R3.noop"
+    ],
+    "version": "R3.1",
+    "lifecycle": "仅研究预览",
+    "human": null,
+    "basis": "configs/strategies/STR_CORE_0018.json",
+    "article": "已保存、有授权、非冻结的本地纯文本或 Markdown",
+    "query": "命中原文连续双字词的设计问题",
+    "limits": "1至3处定位，最多三步。研究版不自动执行有补料、审核或技术工单要求的正式契约。",
+    "verifier": "certify + WP13，仍须正式审批",
+    "fallback": "无证据、原稿变化、冲突、撤销或条件丢失时停用，保留原稿",
+    "attempted": 0,
+    "ranked": 0,
+    "design_gain": null,
+    "todo": "仍缺独立人工、平台和跨来源收益验证"
+  }
+]
