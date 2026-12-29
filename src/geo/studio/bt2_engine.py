@@ -61,6 +61,7 @@ def pool(
     extra=None,
     components=(),
     as_of=None,
+    audit=None,
 ):
     base = profile_pool(
         source, questions, frozen=frozen, external=external, extra=extra
@@ -90,11 +91,18 @@ def pool(
             unique.setdefault(tuple(c["ranges"][0]), c["id"])
         if len(unique) >= 2:
             batches.append(tuple(list(unique.values())[:2]))
-    batches = batches[:22]
     for batch in batches:
         try:
             record = assemble(source, qs, batch, scope, spans_allowed, as_of=as_of)
-        except (PermissionError, ValueError, KeyError):
+        except (PermissionError, ValueError, KeyError) as exc:
+            if audit is not None:
+                audit.append(
+                    {
+                        "ids": list(batch),
+                        "state": "ERROR",
+                        "reason": f"{type(exc).__name__}: {exc}",
+                    }
+                )
             if components:
                 raise
             continue
@@ -108,6 +116,8 @@ def pool(
             if kinds == {"joint"}
             else "bt2-" + selected["component"]
         )
+        if audit is not None and len(batch) > 1:
+            op = "bt2-COMPOSE"
         edit_type = (
             "extractive_qa"
             if op in ("E06", "joint")
@@ -124,6 +134,14 @@ def pool(
             r["text"] == v and r["eligible"] and record["qualification"]["recommend"]
             for r in rows
         ):
+            if audit is not None:
+                audit.append(
+                    {
+                        "ids": list(batch),
+                        "state": "ALIAS",
+                        "reason": "QUALIFIED_IDENTICAL_BODY",
+                    }
+                )
             continue
         metrics = measure(v, qs, anchors)
         scores = [

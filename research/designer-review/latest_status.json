@@ -1,12 +1,12 @@
 {
-  "stage": "GEO-CORE-BREAKTHROUGH-003-00",
-  "baseline": "本地 dd6c7f6",
-  "progress": "[GEO-CORE-BREAKTHROUGH-003-00 · 工程、任务书与冻结数据](research/review/core-breakthrough003/README.md)。原件逐字核对，冻结本机 dd6c7f6、公开 04ca9cb 及 1928 项历史用例。",
-  "experiments": "原件逐字核对，冻结本机 dd6c7f6、公开 04ca9cb 及 1928 项历史用例。",
+  "stage": "GEO-CORE-BREAKTHROUGH-003-16",
+  "baseline": "本地 9f7b50e",
+  "progress": "[GEO-CORE-BREAKTHROUGH-003-16 · 工程联合验收](research/review/core-breakthrough003/16.md)。隔离全量 2062 项通过，原 1928 项全部保留。99/200 族有合格实质候选，19 选改，24 篇自然工作台稿 0 签审。",
+  "experiments": "隔离全量 2062 项通过，原 1928 项全部保留。99/200 族有合格实质候选，19 选改，24 篇自然工作台稿 0 签审。",
   "capabilities": "修复版独立编号，科研与生产权限分离。",
-  "failures": "148+24 继续密封，研究范围限定于旧开发资料。",
+  "failures": "原题证据充分性、独立语义标注、自然稿签审、严格收益均未达正式实验条件。148+24 继续密封。",
   "cases": "全文、题面与回执仅限获授权本机。",
-  "open": "组件验证瓶颈源码审计",
+  "open": "按验收缺口排期。",
   "modules": 6,
   "strategies": 18,
   "operations": 62

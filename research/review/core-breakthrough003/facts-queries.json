@@ -1,0 +1,80 @@
+{
+  "historical_visible": {
+    "counts": {
+      "closed_answer": 0,
+      "located_candidate": 96,
+      "manual_review": 96,
+      "multi_sentence_necessary": 0,
+      "no_complete_support": 96,
+      "premise_mismatch_signal": 0,
+      "single_sentence_sufficient": 0,
+      "subject_relation_match": 16
+    },
+    "n": 96,
+    "rates": {
+      "closed_answer": 0.0,
+      "located_candidate": 1.0,
+      "manual_review": 1.0,
+      "multi_sentence_necessary": 0.0,
+      "no_complete_support": 1.0,
+      "premise_mismatch_signal": 0.0,
+      "single_sentence_sufficient": 0.0,
+      "subject_relation_match": 0.16666666666666666
+    },
+    "reasons": {
+      "CONFLICTING_VALUES": 12,
+      "OPEN_SEMANTICS": 15,
+      "RELATION_INCOMPLETE": 38,
+      "SUBJECT_UNRESOLVED": 31
+    },
+    "states": {
+      "conflict": 12,
+      "partial": 84
+    }
+  },
+  "independent_human_labels": 0,
+  "negative_controls": {
+    "condition": {
+      "complete_proof": false,
+      "reason": "SUBJECT_UNRESOLVED",
+      "status": "partial"
+    },
+    "date": {
+      "complete_proof": false,
+      "reason": "NO_EVIDENCE",
+      "status": "unanswerable"
+    },
+    "event": {
+      "complete_proof": false,
+      "reason": "NO_EVIDENCE",
+      "status": "unanswerable"
+    },
+    "keyword": {
+      "complete_proof": false,
+      "reason": "RELATION_INCOMPLETE",
+      "status": "partial"
+    },
+    "missing": {
+      "complete_proof": false,
+      "reason": "NO_EVIDENCE",
+      "status": "unanswerable"
+    },
+    "owner": {
+      "complete_proof": false,
+      "reason": "OPEN_SEMANTICS",
+      "status": "partial"
+    },
+    "polarity": {
+      "complete_proof": false,
+      "reason": "OPEN_SEMANTICS",
+      "status": "partial"
+    },
+    "speaker": {
+      "complete_proof": false,
+      "reason": "ATTRIBUTION_REQUIRED",
+      "status": "partial"
+    }
+  },
+  "scope": "Counts use visible design questions. Location includes provisional evidence. Premise mismatch is a rule signal only.",
+  "version": "bt3-binding.2"
+}

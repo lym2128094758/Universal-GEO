@@ -6,17 +6,29 @@ from datetime import date
 from geo.build_lab.mvp_engine import profile, retrieve
 from geo.build_strategy import fingerprint
 from geo.studio.bt2_binding import analyze
-from geo.studio.bt2_engine import VERSION
-from geo.studio.bt2_engine import preview as engine_preview
 from geo.studio.bt2_facts import build
+from geo.studio.bt3_engine import VERSION
+from geo.studio.bt3_engine import preview as engine_preview
 from geo.studio.engine_v3_guard import spans
 from geo.studio.engine_v3_lab import slices
 from geo.studio.fix001_api import candidate_view as legacy_candidate_view
 from geo.studio.fix001_api import public_view as legacy_public_view
 from geo.studio.fix001_eligibility import VERSION as FIX_VERSION
+from geo.studio.scope_release import review_reason
 
 COMPONENT_ID = re.compile(r"C(?:0[1-9]|1[0-2])-[A-Z0-9]{1,4}-[0-9]{1,5}")
-BODY_FIELDS = {"facts", "query_bindings", "components", "dedup", "rankable"}
+BODY_FIELDS = {
+    "scope_review",
+    "relations",
+    "semantic_bindings",
+    "attempts",
+    "legacy_attempts",
+    "facts",
+    "query_bindings",
+    "components",
+    "dedup",
+    "rankable",
+}
 
 
 def component_ids(value):
@@ -43,7 +55,9 @@ def preview(source, questions, *, article_id, frozen=(), extra=None, components=
         components=components,
         as_of=as_of,
     )
-    return body | {"proof_date": as_of}
+    choice = next(r for r in body["candidates"] if r["id"] == body["selected_id"])
+    note = review_reason(source, body["questions"], choice, body["semantic_bindings"])
+    return body | {"proof_date": as_of, "scope_review": note}
 
 
 def _typed(body, row):

@@ -1,5 +1,9 @@
 # 冻结架构和工程分工
 
+## GEO-CORE-BREAKTHROUGH-003 · V4-BT003.5
+
+工作台通过 bt2_api 调用 bt3_engine，先建立带原始区间的关系与目标题证据，再由组件登记表约束文本变换。语境否决覆盖继承稿和新稿。逐项回放、整稿、去重、研究排序、草稿及签核分开。scope_release 仅提示证据风险，不授予操作权。[实现](research/review/core-breakthrough003/07.md)。
+
 ## V4-BT002.2
 
 事实图连接查询绑定、组件生成、组装验证、同池选择与审阅。历史 FIX-001 入口保持兼容。 [验收证据](research/review/core-breakthrough002/16.md)

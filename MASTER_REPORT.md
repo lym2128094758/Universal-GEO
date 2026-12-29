@@ -1,8 +1,12 @@
 # Universal GEO 总设计师报告
 
 <!-- review:start -->
-**GEO-CORE-BREAKTHROUGH-003-00 · 本地 dd6c7f6**　[GEO-CORE-BREAKTHROUGH-003-00 · 工程、任务书与冻结数据](research/review/core-breakthrough003/README.md)。原件逐字核对，冻结本机 dd6c7f6、公开 04ca9cb 及 1928 项历史用例。
+**GEO-CORE-BREAKTHROUGH-003-16 · 本地 9f7b50e**　[GEO-CORE-BREAKTHROUGH-003-16 · 工程联合验收](research/review/core-breakthrough003/16.md)。隔离全量 2062 项通过，原 1928 项全部保留。99/200 族有合格实质候选，19 选改，24 篇自然工作台稿 0 签审。
 <!-- review:end -->
+
+## GEO-CORE-BREAKTHROUGH-003 · V4-BT003.5
+
+V4-BT003.5 在两组共 200 族中产生 168 份合格实质稿，99 族有稿、30 族多稿，19 份实际选改。全部合格稿底层均为插入问答，三种编辑方式目标未达。所加 23 个问题均为派生导读，原问题未获充分证明。24 篇自然工作台稿未能签审。隔离全量回归 2062 项通过。请先读 [验收与限制](research/review/core-breakthrough003/16.md) 和 [总设计师 30 问](research/review/core-breakthrough003/answers.md)。
 
 ## 核心突破专项
 

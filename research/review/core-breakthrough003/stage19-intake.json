@@ -1,0 +1,46 @@
+{
+  "phase": 19,
+  "status": "awaiting_external_research",
+  "reports": [],
+  "required": [
+    "id",
+    "direction",
+    "citation",
+    "source_url",
+    "redistribution_license",
+    "assumptions",
+    "independent_variable",
+    "endpoint",
+    "negative_control",
+    "repository_path",
+    "evidence_gap",
+    "proposed_replay",
+    "decision"
+  ],
+  "allowed_decisions": [
+    "pending",
+    "replicate",
+    "reject",
+    "defer"
+  ],
+  "mapping": [
+    [
+      "A",
+      "src/geo/studio/bt3_context.py",
+      "作用域与解说句截断",
+      "独立标注前后文、转折、归属、长距离同主体反证及普通代词误阻"
+    ],
+    [
+      "B",
+      "scripts/bt3_gain_policy.py",
+      "代理变化与严格终点错配",
+      "按文章族进行外推，使用决策时可见变量，对照廉价分段和原稿，报告次题损失"
+    ],
+    [
+      "C",
+      "src/geo/studio/bt3_binding.py",
+      "导读题无法替代用户原问题",
+      "人工证据集合、跨段最小性和否定条件重组，匹配与生成分别评分"
+    ]
+  ]
+}

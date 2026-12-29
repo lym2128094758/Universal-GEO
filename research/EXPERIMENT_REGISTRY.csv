@@ -326,3 +326,19 @@ GEO-CORE-BREAKTHROUGH-002-13,review/core-breakthrough002/13.md,scripts/bt2_learn
 GEO-CORE-BREAKTHROUGH-002-14,review/core-breakthrough002/14.md,scripts/bt2_cases.py,27 篇 Chromium 实测，24 草稿、3 实质草稿，隔离人工审批实质价格稿、DOCX 导出与恢复。另有 36 篇本机全文对照。,本机隔离,python -m pytest -q tests/unit/test_bt2_api.py
 GEO-CORE-BREAKTHROUGH-002-15,review/core-breakthrough002/15.md,scripts/geo_review.py,核对四条论文主线与原始参考，优先候选支持域和操作感知资格验证。,本机隔离,python -m pytest -q tests/unit/test_geo_review.py
 GEO-CORE-BREAKTHROUGH-002-16,review/core-breakthrough002/16.md,scripts/geo_review.py,全量回归 1928 项通过，1883 个历史标识全部保留。隔离工作台和全文对照通过。,本机隔离,python -m pytest -q tests/unit/test_geo_review.py
+GEO-CORE-BREAKTHROUGH-003-01,review/core-breakthrough003/01.md,scripts/bt3_audit.py,复现 330 批，321 个组件候选中 271 个缺专门证明，12 个操作通过而整稿受阻。,本机隔离,python -m pytest -q tests/unit/test_bt3_audit.py
+GEO-CORE-BREAKTHROUGH-003-02,review/core-breakthrough003/02.md,src/geo/studio/bt3_registry.py,12 项操作分别核对授权、完整来源和专有关系。逐项测试含停用和错配，13 项通过。,本机隔离,python -m pytest -q tests/unit/test_bt3_registry.py
+GEO-CORE-BREAKTHROUGH-003-03,review/core-breakthrough003/03.md,src/geo/studio/bt3_transform.py,14 类变换均已检查，13 类精确或受限语法重放，开放改写保持复核。,本机隔离,python -m pytest -q tests/unit/test_bt3_transform.py
+GEO-CORE-BREAKTHROUGH-003-04,review/core-breakthrough003/04.md,scripts/bt3_facts_report.py,48 族 1479 句段定位 1385 条关系观察，65 条通过受限匹配。,本机隔离,python -m pytest -q tests/unit/test_bt3_facts.py
+GEO-CORE-BREAKTHROUGH-003-05,review/core-breakthrough003/05.md,scripts/bt3_facts_queries.py,收紧主体后 36 条封闭匹配，96 题中 16 题初匹，完整证明 0。,本机隔离,python -m pytest -q tests/unit/test_bt3_binding.py
+GEO-CORE-BREAKTHROUGH-003-06,review/core-breakthrough003/06.md,scripts/bt3_open.py,千问 1.5B 完成 24 篇开头编辑，6 份原句回抄，18 份修改中 12 阻断、6 转审。,本机隔离,python -m pytest -q tests/unit/test_bt3_generate.py
+GEO-CORE-BREAKTHROUGH-003-07,review/core-breakthrough003/07.md,src/geo/studio/bt2_engine.py,统一新旧候选的上下文否决、逆补丁与组合检查，12 条开发反例全部只保留原稿。,本机隔离,python -m pytest -q tests/unit/test_bt3_engine.py
+GEO-CORE-BREAKTHROUGH-003-08,review/core-breakthrough003/08.md,scripts/bt3_development.py,48 族 27 族有实质稿、13 族有多稿，三类实际选改 6 篇。复核 152 族分别 83、25、16。,本机隔离,python -m pytest -q tests/unit/test_geo_review.py
+GEO-CORE-BREAKTHROUGH-003-09,review/core-breakthrough003/09.md,scripts/bt3_gain.py,1046 个合格引用配对中 126 个终点变化，仅 10 个与代理同向。,本机隔离,python -m pytest -q tests/unit/test_bt3_gain.py
+GEO-CORE-BREAKTHROUGH-003-10,review/core-breakthrough003/10.md,scripts/bt3_gain_policy.py,300 族分组交叉验证，分阶段 50、直接预测 49、最低成本分段 51、B9 37、原稿 31。,本机隔离,python -m pytest -q tests/unit/test_bt3_gain_policy.py
+GEO-CORE-BREAKTHROUGH-003-11,review/core-breakthrough003/11.md,scripts/bt3_env.py,四族六引擎 608 对，完整锚句升 11 降 13 平 584。两种本机模型核实 16 个位置，11 个唯一请求。,本机隔离,python -m pytest -q tests/unit/test_bt3_env.py
+GEO-CORE-BREAKTHROUGH-003-12,review/core-breakthrough003/12.md,scripts/bt3_safety.py,修订 .5 重跑 200 族，实质入排 56+112 份，27+72 族有稿，13+17 族多稿，实际选改 6+13。,本机隔离,python -m pytest -q tests/unit/test_bt3_followup_scope.py
+GEO-CORE-BREAKTHROUGH-003-13,review/core-breakthrough003/13.md,scripts/bt3_audit.py,Chromium 24 篇自然全文、3 篇控制稿、0 篇客户授权稿。自然 3 选改，10 份实质草稿，0 份签审。,本机隔离,python -m pytest -q tests/unit/test_bt3_audit.py
+GEO-CORE-BREAKTHROUGH-003-14,review/core-breakthrough003/14.md,scripts/geo_review.py,逐项移除 C04 后，开发组多稿 13→4，复核组有稿 72→35。19 份选稿含 23 个导读题，全部由原句派生。,本机隔离,python -m pytest -q tests/unit/test_geo_review.py
+GEO-CORE-BREAKTHROUGH-003-15,review/core-breakthrough003/15.md,scripts/geo_review.py,四项目标在开发组达到。原问题、语义风险、自然审批及收益仍有缺口，建议继续密封。,本机隔离,python -m pytest -q tests/unit/test_geo_review.py
+GEO-CORE-BREAKTHROUGH-003-16,review/core-breakthrough003/16.md,scripts/geo_review.py,隔离全量 2062 项通过，原 1928 项全部保留。99/200 族有合格实质候选，19 选改，24 篇自然工作台稿 0 签审。,本机隔离,python -m pytest -q tests/unit/test_geo_review.py

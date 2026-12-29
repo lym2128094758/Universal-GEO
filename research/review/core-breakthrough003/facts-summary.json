@@ -1,0 +1,64 @@
+{
+  "authorized_sentence_spans_with_observations": 948,
+  "edges": {
+    "possible_antecedent": 386,
+    "same_literal_subject": 155
+  },
+  "facts": 1385,
+  "families": 48,
+  "families_with_anchors": 34,
+  "families_with_observations": 48,
+  "issues": {
+    "ALTERNATIVE_VALUE": 82,
+    "COMPLEX_OWNER": 307,
+    "DEPENDENT_CONTEXT": 1266,
+    "IMPLICIT_SUBJECT": 418,
+    "SCOPED_CLAIM": 510
+  },
+  "modalities": {
+    "asserted": 978,
+    "completed": 20,
+    "current_claim": 23,
+    "forecast": 5,
+    "general": 103,
+    "historical": 14,
+    "partial": 125,
+    "planned": 17,
+    "possible": 26,
+    "prohibited": 8,
+    "reported": 133,
+    "suggested": 12
+  },
+  "proven_edges": 0,
+  "relations": {
+    "achievement": 34,
+    "alias": 18,
+    "attribute": 29,
+    "attribution": 58,
+    "audience": 1,
+    "cause": 64,
+    "comparison": 1,
+    "condition": 31,
+    "definition": 757,
+    "identity": 17,
+    "limitation": 76,
+    "location": 43,
+    "member": 12,
+    "parameter": 69,
+    "part": 38,
+    "participant": 21,
+    "procedure": 27,
+    "service": 25,
+    "state": 18,
+    "statistic": 38,
+    "time": 8
+  },
+  "scope": "Historical visible design only. Exact source matches are not human semantic gold.",
+  "source_sentences": 1479,
+  "statuses": {
+    "anchored": 65,
+    "conflict": 82,
+    "review": 1238
+  },
+  "version": "bt3-facts.1"
+}

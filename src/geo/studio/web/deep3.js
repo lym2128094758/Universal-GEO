@@ -167,7 +167,16 @@ export async function deepPage(c) {
     const grounded={anchored:"已定位",review:"需复核",conflict:"冲突",expired:"过期"};
     const locate=span=>'<span>'+h(span.join(" – "))+'</span> '+btn("locate","查看原文位置",span[0]);
     const entries=z.facts.facts;
-    return '<details id="bt2Facts"><summary>原文事实与关系 · '+entries.length+' 条</summary>'+
+    const semantic=z.relations?'<details id="bt3Relations"><summary>自然语言关系与限定 · '+z.relations.facts.length+' 条</summary>'+
+      table("主体|原文关系|客体|语气和来源|证据位置",z.relations.facts.map(x=>[
+        h(x.subject||"待确认"),h(x.verb||x.predicate),h(x.object||"需核对"),
+        h([x.modality,x.attribution,grounded[x.review_state]||x.review_state].filter(Boolean).join(" · ")),locate(x.source_span)]))+
+      table("目标问题|支持程度|证据范围",z.semantic_bindings.map(x=>[
+        h(x.question),h(x.complete_proof?"充分":"须人工核对 · "+x.reason),x.spans.map(locate).join(" ")||"暂无定位"]))+'</details>':"";
+    const attempts=[...(z.attempts||[]),...(z.legacy_attempts||[])].filter(x=>!["AUTO_PASS","ALIAS"].includes(x.state));
+    const review={REVIEW_CONFLICT:"目标题存在证据冲突",REVIEW_INCOMPLETE_QUERY:"目标题证据尚不充分",UNCHANGED:"保留原稿"};
+    const warning=z.scope_review?'<p id="scopeWarning">'+h(review[z.scope_review]||"请核对证据归属与授权")+"。导读问句由原文派生，预览选稿须人工复核。</p>":"";
+    return warning+semantic+(attempts.length?details("装配未通过记录",attempts.map(x=>({组件:x.ids,判定:x.state,原因:x.reason}))):"")+'<details id="bt2Facts"><summary>原文事实与关系 · '+entries.length+' 条</summary>'+
       table("事实|主体与属性|条件与时效|状态|原文位置",entries.map(x=>[
         h(x.text),h([x.subject,x.predicate].filter(Boolean).join(" · ")||"待确认"),
         h([...x.condition,...x.scope,x.valid_from,x.valid_until].filter(Boolean).join(" · ")||"未识别"),

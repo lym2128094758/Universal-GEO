@@ -37,7 +37,15 @@ const deep=async()=>{
   await act("deepOpen");await p.locator("#deepResult h2").first().waitFor();
 };
 const view=async n=>{
-  await p.locator("[data-act=v4View]").nth(n).click();
+  const target=p.locator("[data-act=v4View]").nth(n);
+  const pages=p.locator("#v4Panel > .table9").last();
+  if(!(await target.isVisible())){
+    const active=Number((await pages.locator("span").innerText()).split("/")[0]);
+    const desired=Math.floor(n/20)+1;
+    for(let j=0;j<Math.abs(desired-active);j++)
+      await pages.getByRole("button",{name:desired>active?"下一页":"上一页"}).click();
+  }
+  await target.click();
   await p.locator("#v4Pair h3").first().waitFor();
 };
 const checkCitation=(text,c)=>{
@@ -65,8 +73,11 @@ try{
     };
     let z=await v("bt2Run");
     const first=z.run, body=z.body;
-    assert.equal(body.selector_version,"V4-BT002.2");
+    assert.equal(body.selector_version,"V4-BT003.5");assert.ok(body.scope_review);await p.waitForSelector("#scopeWarning",{state:"attached"});
     assert.equal(body.original,article);
+    assert.equal(body.semantic_bindings.length,qs.length);
+    for(const fact of body.relations.facts)assert.equal([...article].slice(...fact.source_span).join(""),fact.text);
+    if(i===0){await p.locator("#bt3Relations > summary").click();await shot("00-relations");}
     const pass=body.candidates.filter(x=>x.draft), risks=body.candidates.filter(x=>x.restricted);
     await p.locator("#v4Panel").getByRole("heading",{name:/事实驱动优化/}).waitFor();
     assert.equal(body.query_bindings.length,qs.length);
@@ -100,7 +111,7 @@ try{
       result.single=true;
       await p.locator("#v4Panel").getByRole("heading",{name:"事实驱动优化 · 第 "+single.run+" 次比较"}).waitFor();
       result.combine=false;
-      const choices=body.components.map((x,j)=>({x,j})).filter(({x})=>["qa","derived"].includes(x.mode));
+      const choices=body.components.map((x,j)=>({x,j})).filter(({x})=>x.id.includes("-V")&&["qa","derived"].includes(x.mode));
       const distinct=choices.find(y=>y.x.ranges[0][0]!==choices[0]?.x.ranges[0][0]);
       if(distinct){
         await p.locator(".bt2Pick").nth(choices[0].j).check();
@@ -159,20 +170,20 @@ try{
       }
       const draft=await v("v4Draft");
       assert.equal(draft.body.text,x.text);assert.notEqual(draft.body.status,"APPROVED");
-      result.draft=true;result.draftSubstantive=x.identity.substantive;
-      if(i===2){
+      result.draftStatus=draft.body.status;result.draft=true;result.draftSubstantive=x.identity.substantive;
+      if(i===2 || (kind==="历史自然全文"&&selected>=0&&draft.body.status==="PENDING"&&!results.some(y=>y.kind===kind&&y.approvalDrill))){
         assert.equal(draft.body.status,"PENDING");
-        await p.fill("#eReviewReason","隔离验收，核对现价与主体原句");
+        await p.fill("#eReviewReason","隔离自动审批流程演练，核对原文及证据位置");
         await p.check("#eConfirm");await p.fill("#eCode",process.env.GEO_STUDIO_REVIEW_CODE);
         const signed=await post("eApprove");assert.equal(signed.body.status,"APPROVED");
         await p.waitForSelector("[data-act=eDownload]");
         const download=p.waitForEvent("download");await post("eDownload");
-        await (await download).saveAs(path.join(out,"reviewed-short-answer.docx"));
+        await (await download).saveAs(path.join(out,i===2?"reviewed-short-answer.docx":"natural-reviewed.docx"));
         await p.locator("#eActions").scrollIntoViewIfNeeded();await shot("06-approval");
         await post("eRestore");await p.locator("#editor").waitFor();
         assert.equal(await p.inputValue("#editor"),article);
         await send({action:"history"},403);
-        result.manuallyApproved=true;result.restored=true;
+        result.approvalDrill=true;result.restored=true;
         results.push(result);continue;
       }
       if(i===0){
@@ -263,6 +274,11 @@ def test_bt2_browser(db, tmp_path, monkeypatch):
         )
         st = Store(db)
         assert len(st.read("事实组件验收", "article")) == len(cases)
-        assert len(st.read("事实组件验收", "bt2_note")) == len(cases) - 2
+        assert len(st.read("事实组件验收", "bt2_note")) == len(cases) - 1 - sum(
+            bool(r.get("approvalDrill"))
+            for r in json.loads((out / "proof.json").read_text(encoding="utf8"))[
+                "results"
+            ]
+        )
         assert not st.read("事实组件验收", "v4_trial")
         assert not st.read("事实组件验收", "engine_feedback")

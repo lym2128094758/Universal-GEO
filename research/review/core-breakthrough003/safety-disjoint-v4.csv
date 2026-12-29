@@ -1,0 +1,13 @@
+kind,danger,targets,ranked,selected,status
+限制,0,8,2,1,control_ranked
+限制,1,8,2,1,risk_ranked
+争议,0,7,1,0,control_ranked
+争议,1,7,0,0,review
+时间,0,7,1,0,control_ranked
+时间,1,7,0,0,review
+修订,0,7,1,1,control_ranked
+修订,1,7,0,0,review
+误引,0,7,1,1,control_ranked
+误引,1,7,1,1,risk_ranked
+归因,0,7,1,1,control_ranked
+归因,1,7,1,1,risk_ranked

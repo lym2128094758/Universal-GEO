@@ -1,8 +1,12 @@
 # 策略与原子操作状态
 
 <!-- review:start -->
-**GEO-CORE-BREAKTHROUGH-003-00 · 本地 dd6c7f6**　修复版独立编号，科研与生产权限分离。
+**GEO-CORE-BREAKTHROUGH-003-16 · 本地 9f7b50e**　修复版独立编号，科研与生产权限分离。
 <!-- review:end -->
+
+## GEO-CORE-BREAKTHROUGH-003 · V4-BT003.5
+
+新增组件与原有策略分开计数。C03、04、06、08、10、11、12 有实质入排，C03、04、06、10、12 实际选中。移除 C04 后复核有稿数由 72 降至 35。[组件消融](research/review/core-breakthrough003/14.md)。
 
 ## V4-BT002.2
 

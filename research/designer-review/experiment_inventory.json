@@ -1,5 +1,5 @@
 {
-  "latest": "原件逐字核对，冻结本机 dd6c7f6、公开 04ca9cb 及 1928 项历史用例。",
+  "latest": "隔离全量 2062 项通过，原 1928 项全部保留。99/200 族有合格实质候选，19 选改，24 篇自然工作台稿 0 签审。",
   "registry": "research/EXPERIMENT_REGISTRY.csv",
   "checkpoints": 242,
   "experiments": [
@@ -87,7 +87,23 @@
     "GEO-CORE-BREAKTHROUGH-002-13",
     "GEO-CORE-BREAKTHROUGH-002-14",
     "GEO-CORE-BREAKTHROUGH-002-15",
-    "GEO-CORE-BREAKTHROUGH-002-16"
+    "GEO-CORE-BREAKTHROUGH-002-16",
+    "GEO-CORE-BREAKTHROUGH-003-01",
+    "GEO-CORE-BREAKTHROUGH-003-02",
+    "GEO-CORE-BREAKTHROUGH-003-03",
+    "GEO-CORE-BREAKTHROUGH-003-04",
+    "GEO-CORE-BREAKTHROUGH-003-05",
+    "GEO-CORE-BREAKTHROUGH-003-06",
+    "GEO-CORE-BREAKTHROUGH-003-07",
+    "GEO-CORE-BREAKTHROUGH-003-08",
+    "GEO-CORE-BREAKTHROUGH-003-09",
+    "GEO-CORE-BREAKTHROUGH-003-10",
+    "GEO-CORE-BREAKTHROUGH-003-11",
+    "GEO-CORE-BREAKTHROUGH-003-12",
+    "GEO-CORE-BREAKTHROUGH-003-13",
+    "GEO-CORE-BREAKTHROUGH-003-14",
+    "GEO-CORE-BREAKTHROUGH-003-15",
+    "GEO-CORE-BREAKTHROUGH-003-16"
   ],
   "scores": "research/review/mvp001/08_experiment_results.csv",
   "method": "research/review/mvp001/16_reproduction_guide.md"

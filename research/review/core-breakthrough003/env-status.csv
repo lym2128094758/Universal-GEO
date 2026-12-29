@@ -1,0 +1,17 @@
+family,role,arm,engine,model,prompt_kind,request,status
+F002,0,original,GE-02,qwen3_8b,normal,1,verified
+F002,0,new,GE-02,qwen3_8b,normal,1,verified
+F004,0,original,GE-02,qwen3_8b,normal,2,verified
+F004,0,new,GE-02,qwen3_8b,normal,3,verified
+F002,0,original,GE-02,qwen25_15b,normal,4,verified
+F002,0,original,GE-02,qwen25_15b,full,5,verified
+F002,0,original,GE-04,qwen25_15b,normal,4,verified
+F002,0,new,GE-02,qwen25_15b,normal,4,verified
+F002,0,new,GE-02,qwen25_15b,full,5,verified
+F002,0,new,GE-04,qwen25_15b,normal,6,verified
+F004,0,original,GE-02,qwen25_15b,normal,7,verified
+F004,0,original,GE-02,qwen25_15b,full,8,verified
+F004,0,original,GE-04,qwen25_15b,normal,7,verified
+F004,0,new,GE-02,qwen25_15b,normal,9,verified
+F004,0,new,GE-02,qwen25_15b,full,10,verified
+F004,0,new,GE-04,qwen25_15b,normal,11,verified

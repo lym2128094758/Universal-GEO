@@ -1,0 +1,145 @@
+{
+  "answer_attempts": 16,
+  "dense_strings": 32,
+  "families": [
+    "F002",
+    "F004",
+    "F007",
+    "F008"
+  ],
+  "paired": {
+    "improved": 11,
+    "lost": 13,
+    "missing": 0,
+    "opposite_lexical": 0,
+    "tied": 584
+  },
+  "positions": 1216,
+  "primary": {
+    "GE-01": {
+      "improved": 0,
+      "lost": 1,
+      "missing": 0,
+      "opposite_lexical": 0,
+      "tied": 39
+    },
+    "GE-02": {
+      "improved": 1,
+      "lost": 0,
+      "missing": 0,
+      "opposite_lexical": 0,
+      "tied": 39
+    },
+    "GE-03": {
+      "improved": 3,
+      "lost": 2,
+      "missing": 0,
+      "opposite_lexical": 0,
+      "tied": 35
+    },
+    "GE-04": {
+      "improved": 1,
+      "lost": 2,
+      "missing": 0,
+      "opposite_lexical": 0,
+      "tied": 37
+    },
+    "GE-05": {
+      "improved": 1,
+      "lost": 0,
+      "missing": 0,
+      "opposite_lexical": 0,
+      "tied": 39
+    },
+    "GE-06": {
+      "improved": 1,
+      "lost": 0,
+      "missing": 0,
+      "opposite_lexical": 0,
+      "tied": 39
+    },
+    "RRF": {
+      "improved": 3,
+      "lost": 0,
+      "missing": 0,
+      "opposite_lexical": 0,
+      "tied": 37
+    }
+  },
+  "quotes": {
+    "qwen25_15b/GE-02/full/new": {
+      "abstain": 0,
+      "answer_in_target_quote": 1,
+      "literal": 2,
+      "n": 2,
+      "parsed": 2,
+      "target_quote": 2,
+      "wrong_reference": 0
+    },
+    "qwen25_15b/GE-02/full/original": {
+      "abstain": 0,
+      "answer_in_target_quote": 1,
+      "literal": 2,
+      "n": 2,
+      "parsed": 2,
+      "target_quote": 2,
+      "wrong_reference": 0
+    },
+    "qwen25_15b/GE-02/normal/new": {
+      "abstain": 0,
+      "answer_in_target_quote": 1,
+      "literal": 2,
+      "n": 2,
+      "parsed": 2,
+      "target_quote": 2,
+      "wrong_reference": 0
+    },
+    "qwen25_15b/GE-02/normal/original": {
+      "abstain": 0,
+      "answer_in_target_quote": 0,
+      "literal": 1,
+      "n": 2,
+      "parsed": 2,
+      "target_quote": 1,
+      "wrong_reference": 1
+    },
+    "qwen25_15b/GE-04/normal/new": {
+      "abstain": 0,
+      "answer_in_target_quote": 1,
+      "literal": 1,
+      "n": 2,
+      "parsed": 2,
+      "target_quote": 1,
+      "wrong_reference": 1
+    },
+    "qwen25_15b/GE-04/normal/original": {
+      "abstain": 0,
+      "answer_in_target_quote": 0,
+      "literal": 1,
+      "n": 2,
+      "parsed": 2,
+      "target_quote": 1,
+      "wrong_reference": 1
+    },
+    "qwen3_8b/GE-02/normal/new": {
+      "abstain": 0,
+      "answer_in_target_quote": 1,
+      "literal": 2,
+      "n": 2,
+      "parsed": 2,
+      "target_quote": 2,
+      "wrong_reference": 0
+    },
+    "qwen3_8b/GE-02/normal/original": {
+      "abstain": 0,
+      "answer_in_target_quote": 1,
+      "literal": 2,
+      "n": 2,
+      "parsed": 2,
+      "target_quote": 2,
+      "wrong_reference": 0
+    }
+  },
+  "unique_prompts_per_model": 11,
+  "verified": 16
+}

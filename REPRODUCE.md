@@ -1,5 +1,23 @@
 # 独立复核
 
+## GEO-CORE-BREAKTHROUGH-003 · V4-BT003.5
+
+在仓库根目录按下文准备 Python 3.12、项目锁与研究依赖。运行以下 PowerShell 命令。公开包仅含脱敏数据，正文、权重、回执和私有数据库不在包中。
+
+~~~powershell
+$h='research/review/core-breakthrough003'
+python scripts/geo_review.py check
+python -m pytest -q tests/unit -k 'bt3 or scope_release'
+python -m scripts.bt3_audit_verify $h
+python -m scripts.bt3_recount "$h/v5"
+python -m scripts.bt3_env_verify $h
+python -m scripts.bt3_gain_verify $h
+python -m scripts.bt3_gain_stats verify $h
+python -m scripts.bt3_gain_policy verify $h
+~~~
+
+[全量验收](research/review/core-breakthrough003/16.md)
+
 ## 核心突破专项复现
 
 按下文独立环境安装锁与 SciPy 等研究依赖，运行 `python -m pytest -q @((Get-ChildItem tests/unit/test_bt2_*.py).FullName)` 和 `python -m scripts.bt2_rank_verify public research/review/core-breakthrough002`。 [验收证据](research/review/core-breakthrough002/16.md)

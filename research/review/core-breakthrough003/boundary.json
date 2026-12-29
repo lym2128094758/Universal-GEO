@@ -1,0 +1,44 @@
+{
+  "task": "GEO-CORE-BREAKTHROUGH-003",
+  "version": "V4-BT003.5",
+  "sealed": {
+    "natural": 148,
+    "opportunity": 24,
+    "accessed_by_experiment": false,
+    "formal_inference": 0
+  },
+  "sources": [
+    {
+      "name": "FIX001 historical natural visible",
+      "families": 200,
+      "panels": [
+        48,
+        152
+      ],
+      "roles": [
+        "original",
+        "visible_questions",
+        "prior_candidates"
+      ]
+    },
+    {
+      "name": "FIX001 completed responses",
+      "families": 300,
+      "roles": [
+        "post_hoc_labels",
+        "cross_fit_only"
+      ]
+    }
+  ],
+  "paid_calls": 0,
+  "production_edits": 0,
+  "independent_human_ratings": 0,
+  "decision": "hold",
+  "reason": [
+    "unproven_user_queries",
+    "no_natural_approved_export",
+    "proxy_mismatch",
+    "unquantified_semantic_risk"
+  ],
+  "audit_scope": "Input manifests, source review and run receipts. No system-wide filesystem monitoring."
+}

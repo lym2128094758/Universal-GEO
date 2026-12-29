@@ -1,8 +1,12 @@
 # 六模块功能矩阵
 
 <!-- review:start -->
-**GEO-CORE-BREAKTHROUGH-003-00 · 本地 dd6c7f6**　修复版独立编号，科研与生产权限分离。
+**GEO-CORE-BREAKTHROUGH-003-16 · 本地 9f7b50e**　修复版独立编号，科研与生产权限分离。
 <!-- review:end -->
+
+## GEO-CORE-BREAKTHROUGH-003 · V4-BT003.5
+
+文章分析能给出关系观察与证据定位；查询绑定仍缺开放题充分证明；策略装配有 7 类新组件在自然稿入排；收益模型仅作折外回放；安全核验可识别部分跨句风险；反馈与生命周期仍隔离，无生产更新。[实测边界](research/review/core-breakthrough003/15.md)。
 
 ## V4-BT002.2
 

@@ -1,0 +1,35 @@
+{
+  "families": 48,
+  "one": 27,
+  "two": 13,
+  "operations": {
+    "bt3-C04": 32,
+    "bt3-C12": 6,
+    "bt3-C06": 9,
+    "bt3-C10": 4,
+    "E06": 3,
+    "bt3-C08": 1,
+    "bt3-C03": 1
+  },
+  "selected": {
+    "noop": 42,
+    "bt3-C10": 1,
+    "bt3-C04": 3,
+    "bt3-C06": 2
+  },
+  "totals": {
+    "raw": 1241,
+    "byte": 1138,
+    "normalized": 1029,
+    "qualified": 208,
+    "rankable": 104,
+    "authorized": 1192,
+    "operation_pass": 64,
+    "whole_pass": 295,
+    "substantive": 56,
+    "strategies": 43,
+    "new_substantive": 53,
+    "changed": 6,
+    "failures": 0
+  }
+}

@@ -1,5 +1,9 @@
 # 当前决策
 
+## GEO-CORE-BREAKTHROUGH-003 · V4-BT003.5
+
+继续保留 BT-12 的 148+24 组，暂缓正式优效推理。建议先做自然原题的独立双人标注和等长、分段对照。未启用自动签核、线上学习或付费调用。[待决项](research/review/core-breakthrough003/15.md)。
+
 ## GEO-CORE-BREAKTHROUGH-002
 
 本机有人试用。先解决自然稿的实质候选覆盖与前提真值，暂缓第五代及扩大生产训练。 [验收证据](research/review/core-breakthrough002/16.md)

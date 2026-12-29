@@ -1,0 +1,4 @@
+family,proxy,new,b9,same_prompt,fixed_original,fixed_short,sparse_original,sparse_short,coverage_original,coverage_short,evidence_slot_original,evidence_slot_short,slot_offset_original,slot_offset_short,hit_original,hit_short,parsed_original,parsed_short,correct_original,correct_short,exact_original,exact_short,target_original,target_short,fact_original,fact_short,adopted_original,adopted_short
+F018,-0.3863871635610766,noop,source-0,0,0.865424430641822,0.865424430641822,0.8931159420289855,0.12034161490683229,1,0.5,1,1,215,193,1,1,1,1,0,1,0,1,0,1,0,1,0,1
+F043,0.1964285714285714,source-283,noop,1,0.4318181818181818,0.4318181818181818,0.4675324675324675,0.8603896103896104,0.5,0.75,1,1,0,0,1,1,1,1,0,0,1,1,1,1,1,1,0,0
+F046,0.0,noop,source-0,0,0.4625,0.4625,0.84375,0.84375,0.75,0.75,,1,,127,0,1,1,1,1,1,0,1,0,1,0,1,0,1

@@ -1,8 +1,12 @@
 # Universal GEO · 总设计师审查
 
 <!-- review:start -->
-**GEO-CORE-BREAKTHROUGH-003-00 · 本地 dd6c7f6**　[GEO-CORE-BREAKTHROUGH-003-00 · 工程、任务书与冻结数据](research/review/core-breakthrough003/README.md)。原件逐字核对，冻结本机 dd6c7f6、公开 04ca9cb 及 1928 项历史用例。
+**GEO-CORE-BREAKTHROUGH-003-16 · 本地 9f7b50e**　[GEO-CORE-BREAKTHROUGH-003-16 · 工程联合验收](research/review/core-breakthrough003/16.md)。隔离全量 2062 项通过，原 1928 项全部保留。99/200 族有合格实质候选，19 选改，24 篇自然工作台稿 0 签审。
 <!-- review:end -->
+
+## GEO-CORE-BREAKTHROUGH-003 · V4-BT003.5
+
+从 [30 问](research/review/core-breakthrough003/answers.md) 进入 [最终候选池](research/review/core-breakthrough003/12.md)、[收益错配](research/review/core-breakthrough003/gain-audit.md) 与 [停机边界](research/review/core-breakthrough003/15.md)。第四代 .5 为本轮最终版本，正文仅在获授权本机审阅。
 
 ## 核心突破专项
 

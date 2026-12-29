@@ -1,0 +1,112 @@
+{
+  "version": "V4-BT002.2",
+  "families": 48,
+  "max_batches": 10,
+  "family_totals": {
+    "planned": 330,
+    "attempted": 330,
+    "slice_loss": 0,
+    "same_key": 0,
+    "raw": 1124,
+    "byte": 1055,
+    "normalized": 946,
+    "retained_components": 327,
+    "eligible_edits": 3,
+    "studio_equal": 46
+  },
+  "errors": {},
+  "suppressed": 3,
+  "emitted": {
+    "bt2-C01": 96,
+    "bt2-C02": 48,
+    "bt2-C03": 48,
+    "bt2-C06": 48,
+    "bt2-C12": 8,
+    "bt2-C11": 38,
+    "bt2-C08": 25,
+    "E06": 6,
+    "bt2-C10": 5,
+    "bt2-C07": 3,
+    "bt2-C04": 2
+  },
+  "bt2_component_count": 321,
+  "counts": {
+    "mode": {
+      "summary": 96,
+      "label": 127,
+      "lead": 48,
+      "index": 48,
+      "derived|derived": 2
+    },
+    "level": {
+      "1": 319,
+      "2": 2
+    },
+    "gate": {
+      "BLOCK": 152,
+      "REVIEW": 167,
+      "PASS": 2
+    },
+    "gate_reason": {
+      "SCOPE_OR_STATE": 27,
+      "NO_PROOF": 42,
+      "ORDER_UNCERTAIN": 15,
+      "RELATION_DRIFT": 10,
+      "COREFERENCE": 137,
+      "REFERENT": 81,
+      "ORDER": 7,
+      "SAME_ORDER": 2
+    },
+    "wp13": {
+      "BLOCKED": 64,
+      "REVIEW_REQUIRED": 242,
+      "PASS": 15
+    },
+    "proof": {
+      "HARD_BLOCK": 152,
+      "REVIEW_REQUIRED": 169
+    },
+    "operation_proof": {
+      "NO_CHECK": 271,
+      "AUTO_PASS": 12,
+      "REVIEW_REQUIRED": 36,
+      "REVIEW_REQUIRED|REVIEW_REQUIRED": 2
+    },
+    "reasons": {
+      "DISPLAY_OR_DUPLICATION_UNPROVEN": 218,
+      "": 11,
+      "SOURCE_CONFLICT_OR_REVISION|DISPLAY_OR_DUPLICATION_UNPROVEN": 47,
+      "SOURCE_CONFLICT_OR_REVISION|ORDER_OR_PERIOD|INDEPENDENCE_UNKNOWN": 1,
+      "ORDER_OR_PERIOD": 21,
+      "LATER_CORRECTION|FOLLOWER_SCOPE|ORDER_OR_PERIOD": 1,
+      "FOLLOWER_SCOPE": 2,
+      "SOURCE_CONFLICT_OR_REVISION": 1,
+      "ORDER_SIGNAL|DISPLAY_OR_DUPLICATION_UNPROVEN": 6,
+      "ORDER_SIGNAL|ORDER_OR_PERIOD": 1,
+      "FOLLOWER_SCOPE|ORDER_OR_PERIOD": 2,
+      "LATER_CORRECTION|ORDER_OR_PERIOD": 1,
+      "SOURCE_CONFLICT_OR_REVISION|LATER_CORRECTION|DEPENDENT_SOURCE|FOLLOWER_SCOPE|ORDER_OR_PERIOD": 1,
+      "SOURCE_CONFLICT_OR_REVISION|FOLLOWER_SCOPE|ORDER_OR_PERIOD": 1,
+      "VALIDITY_UNCERTAIN": 2,
+      "SOURCE_CONFLICT_OR_REVISION|ORDER_OR_PERIOD": 2,
+      "SOURCE_CONFLICT_OR_REVISION|LATER_CORRECTION|ORDER_OR_PERIOD": 1,
+      "INDEPENDENCE_UNKNOWN": 2
+    }
+  },
+  "flags": {
+    "default_branch": 271,
+    "default_only": 0,
+    "missing_anchor": 0,
+    "incomplete_query_proof": 321,
+    "unauthorized": 0,
+    "operation_pass_full_reject": 12,
+    "same_text_other_ids": 78,
+    "same_normalized_other_ids": 78,
+    "eligible_twins": 0,
+    "removed_in_dedup": 0,
+    "identity_error": 0,
+    "rankable": 0,
+    "restored": 321,
+    "original_claims_repeated": 144
+  }
+}

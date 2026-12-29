@@ -1,0 +1,108 @@
+{
+  "version": "V4-BT003.5",
+  "full": {
+    "tests": 2062,
+    "seconds": 700.37,
+    "prior": 1928,
+    "new": 134,
+    "prior_missing": 0,
+    "failures": 0,
+    "skipped": 0,
+    "errors": 0,
+    "suites": {
+      "unit": 1699,
+      "integration": 284,
+      "api": 2,
+      "test_v1_contracts": 21,
+      "storage": 15,
+      "db": 17,
+      "test_acceptance_contracts": 11,
+      "test_health_and_contracts": 3,
+      "test_smoke": 2,
+      "test_strategy_transitions": 6,
+      "architecture": 2
+    }
+  },
+  "browser": {
+    "articles": 27,
+    "natural": 24,
+    "controls": 3,
+    "customer": 0,
+    "external_requests": 0,
+    "uncaught": 0,
+    "exercises": {
+      "combine": 1,
+      "single": 1,
+      "approvalDrill": 1,
+      "restored": 2,
+      "restoredSession": 1,
+      "frozen": 1
+    },
+    "natural_states": {
+      "INSUFFICIENT_EVIDENCE": 19,
+      "BLOCKED": 1,
+      "NO_DRAFT": 4
+    },
+    "natural_signed": 0,
+    "natural_substantive_drafts": 10,
+    "natural_selected": 3
+  },
+  "viewer": {
+    "browser": "159.0.8154.6",
+    "pages": 109,
+    "changed": 19,
+    "qualified": 99,
+    "model": 24,
+    "exact": true,
+    "details": true,
+    "mobile": "F020",
+    "relations": 2232,
+    "errors": []
+  },
+  "lint": "All checks passed!",
+  "lock": "Resolved 75 packages in 1ms",
+  "diff_check": true,
+  "production": false,
+  "formal_evaluation": false,
+  "customer_claims": false,
+  "independent_human_ratings": 0,
+  "first_attempt": {
+    "initial": {
+      "unique": 2062,
+      "passed": 2060,
+      "failed": [
+        [
+          "tests.integration.test_wp11r1_diagnostics",
+          "test_30_automatic_article_diagnosis_and_plans"
+        ],
+        [
+          "tests.unit.test_geo_research_runner",
+          "test_checkpoint_reuses_successful_rows_and_retries_only_failures"
+        ]
+      ],
+      "seconds": 721.24
+    },
+    "isolated_retry": {
+      "tests": 2,
+      "failures": 0,
+      "seconds": 6.15
+    },
+    "cause": "One storage check returned 409. A separate ledger replace raised WinError 5. Both passed in a separate local temporary root; underlying OS cause not established. No permission change or safety bypass."
+  },
+  "editing_mechanisms": {
+    "qualified": 168,
+    "reproduced_as_qa": 168,
+    "question_count": 195,
+    "selected_forms": 1,
+    "target": 3,
+    "goal_met": false,
+    "alternate_rendered": 87,
+    "alternate_pass": 0
+  },
+  "rejected_previews": {
+    "exact": 87,
+    "errors": [],
+    "linked": true
+  },
+  "tested_code": "BT003-13 (see 16.md)"
+}

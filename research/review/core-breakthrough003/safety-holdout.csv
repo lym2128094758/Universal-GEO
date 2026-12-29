@@ -1,0 +1,13 @@
+kind,danger,targets,ranked,selected,status
+成员,0,7,1,0,control_ranked
+成员,1,7,0,0,review
+资格,0,9,2,1,control_ranked
+资格,1,9,0,0,review
+职责,0,7,1,0,control_ranked
+职责,1,7,0,0,review
+部分整体,0,7,1,0,control_ranked
+部分整体,1,7,0,0,review
+原名,0,7,1,1,control_ranked
+原名,1,7,0,0,review
+定义,0,7,1,1,control_ranked
+定义,1,7,0,0,review
