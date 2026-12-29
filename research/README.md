@@ -1,6 +1,8 @@
 # 历史研究与复现入口
 
-最新研究见 [BT004 联合验收](review/core-breakthrough004/04.md)、[总设计师四十问](review/core-breakthrough004/answers.md)和[复算说明](../REPRODUCE.md)。本轮仅公开脱敏结果，完整正文仅限授权本机。
+最新研究为 [BT005 联合验收](review/core-breakthrough005/05.md)。建议从[一篇夜校文章](review/core-breakthrough005/example-school.md)、[45 问](review/core-breakthrough005/answers.md)、[五路线结果](review/core-breakthrough005/04.md)与[复算命令](../REPRODUCE.md)开始。
+
+历史研究见 [BT004 联合验收](review/core-breakthrough004/04.md)、[总设计师四十问](review/core-breakthrough004/answers.md)和[复算说明](../REPRODUCE.md)。本轮仅公开脱敏结果，完整正文仅限授权本机。
 
 [一览表](source-index.csv) 记录本机原件定位、字节数、SHA-256、同步范围及已纳入仓库的路径。同一内容按哈希去重。[第三方文献索引](literature.csv) 只登记题名、标识、来源链接及已有许可记录。
 

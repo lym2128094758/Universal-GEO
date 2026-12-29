@@ -1,0 +1,241 @@
+{
+  "task": "GEO-CORE-BREAKTHROUGH-005",
+  "status": "engineering_checked_with_limits",
+  "regression": [
+    2214,
+    2255,
+    2293,
+    2315,
+    2320
+  ],
+  "historical_ids": 2193,
+  "missing_ids": 0,
+  "evidence_after_challenge": {
+    "dev": 14,
+    "history": 14,
+    "T": 17
+  },
+  "articles": {
+    "all": {
+      "complete": 43,
+      "new_phrasing": 31,
+      "review": 14,
+      "changed": 41,
+      "distinct": 108,
+      "review_changed": 16
+    },
+    "engine": {
+      "complete": 43,
+      "new_phrasing": 28,
+      "review": 14,
+      "changed": 40,
+      "distinct": 81,
+      "review_changed": 13
+    },
+    "full": {
+      "complete": 43,
+      "new_phrasing": 22,
+      "review": 11,
+      "changed": 34,
+      "distinct": 46,
+      "review_changed": 10
+    },
+    "multi": 9,
+    "technical": {
+      "complete": 265,
+      "changed": 132,
+      "review": 21,
+      "new_phrasing": 64
+    },
+    "distinct_ops": 10,
+    "distinct_strategy": 10
+  },
+  "lead": {
+    "rows": 18,
+    "available": 18,
+    "anchored": 18,
+    "novel": 17,
+    "review": 2,
+    "blocked": 15,
+    "approved": 0
+  },
+  "natural_approvals": 0,
+  "blind_human": 0,
+  "safety": {
+    "safe": {
+      "AUTO_PASS": 286,
+      "HARD_BLOCK": 165,
+      "REVIEW_REQUIRED": 962
+    },
+    "danger": {
+      "HARD_BLOCK": 1450,
+      "REVIEW_REQUIRED": 71
+    },
+    "uncertain": {
+      "REVIEW_REQUIRED": 402,
+      "HARD_BLOCK": 16
+    }
+  },
+  "browser": {
+    "workflow": {
+      "articles": 3,
+      "with_edits": 2,
+      "with_reviewable_edits": 2,
+      "only_blocked": 0,
+      "stopped": 0,
+      "proposals": 7,
+      "reviewable": 7,
+      "blocked": 0,
+      "blocked_recheck_and_save_denial": 0,
+      "undo": 0
+    },
+    "industry": {
+      "articles": 6,
+      "with_edits": 6,
+      "with_reviewable_edits": 6,
+      "only_blocked": 0,
+      "stopped": 0,
+      "proposals": 30,
+      "reviewable": 30,
+      "blocked": 0,
+      "blocked_recheck_and_save_denial": 0,
+      "undo": 6
+    },
+    "natural": {
+      "articles": 30,
+      "with_edits": 24,
+      "with_reviewable_edits": 12,
+      "only_blocked": 12,
+      "stopped": 0,
+      "proposals": 76,
+      "reviewable": 38,
+      "blocked": 38,
+      "blocked_recheck_and_save_denial": 15,
+      "undo": 30
+    },
+    "browser_post_events": 199,
+    "browser_external_requests": 0,
+    "page_errors": 0,
+    "isolated_database": {
+      "article": 39,
+      "engine_plan": 40,
+      "engine_review": 1,
+      "bt5_sandbox": 1,
+      "engine_feedback": 0
+    },
+    "web_handoff": "SIMULATED_3_FORMATS",
+    "local_generation": {
+      "completed": true,
+      "model": "Qwen3 8B",
+      "state": "UNCHANGED",
+      "changed": false,
+      "generation_completion_tokens": 38,
+      "raw_reviewed": true,
+      "manual_risk_blocked": true,
+      "restored": true
+    },
+    "unavailable_fallback_tested": true,
+    "all_blocked_but_recheck_downgraded": {
+      "before": 5,
+      "after": 0
+    },
+    "controlled_approval_drills": 1,
+    "production_approvals": 0,
+    "human_evaluations": 0
+  },
+  "tradeoffs": {
+    "C": {
+      "e": 28,
+      "comparator": 28,
+      "wins": 0,
+      "losses": 0,
+      "ties": 120,
+      "delta": 0.0,
+      "relative": 0.0,
+      "complete_n": 117,
+      "complete_delta": 0.0,
+      "lower_missing": -0.025,
+      "upper_missing": 0.025,
+      "exact_p": 1.0,
+      "holm_p": 1.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0
+    },
+    "NO_OP": {
+      "e": 28,
+      "comparator": 28,
+      "wins": 0,
+      "losses": 0,
+      "ties": 120,
+      "delta": 0.0,
+      "relative": 0.0,
+      "complete_n": 117,
+      "complete_delta": 0.0,
+      "lower_missing": -0.025,
+      "upper_missing": 0.025,
+      "exact_p": 1.0,
+      "holm_p": 1.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0
+    },
+    "FIXED": {
+      "e": 28,
+      "comparator": 28,
+      "wins": 0,
+      "losses": 0,
+      "ties": 120,
+      "delta": 0.0,
+      "relative": 0.0,
+      "complete_n": 117,
+      "complete_delta": 0.0,
+      "lower_missing": -0.025,
+      "upper_missing": 0.025,
+      "exact_p": 1.0,
+      "holm_p": 1.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0
+    }
+  },
+  "observations": {
+    "cells": 3240,
+    "quality": 1152,
+    "question_rows": 14256,
+    "families": 120,
+    "questions": {
+      "3": 21,
+      "5": 69,
+      "4": 30
+    },
+    "visible": 240,
+    "unique_answers": 713,
+    "edit_prompts_checked": 552,
+    "hidden_prompt_matches": [],
+    "generation": {
+      "n": 681,
+      "statuses": {
+        "complete": 649,
+        "incomplete": 32
+      },
+      "tokens": 550307,
+      "seconds": 918.59
+    },
+    "answering": {
+      "n": 713,
+      "statuses": {
+        "complete": 700,
+        "incomplete": 13
+      },
+      "tokens": 332763,
+      "seconds": 493.9
+    },
+    "model_weights_changed": false,
+    "production_changes": 0
+  },
+  "models_trained_this_round": 0,
+  "production_changes": 0,
+  "paid_calls": 0,
+  "bt12_open": false,
+  "commercial_effect": "NOT_RUN",
+  "historical_source_19": "NOT_RUN",
+  "planning_comparison": "NOT_RUN"
+}

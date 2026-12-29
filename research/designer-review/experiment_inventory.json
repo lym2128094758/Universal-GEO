@@ -1,5 +1,5 @@
 {
-  "latest": "120 族全量入组，9 臂 3 视图，共 3240 个主要回答位置。六引擎、消融、反馈和配对统计均保留逐项证据。",
+  "latest": "完成四轮工程、独立复算和导语修复补测。可本机监督使用，未证实稳定引用增益。",
   "registry": "research/EXPERIMENT_REGISTRY.csv",
   "checkpoints": 242,
   "experiments": [
@@ -111,7 +111,8 @@
     "GEO-CORE-BREAKTHROUGH-005-01",
     "GEO-CORE-BREAKTHROUGH-005-02",
     "GEO-CORE-BREAKTHROUGH-005-03",
-    "GEO-CORE-BREAKTHROUGH-005-04"
+    "GEO-CORE-BREAKTHROUGH-005-04",
+    "GEO-CORE-BREAKTHROUGH-005-05"
   ],
   "scores": "research/review/mvp001/08_experiment_results.csv",
   "method": "research/review/mvp001/16_reproduction_guide.md"

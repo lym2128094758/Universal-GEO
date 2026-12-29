@@ -1,12 +1,12 @@
 {
-  "stage": "GEO-CORE-BREAKTHROUGH-005-04",
-  "baseline": "本地 0d9f8b4",
-  "progress": "[GEO-CORE-BREAKTHROUGH-005-04 · 路线实验](research/review/core-breakthrough005/04.md)。120 族全量入组，9 臂 3 视图，共 3240 个主要回答位置。六引擎、消融、反馈和配对统计均保留逐项证据。",
-  "experiments": "120 族全量入组，9 臂 3 视图，共 3240 个主要回答位置。六引擎、消融、反馈和配对统计均保留逐项证据。",
+  "stage": "GEO-CORE-BREAKTHROUGH-005-05",
+  "baseline": "本地 091f42e",
+  "progress": "[GEO-CORE-BREAKTHROUGH-005-05 · 最终联合验收](research/review/core-breakthrough005/05.md)。完成四轮工程、独立复算和导语修复补测。可本机监督使用，未证实稳定引用增益。",
+  "experiments": "完成四轮工程、独立复算和导语修复补测。可本机监督使用，未证实稳定引用增益。",
   "capabilities": "修复版独立编号，科研与生产权限分离。",
-  "failures": "原稿回退造成平局，代理不能证明引用提升。七种多轮规划缺自然合格输入。",
+  "failures": "不自动交稿，不以本机结果替代商业平台试验。BT12 继续密封。",
   "cases": "全文、题面与回执仅限获授权本机。",
-  "open": "最终联合验收",
+  "open": "按验收缺口排期。",
   "modules": 6,
   "strategies": 18,
   "operations": 62

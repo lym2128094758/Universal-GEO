@@ -1,5 +1,9 @@
 # 当前决策
 
+## BT005 · 人工监督的文章优化
+
+支持程序候选、本地千问和经授权的网页手工回贴。程序重新定位证据，重组后保留整稿否决。模型判断不能签审。只读摘录不得替代整稿。暂不扩大规划和权重更新，BT12 继续密封。详见[联合验收](research/review/core-breakthrough005/05.md)。
+
 ## GEO-CORE-BREAKTHROUGH-004
 
 保留用户原题和整稿安全门槛。机器线索、操作证明与人工批准分别记录。历史 437 份新提案无合格实改，独立对照各臂都回退原文。仅支持本机辅助复核。禁止把工作台隔离草稿作为发布稿，也不据影子结果变更生产权重。BT12 继续密封，本轮结束。[四十问](research/review/core-breakthrough004/answers.md) · [六模块边界](research/review/core-breakthrough004/capabilities.md)

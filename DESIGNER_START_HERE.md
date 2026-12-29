@@ -1,7 +1,7 @@
 # Universal GEO · 总设计师审查
 
 <!-- review:start -->
-**GEO-CORE-BREAKTHROUGH-005-04 · 本地 0d9f8b4**　[GEO-CORE-BREAKTHROUGH-005-04 · 路线实验](research/review/core-breakthrough005/04.md)。120 族全量入组，9 臂 3 视图，共 3240 个主要回答位置。六引擎、消融、反馈和配对统计均保留逐项证据。
+**GEO-CORE-BREAKTHROUGH-005-05 · 本地 091f42e**　[GEO-CORE-BREAKTHROUGH-005-05 · 最终联合验收](research/review/core-breakthrough005/05.md)。完成四轮工程、独立复算和导语修复补测。可本机监督使用，未证实稳定引用增益。
 <!-- review:end -->
 
 ## GEO-CORE-BREAKTHROUGH-003 · V4-BT003.5

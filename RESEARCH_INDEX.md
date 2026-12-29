@@ -1,5 +1,9 @@
 # 研究资料导航
 
+## BT005 · 大模型辅助理解与引擎贡献
+
+[联合验收](research/review/core-breakthrough005/05.md) · [总设计师 45 问](research/review/core-breakthrough005/answers.md) · [虚构案例全文](research/review/core-breakthrough005/example-school.md) · [证据对照](research/review/core-breakthrough005/01.md) · [工作台](research/review/core-breakthrough005/03.md) · [主比较](research/review/core-breakthrough005/04.md)
+
 ## BT004 · 自然语言事实关系与低成本收益预测
 
 [总验收](research/review/core-breakthrough004/04.md) · [原题与证据](research/review/core-breakthrough004/01.md) · [多策略和核验](research/review/core-breakthrough004/02.md) · [收益与对照](research/review/core-breakthrough004/03.md) · [科研证据矩阵](research/review/core-breakthrough004/research.md)

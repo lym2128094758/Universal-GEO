@@ -1,5 +1,17 @@
 # 独立复核
 
+## BT005 · 独立统计复算
+
+在 Python 3.12 下从项目顶层运行。第一条命令只使用标准库，核对问答、候选、风险、逐族配对和规范换行后的文件摘要。第二条命令复算六引擎观测。受限原文、模型与原始回答不能从公开包还原。
+
+~~~powershell
+$h = "research/review/core-breakthrough005"
+python -m scripts.bt5_verify $h
+python -m scripts.bt5_env_verify $h
+~~~
+
+[冻结协议](research/review/core-breakthrough005/protocol.json) · [统计口径](research/review/core-breakthrough005/stats-method.md) · [已知缺口](research/review/core-breakthrough005/05.md)
+
 ## GEO-CORE-BREAKTHROUGH-004
 
 在仓库根目录使用 Python 3.12，按下文安装依赖。以下命令复核脱敏逐题、逐稿、回放收益与切片账本，不需要模型推理或外部 API。
