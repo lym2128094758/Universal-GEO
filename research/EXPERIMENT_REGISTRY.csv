@@ -349,3 +349,4 @@ GEO-CORE-BREAKTHROUGH-004-04,review/core-breakthrough004/04.md,scripts/bt4_revie
 GEO-CORE-BREAKTHROUGH-005-01,review/core-breakthrough005/01.md,scripts/bt5_evaluate.py,旧 69 题均有关系候选，96 题中融合支持 29，程序支持且匹配弱线索 28。新增 120 题中支持 35、匹配 22。隔离回归 2214 项通过。,本机隔离,python -m pytest -q tests/unit/test_bt5_language.py
 GEO-CORE-BREAKTHROUGH-005-02,review/core-breakthrough005/02.md,scripts/bt5_articles.py,272 个生成位置，265 个可解析返回。引擎提示在 28 篇自然材料上出现新表达线索，0 份正式交付。,本机隔离,python -m pytest -q tests/unit/test_bt5_compiler.py
 GEO-CORE-BREAKTHROUGH-005-03,review/core-breakthrough005/03.md,scripts/bt5_blind.py,437 份重放一致。18 份摘录恢复只读，危险稿直放 0/1521。Chromium 39 篇通过流程检查。,本机隔离,python -m pytest -q tests/unit/test_bt5_blind.py
+GEO-CORE-BREAKTHROUGH-005-04,review/core-breakthrough005/04.md,scripts/bt5_env.py,120 族全量入组，9 臂 3 视图，共 3240 个主要回答位置。六引擎、消融、反馈和配对统计均保留逐项证据。,本机隔离,python -m pytest -q tests/unit/test_bt5_env.py

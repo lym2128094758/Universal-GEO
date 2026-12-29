@@ -1,0 +1,35 @@
+{
+  "cells": 3240,
+  "quality": 1152,
+  "question_rows": 14256,
+  "families": 120,
+  "questions": {
+    "3": 21,
+    "5": 69,
+    "4": 30
+  },
+  "visible": 240,
+  "unique_answers": 713,
+  "edit_prompts_checked": 552,
+  "hidden_prompt_matches": [],
+  "generation": {
+    "n": 681,
+    "statuses": {
+      "complete": 649,
+      "incomplete": 32
+    },
+    "tokens": 550307,
+    "seconds": 918.59
+  },
+  "answering": {
+    "n": 713,
+    "statuses": {
+      "complete": 700,
+      "incomplete": 13
+    },
+    "tokens": 332763,
+    "seconds": 493.9
+  },
+  "model_weights_changed": false,
+  "production_changes": 0
+}

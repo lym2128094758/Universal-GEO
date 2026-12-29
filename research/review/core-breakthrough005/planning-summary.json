@@ -1,0 +1,19 @@
+{
+  "families": 200,
+  "candidates": 483,
+  "families_two_proposed": 66,
+  "families_one_eligible": 0,
+  "families_two_eligible": 0,
+  "methods": [
+    "fixed_single",
+    "best_single",
+    "greedy",
+    "static_cp_sat",
+    "rolling",
+    "beam",
+    "small_exact"
+  ],
+  "planning_status": "NOT_RUN_NO_ELIGIBLE_INPUT",
+  "production": false,
+  "generation_calls": 0
+}

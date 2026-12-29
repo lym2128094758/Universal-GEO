@@ -7,7 +7,7 @@
   {
     "path": "ARTICLE_OPTIMIZATION_STATUS.md",
     "bytes": 849,
-    "sha256": "93a989eb8ab9c36b86022469c3b984dc39ee2fd483c2646ac85cbeac6cdc7615"
+    "sha256": "7d58c1248a6353f5319683ee1f44ac84ddf0d3c304162489d447136a5f80c04c"
   },
   {
     "path": "CURRENT_DECISIONS.md",
@@ -16,28 +16,28 @@
   },
   {
     "path": "DESIGNER_START_HERE.md",
-    "bytes": 2395,
-    "sha256": "92e1b4778ae039659c0199c0c81a04a1fcf5195c2a466a41fd7c3f093b5c6d07"
+    "bytes": 2420,
+    "sha256": "1a81c349816a4352ca7bd1df3373c70e1328cef6d26e775448e379f3617e203a"
   },
   {
     "path": "DEVELOPMENT_PROGRESS.md",
-    "bytes": 35137,
-    "sha256": "35038088442c74eb379ff2f81c54388400df8b16f7a75fb74449b2583860fc2b"
+    "bytes": 35162,
+    "sha256": "963bf91cc7339767f42dc0a2e4da47257615fd5a0521ca1075f0ae9dc17b3d6c"
   },
   {
     "path": "EXPERIMENT_STATUS.md",
-    "bytes": 39173,
-    "sha256": "bfc6ec775db640b05f3245fdf1507dbb10344ac217274fcbf03f3ea7fefdd446"
+    "bytes": 39201,
+    "sha256": "a71f71fc6193a9e56ecd97b2d41ac33a5321a32de4fce606db7e6ff373235e79"
   },
   {
     "path": "MASTER_REPORT.md",
-    "bytes": 36498,
-    "sha256": "208a18a7e9021d4ed1b0bb54a7d6093a8491672261e6035a5ee864375a91245a"
+    "bytes": 36523,
+    "sha256": "34ad040e844e72b3f48c9f6ad9db1eef73c0cea8f190d8fdd62ba098b1f4dea0"
   },
   {
     "path": "MODULE_STATUS.md",
     "bytes": 4289,
-    "sha256": "1aaa6e2692ca417f2eeadd5d79a076311eed5f76f7efde3b2be4ed929bbfb1a6"
+    "sha256": "42ab30d3d6ae1f6d3e84511a7f112dcaefc18d47c92c995b8cbd7f7c3be51d0f"
   },
   {
     "path": "NEXT_WORK_PACKAGE.md",
@@ -46,8 +46,8 @@
   },
   {
     "path": "OPEN_PROBLEMS.md",
-    "bytes": 1663,
-    "sha256": "156f98a98ffd660d28a6bef862d6fce72ad8d277d3a635598159a45d66760e94"
+    "bytes": 1669,
+    "sha256": "db4a167b4ce3c8d44ee9cac905ca8f9008b38a5a0558900a549878e2a41229e0"
   },
   {
     "path": "PUBLICATION_MANIFEST.md",
@@ -77,7 +77,7 @@
   {
     "path": "STRATEGY_STATUS.md",
     "bytes": 24030,
-    "sha256": "adf81c5f1504923f32a2ad25c288b189f809acb9e8e7b3af5e0d20e9dcfaf9b9"
+    "sha256": "bc5f298e51c4382888fed49a22bf5337b09a64c7954e746426e57c61c851d821"
   },
   {
     "path": "SYSTEM_ARCHITECTURE.md",
@@ -96,8 +96,8 @@
   },
   {
     "path": "research/EXPERIMENT_REGISTRY.csv",
-    "bytes": 59951,
-    "sha256": "6f8e4515981c34d4ffd73ae86c36a3786938fe2821809ed1ffa4d7be30bc9d41"
+    "bytes": 60232,
+    "sha256": "4cf30ede844ac5076afd5710b38faf7c1ce941dfc3c341ff195da8044574d989"
   },
   {
     "path": "research/HISTORICAL_RESEARCH_INDEX.md",
@@ -111,8 +111,8 @@
   },
   {
     "path": "research/NEGATIVE_RESULTS.md",
-    "bytes": 1459,
-    "sha256": "54ccdacf98d2b445100386da9de26478d3761e43b960d7b087f1a705840ff37c"
+    "bytes": 1471,
+    "sha256": "beb21664ebdec3ac5c4ca6f382173c6ae44304d92465550824fefadb0befdf5c"
   },
   {
     "path": "research/RESEARCH_VERSION_MATRIX.csv",
@@ -127,22 +127,22 @@
   {
     "path": "research/designer-review/article_case_inventory.json",
     "bytes": 1495,
-    "sha256": "625dfbae049e8547eed1f0b5065d88f276df69caed7eee028c60a7db7c2a3758"
+    "sha256": "286d130c440d95d1f3533de2b323dd426986e0d42d2a534487809a1a0f23914f"
   },
   {
     "path": "research/designer-review/experiment_inventory.json",
-    "bytes": 3410,
-    "sha256": "d2001f0d59a393f4d34f737f5b02344f1738a6d3816fa8f52554f0951916c3fa"
+    "bytes": 3474,
+    "sha256": "ab17f2c067dc5a9bcfc69bb1743c76b27d86d1141515a33f21a3ec6faf0e5006"
   },
   {
     "path": "research/designer-review/important_findings.md",
-    "bytes": 294,
-    "sha256": "4eed87b7007595b00c4b54b1870236d1c80dbf15ec9413d873a2d125ced29a53"
+    "bytes": 334,
+    "sha256": "43820933f7dbf1fb77ee9baae2df87c07120ba71a248e3beae65d10a35642502"
   },
   {
     "path": "research/designer-review/latest_status.json",
-    "bytes": 762,
-    "sha256": "4b8021da001e30cabfb20c4b937c7a9bb46ec891760230a0acee82548f0af6bb"
+    "bytes": 833,
+    "sha256": "bcd80e372c4cca492867ded59bed0eaf7daa73ec241486966285e69bdaf787de"
   },
   {
     "path": "research/designer-review/operation_inventory.json",
@@ -161,8 +161,8 @@
   },
   {
     "path": "research/designer-review/stage.json",
-    "bytes": 706,
-    "sha256": "b0715341438a7e734356bf19109ce8c26802a2522680221fa6e8c58f848b32c6"
+    "bytes": 777,
+    "sha256": "ef77a0ea8db40c104c4abb4e8b0186378a9cad0fb4f655d1a02e0cc00840e861"
   },
   {
     "path": "research/designer-review/strategy_inventory.json",
@@ -176,8 +176,8 @@
   },
   {
     "path": "research/designer-review/unresolved_questions.md",
-    "bytes": 131,
-    "sha256": "8b4e3f03e5d92efc7ce9dc05da3d03098c0727892902d8a7f899a81ff642cb6a"
+    "bytes": 137,
+    "sha256": "56c807bc170c60b087287fbaa5bf846fe97cd5b60ccb634b51baf7888c6bc4aa"
   },
   {
     "path": "research/results/mvp_engine.json",
@@ -1850,9 +1850,19 @@
     "sha256": "95af41c1ce6fa4ba66c6e653880ec099fec13c04f342a2bf4c1fbbae56d2a335"
   },
   {
+    "path": "research/review/core-breakthrough005/04.md",
+    "bytes": 6868,
+    "sha256": "3646c5ecd42e2293aa57bc3531beec69b9e17667d72d45fee575e36d952e5def"
+  },
+  {
     "path": "research/review/core-breakthrough005/README.md",
-    "bytes": 736,
-    "sha256": "89eb3267a90a1bb5fde074c513130c234e2c85555411f31f3dbd60f367c873ca"
+    "bytes": 918,
+    "sha256": "a9496f368c992225371de674b4b426ccb6d85f55641b553b6e156bafc3a51011"
+  },
+  {
+    "path": "research/review/core-breakthrough005/ablation-summary.csv",
+    "bytes": 2783,
+    "sha256": "b58822228315546bb30c87102d5633a1d5a5f310cbccf4ad9ffb5da78e1e363b"
   },
   {
     "path": "research/review/core-breakthrough005/binding-replay.csv",
@@ -1948,6 +1958,76 @@
     "path": "research/review/core-breakthrough005/drafts.csv",
     "bytes": 59656,
     "sha256": "43318e445eabac305528339dc62ae4424fa50313fe3f5a269ecd913fb4318c33"
+  },
+  {
+    "path": "research/review/core-breakthrough005/env-engine-summary.csv",
+    "bytes": 16512,
+    "sha256": "40d92adb577b3cdb2b9c280dda778d0ac3bbb8c8a452e5d13de8096ecf40aa98"
+  },
+  {
+    "path": "research/review/core-breakthrough005/env-grid-GE-01.csv",
+    "bytes": 757162,
+    "sha256": "b041ddcb50b33395659d5e0c636cbfec49bbcd3a3b1118a053cd310d6a848e94"
+  },
+  {
+    "path": "research/review/core-breakthrough005/env-grid-GE-02.csv",
+    "bytes": 757141,
+    "sha256": "a9343fbcbd1443df2f4b98b6aa8c2ac0b1b50795be947f791dcc22f7906d0ebb"
+  },
+  {
+    "path": "research/review/core-breakthrough005/env-grid-GE-03.csv",
+    "bytes": 757165,
+    "sha256": "6980dd3a56c1279996e691ca2f5cb1093145e24387981d5101209b121d288168"
+  },
+  {
+    "path": "research/review/core-breakthrough005/env-grid-GE-04.csv",
+    "bytes": 757144,
+    "sha256": "ac46582044737184cec235e7a57c50f745aed5b21c66624e60870b1c064dd78c"
+  },
+  {
+    "path": "research/review/core-breakthrough005/env-grid-GE-05.csv",
+    "bytes": 757156,
+    "sha256": "5ae77edf8ef4f56a542ad2d3abb04e291c1b6b048875051efbcad42d39778b7a"
+  },
+  {
+    "path": "research/review/core-breakthrough005/env-grid-GE-06.csv",
+    "bytes": 757141,
+    "sha256": "4269355c51c67404fd6485365063487f1fe9e778cb051dbfe49c1d3529fa7a5f"
+  },
+  {
+    "path": "research/review/core-breakthrough005/env-invalid-requests.csv",
+    "bytes": 3890,
+    "sha256": "05c2af969d062019a5a9ff18e992a9b9eb0807958ce50864ad013c48cc486737"
+  },
+  {
+    "path": "research/review/core-breakthrough005/env-invalid-summary.json",
+    "bytes": 378,
+    "sha256": "aec75cd0e1c05942e3539ec13294de9c717cb4960a12d8ed18913c0646236db3"
+  },
+  {
+    "path": "research/review/core-breakthrough005/env-mismatch-summary.json",
+    "bytes": 131,
+    "sha256": "3152db376709dfee6037fd53eab67d12aee20868566a27cc8c7e1676944ee407"
+  },
+  {
+    "path": "research/review/core-breakthrough005/env-report.md",
+    "bytes": 4004,
+    "sha256": "f2d9b076cb4e471f92710d8b51cc8e39dffa916856f740d29baf76323b2c2c4c"
+  },
+  {
+    "path": "research/review/core-breakthrough005/env-slice-summary.csv",
+    "bytes": 2020,
+    "sha256": "9e1a423ad9d46bd9d9335b28a63673b4b90b404ced563c9e974ada0df897a634"
+  },
+  {
+    "path": "research/review/core-breakthrough005/env-slices.csv",
+    "bytes": 830234,
+    "sha256": "f065150b793fde10dc47bc4d0efdc17a4dcace545ddd11fb0e0c98e09a81eac5"
+  },
+  {
+    "path": "research/review/core-breakthrough005/env-summary.json",
+    "bytes": 276,
+    "sha256": "2fae149f9935fd36b43940dc5c1bc551503b80b7ea1bafd577a7832aa8e2a5b7"
   },
   {
     "path": "research/review/core-breakthrough005/example-S00-E.md",
@@ -2050,6 +2130,41 @@
     "sha256": "092ee522e4e0cf70570ea9fd110c73cee7931b2aa7a101834e591949a466f8d8"
   },
   {
+    "path": "research/review/core-breakthrough005/life-feedback.csv",
+    "bytes": 288798,
+    "sha256": "471a1c8d3e69054ab62936313e86ac1e4ddf108bdf6c664871820da083c5058f"
+  },
+  {
+    "path": "research/review/core-breakthrough005/life-model-decision.csv",
+    "bytes": 1359,
+    "sha256": "ae47235a276979773f59e29549e37e51baa415b1093afe4540a63cfd57276ea3"
+  },
+  {
+    "path": "research/review/core-breakthrough005/life-model-decision.json",
+    "bytes": 4014,
+    "sha256": "6454885961d9ef496371273280076f495138a7f6595313a6b93585e49ee09cf8"
+  },
+  {
+    "path": "research/review/core-breakthrough005/life-report.md",
+    "bytes": 2958,
+    "sha256": "1c92fae735f3f925fac5a137660d2153a64d2d19dfe189bcdc111a8ca302394f"
+  },
+  {
+    "path": "research/review/core-breakthrough005/life-state.csv",
+    "bytes": 600,
+    "sha256": "ca13960812be58b27a4de6aa3115788b4c079b001f6db38e7a66cc9fe543046f"
+  },
+  {
+    "path": "research/review/core-breakthrough005/life-summary.json",
+    "bytes": 1827,
+    "sha256": "18ff66387eeb5b316a79618ce9686da7145372eccb24b1094af723a1020624a6"
+  },
+  {
+    "path": "research/review/core-breakthrough005/life-transition-graph.json",
+    "bytes": 1111,
+    "sha256": "7f8f08ab62561a3981b1178b7a74133012d31a0fd1a47255f8ab322df83b7c24"
+  },
+  {
     "path": "research/review/core-breakthrough005/long-manifest.json",
     "bytes": 429,
     "sha256": "8330128ec0f4ca5e8b4f44d2c1d12c1e630f6e258fc82816ed53e1f2e5e3015b"
@@ -2068,6 +2183,36 @@
     "path": "research/review/core-breakthrough005/long-summary.csv",
     "bytes": 2643,
     "sha256": "79aa7f192df188d1a153d24c9b7c78bb0f9bf75feaf7bfbd8da8c3e9a0874897"
+  },
+  {
+    "path": "research/review/core-breakthrough005/planning-candidates.csv",
+    "bytes": 107140,
+    "sha256": "97df09d1157c3c1e7f454ee1bfb930d7e10e2c94da3adf896721b06e4ed32a30"
+  },
+  {
+    "path": "research/review/core-breakthrough005/planning-methods.csv",
+    "bytes": 844,
+    "sha256": "0a753790b886d7b231a850a2a5665288544cb3884bcc6eb0bfb1e8d3c0590f92"
+  },
+  {
+    "path": "research/review/core-breakthrough005/planning-opportunities.csv",
+    "bytes": 4489,
+    "sha256": "64d23b8172376abde45424bbfbbcc9cc76dd063f0f548d9b60a1b4149d3566ad"
+  },
+  {
+    "path": "research/review/core-breakthrough005/planning-report.md",
+    "bytes": 1851,
+    "sha256": "4bb793a70176192a43e9307eeac51ffbc7c58972d4e5b51c9a33e9170869e9a0"
+  },
+  {
+    "path": "research/review/core-breakthrough005/planning-summary.json",
+    "bytes": 371,
+    "sha256": "0b24c027dc75bca6148eb3217b1fc79f19b376016e023e9d1481fec4ac14086a"
+  },
+  {
+    "path": "research/review/core-breakthrough005/protocol.json",
+    "bytes": 4767,
+    "sha256": "5e78dad4158923dc35662386b51ce0ad796f1d18af2f430845886f1c8536b636"
   },
   {
     "path": "research/review/core-breakthrough005/resources-T.csv",
@@ -2163,6 +2308,76 @@
     "path": "research/review/core-breakthrough005/safety-notes.md",
     "bytes": 3405,
     "sha256": "7415b226715cf7a82bac3e45665aa0f7e568411dc46646adefb0e9d0f34ac331"
+  },
+  {
+    "path": "research/review/core-breakthrough005/stats-arms.csv",
+    "bytes": 3933,
+    "sha256": "57c756fa501b7daeb7942e0a6545ba5ce54677ad54e05f9ffdea5ded3fd3bfc7"
+  },
+  {
+    "path": "research/review/core-breakthrough005/stats-method.md",
+    "bytes": 3094,
+    "sha256": "1ed36f1b6acfe0ee0573288847e4107e47fc2d9f1d2cfb8e5a045b079bf4c788"
+  },
+  {
+    "path": "research/review/core-breakthrough005/stats-pairs.csv",
+    "bytes": 5644,
+    "sha256": "7bf7f5e216022a96a54eeb727efec91aae764cfad62d9a9d03093a9562bfb910"
+  },
+  {
+    "path": "research/review/core-breakthrough005/stats-recount.json",
+    "bytes": 1427,
+    "sha256": "0824dec59ce17609f2cb5c2c5219382e59a40481e8bbfdb27095125e0b9e1fb0"
+  },
+  {
+    "path": "research/review/core-breakthrough005/stats-summary.json",
+    "bytes": 2020,
+    "sha256": "27bb19acd2e71df3ff12c3382d8ca84ab8b6b46978d92a2025d0bea039bdc896"
+  },
+  {
+    "path": "research/review/core-breakthrough005/trial-ablation.csv",
+    "bytes": 24630,
+    "sha256": "b57624e731b4bdb833147dc19bbd81c8a83e755c77fc4704f3c903b7cc27d0ce"
+  },
+  {
+    "path": "research/review/core-breakthrough005/trial-answers.csv",
+    "bytes": 128329,
+    "sha256": "f1ae447b7fe5df571f649de93399ba125d796568b5b1a7252b0e32ccee8f0b85"
+  },
+  {
+    "path": "research/review/core-breakthrough005/trial-details.csv",
+    "bytes": 148421,
+    "sha256": "3d729620e11ddb8f1496d8b89d779388f75cdde98f764d106658ef2aba6314e5"
+  },
+  {
+    "path": "research/review/core-breakthrough005/trial-gates-summary.csv",
+    "bytes": 403,
+    "sha256": "77265e68c0f4ad3c9279091f99cc4016f7a5b7899ab36b26ace63d3462892089"
+  },
+  {
+    "path": "research/review/core-breakthrough005/trial-gates.csv",
+    "bytes": 50176,
+    "sha256": "7e6a0f6a52fe4377dd6a51078f654e09eb1cbb52416cc618d0209faf03040fae"
+  },
+  {
+    "path": "research/review/core-breakthrough005/trial-metrics.csv",
+    "bytes": 2957,
+    "sha256": "9fbd1d77a97aae72c9be9652270a6c67a57c3087727b656d025461171ac8a678"
+  },
+  {
+    "path": "research/review/core-breakthrough005/trial-proof.json",
+    "bytes": 612,
+    "sha256": "4f0f8325b8167c30c2ad5ae13cd2734232f067821424687773c643316b0d7feb"
+  },
+  {
+    "path": "research/review/core-breakthrough005/trial-quality.csv",
+    "bytes": 150006,
+    "sha256": "2dc2e0c0f4ac387e7300100b2e45b1344a9884b076c9e72f9e1f9565305a743e"
+  },
+  {
+    "path": "research/review/core-breakthrough005/trial-retrieval.csv",
+    "bytes": 654343,
+    "sha256": "c6bb18183968cf363b5df8f9df15647e8205dc35699b3206b5d5b4dc15a95afc"
   },
   {
     "path": "research/review/core-breakthrough005/visual-browser.json",

@@ -1,0 +1,16 @@
+{
+  "requests": 81,
+  "raw_rows": 480,
+  "valid_requests": 42,
+  "invalid_requests": 39,
+  "reason_counts": {
+    "OUTPUT_TOKEN_LIMIT": 39,
+    "COMPLETE": 42
+  },
+  "strict_observed": 10,
+  "complete_case_rate": 0.23809523809523808,
+  "conservative_rate": 0.12345679012345678,
+  "optimistic_bound": 0.6049382716049383,
+  "max_prompt_tokens": 486,
+  "cache_keys_verified": 81
+}

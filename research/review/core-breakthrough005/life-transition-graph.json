@@ -1,0 +1,54 @@
+{
+  "states": {
+    "S0_LATENT_PATTERN": [
+      "S1_HYPOTHESIS"
+    ],
+    "S1_HYPOTHESIS": [
+      "S2_CANDIDATE_DSL"
+    ],
+    "S2_CANDIDATE_DSL": [
+      "S3_NOVELTY_AUDIT"
+    ],
+    "S3_NOVELTY_AUDIT": [
+      "S12_RETIRED_NEGATIVE",
+      "S4_OFFLINE_L1"
+    ],
+    "S4_OFFLINE_L1": [
+      "S12_RETIRED_NEGATIVE",
+      "S5_SIM_RAG_L2"
+    ],
+    "S5_SIM_RAG_L2": [
+      "S12_RETIRED_NEGATIVE",
+      "S6_LIVE_RCT_L3"
+    ],
+    "S6_LIVE_RCT_L3": [
+      "S12_RETIRED_NEGATIVE",
+      "S7_CONDITIONAL_CANARY"
+    ],
+    "S7_CONDITIONAL_CANARY": [
+      "S11_REVERIFY_OR_REVISE",
+      "S8_PRODUCTION"
+    ],
+    "S8_PRODUCTION": [
+      "S9_MONITORING"
+    ],
+    "S9_MONITORING": [
+      "S10_DECAY_ALERT"
+    ],
+    "S10_DECAY_ALERT": [
+      "S11_REVERIFY_OR_REVISE"
+    ],
+    "S11_REVERIFY_OR_REVISE": [
+      "S12_RETIRED_NEGATIVE",
+      "S13_DORMANT_ARCHIVE",
+      "S7_CONDITIONAL_CANARY",
+      "S8_PRODUCTION"
+    ],
+    "S12_RETIRED_NEGATIVE": [],
+    "S13_DORMANT_ARCHIVE": [
+      "S5_SIM_RAG_L2"
+    ]
+  },
+  "source": "src/geo/domain/state_machines.py",
+  "production_update": false
+}

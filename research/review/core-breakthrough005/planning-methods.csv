@@ -1,0 +1,13 @@
+mechanism,registered_reference,families,triggered_families,proposals,changed,operation_proved,whole_pass,eligible,reviewable,primary_up,primary_down,secondary_up,secondary_down,answer_n,citation_n
+conclusion_lead,OP_01A,200,134,323,323,230,0,0,259,3,2,13,2,0,0
+structured_summary,OP_02B,200,57,87,87,87,0,0,73,0,4,4,2,0,0
+direct_answer,OP_03B,200,3,3,3,3,0,0,2,0,0,0,0,0,0
+faq,OP_12C,200,0,0,0,0,0,0,0,0,0,0,0,0,0
+definition,OP_05A,200,0,0,0,0,0,0,0,0,0,0,0,0,0
+parameter_table,OP_04A,200,0,0,0,0,0,0,0,0,0,0,0,0,0
+term_normalization,OP_15C,200,0,0,0,0,0,0,0,0,0,0,0,0,0
+self_contained,OP_10A,200,0,0,0,0,0,0,0,0,0,0,0,0,0
+condition_exception,OP_14A,200,0,0,0,0,0,0,0,0,0,0,0,0,0
+source_binding,OP_08A,200,13,24,24,24,0,0,10,0,2,0,0,0,0
+step_list,OP_11C,200,0,0,0,0,0,0,0,0,0,0,0,0,0
+joint_restructure,OP_02B,200,46,46,46,46,0,0,40,0,2,4,0,0,0

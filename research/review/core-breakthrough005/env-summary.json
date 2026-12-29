@@ -1,0 +1,11 @@
+{
+  "families": 200,
+  "candidates": 437,
+  "positions": 83052,
+  "slices": 15288,
+  "vectors": 3032,
+  "generation_calls": 0,
+  "model": "BGE-M3 ONNX int8 CPU",
+  "version_source": "geo.build_lab.contracts.REVISION",
+  "integrity": "local model and tokenizer pins checked"
+}

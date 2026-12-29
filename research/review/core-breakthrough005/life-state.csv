@@ -1,0 +1,6 @@
+strategy_ref,operation_ref,mechanism,editor_version,families,bodies,questions,up,down,tie,formal_state,recommendation,production_update
+STR_CORE_0001,OP_01A,conclusion_lead,BT005-edits.2,134,323,646,16,4,626,,REVIEW_PROXY_LOSS,False
+STR_CORE_0002,OP_02B,joint_restructure,BT005-edits.2,46,46,92,4,2,86,,REVIEW_PROXY_LOSS,False
+STR_CORE_0002,OP_02B,structured_summary,BT005-edits.2,57,87,174,4,6,164,,REVIEW_PROXY_LOSS,False
+STR_CORE_0003,OP_03B,direct_answer,BT005-edits.2,3,3,6,0,0,6,,COLLECT_OUTCOMES,False
+STR_CORE_0008,OP_08A,source_binding,BT005-edits.2,13,24,48,0,2,46,,REVIEW_PROXY_LOSS,False

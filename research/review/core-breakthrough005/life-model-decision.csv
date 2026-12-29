@@ -1,0 +1,6 @@
+model_id,task,historical_data,labels,comparison,adequate_for_deployment,new_independent_validation,action,needed_feedback,source,new_training,production_update
+M01,查询意图,True,264 条弱标签对象，132 族,14 类中 4 类无正例，5 类有正例却无预测,False,False,ARCHIVE_NO_AUTOMATION,人工多标签与稀有意图,engine-v3-c/weak3.csv,False,False
+M02,文章问题诊断,True,132 条弱标签对象，132 族,9 类中 2 类无正例，4 类有正例却无预测,False,False,ARCHIVE_NO_AUTOMATION,人工确认的编辑机会和事实风险,engine-v3-c/weak3.csv,False,False
+M03,策略适用,True,110 族，有多种方法 19 族,正收益族数 fixed_qa 18 / rule 18 / classifier 18 / ranker 18,False,False,SHADOW_ONLY,同族多种安全编辑的配对回答,engine-v3-c/M03.csv,False,False
+M04,回答与引用收益预测,True,120 族，471 改稿，双侧可解析 393，缺 78,V4 历史测试 98 对 MAE，恒零 0.17857，M04 0.20380，Hurdle 0.19822,False,False,SHADOW_ONLY,独立文章族的完整双侧回答和引用,engine-v4/v4-errors.csv,False,False
+M05,候选排序,True,原开发集 245 非平局对和 1092 平局对,可解析 104 族均值，简单规则 0.09135，短答 0.08173，成对逻辑回归 0.07692,False,False,SHADOW_ONLY,跨策略差异对、人工偏好和真实采用,engine-v3-c/parsed-ranking.csv,False,False

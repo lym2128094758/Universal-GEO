@@ -1,0 +1,81 @@
+{
+  "feedback_rows": 966,
+  "families": 134,
+  "bodies": 483,
+  "strategy_references": 4,
+  "mechanisms": 5,
+  "dsl_executions": 0,
+  "new_models": 0,
+  "production_update": false,
+  "scenarios_are_fixtures": true,
+  "simulations": {
+    "ttl": {
+      "reasons": [
+        "TTL"
+      ],
+      "dry_run_path": [
+        "S9_MONITORING",
+        "S10_DECAY_ALERT",
+        "S11_REVERIFY_OR_REVISE"
+      ],
+      "pause_recommended": true,
+      "production_update": false
+    },
+    "version": {
+      "reasons": [
+        "VERSION"
+      ],
+      "dry_run_path": [
+        "S9_MONITORING",
+        "S10_DECAY_ALERT",
+        "S11_REVERIFY_OR_REVISE"
+      ],
+      "pause_recommended": true,
+      "production_update": false
+    },
+    "losses": {
+      "reasons": [
+        "SUSTAINED_LOSS"
+      ],
+      "dry_run_path": [
+        "S9_MONITORING",
+        "S10_DECAY_ALERT",
+        "S11_REVERIFY_OR_REVISE"
+      ],
+      "pause_recommended": true,
+      "production_update": false
+    },
+    "swing": {
+      "reasons": [],
+      "dry_run_path": [
+        "S9_MONITORING"
+      ],
+      "pause_recommended": false,
+      "production_update": false
+    },
+    "incident": {
+      "reasons": [
+        "INCIDENT"
+      ],
+      "dry_run_path": [
+        "S9_MONITORING",
+        "S10_DECAY_ALERT",
+        "S11_REVERIFY_OR_REVISE"
+      ],
+      "pause_recommended": true,
+      "production_update": false
+    },
+    "missing_approval_id": "BLOCKED",
+    "missing_l3_confirmation_id": "BLOCKED",
+    "missing_reverification_id": "BLOCKED",
+    "simulated_complete_review": "S7_CONDITIONAL_CANARY",
+    "simulated_rollback": {
+      "from_model": "fixture-v2",
+      "to_model": "fixture-v1",
+      "old_weight": 2,
+      "restored_weight": 1,
+      "actor": "fixture-reviewer",
+      "production_update": false
+    }
+  }
+}

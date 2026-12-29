@@ -1,7 +1,7 @@
 # Universal GEO · 总设计师审查
 
 <!-- review:start -->
-**GEO-CORE-BREAKTHROUGH-005-03 · 本地 9c5167c**　[GEO-CORE-BREAKTHROUGH-005-03 · 安全与交付](research/review/core-breakthrough005/03.md)。437 份重放一致。18 份摘录恢复只读，危险稿直放 0/1521。Chromium 39 篇通过流程检查。
+**GEO-CORE-BREAKTHROUGH-005-04 · 本地 0d9f8b4**　[GEO-CORE-BREAKTHROUGH-005-04 · 路线实验](research/review/core-breakthrough005/04.md)。120 族全量入组，9 臂 3 视图，共 3240 个主要回答位置。六引擎、消融、反馈和配对统计均保留逐项证据。
 <!-- review:end -->
 
 ## GEO-CORE-BREAKTHROUGH-003 · V4-BT003.5

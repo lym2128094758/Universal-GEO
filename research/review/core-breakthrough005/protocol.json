@@ -1,0 +1,63 @@
+{
+  "version": "BT005-D.1",
+  "families": "V061–V180, all 120, p=1, no exclusions",
+  "seed": 5271,
+  "source": "CMRC 2018 training split per frozen cohort, title and text deduplication, two visible queries, q3 primary hidden, remaining questions secondary retrieval only",
+  "competitors": "other V sources with maximum query bigram overlap, descending; first two, tie by ID. GE-02 paragraph budget 256 BGE tokens. Masked sequential source IDs",
+  "arms": [
+    "NO_OP",
+    "A",
+    "FIXED",
+    "CHEAP",
+    "OLD",
+    "B",
+    "C",
+    "D",
+    "E"
+  ],
+  "extra": [
+    "no_graph",
+    "no_query",
+    "single",
+    "no_limits",
+    "rules_only",
+    "cost_C"
+  ],
+  "generator": "qwen25_15b",
+  "temperature": 0,
+  "context": 4096,
+  "understanding": "first visible query open-1 248 tokens; second deterministic. All plans see both questions. No evaluator input.",
+  "editor": "article-1 640 tokens, same original, same visible questions, optimize first complete clauses up to 360 chars only, suffix immutable. If no complete sentence: first 360. Source-only, no external facts.",
+  "gate": "BT005 assess whole article AUTO_PASS plus both legacy PASS checks. Missing or unqualified defaults to original. Unchanged source is an accepted reference, never an approved edit.",
+  "selection": "raw model proposal; common gate for all; product requires method eligibility. E additionally requires nonnegative visible prefix coverage for each query and positive total coverage gain net of normalized length penalty 0.01. No automatic publishing.",
+  "answer": "answer-1, 320 output tokens, JSON answer/source/quote. Exact normalized answer vs any q3 reference, target label and contiguous verbatim quote in packed cited passage with reference. Joint endpoint requires safe. Wrong format, timeout or truncation remain missing; explicit empty answer an observed abstention.",
+  "comparisons": [
+    "E-C",
+    "E-NO_OP",
+    "E-FIXED"
+  ],
+  "primary": "product, family q3, strict citation and technical safety, missing=0; raw and common secondary, no product equivalence from fallback",
+  "analysis": "paired W/L/T, exact two-sided binomial, Holm over primary 3, paired family bootstrap 10000 seed 5271, complete pairs and missing extremes",
+  "ablation": "first 12 by previously randomized ID order. Recompile and execute ablations. No gain and no proxy evaluated by replaying selection. Single call cap matched B/C/D to same token ceiling, equal-call C uses independent generic diagnostic then rewrite. Actual token counts separate. No extrapolation.",
+  "retry": "retry transport failure once after restart with identical spec only, cache verified. Persistent transport loss explicitly missing; understanding unavailable falls back to rules. Other failures retained. Blind to labels until all decisions frozen.",
+  "limits": "local simulator, no claims about production, downstream authorization or representativeness",
+  "pins": {
+    "T-evaluator.json": "a0f1f0-9e42a6-c5f666-2f905f-d6785c-2aff23-cf5514-78c7ac-5e21cb-77d6df-1bf9",
+    "T-input.json": "9073ff-6e0f27-c76029-476519-f94bf0-2e5392-bf986e-5d875f-27acb8-42b805-6ca0",
+    "V-evaluator.json": "b15c1f-ee2b54-c09faa-1ac59b-e59d36-682bbd-9f3a88-fc0468-151b9a-9fdedb-6f04",
+    "V-input.json": "517ecc-f49b93-13bd7a-4637be-2c1462-4c1bdd-fa379b-728d22-6b3b1d-f1a182-c8ab",
+    "cohort.json": "cf0fa0-4b339e-4f223c-848e76-c1cb6f-6e145f-ea80c5-0afa8d-847475-99d98b-617c",
+    "model": "6a1a2e-b6d156-22bf3c-968572-06351b-a97e1a-f16c30-d7a74e-e38970-e434e9-407e",
+    "scripts\\bt5_experiment.py": "9debf6-7cbd99-f993e9-189074-5b6b7f-7b7246-aae2a1-1198f9-10db7f-92115a-ab99",
+    "scripts\\bt5_hidden.py": "8e41cb-6fb175-ac6d8c-489122-39cfbc-fd3ef9-cf4c48-17b2d7-d27bf2-f890c5-21be",
+    "scripts\\bt5_env.py": "894442-ebdb41-e6f7f8-830ccc-9d2e7f-cfb5b8-8e9306-637140-7859c2-d8d832-9649",
+    "scripts\\bt5_drafts.py": "fce3c8-fd001f-730103-6cdb5e-776d57-a49f62-766c33-bf1673-45d159-d91b92-2e14",
+    "scripts\\bt5_stats.py": "3a34fe-407c7e-2509df-84d9ad-31de57-10e902-734e96-424f7e-46a56b-d3fe22-7c66",
+    "scripts\\bt5_recount.py": "05087b-9ab22f-fcffb4-28743b-7c2d99-9152f2-cb6fcf-a05e3d-7d5b13-19be69-b86a",
+    "src\\geo\\studio\\bt5_compiler.py": "b0ce50-0ad2dd-571d8f-baf128-eb8a0e-c57df3-240720-7d0d40-4405c7-c80e52-76a9",
+    "src\\geo\\studio\\bt5_language.py": "beb0e9-f8f0c5-b8e1e1-537935-730ff4-55caf3-68cba1-b65ea1-2f589a-607423-2474",
+    "src\\geo\\studio\\bt5_safety.py": "a8c494-29ac16-56cfe1-27cccf-ae8c9e-e2327f-ea76d8-d3783f-213024-1839c8-4fa4",
+    "src\\geo\\studio\\bt5_execute.py": "ef34a9-28f73a-58066b-92999a-af79c6-0fb723-50dca1-c3542e-76e400-c64891-89bd",
+    "src\\geo\\studio\\bt5_gateway.py": "f1c121-cf3600-373fa9-30dc47-e679e8-66db35-02aee2-59d9a5-bdb2c3-da1ae2-c526"
+  }
+}

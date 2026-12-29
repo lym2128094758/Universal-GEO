@@ -1,7 +1,7 @@
 # 研发进度
 
 <!-- review:start -->
-**GEO-CORE-BREAKTHROUGH-005-03 · 本地 9c5167c**　[GEO-CORE-BREAKTHROUGH-005-03 · 安全与交付](research/review/core-breakthrough005/03.md)。437 份重放一致。18 份摘录恢复只读，危险稿直放 0/1521。Chromium 39 篇通过流程检查。
+**GEO-CORE-BREAKTHROUGH-005-04 · 本地 0d9f8b4**　[GEO-CORE-BREAKTHROUGH-005-04 · 路线实验](research/review/core-breakthrough005/04.md)。120 族全量入组，9 臂 3 视图，共 3240 个主要回答位置。六引擎、消融、反馈和配对统计均保留逐项证据。
 <!-- review:end -->
 
 **GEO-MVP-001 · ACCEPTANCE**　内部辅助试用。交接源码 4411618，工程 0.1.0，迁移 0026_studio。独立全量 1503、原 Chromium 14、补测 16 均通过，历史 1491 标识全部保留。新工作台 10 例分段完成。六引擎重算 2552 行一致，主比较未证实收益。正式语义采用 0，新增付费 0。详见 research/MVP_ACCEPTANCE.md。
