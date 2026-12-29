@@ -1,5 +1,5 @@
 {
-  "latest": "原始 300 族与 11063 个计分位置复算一致。旧同池短答误回退 12 族，历史自然首题 22→26。",
+  "latest": "历史自然组 B9 严格引用 27，简单短答 26。B9 短答子域同为 26，唯一净增为参数原句分段。",
   "registry": "research/EXPERIMENT_REGISTRY.csv",
   "checkpoints": 242,
   "experiments": [
@@ -72,7 +72,8 @@
     "GEO-V4-FIX-001-12",
     "GEO-V4-FIX-001-13",
     "GEO-V4-FIX-001-14",
-    "GEO-CORE-BREAKTHROUGH-002-01"
+    "GEO-CORE-BREAKTHROUGH-002-01",
+    "GEO-CORE-BREAKTHROUGH-002-02"
   ],
   "scores": "research/review/mvp001/08_experiment_results.csv",
   "method": "research/review/mvp001/16_reproduction_guide.md"

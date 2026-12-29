@@ -1,7 +1,7 @@
 # Universal GEO · 总设计师审查
 
 <!-- review:start -->
-**GEO-CORE-BREAKTHROUGH-002-01 · 本地 7fa05ad**　[GEO-CORE-BREAKTHROUGH-002-01 · 历史结果及候选身份审计](research/review/core-breakthrough002/01.md)。原始 300 族与 11063 个计分位置复算一致。旧同池短答误回退 12 族，历史自然首题 22→26。
+**GEO-CORE-BREAKTHROUGH-002-02 · 本地 8b3d4db**　[GEO-CORE-BREAKTHROUGH-002-02 · B9排序模型独立复验](research/review/core-breakthrough002/02.md)。历史自然组 B9 严格引用 27，简单短答 26。B9 短答子域同为 26，唯一净增为参数原句分段。
 <!-- review:end -->
 
 系统尝试在保留原文事实和适用条件的前提下，让搜索回答更容易找到并正确引用证据。当前最值得审查的是一次实际改稿，随后检查另一道问题有没有受损。

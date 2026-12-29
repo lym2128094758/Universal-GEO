@@ -1,0 +1,163 @@
+{
+  "model": {
+    "artifact": "geo-v4-hurdle-1",
+    "digest_prefix": "650778026f10",
+    "family_splits": {
+      "train": 72,
+      "calibrate": 18,
+      "test": 30
+    },
+    "training_rows": 307,
+    "calibration_rows": 66,
+    "test_rows": 152,
+    "unobserved_edits": 78,
+    "unique_prompts": 433,
+    "unequal_pairs": {
+      "train": 85,
+      "test": 72,
+      "calibrate": 16
+    },
+    "training_operations": [
+      "A0",
+      "E06",
+      "bind_block",
+      "lead",
+      "qa"
+    ],
+    "features": [
+      "short",
+      "joint",
+      "length",
+      "paragraphs",
+      "sentences",
+      "digits",
+      "limits",
+      "query_length",
+      "overlap",
+      "growth",
+      "extra_blocks",
+      "first_position",
+      "short_by_length",
+      "short_by_rank",
+      "is_qa",
+      "is_lead",
+      "is_bind",
+      "is_original",
+      "visible_mean",
+      "visible_min"
+    ],
+    "feature_ablations": {
+      "OPERATION": [
+        "short",
+        "joint",
+        "is_qa",
+        "is_lead",
+        "is_bind",
+        "is_original",
+        "short_by_length",
+        "short_by_rank"
+      ],
+      "LENGTH": [
+        "length",
+        "short_by_length"
+      ],
+      "EDITION_SIZE": [
+        "paragraphs",
+        "sentences",
+        "growth",
+        "extra_blocks"
+      ],
+      "QUERY_MATCH": [
+        "query_length",
+        "overlap",
+        "first_position",
+        "short_by_rank"
+      ],
+      "RETRIEVAL_PROXY": [
+        "visible_mean",
+        "visible_min"
+      ],
+      "HISTORICAL_REWARD": []
+    },
+    "reseed": [
+      74021,
+      17041,
+      33107,
+      68019,
+      95203,
+      103331,
+      71117,
+      30139
+    ],
+    "promoted": false
+  },
+  "domains": [
+    {
+      "cohort": "natural",
+      "families": 200,
+      "eligible_rows": 661,
+      "eligible_edits": 461,
+      "supported_edits": 24,
+      "e06_edits": 10,
+      "e06_families": 10,
+      "families_competing_short": 0,
+      "e06_b9_selected": 9,
+      "e06_b9_original_strict": 1,
+      "e06_b9_edited_strict": 5,
+      "b9_diff_always": 14,
+      "b9_diff_always_in_short_families": 1,
+      "short_alone_original_strict": 1,
+      "short_alone_edited_strict": 5,
+      "answer_receipts_replayed": 763,
+      "operation_domains": {
+        "E06": {
+          "SHADOW": 10
+        },
+        "bind_block": {
+          "SHADOW": 14
+        },
+        "noop": {
+          "SHADOW": 200
+        },
+        "seam": {
+          "ABSTAIN": 437
+        }
+      }
+    },
+    {
+      "cohort": "opportunity",
+      "families": 100,
+      "eligible_rows": 315,
+      "eligible_edits": 215,
+      "supported_edits": 12,
+      "e06_edits": 2,
+      "e06_families": 2,
+      "families_competing_short": 0,
+      "e06_b9_selected": 2,
+      "e06_b9_original_strict": 1,
+      "e06_b9_edited_strict": 1,
+      "b9_diff_always": 10,
+      "b9_diff_always_in_short_families": 0,
+      "short_alone_original_strict": 1,
+      "short_alone_edited_strict": 1,
+      "answer_receipts_replayed": 370,
+      "operation_domains": {
+        "E06": {
+          "SHADOW": 2
+        },
+        "bind_block": {
+          "SHADOW": 10
+        },
+        "noop": {
+          "SHADOW": 100
+        },
+        "seam": {
+          "ABSTAIN": 203
+        }
+      }
+    }
+  ],
+  "generated": 0,
+  "production_enabled": false,
+  "formal_new_holdout": "PENDING_BT12"
+}

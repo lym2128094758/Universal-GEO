@@ -1,0 +1,15 @@
+split,operation,rows,observed,families
+calibrate,A0,18,16,18
+calibrate,E06,14,12,14
+calibrate,bind_block,1,0,1
+calibrate,lead,6,4,3
+calibrate,qa,41,34,15
+test,A0,30,26,30
+test,E06,27,21,27
+test,lead,6,6,3
+test,qa,89,71,28
+train,A0,72,62,72
+train,E06,65,56,65
+train,bind_block,8,6,7
+train,lead,12,7,7
+train,qa,202,176,64
