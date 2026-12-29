@@ -1,5 +1,11 @@
 # 独立复核
 
+## GEO-V4-FIX-001 公开复核
+
+在 SHA 匹配的独立审查包中依照下文 SciPy 研究环境安装。运行 `python scripts/geo_review.py check`、`python -m pytest -q tests/unit -k fix001`。配对表与精确检验可用 `python -c "from pathlib import Path; from scripts.fix001_recount import summaries; print(summaries(Path('research/review/engine-v4-fix001'))[:2])"`。期望得到 11,063 个计分位置和 320 个比较。
+
+工作台启动命令为 `./Start-GEO.ps1`。本地原始实验复算需要依法获准访问资料，并保留冻结软件、样本、请求和模型摘要。公开表可复算统计，原始授权材料与模型回执由本机保管。 [报告](research/review/engine-v4-fix001/14.md)
+
 ## 第四代联合验收
 
 在解压后的仓库根目录用 Python 3.12 执行 `python -I -S scripts/v4_portable.py`，只用标准库即可复核首要终点。工作台在 Windows 运行 `./Start-GEO.ps1`。参照[实验输入与边界](research/review/engine-v4/07.md)和[浏览器验收](research/review/engine-v4/09.md)。公开包不含模型、原文和原始回执。

@@ -1,0 +1,17 @@
+{
+  "case": "F066",
+  "arm_a": "B8",
+  "arm_b": "B1",
+  "metrics": [
+    [
+      1,
+      0
+    ],
+    [
+      0,
+      1
+    ]
+  ],
+  "adjudication": "machine_only",
+  "requests": 9
+}

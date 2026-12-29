@@ -1,5 +1,9 @@
 # 冻结架构和工程分工
 
+## V4-FIX001.1
+
+工作台由 [API](src/geo/studio/engine_v4_api.py) 调用 [多候选池](src/geo/studio/fix001_pool.py)。[操作复验](src/geo/studio/fix001_proof.py) 从源码区间重放改动，执行 WP13 与独立整稿检查。在[等级契约](src/geo/studio/fix001_eligibility.py)通过后，[选择器](src/geo/studio/fix001_select.py)比较可见问题。L0/L1 正文隔离，L2 要求项目审核身份，L3 可查看或申请草稿，正式交付走原审批。业务稿回滚沿用历史版本记录。下段记录历史 S2 结构。
+
 ## 第四代联合验收
 
 [第四代引擎](research/review/engine-v4/FINAL.md) 由 engine_v4_api 调用 engine_v4_scope.preview，经 S1 分段、冻结 R1 预览、独立 WP13 与 OAVA 回放、S2 问句适用性检查后选稿。草稿沿用原授权路径，旧版本仅供历史审查。模型回执不获得保存权限。

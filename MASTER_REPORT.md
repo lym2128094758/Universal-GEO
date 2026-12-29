@@ -1,8 +1,12 @@
 # Universal GEO 总设计师报告
 
 <!-- review:start -->
-**GEO-V4-FIX-001-13 · 本地 1ce2047**　[GEO-V4-FIX-001-13 · 实际文章成果展示](research/review/engine-v4-fix001/13.md)。32 篇全文、535 份候选、50 题。96 组机器评审。Chromium 核对 727 个展示位置。
+**GEO-V4-FIX-001-14 · 本地 835bb21**　[GEO-V4-FIX-001-14 · 工程与科研独立验收](research/review/engine-v4-fix001/14.md)。隔离 PostgreSQL 全量 1883 项通过，保留 1753 个历史测试 ID。独立 Chromium 验收通过。
 <!-- review:end -->
+
+## GEO-V4-FIX-001
+
+[修复专项验收](research/review/engine-v4-fix001/14.md) · [总设计师 33 问](research/review/engine-v4-fix001/answers.md) · [工作台](research/review/engine-v4-fix001/12.md)。V4-FIX001.1 已接入分级资格。自然组 20/200 对合规固定短答 35/200，未达预注册优效。21 篇浏览器实测支持受监督的本机试用。
 
 ## 第四代联合验收
 

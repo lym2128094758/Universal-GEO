@@ -1,0 +1,3 @@
+cohort,goal,families,family_changed,generated_unique_positions,recommendable_changed_positions,recommendable_substantive_positions,measured_upper,safe_upper,actual,regret,vs_original,vs_fixed,different_text_B3,different_text_B7,different_text_R1,different_text_B1,different_text_B0,opposite_B0,opposite_B1,opposite_rawGEO
+natural,descriptive not causal,200,61,3309,461,10,58,55,20,35,-2,-15,6,0,62,177,61,0,1,0
+opportunity,descriptive not causal,100,25,1684,215,2,22,21,9,12,0,-1,3,0,25,94,25,0,0,0

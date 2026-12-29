@@ -1,0 +1,23 @@
+{
+  "full": {
+    "tests": 1883,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 685.504,
+    "prior_missing": 0,
+    "prior": 1753,
+    "integration": 284,
+    "added": 130
+  },
+  "browser": {
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 47.2
+  },
+  "code_revision": "835bb210200e",
+  "primary_success": false,
+  "production_release": false
+}

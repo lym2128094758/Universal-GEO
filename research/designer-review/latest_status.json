@@ -1,12 +1,12 @@
 {
-  "stage": "GEO-V4-FIX-001-13",
-  "baseline": "本地 1ce2047",
-  "progress": "[GEO-V4-FIX-001-13 · 实际文章成果展示](research/review/engine-v4-fix001/13.md)。32 篇全文、535 份候选、50 题。96 组机器评审。Chromium 核对 727 个展示位置。",
-  "experiments": "32 篇全文、535 份候选、50 题。96 组机器评审。Chromium 核对 727 个展示位置。",
+  "stage": "GEO-V4-FIX-001-14",
+  "baseline": "本地 835bb21",
+  "progress": "[GEO-V4-FIX-001-14 · 工程与科研独立验收](research/review/engine-v4-fix001/14.md)。隔离 PostgreSQL 全量 1883 项通过，保留 1753 个历史测试 ID。独立 Chromium 验收通过。",
+  "experiments": "隔离 PostgreSQL 全量 1883 项通过，保留 1753 个历史测试 ID。独立 Chromium 验收通过。",
   "capabilities": "修复版独立编号，科研与生产权限分离。",
-  "failures": "展示集含两篇定向补例。敏感全文和作答仅保留本机。",
+  "failures": "主检验 20 对 35，未达优效。新自然稿可推荐改动为分段，须人工复核。",
   "cases": "全文、题面与回执仅限获授权本机。",
-  "open": "工程与科研独立验收",
+  "open": "按验收缺口排期。",
   "modules": 6,
   "strategies": 18,
   "operations": 62
