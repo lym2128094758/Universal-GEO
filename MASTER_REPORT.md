@@ -1,7 +1,7 @@
 # Universal GEO 总设计师报告
 
 <!-- review:start -->
-**GEO-CORE-BREAKTHROUGH-003-16 · 本地 9f7b50e**　[GEO-CORE-BREAKTHROUGH-003-16 · 工程联合验收](research/review/core-breakthrough003/16.md)。隔离全量 2062 项通过，原 1928 项全部保留。99/200 族有合格实质候选，19 选改，24 篇自然工作台稿 0 签审。
+**GEO-CORE-BREAKTHROUGH-004-00 · 本地 70d5ab1**　[GEO-CORE-BREAKTHROUGH-004-00 · 任务书、冻结历史与对照协议](research/review/core-breakthrough004/README.md)。已核对 BT003 公开与本机对应关系。冻结 200 个历史族和 100 个本轮未用于规则开发的 CMRC 题名族。
 <!-- review:end -->
 
 ## GEO-CORE-BREAKTHROUGH-003 · V4-BT003.5
