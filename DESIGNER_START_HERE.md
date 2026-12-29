@@ -1,7 +1,7 @@
 # Universal GEO · 总设计师审查
 
 <!-- review:start -->
-**GEO-CORE-BREAKTHROUGH-002-02 · 本地 8b3d4db**　[GEO-CORE-BREAKTHROUGH-002-02 · B9排序模型独立复验](research/review/core-breakthrough002/02.md)。历史自然组 B9 严格引用 27，简单短答 26。B9 短答子域同为 26，唯一净增为参数原句分段。
+**GEO-CORE-BREAKTHROUGH-002-03 · 本地 a8424af**　[GEO-CORE-BREAKTHROUGH-002-03 · 统一候选数据契约](research/review/core-breakthrough002/03.md)。显式区分候选实例、文章来源版本、父策略、操作及模板，资格检查后去重。
 <!-- review:end -->
 
 系统尝试在保留原文事实和适用条件的前提下，让搜索回答更容易找到并正确引用证据。当前最值得审查的是一次实际改稿，随后检查另一道问题有没有受损。

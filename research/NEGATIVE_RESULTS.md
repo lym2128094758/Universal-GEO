@@ -1,7 +1,7 @@
 # 失败与不显著结果
 
 <!-- review:start -->
-**GEO-CORE-BREAKTHROUGH-002-02 · 本地 8b3d4db**　24/461 合格编辑位于旧模型支持域，无法据历史结果证明学会区分合格短答。
+**GEO-CORE-BREAKTHROUGH-002-03 · 本地 a8424af**　交付、人工采纳与观察收益不由预览构建。
 <!-- review:end -->
 
 |观察|可复查的证据|边界|

@@ -1,7 +1,7 @@
 # 当前主要阻塞
 
 <!-- review:start -->
-**GEO-CORE-BREAKTHROUGH-002-02 · 本地 8b3d4db**　统一候选数据契约
+**GEO-CORE-BREAKTHROUGH-002-03 · 本地 a8424af**　文章事实关系图
 <!-- review:end -->
 
 ## GEO-V4-FIX-001 剩余问题

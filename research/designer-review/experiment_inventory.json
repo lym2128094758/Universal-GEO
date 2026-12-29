@@ -1,5 +1,5 @@
 {
-  "latest": "历史自然组 B9 严格引用 27，简单短答 26。B9 短答子域同为 26，唯一净增为参数原句分段。",
+  "latest": "显式区分候选实例、文章来源版本、父策略、操作及模板，资格检查后去重。",
   "registry": "research/EXPERIMENT_REGISTRY.csv",
   "checkpoints": 242,
   "experiments": [
@@ -73,7 +73,8 @@
     "GEO-V4-FIX-001-13",
     "GEO-V4-FIX-001-14",
     "GEO-CORE-BREAKTHROUGH-002-01",
-    "GEO-CORE-BREAKTHROUGH-002-02"
+    "GEO-CORE-BREAKTHROUGH-002-02",
+    "GEO-CORE-BREAKTHROUGH-002-03"
   ],
   "scores": "research/review/mvp001/08_experiment_results.csv",
   "method": "research/review/mvp001/16_reproduction_guide.md"

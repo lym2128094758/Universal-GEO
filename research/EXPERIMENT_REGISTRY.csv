@@ -312,3 +312,4 @@ GEO-V4-FIX-001-13,review/engine-v4-fix001/13.md,scripts/fix001_panorama.py,32 �
 GEO-V4-FIX-001-14,review/engine-v4-fix001/14.md,scripts/geo_review.py,隔离 PostgreSQL 全量 1883 项通过，保留 1753 个历史测试 ID。独立 Chromium 验收通过。,本机隔离,python -m pytest -q tests/unit/test_geo_review.py
 GEO-CORE-BREAKTHROUGH-002-01,review/core-breakthrough002/01.md,scripts/bt2_identity.py,原始 300 族与 11063 个计分位置复算一致。旧同池短答误回退 12 族，历史自然首题 22→26。,本机隔离,python -m pytest -q tests/unit/test_bt2_identity.py
 GEO-CORE-BREAKTHROUGH-002-02,review/core-breakthrough002/02.md,scripts/bt2_rank_audit.py,历史自然组 B9 严格引用 27，简单短答 26。B9 短答子域同为 26，唯一净增为参数原句分段。,本机隔离,python -m pytest -q tests/unit/test_bt2_rank.py
+GEO-CORE-BREAKTHROUGH-002-03,review/core-breakthrough002/03.md,src/geo/studio/bt2_candidate.py,显式区分候选实例、文章来源版本、父策略、操作及模板，资格检查后去重。,本机隔离,python -m pytest -q tests/unit/test_bt2_candidate.py
