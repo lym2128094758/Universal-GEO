@@ -1,7 +1,7 @@
 # Universal GEO 总设计师报告
 
 <!-- review:start -->
-**GEO-CORE-BREAKTHROUGH-005-00 · 本地 88c8f59**　[GEO-CORE-BREAKTHROUGH-005-00 · 任务书与基线](research/review/core-breakthrough005/README.md)。前版 69 项未解析、437 份无资格候选和 126 次引用变化复算一致。开发前冻结 60 个理解复核题名与另 120 个路线实验题名。
+**GEO-CORE-BREAKTHROUGH-005-01 · 本地 264b8c1**　[GEO-CORE-BREAKTHROUGH-005-01 · 原题理解](research/review/core-breakthrough005/01.md)。旧 69 题均有关系候选，96 题中融合支持 29，程序支持且匹配弱线索 28。新增 120 题中支持 35、匹配 22。隔离回归 2214 项通过。
 <!-- review:end -->
 
 ## GEO-CORE-BREAKTHROUGH-003 · V4-BT003.5

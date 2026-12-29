@@ -1,0 +1,2 @@
+﻿group,model,n,json_ok,length,unavailable,device,load_ms,peak_mib,seconds,prompt_tokens,output_tokens,largest_probe
+T,qwen3_8b,120,120,0,0,CUDA,35766.0,7047,399.638,64381,12246,

@@ -1,12 +1,12 @@
 {
-  "stage": "GEO-CORE-BREAKTHROUGH-005-00",
-  "baseline": "本地 88c8f59",
-  "progress": "[GEO-CORE-BREAKTHROUGH-005-00 · 任务书与基线](research/review/core-breakthrough005/README.md)。前版 69 项未解析、437 份无资格候选和 126 次引用变化复算一致。开发前冻结 60 个理解复核题名与另 120 个路线实验题名。",
-  "experiments": "前版 69 项未解析、437 份无资格候选和 126 次引用变化复算一致。开发前冻结 60 个理解复核题名与另 120 个路线实验题名。",
+  "stage": "GEO-CORE-BREAKTHROUGH-005-01",
+  "baseline": "本地 264b8c1",
+  "progress": "[GEO-CORE-BREAKTHROUGH-005-01 · 原题理解](research/review/core-breakthrough005/01.md)。旧 69 题均有关系候选，96 题中融合支持 29，程序支持且匹配弱线索 28。新增 120 题中支持 35、匹配 22。隔离回归 2214 项通过。",
+  "experiments": "旧 69 题均有关系候选，96 题中融合支持 29，程序支持且匹配弱线索 28。新增 120 题中支持 35、匹配 22。隔离回归 2214 项通过。",
   "capabilities": "修复版独立编号，科研与生产权限分离。",
-  "failures": "未获第十九阶段原件。训练集题名独立于本轮开发，不保证未被基础模型或历史工程看到。",
+  "failures": "机器线索不能替代人工裁定。发现独立反例，保留冻结成绩，后续修补只作回放。",
   "cases": "全文、题面与回执仅限获授权本机。",
-  "open": "原题理解",
+  "open": "策略编译与生成",
   "modules": 6,
   "strategies": 18,
   "operations": 62

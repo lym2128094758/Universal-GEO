@@ -1,0 +1,96 @@
+{
+  "A": {
+    "n": 96,
+    "structured": 16,
+    "old69": 0,
+    "candidate": 0,
+    "complete": 3,
+    "anchor": null,
+    "verified_anchor": null,
+    "grades": {
+      "QE0": 91,
+      "QE1": 2,
+      "QE3": 3
+    },
+    "status": {
+      "computed": 96
+    },
+    "seconds": 0
+  },
+  "B": {
+    "n": 96,
+    "structured": 16,
+    "old69": 0,
+    "candidate": 0,
+    "complete": 3,
+    "anchor": null,
+    "verified_anchor": null,
+    "grades": {
+      "QE0": 91,
+      "QE1": 2,
+      "QE3": 3
+    },
+    "status": {
+      "computed": 96
+    },
+    "seconds": 0
+  },
+  "C": {
+    "n": 96,
+    "structured": 70,
+    "old69": 49,
+    "candidate": 41,
+    "complete": 5,
+    "anchor": 38,
+    "verified_anchor": 3,
+    "grades": {
+      "QE1": 49,
+      "QE0": 32,
+      "QE2": 10,
+      "QE3": 5
+    },
+    "status": {
+      "complete": 70,
+      "incomplete": 26
+    },
+    "seconds": 134.016
+  },
+  "D": {
+    "n": 96,
+    "structured": 96,
+    "old69": 69,
+    "candidate": 88,
+    "complete": 26,
+    "anchor": 85,
+    "verified_anchor": 25,
+    "grades": {
+      "QE1": 50,
+      "QE2": 18,
+      "QE3": 26,
+      "QE0": 2
+    },
+    "status": {
+      "complete": 96
+    },
+    "seconds": 338.706
+  },
+  "E": {
+    "n": 96,
+    "structured": 96,
+    "old69": 69,
+    "candidate": 85,
+    "complete": 29,
+    "anchor": 82,
+    "verified_anchor": 25,
+    "grades": {
+      "QE1": 47,
+      "QE2": 18,
+      "QE3": 29,
+      "QE0": 2
+    },
+    "status": {
+      "computed": 96
+    },
+    "seconds": 0
+  }
+}

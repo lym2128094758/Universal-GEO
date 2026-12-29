@@ -1,0 +1,23 @@
+{
+  "panel": 36,
+  "positions": 864,
+  "methods": [
+    "full",
+    "chapter",
+    "bge",
+    "hybrid",
+    "entity",
+    "multi_retrieve"
+  ],
+  "budgets": [
+    120,
+    256,
+    512,
+    1024
+  ],
+  "model": "BGE-M3 local frozen checkpoint, full file checksums in restricted manifest",
+  "cpu_only": true,
+  "generation_calls": 0,
+  "scope": "synthetic controlled span retention, not semantic correctness",
+  "vectors": 198
+}

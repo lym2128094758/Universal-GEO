@@ -1,0 +1,2 @@
+﻿group,model,n,json_ok,length,unavailable,device,load_ms,peak_mib,seconds,prompt_tokens,output_tokens,largest_probe
+history,qwen25_15b,504,345,159,0,CUDA,20047.0,3026,725.606,394785,100310,

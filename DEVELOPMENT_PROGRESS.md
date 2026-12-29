@@ -1,7 +1,7 @@
 # 研发进度
 
 <!-- review:start -->
-**GEO-CORE-BREAKTHROUGH-005-00 · 本地 88c8f59**　[GEO-CORE-BREAKTHROUGH-005-00 · 任务书与基线](research/review/core-breakthrough005/README.md)。前版 69 项未解析、437 份无资格候选和 126 次引用变化复算一致。开发前冻结 60 个理解复核题名与另 120 个路线实验题名。
+**GEO-CORE-BREAKTHROUGH-005-01 · 本地 264b8c1**　[GEO-CORE-BREAKTHROUGH-005-01 · 原题理解](research/review/core-breakthrough005/01.md)。旧 69 题均有关系候选，96 题中融合支持 29，程序支持且匹配弱线索 28。新增 120 题中支持 35、匹配 22。隔离回归 2214 项通过。
 <!-- review:end -->
 
 **GEO-MVP-001 · ACCEPTANCE**　内部辅助试用。交接源码 4411618，工程 0.1.0，迁移 0026_studio。独立全量 1503、原 Chromium 14、补测 16 均通过，历史 1491 标识全部保留。新工作台 10 例分段完成。六引擎重算 2552 行一致，主比较未证实收益。正式语义采用 0，新增付费 0。详见 research/MVP_ACCEPTANCE.md。
