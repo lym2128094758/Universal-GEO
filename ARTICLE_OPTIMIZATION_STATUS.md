@@ -1,7 +1,7 @@
 # 一篇文章怎样从候选回到原文
 
 <!-- review:start -->
-**GEO-V4-FINAL · 本地 79103fa**　全文、题面及回执只留本机。机器弱标不作真人金标。
+**GEO-V4-FIX-001-00 · 本地 1d03d4f**　全文、题面与回执仅限获授权本机。
 <!-- review:end -->
 
 [W05 维修预约](research/review/article-cases/W05.md)最能说明当前风险。改稿删掉了师傅出发后入口关闭的条件，又加入联系客服确认时间的办法。原文末句的短信依据仍在。候选进入待审，测试选择保留原稿。[W01](research/review/article-cases/W01.md) 只保存分段，随后恢复。
