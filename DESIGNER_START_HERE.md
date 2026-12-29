@@ -1,7 +1,7 @@
 # Universal GEO · 总设计师审查
 
 <!-- review:start -->
-**GEO-CORE-BREAKTHROUGH-004-04 · 本地 b149ad3**　[GEO-CORE-BREAKTHROUGH-004-04 · 联合验收与四十问](research/review/core-breakthrough004/04.md)。三轮独立数据库回归通过 2113、2180、2193 项。历史 96 题证明 3 题，437 份新提案无合格稿。
+**GEO-CORE-BREAKTHROUGH-005-00 · 本地 88c8f59**　[GEO-CORE-BREAKTHROUGH-005-00 · 任务书与基线](research/review/core-breakthrough005/README.md)。前版 69 项未解析、437 份无资格候选和 126 次引用变化复算一致。开发前冻结 60 个理解复核题名与另 120 个路线实验题名。
 <!-- review:end -->
 
 ## GEO-CORE-BREAKTHROUGH-003 · V4-BT003.5

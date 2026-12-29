@@ -1,12 +1,12 @@
 {
-  "stage": "GEO-CORE-BREAKTHROUGH-004-04",
-  "baseline": "本地 b149ad3",
-  "progress": "[GEO-CORE-BREAKTHROUGH-004-04 · 联合验收与四十问](research/review/core-breakthrough004/04.md)。三轮独立数据库回归通过 2113、2180、2193 项。历史 96 题证明 3 题，437 份新提案无合格稿。",
-  "experiments": "三轮独立数据库回归通过 2113、2180、2193 项。历史 96 题证明 3 题，437 份新提案无合格稿。",
+  "stage": "GEO-CORE-BREAKTHROUGH-005-00",
+  "baseline": "本地 88c8f59",
+  "progress": "[GEO-CORE-BREAKTHROUGH-005-00 · 任务书与基线](research/review/core-breakthrough005/README.md)。前版 69 项未解析、437 份无资格候选和 126 次引用变化复算一致。开发前冻结 60 个理解复核题名与另 120 个路线实验题名。",
+  "experiments": "前版 69 项未解析、437 份无资格候选和 126 次引用变化复算一致。开发前冻结 60 个理解复核题名与另 120 个路线实验题名。",
   "capabilities": "修复版独立编号，科研与生产权限分离。",
-  "failures": "仅限本机辅助复核。自然稿未获签审，独立收益未证实，正式实验保持密封。",
+  "failures": "未获第十九阶段原件。训练集题名独立于本轮开发，不保证未被基础模型或历史工程看到。",
   "cases": "全文、题面与回执仅限获授权本机。",
-  "open": "按验收缺口排期。",
+  "open": "原题理解",
   "modules": 6,
   "strategies": 18,
   "operations": 62
