@@ -1,5 +1,5 @@
 {
-  "latest": "重建 2253 份历史稿。643 份旧证明中 13 份在研究回放达到 L3，0 份正式批准。",
+  "latest": "修复主体错位，明确正例 2→3，16 条后测风险问答资格 8→0。历史固定短答仍为 0/248。",
   "registry": "research/EXPERIMENT_REGISTRY.csv",
   "checkpoints": 242,
   "experiments": [
@@ -60,7 +60,8 @@
     "GEO-V4-FINAL",
     "GEO-V4-FIX-001-01",
     "GEO-V4-FIX-001-02",
-    "GEO-V4-FIX-001-03"
+    "GEO-V4-FIX-001-03",
+    "GEO-V4-FIX-001-04"
   ],
   "scores": "research/review/mvp001/08_experiment_results.csv",
   "method": "research/review/mvp001/16_reproduction_guide.md"
