@@ -308,3 +308,4 @@ GEO-V4-FIX-001-09,review/engine-v4-fix001/09.md,scripts/fix001_recount.py,新自
 GEO-V4-FIX-001-10,review/engine-v4-fix001/10.md,scripts/fix001_mechanism.py,12 个开发族、14 个控制、41 类环境，12054 个检索位置。两档本机模型共 46 个新增请求。,本机隔离,python -m pytest -q tests/unit/test_fix001_mechanism.py
 GEO-V4-FIX-001-11,review/engine-v4-fix001/11.md,scripts/fix001_feedback.py,14 个生命周期状态与 196 对转移复验。146→167 对影子复训发生退化，真实及故障回滚各恢复 80 个预测。,本机隔离,python -m pytest -q tests/unit/test_fix001_feedback.py
 GEO-V4-FIX-001-12,review/engine-v4-fix001/12.md,src/geo/studio/engine_v4_api.py,21 篇浏览器实测，357 个候选、93 份合格编辑、20 份草稿、一次确认排版导出并恢复。,本机隔离,python -m pytest -q tests/unit/test_fix001_api.py
+GEO-V4-FIX-001-13,review/engine-v4-fix001/13.md,scripts/fix001_panorama.py,32 篇全文、535 份候选、50 题。96 组机器评审。Chromium 核对 727 个展示位置。,本机隔离,python -m pytest -q tests/unit/test_fix001_panorama.py
