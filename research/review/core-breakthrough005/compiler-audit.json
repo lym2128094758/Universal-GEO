@@ -1,0 +1,16 @@
+{
+  "scope": "fictional controls, no local inference or real web service",
+  "mechanisms": 12,
+  "distinct_texts": 12,
+  "changed": 12,
+  "operation_proved": 12,
+  "restored": 12,
+  "final": {
+    "REVIEW_REQUIRED": 5,
+    "HARD_BLOCK": 7
+  },
+  "strategies": 18,
+  "operation_templates": 62,
+  "formal_dsl_execution": 0,
+  "approval": 0
+}

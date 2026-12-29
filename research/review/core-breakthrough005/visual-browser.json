@@ -1,0 +1,15 @@
+{
+  "documents": 107,
+  "article_options": 10,
+  "charts": 6,
+  "case_checks": 5,
+  "copy_status": "已选中，请按 Ctrl+C 复制",
+  "widths": [
+    1360,
+    375
+  ],
+  "external_requests": 0,
+  "page_errors": 0,
+  "manual_approval": false,
+  "chromium": "159.0.8154.6"
+}

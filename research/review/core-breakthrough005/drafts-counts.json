@@ -1,0 +1,35 @@
+{
+  "all": {
+    "complete": 43,
+    "new_phrasing": 31,
+    "review": 14,
+    "changed": 41,
+    "distinct": 108,
+    "review_changed": 16
+  },
+  "engine": {
+    "complete": 43,
+    "new_phrasing": 28,
+    "review": 14,
+    "changed": 40,
+    "distinct": 81,
+    "review_changed": 13
+  },
+  "full": {
+    "complete": 43,
+    "new_phrasing": 22,
+    "review": 11,
+    "changed": 34,
+    "distinct": 46,
+    "review_changed": 10
+  },
+  "multi": 9,
+  "technical": {
+    "complete": 265,
+    "changed": 132,
+    "review": 21,
+    "new_phrasing": 64
+  },
+  "distinct_ops": 10,
+  "distinct_strategy": 10
+}

@@ -1,5 +1,5 @@
 {
-  "latest": "旧 69 题均有关系候选，96 题中融合支持 29，程序支持且匹配弱线索 28。新增 120 题中支持 35、匹配 22。隔离回归 2214 项通过。",
+  "latest": "272 个生成位置，265 个可解析返回。引擎提示在 28 篇自然材料上出现新表达线索，0 份正式交付。",
   "registry": "research/EXPERIMENT_REGISTRY.csv",
   "checkpoints": 242,
   "experiments": [
@@ -108,7 +108,8 @@
     "GEO-CORE-BREAKTHROUGH-004-02",
     "GEO-CORE-BREAKTHROUGH-004-03",
     "GEO-CORE-BREAKTHROUGH-004-04",
-    "GEO-CORE-BREAKTHROUGH-005-01"
+    "GEO-CORE-BREAKTHROUGH-005-01",
+    "GEO-CORE-BREAKTHROUGH-005-02"
   ],
   "scores": "research/review/mvp001/08_experiment_results.csv",
   "method": "research/review/mvp001/16_reproduction_guide.md"

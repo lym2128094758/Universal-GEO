@@ -347,3 +347,4 @@ GEO-CORE-BREAKTHROUGH-004-02,review/core-breakthrough004/02.md,scripts/bt4_matri
 GEO-CORE-BREAKTHROUGH-004-03,review/core-breakthrough004/03.md,scripts/bt4_citations.py,历史 300 族最低成本分段首题严格引用 51 次，未被新模型超过。独立 100 族各臂最终均保留原稿。,本机隔离,python -m pytest -q tests/unit/test_bt4_gain.py
 GEO-CORE-BREAKTHROUGH-004-04,review/core-breakthrough004/04.md,scripts/bt4_review_verify.py,三轮独立数据库回归通过 2113、2180、2193 项。历史 96 题证明 3 题，437 份新提案无合格稿。,本机隔离,python -m pytest -q tests/unit/test_geo_review.py
 GEO-CORE-BREAKTHROUGH-005-01,review/core-breakthrough005/01.md,scripts/bt5_evaluate.py,旧 69 题均有关系候选，96 题中融合支持 29，程序支持且匹配弱线索 28。新增 120 题中支持 35、匹配 22。隔离回归 2214 项通过。,本机隔离,python -m pytest -q tests/unit/test_bt5_language.py
+GEO-CORE-BREAKTHROUGH-005-02,review/core-breakthrough005/02.md,scripts/bt5_articles.py,272 个生成位置，265 个可解析返回。引擎提示在 28 篇自然材料上出现新表达线索，0 份正式交付。,本机隔离,python -m pytest -q tests/unit/test_bt5_compiler.py

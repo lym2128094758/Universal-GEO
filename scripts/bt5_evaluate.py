@@ -6,8 +6,8 @@ from collections import Counter
 from pathlib import Path
 
 from geo.studio import bt4_semantics as base
-from geo.studio.bt5_gateway import atomic, fingerprint
-from geo.studio.bt5_language import analyze, bind, dictionary, prompt_for
+from geo.studio.bt5_gateway import atomic, fingerprint, parse_fields, schema
+from geo.studio.bt5_language import FIELDS, analyze, bind, dictionary, prompt_for
 from scripts.bt4_understanding import write_csv
 from scripts.rd2_audit225 import read
 
@@ -40,13 +40,41 @@ def model_row(f, name, k, j, s, q):
     if not p.exists():
         return {}, {"status": "NOT_RUN"}
     x = read(p)
-    assert (
-        x["spec"]["input"] == fingerprint(prompt_for(s, q))
-        and x["spec"]["model"] == name
+    manifest = read(
+        f.parents[2] / "GEO-AUTONOMOUS-RD-004/protocols/RD4-P1/model_manifest.json"
     )
-    assert x["digest"] == fingerprint(x["response"])
+    params = {
+        "seed": 5271,
+        "temperature": 0.0,
+        "max_tokens": 248,
+        "stream": False,
+        "chat_template_kwargs": {"enable_thinking": False},
+        "response_format": {"type": "json_object", "schema": schema(FIELDS)},
+    }
+    expected = {
+        "model": name,
+        "version": manifest[name],
+        "task": "QUERY_UNDERSTANDING",
+        "revision": "open-1",
+        "input": fingerprint(prompt_for(s, q)),
+        "params": params,
+        "context": 4096,
+        "gateway": "bt5.1",
+    }
     r = x["response"]
-    m = r.get("parsed") or {}
+    if (
+        x["spec"] != expected
+        or x["key"] != fingerprint(expected)
+        or x["digest"] != fingerprint(r)
+    ):
+        raise ValueError("query receipt integrity")
+    if r["status"] != "complete":
+        if r["parsed"] is not None:
+            raise ValueError("noncomplete response with parsed data")
+        return {}, r
+    m = parse_fields(r["raw"], FIELDS)
+    if r["finish"] != "stop" or m != r["parsed"]:
+        raise ValueError("response drift")
     return (m | {"_model": x["spec"]["version"]} if m else {}), r
 
 

@@ -203,6 +203,36 @@ def _risks(s, q, m, ev):
         clauses = [part for part in re.split("[。！？；，,\n]", raw) if answer in part]
         if not clauses:
             clauses = [raw]
+        # Do not borrow the subject, relation or question qualifiers from a different clause.
+        filters = re.findall(
+            r"目前|如今|当前|現階段|現行|现行|現任|现在|現在|[东西南北東西]楼|[東西南北]樓|学生|學生|成人|儿童|兒童|工作日|周末|假日|会员|會員|非会员|首任|团体|團體|普通|高级|高級|[0-9]{4}年",
+            q,
+        )
+        linked = [
+            v
+            for v in clauses
+            if subject
+            and subject in v
+            and _terms(rel) & _terms(v)
+            and all(t in v for t in filters)
+        ]
+        if re.match(r"\d", answer) and not any(
+            re.search(r"(?<![\d.])" + re.escape(answer) + r"(?!\d|\.\d)", v)
+            for v in linked
+        ):
+            missing.append("PARTIAL_NUMBER")
+        if re.search("哪里|哪裡|何处|何處|哪个城市|哪個城市", q) and len(answer) < 2:
+            missing.append("LOCATION_FRAGMENT")
+        if not linked:
+            missing.append("CLAUSE_ARGUMENTS_UNBOUND")
+        if any(
+            re.search(
+                r"不(?:能|可|得|是|位[于於]|在|属|屬|适用|適用|包括|提供|成立|含)|未(?:在|于|於|成立|收购|收購)|并无|並無",
+                v,
+            )
+            for v in clauses
+        ):
+            missing.append("NEGATED_ARGUMENT")
         for event in re.findall(
             "成立|创立|建成|迁至|遷至|发现|發現|出生|开庭|開庭|去世|收购|收購|发布|發佈|更名|撤销",
             q,
@@ -319,7 +349,10 @@ def bind(s, q, proposal, *, second=None, rule=None):
         and second["_model"] != proposal["_model"]
     ) and (
         bind(s, q, second, rule=rule)["grade"] == "QE3"
-        and second.get("quote") != m["quote"]
+        and (span := _attach(s, second.get("quote", "")))
+        and all(span["end"] <= e["start"] or e["end"] <= span["start"] for e in ev)
+        and _norm(span["text"]).strip("。.!！?？")
+        != _norm(m["quote"]).strip("。.!！?？")
     ):
         grade = "QE4"
     base = bool(rule["complete_proof"])

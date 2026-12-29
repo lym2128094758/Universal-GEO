@@ -1,7 +1,7 @@
 # 当前主要阻塞
 
 <!-- review:start -->
-**GEO-CORE-BREAKTHROUGH-005-01 · 本地 264b8c1**　策略编译与生成
+**GEO-CORE-BREAKTHROUGH-005-02 · 本地 17154e0**　安全与交付
 <!-- review:end -->
 
 ## GEO-CORE-BREAKTHROUGH-003 · V4-BT003.5

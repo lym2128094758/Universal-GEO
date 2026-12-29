@@ -1,7 +1,7 @@
 # Universal GEO · 总设计师审查
 
 <!-- review:start -->
-**GEO-CORE-BREAKTHROUGH-005-01 · 本地 264b8c1**　[GEO-CORE-BREAKTHROUGH-005-01 · 原题理解](research/review/core-breakthrough005/01.md)。旧 69 题均有关系候选，96 题中融合支持 29，程序支持且匹配弱线索 28。新增 120 题中支持 35、匹配 22。隔离回归 2214 项通过。
+**GEO-CORE-BREAKTHROUGH-005-02 · 本地 17154e0**　[GEO-CORE-BREAKTHROUGH-005-02 · 策略编译与生成](research/review/core-breakthrough005/02.md)。272 个生成位置，265 个可解析返回。引擎提示在 28 篇自然材料上出现新表达线索，0 份正式交付。
 <!-- review:end -->
 
 ## GEO-CORE-BREAKTHROUGH-003 · V4-BT003.5

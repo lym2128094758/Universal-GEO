@@ -42,6 +42,22 @@ def atomic(path, record):
     tmp.replace(path)
 
 
+def parse_fields(raw, fields):
+    def unique(pairs):
+        if len({k for k, v in pairs}) != len(pairs):
+            raise TypeError("duplicate field")
+        return dict(pairs)
+
+    value = json.loads(raw, object_pairs_hook=unique)
+    if (
+        not isinstance(value, dict)
+        or set(value) != set(fields)
+        or not all(isinstance(v, str) for v in value.values())
+    ):
+        raise TypeError("invalid structured output")
+    return value
+
+
 def schema(keys):
     return {
         "type": "object",
@@ -95,6 +111,18 @@ def request(
         prior = json.loads(p.read_text(encoding="utf8"))
         if prior["spec"] != spec or prior["digest"] != fingerprint(prior["response"]):
             raise ValueError("cache integrity")
+        response = prior["response"]
+        if prior.get("key") != key or (
+            response["status"] == "complete"
+            and (
+                response["finish"] != "stop"
+                or response["parsed"]
+                != (
+                    parse_fields(response["raw"], fields) if fields else response["raw"]
+                )
+            )
+        ):
+            raise ValueError("cache response mismatch")
         return prior | {"cached": True}
     start = time.monotonic()
     result = {
@@ -131,7 +159,7 @@ def request(
         elif not isinstance(raw, str) or not raw.strip():
             result.update(status="invalid", failure="empty")
         else:
-            value = json.loads(raw) if fields else raw
+            value = parse_fields(raw, fields) if fields else raw
             if fields and (
                 not isinstance(value, dict)
                 or set(value) != set(fields)
