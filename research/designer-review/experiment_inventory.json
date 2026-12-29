@@ -1,5 +1,5 @@
 {
-  "latest": "14 个生命周期状态与 196 对转移复验。146→167 对影子复训发生退化，真实及故障回滚各恢复 80 个预测。",
+  "latest": "21 篇浏览器实测，357 个候选、93 份合格编辑、20 份草稿、一次确认排版导出并恢复。",
   "registry": "research/EXPERIMENT_REGISTRY.csv",
   "checkpoints": 242,
   "experiments": [
@@ -68,7 +68,8 @@
     "GEO-V4-FIX-001-08",
     "GEO-V4-FIX-001-09",
     "GEO-V4-FIX-001-10",
-    "GEO-V4-FIX-001-11"
+    "GEO-V4-FIX-001-11",
+    "GEO-V4-FIX-001-12"
   ],
   "scores": "research/review/mvp001/08_experiment_results.csv",
   "method": "research/review/mvp001/16_reproduction_guide.md"

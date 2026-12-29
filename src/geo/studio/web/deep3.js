@@ -168,8 +168,8 @@ export async function deepPage(c) {
       hint("系统建议 · "+z.reason)+
       table("问题|意图|原文位置 · 从零计|证据原句",z.diagnosis.map(x=>[h(x.query),h(x.intent),x.span?h(x.span.join(" – ")):"未定位",h(x.evidence||"待补证")]))+
       hint("下表比较可见问题的本地检索变化。正数表示改善。整稿和操作核验都通过后，改稿仍须单独审核。")+
-      table("选择方案|操作核验|整稿|最弱题变化|平均变化|编辑成本",z.candidates.map((x,i)=>[
-        btn("v4View",(x.id===z.selected_id?"推荐 · ":"")+x.name,i),h(x.proof.state),x.wp13?"通过":"未通过",number4(Math.min(...x.scores)),number4(x.scores.reduce((a,b)=>a+b,0)/x.scores.length),x.cost.toFixed(3)]))+
+      table("选择方案|资格|操作核验|整稿|最弱题变化|平均变化|编辑成本",z.candidates.map((x,i)=>[
+        btn("v4View",(x.id===z.selected_id?"推荐 · ":"")+x.name,i),h(x.label),h(x.proof.state),x.wp13?"通过":"未通过",number4(Math.min(...x.scores)),number4(x.scores.reduce((a,b)=>a+b,0)/x.scores.length),x.cost.toFixed(3)]))+
       bar(btn("v4Export","导出比较记录"),btn("v4History","历史反馈与策略变化"))+
       '<section id="v4Pair"></section><section id="v4Past"></section>';
     const selected=z.candidates.findIndex(x=>x.id===z.selected_id);
@@ -181,9 +181,15 @@ export async function deepPage(c) {
   };
   act.v4View=i=>{
     focus4=Number(i);
-    const z=v4.body,x=z.candidates[focus4],changed=x.text!==z.original;
+    const z=v4.body,x=z.candidates[focus4],changed=x.changed;
+    if(x.restricted){
+      $("#v4Pair").innerHTML='<h3>'+h(x.name)+' · '+h(x.label)+'</h3>'+details("全部资格原因",x.failures)+
+        (x.level===2?'<label for="v4ReviewCode">项目审核码</label><input type="password" id="v4ReviewCode" autocomplete="off">'+btn("v4Inspect","核验身份并查看"):"");
+      return;
+    }
     inspect("第四代 · "+x.name,hint("当前比较 "+v4.run+" · "+(x.eligible?"可参加排序":"仅展示风险"))+
       hint(x.id===z.selected_id?z.reason:"此方案未被选中。点击推荐项查看最终选择。")+
+      (x.derived_question?hint("原文导读题 · "+x.derived_question):"")+
       "<h3>原文证据定位</h3>"+z.diagnosis.map(q=>hint(q.query)+(q.span?hint(q.evidence)+btn("locate","定位原句",q.span[0]):hint("没有定位到原句。"))).join("")+
       details("核验摘要",{操作:x.proof.state,整稿:x.wp13,依据:x.gate_reason}));
     $("#v4Pair").innerHTML='<h3>'+h(x.name)+' · '+h(x.risk)+'</h3>'+
@@ -191,7 +197,7 @@ export async function deepPage(c) {
       (changed?table("原文行|改前|改后",x.diff.map(d=>[d.source_lines[1]<d.source_lines[0]?"新增":h(d.source_lines.join("–")),body4(d.before),body4(d.after)])):hint("当前方案保留全文。"))+
       table("跨问题影响|原分|改后|变化",z.diagnosis.map((q,j)=>[h(q.query),q.baseline.toFixed(3),x.search[j].value.toFixed(3),number4(x.scores[j])]))+
       details("事实、区间、操作证明与风险",{区间:x.ranges,证明:x.proof,整稿:x.wp13,关系:x.gate,原因:x.gate_reason})+
-      bar(btn("v4Sim","模拟四种检索"),changed?btn("v4Judge","运行本机机器评审"):"",x.eligible&&changed?primary("v4Draft","保存并核验草稿"):"")+
+      bar(x.eligible?btn("v4Sim","模拟四种检索"):"",x.eligible&&changed?btn("v4Judge","运行本机机器评审"):"",x.draft?primary("v4Draft","保存并核验草稿"):"")+
       hint("机器建议不授予保存权限。选择本机千问时，使用下方计划中已勾选的原句。")+
       bar(plan.actions.length?btn("v4Local","本机千问试改所选原句"):"",x.external?btn("v4Copy","复制网页模型指令"):"")+
       (plan.external?'<details id="v4Transfer"><summary>网页模型回贴与全文核验</summary><div id="v4Instruction"></div><label for="v4Raw">粘贴槽数组或完整候选正文</label>'+area("v4Raw","",5)+bar(x.external?btn("v4Paste","核验槽数组"):"",btn("v4Full","核验候选全文"))+'</details>':hint("未获外发授权。可继续本机比较。"))+
@@ -203,6 +209,13 @@ export async function deepPage(c) {
     const result=await local4(action,{...at4(),...extra});
     if(!panel.isConnected||id!==focus4||run!==v4.run)throw Error("已切换候选，请在历史中查看结果");
     return result;
+  };
+  act.v4Inspect=async()=>{
+    const box=$("#v4ReviewCode"),code=box.value;
+    box.value="";
+    const r=await capture4("inspect",{code});
+    $("#v4Pair").innerHTML='<h3>'+h(r.name)+' · '+h(r.label)+'</h3>'+body4(r.text)+
+       details("证据和改动",{证明:r.proof,区间:r.ranges,失败:r.failures});
   };
   act.v4Copy=async()=>{
     const ticket4=await capture4("handoff");
@@ -248,7 +261,7 @@ export async function deepPage(c) {
     $("#v4Past").scrollIntoView();
   };
   act.v4Read=async n=>{ready4();show4(await local4("read",{run:Number(n)}))};
-  act.v4Export=async()=>{ready4();download("第四代引擎-待审对照.json",await local4("export",{run:v4.run}))};
+  act.v4Export=async()=>{ready4();download("第四代引擎-资格记录.json",await local4("export",{run:v4.run}))};
 
 
   const lab=(action,opts={})=>api("flow/strategy-lab",{space,name:doc.name,revision:rev,task:plan.task,action,...opts});

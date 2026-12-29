@@ -1,0 +1,16 @@
+{
+  "n": 21,
+  "candidates": 357,
+  "eligible": 93,
+  "drafts": 20,
+  "recommends": {
+    "noop": 15,
+    "joint": 6
+  },
+  "review": 1,
+  "restored": 1,
+  "frozen": 1,
+  "events": 181,
+  "external": 0,
+  "errors": 0
+}

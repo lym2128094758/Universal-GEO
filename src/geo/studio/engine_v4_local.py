@@ -14,6 +14,9 @@ from geo.studio.engine_v4_review import REASONS, review_pair
 
 
 def machine(source, candidate, questions):
+    from geo.studio.fix001_review import local_ballot
+
+    ballot = None
     errors = {}
     origin = {}
     try:
@@ -55,6 +58,7 @@ def machine(source, candidate, questions):
                     votes[role] = invoke_local(client, role, instructions[role][0])[
                         "answer"
                     ]
+                ballot = local_ballot(client, source, candidate, questions, flip=flip)
     except (
         OSError,
         RuntimeError,
@@ -82,7 +86,12 @@ def machine(source, candidate, questions):
         entail=infer,
         flip=flip,
     )
-    return review | {"errors": errors, "origins": origin, "candidate_left": flip}
+    return review | {
+        "errors": errors,
+        "origins": origin,
+        "candidate_left": flip,
+        "fix_review": ballot,
+    }
 
 
 def invoke_local(c, role, prompt):

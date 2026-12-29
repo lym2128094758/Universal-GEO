@@ -1,5 +1,6 @@
 """Version-bound Studio previews. Only the existing reviewer can change an article."""
 
+import json
 from datetime import UTC, datetime
 from difflib import SequenceMatcher
 
@@ -7,12 +8,13 @@ from sqlalchemy import text as sql
 
 from geo.build_lab.mvp_engine import profile, proxy, retrieve
 from geo.build_strategy import fingerprint
-from geo.studio.engine_delivery import change
+from geo.studio.engine_delivery import change, reviewer
 from geo.studio.engine_v3_api import active
 from geo.studio.engine_v3_lab import slices, stops
-from geo.studio.engine_v4 import compile_slot, paste
+from geo.studio.engine_v4 import compile_slot
 from geo.studio.engine_v4_local import machine
-from geo.studio.engine_v4_scope import VERSION, preview
+from geo.studio.fix001_api import candidate_view, permit, preview, public_view
+from geo.studio.fix001_eligibility import VERSION
 from geo.studio.store import Conflict
 
 
@@ -71,7 +73,12 @@ def fetch(st, s, key, plan, p):
 
 
 def handoff(plan, row):
-    if not plan["external"] or stops(plan):
+    if (
+        not plan["external"]
+        or stops(plan)
+        or not row.get("external", True)
+        or row.get("derived_question")
+    ):
         raise PermissionError()
     # Existing permission covers the selected sentences only.
     allowed = {tuple(u["span"]) for u in plan["actions"]}
@@ -142,6 +149,7 @@ def handle(store, p):
         "paste": {"run", "index", "raw"},
         "full": {"raw"},
         "judge": {"run", "index"},
+        "inspect": {"run", "index", "code"},
         "simulate": {"run", "index"},
         "draft": {"run", "index", "base"},
         "feedback": {"run", "index", "note", "kind"},
@@ -163,6 +171,16 @@ def handle(store, p):
         if type(i) is not int or not 0 <= i < len(body["candidates"]):
             raise ValueError("请选择候选")
         row = body["candidates"][i]
+        permit(body, row, op)
+        if reason and op in {
+            "inspect",
+            "handoff",
+            "paste",
+            "judge",
+            "simulate",
+            "draft",
+        }:
+            raise PermissionError()
         meta = {
             "run": p["run"],
             "index": i,
@@ -182,15 +200,22 @@ def handle(store, p):
     if op in ("run", "paste", "full"):
         if op == "paste":
             handoff(plan, row)
-            checked = paste(t, qs, row["id"], p["raw"], frozen=plan["frozen"])
-            extra = next(
-                (
-                    x["text"]
-                    for x in checked["candidates"]
-                    if x["operation"] == "rewrite"
-                ),
-                None,
-            )
+            values = json.loads(p["raw"])
+            if not isinstance(values, list) or len(values) != len(row["ranges"]):
+                raise ValueError("槽数量不符")
+            extra = t
+            for j, (a, b) in reversed(list(enumerate(row["ranges"], 1))):
+                item = values[j - 1]
+                if (
+                    not isinstance(item, dict)
+                    or set(item) != {"slot", "text"}
+                    or type(item["slot"]) is not int
+                    or item["slot"] != j
+                    or not isinstance(item["text"], str)
+                ):
+                    raise ValueError("槽身份错误")
+                extra = extra[:a] + item["text"] + extra[b:]
+            extra = None if extra == t else extra
             result = preview(t, qs, frozen=plan["frozen"], extra=extra)
         else:
             result = preview(
@@ -203,6 +228,8 @@ def handle(store, p):
             v.pop("prompt", None)
             v["diff"] = diffs(t, v["text"])
             try:
+                if not v["eligible"] or v.get("derived_question"):
+                    raise PermissionError()
                 handoff(plan, v)
             except (ValueError, PermissionError):
                 v["external"] = False
@@ -224,17 +251,43 @@ def handle(store, p):
         if "run" in p and fetch(st, s, key, plan, p) != body:
             raise Conflict()
         if op in ("run", "paste", "full"):
-            return {"run": append(st, s, "v4_trial", key, result), "body": result}
+            result = json.loads(json.dumps(result, ensure_ascii=False, allow_nan=False))
+            previous = st.read(s, "v4_trial", key)
+            if previous and previous[0]["body"] == result:
+                rev = previous[0]["revision"]
+            else:
+                rev = append(st, s, "v4_trial", key, result)
+            return {"run": rev, "body": public_view(result)}
         if op == "history":
             return history(st, s, key)
         if op in ("read", "export"):
-            out = {"run": p["run"], "body": body}
+            out = {
+                "run": p["run"],
+                "body": public_view(body, metadata_only=op == "export"),
+            }
             if op == "export":
                 out.update(
                     notice="本机待审研究记录，禁止作为已确认稿",
                     history=history(st, s, key),
                 )
             return out
+        if op == "inspect":
+            if not isinstance(p["code"], str) or len(p["code"]) > 300:
+                raise PermissionError()
+            reviewer(s, p)
+            if (
+                body.get("selector_version") != VERSION
+                or row["qualification"]["level"] != 2
+            ):
+                raise PermissionError()
+            append(
+                st,
+                s,
+                "v4_inspection",
+                key,
+                meta | {"scope": "reviewer", "source": plan["source"]},
+            )
+            return candidate_view(body, row, audited=True)
         if op == "handoff":
             instruction = handoff(plan, row)
             append(
@@ -252,7 +305,7 @@ def handle(store, p):
                 reason
                 or body.get("selector_version") != VERSION
                 or row["text"] == t
-                or not row["eligible"]
+                or not row["qualification"]["draft"]
                 or not row["wp13"]
                 or row["proof"]["state"] != "AUTO_PASS"
                 or type(p["base"]) is not int
