@@ -1,12 +1,12 @@
 {
-  "stage": "GEO-V4-FIX-001-06",
-  "baseline": "本地 7113049",
-  "progress": "[GEO-V4-FIX-001-06 · 建立真正可用的多策略候选池](research/review/engine-v4-fix001/06.md)。60 族开发集有 56 族可改，42 原稿、17 分段、1 导读问答。",
-  "experiments": "60 族开发集有 56 族可改，42 原稿、17 分段、1 导读问答。",
+  "stage": "GEO-V4-FIX-001-07",
+  "baseline": "本地 7a5a447",
+  "progress": "[GEO-V4-FIX-001-07 · 重新验证选择器及收益函数](research/review/engine-v4-fix001/07.md)。60 族 1020 次共同池选择。147 份合格编辑中 33 份单题有损，无一平均正收益。",
+  "experiments": "60 族 1020 次共同池选择。147 份合格编辑中 33 份单题有损，无一平均正收益。",
   "capabilities": "修复版独立编号，科研与生产权限分离。",
-  "failures": "排除排版与固定标签后仅 2 族有合格问答，0 族有两份实质改动。",
+  "failures": "仅为开发集代理结果。排序模型只支持 6 份改稿。",
   "cases": "全文、题面与回执仅限获授权本机。",
-  "open": "重新验证选择器及收益函数",
+  "open": "真实多轮文章优化与组合验证",
   "modules": 6,
   "strategies": 18,
   "operations": 62

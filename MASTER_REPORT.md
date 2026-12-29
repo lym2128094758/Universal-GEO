@@ -1,7 +1,7 @@
 # Universal GEO 总设计师报告
 
 <!-- review:start -->
-**GEO-V4-FIX-001-06 · 本地 7113049**　[GEO-V4-FIX-001-06 · 建立真正可用的多策略候选池](research/review/engine-v4-fix001/06.md)。60 族开发集有 56 族可改，42 原稿、17 分段、1 导读问答。
+**GEO-V4-FIX-001-07 · 本地 7a5a447**　[GEO-V4-FIX-001-07 · 重新验证选择器及收益函数](research/review/engine-v4-fix001/07.md)。60 族 1020 次共同池选择。147 份合格编辑中 33 份单题有损，无一平均正收益。
 <!-- review:end -->
 
 ## 第四代联合验收
