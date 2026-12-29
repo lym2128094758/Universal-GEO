@@ -11,8 +11,8 @@
   },
   {
     "path": "CURRENT_DECISIONS.md",
-    "bytes": 7107,
-    "sha256": "3539fc4f8f36123079b51dc6c3e483b48afc82694c2e1df50830cbd285502e7a"
+    "bytes": 7605,
+    "sha256": "7c0c8fa3ce83fbc4e4a96b0d1e4e6a9537ece9d3339ccb19ec15ea9d8a5aa8c5"
   },
   {
     "path": "DESIGNER_START_HERE.md",
@@ -56,13 +56,13 @@
   },
   {
     "path": "REPRODUCE.md",
-    "bytes": 4446,
-    "sha256": "da282edaad49a0f2a1411e9ab50e9d8a0d98e338af56d31787c893686224c7c2"
+    "bytes": 5204,
+    "sha256": "5ec56e456112af2090866207ebe0f39656d01ddbbd5443b1b73a3b5763c03ea0"
   },
   {
     "path": "RESEARCH_INDEX.md",
-    "bytes": 579,
-    "sha256": "cecbdc2a46716e5d675219cd63b4713ab0e7073a5233f1bf1564a09cc594d913"
+    "bytes": 1089,
+    "sha256": "ccfdf953100b18a59bd1c084a21604393ac71b21a9685a3611c9d79805eaacd8"
   },
   {
     "path": "RESUME_PROMPT.md",

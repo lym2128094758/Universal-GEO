@@ -1,5 +1,7 @@
 # 历史研究与复现入口
 
+最新研究见 [BT004 联合验收](review/core-breakthrough004/04.md)、[总设计师四十问](review/core-breakthrough004/answers.md)和[复算说明](../REPRODUCE.md)。本轮仅公开脱敏结果，完整正文仅限授权本机。
+
 [一览表](source-index.csv) 记录本机原件定位、字节数、SHA-256、同步范围及已纳入仓库的路径。同一内容按哈希去重。[第三方文献索引](literature.csv) 只登记题名、标识、来源链接及已有许可记录。
 
 |阶段或系列|库内工程与交付|保留范围|

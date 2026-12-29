@@ -1,5 +1,9 @@
 # 当前决策
 
+## GEO-CORE-BREAKTHROUGH-004
+
+保留用户原题和整稿安全门槛。机器线索、操作证明与人工批准分别记录。历史 437 份新提案无合格实改，独立对照各臂都回退原文。仅支持本机辅助复核。禁止把工作台隔离草稿作为发布稿，也不据影子结果变更生产权重。BT12 继续密封，本轮结束。[四十问](research/review/core-breakthrough004/answers.md) · [六模块边界](research/review/core-breakthrough004/capabilities.md)
+
 ## GEO-CORE-BREAKTHROUGH-003 · V4-BT003.5
 
 继续保留 BT-12 的 148+24 组，暂缓正式优效推理。建议先做自然原题的独立双人标注和等长、分段对照。未启用自动签核、线上学习或付费调用。[待决项](research/review/core-breakthrough003/15.md)。

@@ -1,5 +1,19 @@
 # 独立复核
 
+## GEO-CORE-BREAKTHROUGH-004
+
+在仓库根目录使用 Python 3.12，按下文安装依赖。以下命令复核脱敏逐题、逐稿、回放收益与切片账本，不需要模型推理或外部 API。
+
+~~~powershell
+$h='research/review/core-breakthrough004'
+python -m scripts.bt4_recount $h
+python -m scripts.bt4_gain_verify $h
+python -m scripts.bt4_slices_verify $h
+python -m scripts.bt4_review_verify
+~~~
+
+预期检查 600 道原题，三组证明数为 3、1、4。历史 437 份提案无新合格稿。96 道事后复阅中 83 道疑似漏判，未做人类裁决。复算无法恢复受限原文和原始模型回执。[验收记录](research/review/core-breakthrough004/acceptance.json) · [适用范围](research/review/core-breakthrough004/04.md)
+
 ## GEO-CORE-BREAKTHROUGH-003 · V4-BT003.5
 
 在仓库根目录按下文准备 Python 3.12、项目锁与研究依赖。运行以下 PowerShell 命令。公开包仅含脱敏数据，正文、权重、回执和私有数据库不在包中。
