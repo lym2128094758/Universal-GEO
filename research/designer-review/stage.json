@@ -1,10 +1,10 @@
 {
-  "stage": "GEO-CORE-BREAKTHROUGH-002-03",
-  "baseline": "本地 a8424af",
-  "progress": "[GEO-CORE-BREAKTHROUGH-002-03 · 统一候选数据契约](research/review/core-breakthrough002/03.md)。显式区分候选实例、文章来源版本、父策略、操作及模板，资格检查后去重。",
-  "experiments": "显式区分候选实例、文章来源版本、父策略、操作及模板，资格检查后去重。",
+  "stage": "GEO-CORE-BREAKTHROUGH-002-04",
+  "baseline": "本地 775ab08",
+  "progress": "[GEO-CORE-BREAKTHROUGH-002-04 · 文章事实关系图](research/review/core-breakthrough002/04.md)。原句范围与事实摘要绑定，检测同一数值属性冲突，记录 20 类关系提示。",
+  "experiments": "原句范围与事实摘要绑定，检测同一数值属性冲突，记录 20 类关系提示。",
   "capabilities": "修复版独立编号，科研与生产权限分离。",
-  "failures": "交付、人工采纳与观察收益不由预览构建。",
+  "failures": "复杂关系保留待审。模型提取仅是非授权观察。",
   "cases": "全文、题面与回执仅限获授权本机。",
-  "open": "文章事实关系图"
+  "open": "智能查询与证据绑定"
 }

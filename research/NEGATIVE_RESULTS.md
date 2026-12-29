@@ -1,7 +1,7 @@
 # 失败与不显著结果
 
 <!-- review:start -->
-**GEO-CORE-BREAKTHROUGH-002-03 · 本地 a8424af**　交付、人工采纳与观察收益不由预览构建。
+**GEO-CORE-BREAKTHROUGH-002-04 · 本地 775ab08**　复杂关系保留待审。模型提取仅是非授权观察。
 <!-- review:end -->
 
 |观察|可复查的证据|边界|

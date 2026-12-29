@@ -1,7 +1,7 @@
 # Universal GEO · 总设计师审查
 
 <!-- review:start -->
-**GEO-CORE-BREAKTHROUGH-002-03 · 本地 a8424af**　[GEO-CORE-BREAKTHROUGH-002-03 · 统一候选数据契约](research/review/core-breakthrough002/03.md)。显式区分候选实例、文章来源版本、父策略、操作及模板，资格检查后去重。
+**GEO-CORE-BREAKTHROUGH-002-04 · 本地 775ab08**　[GEO-CORE-BREAKTHROUGH-002-04 · 文章事实关系图](research/review/core-breakthrough002/04.md)。原句范围与事实摘要绑定，检测同一数值属性冲突，记录 20 类关系提示。
 <!-- review:end -->
 
 系统尝试在保留原文事实和适用条件的前提下，让搜索回答更容易找到并正确引用证据。当前最值得审查的是一次实际改稿，随后检查另一道问题有没有受损。
