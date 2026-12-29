@@ -1,7 +1,7 @@
 # 当前主要阻塞
 
 <!-- review:start -->
-**GEO-CORE-BREAKTHROUGH-002-16 · 本地 069aecb**　按验收缺口排期。
+**GEO-CORE-BREAKTHROUGH-003-00 · 本地 dd6c7f6**　组件验证瓶颈源码审计
 <!-- review:end -->
 
 ## 核心突破待验证

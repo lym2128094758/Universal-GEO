@@ -1,7 +1,7 @@
 # Universal GEO 总设计师报告
 
 <!-- review:start -->
-**GEO-CORE-BREAKTHROUGH-002-16 · 本地 069aecb**　[GEO-CORE-BREAKTHROUGH-002-16 · 最终验收与完整交付](research/review/core-breakthrough002/16.md)。全量回归 1928 项通过，1883 个历史标识全部保留。隔离工作台和全文对照通过。
+**GEO-CORE-BREAKTHROUGH-003-00 · 本地 dd6c7f6**　[GEO-CORE-BREAKTHROUGH-003-00 · 工程、任务书与冻结数据](research/review/core-breakthrough003/README.md)。原件逐字核对，冻结本机 dd6c7f6、公开 04ca9cb 及 1928 项历史用例。
 <!-- review:end -->
 
 ## 核心突破专项

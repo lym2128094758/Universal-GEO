@@ -1,7 +1,7 @@
 # 研发进度
 
 <!-- review:start -->
-**GEO-CORE-BREAKTHROUGH-002-16 · 本地 069aecb**　[GEO-CORE-BREAKTHROUGH-002-16 · 最终验收与完整交付](research/review/core-breakthrough002/16.md)。全量回归 1928 项通过，1883 个历史标识全部保留。隔离工作台和全文对照通过。
+**GEO-CORE-BREAKTHROUGH-003-00 · 本地 dd6c7f6**　[GEO-CORE-BREAKTHROUGH-003-00 · 工程、任务书与冻结数据](research/review/core-breakthrough003/README.md)。原件逐字核对，冻结本机 dd6c7f6、公开 04ca9cb 及 1928 项历史用例。
 <!-- review:end -->
 
 **GEO-MVP-001 · ACCEPTANCE**　内部辅助试用。交接源码 4411618，工程 0.1.0，迁移 0026_studio。独立全量 1503、原 Chromium 14、补测 16 均通过，历史 1491 标识全部保留。新工作台 10 例分段完成。六引擎重算 2552 行一致，主比较未证实收益。正式语义采用 0，新增付费 0。详见 research/MVP_ACCEPTANCE.md。
