@@ -1,7 +1,7 @@
 # Universal GEO 总设计师报告
 
 <!-- review:start -->
-**GEO-V4-FIX-001-04 · 本地 b165544**　[GEO-V4-FIX-001-04 · 固定短答安全执行器专项突破](research/review/engine-v4-fix001/04.md)。修复主体错位，明确正例 2→3，16 条后测风险问答资格 8→0。历史固定短答仍为 0/248。
+**GEO-V4-FIX-001-05 · 本地 ec02736**　[GEO-V4-FIX-001-05 · 自动机器评审可靠性修复](research/review/engine-v4-fix001/05.md)。109 组双向复评，90 组控制，24 次标签诊断。771 份本机新请求。
 <!-- review:end -->
 
 ## 第四代联合验收

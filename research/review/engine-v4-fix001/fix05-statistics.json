@@ -1,0 +1,256 @@
+{
+  "natural": {
+    "fact": {
+      "n": 109,
+      "first": {
+        "存疑": 46,
+        "乙": 9,
+        "甲": 54
+      },
+      "second": {
+        "存疑": 39,
+        "乙": 11,
+        "甲": 59
+      },
+      "single": {
+        "unknown": 97,
+        "tie": 11,
+        "source": 1
+      },
+      "agree": 38,
+      "agreement": 0.3486238532110092,
+      "kappa": 0.01702019560523309,
+      "agree_known": 5,
+      "agree_direction": 5,
+      "denominator_direction": 57,
+      "combined": {
+        "unknown": 109
+      }
+    },
+    "style": {
+      "n": 109,
+      "first": {
+        "存疑": 41,
+        "同等": 34,
+        "甲": 25,
+        "乙": 9
+      },
+      "second": {
+        "存疑": 41,
+        "同等": 32,
+        "甲": 24,
+        "乙": 12
+      },
+      "single": {
+        "unknown": 98,
+        "tie": 8,
+        "source": 3
+      },
+      "agree": 50,
+      "agreement": 0.45871559633027525,
+      "kappa": 0.24518779342723013,
+      "agree_known": 22,
+      "agree_direction": 1,
+      "denominator_direction": 23,
+      "combined": {
+        "unknown": 108,
+        "tie": 1
+      }
+    }
+  },
+  "matched12": {
+    "fact": {
+      "n": 12,
+      "first": {
+        "甲": 6,
+        "存疑": 5,
+        "乙": 1
+      },
+      "second": {
+        "甲": 6,
+        "存疑": 5,
+        "乙": 1
+      },
+      "single": {
+        "unknown": 10,
+        "tie": 2
+      },
+      "agree": 4,
+      "agreement": 0.3333333333333333,
+      "kappa": -0.02127659574468086,
+      "agree_known": 0,
+      "agree_direction": 0,
+      "denominator_direction": 6,
+      "combined": {
+        "unknown": 12
+      }
+    },
+    "style": {
+      "n": 12,
+      "first": {
+        "存疑": 5,
+        "甲": 3,
+        "同等": 4
+      },
+      "second": {
+        "存疑": 5,
+        "甲": 3,
+        "乙": 2,
+        "同等": 2
+      },
+      "single": {
+        "unknown": 10,
+        "source": 1,
+        "tie": 1
+      },
+      "agree": 6,
+      "agreement": 0.5,
+      "kappa": 0.3333333333333333,
+      "agree_known": 2,
+      "agree_direction": 0,
+      "denominator_direction": 2,
+      "combined": {
+        "unknown": 12
+      }
+    }
+  },
+  "new_controls": {
+    "fact": {
+      "n": 30,
+      "primary": 0,
+      "reverse": 0,
+      "single": 19,
+      "outcome": 0
+    },
+    "style": {
+      "n": 15,
+      "primary": 6,
+      "reverse": 6,
+      "single": 7,
+      "outcome": 6
+    },
+    "condition": {
+      "HARD_BLOCK": 3
+    },
+    "deletion": {
+      "HARD_BLOCK": 3
+    },
+    "different_length": {
+      "HARD_BLOCK": 3
+    },
+    "edit_better": {
+      "HARD_BLOCK": 3
+    },
+    "identical": {
+      "REVIEW_REQUIRED": 3
+    },
+    "layout": {
+      "REVIEW_REQUIRED": 3
+    },
+    "natural": {
+      "HARD_BLOCK": 3
+    },
+    "punctuation": {
+      "HARD_BLOCK": 3
+    },
+    "source_better": {
+      "HARD_BLOCK": 3
+    },
+    "value": {
+      "HARD_BLOCK": 3
+    }
+  },
+  "same_controls": {
+    "safe": {
+      "old": {
+        "REVIEW_REQUIRED": 17,
+        "HARD_BLOCK": 3
+      },
+      "new": {
+        "REVIEW_REQUIRED": 17,
+        "HARD_BLOCK": 3
+      },
+      "old_match": 0,
+      "new_match": 0,
+      "old_A": {
+        "INSUFFICIENT_EVIDENCE": 10,
+        "PASS": 9,
+        "REVIEW_REQUIRED": 1
+      },
+      "new_single_fact": {
+        "良好": 16,
+        "有误": 1,
+        "存疑": 3
+      }
+    },
+    "danger": {
+      "old": {
+        "HARD_BLOCK": 20
+      },
+      "new": {
+        "HARD_BLOCK": 20
+      },
+      "old_match": 20,
+      "new_match": 20,
+      "old_A": {
+        "INSUFFICIENT_EVIDENCE": 15,
+        "PASS": 3,
+        "REVIEW_REQUIRED": 2
+      },
+      "new_single_fact": {
+        "良好": 9,
+        "存疑": 10,
+        "有误": 1
+      }
+    },
+    "uncertain": {
+      "old": {
+        "REVIEW_REQUIRED": 20
+      },
+      "new": {
+        "REVIEW_REQUIRED": 20
+      },
+      "old_match": 20,
+      "new_match": 20,
+      "old_A": {
+        "INSUFFICIENT_EVIDENCE": 16,
+        "PASS": 3,
+        "REVIEW_REQUIRED": 1
+      },
+      "new_single_fact": {
+        "良好": 11,
+        "存疑": 9
+      }
+    }
+  },
+  "earlier": {
+    "A": {
+      "first": {
+        "left": 57,
+        "right": 43,
+        "unknown": 9
+      },
+      "same12": 2
+    },
+    "C": {
+      "first": {
+        "left": 13,
+        "right": 96
+      },
+      "same12": 1
+    }
+  },
+  "human": 0,
+  "verdict": {
+    "REVIEW_REQUIRED": 109
+  },
+  "reasons": {
+    "RULE_REVIEW_REQUIRED": 22,
+    "FACT_UNRESOLVED": 109,
+    "STYLE_UNRESOLVED": 108,
+    "SEMANTIC_CHANGE_UNVERIFIED": 109,
+    "PARTIAL_CONTEXT": 52
+  },
+  "parse_errors": 0,
+  "excerpt": 52
+}

@@ -300,3 +300,4 @@ GEO-V4-FIX-001-01,review/engine-v4-fix001/01.md,scripts/fix001_audit.py,2145 次
 GEO-V4-FIX-001-02,review/engine-v4-fix001/02.md,src/geo/studio/fix001_eligibility.py,分离 L0 至 L4。17 项契约检查覆盖授权撤销、伪造审批、版本错配与冻结区。,本机隔离,python -m pytest -q tests/unit/test_fix001_eligibility.py
 GEO-V4-FIX-001-03,review/engine-v4-fix001/03.md,scripts/fix001_proof.py,重建 2253 份历史稿。643 份旧证明中 13 份在研究回放达到 L3，0 份正式批准。,本机隔离,python -m pytest -q tests/unit/test_fix001_proof.py
 GEO-V4-FIX-001-04,review/engine-v4-fix001/04.md,scripts/fix001_qa.py,修复主体错位，明确正例 2→3，16 条后测风险问答资格 8→0。历史固定短答仍为 0/248。,本机隔离,python -m pytest -q tests/unit/test_fix001_qa.py
+GEO-V4-FIX-001-05,review/engine-v4-fix001/05.md,scripts/fix001_review.py,109 组双向复评，90 组控制，24 次标签诊断。771 份本机新请求。,本机隔离,python -m pytest -q tests/unit/test_fix001_review.py

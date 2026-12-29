@@ -1,5 +1,5 @@
 {
-  "latest": "修复主体错位，明确正例 2→3，16 条后测风险问答资格 8→0。历史固定短答仍为 0/248。",
+  "latest": "109 组双向复评，90 组控制，24 次标签诊断。771 份本机新请求。",
   "registry": "research/EXPERIMENT_REGISTRY.csv",
   "checkpoints": 242,
   "experiments": [
@@ -61,7 +61,8 @@
     "GEO-V4-FIX-001-01",
     "GEO-V4-FIX-001-02",
     "GEO-V4-FIX-001-03",
-    "GEO-V4-FIX-001-04"
+    "GEO-V4-FIX-001-04",
+    "GEO-V4-FIX-001-05"
   ],
   "scores": "research/review/mvp001/08_experiment_results.csv",
   "method": "research/review/mvp001/16_reproduction_guide.md"

@@ -1,0 +1,23 @@
+{
+  "fact": {
+    "甲": 21,
+    "存疑": 1,
+    "乙": 2,
+    "both_directional": 14,
+    "same_label": 12,
+    "same_position": 2
+  },
+  "style": {
+    "同等": 18,
+    "甲": 1,
+    "存疑": 5,
+    "both_directional": 1,
+    "same_label": 1,
+    "same_position": 0
+  },
+  "requests": 24,
+  "valid": 24,
+  "input_tokens": 39008,
+  "output_tokens": 510,
+  "seconds": 29.812
+}

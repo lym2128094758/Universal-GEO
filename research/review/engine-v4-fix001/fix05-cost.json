@@ -1,0 +1,13 @@
+{
+  "slots": 796,
+  "distinct_requests": 747,
+  "cached": 49,
+  "valid": 747,
+  "elapsed_s": 278.334,
+  "input_tokens": 637276,
+  "output_tokens": 16456,
+  "device": {
+    "CUDA": 747
+  },
+  "paid": 0
+}

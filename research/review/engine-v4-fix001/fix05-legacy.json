@@ -1,0 +1,21 @@
+{
+  "parsed": 362,
+  "max_prompt_tokens": 2014,
+  "identity_checked": 242,
+  "A_excerpt": 56,
+  "A_right": 43,
+  "A_last_option": 9,
+  "A_length_n": 100,
+  "A_longer": 45,
+  "A_right_full": 16,
+  "C_excerpt": 39,
+  "C_right": 96,
+  "C_last_option": 0,
+  "C_length_n": 109,
+  "C_longer": 62,
+  "C_right_full": 62,
+  "A_right_excerpt": 27,
+  "C_right_excerpt": 34,
+  "A_stable": 2,
+  "C_stable": 1
+}
