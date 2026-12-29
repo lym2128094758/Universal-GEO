@@ -1,5 +1,5 @@
 {
-  "latest": "39 个输入，1890 次转移，269 个状态。历史组仅 1 族获得两步分段代理改善。",
+  "latest": "新自然组 200 族首题引用 20 对固定短答 35，机会组 100 族为 9 对 10。独立复算 11063 个计分位置。",
   "registry": "research/EXPERIMENT_REGISTRY.csv",
   "checkpoints": 242,
   "experiments": [
@@ -65,7 +65,8 @@
     "GEO-V4-FIX-001-05",
     "GEO-V4-FIX-001-06",
     "GEO-V4-FIX-001-07",
-    "GEO-V4-FIX-001-08"
+    "GEO-V4-FIX-001-08",
+    "GEO-V4-FIX-001-09"
   ],
   "scores": "research/review/mvp001/08_experiment_results.csv",
   "method": "research/review/mvp001/16_reproduction_guide.md"

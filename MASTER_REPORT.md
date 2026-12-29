@@ -1,7 +1,7 @@
 # Universal GEO 总设计师报告
 
 <!-- review:start -->
-**GEO-V4-FIX-001-08 · 本地 697f637**　[GEO-V4-FIX-001-08 · 真实多轮文章优化与组合验证](research/review/engine-v4-fix001/08.md)。39 个输入，1890 次转移，269 个状态。历史组仅 1 族获得两步分段代理改善。
+**GEO-V4-FIX-001-09 · 本地 c81b580**　[GEO-V4-FIX-001-09 · 新一轮独立实验](research/review/engine-v4-fix001/09.md)。新自然组 200 族首题引用 20 对固定短答 35，机会组 100 族为 9 对 10。独立复算 11063 个计分位置。
 <!-- review:end -->
 
 ## 第四代联合验收

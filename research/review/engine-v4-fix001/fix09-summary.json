@@ -1,0 +1,138 @@
+{
+  "cohorts": {
+    "natural": {
+      "n": 200,
+      "secondary": 111,
+      "scores": 7238,
+      "unique_answers": 1186,
+      "answer_failures": 87,
+      "changed": 61,
+      "substantive": 0,
+      "choices": {
+        "seam": 60,
+        "noop": 139,
+        "bind_block": 1
+      },
+      "edits_1": 189,
+      "edits_2": 158,
+      "edits_3": 90,
+      "substantive_1": 10,
+      "substantive_2": 0,
+      "substantive_3": 0,
+      "primary_arms": {
+        "B0": 22,
+        "B1": 35,
+        "B3": 21,
+        "B8": 20,
+        "R1": 23,
+        "rawGEO": 26
+      }
+    },
+    "opportunity": {
+      "n": 100,
+      "secondary": 66,
+      "scores": 3825,
+      "unique_answers": 601,
+      "answer_failures": 66,
+      "changed": 25,
+      "substantive": 0,
+      "choices": {
+        "noop": 75,
+        "seam": 25
+      },
+      "edits_1": 93,
+      "edits_2": 68,
+      "edits_3": 37,
+      "substantive_1": 2,
+      "substantive_2": 0,
+      "substantive_3": 0,
+      "primary_arms": {
+        "B0": 9,
+        "B1": 10,
+        "B3": 9,
+        "B8": 9,
+        "R1": 9,
+        "rawGEO": 9
+      }
+    }
+  },
+  "primary": {
+    "cohort": "natural",
+    "role": 0,
+    "arm": "B1",
+    "metric": "adopted",
+    "n": 200,
+    "left": 20,
+    "right": 35,
+    "wins": 6,
+    "losses": 21,
+    "ties": 173,
+    "pp": -7.5,
+    "lo": -12.5,
+    "hi": -2.5,
+    "p": 0.005924612283706665,
+    "holm": "",
+    "complete_n": 172,
+    "complete_left": 19,
+    "complete_right": 34
+  },
+  "superiority": false,
+  "historical_discordance": 0.13076923076923078,
+  "planning_mde_pp": 7.3999999999999995,
+  "usage": [
+    {
+      "cohort": "natural",
+      "kind": "answer",
+      "calls": 1186,
+      "input": 394724,
+      "output": 92798,
+      "seconds": 615.852,
+      "invalid": 87
+    },
+    {
+      "cohort": "natural",
+      "kind": "geo",
+      "calls": 191,
+      "input": 37158,
+      "output": 8555,
+      "seconds": 57.408,
+      "invalid": 0
+    },
+    {
+      "cohort": "natural",
+      "kind": "plain",
+      "calls": 191,
+      "input": 29269,
+      "output": 8783,
+      "seconds": 86.028,
+      "invalid": 0
+    },
+    {
+      "cohort": "opportunity",
+      "kind": "answer",
+      "calls": 601,
+      "input": 197188,
+      "output": 49154,
+      "seconds": 337.601,
+      "invalid": 66
+    },
+    {
+      "cohort": "opportunity",
+      "kind": "geo",
+      "calls": 97,
+      "input": 18654,
+      "output": 4386,
+      "seconds": 29.113,
+      "invalid": 0
+    },
+    {
+      "cohort": "opportunity",
+      "kind": "plain",
+      "calls": 97,
+      "input": 14761,
+      "output": 4320,
+      "seconds": 53.456,
+      "invalid": 0
+    }
+  ]
+}

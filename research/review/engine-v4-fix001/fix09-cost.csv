@@ -1,0 +1,7 @@
+cohort,kind,calls,input,output,seconds,invalid
+natural,answer,1186,394724,92798,615.852,87
+natural,geo,191,37158,8555,57.408,0
+natural,plain,191,29269,8783,86.028,0
+opportunity,answer,601,197188,49154,337.601,66
+opportunity,geo,97,18654,4386,29.113,0
+opportunity,plain,97,14761,4320,53.456,0
