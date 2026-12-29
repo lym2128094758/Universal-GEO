@@ -1,8 +1,12 @@
 # Universal GEO 总设计师报告
 
 <!-- review:start -->
-**GEO-CORE-BREAKTHROUGH-002-04 · 本地 775ab08**　[GEO-CORE-BREAKTHROUGH-002-04 · 文章事实关系图](research/review/core-breakthrough002/04.md)。原句范围与事实摘要绑定，检测同一数值属性冲突，记录 20 类关系提示。
+**GEO-CORE-BREAKTHROUGH-002-16 · 本地 069aecb**　[GEO-CORE-BREAKTHROUGH-002-16 · 最终验收与完整交付](research/review/core-breakthrough002/16.md)。全量回归 1928 项通过，1883 个历史标识全部保留。隔离工作台和全文对照通过。
 <!-- review:end -->
+
+## 核心突破专项
+
+BT002 已接入双独立工作台入口与可追溯组件。隔离回归 1928 项通过。新留出尚未进入正式模型评测。 [验收证据](research/review/core-breakthrough002/16.md)
 
 ## GEO-V4-FIX-001
 

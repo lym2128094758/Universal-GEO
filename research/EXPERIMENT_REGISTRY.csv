@@ -314,3 +314,15 @@ GEO-CORE-BREAKTHROUGH-002-01,review/core-breakthrough002/01.md,scripts/bt2_ident
 GEO-CORE-BREAKTHROUGH-002-02,review/core-breakthrough002/02.md,scripts/bt2_rank_audit.py,历史自然组 B9 严格引用 27，简单短答 26。B9 短答子域同为 26，唯一净增为参数原句分段。,本机隔离,python -m pytest -q tests/unit/test_bt2_rank.py
 GEO-CORE-BREAKTHROUGH-002-03,review/core-breakthrough002/03.md,src/geo/studio/bt2_candidate.py,显式区分候选实例、文章来源版本、父策略、操作及模板，资格检查后去重。,本机隔离,python -m pytest -q tests/unit/test_bt2_candidate.py
 GEO-CORE-BREAKTHROUGH-002-04,review/core-breakthrough002/04.md,src/geo/studio/bt2_facts.py,原句范围与事实摘要绑定，检测同一数值属性冲突，记录 20 类关系提示。,本机隔离,python -m pytest -q tests/unit/test_bt2_facts.py
+GEO-CORE-BREAKTHROUGH-002-05,review/core-breakthrough002/05.md,src/geo/studio/bt2_binding.py,建立 14 类问题识别与事实证据匹配，严格区分完整、缺权限、冲突与不可答。,本机隔离,python -m pytest -q tests/unit/test_bt2_binding.py
+GEO-CORE-BREAKTHROUGH-002-06,review/core-breakthrough002/06.md,src/geo/studio/bt2_components.py,十类模板的真实控制均触发，16 个风险对照未推荐。,本机隔离,python -m pytest -q tests/unit/test_geo_review.py
+GEO-CORE-BREAKTHROUGH-002-07,review/core-breakthrough002/07.md,scripts/bt2_model_components.py,完成12类逐字组件的渲染和本机千问回抄试验。,本机隔离,python -m pytest -q tests/unit/test_geo_review.py
+GEO-CORE-BREAKTHROUGH-002-08,review/core-breakthrough002/08.md,scripts/bt2_components.py,69 个候选完成逐步检查与逆向补丁，新增费用篡改均拒绝。,本机隔离,python -m pytest -q tests/unit/test_bt2_components.py
+GEO-CORE-BREAKTHROUGH-002-09,review/core-breakthrough002/09.md,scripts/bt2_development.py,开发 48 族中 3 族有实质合格稿，0 族有两个，实际选择 1 份短答。,本机隔离,python -m pytest -q tests/unit/test_geo_review.py
+GEO-CORE-BREAKTHROUGH-002-10,review/core-breakthrough002/10.md,scripts/bt2_pair_dev.py,48 族 1056 个同池选择位置均可对应旧作答。原 B8 与新规则同选，B9 改 2 族，短答规则改 3 族。,本机隔离,python -m pytest -q tests/unit/test_bt2_engine.py
+GEO-CORE-BREAKTHROUGH-002-11,review/core-breakthrough002/11.md,scripts/bt2_environment.py,历史对照新增 20520 个检索位置、153 个 CPU 向量及 7 次作答请求。,本机隔离,python -m pytest -q tests/unit/test_bt2_environment.py
+GEO-CORE-BREAKTHROUGH-002-12,review/core-breakthrough002/12.md,scripts/bt2_sample.py,抽样与排重验证完成，密封 148 自然族、24 机会族。,本机隔离,python -m pytest -q tests/unit/test_bt2_sample.py
+GEO-CORE-BREAKTHROUGH-002-13,review/core-breakthrough002/13.md,scripts/bt2_learning.py,核对五类模型和历史实质候选。146→167 对影子复训再出现退化，双回滚各恢复 80 预测。,本机隔离,python -m pytest -q tests/unit/test_bt2_learning.py
+GEO-CORE-BREAKTHROUGH-002-14,review/core-breakthrough002/14.md,scripts/bt2_cases.py,27 篇 Chromium 实测，24 草稿、3 实质草稿，隔离人工审批实质价格稿、DOCX 导出与恢复。另有 36 篇本机全文对照。,本机隔离,python -m pytest -q tests/unit/test_bt2_api.py
+GEO-CORE-BREAKTHROUGH-002-15,review/core-breakthrough002/15.md,scripts/geo_review.py,核对四条论文主线与原始参考，优先候选支持域和操作感知资格验证。,本机隔离,python -m pytest -q tests/unit/test_geo_review.py
+GEO-CORE-BREAKTHROUGH-002-16,review/core-breakthrough002/16.md,scripts/geo_review.py,全量回归 1928 项通过，1883 个历史标识全部保留。隔离工作台和全文对照通过。,本机隔离,python -m pytest -q tests/unit/test_geo_review.py

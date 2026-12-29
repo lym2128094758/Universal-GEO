@@ -1,5 +1,9 @@
 # 冻结架构和工程分工
 
+## V4-BT002.2
+
+事实图连接查询绑定、组件生成、组装验证、同池选择与审阅。历史 FIX-001 入口保持兼容。 [验收证据](research/review/core-breakthrough002/16.md)
+
 ## V4-FIX001.1
 
 工作台由 [API](src/geo/studio/engine_v4_api.py) 调用 [多候选池](src/geo/studio/fix001_pool.py)。[操作复验](src/geo/studio/fix001_proof.py) 从源码区间重放改动，执行 WP13 与独立整稿检查。在[等级契约](src/geo/studio/fix001_eligibility.py)通过后，[选择器](src/geo/studio/fix001_select.py)比较可见问题。L0/L1 正文隔离，L2 要求项目审核身份，L3 可查看或申请草稿，正式交付走原审批。业务稿回滚沿用历史版本记录。下段记录历史 S2 结构。

@@ -1,0 +1,63 @@
+{
+  "articles": 27,
+  "natural_historical": 24,
+  "authored_controls": 3,
+  "topic_hist": {
+    "地理环境": 5,
+    "历史社会": 5,
+    "社会服务": 5,
+    "语言文化": 5,
+    "技术科学": 4
+  },
+  "natural_length_min": 287,
+  "natural_length_max": 3318,
+  "queries": 56,
+  "facts": 532,
+  "components": 184,
+  "candidate_positions": 591,
+  "eligible_edit_positions": 67,
+  "restricted_positions": 497,
+  "selected_changed": 2,
+  "selected_substantive": 2,
+  "natural_selected_changed": 0,
+  "natural_selected_substantive": 0,
+  "visible_question_exact_citations": 2,
+  "machine_cpu_runs": 1,
+  "machine_outcome": {
+    "REVIEW_REQUIRED": 1
+  },
+  "exercise": {
+    "single": 1,
+    "combine": 1,
+    "draft": 24,
+    "draftSubstantive": 3,
+    "manuallyApproved": 1,
+    "restored": 2,
+    "restoredSession": 1,
+    "frozen": 1
+  },
+  "ui_events": 200,
+  "external_requests": 0,
+  "uncaught_page_errors": 0,
+  "new_browser": {
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 60.766
+  },
+  "legacy_browser": {
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 26.741
+  },
+  "route_unit": {
+    "tests": 10,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 1.536
+  }
+}

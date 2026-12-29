@@ -1,0 +1,6 @@
+model,duty,artifact,verified,estimator,data,families,positions,features,objective,benchmark,value,reference,state,code
+M01,查询意图,M01.joblib,1,字符TF-IDF与多标签逻辑回归,V2开发文章的确定性规则弱标,132,264,问题与首尾字特征,10/14个非常数标签,弱标有正例类别宏F1,0.34066695742068875,,SHADOW,scripts/engine_v3_weak.py
+M02,文章诊断,M02.joblib,1,字符TF-IDF与多标签逻辑回归,V2开发文章的确定性规则弱标,132,132,正文段首句首句尾及设计问题,6/9个非常数标签,弱标有正例类别宏F1,0.28608714179183975,,SHADOW,scripts/engine_v3_weak.py
+M03,策略适用性,M03.joblib,1,逻辑分类与成对逻辑回归,V3开发组首个策略级试稿,110,130,诊断与检索合计12列,稿件收益为正及同族偏好,正收益选择次数,18,18,SHADOW,scripts/engine_v3_m03.py
+M04,收益预测,M04-M05.joblib,1,岭回归、Huber、梯度提升及两阶段回归,V3开发组按文章族五折,120,471,编辑前12列、生成后18列、检索后20列,候选相对原稿答案与引用变化均值,两阶段MAE,0.1611851516667833,0.11464968152866242,SHADOW,scripts/engine_v3_models.py
+M05,候选排序,M04-M05.joblib,1,成对逻辑回归、BT、成对梯度提升,V3开发组按文章族五折,120,245,20个成对差分特征,同族非平局偏好,成对树平均净收益,0.08333333333333333,0.09166666666666666,SHADOW,scripts/engine_v3_models.py

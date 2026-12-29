@@ -1,0 +1,12 @@
+{
+  "positions": 218,
+  "requested_positions": 246,
+  "dedup_requests": 110,
+  "new_requests": 7,
+  "blocked_positions": {
+    "cpu_memory_below_threshold": 28
+  },
+  "execution": {
+    "qwen25_15b": "CPU"
+  }
+}

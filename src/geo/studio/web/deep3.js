@@ -58,7 +58,7 @@ export async function deepPage(c) {
    bar(select("eGoal",["保留限定并突出答案","梳理适用边界","核对数值和工况","用明确主体表述"]),'<label>保护段号<input id=eProtect placeholder="如 1,3"></label>')+
    details("核对段号（按非空行）",doc.text.split("\n").filter(x=>x.length).map((x,i)=>[i+1,x]))+
    '<label><input type=checkbox id=eGrant>我确认有权向外部模型提供选定原句和目标问题，且已检查隐私。系统不会自动发送。</label>'+
-   bar(primary("ePlan","分析并生成计划"),btn("eOpen","恢复上次计划"),btn("labOpen","策略实验室"),primary("v4Run","第四代 · 比较候选"))+'<div id=v4Panel></div><div id=labPanel></div><div id=eActions></div><div id=eTicket></div><div id=eResults></div><div id=eNote role=status></div>';
+   bar(primary("ePlan","分析并生成计划"),btn("eOpen","恢复上次计划"),btn("labOpen","策略实验室"),primary("v4Run","第四代 · 比较候选"),primary("bt2Run","事实与优化组件"))+'<div id=v4Panel></div><div id=labPanel></div><div id=eActions></div><div id=eTicket></div><div id=eResults></div><div id=eNote role=status></div>';
   let plan,ticket,step;
   const note=s=>{$("#eNote").textContent=s},task=()=>({task:plan.task}),payload=()=>({...task(),slots:ticket.slots,digest:ticket.digest});
   const remember=()=>sessionStorage.setItem(ek,plan.task);
@@ -151,8 +151,8 @@ export async function deepPage(c) {
   act.eApprove=()=>decide("approve_revision");act.eReturn=()=>decide("return_revision");
   act.eDownload=async()=>{const fmt=value("eFmt"),x=await send("approved",{...task(),format:fmt});saveFile("已确认-v"+x.revision+"."+fmt,new Blob([Uint8Array.from(atob(x.file),c=>c.charCodeAt(0))]))};
 
-  let v4=null,focus4=0;
-  const local4=(action,more={})=>api("flow/engine-v4",{space,name:doc.name,revision:rev,task:plan.task,action,...more});
+  let v4=null,focus4=0, v4Route="flow/engine-v4";
+  const local4=(action,more={},route=v4Route)=>api(route,{space,name:doc.name,revision:rev,task:plan.task,action,...more});
   function ready4(){
     if(!plan||plan.state!=="OPEN")throw Error("请先分析并生成计划");
     if(JSON.stringify(value("dq").split("\n").map(x=>x.trim()).filter(Boolean))!==JSON.stringify(plan.queries))
@@ -160,13 +160,39 @@ export async function deepPage(c) {
   }
   const at4=()=>({run:v4.run,index:focus4});
   const number4=n=>(n>0?"+":"")+n.toFixed(3);
-  const body4=s=>'<pre style="max-height:30em;white-space:pre-wrap;overflow-wrap:anywhere">'+h(s)+'</pre>';
+  const body4=s=>'<pre style="max-height:30em;white-space:pre-wrap;overflow-wrap:anywhere"><span>'+h(s)+'</span></pre>';
+  function componentPanel(z) {
+    if (!z.facts) return "";
+    const state={complete:"完整可答", partial:"证据不完整",unanswerable:"未找到证据",conflict:"证据冲突",expired:"证据已过期",false_premise:"问题前提不成立",authorization_required:"缺少授权"};
+    const grounded={anchored:"已定位",review:"需复核",conflict:"冲突",expired:"过期"};
+    const locate=span=>'<span>'+h(span.join(" – "))+'</span> '+btn("locate","查看原文位置",span[0]);
+    const entries=z.facts.facts;
+    return '<details id="bt2Facts"><summary>原文事实与关系 · '+entries.length+' 条</summary>'+
+      table("事实|主体与属性|条件与时效|状态|原文位置",entries.map(x=>[
+        h(x.text),h([x.subject,x.predicate].filter(Boolean).join(" · ")||"待确认"),
+        h([...x.condition,...x.scope,x.valid_from,x.valid_until].filter(Boolean).join(" · ")||"未识别"),
+        h(grounded[x.review_state]||x.review_state),locate(x.source_span)]))+
+      details("关系观察",z.facts.edges.map(x=>({关系:x.kind,区间:x.source_span,状态:x.proven?"已验证":"来源观察"})))+'</details>'+
+      '<details id="bt2Bindings"><summary>问题与证据</summary>'+
+      table("问题|可答性|证据区间|跨片段风险",z.query_bindings.map(x=>[
+        h(x.question),h(state[x.status]||x.status),
+        x.spans.map(locate).join(" ")||"未定位",x.boundary_risk||x.context_dependency?"需复核":"低"]))+'</details>'+
+      '<details id="bt2Components" open><summary>可用组件 · '+z.components.length+' 项</summary>'+
+      (z.components.length?
+        table("选择|组件|目标问题|原文位置|单独生成",z.components.map((x,n)=>[
+          '<label><input class="bt2Pick" type="checkbox" value="'+n+'"> 选用</label>',
+          h(x.label+" · "+x.template),h(x.questions.join("；")||"整稿整理"),
+          x.ranges.map(locate).join(" "),btn("bt2Single","生成该组件",n)]))+
+        bar(primary("bt2Assemble","组合所选组件"))
+        :hint("当前没有符合来源和区间要求的组件。"))+'</details>';
+  }
   function show4(data){
     v4=data;
     const z=data.body;
-    $("#v4Panel").innerHTML='<h2>第四代引擎 · 第 '+data.run+' 次比较</h2>'+
+    $("#v4Panel").innerHTML='<h2>'+(z.facts?"事实驱动优化":"第四代引擎")+' · 第 '+data.run+' 次比较</h2>'+
       hint("系统建议 · "+z.reason)+
       table("问题|意图|原文位置 · 从零计|证据原句",z.diagnosis.map(x=>[h(x.query),h(x.intent),x.span?h(x.span.join(" – ")):"未定位",h(x.evidence||"待补证")]))+
+      componentPanel(z)+
       hint("下表比较可见问题的本地检索变化。正数表示改善。整稿和操作核验都通过后，改稿仍须单独审核。")+
       table("选择方案|资格|操作核验|整稿|最弱题变化|平均变化|编辑成本",z.candidates.map((x,i)=>[
         btn("v4View",(x.id===z.selected_id?"推荐 · ":"")+x.name,i),h(x.label),h(x.proof.state),x.wp13?"通过":"未通过",number4(Math.min(...x.scores)),number4(x.scores.reduce((a,b)=>a+b,0)/x.scores.length),x.cost.toFixed(3)]))+
@@ -177,8 +203,27 @@ export async function deepPage(c) {
   }
   act.v4Run=async()=>{
     if(!plan)await act.ePlan();ready4();
-    show4(await local4("run"));
+    v4Route="flow/engine-v4";
+    const data=await local4("run");
+    if(v4Route==="flow/engine-v4")show4(data);
   };
+  act.bt2Run=async()=>{
+    if(!plan)await act.ePlan();ready4();
+    v4Route="flow/engine-bt2";
+    const data=await local4("run");
+    if(v4Route==="flow/engine-bt2")show4(data);
+  };
+  const assemble2=async indices=>{
+    ready4();
+    if(v4Route!=="flow/engine-bt2"||!v4?.body.components)throw Error("请先分析事实与组件");
+    if(indices.length<1||indices.length>3)throw Error("请选择一至三个组件");
+    const ids=indices.map(i=>v4.body.components[i]?.id);
+    const key=plan.task;
+    const out=await local4("assemble",{components:ids});
+    if(plan?.task===key&&v4Route==="flow/engine-bt2")show4(out);
+  };
+  act.bt2Assemble=()=>assemble2(Array.from($("#bt2Components").querySelectorAll(".bt2Pick:checked"),x=>Number(x.value)));
+  act.bt2Single=i=>assemble2([Number(i)]);
   act.v4View=i=>{
     focus4=Number(i);
     const z=v4.body,x=z.candidates[focus4],changed=x.changed;
@@ -196,7 +241,7 @@ export async function deepPage(c) {
       '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:14px"><section><h3>完整原稿</h3>'+body4(z.original)+'</section><section><h3>完整候选</h3>'+body4(x.text)+'</section></div>'+
       (changed?table("原文行|改前|改后",x.diff.map(d=>[d.source_lines[1]<d.source_lines[0]?"新增":h(d.source_lines.join("–")),body4(d.before),body4(d.after)])):hint("当前方案保留全文。"))+
       table("跨问题影响|原分|改后|变化",z.diagnosis.map((q,j)=>[h(q.query),q.baseline.toFixed(3),x.search[j].value.toFixed(3),number4(x.scores[j])]))+
-      details("事实、区间、操作证明与风险",{区间:x.ranges,证明:x.proof,整稿:x.wp13,关系:x.gate,原因:x.gate_reason})+
+      details("事实、区间、操作证明与风险",{区间:x.ranges,证明:x.proof,整稿:x.wp13,关系:x.gate,原因:x.gate_reason,身份:x.identity,组件:x.component_ids,指令:x.instruction})+
       bar(x.eligible?btn("v4Sim","模拟四种检索"):"",x.eligible&&changed?btn("v4Judge","运行本机机器评审"):"",x.draft?primary("v4Draft","保存并核验草稿"):"")+
       hint("机器建议不授予保存权限。选择本机千问时，使用下方计划中已勾选的原句。")+
       bar(plan.actions.length?btn("v4Local","本机千问试改所选原句"):"",x.external?btn("v4Copy","复制网页模型指令"):"")+
@@ -205,9 +250,9 @@ export async function deepPage(c) {
       select("v4Kind",["退回","保留原文","复核争议","实验观测"])+'<label for="v4Memo">说明 · 请勿填写个人信息</label>'+area("v4Memo","",2)+btn("v4Note","登记反馈")+'<div role="status" id="v4Receipt"></div></details>';
   };
   const capture4=async(action,extra={})=>{
-    ready4();const panel=$("#v4Pair"),id=focus4,run=v4.run;
-    const result=await local4(action,{...at4(),...extra});
-    if(!panel.isConnected||id!==focus4||run!==v4.run)throw Error("已切换候选，请在历史中查看结果");
+    ready4();const panel=$("#v4Pair"),id=focus4,run=v4.run,route=v4Route;
+    const result=await local4(action,{...at4(),...extra},route);
+    if(!panel.isConnected||id!==focus4||run!==v4.run||route!==v4Route)throw Error("已切换候选，请在历史中查看结果");
     return result;
   };
   act.v4Inspect=async()=>{
@@ -245,7 +290,10 @@ export async function deepPage(c) {
   act.v4Sim=async()=>{
     const r=await capture4("simulate");
     $("#v4Trial").innerHTML=hint("同题、同预算 256，比较四种本地检索下的词面覆盖。未调用回答模型，不能推算引用率。")+
-      table("模拟引擎|问题|原文|候选|变化",r.measures.map(x=>[h(x.engine),h(x.question),x.before.toFixed(3),x.after.toFixed(3),number4(x.after-x.before)]));
+      table("模拟引擎|问题|原文|候选|变化",r.measures.map(x=>[h(x.engine),h(x.question),x.before.toFixed(3),x.after.toFixed(3),number4(x.after-x.before)]))+
+      (r.answers?'<h3>本机模拟回答与引用</h3>'+hint("仅引用 GE-02 检索命中且可绑定的原句。未证问题保留拒答。")+
+        table("方案|问题|逐字答案|引用位置",Object.entries(r.answers).flatMap(([kind,rows])=>rows.map(x=>[
+          kind==="original"?"原稿":"候选",h(x.question),h(x.answer||"未获充分证据"),x.citation?h("检索片段 "+x.citation.slice+" · "+x.citation.span.join(" – ")):"无"]))):"");
   };
   act.v4Note=async()=>{
     const r=await capture4("feedback",{kind:value("v4Kind"),note:value("v4Memo")});

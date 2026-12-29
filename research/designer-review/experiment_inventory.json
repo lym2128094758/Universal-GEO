@@ -1,5 +1,5 @@
 {
-  "latest": "原句范围与事实摘要绑定，检测同一数值属性冲突，记录 20 类关系提示。",
+  "latest": "全量回归 1928 项通过，1883 个历史标识全部保留。隔离工作台和全文对照通过。",
   "registry": "research/EXPERIMENT_REGISTRY.csv",
   "checkpoints": 242,
   "experiments": [
@@ -75,7 +75,19 @@
     "GEO-CORE-BREAKTHROUGH-002-01",
     "GEO-CORE-BREAKTHROUGH-002-02",
     "GEO-CORE-BREAKTHROUGH-002-03",
-    "GEO-CORE-BREAKTHROUGH-002-04"
+    "GEO-CORE-BREAKTHROUGH-002-04",
+    "GEO-CORE-BREAKTHROUGH-002-05",
+    "GEO-CORE-BREAKTHROUGH-002-06",
+    "GEO-CORE-BREAKTHROUGH-002-07",
+    "GEO-CORE-BREAKTHROUGH-002-08",
+    "GEO-CORE-BREAKTHROUGH-002-09",
+    "GEO-CORE-BREAKTHROUGH-002-10",
+    "GEO-CORE-BREAKTHROUGH-002-11",
+    "GEO-CORE-BREAKTHROUGH-002-12",
+    "GEO-CORE-BREAKTHROUGH-002-13",
+    "GEO-CORE-BREAKTHROUGH-002-14",
+    "GEO-CORE-BREAKTHROUGH-002-15",
+    "GEO-CORE-BREAKTHROUGH-002-16"
   ],
   "scores": "research/review/mvp001/08_experiment_results.csv",
   "method": "research/review/mvp001/16_reproduction_guide.md"

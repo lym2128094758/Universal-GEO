@@ -1,0 +1,16 @@
+panel,model,condition,arm,base,metric,families,main_net,secondary_net,main_gain,secondary_loss,mean_net_pp,worst_net_pp,mixed_win_loss
+new_crossed,qwen25_15b,GE-02:256:paragraph:packed_rotate:2,B8,B1,adopted,1,1,-1,1,1,0,-100,1
+new_crossed,qwen25_15b,GE-02:256:paragraph:packed_rotate:2,SAFE_E06,B0,adopted,1,1,0,1,0,50,0,0
+new_crossed,qwen25_15b,GE-02:256:paragraph:ranked:2,B8,B1,adopted,1,1,-1,1,1,0,-100,1
+new_crossed,qwen25_15b,GE-02:256:paragraph:ranked:2,SAFE_E06,B0,adopted,1,1,0,1,0,50,0,0
+new_crossed,qwen25_15b,GE-02:512:sentence:ranked:2,B8,B1,adopted,1,0,0,0,0,0,0,0
+new_crossed,qwen25_15b,GE-04:256:paragraph:ranked:2,SAFE_E06,B0,adopted,1,0,0,0,0,0,0,0
+verified_fix001,qwen25_15b,GE-02,B1,B0,adopted,5,1,1,2,0,20.0,-20.0,1
+verified_fix001,qwen25_15b,GE-02,B8,B0,adopted,5,0,0,0,0,0,0,0
+verified_fix001,qwen25_15b,GE-02,B8,B1,adopted,5,-1,-1,1,1,-20.0,-60.0,1
+verified_fix001,qwen25_15b,GE-02,B9,B0,adopted,5,2,0,2,0,20.0,0,0
+verified_fix001,qwen25_15b,GE-02,B9,B1,adopted,5,1,-1,1,1,0,-20.0,1
+verified_fix001,qwen25_15b,GE-02,SAFE_E06,B0,adopted,4,2,0,2,0,25.0,0,0
+verified_fix001,qwen25_15b,GE-02,SAFE_E06,B1,adopted,4,0,0,0,0,0,0,0
+verified_fix001,qwen25_15b,GE-02,rawGEO,B0,adopted,5,0,0,0,0,0,0,0
+verified_fix001,qwen25_15b,GE-02,rawGEO,B1,adopted,5,-1,-1,1,1,-20.0,-60.0,1

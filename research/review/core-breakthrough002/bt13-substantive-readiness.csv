@@ -1,0 +1,3 @@
+cohort,families,measurable_substantive_families,competing_families,measurable_pairs,unequal_pairs,cross_query_pairs,new_training_rows,safety_gold
+natural,200,10,0,0,0,0,0,NO_INDEPENDENT_HUMAN_GOLD
+opportunity,100,1,0,0,0,0,0,NO_INDEPENDENT_HUMAN_GOLD

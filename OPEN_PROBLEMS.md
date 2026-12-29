@@ -1,8 +1,12 @@
 # 当前主要阻塞
 
 <!-- review:start -->
-**GEO-CORE-BREAKTHROUGH-002-04 · 本地 775ab08**　智能查询与证据绑定
+**GEO-CORE-BREAKTHROUGH-002-16 · 本地 069aecb**　按验收缺口排期。
 <!-- review:end -->
+
+## 核心突破待验证
+
+相同原文只有一份实质合格稿的限制仍在。正式自然组 148 和机会组 24 密封。异构模型和业务收益仍缺。 [验收证据](research/review/core-breakthrough002/16.md)
 
 ## GEO-V4-FIX-001 剩余问题
 

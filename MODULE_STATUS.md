@@ -1,8 +1,12 @@
 # 六模块功能矩阵
 
 <!-- review:start -->
-**GEO-CORE-BREAKTHROUGH-002-04 · 本地 775ab08**　修复版独立编号，科研与生产权限分离。
+**GEO-CORE-BREAKTHROUGH-002-16 · 本地 069aecb**　修复版独立编号，科研与生产权限分离。
 <!-- review:end -->
+
+## V4-BT002.2
+
+事实图与段落正式记录、十类短答、十二类可逆组件和权限链已执行。复杂表注、跨段语义、独立收益与业务长期记录待验证。 [验收证据](research/review/core-breakthrough002/16.md)
 
 ## 第四代联合验收
 

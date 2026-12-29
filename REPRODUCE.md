@@ -1,5 +1,9 @@
 # 独立复核
 
+## 核心突破专项复现
+
+按下文独立环境安装锁与 SciPy 等研究依赖，运行 `python -m pytest -q @((Get-ChildItem tests/unit/test_bt2_*.py).FullName)` 和 `python -m scripts.bt2_rank_verify public research/review/core-breakthrough002`。 [验收证据](research/review/core-breakthrough002/16.md)
+
 ## GEO-V4-FIX-001 公开复核
 
 在 SHA 匹配的独立审查包中依照下文 SciPy 研究环境安装。运行 `python scripts/geo_review.py check`、`python -m pytest -q tests/unit -k fix001`。配对表与精确检验可用 `python -c "from pathlib import Path; from scripts.fix001_recount import summaries; print(summaries(Path('research/review/engine-v4-fix001'))[:2])"`。期望得到 11,063 个计分位置和 320 个比较。

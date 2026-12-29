@@ -1,0 +1,16 @@
+{
+  "state": "BLOCKED_LOW_SUBSTANTIVE_COVERAGE",
+  "development": {
+    "n": 48,
+    "substantive_1": 3,
+    "substantive_2": 0,
+    "actual_substantive": 1
+  },
+  "sealed": {
+    "natural": 148,
+    "opportunity": 24
+  },
+  "opened_hidden_results": false,
+  "requests_this_study": 0,
+  "reason": "Expanded source binding and repeated verification did not yield meaningful same-family competition."
+}

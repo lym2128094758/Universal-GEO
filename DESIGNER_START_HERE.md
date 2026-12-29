@@ -1,8 +1,12 @@
 # Universal GEO · 总设计师审查
 
 <!-- review:start -->
-**GEO-CORE-BREAKTHROUGH-002-04 · 本地 775ab08**　[GEO-CORE-BREAKTHROUGH-002-04 · 文章事实关系图](research/review/core-breakthrough002/04.md)。原句范围与事实摘要绑定，检测同一数值属性冲突，记录 20 类关系提示。
+**GEO-CORE-BREAKTHROUGH-002-16 · 本地 069aecb**　[GEO-CORE-BREAKTHROUGH-002-16 · 最终验收与完整交付](research/review/core-breakthrough002/16.md)。全量回归 1928 项通过，1883 个历史标识全部保留。隔离工作台和全文对照通过。
 <!-- review:end -->
+
+## 核心突破专项
+
+优先阅读 BT-16 验收与 35 问。原始研究数据只保留本机。 [验收证据](research/review/core-breakthrough002/16.md)
 
 系统尝试在保留原文事实和适用条件的前提下，让搜索回答更容易找到并正确引用证据。当前最值得审查的是一次实际改稿，随后检查另一道问题有没有受损。
 

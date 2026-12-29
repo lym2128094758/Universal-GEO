@@ -1,0 +1,53 @@
+{
+  "production_updates": 0,
+  "new_training_rows": 0,
+  "raw_labels_published": 0,
+  "historical_only": true,
+  "cross_query_training": "NO",
+  "strata_prior": {
+    "qa": {
+      "family_count": 55,
+      "shrunk": -0.06876978742650385
+    },
+    "bind_block": {
+      "family_count": 5,
+      "shrunk": -0.07005347593582888
+    },
+    "lead": {
+      "family_count": 5,
+      "shrunk": -0.040641711229946524
+    }
+  },
+  "graph_cases": 196,
+  "edges": 21,
+  "faults_checked": 29,
+  "feedback_status": {
+    "active": "initial",
+    "additional_pairs": 21,
+    "credits": 24,
+    "decay_trace": [
+      "S9_MONITORING",
+      "S10_DECAY_ALERT",
+      "S11_REVERIFY_OR_REVISE",
+      "S13_DORMANT_ARCHIVE"
+    ],
+    "discovery_trace": [
+      "S0_LATENT_PATTERN",
+      "S1_HYPOTHESIS",
+      "S2_CANDIDATE_DSL",
+      "S3_NOVELTY_AUDIT"
+    ],
+    "duplicates_detected": 5,
+    "increment_degraded": true,
+    "matched": 23,
+    "missing_approval": "DENIED",
+    "model_reviews_invoked": 0,
+    "old_pairs": 146,
+    "production_updates": 0,
+    "real_human_reviews": 0,
+    "retrained_pairs_after_withdrawal": 166,
+    "rollback_predictions_equal": true,
+    "validation_families": 18,
+    "withdrawn_families": 1
+  }
+}

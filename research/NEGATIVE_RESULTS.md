@@ -1,7 +1,7 @@
 # 失败与不显著结果
 
 <!-- review:start -->
-**GEO-CORE-BREAKTHROUGH-002-04 · 本地 775ab08**　复杂关系保留待审。模型提取仅是非授权观察。
+**GEO-CORE-BREAKTHROUGH-002-16 · 本地 069aecb**　新自然组及机会组保持密封。正式效果未测，生产须人工批准。
 <!-- review:end -->
 
 |观察|可复查的证据|边界|

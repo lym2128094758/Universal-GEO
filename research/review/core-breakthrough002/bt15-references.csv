@@ -1,0 +1,8 @@
+direction,lead_authors,title,venue,year,source,scope
+A,Aggarwal et al.,GEO Generative Engine Optimization,KDD,2024,https://arxiv.org/abs/2311.09735,Author full text. Black-box content visibility.
+A,Honovich et al.,TRUE Re-evaluating Factual Consistency Evaluation,NAACL,2022,https://aclanthology.org/2022.naacl-main.287/,Primary venue. Instance-level factuality benchmarks.
+B,Geifman and El-Yaniv,Selective Classification for Deep Neural Networks,NeurIPS,2017,https://proceedings.neurips.cc/paper/2017/hash/4a8423d5e91fda00bb7e46540e2b0cf1-Abstract.html,Primary venue. Risk and coverage under abstention.
+C,Liu et al.,Lost in the Middle How Language Models Use Long Contexts,TACL,2024,https://aclanthology.org/2024.tacl-1.9/,Primary venue. Context placement effects.
+C,Gao et al.,Enabling Large Language Models to Generate Text with Citations,EMNLP,2023,https://aclanthology.org/2023.emnlp-main.398/,Primary venue. Distinct correctness and citation measures.
+D,Bradley and Terry,Rank Analysis of Incomplete Block Designs I The Method of Paired Comparisons,Biometrika,1952,https://doi.org/10.1093/biomet/39.3-4.324,Publisher metadata only. Original full text restricted.
+D,Joachims et al.,Unbiased Learning-to-Rank with Biased Feedback,WSDM,2017,https://arxiv.org/abs/1608.04468,Author full text. Exposure propensity assumptions.

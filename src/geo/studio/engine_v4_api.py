@@ -52,13 +52,13 @@ def diffs(t, v):
     ]
 
 
-def fetch(st, s, key, plan, p):
+def fetch(st, s, key, plan, p, namespace):
     if type(p["run"]) is not int or p["run"] < 1:
         raise ValueError("请选择版本")
     row = next(
         (
             r
-            for r in st.read(s, "v4_trial", key, history=True)
+            for r in st.read(s, namespace + "_trial", key, history=True)
             if r["revision"] == p["run"]
         ),
         None,
@@ -95,9 +95,9 @@ def handoff(plan, row):
     )
 
 
-def history(st, s, key):
+def history(st, s, key, namespace):
     runs = []
-    for x in st.read(s, "v4_trial", key, history=True):
+    for x in st.read(s, namespace + "_trial", key, history=True):
         b = x["body"]
         runs.append(
             {
@@ -109,7 +109,7 @@ def history(st, s, key):
             }
         )
     items = lambda kind: [x["body"] for x in st.read(s, kind, key, history=True)]
-    notes = items("v4_note")
+    notes = items(namespace + "_note")
     notes.extend(
         {k: z["body"][k] for k in ("kind", "note", "at", "method")}
         for z in st.read(s, "engine_feedback")
@@ -128,8 +128,8 @@ def history(st, s, key):
         "runs": runs,
         "feedback": notes,
         "profiles": profiles,
-        "evaluations": items("v4_judge"),
-        "simulations": items("v4_probe"),
+        "evaluations": items(namespace + "_judge"),
+        "simulations": items(namespace + "_probe"),
     }
 
 
@@ -138,7 +138,14 @@ def append(st, s, kind, key, body):
     return st.save(s, kind, key, body, old[0]["revision"] if old else 0)
 
 
-def handle(store, p):
+def handle(store, p, *, breakthrough=False):
+    from geo.studio import bt2_api
+
+    namespace = "bt2" if breakthrough else "v4"
+    selector_version = bt2_api.VERSION if breakthrough else VERSION
+    classify = bt2_api.permit if breakthrough else permit
+    show = bt2_api.public_view if breakthrough else public_view
+    show_candidate = bt2_api.candidate_view if breakthrough else candidate_view
     op = p["action"]
     fields = {
         "run": set(),
@@ -154,6 +161,8 @@ def handle(store, p):
         "draft": {"run", "index", "base"},
         "feedback": {"run", "index", "note", "kind"},
     }
+    if breakthrough:
+        fields["assemble"] = {"components"}
     if (
         op not in fields
         or set(p) != {"name", "revision", "action", "space", "task"} | fields[op]
@@ -165,13 +174,19 @@ def handle(store, p):
     t, qs = plan["retained"], plan["queries"]
     reason = stops(plan)
     if "run" in p:
-        body = fetch(store, s, key, plan, p)
+        body = fetch(store, s, key, plan, p, namespace)
+    if op == "assemble":
+        if reason:
+            raise PermissionError()
+        components = bt2_api.component_ids(p["components"])
+    else:
+        components = ()
     if "index" in p:
         i = p["index"]
         if type(i) is not int or not 0 <= i < len(body["candidates"]):
             raise ValueError("请选择候选")
         row = body["candidates"][i]
-        permit(body, row, op)
+        classify(body, row, op)
         if reason and op in {
             "inspect",
             "handoff",
@@ -188,6 +203,18 @@ def handle(store, p):
             "training": False,
             "approved": False,
         }
+
+    def render(text, questions, **options):
+        if breakthrough:
+            return bt2_api.preview(
+                text,
+                questions,
+                article_id=plan["name"],
+                components=components,
+                **options,
+            )
+        return preview(text, questions, **options)
+
     if op in ("paste", "full"):
         if reason or not plan["external"]:
             raise PermissionError()
@@ -197,7 +224,7 @@ def handle(store, p):
             or len(p["raw"]) > 60000
         ):
             raise ValueError("请提供有效内容")
-    if op in ("run", "paste", "full"):
+    if op in ("run", "paste", "full", "assemble"):
         if op == "paste":
             handoff(plan, row)
             values = json.loads(p["raw"])
@@ -216,9 +243,9 @@ def handle(store, p):
                     raise ValueError("槽身份错误")
                 extra = extra[:a] + item["text"] + extra[b:]
             extra = None if extra == t else extra
-            result = preview(t, qs, frozen=plan["frozen"], extra=extra)
+            result = render(t, qs, frozen=plan["frozen"], extra=extra)
         else:
-            result = preview(
+            result = render(
                 t,
                 qs,
                 extra=p.get("raw"),
@@ -242,56 +269,73 @@ def handle(store, p):
         evaluation = machine(t, row["text"], qs)
     if op == "simulate":
         measures = simulation(t, row["text"], qs)
+        if breakthrough:
+            answers = {
+                "original": bt2_api.simulated_answers(t, qs, article_id=plan["name"]),
+                "candidate": bt2_api.simulated_answers(
+                    row["text"], qs, article_id=plan["name"]
+                ),
+            }
     with store.engine.begin() as db:
         db.execute(sql("LOCK TABLE geo_studio.records IN SHARE ROW EXCLUSIVE MODE"))
         st = store.bind(db)
         current, doc = active(st, p)
         if current != plan:
             raise Conflict()
-        if "run" in p and fetch(st, s, key, plan, p) != body:
+        if "run" in p and fetch(st, s, key, plan, p, namespace) != body:
             raise Conflict()
-        if op in ("run", "paste", "full"):
+        if op in ("run", "paste", "full", "assemble"):
             result = json.loads(json.dumps(result, ensure_ascii=False, allow_nan=False))
-            previous = st.read(s, "v4_trial", key)
+            previous = st.read(s, namespace + "_trial", key)
             if previous and previous[0]["body"] == result:
                 rev = previous[0]["revision"]
             else:
-                rev = append(st, s, "v4_trial", key, result)
-            return {"run": rev, "body": public_view(result)}
+                rev = append(st, s, namespace + "_trial", key, result)
+            return {"run": rev, "body": show(result)}
         if op == "history":
-            return history(st, s, key)
+            return history(st, s, key, namespace)
         if op in ("read", "export"):
             out = {
                 "run": p["run"],
-                "body": public_view(body, metadata_only=op == "export"),
+                "body": show(body, metadata_only=op == "export"),
             }
             if op == "export":
                 out.update(
                     notice="本机待审研究记录，禁止作为已确认稿",
-                    history=history(st, s, key),
                 )
+                if not breakthrough:
+                    out["history"] = history(st, s, key, namespace)
             return out
         if op == "inspect":
             if not isinstance(p["code"], str) or len(p["code"]) > 300:
                 raise PermissionError()
             reviewer(s, p)
             if (
-                body.get("selector_version") != VERSION
-                or row["qualification"]["level"] != 2
+                body.get("selector_version") != selector_version
+                or (
+                    bt2_api.level(body, row)
+                    if breakthrough
+                    else row["qualification"]["level"]
+                )
+                != 2
             ):
                 raise PermissionError()
             append(
                 st,
                 s,
-                "v4_inspection",
+                namespace + "_inspection",
                 key,
                 meta | {"scope": "reviewer", "source": plan["source"]},
             )
-            return candidate_view(body, row, audited=True)
+            return show_candidate(body, row, audited=True)
         if op == "handoff":
             instruction = handoff(plan, row)
             append(
-                st, s, "v4_handoff", key, meta | {"digest": fingerprint(instruction)}
+                st,
+                s,
+                namespace + "_handoff",
+                key,
+                meta | {"digest": fingerprint(instruction)},
             )
             return {
                 "instruction": instruction,
@@ -303,7 +347,7 @@ def handle(store, p):
         if op == "draft":
             if (
                 reason
-                or body.get("selector_version") != VERSION
+                or body.get("selector_version") != selector_version
                 or row["text"] == t
                 or not row["qualification"]["draft"]
                 or not row["wp13"]
@@ -322,18 +366,22 @@ def handle(store, p):
         stamp = datetime.now(UTC).isoformat()
         if op == "judge":
             record = meta | {"evaluation": evaluation}
-            if row["id"] == body["selected_id"] and all(
-                evaluation["roles"][k]["status"] != "NOT_RUN" for k in "ABC"
+            if (
+                not breakthrough
+                and row["id"] == body["selected_id"]
+                and all(evaluation["roles"][k]["status"] != "NOT_RUN" for k in "ABC")
             ):
                 from geo.studio.v4_lifecycle import review_event
 
                 record["shadow_event"] = review_event(
                     body, evaluation, at=datetime.fromisoformat(stamp)
                 )
-            kind = "v4_judge"
+            kind = namespace + "_judge"
         elif op == "simulate":
             record = meta | {"measures": measures}
-            kind = "v4_probe"
+            if breakthrough:
+                record["answers"] = answers
+            kind = namespace + "_probe"
         else:
             if (
                 p["kind"] not in ("退回", "保留原文", "复核争议", "实验观测")
@@ -342,7 +390,7 @@ def handle(store, p):
             ):
                 raise ValueError("请填写有效意见")
             record = meta | {"note": p["note"].strip(), "kind": p["kind"]}
-            kind = "v4_note"
+            kind = namespace + "_note"
             old = [x["body"] for x in st.read(s, kind, key, history=True)]
             for x in old:
                 if record == {k: x[k] for k in record}:
@@ -356,3 +404,7 @@ def install(app, store):
     @app.post("/api/flow/engine-v4")
     def route(p: dict):
         return handle(store, p)
+
+    @app.post("/api/flow/engine-bt2")
+    def breakthrough_route(p: dict):
+        return handle(store, p, breakthrough=True)

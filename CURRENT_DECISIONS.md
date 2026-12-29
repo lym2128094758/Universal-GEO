@@ -1,5 +1,9 @@
 # 当前决策
 
+## GEO-CORE-BREAKTHROUGH-002
+
+本机有人试用。先解决自然稿的实质候选覆盖与前提真值，暂缓第五代及扩大生产训练。 [验收证据](research/review/core-breakthrough002/16.md)
+
 ## GEO-V4-FIX-001
 
 工作台用于监督试用，继续保持生产审核。实质候选与可靠自然语义标注不足。冻结当前实验数据，优先补充合法连续问答的增量证明与独立模型验证。暂缓第五代和扩大训练。[依据](research/review/engine-v4-fix001/14.md)
