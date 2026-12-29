@@ -351,3 +351,4 @@ GEO-CORE-BREAKTHROUGH-005-02,review/core-breakthrough005/02.md,scripts/bt5_artic
 GEO-CORE-BREAKTHROUGH-005-03,review/core-breakthrough005/03.md,scripts/bt5_blind.py,437 份重放一致。18 份摘录恢复只读，危险稿直放 0/1521。Chromium 39 篇通过流程检查。,本机隔离,python -m pytest -q tests/unit/test_bt5_blind.py
 GEO-CORE-BREAKTHROUGH-005-04,review/core-breakthrough005/04.md,scripts/bt5_env.py,120 族全量入组，9 臂 3 视图，共 3240 个主要回答位置。六引擎、消融、反馈和配对统计均保留逐项证据。,本机隔离,python -m pytest -q tests/unit/test_bt5_env.py
 GEO-CORE-BREAKTHROUGH-005-05,review/core-breakthrough005/05.md,scripts/bt5_lead.py,完成四轮工程、独立复算和导语修复补测。可本机监督使用，未证实稳定引用增益。,本机隔离,python -m pytest -q tests/unit/test_bt5_lead.py
+GEO-REVIEW-001-00,review/evidence-edit001/00.md,scripts/review001_panel.py,复算旧 91 篇实改和 87 对完整回答，固定 160 个新题名和六路比较。,本机隔离,python -m pytest -q tests/unit/test_geo_review.py

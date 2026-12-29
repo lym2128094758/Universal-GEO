@@ -1,5 +1,5 @@
 {
-  "latest": "完成四轮工程、独立复算和导语修复补测。可本机监督使用，未证实稳定引用增益。",
+  "latest": "复算旧 91 篇实改和 87 对完整回答，固定 160 个新题名和六路比较。",
   "registry": "research/EXPERIMENT_REGISTRY.csv",
   "checkpoints": 242,
   "experiments": [
@@ -112,7 +112,8 @@
     "GEO-CORE-BREAKTHROUGH-005-02",
     "GEO-CORE-BREAKTHROUGH-005-03",
     "GEO-CORE-BREAKTHROUGH-005-04",
-    "GEO-CORE-BREAKTHROUGH-005-05"
+    "GEO-CORE-BREAKTHROUGH-005-05",
+    "GEO-REVIEW-001-00"
   ],
   "scores": "research/review/mvp001/08_experiment_results.csv",
   "method": "research/review/mvp001/16_reproduction_guide.md"

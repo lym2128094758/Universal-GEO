@@ -1,7 +1,7 @@
 # 当前主要阻塞
 
 <!-- review:start -->
-**GEO-CORE-BREAKTHROUGH-005-05 · 本地 091f42e**　按验收缺口排期。
+**GEO-REVIEW-001-00 · 本地 a79c96d**　工作台、独立对照与实库验收
 <!-- review:end -->
 
 ## GEO-CORE-BREAKTHROUGH-003 · V4-BT003.5

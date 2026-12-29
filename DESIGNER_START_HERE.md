@@ -1,7 +1,7 @@
 # Universal GEO · 总设计师审查
 
 <!-- review:start -->
-**GEO-CORE-BREAKTHROUGH-005-05 · 本地 091f42e**　[GEO-CORE-BREAKTHROUGH-005-05 · 最终联合验收](research/review/core-breakthrough005/05.md)。完成四轮工程、独立复算和导语修复补测。可本机监督使用，未证实稳定引用增益。
+**GEO-REVIEW-001-00 · 本地 a79c96d**　[GEO-REVIEW-001-00 · 证据改稿与复核预注册](research/review/evidence-edit001/README.md)。复算旧 91 篇实改和 87 对完整回答，固定 160 个新题名和六路比较。
 <!-- review:end -->
 
 ## GEO-CORE-BREAKTHROUGH-003 · V4-BT003.5
