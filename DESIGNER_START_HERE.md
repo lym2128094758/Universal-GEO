@@ -1,7 +1,7 @@
 # Universal GEO · 总设计师审查
 
 <!-- review:start -->
-**GEO-V4-FIX-001-14 · 本地 835bb21**　[GEO-V4-FIX-001-14 · 工程与科研独立验收](research/review/engine-v4-fix001/14.md)。隔离 PostgreSQL 全量 1883 项通过，保留 1753 个历史测试 ID。独立 Chromium 验收通过。
+**GEO-CORE-BREAKTHROUGH-002-00 · 本地 ed92081**　[GEO-CORE-BREAKTHROUGH-002-00 · 核对工程及完整任务书](research/review/core-breakthrough002/README.md)。已完整核对任务书，本机基线 ed92081、公开基线 d0fca36，冻结 1883 个历史测试标识。
 <!-- review:end -->
 
 系统尝试在保留原文事实和适用条件的前提下，让搜索回答更容易找到并正确引用证据。当前最值得审查的是一次实际改稿，随后检查另一道问题有没有受损。

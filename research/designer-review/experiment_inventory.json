@@ -1,5 +1,5 @@
 {
-  "latest": "隔离 PostgreSQL 全量 1883 项通过，保留 1753 个历史测试 ID。独立 Chromium 验收通过。",
+  "latest": "已完整核对任务书，本机基线 ed92081、公开基线 d0fca36，冻结 1883 个历史测试标识。",
   "registry": "research/EXPERIMENT_REGISTRY.csv",
   "checkpoints": 242,
   "experiments": [

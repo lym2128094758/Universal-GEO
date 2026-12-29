@@ -1,7 +1,7 @@
 # 当前主要阻塞
 
 <!-- review:start -->
-**GEO-V4-FIX-001-14 · 本地 835bb21**　按验收缺口排期。
+**GEO-CORE-BREAKTHROUGH-002-00 · 本地 ed92081**　历史结果及候选身份审计
 <!-- review:end -->
 
 ## GEO-V4-FIX-001 剩余问题

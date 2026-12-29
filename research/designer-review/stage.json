@@ -1,10 +1,10 @@
 {
-  "stage": "GEO-V4-FIX-001-14",
-  "baseline": "本地 835bb21",
-  "progress": "[GEO-V4-FIX-001-14 · 工程与科研独立验收](research/review/engine-v4-fix001/14.md)。隔离 PostgreSQL 全量 1883 项通过，保留 1753 个历史测试 ID。独立 Chromium 验收通过。",
-  "experiments": "隔离 PostgreSQL 全量 1883 项通过，保留 1753 个历史测试 ID。独立 Chromium 验收通过。",
+  "stage": "GEO-CORE-BREAKTHROUGH-002-00",
+  "baseline": "本地 ed92081",
+  "progress": "[GEO-CORE-BREAKTHROUGH-002-00 · 核对工程及完整任务书](research/review/core-breakthrough002/README.md)。已完整核对任务书，本机基线 ed92081、公开基线 d0fca36，冻结 1883 个历史测试标识。",
+  "experiments": "已完整核对任务书，本机基线 ed92081、公开基线 d0fca36，冻结 1883 个历史测试标识。",
   "capabilities": "修复版独立编号，科研与生产权限分离。",
-  "failures": "主检验 20 对 35，未达优效。新自然稿可推荐改动为分段，须人工复核。",
+  "failures": "候选身份与 B9 先做旧证据复算，独立效果另用新样本。",
   "cases": "全文、题面与回执仅限获授权本机。",
-  "open": "按验收缺口排期。"
+  "open": "历史结果及候选身份审计"
 }
