@@ -1,7 +1,7 @@
 # 研发进度
 
 <!-- review:start -->
-**GEO-CORE-BREAKTHROUGH-004-00 · 本地 70d5ab1**　[GEO-CORE-BREAKTHROUGH-004-00 · 任务书、冻结历史与对照协议](research/review/core-breakthrough004/README.md)。已核对 BT003 公开与本机对应关系。冻结 200 个历史族和 100 个本轮未用于规则开发的 CMRC 题名族。
+**GEO-CORE-BREAKTHROUGH-004-01 · 本地 07940e1**　[GEO-CORE-BREAKTHROUGH-004-01 · BT004-A 事实、原题与独立证据](research/review/core-breakthrough004/01.md)。历史开发题充分支持 3/96，另 152 族 1/304。独立题 4/200 出具证明，四处都包含参考答案。六项反例均阻断。
 <!-- review:end -->
 
 **GEO-MVP-001 · ACCEPTANCE**　内部辅助试用。交接源码 4411618，工程 0.1.0，迁移 0026_studio。独立全量 1503、原 Chromium 14、补测 16 均通过，历史 1491 标识全部保留。新工作台 10 例分段完成。六引擎重算 2552 行一致，主比较未证实收益。正式语义采用 0，新增付费 0。详见 research/MVP_ACCEPTANCE.md。

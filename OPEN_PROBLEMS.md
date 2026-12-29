@@ -1,7 +1,7 @@
 # 当前主要阻塞
 
 <!-- review:start -->
-**GEO-CORE-BREAKTHROUGH-004-00 · 本地 70d5ab1**　BT004-A 事实、原题与独立证据
+**GEO-CORE-BREAKTHROUGH-004-01 · 本地 07940e1**　BT004-B 正文、安全与工作台
 <!-- review:end -->
 
 ## GEO-CORE-BREAKTHROUGH-003 · V4-BT003.5

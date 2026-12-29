@@ -1,7 +1,7 @@
 # 六模块功能矩阵
 
 <!-- review:start -->
-**GEO-CORE-BREAKTHROUGH-004-00 · 本地 70d5ab1**　修复版独立编号，科研与生产权限分离。
+**GEO-CORE-BREAKTHROUGH-004-01 · 本地 07940e1**　修复版独立编号，科研与生产权限分离。
 <!-- review:end -->
 
 ## GEO-CORE-BREAKTHROUGH-003 · V4-BT003.5

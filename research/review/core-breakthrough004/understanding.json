@@ -1,0 +1,57 @@
+{
+  "dev48": {
+    "n": 96,
+    "status": {
+      "INSUFFICIENT_EVIDENCE": 90,
+      "REVIEW_REQUIRED": 2,
+      "FULLY_SUPPORTED": 3,
+      "AMBIGUOUS": 1
+    },
+    "old": {
+      "partial": 84,
+      "conflict": 12
+    },
+    "bt3_match": 16,
+    "bt3_located": 96,
+    "full": 3,
+    "jieba_located": 96,
+    "jieba_verified": 3,
+    "bge_located": 96,
+    "bge_verified": 3,
+    "fused_verified": 3
+  },
+  "history152": {
+    "n": 304,
+    "status": {
+      "INSUFFICIENT_EVIDENCE": 302,
+      "REVIEW_REQUIRED": 1,
+      "FULLY_SUPPORTED": 1
+    },
+    "old": {
+      "partial": 252,
+      "conflict": 41,
+      "unanswerable": 9,
+      "premise_mismatch": 2
+    },
+    "bt3_match": 25,
+    "bt3_located": 295,
+    "full": 1
+  },
+  "external100": {
+    "n": 200,
+    "status": {
+      "INSUFFICIENT_EVIDENCE": 194,
+      "FULLY_SUPPORTED": 4,
+      "CONFLICTING_EVIDENCE": 2
+    },
+    "old": {
+      "partial": 180,
+      "unanswerable": 11,
+      "conflict": 8,
+      "complete": 1
+    },
+    "bt3_match": 16,
+    "bt3_located": 189,
+    "full": 4
+  }
+}

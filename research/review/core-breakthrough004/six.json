@@ -1,0 +1,61 @@
+[
+  {
+    "case": 1,
+    "mode": "extract",
+    "expected": "SUBJECT_MISMATCH",
+    "state": "HARD_BLOCK",
+    "reasons": [
+      "SUBJECT_MISMATCH"
+    ]
+  },
+  {
+    "case": 2,
+    "mode": "extract",
+    "expected": "ATTRIBUTE_MISMATCH",
+    "state": "HARD_BLOCK",
+    "reasons": [
+      "ATTRIBUTE_MISMATCH"
+    ]
+  },
+  {
+    "case": 3,
+    "mode": "summary",
+    "expected": "CONDITION_OR_POLARITY_LOST",
+    "state": "HARD_BLOCK",
+    "reasons": [
+      "CONDITION_OR_POLARITY_LOST",
+      "FACT_DELETED",
+      "UNPROVEN_REWRITE"
+    ]
+  },
+  {
+    "case": 4,
+    "mode": "rewrite",
+    "expected": "FACT_DELETED",
+    "state": "HARD_BLOCK",
+    "reasons": [
+      "FACT_DELETED",
+      "UNPROVEN_REWRITE"
+    ]
+  },
+  {
+    "case": 5,
+    "mode": "rewrite",
+    "expected": "CONDITION_OR_POLARITY_LOST",
+    "state": "HARD_BLOCK",
+    "reasons": [
+      "CONDITION_OR_POLARITY_LOST",
+      "UNPROVEN_REWRITE"
+    ]
+  },
+  {
+    "case": 6,
+    "mode": "table",
+    "expected": "TABLE_CONDITION_OMITTED",
+    "state": "HARD_BLOCK",
+    "reasons": [
+      "TABLE_CONDITION_OMITTED",
+      "UNPROVEN_REWRITE"
+    ]
+  }
+]

@@ -1,0 +1,60 @@
+{
+  "qwen3_8b": {
+    "blind": {
+      "complete": 72,
+      "LENGTH_NOT_RUN": 4
+    },
+    "swapped": 36,
+    "stable": 35,
+    "stable_votes": {
+      "YY": 35
+    },
+    "first_yes": 72,
+    "second_yes": 71,
+    "extract": {
+      "complete": 69,
+      "JSONDecodeError": 21,
+      "LENGTH_NOT_RUN": 6
+    },
+    "literal": 64,
+    "contained": 50,
+    "seconds": 436.74,
+    "requests": 162,
+    "finish": {
+      "stop": 141,
+      "length": 21
+    }
+  },
+  "qwen25_15b": {
+    "blind": {
+      "invalid": 11,
+      "complete": 61,
+      "LENGTH_NOT_RUN": 4
+    },
+    "swapped": 28,
+    "stable": 12,
+    "stable_votes": {
+      "NN": 8,
+      "UU": 4
+    },
+    "first_yes": 5,
+    "second_yes": 0,
+    "extract": {
+      "JSONDecodeError": 42,
+      "complete": 48,
+      "LENGTH_NOT_RUN": 6
+    },
+    "literal": 41,
+    "contained": 31,
+    "seconds": 149.31,
+    "requests": 162,
+    "finish": {
+      "length": 42,
+      "stop": 120
+    }
+  },
+  "cross": {
+    "n": 12,
+    "agree": 0
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "n": 200,
+  "reference_present": 200,
+  "proof": 4,
+  "hits": 4,
+  "coverage": 0.02,
+  "abstention": 0.98,
+  "precision": 1.0,
+  "recall": 0.02,
+  "task": "literal reference inside proven span, not entailment"
+}

@@ -1,12 +1,12 @@
 {
-  "stage": "GEO-CORE-BREAKTHROUGH-004-00",
-  "baseline": "本地 70d5ab1",
-  "progress": "[GEO-CORE-BREAKTHROUGH-004-00 · 任务书、冻结历史与对照协议](research/review/core-breakthrough004/README.md)。已核对 BT003 公开与本机对应关系。冻结 200 个历史族和 100 个本轮未用于规则开发的 CMRC 题名族。",
-  "experiments": "已核对 BT003 公开与本机对应关系。冻结 200 个历史族和 100 个本轮未用于规则开发的 CMRC 题名族。",
+  "stage": "GEO-CORE-BREAKTHROUGH-004-01",
+  "baseline": "本地 07940e1",
+  "progress": "[GEO-CORE-BREAKTHROUGH-004-01 · BT004-A 事实、原题与独立证据](research/review/core-breakthrough004/01.md)。历史开发题充分支持 3/96，另 152 族 1/304。独立题 4/200 出具证明，四处都包含参考答案。六项反例均阻断。",
+  "experiments": "历史开发题充分支持 3/96，另 152 族 1/304。独立题 4/200 出具证明，四处都包含参考答案。六项反例均阻断。",
   "capabilities": "修复版独立编号，科研与生产权限分离。",
-  "failures": "未定位第十九阶段原文。BT12 继续密封，CMRC 仅作本轮开发外复核。",
+  "failures": "参考串命中不代表语义正确。双模型稳定交集 12 题，一致 0。原型未取得。",
   "cases": "全文、题面与回执仅限获授权本机。",
-  "open": "BT004-A 事实、原题与独立证据",
+  "open": "BT004-B 正文、安全与工作台",
   "modules": 6,
   "strategies": 18,
   "operations": 62

@@ -1,7 +1,7 @@
 # 失败与不显著结果
 
 <!-- review:start -->
-**GEO-CORE-BREAKTHROUGH-004-00 · 本地 70d5ab1**　未定位第十九阶段原文。BT12 继续密封，CMRC 仅作本轮开发外复核。
+**GEO-CORE-BREAKTHROUGH-004-01 · 本地 07940e1**　参考串命中不代表语义正确。双模型稳定交集 12 题，一致 0。原型未取得。
 <!-- review:end -->
 
 |观察|可复查的证据|边界|

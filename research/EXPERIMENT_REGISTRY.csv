@@ -342,3 +342,4 @@ GEO-CORE-BREAKTHROUGH-003-13,review/core-breakthrough003/13.md,scripts/bt3_audit
 GEO-CORE-BREAKTHROUGH-003-14,review/core-breakthrough003/14.md,scripts/geo_review.py,逐项移除 C04 后，开发组多稿 13→4，复核组有稿 72→35。19 份选稿含 23 个导读题，全部由原句派生。,本机隔离,python -m pytest -q tests/unit/test_geo_review.py
 GEO-CORE-BREAKTHROUGH-003-15,review/core-breakthrough003/15.md,scripts/geo_review.py,四项目标在开发组达到。原问题、语义风险、自然审批及收益仍有缺口，建议继续密封。,本机隔离,python -m pytest -q tests/unit/test_geo_review.py
 GEO-CORE-BREAKTHROUGH-003-16,review/core-breakthrough003/16.md,scripts/geo_review.py,隔离全量 2062 项通过，原 1928 项全部保留。99/200 族有合格实质候选，19 选改，24 篇自然工作台稿 0 签审。,本机隔离,python -m pytest -q tests/unit/test_geo_review.py
+GEO-CORE-BREAKTHROUGH-004-01,review/core-breakthrough004/01.md,scripts/bt4_local.py,历史开发题充分支持 3/96，另 152 族 1/304。独立题 4/200 出具证明，四处都包含参考答案。六项反例均阻断。,本机隔离,python -m pytest -q tests/unit/test_bt4_semantics.py
