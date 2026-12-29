@@ -1,7 +1,7 @@
 # Universal GEO 总设计师报告
 
 <!-- review:start -->
-**GEO-V4-FIX-001-01 · 本地 c54ccbc**　[GEO-V4-FIX-001-01 · 候选资格完整因果路径审计](research/review/engine-v4-fix001/01.md)。2145 次编辑重建一致。操作证明通过 474，整稿独立检查通过 525，交集为零。仅缺问答前提证明的有 122 次。
+**GEO-V4-FIX-001-02 · 本地 df21a5e**　[GEO-V4-FIX-001-02 · 建立分级候选资格体系](research/review/engine-v4-fix001/02.md)。分离 L0 至 L4。17 项契约检查覆盖授权撤销、伪造审批、版本错配与冻结区。
 <!-- review:end -->
 
 ## 第四代联合验收
