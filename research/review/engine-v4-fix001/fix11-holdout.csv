@@ -1,0 +1,3 @@
+cohort,families,has_edit,two_recommended,two_scored,cross_query_pairs,distinct_pairs,strict_diff,answer_diff,strict_diff_other_op,families_strict_diff,families_answer_diff,secondary_families,missing_primary_edits,train_rows,production,safety_truth,decision
+natural,200,199,158,144,163,364,50,44,7,26,22,111,35,0,0,UNADJUDICATED,HOLDOUT_ONLY
+opportunity,100,100,68,60,66,160,15,29,0,8,15,66,22,0,0,UNADJUDICATED,HOLDOUT_ONLY

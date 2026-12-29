@@ -1,0 +1,10 @@
+{
+  "version": "FIX001-feedback-1",
+  "inputs": "Prior V3-dev only. New FIX-09 and all evaluation cohorts are read-only.",
+  "partition": "original 72 train, 18 calibration, 30 test; no cross-family request reuse",
+  "unit": "Within family and question, use a separately identifiable, changed, recommended text. Count each distinct text once. Separate response reuse, missing scores and ties.",
+  "full_pair": "Two distinct eligible edits, both answer records parsed, identical environment, one independent article family. Contrast adopted first; keep answer correctness separate.",
+  "thresholds": "No new training without train-only multi-edit, multiple operations, independently adjudicated safety, nonzero observed contrasts, cross-question evidence, predeclared power target and data-use authorization. Unknown evidence does not pass.",
+  "limits": "No minimum effect chosen or training authorized here. Replay only the previous frozen training event in an isolated shadow directory. No tuning. No publication or writes to production.",
+  "rollback": "Restore the initial shadow version on higher validation MAE OR lower ranking accuracy. Check all per-row outputs after reload, then revoke one incremental family and rerun fault injection."
+}

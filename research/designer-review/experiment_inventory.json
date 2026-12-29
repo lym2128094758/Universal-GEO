@@ -1,5 +1,5 @@
 {
-  "latest": "12 个开发族、14 个控制、41 类环境，12054 个检索位置。两档本机模型共 46 个新增请求。",
+  "latest": "14 个生命周期状态与 196 对转移复验。146→167 对影子复训发生退化，真实及故障回滚各恢复 80 个预测。",
   "registry": "research/EXPERIMENT_REGISTRY.csv",
   "checkpoints": 242,
   "experiments": [
@@ -67,7 +67,8 @@
     "GEO-V4-FIX-001-07",
     "GEO-V4-FIX-001-08",
     "GEO-V4-FIX-001-09",
-    "GEO-V4-FIX-001-10"
+    "GEO-V4-FIX-001-10",
+    "GEO-V4-FIX-001-11"
   ],
   "scores": "research/review/mvp001/08_experiment_results.csv",
   "method": "research/review/mvp001/16_reproduction_guide.md"

@@ -1,0 +1,7 @@
+step,version,mae,pairs,accuracy,complete_outputs,same_as_initial,production
+0,initial,0.12897441243845978,16,0.84375,80,80,False
+1,expanded,0.13132624307132135,16,0.84375,80,0,False
+2,initial,0.12897441243845978,16,0.84375,80,80,False
+3,withdrawn,0.13130468044964302,16,0.84375,80,0,False
+4,fault,0.9099832699597756,16,0.84375,80,0,False
+5,initial,0.12897441243845978,16,0.84375,80,80,False
