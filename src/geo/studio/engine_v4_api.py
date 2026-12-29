@@ -163,6 +163,9 @@ def handle(store, p, *, breakthrough=False):
     }
     if breakthrough:
         fields["assemble"] = {"components"}
+        from geo.studio import bt4_review
+
+        fields.update(bt4_review.FIELDS)
     if (
         op not in fields
         or set(p) != {"name", "revision", "action", "space", "task"} | fields[op]
@@ -173,6 +176,12 @@ def handle(store, p, *, breakthrough=False):
     plan, _ = active(store, p)
     t, qs = plan["retained"], plan["queries"]
     reason = stops(plan)
+    semantic = breakthrough and op in bt4_review.FIELDS
+    if semantic:
+        reviewer(s, p)
+        review_body = bt4_review.prepare(plan, p)
+        if op in ("semantic_check", "semantic_save"):
+            review_body["diff"] = diffs(t, review_body["text"])
     if "run" in p:
         body = fetch(store, s, key, plan, p, namespace)
     if op == "assemble":
@@ -282,6 +291,9 @@ def handle(store, p, *, breakthrough=False):
         current, doc = active(st, p)
         if current != plan:
             raise Conflict()
+        if semantic:
+            reviewer(s, p)
+            return bt4_review.persist(st, p, plan, review_body)
         if "run" in p and fetch(st, s, key, plan, p, namespace) != body:
             raise Conflict()
         if op in ("run", "paste", "full", "assemble"):

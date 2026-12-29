@@ -1,0 +1,1602 @@
+[
+  {
+    "ordinal": 1,
+    "proposals": 1,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 1,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 2,
+    "proposals": 4,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 2,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 3,
+    "proposals": 0,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 0,
+    "graph_rejected": true
+  },
+  {
+    "ordinal": 4,
+    "proposals": 2,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 1,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 5,
+    "proposals": 1,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 1,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 6,
+    "proposals": 0,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 0,
+    "graph_rejected": true
+  },
+  {
+    "ordinal": 7,
+    "proposals": 4,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 2,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 8,
+    "proposals": 5,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 2,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 9,
+    "proposals": 1,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 1,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 10,
+    "proposals": 3,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 1,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 11,
+    "proposals": 0,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 0,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 12,
+    "proposals": 0,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 0,
+    "graph_rejected": true
+  },
+  {
+    "ordinal": 13,
+    "proposals": 3,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 1,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 14,
+    "proposals": 1,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 1,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 15,
+    "proposals": 3,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 1,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 16,
+    "proposals": 2,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 1,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 17,
+    "proposals": 8,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 3,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 18,
+    "proposals": 1,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 1,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 19,
+    "proposals": 4,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 2,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 20,
+    "proposals": 5,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 2,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 21,
+    "proposals": 3,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 1,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 22,
+    "proposals": 3,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 1,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 23,
+    "proposals": 4,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 2,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 24,
+    "proposals": 0,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 0,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 25,
+    "proposals": 3,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 1,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 26,
+    "proposals": 0,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 0,
+    "graph_rejected": true
+  },
+  {
+    "ordinal": 27,
+    "proposals": 7,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 3,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 28,
+    "proposals": 5,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 2,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 29,
+    "proposals": 4,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 2,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 30,
+    "proposals": 3,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 1,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 31,
+    "proposals": 2,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 1,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 32,
+    "proposals": 0,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 0,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 33,
+    "proposals": 0,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 0,
+    "graph_rejected": true
+  },
+  {
+    "ordinal": 34,
+    "proposals": 5,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 2,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 35,
+    "proposals": 0,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 0,
+    "graph_rejected": true
+  },
+  {
+    "ordinal": 36,
+    "proposals": 2,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 1,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 37,
+    "proposals": 4,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 2,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 38,
+    "proposals": 9,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 3,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 39,
+    "proposals": 0,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 0,
+    "graph_rejected": true
+  },
+  {
+    "ordinal": 40,
+    "proposals": 0,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 0,
+    "graph_rejected": true
+  },
+  {
+    "ordinal": 41,
+    "proposals": 4,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 2,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 42,
+    "proposals": 0,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 0,
+    "graph_rejected": true
+  },
+  {
+    "ordinal": 43,
+    "proposals": 6,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 4,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 44,
+    "proposals": 2,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 1,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 45,
+    "proposals": 1,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 1,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 46,
+    "proposals": 3,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 1,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 47,
+    "proposals": 1,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 1,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 48,
+    "proposals": 2,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 1,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 49,
+    "proposals": 1,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 1,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 50,
+    "proposals": 0,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 0,
+    "graph_rejected": true
+  },
+  {
+    "ordinal": 51,
+    "proposals": 2,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 1,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 52,
+    "proposals": 0,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 0,
+    "graph_rejected": true
+  },
+  {
+    "ordinal": 53,
+    "proposals": 2,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 1,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 54,
+    "proposals": 0,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 0,
+    "graph_rejected": true
+  },
+  {
+    "ordinal": 55,
+    "proposals": 0,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 0,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 56,
+    "proposals": 3,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 2,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 57,
+    "proposals": 4,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 2,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 58,
+    "proposals": 0,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 0,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 59,
+    "proposals": 5,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 2,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 60,
+    "proposals": 1,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 1,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 61,
+    "proposals": 3,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 2,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 62,
+    "proposals": 1,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 1,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 63,
+    "proposals": 0,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 0,
+    "graph_rejected": true
+  },
+  {
+    "ordinal": 64,
+    "proposals": 0,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 0,
+    "graph_rejected": true
+  },
+  {
+    "ordinal": 65,
+    "proposals": 0,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 0,
+    "graph_rejected": true
+  },
+  {
+    "ordinal": 66,
+    "proposals": 6,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 3,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 67,
+    "proposals": 0,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 0,
+    "graph_rejected": true
+  },
+  {
+    "ordinal": 68,
+    "proposals": 1,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 1,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 69,
+    "proposals": 4,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 2,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 70,
+    "proposals": 2,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 1,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 71,
+    "proposals": 0,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 0,
+    "graph_rejected": true
+  },
+  {
+    "ordinal": 72,
+    "proposals": 3,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 1,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 73,
+    "proposals": 0,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 0,
+    "graph_rejected": true
+  },
+  {
+    "ordinal": 74,
+    "proposals": 4,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 2,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 75,
+    "proposals": 0,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 0,
+    "graph_rejected": true
+  },
+  {
+    "ordinal": 76,
+    "proposals": 2,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 1,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 77,
+    "proposals": 3,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 1,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 78,
+    "proposals": 3,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 1,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 79,
+    "proposals": 2,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 1,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 80,
+    "proposals": 2,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 1,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 81,
+    "proposals": 0,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 0,
+    "graph_rejected": true
+  },
+  {
+    "ordinal": 82,
+    "proposals": 1,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 1,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 83,
+    "proposals": 0,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 0,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 84,
+    "proposals": 5,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 2,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 85,
+    "proposals": 5,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 2,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 86,
+    "proposals": 3,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 1,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 87,
+    "proposals": 3,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 1,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 88,
+    "proposals": 0,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 0,
+    "graph_rejected": true
+  },
+  {
+    "ordinal": 89,
+    "proposals": 0,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 0,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 90,
+    "proposals": 2,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 1,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 91,
+    "proposals": 0,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 0,
+    "graph_rejected": true
+  },
+  {
+    "ordinal": 92,
+    "proposals": 0,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 0,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 93,
+    "proposals": 3,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 2,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 94,
+    "proposals": 3,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 2,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 95,
+    "proposals": 6,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 2,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 96,
+    "proposals": 0,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 0,
+    "graph_rejected": true
+  },
+  {
+    "ordinal": 97,
+    "proposals": 4,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 2,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 98,
+    "proposals": 5,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 3,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 99,
+    "proposals": 3,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 2,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 100,
+    "proposals": 2,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 1,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 101,
+    "proposals": 5,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 2,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 102,
+    "proposals": 5,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 2,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 103,
+    "proposals": 0,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 0,
+    "graph_rejected": true
+  },
+  {
+    "ordinal": 104,
+    "proposals": 2,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 1,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 105,
+    "proposals": 0,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 0,
+    "graph_rejected": true
+  },
+  {
+    "ordinal": 106,
+    "proposals": 1,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 1,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 107,
+    "proposals": 0,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 0,
+    "graph_rejected": true
+  },
+  {
+    "ordinal": 108,
+    "proposals": 3,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 1,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 109,
+    "proposals": 0,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 0,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 110,
+    "proposals": 1,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 1,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 111,
+    "proposals": 3,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 2,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 112,
+    "proposals": 4,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 2,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 113,
+    "proposals": 2,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 1,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 114,
+    "proposals": 2,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 1,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 115,
+    "proposals": 4,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 2,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 116,
+    "proposals": 3,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 1,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 117,
+    "proposals": 0,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 0,
+    "graph_rejected": true
+  },
+  {
+    "ordinal": 118,
+    "proposals": 0,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 0,
+    "graph_rejected": true
+  },
+  {
+    "ordinal": 119,
+    "proposals": 1,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 1,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 120,
+    "proposals": 4,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 2,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 121,
+    "proposals": 0,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 0,
+    "graph_rejected": true
+  },
+  {
+    "ordinal": 122,
+    "proposals": 4,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 2,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 123,
+    "proposals": 0,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 0,
+    "graph_rejected": true
+  },
+  {
+    "ordinal": 124,
+    "proposals": 5,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 2,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 125,
+    "proposals": 3,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 2,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 126,
+    "proposals": 0,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 0,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 127,
+    "proposals": 2,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 1,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 128,
+    "proposals": 4,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 2,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 129,
+    "proposals": 5,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 2,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 130,
+    "proposals": 0,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 0,
+    "graph_rejected": true
+  },
+  {
+    "ordinal": 131,
+    "proposals": 3,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 1,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 132,
+    "proposals": 4,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 2,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 133,
+    "proposals": 0,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 0,
+    "graph_rejected": true
+  },
+  {
+    "ordinal": 134,
+    "proposals": 2,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 1,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 135,
+    "proposals": 3,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 1,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 136,
+    "proposals": 0,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 0,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 137,
+    "proposals": 0,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 0,
+    "graph_rejected": true
+  },
+  {
+    "ordinal": 138,
+    "proposals": 0,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 0,
+    "graph_rejected": true
+  },
+  {
+    "ordinal": 139,
+    "proposals": 0,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 0,
+    "graph_rejected": true
+  },
+  {
+    "ordinal": 140,
+    "proposals": 0,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 0,
+    "graph_rejected": true
+  },
+  {
+    "ordinal": 141,
+    "proposals": 0,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 0,
+    "graph_rejected": true
+  },
+  {
+    "ordinal": 142,
+    "proposals": 0,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 0,
+    "graph_rejected": true
+  },
+  {
+    "ordinal": 143,
+    "proposals": 0,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 0,
+    "graph_rejected": true
+  },
+  {
+    "ordinal": 144,
+    "proposals": 0,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 0,
+    "graph_rejected": true
+  },
+  {
+    "ordinal": 145,
+    "proposals": 4,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 2,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 146,
+    "proposals": 3,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 2,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 147,
+    "proposals": 3,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 1,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 148,
+    "proposals": 4,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 2,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 149,
+    "proposals": 0,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 0,
+    "graph_rejected": true
+  },
+  {
+    "ordinal": 150,
+    "proposals": 2,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 1,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 151,
+    "proposals": 0,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 0,
+    "graph_rejected": true
+  },
+  {
+    "ordinal": 152,
+    "proposals": 0,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 0,
+    "graph_rejected": true
+  },
+  {
+    "ordinal": 153,
+    "proposals": 0,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 0,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 154,
+    "proposals": 5,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 2,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 155,
+    "proposals": 1,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 1,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 156,
+    "proposals": 5,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 2,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 157,
+    "proposals": 0,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 0,
+    "graph_rejected": true
+  },
+  {
+    "ordinal": 158,
+    "proposals": 3,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 1,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 159,
+    "proposals": 8,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 2,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 160,
+    "proposals": 4,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 2,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 161,
+    "proposals": 5,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 2,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 162,
+    "proposals": 1,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 1,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 163,
+    "proposals": 3,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 1,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 164,
+    "proposals": 3,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 1,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 165,
+    "proposals": 4,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 2,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 166,
+    "proposals": 5,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 2,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 167,
+    "proposals": 0,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 0,
+    "graph_rejected": true
+  },
+  {
+    "ordinal": 168,
+    "proposals": 2,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 2,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 169,
+    "proposals": 3,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 2,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 170,
+    "proposals": 5,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 2,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 171,
+    "proposals": 0,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 0,
+    "graph_rejected": true
+  },
+  {
+    "ordinal": 172,
+    "proposals": 4,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 2,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 173,
+    "proposals": 1,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 1,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 174,
+    "proposals": 5,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 2,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 175,
+    "proposals": 0,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 0,
+    "graph_rejected": true
+  },
+  {
+    "ordinal": 176,
+    "proposals": 4,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 2,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 177,
+    "proposals": 2,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 1,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 178,
+    "proposals": 2,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 1,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 179,
+    "proposals": 0,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 0,
+    "graph_rejected": true
+  },
+  {
+    "ordinal": 180,
+    "proposals": 5,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 2,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 181,
+    "proposals": 1,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 1,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 182,
+    "proposals": 0,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 0,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 183,
+    "proposals": 5,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 2,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 184,
+    "proposals": 0,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 0,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 185,
+    "proposals": 3,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 1,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 186,
+    "proposals": 5,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 2,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 187,
+    "proposals": 1,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 1,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 188,
+    "proposals": 4,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 2,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 189,
+    "proposals": 0,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 0,
+    "graph_rejected": true
+  },
+  {
+    "ordinal": 190,
+    "proposals": 3,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 1,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 191,
+    "proposals": 4,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 3,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 192,
+    "proposals": 6,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 3,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 193,
+    "proposals": 0,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 0,
+    "graph_rejected": true
+  },
+  {
+    "ordinal": 194,
+    "proposals": 5,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 2,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 195,
+    "proposals": 3,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 1,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 196,
+    "proposals": 0,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 0,
+    "graph_rejected": true
+  },
+  {
+    "ordinal": 197,
+    "proposals": 3,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 2,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 198,
+    "proposals": 2,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 1,
+    "graph_rejected": false
+  },
+  {
+    "ordinal": 199,
+    "proposals": 0,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 0,
+    "graph_rejected": true
+  },
+  {
+    "ordinal": 200,
+    "proposals": 1,
+    "eligible": 0,
+    "eligible_mechanisms": 0,
+    "attempted_mechanisms": 1,
+    "graph_rejected": false
+  }
+]

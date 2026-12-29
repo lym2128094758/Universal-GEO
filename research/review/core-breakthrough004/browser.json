@@ -1,0 +1,17 @@
+{
+  "db": {
+    "article": 39,
+    "bt4_sandbox": 25,
+    "engine_review": 1,
+    "bt2_note": 37,
+    "engine_feedback": 0
+  },
+  "attempt": 3,
+  "natural": 30,
+  "controls": 9,
+  "routes": [],
+  "errors": [],
+  "human": 0,
+  "simulated_handoff": 1,
+  "production": 0
+}

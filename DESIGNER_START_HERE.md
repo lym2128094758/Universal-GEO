@@ -1,7 +1,7 @@
 # Universal GEO · 总设计师审查
 
 <!-- review:start -->
-**GEO-CORE-BREAKTHROUGH-004-01 · 本地 07940e1**　[GEO-CORE-BREAKTHROUGH-004-01 · BT004-A 事实、原题与独立证据](research/review/core-breakthrough004/01.md)。历史开发题充分支持 3/96，另 152 族 1/304。独立题 4/200 出具证明，四处都包含参考答案。六项反例均阻断。
+**GEO-CORE-BREAKTHROUGH-004-02 · 本地 9f0d675**　[GEO-CORE-BREAKTHROUGH-004-02 · BT004-B 正文、安全与工作台](research/review/core-breakthrough004/02.md)。A 轮隔离回归 2113 项通过。B 轮历史 200 族 437 份新改稿均未获自动资格。浏览器 30 篇自然稿中 17 篇保存到隔离区。
 <!-- review:end -->
 
 ## GEO-CORE-BREAKTHROUGH-003 · V4-BT003.5

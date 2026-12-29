@@ -58,12 +58,12 @@ export async function deepPage(c) {
    bar(select("eGoal",["保留限定并突出答案","梳理适用边界","核对数值和工况","用明确主体表述"]),'<label>保护段号<input id=eProtect placeholder="如 1,3"></label>')+
    details("核对段号（按非空行）",doc.text.split("\n").filter(x=>x.length).map((x,i)=>[i+1,x]))+
    '<label><input type=checkbox id=eGrant>我确认有权向外部模型提供选定原句和目标问题，且已检查隐私。系统不会自动发送。</label>'+
-   bar(primary("ePlan","分析并生成计划"),btn("eOpen","恢复上次计划"),btn("labOpen","策略实验室"),primary("v4Run","第四代 · 比较候选"),primary("bt2Run","事实与优化组件"))+'<div id=v4Panel></div><div id=labPanel></div><div id=eActions></div><div id=eTicket></div><div id=eResults></div><div id=eNote role=status></div>';
+   bar(primary("ePlan","分析并生成计划"),btn("eOpen","恢复上次计划"),btn("labOpen","策略实验室"),primary("v4Run","第四代 · 比较候选"),primary("bt2Run","事实与优化组件"))+'<details id="bt4Review"><summary>语义改稿与逐题证据 · 项目审核员</summary><label>项目核验码<input type=password autocomplete=off id=bt4Code></label>'+bar(btn("bt4Run","查看语义候选"),btn("bt4Past","查看待审版本"),btn("bt4Close","关闭并清空"))+'<section id=bt4Out></section></details><div id=v4Panel></div><div id=labPanel></div><div id=eActions></div><div id=eTicket></div><div id=eResults></div><div id=eNote role=status></div>';
   let plan,ticket,step;
   const note=s=>{$("#eNote").textContent=s},task=()=>({task:plan.task}),payload=()=>({...task(),slots:ticket.slots,digest:ticket.digest});
   const remember=()=>sessionStorage.setItem(ek,plan.task);
   function drawPlan(){
-    $("#labPanel").replaceChildren();run3=null;$("#v4Panel").replaceChildren();v4=null;inspect("文章优化计划",hint("版本 "+plan.revision+" · "+plan.state)+details("目标问题",plan.queries));
+    act.bt4Close();$("#labPanel").replaceChildren();run3=null;$("#v4Panel").replaceChildren();v4=null;inspect("文章优化计划",hint("版本 "+plan.revision+" · "+plan.state)+details("目标问题",plan.queries));
     ticket=null;step=null;$("#eResults").replaceChildren();$("#eTicket").replaceChildren();
     $("#eActions").innerHTML=hint("版本 "+plan.revision+" · "+plan.state+" · "+(plan.external?"允许最小片段交接":"仅本机处理")+" · "+plan.reasons.join("，"))+
      (plan.diagnosis?details("段落、句子和问题定位",plan.diagnosis):"")+
@@ -158,6 +158,39 @@ export async function deepPage(c) {
     if(JSON.stringify(value("dq").split("\n").map(x=>x.trim()).filter(Boolean))!==JSON.stringify(plan.queries))
       throw Error("问题已变化，请重新分析并生成计划");
   }
+
+  let review4=null,base4=0;
+  act.bt4Close=()=>{review4=null;base4=0;$("#bt4Code").value="";$("#bt4Out").replaceChildren();$("#bt4Review").open=false};
+  const reviewCall=async(action,more={})=>{
+    ready4(); const task=plan.task,code=$("#bt4Code").value;
+    const r=await local4(action,{code,...more},"flow/engine-bt2");
+    if(!$("#bt4Review")?.open||plan?.task!==task||$("#bt4Code").value!==code)throw Error("会话已变化");
+    return r;
+  };
+  const drawReview=(x,versions=[])=>{
+    review4=x;
+    $("#bt4Out").innerHTML=hint("仅供本机复核。保存到隔离区不会改变原文，也不会签审或发布。")+
+    (x.graph?table("用户问题|判断与原因|原文证据",x.graph.bindings.map(b=>[h(b.question),h(b.status+" · "+b.reason),h(b.spans.map(r=>[...x.original].slice(...r).join("")).join(" / ")||"尚缺证据")]))+details("声明、条件及来源",x.graph.facts):"")+
+    bar(...x.candidates.map((r,i)=>btn("bt4Pick",r.mechanism+" · "+r.state,i)))+
+    '<h3>完整原文</h3>'+body4(x.original)+'<div id=bt4Why></div><label>可编辑的待审全文</label>'+area("bt4Body","",9)+
+    bar(btn("bt4Check","逐项核验"),btn("bt4Save","保存隔离草稿"),btn("bt4Reject","放弃修改，恢复原文"))+
+    (x.instruction?'<h3>已授权的单片段交接</h3>'+body4(x.instruction)+btn("bt4Copy","复制交接指令")+area("bt4Return","",4)+btn("bt4Paste","核对回贴并预览全文"):hint("本次不提供对外指令。"))+'<div id=bt4CheckResult></div>';
+    act.bt4Pick(versions.length?0:Math.max(0,x.candidates.findIndex(r=>r.eligible&&r.text!==x.original)));
+  };
+  act.bt4Run=async()=>{const z=await reviewCall("semantic");base4=z.base;drawReview(z.body)};
+  act.bt4Pick=i=>{const r=review4.candidates[i];$("#bt4Body").value=r.text;$("#bt4Why").innerHTML=details("策略、位置和风险",{方式:r.mechanism,位置:r.spans,状态:r.state,原因:r.reasons});$("#bt4CheckResult").replaceChildren()};
+  act.bt4Reject=()=>{$("#bt4Body").value=review4.original;$("#bt4CheckResult").replaceChildren();$("#bt4Why").replaceChildren()};
+  act.bt4Copy=async()=>{const z=await reviewCall("semantic");if(!z.body.instruction||z.body.instruction!==review4.instruction)throw Error("授权已变化");await navigator.clipboard.writeText(z.body.instruction)};
+  const inspectEdit=async(web,save)=>{
+    const el=$(web?"#bt4Return":"#bt4Body"),raw=el.value;
+    const z=await reviewCall(save?"semantic_save":"semantic_check",{raw,origin:web?"web":"local",...(save?{base:base4}:{})});
+    if(el.value!==raw)throw Error("内容已变化，请重新核验");
+    if(save)base4=z.base;
+    $("#bt4Body").value=z.body.text;
+    $("#bt4CheckResult").innerHTML=hint((save?"已保存隔离版本 "+base4+" · ":"")+z.body.status+" · "+z.body.whole+" · "+z.body.reason)+details("逐段修改与独立证明",{差异:z.body.diff,证明:z.body.proof});
+  };
+  act.bt4Check=()=>inspectEdit(false,false);act.bt4Save=()=>inspectEdit(false,true);act.bt4Paste=()=>inspectEdit(true,false);
+  act.bt4Past=async()=>{const z=await reviewCall("semantic_history");if(!z.versions.length)throw Error("尚无隔离草稿");base4=z.base;drawReview({original:plan.retained,candidates:z.versions.map(v=>({mechanism:"版本 "+v.revision,state:v.body.status,text:v.body.text,reasons:v.body.proof.reasons}))},z.versions)};
   const at4=()=>({run:v4.run,index:focus4});
   const number4=n=>(n>0?"+":"")+n.toFixed(3);
   const body4=s=>'<pre style="max-height:30em;white-space:pre-wrap;overflow-wrap:anywhere"><span>'+h(s)+'</span></pre>';

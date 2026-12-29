@@ -1,0 +1,64 @@
+{
+  "version": "BT004-edits.2",
+  "scope": "previously visible history, no held-out claims",
+  "families": 200,
+  "any_draft": 134,
+  "multiple_mechanisms": 66,
+  "eligible_families": 0,
+  "eligible_multi": 0,
+  "graph_rejected": 52,
+  "modes": {
+    "move": {
+      "generated": 323,
+      "restored": 321,
+      "proved_operation": 230,
+      "article_pass": 0,
+      "REVIEW_REQUIRED": 215,
+      "eligible": 0,
+      "HARD_BLOCK": 108
+    },
+    "extract": {
+      "generated": 81,
+      "restored": 81,
+      "proved_operation": 81,
+      "article_pass": 0,
+      "REVIEW_REQUIRED": 73,
+      "eligible": 0,
+      "HARD_BLOCK": 8
+    },
+    "compress": {
+      "generated": 6,
+      "restored": 6,
+      "proved_operation": 6,
+      "article_pass": 0,
+      "HARD_BLOCK": 4,
+      "eligible": 0,
+      "REVIEW_REQUIRED": 2
+    },
+    "direct_answer": {
+      "generated": 3,
+      "restored": 3,
+      "proved_operation": 3,
+      "article_pass": 3,
+      "REVIEW_REQUIRED": 2,
+      "eligible": 0,
+      "HARD_BLOCK": 1
+    },
+    "qa_block": {},
+    "condition_bind": {},
+    "entity_disambiguate": {},
+    "self_contained": {},
+    "exception_scope": {},
+    "table": {},
+    "list": {},
+    "source_bind": {
+      "generated": 24,
+      "restored": 24,
+      "proved_operation": 24,
+      "article_pass": 0,
+      "REVIEW_REQUIRED": 9,
+      "eligible": 0,
+      "HARD_BLOCK": 15
+    }
+  }
+}

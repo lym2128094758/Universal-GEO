@@ -1,0 +1,40 @@
+﻿id,natural,workflow,proposals,eligible,saved,method,source_spans,restore_editor,meaning,formal_approval,drill,layout,handoff,legacy
+SIM0,False,200,4,0,True,move,"[[14, 25]]",True,UNCONFIRMED,False,False,False,SIMULATED_3_FORMATS,source-0
+SIM1,False,200,0,0,False,,,False,NO_EDIT,False,False,True,,noop
+SIM2,False,200,3,2,True,move,"[[12, 24]]",True,UNCONFIRMED,False,True,False,,joint
+SIM3,False,200,5,2,True,move,"[[24, 46]]",True,UNCONFIRMED,False,False,False,,joint
+SIM4,False,200,5,2,True,move,"[[23, 44]]",True,UNCONFIRMED,False,False,False,,joint
+SIM5,False,200,5,2,True,move,"[[24, 46]]",True,UNCONFIRMED,False,False,False,,joint
+SIM6,False,200,5,2,True,move,"[[24, 46]]",True,UNCONFIRMED,False,False,False,,joint
+SIM7,False,200,5,2,True,move,"[[24, 46]]",True,UNCONFIRMED,False,False,False,,joint
+SIM8,False,200,5,2,True,move,"[[24, 46]]",True,UNCONFIRMED,False,False,False,,joint
+F001,True,200,1,0,False,,,False,UNCONFIRMED,False,False,False,,noop
+F002,True,200,4,0,True,move,"[[42, 63]]",True,UNCONFIRMED,False,False,False,,noop
+F003,True,200,0,0,False,,,False,NO_EDIT,False,False,False,,noop
+F004,True,200,2,0,False,,,False,UNCONFIRMED,False,False,False,,noop
+F005,True,200,1,0,False,,,False,UNCONFIRMED,False,False,False,,noop
+F006,True,200,0,0,False,,,False,NO_EDIT,False,False,False,,noop
+F007,True,200,4,0,False,,,False,UNCONFIRMED,False,False,False,,noop
+F008,True,200,5,0,True,move,"[[167, 196]]",True,UNCONFIRMED,False,False,False,,noop
+F009,True,200,1,0,False,,,False,UNCONFIRMED,False,False,False,,noop
+F010,True,200,3,0,True,move,"[[562, 634]]",True,UNCONFIRMED,False,False,False,,noop
+F011,True,200,0,0,False,,,False,NO_EDIT,False,False,False,,noop
+F012,True,200,0,0,False,,,False,NO_EDIT,False,False,False,,noop
+F013,True,200,3,0,True,move,"[[1455, 1474]]",True,UNCONFIRMED,False,False,False,,noop
+F014,True,200,1,0,True,move,"[[63, 98]]",True,UNCONFIRMED,False,False,False,,noop
+F015,True,200,3,0,True,move,"[[111, 145]]",True,UNCONFIRMED,False,False,False,,noop
+F016,True,200,2,0,True,move,"[[134, 158]]",True,UNCONFIRMED,False,False,False,,noop
+F017,True,200,8,0,False,,,False,UNCONFIRMED,False,False,False,,noop
+F018,True,200,1,0,True,move,"[[121, 148]]",True,UNCONFIRMED,False,False,False,,noop
+F019,True,200,4,0,True,move,"[[150, 214]]",True,UNCONFIRMED,False,False,False,,noop
+F020,True,200,5,0,True,move,"[[303, 334]]",True,UNCONFIRMED,False,False,False,,C10-V2-270
+F021,True,200,3,0,True,move,"[[1444, 1506]]",True,UNCONFIRMED,False,False,False,,noop
+F022,True,200,3,0,True,move,"[[439, 505]]",True,UNCONFIRMED,False,False,False,,noop
+F023,True,200,4,0,True,direct_answer,"[[0, 23]]",True,UNCONFIRMED,False,False,False,,noop
+F024,True,200,0,0,False,,,False,NO_EDIT,False,False,False,,noop
+F025,True,200,3,0,False,,,False,UNCONFIRMED,False,False,False,,C04-V3-303
+F026,True,200,0,0,False,,,False,NO_EDIT,False,False,False,,noop
+F027,True,200,7,0,True,move,"[[36, 74]]",True,UNCONFIRMED,False,False,False,,noop
+F028,True,200,5,0,True,move,"[[153, 173]]",True,UNCONFIRMED,False,False,False,,C04-V1-603
+F029,True,200,4,0,True,move,"[[239, 257]]",True,UNCONFIRMED,False,False,False,,noop
+F030,True,200,3,0,True,move,"[[320, 359]]",True,UNCONFIRMED,False,False,False,,noop

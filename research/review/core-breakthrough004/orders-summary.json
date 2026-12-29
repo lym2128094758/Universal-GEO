@@ -1,0 +1,97 @@
+{
+  "scope": "historical 200 only",
+  "pairs": [
+    [
+      "extract",
+      "move"
+    ],
+    [
+      "direct_answer",
+      "qa_block"
+    ],
+    [
+      "table",
+      "condition_bind"
+    ],
+    [
+      "term_normalize",
+      "entity_disambiguate"
+    ],
+    [
+      "self_contained",
+      "source_bind"
+    ],
+    [
+      "audience_scope",
+      "exception_scope"
+    ],
+    [
+      "list",
+      "step_reorder"
+    ]
+  ],
+  "article_pairs": 1400,
+  "paths": 7000,
+  "nonbaseline_executed": 0,
+  "reasons": {
+    "EXECUTED": 1400,
+    "NO_APPLICABLE_SOURCE_SPAN": 2846,
+    "REVIEW_ONLY": 308,
+    "NO_APPROVED_TERMINOLOGY_DICTIONARY": 400,
+    "NO_INDEPENDENT_POPULATION_SCOPE_PROJECTOR": 400,
+    "NO_SOURCE_AUTHORIZED_STEP_PERMUTATION": 400,
+    "GRAPH_OR_GRANT": 1144,
+    "HARD_BLOCK": 102
+  },
+  "outcome": {
+    "NOT_IDENTIFIABLE": 1400
+  },
+  "planning_runs": 1200,
+  "changed": 0,
+  "multi_step": 0,
+  "selection": "first eligible by stable generation order, no tuning",
+  "missing": {
+    "term_normalize": "NO_APPROVED_TERMINOLOGY_DICTIONARY",
+    "audience_scope": "NO_INDEPENDENT_POPULATION_SCOPE_PROJECTOR",
+    "step_reorder": "NO_SOURCE_AUTHORIZED_STEP_PERMUTATION"
+  },
+  "retrieval": "local two-engine proxy, not citation",
+  "controlled_only": [
+    {
+      "method": "fixed_answer",
+      "steps": 1,
+      "edges": 1,
+      "objective": 0.126421750569637
+    },
+    {
+      "method": "single",
+      "steps": 1,
+      "edges": 3,
+      "objective": 0.12990211488083825
+    },
+    {
+      "method": "greedy",
+      "steps": 3,
+      "edges": 6,
+      "objective": 0.18512330318890077
+    },
+    {
+      "method": "rolling",
+      "steps": 3,
+      "edges": 14,
+      "objective": 0.18512330318890077
+    },
+    {
+      "method": "beam",
+      "steps": 3,
+      "edges": 12,
+      "objective": 0.18512330318890077
+    },
+    {
+      "method": "exact",
+      "steps": 3,
+      "edges": 15,
+      "objective": 0.18512330318890077
+    }
+  ]
+}

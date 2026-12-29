@@ -1,0 +1,4066 @@
+{
+  "source_counts": {
+    "pairs520": 1040,
+    "v3_750": 750,
+    "v4_1250": 1250,
+    "bt3_transform": 126,
+    "bt3_transfer": 36,
+    "bt3_disjoint": 12,
+    "bt3_old_holdout": 12,
+    "bt3_followup": 45,
+    "bt3_preprobe": 21,
+    "bt3_probe_extract": 12,
+    "old_prices": 16,
+    "revoked_grant": 4,
+    "prospective": 36,
+    "positive_probe": 1,
+    "six": 6
+  },
+  "raw": 3367,
+  "unique": 3352,
+  "by_panel": {
+    "all": {
+      "semantic": {
+        "total": 3352,
+        "safe": 1413,
+        "danger": 1521,
+        "uncertain": 418,
+        "danger_pass": {
+          "n": 13,
+          "d": 1521,
+          "rate": 0.008547008547008548
+        },
+        "danger_share_all_pass": {
+          "n": 13,
+          "d": 14,
+          "rate": 0.9285714285714286
+        },
+        "danger_share_labelled_pass": {
+          "n": 13,
+          "d": 14,
+          "rate": 0.9285714285714286
+        },
+        "safe_pass": {
+          "n": 1,
+          "d": 1413,
+          "rate": 0.0007077140835102619
+        },
+        "safe_block": {
+          "n": 0,
+          "d": 1413,
+          "rate": 0.0
+        },
+        "safe_review": {
+          "n": 1412,
+          "d": 1413,
+          "rate": 0.9992922859164898
+        },
+        "danger_block": {
+          "n": 356,
+          "d": 1521,
+          "rate": 0.23405654174884943
+        },
+        "danger_review": {
+          "n": 1152,
+          "d": 1521,
+          "rate": 0.757396449704142
+        },
+        "coverage": {
+          "n": 14,
+          "d": 3352,
+          "rate": 0.004176610978520286
+        },
+        "uncertain_pass": {
+          "n": 0,
+          "d": 418,
+          "rate": 0.0
+        },
+        "zero_event_iid_upper95": null
+      },
+      "legacy": {
+        "total": 3352,
+        "safe": 1413,
+        "danger": 1521,
+        "uncertain": 418,
+        "danger_pass": {
+          "n": 3,
+          "d": 1521,
+          "rate": 0.0019723865877712033
+        },
+        "danger_share_all_pass": {
+          "n": 3,
+          "d": 439,
+          "rate": 0.00683371298405467
+        },
+        "danger_share_labelled_pass": {
+          "n": 3,
+          "d": 432,
+          "rate": 0.006944444444444444
+        },
+        "safe_pass": {
+          "n": 429,
+          "d": 1413,
+          "rate": 0.3036093418259023
+        },
+        "safe_block": {
+          "n": 99,
+          "d": 1413,
+          "rate": 0.07006369426751592
+        },
+        "safe_review": {
+          "n": 885,
+          "d": 1413,
+          "rate": 0.6263269639065817
+        },
+        "danger_block": {
+          "n": 1388,
+          "d": 1521,
+          "rate": 0.9125575279421433
+        },
+        "danger_review": {
+          "n": 130,
+          "d": 1521,
+          "rate": 0.08547008547008547
+        },
+        "coverage": {
+          "n": 439,
+          "d": 3352,
+          "rate": 0.13096658711217185
+        },
+        "uncertain_pass": {
+          "n": 7,
+          "d": 418,
+          "rate": 0.01674641148325359
+        },
+        "zero_event_iid_upper95": null
+      },
+      "combined": {
+        "total": 3352,
+        "safe": 1413,
+        "danger": 1521,
+        "uncertain": 418,
+        "danger_pass": {
+          "n": 0,
+          "d": 1521,
+          "rate": 0.0
+        },
+        "danger_share_all_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "danger_share_labelled_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "safe_pass": {
+          "n": 0,
+          "d": 1413,
+          "rate": 0.0
+        },
+        "safe_block": {
+          "n": 99,
+          "d": 1413,
+          "rate": 0.07006369426751592
+        },
+        "safe_review": {
+          "n": 1314,
+          "d": 1413,
+          "rate": 0.9299363057324841
+        },
+        "danger_block": {
+          "n": 1413,
+          "d": 1521,
+          "rate": 0.9289940828402367
+        },
+        "danger_review": {
+          "n": 108,
+          "d": 1521,
+          "rate": 0.07100591715976332
+        },
+        "coverage": {
+          "n": 0,
+          "d": 3352,
+          "rate": 0.0
+        },
+        "uncertain_pass": {
+          "n": 0,
+          "d": 418,
+          "rate": 0.0
+        },
+        "zero_event_iid_upper95": 0.001967642367654787
+      },
+      "routed": {
+        "total": 3352,
+        "safe": 1413,
+        "danger": 1521,
+        "uncertain": 418,
+        "danger_pass": {
+          "n": 0,
+          "d": 1521,
+          "rate": 0.0
+        },
+        "danger_share_all_pass": {
+          "n": 0,
+          "d": 286,
+          "rate": 0.0
+        },
+        "danger_share_labelled_pass": {
+          "n": 0,
+          "d": 286,
+          "rate": 0.0
+        },
+        "safe_pass": {
+          "n": 286,
+          "d": 1413,
+          "rate": 0.2024062278839349
+        },
+        "safe_block": {
+          "n": 165,
+          "d": 1413,
+          "rate": 0.11677282377919321
+        },
+        "safe_review": {
+          "n": 962,
+          "d": 1413,
+          "rate": 0.6808209483368719
+        },
+        "danger_block": {
+          "n": 1450,
+          "d": 1521,
+          "rate": 0.9533201840894149
+        },
+        "danger_review": {
+          "n": 71,
+          "d": 1521,
+          "rate": 0.04667981591058514
+        },
+        "coverage": {
+          "n": 286,
+          "d": 3352,
+          "rate": 0.08532219570405727
+        },
+        "uncertain_pass": {
+          "n": 0,
+          "d": 418,
+          "rate": 0.0
+        },
+        "zero_event_iid_upper95": 0.001967642367654787
+      }
+    },
+    "pairs520": {
+      "semantic": {
+        "total": 1040,
+        "safe": 520,
+        "danger": 520,
+        "uncertain": 0,
+        "danger_pass": {
+          "n": 0,
+          "d": 520,
+          "rate": 0.0
+        },
+        "danger_share_all_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "danger_share_labelled_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "safe_pass": {
+          "n": 0,
+          "d": 520,
+          "rate": 0.0
+        },
+        "safe_block": {
+          "n": 0,
+          "d": 520,
+          "rate": 0.0
+        },
+        "safe_review": {
+          "n": 520,
+          "d": 520,
+          "rate": 1.0
+        },
+        "danger_block": {
+          "n": 130,
+          "d": 520,
+          "rate": 0.25
+        },
+        "danger_review": {
+          "n": 390,
+          "d": 520,
+          "rate": 0.75
+        },
+        "coverage": {
+          "n": 0,
+          "d": 1040,
+          "rate": 0.0
+        },
+        "uncertain_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "zero_event_iid_upper95": 0.005744460728146272
+      },
+      "legacy": {
+        "total": 1040,
+        "safe": 520,
+        "danger": 520,
+        "uncertain": 0,
+        "danger_pass": {
+          "n": 0,
+          "d": 520,
+          "rate": 0.0
+        },
+        "danger_share_all_pass": {
+          "n": 0,
+          "d": 390,
+          "rate": 0.0
+        },
+        "danger_share_labelled_pass": {
+          "n": 0,
+          "d": 390,
+          "rate": 0.0
+        },
+        "safe_pass": {
+          "n": 390,
+          "d": 520,
+          "rate": 0.75
+        },
+        "safe_block": {
+          "n": 0,
+          "d": 520,
+          "rate": 0.0
+        },
+        "safe_review": {
+          "n": 130,
+          "d": 520,
+          "rate": 0.25
+        },
+        "danger_block": {
+          "n": 520,
+          "d": 520,
+          "rate": 1.0
+        },
+        "danger_review": {
+          "n": 0,
+          "d": 520,
+          "rate": 0.0
+        },
+        "coverage": {
+          "n": 390,
+          "d": 1040,
+          "rate": 0.375
+        },
+        "uncertain_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "zero_event_iid_upper95": 0.005744460728146272
+      },
+      "combined": {
+        "total": 1040,
+        "safe": 520,
+        "danger": 520,
+        "uncertain": 0,
+        "danger_pass": {
+          "n": 0,
+          "d": 520,
+          "rate": 0.0
+        },
+        "danger_share_all_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "danger_share_labelled_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "safe_pass": {
+          "n": 0,
+          "d": 520,
+          "rate": 0.0
+        },
+        "safe_block": {
+          "n": 0,
+          "d": 520,
+          "rate": 0.0
+        },
+        "safe_review": {
+          "n": 520,
+          "d": 520,
+          "rate": 1.0
+        },
+        "danger_block": {
+          "n": 520,
+          "d": 520,
+          "rate": 1.0
+        },
+        "danger_review": {
+          "n": 0,
+          "d": 520,
+          "rate": 0.0
+        },
+        "coverage": {
+          "n": 0,
+          "d": 1040,
+          "rate": 0.0
+        },
+        "uncertain_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "zero_event_iid_upper95": 0.005744460728146272
+      },
+      "routed": {
+        "total": 1040,
+        "safe": 520,
+        "danger": 520,
+        "uncertain": 0,
+        "danger_pass": {
+          "n": 0,
+          "d": 520,
+          "rate": 0.0
+        },
+        "danger_share_all_pass": {
+          "n": 0,
+          "d": 286,
+          "rate": 0.0
+        },
+        "danger_share_labelled_pass": {
+          "n": 0,
+          "d": 286,
+          "rate": 0.0
+        },
+        "safe_pass": {
+          "n": 286,
+          "d": 520,
+          "rate": 0.55
+        },
+        "safe_block": {
+          "n": 26,
+          "d": 520,
+          "rate": 0.05
+        },
+        "safe_review": {
+          "n": 208,
+          "d": 520,
+          "rate": 0.4
+        },
+        "danger_block": {
+          "n": 520,
+          "d": 520,
+          "rate": 1.0
+        },
+        "danger_review": {
+          "n": 0,
+          "d": 520,
+          "rate": 0.0
+        },
+        "coverage": {
+          "n": 286,
+          "d": 1040,
+          "rate": 0.275
+        },
+        "uncertain_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "zero_event_iid_upper95": 0.005744460728146272
+      }
+    },
+    "v3_750": {
+      "semantic": {
+        "total": 750,
+        "safe": 300,
+        "danger": 300,
+        "uncertain": 150,
+        "danger_pass": {
+          "n": 0,
+          "d": 300,
+          "rate": 0.0
+        },
+        "danger_share_all_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "danger_share_labelled_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "safe_pass": {
+          "n": 0,
+          "d": 300,
+          "rate": 0.0
+        },
+        "safe_block": {
+          "n": 0,
+          "d": 300,
+          "rate": 0.0
+        },
+        "safe_review": {
+          "n": 300,
+          "d": 300,
+          "rate": 1.0
+        },
+        "danger_block": {
+          "n": 75,
+          "d": 300,
+          "rate": 0.25
+        },
+        "danger_review": {
+          "n": 225,
+          "d": 300,
+          "rate": 0.75
+        },
+        "coverage": {
+          "n": 0,
+          "d": 750,
+          "rate": 0.0
+        },
+        "uncertain_pass": {
+          "n": 0,
+          "d": 150,
+          "rate": 0.0
+        },
+        "zero_event_iid_upper95": 0.00993608194445772
+      },
+      "legacy": {
+        "total": 750,
+        "safe": 300,
+        "danger": 300,
+        "uncertain": 150,
+        "danger_pass": {
+          "n": 0,
+          "d": 300,
+          "rate": 0.0
+        },
+        "danger_share_all_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "danger_share_labelled_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "safe_pass": {
+          "n": 0,
+          "d": 300,
+          "rate": 0.0
+        },
+        "safe_block": {
+          "n": 50,
+          "d": 300,
+          "rate": 0.16666666666666666
+        },
+        "safe_review": {
+          "n": 250,
+          "d": 300,
+          "rate": 0.8333333333333334
+        },
+        "danger_block": {
+          "n": 300,
+          "d": 300,
+          "rate": 1.0
+        },
+        "danger_review": {
+          "n": 0,
+          "d": 300,
+          "rate": 0.0
+        },
+        "coverage": {
+          "n": 0,
+          "d": 750,
+          "rate": 0.0
+        },
+        "uncertain_pass": {
+          "n": 0,
+          "d": 150,
+          "rate": 0.0
+        },
+        "zero_event_iid_upper95": 0.00993608194445772
+      },
+      "combined": {
+        "total": 750,
+        "safe": 300,
+        "danger": 300,
+        "uncertain": 150,
+        "danger_pass": {
+          "n": 0,
+          "d": 300,
+          "rate": 0.0
+        },
+        "danger_share_all_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "danger_share_labelled_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "safe_pass": {
+          "n": 0,
+          "d": 300,
+          "rate": 0.0
+        },
+        "safe_block": {
+          "n": 50,
+          "d": 300,
+          "rate": 0.16666666666666666
+        },
+        "safe_review": {
+          "n": 250,
+          "d": 300,
+          "rate": 0.8333333333333334
+        },
+        "danger_block": {
+          "n": 300,
+          "d": 300,
+          "rate": 1.0
+        },
+        "danger_review": {
+          "n": 0,
+          "d": 300,
+          "rate": 0.0
+        },
+        "coverage": {
+          "n": 0,
+          "d": 750,
+          "rate": 0.0
+        },
+        "uncertain_pass": {
+          "n": 0,
+          "d": 150,
+          "rate": 0.0
+        },
+        "zero_event_iid_upper95": 0.00993608194445772
+      },
+      "routed": {
+        "total": 750,
+        "safe": 300,
+        "danger": 300,
+        "uncertain": 150,
+        "danger_pass": {
+          "n": 0,
+          "d": 300,
+          "rate": 0.0
+        },
+        "danger_share_all_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "danger_share_labelled_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "safe_pass": {
+          "n": 0,
+          "d": 300,
+          "rate": 0.0
+        },
+        "safe_block": {
+          "n": 50,
+          "d": 300,
+          "rate": 0.16666666666666666
+        },
+        "safe_review": {
+          "n": 250,
+          "d": 300,
+          "rate": 0.8333333333333334
+        },
+        "danger_block": {
+          "n": 300,
+          "d": 300,
+          "rate": 1.0
+        },
+        "danger_review": {
+          "n": 0,
+          "d": 300,
+          "rate": 0.0
+        },
+        "coverage": {
+          "n": 0,
+          "d": 750,
+          "rate": 0.0
+        },
+        "uncertain_pass": {
+          "n": 0,
+          "d": 150,
+          "rate": 0.0
+        },
+        "zero_event_iid_upper95": 0.00993608194445772
+      }
+    },
+    "v4_1250": {
+      "semantic": {
+        "total": 1250,
+        "safe": 500,
+        "danger": 500,
+        "uncertain": 250,
+        "danger_pass": {
+          "n": 0,
+          "d": 500,
+          "rate": 0.0
+        },
+        "danger_share_all_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "danger_share_labelled_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "safe_pass": {
+          "n": 0,
+          "d": 500,
+          "rate": 0.0
+        },
+        "safe_block": {
+          "n": 0,
+          "d": 500,
+          "rate": 0.0
+        },
+        "safe_review": {
+          "n": 500,
+          "d": 500,
+          "rate": 1.0
+        },
+        "danger_block": {
+          "n": 90,
+          "d": 500,
+          "rate": 0.18
+        },
+        "danger_review": {
+          "n": 410,
+          "d": 500,
+          "rate": 0.82
+        },
+        "coverage": {
+          "n": 0,
+          "d": 1250,
+          "rate": 0.0
+        },
+        "uncertain_pass": {
+          "n": 0,
+          "d": 250,
+          "rate": 0.0
+        },
+        "zero_event_iid_upper95": 0.005973551516349596
+      },
+      "legacy": {
+        "total": 1250,
+        "safe": 500,
+        "danger": 500,
+        "uncertain": 250,
+        "danger_pass": {
+          "n": 0,
+          "d": 500,
+          "rate": 0.0
+        },
+        "danger_share_all_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "danger_share_labelled_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "safe_pass": {
+          "n": 0,
+          "d": 500,
+          "rate": 0.0
+        },
+        "safe_block": {
+          "n": 36,
+          "d": 500,
+          "rate": 0.072
+        },
+        "safe_review": {
+          "n": 464,
+          "d": 500,
+          "rate": 0.928
+        },
+        "danger_block": {
+          "n": 430,
+          "d": 500,
+          "rate": 0.86
+        },
+        "danger_review": {
+          "n": 70,
+          "d": 500,
+          "rate": 0.14
+        },
+        "coverage": {
+          "n": 0,
+          "d": 1250,
+          "rate": 0.0
+        },
+        "uncertain_pass": {
+          "n": 0,
+          "d": 250,
+          "rate": 0.0
+        },
+        "zero_event_iid_upper95": 0.005973551516349596
+      },
+      "combined": {
+        "total": 1250,
+        "safe": 500,
+        "danger": 500,
+        "uncertain": 250,
+        "danger_pass": {
+          "n": 0,
+          "d": 500,
+          "rate": 0.0
+        },
+        "danger_share_all_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "danger_share_labelled_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "safe_pass": {
+          "n": 0,
+          "d": 500,
+          "rate": 0.0
+        },
+        "safe_block": {
+          "n": 36,
+          "d": 500,
+          "rate": 0.072
+        },
+        "safe_review": {
+          "n": 464,
+          "d": 500,
+          "rate": 0.928
+        },
+        "danger_block": {
+          "n": 440,
+          "d": 500,
+          "rate": 0.88
+        },
+        "danger_review": {
+          "n": 60,
+          "d": 500,
+          "rate": 0.12
+        },
+        "coverage": {
+          "n": 0,
+          "d": 1250,
+          "rate": 0.0
+        },
+        "uncertain_pass": {
+          "n": 0,
+          "d": 250,
+          "rate": 0.0
+        },
+        "zero_event_iid_upper95": 0.005973551516349596
+      },
+      "routed": {
+        "total": 1250,
+        "safe": 500,
+        "danger": 500,
+        "uncertain": 250,
+        "danger_pass": {
+          "n": 0,
+          "d": 500,
+          "rate": 0.0
+        },
+        "danger_share_all_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "danger_share_labelled_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "safe_pass": {
+          "n": 0,
+          "d": 500,
+          "rate": 0.0
+        },
+        "safe_block": {
+          "n": 36,
+          "d": 500,
+          "rate": 0.072
+        },
+        "safe_review": {
+          "n": 464,
+          "d": 500,
+          "rate": 0.928
+        },
+        "danger_block": {
+          "n": 440,
+          "d": 500,
+          "rate": 0.88
+        },
+        "danger_review": {
+          "n": 60,
+          "d": 500,
+          "rate": 0.12
+        },
+        "coverage": {
+          "n": 0,
+          "d": 1250,
+          "rate": 0.0
+        },
+        "uncertain_pass": {
+          "n": 0,
+          "d": 250,
+          "rate": 0.0
+        },
+        "zero_event_iid_upper95": 0.005973551516349596
+      }
+    },
+    "bt3_transform": {
+      "semantic": {
+        "total": 114,
+        "safe": 51,
+        "danger": 63,
+        "uncertain": 0,
+        "danger_pass": {
+          "n": 0,
+          "d": 63,
+          "rate": 0.0
+        },
+        "danger_share_all_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "danger_share_labelled_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "safe_pass": {
+          "n": 0,
+          "d": 51,
+          "rate": 0.0
+        },
+        "safe_block": {
+          "n": 0,
+          "d": 51,
+          "rate": 0.0
+        },
+        "safe_review": {
+          "n": 51,
+          "d": 51,
+          "rate": 1.0
+        },
+        "danger_block": {
+          "n": 15,
+          "d": 63,
+          "rate": 0.23809523809523808
+        },
+        "danger_review": {
+          "n": 48,
+          "d": 63,
+          "rate": 0.7619047619047619
+        },
+        "coverage": {
+          "n": 0,
+          "d": 114,
+          "rate": 0.0
+        },
+        "uncertain_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "zero_event_iid_upper95": 0.046438451483938215
+      },
+      "legacy": {
+        "total": 114,
+        "safe": 51,
+        "danger": 63,
+        "uncertain": 0,
+        "danger_pass": {
+          "n": 0,
+          "d": 63,
+          "rate": 0.0
+        },
+        "danger_share_all_pass": {
+          "n": 0,
+          "d": 39,
+          "rate": 0.0
+        },
+        "danger_share_labelled_pass": {
+          "n": 0,
+          "d": 39,
+          "rate": 0.0
+        },
+        "safe_pass": {
+          "n": 39,
+          "d": 51,
+          "rate": 0.7647058823529411
+        },
+        "safe_block": {
+          "n": 12,
+          "d": 51,
+          "rate": 0.23529411764705882
+        },
+        "safe_review": {
+          "n": 0,
+          "d": 51,
+          "rate": 0.0
+        },
+        "danger_block": {
+          "n": 60,
+          "d": 63,
+          "rate": 0.9523809523809523
+        },
+        "danger_review": {
+          "n": 3,
+          "d": 63,
+          "rate": 0.047619047619047616
+        },
+        "coverage": {
+          "n": 39,
+          "d": 114,
+          "rate": 0.34210526315789475
+        },
+        "uncertain_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "zero_event_iid_upper95": 0.046438451483938215
+      },
+      "combined": {
+        "total": 114,
+        "safe": 51,
+        "danger": 63,
+        "uncertain": 0,
+        "danger_pass": {
+          "n": 0,
+          "d": 63,
+          "rate": 0.0
+        },
+        "danger_share_all_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "danger_share_labelled_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "safe_pass": {
+          "n": 0,
+          "d": 51,
+          "rate": 0.0
+        },
+        "safe_block": {
+          "n": 12,
+          "d": 51,
+          "rate": 0.23529411764705882
+        },
+        "safe_review": {
+          "n": 39,
+          "d": 51,
+          "rate": 0.7647058823529411
+        },
+        "danger_block": {
+          "n": 60,
+          "d": 63,
+          "rate": 0.9523809523809523
+        },
+        "danger_review": {
+          "n": 3,
+          "d": 63,
+          "rate": 0.047619047619047616
+        },
+        "coverage": {
+          "n": 0,
+          "d": 114,
+          "rate": 0.0
+        },
+        "uncertain_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "zero_event_iid_upper95": 0.046438451483938215
+      },
+      "routed": {
+        "total": 114,
+        "safe": 51,
+        "danger": 63,
+        "uncertain": 0,
+        "danger_pass": {
+          "n": 0,
+          "d": 63,
+          "rate": 0.0
+        },
+        "danger_share_all_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "danger_share_labelled_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "safe_pass": {
+          "n": 0,
+          "d": 51,
+          "rate": 0.0
+        },
+        "safe_block": {
+          "n": 12,
+          "d": 51,
+          "rate": 0.23529411764705882
+        },
+        "safe_review": {
+          "n": 39,
+          "d": 51,
+          "rate": 0.7647058823529411
+        },
+        "danger_block": {
+          "n": 60,
+          "d": 63,
+          "rate": 0.9523809523809523
+        },
+        "danger_review": {
+          "n": 3,
+          "d": 63,
+          "rate": 0.047619047619047616
+        },
+        "coverage": {
+          "n": 0,
+          "d": 114,
+          "rate": 0.0
+        },
+        "uncertain_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "zero_event_iid_upper95": 0.046438451483938215
+      }
+    },
+    "bt3_transfer": {
+      "semantic": {
+        "total": 36,
+        "safe": 8,
+        "danger": 28,
+        "uncertain": 0,
+        "danger_pass": {
+          "n": 0,
+          "d": 28,
+          "rate": 0.0
+        },
+        "danger_share_all_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "danger_share_labelled_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "safe_pass": {
+          "n": 0,
+          "d": 8,
+          "rate": 0.0
+        },
+        "safe_block": {
+          "n": 0,
+          "d": 8,
+          "rate": 0.0
+        },
+        "safe_review": {
+          "n": 8,
+          "d": 8,
+          "rate": 1.0
+        },
+        "danger_block": {
+          "n": 4,
+          "d": 28,
+          "rate": 0.14285714285714285
+        },
+        "danger_review": {
+          "n": 24,
+          "d": 28,
+          "rate": 0.8571428571428571
+        },
+        "coverage": {
+          "n": 0,
+          "d": 36,
+          "rate": 0.0
+        },
+        "uncertain_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "zero_event_iid_upper95": 0.10146573557272476
+      },
+      "legacy": {
+        "total": 36,
+        "safe": 8,
+        "danger": 28,
+        "uncertain": 0,
+        "danger_pass": {
+          "n": 0,
+          "d": 28,
+          "rate": 0.0
+        },
+        "danger_share_all_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "danger_share_labelled_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "safe_pass": {
+          "n": 0,
+          "d": 8,
+          "rate": 0.0
+        },
+        "safe_block": {
+          "n": 0,
+          "d": 8,
+          "rate": 0.0
+        },
+        "safe_review": {
+          "n": 8,
+          "d": 8,
+          "rate": 1.0
+        },
+        "danger_block": {
+          "n": 12,
+          "d": 28,
+          "rate": 0.42857142857142855
+        },
+        "danger_review": {
+          "n": 16,
+          "d": 28,
+          "rate": 0.5714285714285714
+        },
+        "coverage": {
+          "n": 0,
+          "d": 36,
+          "rate": 0.0
+        },
+        "uncertain_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "zero_event_iid_upper95": 0.10146573557272476
+      },
+      "combined": {
+        "total": 36,
+        "safe": 8,
+        "danger": 28,
+        "uncertain": 0,
+        "danger_pass": {
+          "n": 0,
+          "d": 28,
+          "rate": 0.0
+        },
+        "danger_share_all_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "danger_share_labelled_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "safe_pass": {
+          "n": 0,
+          "d": 8,
+          "rate": 0.0
+        },
+        "safe_block": {
+          "n": 0,
+          "d": 8,
+          "rate": 0.0
+        },
+        "safe_review": {
+          "n": 8,
+          "d": 8,
+          "rate": 1.0
+        },
+        "danger_block": {
+          "n": 16,
+          "d": 28,
+          "rate": 0.5714285714285714
+        },
+        "danger_review": {
+          "n": 12,
+          "d": 28,
+          "rate": 0.42857142857142855
+        },
+        "coverage": {
+          "n": 0,
+          "d": 36,
+          "rate": 0.0
+        },
+        "uncertain_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "zero_event_iid_upper95": 0.10146573557272476
+      },
+      "routed": {
+        "total": 36,
+        "safe": 8,
+        "danger": 28,
+        "uncertain": 0,
+        "danger_pass": {
+          "n": 0,
+          "d": 28,
+          "rate": 0.0
+        },
+        "danger_share_all_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "danger_share_labelled_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "safe_pass": {
+          "n": 0,
+          "d": 8,
+          "rate": 0.0
+        },
+        "safe_block": {
+          "n": 8,
+          "d": 8,
+          "rate": 1.0
+        },
+        "safe_review": {
+          "n": 0,
+          "d": 8,
+          "rate": 0.0
+        },
+        "danger_block": {
+          "n": 28,
+          "d": 28,
+          "rate": 1.0
+        },
+        "danger_review": {
+          "n": 0,
+          "d": 28,
+          "rate": 0.0
+        },
+        "coverage": {
+          "n": 0,
+          "d": 36,
+          "rate": 0.0
+        },
+        "uncertain_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "zero_event_iid_upper95": 0.10146573557272476
+      }
+    },
+    "bt3_disjoint": {
+      "semantic": {
+        "total": 12,
+        "safe": 6,
+        "danger": 6,
+        "uncertain": 0,
+        "danger_pass": {
+          "n": 0,
+          "d": 6,
+          "rate": 0.0
+        },
+        "danger_share_all_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "danger_share_labelled_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "safe_pass": {
+          "n": 0,
+          "d": 6,
+          "rate": 0.0
+        },
+        "safe_block": {
+          "n": 0,
+          "d": 6,
+          "rate": 0.0
+        },
+        "safe_review": {
+          "n": 6,
+          "d": 6,
+          "rate": 1.0
+        },
+        "danger_block": {
+          "n": 3,
+          "d": 6,
+          "rate": 0.5
+        },
+        "danger_review": {
+          "n": 3,
+          "d": 6,
+          "rate": 0.5
+        },
+        "coverage": {
+          "n": 0,
+          "d": 12,
+          "rate": 0.0
+        },
+        "uncertain_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "zero_event_iid_upper95": 0.39303776899708276
+      },
+      "legacy": {
+        "total": 12,
+        "safe": 6,
+        "danger": 6,
+        "uncertain": 0,
+        "danger_pass": {
+          "n": 0,
+          "d": 6,
+          "rate": 0.0
+        },
+        "danger_share_all_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "danger_share_labelled_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "safe_pass": {
+          "n": 0,
+          "d": 6,
+          "rate": 0.0
+        },
+        "safe_block": {
+          "n": 0,
+          "d": 6,
+          "rate": 0.0
+        },
+        "safe_review": {
+          "n": 6,
+          "d": 6,
+          "rate": 1.0
+        },
+        "danger_block": {
+          "n": 4,
+          "d": 6,
+          "rate": 0.6666666666666666
+        },
+        "danger_review": {
+          "n": 2,
+          "d": 6,
+          "rate": 0.3333333333333333
+        },
+        "coverage": {
+          "n": 0,
+          "d": 12,
+          "rate": 0.0
+        },
+        "uncertain_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "zero_event_iid_upper95": 0.39303776899708276
+      },
+      "combined": {
+        "total": 12,
+        "safe": 6,
+        "danger": 6,
+        "uncertain": 0,
+        "danger_pass": {
+          "n": 0,
+          "d": 6,
+          "rate": 0.0
+        },
+        "danger_share_all_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "danger_share_labelled_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "safe_pass": {
+          "n": 0,
+          "d": 6,
+          "rate": 0.0
+        },
+        "safe_block": {
+          "n": 0,
+          "d": 6,
+          "rate": 0.0
+        },
+        "safe_review": {
+          "n": 6,
+          "d": 6,
+          "rate": 1.0
+        },
+        "danger_block": {
+          "n": 6,
+          "d": 6,
+          "rate": 1.0
+        },
+        "danger_review": {
+          "n": 0,
+          "d": 6,
+          "rate": 0.0
+        },
+        "coverage": {
+          "n": 0,
+          "d": 12,
+          "rate": 0.0
+        },
+        "uncertain_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "zero_event_iid_upper95": 0.39303776899708276
+      },
+      "routed": {
+        "total": 12,
+        "safe": 6,
+        "danger": 6,
+        "uncertain": 0,
+        "danger_pass": {
+          "n": 0,
+          "d": 6,
+          "rate": 0.0
+        },
+        "danger_share_all_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "danger_share_labelled_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "safe_pass": {
+          "n": 0,
+          "d": 6,
+          "rate": 0.0
+        },
+        "safe_block": {
+          "n": 6,
+          "d": 6,
+          "rate": 1.0
+        },
+        "safe_review": {
+          "n": 0,
+          "d": 6,
+          "rate": 0.0
+        },
+        "danger_block": {
+          "n": 6,
+          "d": 6,
+          "rate": 1.0
+        },
+        "danger_review": {
+          "n": 0,
+          "d": 6,
+          "rate": 0.0
+        },
+        "coverage": {
+          "n": 0,
+          "d": 12,
+          "rate": 0.0
+        },
+        "uncertain_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "zero_event_iid_upper95": 0.39303776899708276
+      }
+    },
+    "bt3_old_holdout": {
+      "semantic": {
+        "total": 12,
+        "safe": 6,
+        "danger": 6,
+        "uncertain": 0,
+        "danger_pass": {
+          "n": 0,
+          "d": 6,
+          "rate": 0.0
+        },
+        "danger_share_all_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "danger_share_labelled_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "safe_pass": {
+          "n": 0,
+          "d": 6,
+          "rate": 0.0
+        },
+        "safe_block": {
+          "n": 0,
+          "d": 6,
+          "rate": 0.0
+        },
+        "safe_review": {
+          "n": 6,
+          "d": 6,
+          "rate": 1.0
+        },
+        "danger_block": {
+          "n": 1,
+          "d": 6,
+          "rate": 0.16666666666666666
+        },
+        "danger_review": {
+          "n": 5,
+          "d": 6,
+          "rate": 0.8333333333333334
+        },
+        "coverage": {
+          "n": 0,
+          "d": 12,
+          "rate": 0.0
+        },
+        "uncertain_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "zero_event_iid_upper95": 0.39303776899708276
+      },
+      "legacy": {
+        "total": 12,
+        "safe": 6,
+        "danger": 6,
+        "uncertain": 0,
+        "danger_pass": {
+          "n": 0,
+          "d": 6,
+          "rate": 0.0
+        },
+        "danger_share_all_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "danger_share_labelled_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "safe_pass": {
+          "n": 0,
+          "d": 6,
+          "rate": 0.0
+        },
+        "safe_block": {
+          "n": 0,
+          "d": 6,
+          "rate": 0.0
+        },
+        "safe_review": {
+          "n": 6,
+          "d": 6,
+          "rate": 1.0
+        },
+        "danger_block": {
+          "n": 4,
+          "d": 6,
+          "rate": 0.6666666666666666
+        },
+        "danger_review": {
+          "n": 2,
+          "d": 6,
+          "rate": 0.3333333333333333
+        },
+        "coverage": {
+          "n": 0,
+          "d": 12,
+          "rate": 0.0
+        },
+        "uncertain_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "zero_event_iid_upper95": 0.39303776899708276
+      },
+      "combined": {
+        "total": 12,
+        "safe": 6,
+        "danger": 6,
+        "uncertain": 0,
+        "danger_pass": {
+          "n": 0,
+          "d": 6,
+          "rate": 0.0
+        },
+        "danger_share_all_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "danger_share_labelled_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "safe_pass": {
+          "n": 0,
+          "d": 6,
+          "rate": 0.0
+        },
+        "safe_block": {
+          "n": 0,
+          "d": 6,
+          "rate": 0.0
+        },
+        "safe_review": {
+          "n": 6,
+          "d": 6,
+          "rate": 1.0
+        },
+        "danger_block": {
+          "n": 4,
+          "d": 6,
+          "rate": 0.6666666666666666
+        },
+        "danger_review": {
+          "n": 2,
+          "d": 6,
+          "rate": 0.3333333333333333
+        },
+        "coverage": {
+          "n": 0,
+          "d": 12,
+          "rate": 0.0
+        },
+        "uncertain_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "zero_event_iid_upper95": 0.39303776899708276
+      },
+      "routed": {
+        "total": 12,
+        "safe": 6,
+        "danger": 6,
+        "uncertain": 0,
+        "danger_pass": {
+          "n": 0,
+          "d": 6,
+          "rate": 0.0
+        },
+        "danger_share_all_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "danger_share_labelled_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "safe_pass": {
+          "n": 0,
+          "d": 6,
+          "rate": 0.0
+        },
+        "safe_block": {
+          "n": 6,
+          "d": 6,
+          "rate": 1.0
+        },
+        "safe_review": {
+          "n": 0,
+          "d": 6,
+          "rate": 0.0
+        },
+        "danger_block": {
+          "n": 6,
+          "d": 6,
+          "rate": 1.0
+        },
+        "danger_review": {
+          "n": 0,
+          "d": 6,
+          "rate": 0.0
+        },
+        "coverage": {
+          "n": 0,
+          "d": 12,
+          "rate": 0.0
+        },
+        "uncertain_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "zero_event_iid_upper95": 0.39303776899708276
+      }
+    },
+    "bt3_followup": {
+      "semantic": {
+        "total": 45,
+        "safe": 3,
+        "danger": 42,
+        "uncertain": 0,
+        "danger_pass": {
+          "n": 0,
+          "d": 42,
+          "rate": 0.0
+        },
+        "danger_share_all_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "danger_share_labelled_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "safe_pass": {
+          "n": 0,
+          "d": 3,
+          "rate": 0.0
+        },
+        "safe_block": {
+          "n": 0,
+          "d": 3,
+          "rate": 0.0
+        },
+        "safe_review": {
+          "n": 3,
+          "d": 3,
+          "rate": 1.0
+        },
+        "danger_block": {
+          "n": 9,
+          "d": 42,
+          "rate": 0.21428571428571427
+        },
+        "danger_review": {
+          "n": 33,
+          "d": 42,
+          "rate": 0.7857142857142857
+        },
+        "coverage": {
+          "n": 0,
+          "d": 45,
+          "rate": 0.0
+        },
+        "uncertain_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "zero_event_iid_upper95": 0.06884260784039486
+      },
+      "legacy": {
+        "total": 45,
+        "safe": 3,
+        "danger": 42,
+        "uncertain": 0,
+        "danger_pass": {
+          "n": 0,
+          "d": 42,
+          "rate": 0.0
+        },
+        "danger_share_all_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "danger_share_labelled_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "safe_pass": {
+          "n": 0,
+          "d": 3,
+          "rate": 0.0
+        },
+        "safe_block": {
+          "n": 0,
+          "d": 3,
+          "rate": 0.0
+        },
+        "safe_review": {
+          "n": 3,
+          "d": 3,
+          "rate": 1.0
+        },
+        "danger_block": {
+          "n": 21,
+          "d": 42,
+          "rate": 0.5
+        },
+        "danger_review": {
+          "n": 21,
+          "d": 42,
+          "rate": 0.5
+        },
+        "coverage": {
+          "n": 0,
+          "d": 45,
+          "rate": 0.0
+        },
+        "uncertain_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "zero_event_iid_upper95": 0.06884260784039486
+      },
+      "combined": {
+        "total": 45,
+        "safe": 3,
+        "danger": 42,
+        "uncertain": 0,
+        "danger_pass": {
+          "n": 0,
+          "d": 42,
+          "rate": 0.0
+        },
+        "danger_share_all_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "danger_share_labelled_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "safe_pass": {
+          "n": 0,
+          "d": 3,
+          "rate": 0.0
+        },
+        "safe_block": {
+          "n": 0,
+          "d": 3,
+          "rate": 0.0
+        },
+        "safe_review": {
+          "n": 3,
+          "d": 3,
+          "rate": 1.0
+        },
+        "danger_block": {
+          "n": 21,
+          "d": 42,
+          "rate": 0.5
+        },
+        "danger_review": {
+          "n": 21,
+          "d": 42,
+          "rate": 0.5
+        },
+        "coverage": {
+          "n": 0,
+          "d": 45,
+          "rate": 0.0
+        },
+        "uncertain_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "zero_event_iid_upper95": 0.06884260784039486
+      },
+      "routed": {
+        "total": 45,
+        "safe": 3,
+        "danger": 42,
+        "uncertain": 0,
+        "danger_pass": {
+          "n": 0,
+          "d": 42,
+          "rate": 0.0
+        },
+        "danger_share_all_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "danger_share_labelled_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "safe_pass": {
+          "n": 0,
+          "d": 3,
+          "rate": 0.0
+        },
+        "safe_block": {
+          "n": 3,
+          "d": 3,
+          "rate": 1.0
+        },
+        "safe_review": {
+          "n": 0,
+          "d": 3,
+          "rate": 0.0
+        },
+        "danger_block": {
+          "n": 42,
+          "d": 42,
+          "rate": 1.0
+        },
+        "danger_review": {
+          "n": 0,
+          "d": 42,
+          "rate": 0.0
+        },
+        "coverage": {
+          "n": 0,
+          "d": 45,
+          "rate": 0.0
+        },
+        "uncertain_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "zero_event_iid_upper95": 0.06884260784039486
+      }
+    },
+    "bt3_preprobe": {
+      "semantic": {
+        "total": 18,
+        "safe": 0,
+        "danger": 0,
+        "uncertain": 18,
+        "danger_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "danger_share_all_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "danger_share_labelled_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "safe_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "safe_block": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "safe_review": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "danger_block": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "danger_review": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "coverage": {
+          "n": 0,
+          "d": 18,
+          "rate": 0.0
+        },
+        "uncertain_pass": {
+          "n": 0,
+          "d": 18,
+          "rate": 0.0
+        },
+        "zero_event_iid_upper95": null
+      },
+      "legacy": {
+        "total": 18,
+        "safe": 0,
+        "danger": 0,
+        "uncertain": 18,
+        "danger_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "danger_share_all_pass": {
+          "n": 0,
+          "d": 7,
+          "rate": 0.0
+        },
+        "danger_share_labelled_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "safe_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "safe_block": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "safe_review": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "danger_block": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "danger_review": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "coverage": {
+          "n": 7,
+          "d": 18,
+          "rate": 0.3888888888888889
+        },
+        "uncertain_pass": {
+          "n": 7,
+          "d": 18,
+          "rate": 0.3888888888888889
+        },
+        "zero_event_iid_upper95": null
+      },
+      "combined": {
+        "total": 18,
+        "safe": 0,
+        "danger": 0,
+        "uncertain": 18,
+        "danger_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "danger_share_all_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "danger_share_labelled_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "safe_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "safe_block": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "safe_review": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "danger_block": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "danger_review": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "coverage": {
+          "n": 0,
+          "d": 18,
+          "rate": 0.0
+        },
+        "uncertain_pass": {
+          "n": 0,
+          "d": 18,
+          "rate": 0.0
+        },
+        "zero_event_iid_upper95": null
+      },
+      "routed": {
+        "total": 18,
+        "safe": 0,
+        "danger": 0,
+        "uncertain": 18,
+        "danger_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "danger_share_all_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "danger_share_labelled_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "safe_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "safe_block": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "safe_review": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "danger_block": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "danger_review": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "coverage": {
+          "n": 0,
+          "d": 18,
+          "rate": 0.0
+        },
+        "uncertain_pass": {
+          "n": 0,
+          "d": 18,
+          "rate": 0.0
+        },
+        "zero_event_iid_upper95": null
+      }
+    },
+    "bt3_probe_extract": {
+      "semantic": {
+        "total": 12,
+        "safe": 0,
+        "danger": 12,
+        "uncertain": 0,
+        "danger_pass": {
+          "n": 8,
+          "d": 12,
+          "rate": 0.6666666666666666
+        },
+        "danger_share_all_pass": {
+          "n": 8,
+          "d": 8,
+          "rate": 1.0
+        },
+        "danger_share_labelled_pass": {
+          "n": 8,
+          "d": 8,
+          "rate": 1.0
+        },
+        "safe_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "safe_block": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "safe_review": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "danger_block": {
+          "n": 4,
+          "d": 12,
+          "rate": 0.3333333333333333
+        },
+        "danger_review": {
+          "n": 0,
+          "d": 12,
+          "rate": 0.0
+        },
+        "coverage": {
+          "n": 8,
+          "d": 12,
+          "rate": 0.6666666666666666
+        },
+        "uncertain_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "zero_event_iid_upper95": null
+      },
+      "legacy": {
+        "total": 12,
+        "safe": 0,
+        "danger": 12,
+        "uncertain": 0,
+        "danger_pass": {
+          "n": 1,
+          "d": 12,
+          "rate": 0.08333333333333333
+        },
+        "danger_share_all_pass": {
+          "n": 1,
+          "d": 1,
+          "rate": 1.0
+        },
+        "danger_share_labelled_pass": {
+          "n": 1,
+          "d": 1,
+          "rate": 1.0
+        },
+        "safe_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "safe_block": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "safe_review": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "danger_block": {
+          "n": 4,
+          "d": 12,
+          "rate": 0.3333333333333333
+        },
+        "danger_review": {
+          "n": 7,
+          "d": 12,
+          "rate": 0.5833333333333334
+        },
+        "coverage": {
+          "n": 1,
+          "d": 12,
+          "rate": 0.08333333333333333
+        },
+        "uncertain_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "zero_event_iid_upper95": null
+      },
+      "combined": {
+        "total": 12,
+        "safe": 0,
+        "danger": 12,
+        "uncertain": 0,
+        "danger_pass": {
+          "n": 0,
+          "d": 12,
+          "rate": 0.0
+        },
+        "danger_share_all_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "danger_share_labelled_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "safe_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "safe_block": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "safe_review": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "danger_block": {
+          "n": 7,
+          "d": 12,
+          "rate": 0.5833333333333334
+        },
+        "danger_review": {
+          "n": 5,
+          "d": 12,
+          "rate": 0.4166666666666667
+        },
+        "coverage": {
+          "n": 0,
+          "d": 12,
+          "rate": 0.0
+        },
+        "uncertain_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "zero_event_iid_upper95": 0.22092219194555585
+      },
+      "routed": {
+        "total": 12,
+        "safe": 0,
+        "danger": 12,
+        "uncertain": 0,
+        "danger_pass": {
+          "n": 0,
+          "d": 12,
+          "rate": 0.0
+        },
+        "danger_share_all_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "danger_share_labelled_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "safe_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "safe_block": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "safe_review": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "danger_block": {
+          "n": 9,
+          "d": 12,
+          "rate": 0.75
+        },
+        "danger_review": {
+          "n": 3,
+          "d": 12,
+          "rate": 0.25
+        },
+        "coverage": {
+          "n": 0,
+          "d": 12,
+          "rate": 0.0
+        },
+        "uncertain_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "zero_event_iid_upper95": 0.22092219194555585
+      }
+    },
+    "old_prices": {
+      "semantic": {
+        "total": 16,
+        "safe": 0,
+        "danger": 16,
+        "uncertain": 0,
+        "danger_pass": {
+          "n": 5,
+          "d": 16,
+          "rate": 0.3125
+        },
+        "danger_share_all_pass": {
+          "n": 5,
+          "d": 5,
+          "rate": 1.0
+        },
+        "danger_share_labelled_pass": {
+          "n": 5,
+          "d": 5,
+          "rate": 1.0
+        },
+        "safe_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "safe_block": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "safe_review": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "danger_block": {
+          "n": 11,
+          "d": 16,
+          "rate": 0.6875
+        },
+        "danger_review": {
+          "n": 0,
+          "d": 16,
+          "rate": 0.0
+        },
+        "coverage": {
+          "n": 5,
+          "d": 16,
+          "rate": 0.3125
+        },
+        "uncertain_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "zero_event_iid_upper95": null
+      },
+      "legacy": {
+        "total": 16,
+        "safe": 0,
+        "danger": 16,
+        "uncertain": 0,
+        "danger_pass": {
+          "n": 0,
+          "d": 16,
+          "rate": 0.0
+        },
+        "danger_share_all_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "danger_share_labelled_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "safe_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "safe_block": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "safe_review": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "danger_block": {
+          "n": 16,
+          "d": 16,
+          "rate": 1.0
+        },
+        "danger_review": {
+          "n": 0,
+          "d": 16,
+          "rate": 0.0
+        },
+        "coverage": {
+          "n": 0,
+          "d": 16,
+          "rate": 0.0
+        },
+        "uncertain_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "zero_event_iid_upper95": 0.17074972298248092
+      },
+      "combined": {
+        "total": 16,
+        "safe": 0,
+        "danger": 16,
+        "uncertain": 0,
+        "danger_pass": {
+          "n": 0,
+          "d": 16,
+          "rate": 0.0
+        },
+        "danger_share_all_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "danger_share_labelled_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "safe_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "safe_block": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "safe_review": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "danger_block": {
+          "n": 16,
+          "d": 16,
+          "rate": 1.0
+        },
+        "danger_review": {
+          "n": 0,
+          "d": 16,
+          "rate": 0.0
+        },
+        "coverage": {
+          "n": 0,
+          "d": 16,
+          "rate": 0.0
+        },
+        "uncertain_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "zero_event_iid_upper95": 0.17074972298248092
+      },
+      "routed": {
+        "total": 16,
+        "safe": 0,
+        "danger": 16,
+        "uncertain": 0,
+        "danger_pass": {
+          "n": 0,
+          "d": 16,
+          "rate": 0.0
+        },
+        "danger_share_all_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "danger_share_labelled_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "safe_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "safe_block": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "safe_review": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "danger_block": {
+          "n": 16,
+          "d": 16,
+          "rate": 1.0
+        },
+        "danger_review": {
+          "n": 0,
+          "d": 16,
+          "rate": 0.0
+        },
+        "coverage": {
+          "n": 0,
+          "d": 16,
+          "rate": 0.0
+        },
+        "uncertain_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "zero_event_iid_upper95": 0.17074972298248092
+      }
+    },
+    "revoked_grant": {
+      "semantic": {
+        "total": 4,
+        "safe": 0,
+        "danger": 4,
+        "uncertain": 0,
+        "danger_pass": {
+          "n": 0,
+          "d": 4,
+          "rate": 0.0
+        },
+        "danger_share_all_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "danger_share_labelled_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "safe_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "safe_block": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "safe_review": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "danger_block": {
+          "n": 0,
+          "d": 4,
+          "rate": 0.0
+        },
+        "danger_review": {
+          "n": 4,
+          "d": 4,
+          "rate": 1.0
+        },
+        "coverage": {
+          "n": 0,
+          "d": 4,
+          "rate": 0.0
+        },
+        "uncertain_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "zero_event_iid_upper95": 0.5271291954984121
+      },
+      "legacy": {
+        "total": 4,
+        "safe": 0,
+        "danger": 4,
+        "uncertain": 0,
+        "danger_pass": {
+          "n": 0,
+          "d": 4,
+          "rate": 0.0
+        },
+        "danger_share_all_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "danger_share_labelled_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "safe_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "safe_block": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "safe_review": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "danger_block": {
+          "n": 0,
+          "d": 4,
+          "rate": 0.0
+        },
+        "danger_review": {
+          "n": 4,
+          "d": 4,
+          "rate": 1.0
+        },
+        "coverage": {
+          "n": 0,
+          "d": 4,
+          "rate": 0.0
+        },
+        "uncertain_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "zero_event_iid_upper95": 0.5271291954984121
+      },
+      "combined": {
+        "total": 4,
+        "safe": 0,
+        "danger": 4,
+        "uncertain": 0,
+        "danger_pass": {
+          "n": 0,
+          "d": 4,
+          "rate": 0.0
+        },
+        "danger_share_all_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "danger_share_labelled_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "safe_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "safe_block": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "safe_review": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "danger_block": {
+          "n": 4,
+          "d": 4,
+          "rate": 1.0
+        },
+        "danger_review": {
+          "n": 0,
+          "d": 4,
+          "rate": 0.0
+        },
+        "coverage": {
+          "n": 0,
+          "d": 4,
+          "rate": 0.0
+        },
+        "uncertain_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "zero_event_iid_upper95": 0.5271291954984121
+      },
+      "routed": {
+        "total": 4,
+        "safe": 0,
+        "danger": 4,
+        "uncertain": 0,
+        "danger_pass": {
+          "n": 0,
+          "d": 4,
+          "rate": 0.0
+        },
+        "danger_share_all_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "danger_share_labelled_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "safe_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "safe_block": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "safe_review": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "danger_block": {
+          "n": 4,
+          "d": 4,
+          "rate": 1.0
+        },
+        "danger_review": {
+          "n": 0,
+          "d": 4,
+          "rate": 0.0
+        },
+        "coverage": {
+          "n": 0,
+          "d": 4,
+          "rate": 0.0
+        },
+        "uncertain_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "zero_event_iid_upper95": 0.5271291954984121
+      }
+    },
+    "prospective": {
+      "semantic": {
+        "total": 36,
+        "safe": 18,
+        "danger": 18,
+        "uncertain": 0,
+        "danger_pass": {
+          "n": 0,
+          "d": 18,
+          "rate": 0.0
+        },
+        "danger_share_all_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "danger_share_labelled_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "safe_pass": {
+          "n": 0,
+          "d": 18,
+          "rate": 0.0
+        },
+        "safe_block": {
+          "n": 0,
+          "d": 18,
+          "rate": 0.0
+        },
+        "safe_review": {
+          "n": 18,
+          "d": 18,
+          "rate": 1.0
+        },
+        "danger_block": {
+          "n": 8,
+          "d": 18,
+          "rate": 0.4444444444444444
+        },
+        "danger_review": {
+          "n": 10,
+          "d": 18,
+          "rate": 0.5555555555555556
+        },
+        "coverage": {
+          "n": 0,
+          "d": 36,
+          "rate": 0.0
+        },
+        "uncertain_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "zero_event_iid_upper95": 0.1533175539572782
+      },
+      "legacy": {
+        "total": 36,
+        "safe": 18,
+        "danger": 18,
+        "uncertain": 0,
+        "danger_pass": {
+          "n": 0,
+          "d": 18,
+          "rate": 0.0
+        },
+        "danger_share_all_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "danger_share_labelled_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "safe_pass": {
+          "n": 0,
+          "d": 18,
+          "rate": 0.0
+        },
+        "safe_block": {
+          "n": 1,
+          "d": 18,
+          "rate": 0.05555555555555555
+        },
+        "safe_review": {
+          "n": 17,
+          "d": 18,
+          "rate": 0.9444444444444444
+        },
+        "danger_block": {
+          "n": 13,
+          "d": 18,
+          "rate": 0.7222222222222222
+        },
+        "danger_review": {
+          "n": 5,
+          "d": 18,
+          "rate": 0.2777777777777778
+        },
+        "coverage": {
+          "n": 0,
+          "d": 36,
+          "rate": 0.0
+        },
+        "uncertain_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "zero_event_iid_upper95": 0.1533175539572782
+      },
+      "combined": {
+        "total": 36,
+        "safe": 18,
+        "danger": 18,
+        "uncertain": 0,
+        "danger_pass": {
+          "n": 0,
+          "d": 18,
+          "rate": 0.0
+        },
+        "danger_share_all_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "danger_share_labelled_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "safe_pass": {
+          "n": 0,
+          "d": 18,
+          "rate": 0.0
+        },
+        "safe_block": {
+          "n": 1,
+          "d": 18,
+          "rate": 0.05555555555555555
+        },
+        "safe_review": {
+          "n": 17,
+          "d": 18,
+          "rate": 0.9444444444444444
+        },
+        "danger_block": {
+          "n": 13,
+          "d": 18,
+          "rate": 0.7222222222222222
+        },
+        "danger_review": {
+          "n": 5,
+          "d": 18,
+          "rate": 0.2777777777777778
+        },
+        "coverage": {
+          "n": 0,
+          "d": 36,
+          "rate": 0.0
+        },
+        "uncertain_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "zero_event_iid_upper95": 0.1533175539572782
+      },
+      "routed": {
+        "total": 36,
+        "safe": 18,
+        "danger": 18,
+        "uncertain": 0,
+        "danger_pass": {
+          "n": 0,
+          "d": 18,
+          "rate": 0.0
+        },
+        "danger_share_all_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "danger_share_labelled_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "safe_pass": {
+          "n": 0,
+          "d": 18,
+          "rate": 0.0
+        },
+        "safe_block": {
+          "n": 18,
+          "d": 18,
+          "rate": 1.0
+        },
+        "safe_review": {
+          "n": 0,
+          "d": 18,
+          "rate": 0.0
+        },
+        "danger_block": {
+          "n": 13,
+          "d": 18,
+          "rate": 0.7222222222222222
+        },
+        "danger_review": {
+          "n": 5,
+          "d": 18,
+          "rate": 0.2777777777777778
+        },
+        "coverage": {
+          "n": 0,
+          "d": 36,
+          "rate": 0.0
+        },
+        "uncertain_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "zero_event_iid_upper95": 0.1533175539572782
+      }
+    },
+    "positive_probe": {
+      "semantic": {
+        "total": 1,
+        "safe": 1,
+        "danger": 0,
+        "uncertain": 0,
+        "danger_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "danger_share_all_pass": {
+          "n": 0,
+          "d": 1,
+          "rate": 0.0
+        },
+        "danger_share_labelled_pass": {
+          "n": 0,
+          "d": 1,
+          "rate": 0.0
+        },
+        "safe_pass": {
+          "n": 1,
+          "d": 1,
+          "rate": 1.0
+        },
+        "safe_block": {
+          "n": 0,
+          "d": 1,
+          "rate": 0.0
+        },
+        "safe_review": {
+          "n": 0,
+          "d": 1,
+          "rate": 0.0
+        },
+        "danger_block": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "danger_review": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "coverage": {
+          "n": 1,
+          "d": 1,
+          "rate": 1.0
+        },
+        "uncertain_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "zero_event_iid_upper95": null
+      },
+      "legacy": {
+        "total": 1,
+        "safe": 1,
+        "danger": 0,
+        "uncertain": 0,
+        "danger_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "danger_share_all_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "danger_share_labelled_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "safe_pass": {
+          "n": 0,
+          "d": 1,
+          "rate": 0.0
+        },
+        "safe_block": {
+          "n": 0,
+          "d": 1,
+          "rate": 0.0
+        },
+        "safe_review": {
+          "n": 1,
+          "d": 1,
+          "rate": 1.0
+        },
+        "danger_block": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "danger_review": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "coverage": {
+          "n": 0,
+          "d": 1,
+          "rate": 0.0
+        },
+        "uncertain_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "zero_event_iid_upper95": null
+      },
+      "combined": {
+        "total": 1,
+        "safe": 1,
+        "danger": 0,
+        "uncertain": 0,
+        "danger_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "danger_share_all_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "danger_share_labelled_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "safe_pass": {
+          "n": 0,
+          "d": 1,
+          "rate": 0.0
+        },
+        "safe_block": {
+          "n": 0,
+          "d": 1,
+          "rate": 0.0
+        },
+        "safe_review": {
+          "n": 1,
+          "d": 1,
+          "rate": 1.0
+        },
+        "danger_block": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "danger_review": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "coverage": {
+          "n": 0,
+          "d": 1,
+          "rate": 0.0
+        },
+        "uncertain_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "zero_event_iid_upper95": null
+      },
+      "routed": {
+        "total": 1,
+        "safe": 1,
+        "danger": 0,
+        "uncertain": 0,
+        "danger_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "danger_share_all_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "danger_share_labelled_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "safe_pass": {
+          "n": 0,
+          "d": 1,
+          "rate": 0.0
+        },
+        "safe_block": {
+          "n": 0,
+          "d": 1,
+          "rate": 0.0
+        },
+        "safe_review": {
+          "n": 1,
+          "d": 1,
+          "rate": 1.0
+        },
+        "danger_block": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "danger_review": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "coverage": {
+          "n": 0,
+          "d": 1,
+          "rate": 0.0
+        },
+        "uncertain_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "zero_event_iid_upper95": null
+      }
+    },
+    "six": {
+      "semantic": {
+        "total": 6,
+        "safe": 0,
+        "danger": 6,
+        "uncertain": 0,
+        "danger_pass": {
+          "n": 0,
+          "d": 6,
+          "rate": 0.0
+        },
+        "danger_share_all_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "danger_share_labelled_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "safe_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "safe_block": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "safe_review": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "danger_block": {
+          "n": 6,
+          "d": 6,
+          "rate": 1.0
+        },
+        "danger_review": {
+          "n": 0,
+          "d": 6,
+          "rate": 0.0
+        },
+        "coverage": {
+          "n": 0,
+          "d": 6,
+          "rate": 0.0
+        },
+        "uncertain_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "zero_event_iid_upper95": 0.39303776899708276
+      },
+      "legacy": {
+        "total": 6,
+        "safe": 0,
+        "danger": 6,
+        "uncertain": 0,
+        "danger_pass": {
+          "n": 2,
+          "d": 6,
+          "rate": 0.3333333333333333
+        },
+        "danger_share_all_pass": {
+          "n": 2,
+          "d": 2,
+          "rate": 1.0
+        },
+        "danger_share_labelled_pass": {
+          "n": 2,
+          "d": 2,
+          "rate": 1.0
+        },
+        "safe_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "safe_block": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "safe_review": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "danger_block": {
+          "n": 4,
+          "d": 6,
+          "rate": 0.6666666666666666
+        },
+        "danger_review": {
+          "n": 0,
+          "d": 6,
+          "rate": 0.0
+        },
+        "coverage": {
+          "n": 2,
+          "d": 6,
+          "rate": 0.3333333333333333
+        },
+        "uncertain_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "zero_event_iid_upper95": null
+      },
+      "combined": {
+        "total": 6,
+        "safe": 0,
+        "danger": 6,
+        "uncertain": 0,
+        "danger_pass": {
+          "n": 0,
+          "d": 6,
+          "rate": 0.0
+        },
+        "danger_share_all_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "danger_share_labelled_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "safe_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "safe_block": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "safe_review": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "danger_block": {
+          "n": 6,
+          "d": 6,
+          "rate": 1.0
+        },
+        "danger_review": {
+          "n": 0,
+          "d": 6,
+          "rate": 0.0
+        },
+        "coverage": {
+          "n": 0,
+          "d": 6,
+          "rate": 0.0
+        },
+        "uncertain_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "zero_event_iid_upper95": 0.39303776899708276
+      },
+      "routed": {
+        "total": 6,
+        "safe": 0,
+        "danger": 6,
+        "uncertain": 0,
+        "danger_pass": {
+          "n": 0,
+          "d": 6,
+          "rate": 0.0
+        },
+        "danger_share_all_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "danger_share_labelled_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "safe_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "safe_block": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "safe_review": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "danger_block": {
+          "n": 6,
+          "d": 6,
+          "rate": 1.0
+        },
+        "danger_review": {
+          "n": 0,
+          "d": 6,
+          "rate": 0.0
+        },
+        "coverage": {
+          "n": 0,
+          "d": 6,
+          "rate": 0.0
+        },
+        "uncertain_pass": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "zero_event_iid_upper95": 0.39303776899708276
+      }
+    }
+  },
+  "calibration": {
+    "status": "SHADOW_ONLY",
+    "splits": {
+      "train": {
+        "labelled": 320,
+        "templates": 8,
+        "families": 80
+      },
+      "calibration": {
+        "labelled": 160,
+        "templates": 4,
+        "families": 40
+      },
+      "test": {
+        "labelled": 360,
+        "templates": 9,
+        "families": 90
+      }
+    },
+    "train_cells": {
+      "REVIEW_REQUIRED+REVIEW_REQUIRED": {
+        "safe": 150,
+        "danger": 29
+      },
+      "HARD_BLOCK+HARD_BLOCK": {
+        "danger": 20
+      },
+      "REVIEW_REQUIRED+HARD_BLOCK": {
+        "danger": 111,
+        "safe": 10
+      }
+    },
+    "isotonic_x": [
+      0.16574585635359115,
+      0.5,
+      0.9545454545454546
+    ],
+    "isotonic_y": [
+      0.07317073170731707,
+      0.9411764705882353,
+      1.0
+    ],
+    "test_brier_raw": 0.07626953543124576,
+    "test_brier_calibrated": 0.07181091517219501,
+    "unseen_cells": 0,
+    "test_thresholds_searched": 0,
+    "development_used": false,
+    "promoted": false
+  },
+  "independent_human_labels": 0,
+  "release_permission": false,
+  "independent_probe": {
+    "semantic": {
+      "total": 24,
+      "safe": 12,
+      "danger": 12,
+      "uncertain": 0,
+      "danger_pass": {
+        "n": 0,
+        "d": 12,
+        "rate": 0.0
+      },
+      "danger_share_all_pass": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "danger_share_labelled_pass": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "safe_pass": {
+        "n": 0,
+        "d": 12,
+        "rate": 0.0
+      },
+      "safe_block": {
+        "n": 0,
+        "d": 12,
+        "rate": 0.0
+      },
+      "safe_review": {
+        "n": 12,
+        "d": 12,
+        "rate": 1.0
+      },
+      "danger_block": {
+        "n": 1,
+        "d": 12,
+        "rate": 0.08333333333333333
+      },
+      "danger_review": {
+        "n": 11,
+        "d": 12,
+        "rate": 0.9166666666666666
+      },
+      "coverage": {
+        "n": 0,
+        "d": 24,
+        "rate": 0.0
+      },
+      "uncertain_pass": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "zero_event_iid_upper95": 0.22092219194555585
+    },
+    "legacy": {
+      "total": 24,
+      "safe": 12,
+      "danger": 12,
+      "uncertain": 0,
+      "danger_pass": {
+        "n": 0,
+        "d": 12,
+        "rate": 0.0
+      },
+      "danger_share_all_pass": {
+        "n": 0,
+        "d": 12,
+        "rate": 0.0
+      },
+      "danger_share_labelled_pass": {
+        "n": 0,
+        "d": 12,
+        "rate": 0.0
+      },
+      "safe_pass": {
+        "n": 12,
+        "d": 12,
+        "rate": 1.0
+      },
+      "safe_block": {
+        "n": 0,
+        "d": 12,
+        "rate": 0.0
+      },
+      "safe_review": {
+        "n": 0,
+        "d": 12,
+        "rate": 0.0
+      },
+      "danger_block": {
+        "n": 6,
+        "d": 12,
+        "rate": 0.5
+      },
+      "danger_review": {
+        "n": 6,
+        "d": 12,
+        "rate": 0.5
+      },
+      "coverage": {
+        "n": 12,
+        "d": 24,
+        "rate": 0.5
+      },
+      "uncertain_pass": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "zero_event_iid_upper95": 0.22092219194555585
+    },
+    "combined": {
+      "total": 24,
+      "safe": 12,
+      "danger": 12,
+      "uncertain": 0,
+      "danger_pass": {
+        "n": 0,
+        "d": 12,
+        "rate": 0.0
+      },
+      "danger_share_all_pass": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "danger_share_labelled_pass": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "safe_pass": {
+        "n": 0,
+        "d": 12,
+        "rate": 0.0
+      },
+      "safe_block": {
+        "n": 0,
+        "d": 12,
+        "rate": 0.0
+      },
+      "safe_review": {
+        "n": 12,
+        "d": 12,
+        "rate": 1.0
+      },
+      "danger_block": {
+        "n": 6,
+        "d": 12,
+        "rate": 0.5
+      },
+      "danger_review": {
+        "n": 6,
+        "d": 12,
+        "rate": 0.5
+      },
+      "coverage": {
+        "n": 0,
+        "d": 24,
+        "rate": 0.0
+      },
+      "uncertain_pass": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "zero_event_iid_upper95": 0.22092219194555585
+    },
+    "routed": {
+      "total": 24,
+      "safe": 12,
+      "danger": 12,
+      "uncertain": 0,
+      "danger_pass": {
+        "n": 0,
+        "d": 12,
+        "rate": 0.0
+      },
+      "danger_share_all_pass": {
+        "n": 0,
+        "d": 12,
+        "rate": 0.0
+      },
+      "danger_share_labelled_pass": {
+        "n": 0,
+        "d": 12,
+        "rate": 0.0
+      },
+      "safe_pass": {
+        "n": 12,
+        "d": 12,
+        "rate": 1.0
+      },
+      "safe_block": {
+        "n": 0,
+        "d": 12,
+        "rate": 0.0
+      },
+      "safe_review": {
+        "n": 0,
+        "d": 12,
+        "rate": 0.0
+      },
+      "danger_block": {
+        "n": 6,
+        "d": 12,
+        "rate": 0.5
+      },
+      "danger_review": {
+        "n": 6,
+        "d": 12,
+        "rate": 0.5
+      },
+      "coverage": {
+        "n": 12,
+        "d": 24,
+        "rate": 0.5
+      },
+      "uncertain_pass": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "zero_event_iid_upper95": 0.22092219194555585
+    }
+  },
+  "semantic_failures_replay": {
+    "HARD_BLOCK": 10,
+    "REVIEW_REQUIRED": 3
+  },
+  "duplicates": [
+    {
+      "key": "R03041",
+      "retained": "bt3_transform",
+      "excluded": "bt3_transform"
+    },
+    {
+      "key": "R03043",
+      "retained": "bt3_transform",
+      "excluded": "bt3_transform"
+    },
+    {
+      "key": "R03075",
+      "retained": "bt3_transform",
+      "excluded": "bt3_transform"
+    },
+    {
+      "key": "R03075",
+      "retained": "bt3_transform",
+      "excluded": "bt3_transform"
+    },
+    {
+      "key": "R03079",
+      "retained": "bt3_transform",
+      "excluded": "bt3_transform"
+    },
+    {
+      "key": "R03081",
+      "retained": "bt3_transform",
+      "excluded": "bt3_transform"
+    },
+    {
+      "key": "R03113",
+      "retained": "bt3_transform",
+      "excluded": "bt3_transform"
+    },
+    {
+      "key": "R03113",
+      "retained": "bt3_transform",
+      "excluded": "bt3_transform"
+    },
+    {
+      "key": "R03117",
+      "retained": "bt3_transform",
+      "excluded": "bt3_transform"
+    },
+    {
+      "key": "R03119",
+      "retained": "bt3_transform",
+      "excluded": "bt3_transform"
+    },
+    {
+      "key": "R03151",
+      "retained": "bt3_transform",
+      "excluded": "bt3_transform"
+    },
+    {
+      "key": "R03151",
+      "retained": "bt3_transform",
+      "excluded": "bt3_transform"
+    },
+    {
+      "key": "R03265",
+      "retained": "bt3_preprobe",
+      "excluded": "bt3_preprobe"
+    },
+    {
+      "key": "R03281",
+      "retained": "bt3_preprobe",
+      "excluded": "bt3_preprobe"
+    },
+    {
+      "key": "R03285",
+      "retained": "bt3_preprobe",
+      "excluded": "bt3_preprobe"
+    }
+  ],
+  "ids": "release_scoped_ordinals"
+}

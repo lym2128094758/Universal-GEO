@@ -1,7 +1,7 @@
 # 当前主要阻塞
 
 <!-- review:start -->
-**GEO-CORE-BREAKTHROUGH-004-01 · 本地 07940e1**　BT004-B 正文、安全与工作台
+**GEO-CORE-BREAKTHROUGH-004-02 · 本地 9f0d675**　BT004-C 收益与低成本实验
 <!-- review:end -->
 
 ## GEO-CORE-BREAKTHROUGH-003 · V4-BT003.5

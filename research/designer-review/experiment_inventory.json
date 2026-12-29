@@ -1,5 +1,5 @@
 {
-  "latest": "历史开发题充分支持 3/96，另 152 族 1/304。独立题 4/200 出具证明，四处都包含参考答案。六项反例均阻断。",
+  "latest": "A 轮隔离回归 2113 项通过。B 轮历史 200 族 437 份新改稿均未获自动资格。浏览器 30 篇自然稿中 17 篇保存到隔离区。",
   "registry": "research/EXPERIMENT_REGISTRY.csv",
   "checkpoints": 242,
   "experiments": [
@@ -104,7 +104,8 @@
     "GEO-CORE-BREAKTHROUGH-003-14",
     "GEO-CORE-BREAKTHROUGH-003-15",
     "GEO-CORE-BREAKTHROUGH-003-16",
-    "GEO-CORE-BREAKTHROUGH-004-01"
+    "GEO-CORE-BREAKTHROUGH-004-01",
+    "GEO-CORE-BREAKTHROUGH-004-02"
   ],
   "scores": "research/review/mvp001/08_experiment_results.csv",
   "method": "research/review/mvp001/16_reproduction_guide.md"

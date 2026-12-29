@@ -1,12 +1,12 @@
 {
-  "stage": "GEO-CORE-BREAKTHROUGH-004-01",
-  "baseline": "本地 07940e1",
-  "progress": "[GEO-CORE-BREAKTHROUGH-004-01 · BT004-A 事实、原题与独立证据](research/review/core-breakthrough004/01.md)。历史开发题充分支持 3/96，另 152 族 1/304。独立题 4/200 出具证明，四处都包含参考答案。六项反例均阻断。",
-  "experiments": "历史开发题充分支持 3/96，另 152 族 1/304。独立题 4/200 出具证明，四处都包含参考答案。六项反例均阻断。",
+  "stage": "GEO-CORE-BREAKTHROUGH-004-02",
+  "baseline": "本地 9f0d675",
+  "progress": "[GEO-CORE-BREAKTHROUGH-004-02 · BT004-B 正文、安全与工作台](research/review/core-breakthrough004/02.md)。A 轮隔离回归 2113 项通过。B 轮历史 200 族 437 份新改稿均未获自动资格。浏览器 30 篇自然稿中 17 篇保存到隔离区。",
+  "experiments": "A 轮隔离回归 2113 项通过。B 轮历史 200 族 437 份新改稿均未获自动资格。浏览器 30 篇自然稿中 17 篇保存到隔离区。",
   "capabilities": "修复版独立编号，科研与生产权限分离。",
-  "failures": "参考串命中不代表语义正确。双模型稳定交集 12 题，一致 0。原型未取得。",
+  "failures": "危险直放 0/1521，安全误阻 165/1413。无自然稿真人批准。多轮实改只在受控文成立。",
   "cases": "全文、题面与回执仅限获授权本机。",
-  "open": "BT004-B 正文、安全与工作台",
+  "open": "BT004-C 收益与低成本实验",
   "modules": 6,
   "strategies": 18,
   "operations": 62
