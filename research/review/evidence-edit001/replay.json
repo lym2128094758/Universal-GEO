@@ -1,0 +1,40 @@
+{
+  "verified": 160,
+  "choices": 960,
+  "decision_drift": [],
+  "checked_prompts": 160,
+  "hidden_matches": 0,
+  "physical_answers": {
+    "complete": 520,
+    "incomplete": 7
+  },
+  "plans_open": 147,
+  "preview_after_plan": 67,
+  "human": 0,
+  "paid": 0,
+  "production": 0,
+  "independent": [
+    {
+      "other": "GEO",
+      "ci": [
+        -0.06875,
+        0.0
+      ],
+      "delta": -0.03125,
+      "wins": 1,
+      "losses": 6,
+      "p": 0.125
+    },
+    {
+      "other": "ORIGINAL",
+      "ci": [
+        -0.05625,
+        0.0
+      ],
+      "delta": -0.025,
+      "wins": 1,
+      "losses": 5,
+      "p": 0.21875
+    }
+  ]
+}

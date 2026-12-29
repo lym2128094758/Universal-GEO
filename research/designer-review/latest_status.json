@@ -1,12 +1,12 @@
 {
-  "stage": "GEO-REVIEW-001-00",
-  "baseline": "本地 a79c96d",
-  "progress": "[GEO-REVIEW-001-00 · 证据改稿与复核预注册](research/review/evidence-edit001/README.md)。复算旧 91 篇实改和 87 对完整回答，固定 160 个新题名和六路比较。",
-  "experiments": "复算旧 91 篇实改和 87 对完整回答，固定 160 个新题名和六路比较。",
+  "stage": "GEO-REVIEW-001-01",
+  "baseline": "本地 d6b0e0f",
+  "progress": "[GEO-REVIEW-001-01 · 工作台、独立对照与实库验收](research/review/evidence-edit001/01.md)。工作台与本机试稿已接通。160 篇推荐预览严格引用 27 篇，原稿 31 篇，普通 GEO 预览 32 篇。2375 项回归通过。",
+  "experiments": "工作台与本机试稿已接通。160 篇推荐预览严格引用 27 篇，原稿 31 篇，普通 GEO 预览 32 篇。2375 项回归通过。",
   "capabilities": "证据来源与审批权限分离，实改和回退稿分别计数。",
-  "failures": "研究样本并非真实客户数据，未获真人判断。",
+  "failures": "仅供人工复核。新增推荐 67 篇均为分段，未证明引用提升，无自动留用、真人或商业平台验收。",
   "cases": "全文、题面与回执仅限获授权本机。",
-  "open": "工作台、独立对照与实库验收",
+  "open": "按验收缺口排期。",
   "modules": 6,
   "strategies": 18,
   "operations": 62

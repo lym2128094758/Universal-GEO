@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import json
+import re
+from collections import Counter
 
 from sqlalchemy import text as sql
 
@@ -15,12 +17,15 @@ from .bt5_safety import assess
 from .bt5_web import change_items, parse_response, review_items
 from .engine_delivery import reviewer
 from .engine_v3_api import active
+from .engine_v3_guard import LABELS
 from .engine_v3_lab import stops
 from .engine_v4 import compile_slot
+from .review001 import alternatives, recommend, warnings
 from .store import Conflict
 
 FIELDS = {
     "optimize": set(),
+    "evidence_options": set(),
     "local_generation": {"confirm"},
     "web_instruction": {"slot"},
     "paste_web": {"raw", "slot"},
@@ -87,12 +92,66 @@ def _check(source, text, qs, vetoes=None):
     if vetoes is None:
         vetoes = _vetoes(source, qs)
     key = "".join(text.split())
-    if text != source and key in vetoes:
+    # Ignore presentation labels only for the existing, fully bound extractive
+    # Q/A format. All legacy, semantic and operation gates still see the raw text.
+    protected_view = text
+    if "问：" in text:
+
+        def exact_qa(match):
+            question, sentence = match.groups()
+            if (
+                question in qs
+                and source.count(sentence) == 1
+                and sentence.endswith("。")
+            ):
+                return sentence
+            return match[0]
+
+        projected = re.sub(r"(?m)^问：([^\n]+)\n答：([^\n]+)$", exact_qa, text)
+        if projected.replace("\n", "") == source.replace("\n", ""):
+            protected_view = projected
+    labels = tuple(
+        LABELS[key] for key in ("summary", "section", "title", "readability")
+    )
+    known = (*labels, LABELS["bullet"])
+    if any(label in text for label in known) and not any(
+        label in source for label in known
+    ):
+        # Compare complete sentences including punctuation, not just numbers.
+        # This projection is used solely for the additional clause alert.
+        without_bullet = re.sub(
+            r"(?m)^" + re.escape(LABELS["bullet"]) + r"\r?\n- (?=[^\r\n])",
+            "",
+            text,
+        )
+        without_labels = re.sub(
+            r"(?m)^(?:" + "|".join(map(re.escape, labels)) + r")\r?\n(?=[^\r\n])",
+            "",
+            without_bullet,
+        )
+
+        def complete_units(body):
+            units = re.findall(r"[^。！？\r\n]+[。！？]", body)
+            if "".join(units) != body.replace("\n", "").replace("\r", ""):
+                return None
+            return Counter(units)
+
+        units = complete_units(source)
+        if units and units == complete_units(without_labels):
+            protected_view = without_labels
+    notes = warnings(source, protected_view)
+    result["clause_alerts"] = notes
+    denied = text != source and key in vetoes
+    if denied or notes:
         result = {
             **result,
             "state": "HARD_BLOCK",
             "reviewable": False,
-            "reasons": [*result["reasons"], "OPERATION_VETO", *vetoes[key]],
+            "reasons": [
+                *result["reasons"],
+                *(["OPERATION_VETO", *vetoes[key]] if denied else []),
+                *(a["code"] for a in notes),
+            ],
             "dimensions": {
                 **result["dimensions"],
                 "technical": "EXPLICIT_BLOCK",
@@ -118,6 +177,27 @@ def _check(source, text, qs, vetoes=None):
     }
 
 
+def evidence_options(source, questions):
+    offered = {}
+    plans = alternatives(source, questions)
+    vetoes = _vetoes(source, questions) if plans else {}
+    for method in ("MOVE", "FOCUS"):
+        if method not in plans:
+            continue
+        row = plans[method]
+        outcome = _check(source, row["text"], questions, vetoes)
+        offered[method] = {
+            **outcome,
+            "mechanism": method,
+            "spans": [row["range"]],
+            "evidence": [{"text": row["quote"]}],
+            "matches": row["positions"],
+            "binding": row["binding"],
+            "reviewable": outcome["state"] == "REVIEW_REQUIRED",
+        }
+    return {"options": offered, "suggestion": recommend(offered), **HOLD}
+
+
 def _prepare(plan, p):
     s = plan["retained"]
     qs = plan["queries"]
@@ -137,6 +217,8 @@ def _prepare(plan, p):
     opts = {"mode": p["mode"], "selection": p["selection"]}
     if action == "past_reviews":
         return None
+    if action == "evidence_options":
+        return evidence_options(s, qs)
     if action == "optimize":
         graph = analyze(s, qs, article_id=plan["name"])
         compiled = compile_instruction(s, qs, graph, **opts)

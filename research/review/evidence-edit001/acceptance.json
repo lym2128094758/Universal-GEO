@@ -1,0 +1,85 @@
+{
+  "special": "GEO-REVIEW-001",
+  "decision": "supervised_preview_only",
+  "primary_improvement_proven": false,
+  "paid": 0,
+  "training": 0,
+  "human": 0,
+  "production_writes": 0,
+  "automatic_retention": 0,
+  "checks": {
+    "cells": 2880,
+    "desk": {
+      "n": 160,
+      "markup": 4,
+      "opened": 147,
+      "available": 70,
+      "multiple": 26,
+      "options": 275,
+      "blocked": 151,
+      "rechecked": 275
+    },
+    "changed": 67,
+    "history": 3352,
+    "lead": 18,
+    "verified": true
+  },
+  "corruption_rejected": 9,
+  "gui_options": 5,
+  "browser": {
+    "case_groups": [
+      39,
+      3
+    ],
+    "events": 213,
+    "errors": 0,
+    "external": 0,
+    "offline": {
+      "cases": 67,
+      "ballot_pages": 28,
+      "practice": 2,
+      "real_responses": 0,
+      "errors": [],
+      "external": []
+    }
+  },
+  "regression": [
+    {
+      "stage": "01",
+      "passed": 2361,
+      "baseline": 2320,
+      "new": 41,
+      "failed": 0,
+      "errors": 0,
+      "missing": 0,
+      "skipped": 0,
+      "duplicates": 0,
+      "source_files": 11
+    },
+    {
+      "stage": "02",
+      "passed": 2367,
+      "baseline": 2320,
+      "new": 47,
+      "failed": 0,
+      "errors": 0,
+      "missing": 0,
+      "skipped": 0,
+      "duplicates": 0,
+      "source_files": 11
+    },
+    {
+      "stage": "03",
+      "passed": 2375,
+      "baseline": 2320,
+      "new": 55,
+      "failed": 0,
+      "errors": 0,
+      "missing": 0,
+      "skipped": 0,
+      "duplicates": 0,
+      "source_files": 13
+    }
+  ],
+  "pre_registration": "00.md"
+}

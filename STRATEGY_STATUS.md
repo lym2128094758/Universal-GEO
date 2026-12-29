@@ -1,7 +1,7 @@
 # 策略与原子操作状态
 
 <!-- review:start -->
-**GEO-REVIEW-001-00 · 本地 a79c96d**　证据来源与审批权限分离，实改和回退稿分别计数。
+**GEO-REVIEW-001-01 · 本地 d6b0e0f**　证据来源与审批权限分离，实改和回退稿分别计数。
 <!-- review:end -->
 
 ## GEO-CORE-BREAKTHROUGH-003 · V4-BT003.5

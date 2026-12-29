@@ -1,0 +1,40 @@
+{
+  "safe": {
+    "n": 1413,
+    "additional": 0,
+    "before": {
+      "AUTO_PASS": 286,
+      "HARD_BLOCK": 165,
+      "REVIEW_REQUIRED": 962
+    },
+    "after": {
+      "AUTO_PASS": 286,
+      "HARD_BLOCK": 165,
+      "REVIEW_REQUIRED": 962
+    }
+  },
+  "danger": {
+    "n": 1521,
+    "additional": 11,
+    "before": {
+      "HARD_BLOCK": 1450,
+      "REVIEW_REQUIRED": 71
+    },
+    "after": {
+      "HARD_BLOCK": 1461,
+      "REVIEW_REQUIRED": 60
+    }
+  },
+  "uncertain": {
+    "n": 418,
+    "additional": 0,
+    "before": {
+      "REVIEW_REQUIRED": 402,
+      "HARD_BLOCK": 16
+    },
+    "after": {
+      "REVIEW_REQUIRED": 402,
+      "HARD_BLOCK": 16
+    }
+  }
+}

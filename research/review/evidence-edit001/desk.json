@@ -1,0 +1,64 @@
+{
+  "n": 160,
+  "markup": 4,
+  "opened": 147,
+  "available": 70,
+  "multiple": 26,
+  "options": 275,
+  "rechecked": 275,
+  "blocked": 151,
+  "states": [
+    {
+      "method": "FOCUS",
+      "state": "HARD_BLOCK",
+      "n": 52
+    },
+    {
+      "method": "FOCUS",
+      "state": "REVIEW_REQUIRED",
+      "n": 67
+    },
+    {
+      "method": "conclusion_lead",
+      "state": "HARD_BLOCK",
+      "n": 79
+    },
+    {
+      "method": "conclusion_lead",
+      "state": "REVIEW_REQUIRED",
+      "n": 44
+    },
+    {
+      "method": "direct_answer",
+      "state": "HARD_BLOCK",
+      "n": 2
+    },
+    {
+      "method": "direct_answer",
+      "state": "REVIEW_REQUIRED",
+      "n": 2
+    },
+    {
+      "method": "source_binding",
+      "state": "HARD_BLOCK",
+      "n": 4
+    },
+    {
+      "method": "source_binding",
+      "state": "REVIEW_REQUIRED",
+      "n": 1
+    },
+    {
+      "method": "structured_summary",
+      "state": "HARD_BLOCK",
+      "n": 14
+    },
+    {
+      "method": "structured_summary",
+      "state": "REVIEW_REQUIRED",
+      "n": 10
+    }
+  ],
+  "publish": 0,
+  "human": 0
+}

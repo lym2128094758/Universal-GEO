@@ -1,7 +1,7 @@
 # Universal GEO 总设计师报告
 
 <!-- review:start -->
-**GEO-REVIEW-001-00 · 本地 a79c96d**　[GEO-REVIEW-001-00 · 证据改稿与复核预注册](research/review/evidence-edit001/README.md)。复算旧 91 篇实改和 87 对完整回答，固定 160 个新题名和六路比较。
+**GEO-REVIEW-001-01 · 本地 d6b0e0f**　[GEO-REVIEW-001-01 · 工作台、独立对照与实库验收](research/review/evidence-edit001/01.md)。工作台与本机试稿已接通。160 篇推荐预览严格引用 27 篇，原稿 31 篇，普通 GEO 预览 32 篇。2375 项回归通过。
 <!-- review:end -->
 
 ## GEO-CORE-BREAKTHROUGH-003 · V4-BT003.5

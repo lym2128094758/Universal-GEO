@@ -1,0 +1,34 @@
+{
+  "control-cache": {
+    "attempts": 161,
+    "unique_scored": 160,
+    "status": {
+      "complete": 158,
+      "incomplete": 2,
+      "unavailable": 1
+    },
+    "finish": {
+      "stop": 158,
+      "length": 2,
+      "None": 1
+    },
+    "prompt": 83895,
+    "completion": 27417,
+    "total": 111312
+  },
+  "answers": {
+    "attempts": 527,
+    "unique_scored": 527,
+    "status": {
+      "complete": 520,
+      "incomplete": 7
+    },
+    "finish": {
+      "stop": 520,
+      "length": 7
+    },
+    "prompt": 196478,
+    "completion": 48495,
+    "total": 244973
+  }
+}
