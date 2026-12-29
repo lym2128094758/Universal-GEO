@@ -1,0 +1,7 @@
+model,origin,positions,requests,input,output,seconds,unparsed_requests
+qwen25_15b,fix10,25,22,7325,1697,34.093,0
+qwen25_15b,prior_grid,19,8,2681,480,3.453,0
+qwen25_15b,prior_r1,214,71,23540,5548,53.846,4
+qwen3_8b,fix10,29,24,7605,1428,68.952,0
+qwen3_8b,prior_grid,15,6,1891,305,31.093,0
+qwen3_8b,prior_r1,214,71,22333,3526,123.964,0
