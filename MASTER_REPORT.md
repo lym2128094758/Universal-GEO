@@ -1,7 +1,7 @@
 # Universal GEO 总设计师报告
 
 <!-- review:start -->
-**GEO-CORE-BREAKTHROUGH-002-00 · 本地 ed92081**　[GEO-CORE-BREAKTHROUGH-002-00 · 核对工程及完整任务书](research/review/core-breakthrough002/README.md)。已完整核对任务书，本机基线 ed92081、公开基线 d0fca36，冻结 1883 个历史测试标识。
+**GEO-CORE-BREAKTHROUGH-002-01 · 本地 7fa05ad**　[GEO-CORE-BREAKTHROUGH-002-01 · 历史结果及候选身份审计](research/review/core-breakthrough002/01.md)。原始 300 族与 11063 个计分位置复算一致。旧同池短答误回退 12 族，历史自然首题 22→26。
 <!-- review:end -->
 
 ## GEO-V4-FIX-001

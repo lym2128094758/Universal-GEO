@@ -1,12 +1,12 @@
 {
-  "stage": "GEO-CORE-BREAKTHROUGH-002-00",
-  "baseline": "本地 ed92081",
-  "progress": "[GEO-CORE-BREAKTHROUGH-002-00 · 核对工程及完整任务书](research/review/core-breakthrough002/README.md)。已完整核对任务书，本机基线 ed92081、公开基线 d0fca36，冻结 1883 个历史测试标识。",
-  "experiments": "已完整核对任务书，本机基线 ed92081、公开基线 d0fca36，冻结 1883 个历史测试标识。",
+  "stage": "GEO-CORE-BREAKTHROUGH-002-01",
+  "baseline": "本地 7fa05ad",
+  "progress": "[GEO-CORE-BREAKTHROUGH-002-01 · 历史结果及候选身份审计](research/review/core-breakthrough002/01.md)。原始 300 族与 11063 个计分位置复算一致。旧同池短答误回退 12 族，历史自然首题 22→26。",
+  "experiments": "原始 300 族与 11063 个计分位置复算一致。旧同池短答误回退 12 族，历史自然首题 22→26。",
   "capabilities": "修复版独立编号，科研与生产权限分离。",
-  "failures": "候选身份与 B9 先做旧证据复算，独立效果另用新样本。",
+  "failures": "只改对照身份查找。冻结历史 B1 与 B8 主比较不变，勘误属事后分析。",
   "cases": "全文、题面与回执仅限获授权本机。",
-  "open": "历史结果及候选身份审计",
+  "open": "B9排序模型独立复验",
   "modules": 6,
   "strategies": 18,
   "operations": 62

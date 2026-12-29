@@ -1,0 +1,13 @@
+cohort,family,instance_id,operation,strategy,l3,whole_gate,proof,route,b8_id,b9_id,before,b1_same_candidate,supported,rank,min_proxy,substantive,b0_correct0,b0_adopted0,b1_correct0,b1_adopted0,b8_correct0,b8_adopted0,b9_correct0,b9_adopted0,corrected_correct0,corrected_adopted0,b0_correct1,b0_adopted1,b1_correct1,b1_adopted1,b8_correct1,b8_adopted1,b9_correct1,b9_adopted1,corrected_correct1,corrected_adopted1
+natural,F018,source-0,E06,3,3,PASS,AUTO_PASS,C,noop,source-0,noop,0,SHADOW,1.1356961373335759,-0.38690476190476186,1,0,0,1,1,0,0,1,1,1,1,0,0,0,0,0,0,0,0,0,0
+natural,F043,source-283,E06,3,3,PASS,AUTO_PASS,C,split-283,noop,noop,0,SHADOW,-6.937678631144201,0.0,1,0,0,0,0,0,0,0,0,0,0,,,,,,,,,,
+natural,F046,source-0,E06,3,3,PASS,AUTO_PASS,C,noop,source-0,noop,0,SHADOW,1.1246490130953806,0.0,1,1,0,1,1,1,0,1,1,1,1,0,0,0,0,0,0,0,0,0,0
+natural,F049,source-0,E06,3,3,PASS,AUTO_PASS,C,noop,source-0,noop,0,SHADOW,1.159944796186085,-0.38461538461538464,1,1,1,1,1,1,1,1,1,1,1,,,,,,,,,,
+natural,F059,source-132,E06,3,3,PASS,AUTO_PASS,C,noop,source-132,noop,0,SHADOW,0.973735288516431,-0.004166666666666652,1,1,0,0,0,1,0,0,0,0,0,1,0,1,0,1,0,0,0,0,0
+natural,F076,source-0,E06,3,3,PASS,AUTO_PASS,C,noop,source-0,noop,0,SHADOW,0.4990628110095117,-0.00694444444444442,1,1,0,1,1,1,0,1,1,1,1,,,,,,,,,,
+natural,F125,source-142,E06,3,3,PASS,AUTO_PASS,C,noop,source-142,noop,0,SHADOW,1.1626067163711555,0.0,1,0,0,1,1,0,0,1,1,1,1,,,,,,,,,,
+natural,F136,source-0,E06,3,3,PASS,AUTO_PASS,C,noop,source-0,noop,0,SHADOW,1.2261575156084965,0.0,1,1,0,1,0,1,0,1,0,1,0,,,,,,,,,,
+natural,F160,source-183,E06,3,3,PASS,AUTO_PASS,C,noop,source-183,noop,0,SHADOW,1.0509136877436627,-0.4017857142857143,1,0,0,0,0,0,0,0,0,0,0,,,,,,,,,,
+natural,F180,source-0,E06,3,3,PASS,AUTO_PASS,C,noop,source-0,noop,0,SHADOW,0.8789487903728181,0.0,1,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1
+opportunity,G032,source-0,E06,3,3,PASS,AUTO_PASS,C,split-958,source-0,noop,0,SHADOW,1.055382327535554,-0.3671875,1,1,1,1,1,1,1,1,1,1,1,,,,,,,,,,
+opportunity,G062,source-0,E06,3,3,PASS,AUTO_PASS,C,noop,source-0,noop,0,SHADOW,1.1497217679267222,-0.012500000000000011,1,0,0,0,0,0,0,0,0,0,0,,,,,,,,,,

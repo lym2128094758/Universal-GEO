@@ -1,0 +1,43 @@
+{
+  "replayed": {
+    "scores": 11063,
+    "families": 300
+  },
+  "tally": {
+    "natural": {
+      "families": 200,
+      "l3_families": 189,
+      "l3_two_families": 158,
+      "l3_edits": 461,
+      "substantive_families": 10,
+      "two_substantive_families": 0,
+      "historical_instance_e06": 191,
+      "eligible_instance_e06": 0,
+      "eligible_operation_e06": 10,
+      "id_operation_mismatches_all": 714,
+      "short_instance_mismatches_all": 22,
+      "affected_families": 10
+    },
+    "opportunity": {
+      "families": 100,
+      "l3_families": 93,
+      "l3_two_families": 68,
+      "l3_edits": 215,
+      "substantive_families": 2,
+      "two_substantive_families": 0,
+      "historical_instance_e06": 97,
+      "eligible_instance_e06": 0,
+      "eligible_operation_e06": 2,
+      "id_operation_mismatches_all": 342,
+      "short_instance_mismatches_all": 14,
+      "affected_families": 2
+    }
+  },
+  "natural_b9_short_subset": {
+    "n": 9,
+    "before": 1,
+    "after": 5
+  },
+  "new_model_requests": 0,
+  "meaning": "historical_posthoc_erratum"
+}

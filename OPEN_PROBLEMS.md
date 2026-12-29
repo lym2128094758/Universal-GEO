@@ -1,7 +1,7 @@
 # 当前主要阻塞
 
 <!-- review:start -->
-**GEO-CORE-BREAKTHROUGH-002-00 · 本地 ed92081**　历史结果及候选身份审计
+**GEO-CORE-BREAKTHROUGH-002-01 · 本地 7fa05ad**　B9排序模型独立复验
 <!-- review:end -->
 
 ## GEO-V4-FIX-001 剩余问题

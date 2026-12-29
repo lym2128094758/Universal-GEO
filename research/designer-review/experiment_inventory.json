@@ -1,5 +1,5 @@
 {
-  "latest": "已完整核对任务书，本机基线 ed92081、公开基线 d0fca36，冻结 1883 个历史测试标识。",
+  "latest": "原始 300 族与 11063 个计分位置复算一致。旧同池短答误回退 12 族，历史自然首题 22→26。",
   "registry": "research/EXPERIMENT_REGISTRY.csv",
   "checkpoints": 242,
   "experiments": [
@@ -71,7 +71,8 @@
     "GEO-V4-FIX-001-11",
     "GEO-V4-FIX-001-12",
     "GEO-V4-FIX-001-13",
-    "GEO-V4-FIX-001-14"
+    "GEO-V4-FIX-001-14",
+    "GEO-CORE-BREAKTHROUGH-002-01"
   ],
   "scores": "research/review/mvp001/08_experiment_results.csv",
   "method": "research/review/mvp001/16_reproduction_guide.md"

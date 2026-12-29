@@ -1,7 +1,7 @@
 # 失败与不显著结果
 
 <!-- review:start -->
-**GEO-CORE-BREAKTHROUGH-002-00 · 本地 ed92081**　候选身份与 B9 先做旧证据复算，独立效果另用新样本。
+**GEO-CORE-BREAKTHROUGH-002-01 · 本地 7fa05ad**　只改对照身份查找。冻结历史 B1 与 B8 主比较不变，勘误属事后分析。
 <!-- review:end -->
 
 |观察|可复查的证据|边界|
