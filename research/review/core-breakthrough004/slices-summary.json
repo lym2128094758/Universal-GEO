@@ -1,0 +1,181 @@
+{
+  "engines": [
+    "GE-01",
+    "GE-02",
+    "GE-03",
+    "GE-04",
+    "GE-05",
+    "GE-06"
+  ],
+  "budgets": [
+    120,
+    256,
+    512,
+    1024,
+    2048
+  ],
+  "cutters": [
+    "fixed",
+    "window",
+    "paragraph",
+    "heading",
+    "semantic"
+  ],
+  "families": 200,
+  "selected": 19,
+  "positions": 10950,
+  "engine_positions": 18240,
+  "bge": {
+    "model": "gpahal/bge-m3-onnx-int8",
+    "version_source": "scripts.bt2_environment.REVISION",
+    "integrity": "checked against the frozen local V4 manifest"
+  },
+  "embeddings": 7334,
+  "legacy": {
+    "families": [
+      "F002",
+      "F004",
+      "F007",
+      "F008"
+    ],
+    "positions": 1216,
+    "dense_strings": 32,
+    "paired": {
+      "improved": 11,
+      "lost": 13,
+      "tied": 584,
+      "missing": 0,
+      "opposite_lexical": 0
+    },
+    "primary": {
+      "GE-01": {
+        "improved": 0,
+        "lost": 1,
+        "tied": 39,
+        "missing": 0,
+        "opposite_lexical": 0
+      },
+      "GE-02": {
+        "improved": 1,
+        "lost": 0,
+        "tied": 39,
+        "missing": 0,
+        "opposite_lexical": 0
+      },
+      "GE-03": {
+        "improved": 3,
+        "lost": 2,
+        "tied": 35,
+        "missing": 0,
+        "opposite_lexical": 0
+      },
+      "GE-04": {
+        "improved": 1,
+        "lost": 2,
+        "tied": 37,
+        "missing": 0,
+        "opposite_lexical": 0
+      },
+      "GE-05": {
+        "improved": 1,
+        "lost": 0,
+        "tied": 39,
+        "missing": 0,
+        "opposite_lexical": 0
+      },
+      "GE-06": {
+        "improved": 1,
+        "lost": 0,
+        "tied": 39,
+        "missing": 0,
+        "opposite_lexical": 0
+      },
+      "RRF": {
+        "improved": 3,
+        "lost": 0,
+        "tied": 37,
+        "missing": 0,
+        "opposite_lexical": 0
+      }
+    },
+    "answer_attempts": 16,
+    "verified": 16,
+    "unique_prompts_per_model": 11,
+    "quotes": {
+      "qwen3_8b/GE-02/normal/original": {
+        "n": 2,
+        "parsed": 2,
+        "abstain": 0,
+        "literal": 2,
+        "target_quote": 2,
+        "answer_in_target_quote": 1,
+        "wrong_reference": 0
+      },
+      "qwen3_8b/GE-02/normal/new": {
+        "n": 2,
+        "parsed": 2,
+        "abstain": 0,
+        "literal": 2,
+        "target_quote": 2,
+        "answer_in_target_quote": 1,
+        "wrong_reference": 0
+      },
+      "qwen25_15b/GE-02/normal/original": {
+        "n": 2,
+        "parsed": 2,
+        "abstain": 0,
+        "literal": 1,
+        "target_quote": 1,
+        "answer_in_target_quote": 0,
+        "wrong_reference": 1
+      },
+      "qwen25_15b/GE-02/full/original": {
+        "n": 2,
+        "parsed": 2,
+        "abstain": 0,
+        "literal": 2,
+        "target_quote": 2,
+        "answer_in_target_quote": 1,
+        "wrong_reference": 0
+      },
+      "qwen25_15b/GE-04/normal/original": {
+        "n": 2,
+        "parsed": 2,
+        "abstain": 0,
+        "literal": 1,
+        "target_quote": 1,
+        "answer_in_target_quote": 0,
+        "wrong_reference": 1
+      },
+      "qwen25_15b/GE-02/normal/new": {
+        "n": 2,
+        "parsed": 2,
+        "abstain": 0,
+        "literal": 2,
+        "target_quote": 2,
+        "answer_in_target_quote": 1,
+        "wrong_reference": 0
+      },
+      "qwen25_15b/GE-02/full/new": {
+        "n": 2,
+        "parsed": 2,
+        "abstain": 0,
+        "literal": 2,
+        "target_quote": 2,
+        "answer_in_target_quote": 1,
+        "wrong_reference": 0
+      },
+      "qwen25_15b/GE-04/normal/new": {
+        "n": 2,
+        "parsed": 2,
+        "abstain": 0,
+        "literal": 1,
+        "target_quote": 1,
+        "answer_in_target_quote": 1,
+        "wrong_reference": 1
+      }
+    }
+  },
+  "new_generation_calls": 0,
+  "production": false
+}

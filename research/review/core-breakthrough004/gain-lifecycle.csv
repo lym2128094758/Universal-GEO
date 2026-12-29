@@ -1,0 +1,4 @@
+operation,scope,runs,win,loss,tie,production_update
+seam,BT003 historical qualified first question,640,61,23,556,False
+bind_block,BT003 historical qualified first question,24,2,0,22,False
+E06,BT003 historical qualified first question,12,4,0,8,False

@@ -344,3 +344,4 @@ GEO-CORE-BREAKTHROUGH-003-15,review/core-breakthrough003/15.md,scripts/geo_revie
 GEO-CORE-BREAKTHROUGH-003-16,review/core-breakthrough003/16.md,scripts/geo_review.py,隔离全量 2062 项通过，原 1928 项全部保留。99/200 族有合格实质候选，19 选改，24 篇自然工作台稿 0 签审。,本机隔离,python -m pytest -q tests/unit/test_geo_review.py
 GEO-CORE-BREAKTHROUGH-004-01,review/core-breakthrough004/01.md,scripts/bt4_local.py,历史开发题充分支持 3/96，另 152 族 1/304。独立题 4/200 出具证明，四处都包含参考答案。六项反例均阻断。,本机隔离,python -m pytest -q tests/unit/test_bt4_semantics.py
 GEO-CORE-BREAKTHROUGH-004-02,review/core-breakthrough004/02.md,scripts/bt4_matrix.py,A 轮隔离回归 2113 项通过。B 轮历史 200 族 437 份新改稿均未获自动资格。浏览器 30 篇自然稿中 17 篇保存到隔离区。,本机隔离,python -m pytest -q tests/unit/test_bt4_edit_operations.py
+GEO-CORE-BREAKTHROUGH-004-03,review/core-breakthrough004/03.md,scripts/bt4_citations.py,历史 300 族最低成本分段首题严格引用 51 次，未被新模型超过。独立 100 族各臂最终均保留原稿。,本机隔离,python -m pytest -q tests/unit/test_bt4_gain.py

@@ -1,0 +1,253 @@
+{
+  "production_update": false,
+  "graph": {
+    "S0_LATENT_PATTERN": [
+      "S1_HYPOTHESIS"
+    ],
+    "S1_HYPOTHESIS": [
+      "S2_CANDIDATE_DSL"
+    ],
+    "S2_CANDIDATE_DSL": [
+      "S3_NOVELTY_AUDIT"
+    ],
+    "S3_NOVELTY_AUDIT": [
+      "S12_RETIRED_NEGATIVE",
+      "S4_OFFLINE_L1"
+    ],
+    "S4_OFFLINE_L1": [
+      "S12_RETIRED_NEGATIVE",
+      "S5_SIM_RAG_L2"
+    ],
+    "S5_SIM_RAG_L2": [
+      "S12_RETIRED_NEGATIVE",
+      "S6_LIVE_RCT_L3"
+    ],
+    "S6_LIVE_RCT_L3": [
+      "S12_RETIRED_NEGATIVE",
+      "S7_CONDITIONAL_CANARY"
+    ],
+    "S7_CONDITIONAL_CANARY": [
+      "S11_REVERIFY_OR_REVISE",
+      "S8_PRODUCTION"
+    ],
+    "S8_PRODUCTION": [
+      "S9_MONITORING"
+    ],
+    "S9_MONITORING": [
+      "S10_DECAY_ALERT"
+    ],
+    "S10_DECAY_ALERT": [
+      "S11_REVERIFY_OR_REVISE"
+    ],
+    "S11_REVERIFY_OR_REVISE": [
+      "S12_RETIRED_NEGATIVE",
+      "S13_DORMANT_ARCHIVE",
+      "S7_CONDITIONAL_CANARY",
+      "S8_PRODUCTION"
+    ],
+    "S12_RETIRED_NEGATIVE": [],
+    "S13_DORMANT_ARCHIVE": [
+      "S5_SIM_RAG_L2"
+    ]
+  },
+  "simulation_review": {
+    "scope": "simulation only",
+    "age_days": 31,
+    "ttl_days": 30,
+    "observed_version": "v2",
+    "expected_version": "v1",
+    "runs": 4,
+    "distribution": {
+      "1": 1,
+      "0": 1,
+      "-1": 2
+    },
+    "negative": 2,
+    "incidents": 1,
+    "reasons": [
+      "ttl",
+      "version",
+      "safety",
+      "drift",
+      "negative_feedback"
+    ],
+    "pause_recommended": true,
+    "review_required": true,
+    "production_update": false
+  },
+  "simulation_rollback": {
+    "from_model": "v2",
+    "to_model": "v1",
+    "old_weight": 0.6,
+    "restored_weight": 0.4,
+    "actor": "simulated-reviewer",
+    "production_update": false
+  },
+  "scenarios": [
+    {
+      "method": "CUSUM",
+      "scenario": "reversal",
+      "n": 120,
+      "false_alarm_rate": 0.025,
+      "detected": 120,
+      "mean_delay": 1.45,
+      "recovered": 120,
+      "mean_recovery": 0.2,
+      "mean_switches": 22.341666666666665
+    },
+    {
+      "method": "CUSUM",
+      "scenario": "gradual",
+      "n": 120,
+      "false_alarm_rate": 0.03333333333333333,
+      "detected": 120,
+      "mean_delay": 13.1,
+      "recovered": 120,
+      "mean_recovery": 0.11666666666666667,
+      "mean_switches": 10.233333333333333
+    },
+    {
+      "method": "CUSUM",
+      "scenario": "stable",
+      "n": 120,
+      "false_alarm_rate": 0.16666666666666666,
+      "detected": null,
+      "mean_delay": null,
+      "recovered": null,
+      "mean_recovery": null,
+      "mean_switches": 0.35
+    },
+    {
+      "method": "EWMA",
+      "scenario": "reversal",
+      "n": 120,
+      "false_alarm_rate": 0,
+      "detected": 120,
+      "mean_delay": 1.5333333333333334,
+      "recovered": 120,
+      "mean_recovery": 2.933333333333333,
+      "mean_switches": 2.1333333333333333
+    },
+    {
+      "method": "EWMA",
+      "scenario": "gradual",
+      "n": 120,
+      "false_alarm_rate": 0,
+      "detected": 120,
+      "mean_delay": 13.7,
+      "recovered": 120,
+      "mean_recovery": 2.158333333333333,
+      "mean_switches": 3.65
+    },
+    {
+      "method": "EWMA",
+      "scenario": "stable",
+      "n": 120,
+      "false_alarm_rate": 0.075,
+      "detected": null,
+      "mean_delay": null,
+      "recovered": null,
+      "mean_recovery": null,
+      "mean_switches": 0.15
+    },
+    {
+      "method": "hierarchical_beta",
+      "scenario": "reversal",
+      "n": 120,
+      "false_alarm_rate": 0.016666666666666666,
+      "detected": 120,
+      "mean_delay": 2.275,
+      "recovered": 120,
+      "mean_recovery": 1.8333333333333333,
+      "mean_switches": 2.1083333333333334
+    },
+    {
+      "method": "hierarchical_beta",
+      "scenario": "gradual",
+      "n": 120,
+      "false_alarm_rate": 0.016666666666666666,
+      "detected": 120,
+      "mean_delay": 15.741666666666667,
+      "recovered": 120,
+      "mean_recovery": 1.55,
+      "mean_switches": 3.4833333333333334
+    },
+    {
+      "method": "hierarchical_beta",
+      "scenario": "stable",
+      "n": 120,
+      "false_alarm_rate": 0.05,
+      "detected": null,
+      "mean_delay": null,
+      "recovered": null,
+      "mean_recovery": null,
+      "mean_switches": 0.1
+    },
+    {
+      "method": "simple_threshold",
+      "scenario": "reversal",
+      "n": 120,
+      "false_alarm_rate": 0.13333333333333333,
+      "detected": 120,
+      "mean_delay": 0.6833333333333333,
+      "recovered": 120,
+      "mean_recovery": 0.05,
+      "mean_switches": 15.541666666666666
+    },
+    {
+      "method": "simple_threshold",
+      "scenario": "gradual",
+      "n": 120,
+      "false_alarm_rate": 0.21666666666666667,
+      "detected": 120,
+      "mean_delay": 14.483333333333333,
+      "recovered": 120,
+      "mean_recovery": 0.10833333333333334,
+      "mean_switches": 8.991666666666667
+    },
+    {
+      "method": "simple_threshold",
+      "scenario": "stable",
+      "n": 120,
+      "false_alarm_rate": 0.6583333333333333,
+      "detected": null,
+      "mean_delay": null,
+      "recovered": null,
+      "mean_recovery": null,
+      "mean_switches": 1.9416666666666667
+    },
+    {
+      "method": "sliding_window",
+      "scenario": "reversal",
+      "n": 120,
+      "false_alarm_rate": 0.016666666666666666,
+      "detected": 120,
+      "mean_delay": 1.925,
+      "recovered": 120,
+      "mean_recovery": 2.175,
+      "mean_switches": 2.1166666666666667
+    },
+    {
+      "method": "sliding_window",
+      "scenario": "gradual",
+      "n": 120,
+      "false_alarm_rate": 0.016666666666666666,
+      "detected": 120,
+      "mean_delay": 14.116666666666667,
+      "recovered": 120,
+      "mean_recovery": 1.875,
+      "mean_switches": 3.4166666666666665
+    },
+    {
+      "method": "sliding_window",
+      "scenario": "stable",
+      "n": 120,
+      "false_alarm_rate": 0.15833333333333333,
+      "detected": null,
+      "mean_delay": null,
+      "recovered": null,
+      "mean_recovery": null,
+      "mean_switches": 0.31666666666666665
+    }
+  ]
+}

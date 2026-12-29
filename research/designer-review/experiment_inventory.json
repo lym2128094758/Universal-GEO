@@ -1,5 +1,5 @@
 {
-  "latest": "A 轮隔离回归 2113 项通过。B 轮历史 200 族 437 份新改稿均未获自动资格。浏览器 30 篇自然稿中 17 篇保存到隔离区。",
+  "latest": "历史 300 族最低成本分段首题严格引用 51 次，未被新模型超过。独立 100 族各臂最终均保留原稿。",
   "registry": "research/EXPERIMENT_REGISTRY.csv",
   "checkpoints": 242,
   "experiments": [
@@ -105,7 +105,8 @@
     "GEO-CORE-BREAKTHROUGH-003-15",
     "GEO-CORE-BREAKTHROUGH-003-16",
     "GEO-CORE-BREAKTHROUGH-004-01",
-    "GEO-CORE-BREAKTHROUGH-004-02"
+    "GEO-CORE-BREAKTHROUGH-004-02",
+    "GEO-CORE-BREAKTHROUGH-004-03"
   ],
   "scores": "research/review/mvp001/08_experiment_results.csv",
   "method": "research/review/mvp001/16_reproduction_guide.md"

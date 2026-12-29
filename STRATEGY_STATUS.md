@@ -1,7 +1,7 @@
 # 策略与原子操作状态
 
 <!-- review:start -->
-**GEO-CORE-BREAKTHROUGH-004-02 · 本地 9f0d675**　修复版独立编号，科研与生产权限分离。
+**GEO-CORE-BREAKTHROUGH-004-03 · 本地 f80ecf8**　修复版独立编号，科研与生产权限分离。
 <!-- review:end -->
 
 ## GEO-CORE-BREAKTHROUGH-003 · V4-BT003.5
