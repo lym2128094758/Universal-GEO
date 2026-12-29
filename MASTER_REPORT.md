@@ -1,7 +1,7 @@
 # Universal GEO 总设计师报告
 
 <!-- review:start -->
-**GEO-V4-FIX-001-07 · 本地 7a5a447**　[GEO-V4-FIX-001-07 · 重新验证选择器及收益函数](research/review/engine-v4-fix001/07.md)。60 族 1020 次共同池选择。147 份合格编辑中 33 份单题有损，无一平均正收益。
+**GEO-V4-FIX-001-08 · 本地 697f637**　[GEO-V4-FIX-001-08 · 真实多轮文章优化与组合验证](research/review/engine-v4-fix001/08.md)。39 个输入，1890 次转移，269 个状态。历史组仅 1 族获得两步分段代理改善。
 <!-- review:end -->
 
 ## 第四代联合验收
