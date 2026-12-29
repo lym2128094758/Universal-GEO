@@ -1,7 +1,7 @@
 # 研发进度
 
 <!-- review:start -->
-**GEO-V4-FIX-001-05 · 本地 ec02736**　[GEO-V4-FIX-001-05 · 自动机器评审可靠性修复](research/review/engine-v4-fix001/05.md)。109 组双向复评，90 组控制，24 次标签诊断。771 份本机新请求。
+**GEO-V4-FIX-001-06 · 本地 7113049**　[GEO-V4-FIX-001-06 · 建立真正可用的多策略候选池](research/review/engine-v4-fix001/06.md)。60 族开发集有 56 族可改，42 原稿、17 分段、1 导读问答。
 <!-- review:end -->
 
 **GEO-MVP-001 · ACCEPTANCE**　内部辅助试用。交接源码 4411618，工程 0.1.0，迁移 0026_studio。独立全量 1503、原 Chromium 14、补测 16 均通过，历史 1491 标识全部保留。新工作台 10 例分段完成。六引擎重算 2552 行一致，主比较未证实收益。正式语义采用 0，新增付费 0。详见 research/MVP_ACCEPTANCE.md。

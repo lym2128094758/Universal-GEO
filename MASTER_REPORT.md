@@ -1,7 +1,7 @@
 # Universal GEO 总设计师报告
 
 <!-- review:start -->
-**GEO-V4-FIX-001-05 · 本地 ec02736**　[GEO-V4-FIX-001-05 · 自动机器评审可靠性修复](research/review/engine-v4-fix001/05.md)。109 组双向复评，90 组控制，24 次标签诊断。771 份本机新请求。
+**GEO-V4-FIX-001-06 · 本地 7113049**　[GEO-V4-FIX-001-06 · 建立真正可用的多策略候选池](research/review/engine-v4-fix001/06.md)。60 族开发集有 56 族可改，42 原稿、17 分段、1 导读问答。
 <!-- review:end -->
 
 ## 第四代联合验收
