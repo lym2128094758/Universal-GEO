@@ -1,5 +1,5 @@
 {
-  "latest": "历史 300 族最低成本分段首题严格引用 51 次，未被新模型超过。独立 100 族各臂最终均保留原稿。",
+  "latest": "三轮独立数据库回归通过 2113、2180、2193 项。历史 96 题证明 3 题，437 份新提案无合格稿。",
   "registry": "research/EXPERIMENT_REGISTRY.csv",
   "checkpoints": 242,
   "experiments": [
@@ -106,7 +106,8 @@
     "GEO-CORE-BREAKTHROUGH-003-16",
     "GEO-CORE-BREAKTHROUGH-004-01",
     "GEO-CORE-BREAKTHROUGH-004-02",
-    "GEO-CORE-BREAKTHROUGH-004-03"
+    "GEO-CORE-BREAKTHROUGH-004-03",
+    "GEO-CORE-BREAKTHROUGH-004-04"
   ],
   "scores": "research/review/mvp001/08_experiment_results.csv",
   "method": "research/review/mvp001/16_reproduction_guide.md"

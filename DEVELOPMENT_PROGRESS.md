@@ -1,7 +1,7 @@
 # 研发进度
 
 <!-- review:start -->
-**GEO-CORE-BREAKTHROUGH-004-03 · 本地 f80ecf8**　[GEO-CORE-BREAKTHROUGH-004-03 · BT004-C 收益与低成本实验](research/review/core-breakthrough004/03.md)。历史 300 族最低成本分段首题严格引用 51 次，未被新模型超过。独立 100 族各臂最终均保留原稿。
+**GEO-CORE-BREAKTHROUGH-004-04 · 本地 b149ad3**　[GEO-CORE-BREAKTHROUGH-004-04 · 联合验收与四十问](research/review/core-breakthrough004/04.md)。三轮独立数据库回归通过 2113、2180、2193 项。历史 96 题证明 3 题，437 份新提案无合格稿。
 <!-- review:end -->
 
 **GEO-MVP-001 · ACCEPTANCE**　内部辅助试用。交接源码 4411618，工程 0.1.0，迁移 0026_studio。独立全量 1503、原 Chromium 14、补测 16 均通过，历史 1491 标识全部保留。新工作台 10 例分段完成。六引擎重算 2552 行一致，主比较未证实收益。正式语义采用 0，新增付费 0。详见 research/MVP_ACCEPTANCE.md。

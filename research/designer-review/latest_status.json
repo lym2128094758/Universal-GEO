@@ -1,12 +1,12 @@
 {
-  "stage": "GEO-CORE-BREAKTHROUGH-004-03",
-  "baseline": "本地 f80ecf8",
-  "progress": "[GEO-CORE-BREAKTHROUGH-004-03 · BT004-C 收益与低成本实验](research/review/core-breakthrough004/03.md)。历史 300 族最低成本分段首题严格引用 51 次，未被新模型超过。独立 100 族各臂最终均保留原稿。",
-  "experiments": "历史 300 族最低成本分段首题严格引用 51 次，未被新模型超过。独立 100 族各臂最终均保留原稿。",
+  "stage": "GEO-CORE-BREAKTHROUGH-004-04",
+  "baseline": "本地 b149ad3",
+  "progress": "[GEO-CORE-BREAKTHROUGH-004-04 · 联合验收与四十问](research/review/core-breakthrough004/04.md)。三轮独立数据库回归通过 2113、2180、2193 项。历史 96 题证明 3 题，437 份新提案无合格稿。",
+  "experiments": "三轮独立数据库回归通过 2113、2180、2193 项。历史 96 题证明 3 题，437 份新提案无合格稿。",
   "capabilities": "修复版独立编号，科研与生产权限分离。",
-  "failures": "本机探索性回答 81 个唯一请求，仅 42 次可解析。未观察到自动编辑净收益。",
+  "failures": "仅限本机辅助复核。自然稿未获签审，独立收益未证实，正式实验保持密封。",
   "cases": "全文、题面与回执仅限获授权本机。",
-  "open": "联合验收与四十问",
+  "open": "按验收缺口排期。",
   "modules": 6,
   "strategies": 18,
   "operations": 62

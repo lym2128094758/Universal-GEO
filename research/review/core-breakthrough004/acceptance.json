@@ -1,0 +1,72 @@
+{
+  "task": "GEO-CORE-BREAKTHROUGH-004",
+  "scope": "Research checkout and isolated experiments. Public release integrity attested separately after remote retrieval.",
+  "regression": [
+    [
+      "A",
+      "9f0d675",
+      2113
+    ],
+    [
+      "B",
+      "f80ecf8",
+      2180
+    ],
+    [
+      "C",
+      "b149ad3",
+      2193
+    ]
+  ],
+  "retained_prior_ids": 2062,
+  "skipped": 0,
+  "failures": 0,
+  "warnings_each": 2,
+  "round_b_public_unpack_tests": 118,
+  "supplement": {
+    "questions": 96,
+    "witnesses": 86,
+    "possible_misses": 83,
+    "distinct_actions_multiple": 19,
+    "distinct_labels_multiple": 66,
+    "lexical_outputs": 59,
+    "lexical_articles": 33
+  },
+  "A": {
+    "status": "PARTIAL",
+    "dev_proofs": 3,
+    "history_proofs": 4,
+    "external_proofs": 4,
+    "independent_topics": 100,
+    "reference_questions": 200,
+    "prototype_reproduction": "NOT_RUN"
+  },
+  "B": {
+    "status": "RESEARCH_ONLY",
+    "proposals": 437,
+    "new_eligible": 0,
+    "hard_block": 136,
+    "review": 301,
+    "risk_direct": 0,
+    "risk_n": 1521,
+    "safe_hard_block": 165,
+    "safe_n": 1413,
+    "browser_natural": 30,
+    "natural_sandbox": 17,
+    "authorized_natural_approval": 0
+  },
+  "C": {
+    "status": "NO_DEMONSTRATED_SUPERIORITY",
+    "strict_change": 126,
+    "proxy_tie_given_change": 93,
+    "independent_retained_edits": 0,
+    "tier2_unique": 81,
+    "tier2_observed": 42
+  },
+  "human_gold": false,
+  "commercial": false,
+  "production_write": false,
+  "paid_calls": 0,
+  "BT12_open": false,
+  "BT005_started": false
+}

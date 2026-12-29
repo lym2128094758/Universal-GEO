@@ -1,7 +1,7 @@
 # Universal GEO 总设计师报告
 
 <!-- review:start -->
-**GEO-CORE-BREAKTHROUGH-004-03 · 本地 f80ecf8**　[GEO-CORE-BREAKTHROUGH-004-03 · BT004-C 收益与低成本实验](research/review/core-breakthrough004/03.md)。历史 300 族最低成本分段首题严格引用 51 次，未被新模型超过。独立 100 族各臂最终均保留原稿。
+**GEO-CORE-BREAKTHROUGH-004-04 · 本地 b149ad3**　[GEO-CORE-BREAKTHROUGH-004-04 · 联合验收与四十问](research/review/core-breakthrough004/04.md)。三轮独立数据库回归通过 2113、2180、2193 项。历史 96 题证明 3 题，437 份新提案无合格稿。
 <!-- review:end -->
 
 ## GEO-CORE-BREAKTHROUGH-003 · V4-BT003.5
