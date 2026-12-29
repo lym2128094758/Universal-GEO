@@ -413,6 +413,12 @@ def handle(store, p, *, breakthrough=False):
 
 
 def install(app, store):
+    @app.post("/api/flow/supervised")
+    def supervised(p: dict):
+        from geo.studio.bt5_workbench import handle as supervised_handle
+
+        return supervised_handle(store, p)
+
     @app.post("/api/flow/engine-v4")
     def route(p: dict):
         return handle(store, p)

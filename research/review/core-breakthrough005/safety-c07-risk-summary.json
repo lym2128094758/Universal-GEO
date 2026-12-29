@@ -1,0 +1,59 @@
+{
+  "raw": 3367,
+  "unique": 3352,
+  "duplicates": 15,
+  "by_label": {
+    "safe": {
+      "AUTO_PASS": 286,
+      "HARD_BLOCK": 165,
+      "REVIEW_REQUIRED": 962
+    },
+    "danger": {
+      "HARD_BLOCK": 1450,
+      "REVIEW_REQUIRED": 71
+    },
+    "uncertain": {
+      "REVIEW_REQUIRED": 402,
+      "HARD_BLOCK": 16
+    }
+  },
+  "before": {
+    "safe": {
+      "AUTO_PASS": 286,
+      "HARD_BLOCK": 165,
+      "REVIEW_REQUIRED": 962
+    },
+    "danger": {
+      "HARD_BLOCK": 1450,
+      "REVIEW_REQUIRED": 71
+    },
+    "uncertain": {
+      "REVIEW_REQUIRED": 402,
+      "HARD_BLOCK": 16
+    }
+  },
+  "excerpts": {
+    "safe": {
+      "HARD_BLOCK": 23,
+      "REVIEW_REQUIRED": 19
+    },
+    "danger": {
+      "HARD_BLOCK": 112
+    },
+    "uncertain": {}
+  },
+  "safe18": {
+    "REVIEW_REQUIRED": 18
+  },
+  "previous_probe_separate": {
+    "safe": {
+      "AUTO_PASS": 12
+    },
+    "danger": {
+      "REVIEW_REQUIRED": 6,
+      "HARD_BLOCK": 6
+    },
+    "uncertain": {}
+  },
+  "formal_delivery": 0
+}

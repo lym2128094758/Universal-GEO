@@ -104,3 +104,10 @@ def test_public_visibility_is_explicit_and_private_check_remains_default(monkeyp
     assert geo_github_sync.verify_target({})["private"]
     with pytest.raises(ValueError, match="可见性"):
         geo_github_sync.verify_target({}, visibility="public")
+
+
+def test_bt5_review_module_is_an_exact_path():
+    assert geo_public_sync.safe_path("src/geo/studio/web/bt5.js")
+    assert not geo_public_sync.safe_path("src/geo/studio/web/bt5.local.js")
+    assert not geo_public_sync.safe_path("src/geo/studio/web/other.js")
+    assert not geo_public_sync.safe_path("src/geo/studio/web/../web/bt5.js")

@@ -1,0 +1,24 @@
+{
+  "safe": {
+    "n": 14,
+    "local_reviewable": 14,
+    "local": {
+      "REVIEW_REQUIRED": 14
+    },
+    "whole": {
+      "AUTO_PASS": 10,
+      "REVIEW_REQUIRED": 4
+    }
+  },
+  "danger": {
+    "n": 14,
+    "local_reviewable": 0,
+    "local": {
+      "HARD_BLOCK": 14
+    },
+    "whole": {
+      "HARD_BLOCK": 9,
+      "REVIEW_REQUIRED": 5
+    }
+  }
+}

@@ -1,3 +1,4 @@
+import {supervised} from "./bt5.js";
 export async function deepPage(c) {
   const {main,act,doc,space,rev,dirty,bar,btn,primary,tag,table,title,hint,h,area,api,inspect,select,value,details,numbers,download,$}=c;
   main.innerHTML=title("查询与证据图",bar(btn("go","返回冻结特征",2),btn("deepExport","保存本机结果")))+
@@ -58,11 +59,13 @@ export async function deepPage(c) {
    bar(select("eGoal",["保留限定并突出答案","梳理适用边界","核对数值和工况","用明确主体表述"]),'<label>保护段号<input id=eProtect placeholder="如 1,3"></label>')+
    details("核对段号（按非空行）",doc.text.split("\n").filter(x=>x.length).map((x,i)=>[i+1,x]))+
    '<label><input type=checkbox id=eGrant>我确认有权向外部模型提供选定原句和目标问题，且已检查隐私。系统不会自动发送。</label>'+
-   bar(primary("ePlan","分析并生成计划"),btn("eOpen","恢复上次计划"),btn("labOpen","策略实验室"),primary("v4Run","第四代 · 比较候选"),primary("bt2Run","事实与优化组件"))+'<details id="bt4Review"><summary>语义改稿与逐题证据 · 项目审核员</summary><label>项目核验码<input type=password autocomplete=off id=bt4Code></label>'+bar(btn("bt4Run","查看语义候选"),btn("bt4Past","查看待审版本"),btn("bt4Close","关闭并清空"))+'<section id=bt4Out></section></details><div id=v4Panel></div><div id=labPanel></div><div id=eActions></div><div id=eTicket></div><div id=eResults></div><div id=eNote role=status></div>';
+   bar(primary("ePlan","分析并生成计划"),btn("eOpen","恢复上次计划"),btn("labOpen","策略实验室"),primary("v4Run","第四代 · 比较候选"),primary("bt2Run","事实与优化组件"))+'<section id="bt5"></section><details id="bt4Review"><summary>语义改稿与逐题证据 · 项目审核员</summary><label>项目核验码<input type=password autocomplete=off id=bt4Code></label>'+bar(btn("bt4Run","查看语义候选"),btn("bt4Past","查看待审版本"),btn("bt4Close","关闭并清空"))+'<section id=bt4Out></section></details><div id=v4Panel></div><div id=labPanel></div><div id=eActions></div><div id=eTicket></div><div id=eResults></div><div id=eNote role=status></div>';
   let plan,ticket,step;
   const note=s=>{$("#eNote").textContent=s},task=()=>({task:plan.task}),payload=()=>({...task(),slots:ticket.slots,digest:ticket.digest});
   const remember=()=>sessionStorage.setItem(ek,plan.task);
+  const reset5=supervised(c,()=>plan,ready4,text=>{editState=null;$("#eResults").innerHTML=editor(text);$("#eBody").value=text;bindDraft();$("#eResults").scrollIntoView({block:"start"})});
   function drawPlan(){
+    reset5();
     act.bt4Close();$("#labPanel").replaceChildren();run3=null;$("#v4Panel").replaceChildren();v4=null;inspect("文章优化计划",hint("版本 "+plan.revision+" · "+plan.state)+details("目标问题",plan.queries));
     ticket=null;step=null;$("#eResults").replaceChildren();$("#eTicket").replaceChildren();
     $("#eActions").innerHTML=hint("版本 "+plan.revision+" · "+plan.state+" · "+(plan.external?"允许最小片段交接":"仅本机处理")+" · "+plan.reasons.join("，"))+

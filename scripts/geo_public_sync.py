@@ -89,6 +89,7 @@ def safe_path(value):
         or value
         in {
             "src/geo/studio/web/deep3.js",
+            "src/geo/studio/web/bt5.js",
             "research/RESEARCH_VERSION_MATRIX.csv",
             "research/EXPERIMENT_REGISTRY.csv",
         }

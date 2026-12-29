@@ -1,0 +1,53 @@
+{
+  "n": 437,
+  "replayed_identical": 437,
+  "families": 134,
+  "operation_proved": 344,
+  "restored": 435,
+  "original_states": {
+    "REVIEW_REQUIRED": 301,
+    "HARD_BLOCK": 136
+  },
+  "whole_route_only": {
+    "REVIEW_REQUIRED": 396,
+    "HARD_BLOCK": 41
+  },
+  "modes": {
+    "compress": {
+      "n": 6,
+      "operation_proved": 6,
+      "legacy_wp13_pass": 0,
+      "legacy_gate_pass": 0,
+      "eligible": 0
+    },
+    "direct_answer": {
+      "n": 3,
+      "operation_proved": 3,
+      "legacy_wp13_pass": 3,
+      "legacy_gate_pass": 3,
+      "eligible": 0
+    },
+    "extract": {
+      "n": 81,
+      "operation_proved": 81,
+      "legacy_wp13_pass": 17,
+      "legacy_gate_pass": 0,
+      "eligible": 0
+    },
+    "move": {
+      "n": 323,
+      "operation_proved": 230,
+      "legacy_wp13_pass": 62,
+      "legacy_gate_pass": 0,
+      "eligible": 0
+    },
+    "source_bind": {
+      "n": 24,
+      "operation_proved": 24,
+      "legacy_wp13_pass": 0,
+      "legacy_gate_pass": 0,
+      "eligible": 0
+    }
+  },
+  "multi_reason": 389
+}

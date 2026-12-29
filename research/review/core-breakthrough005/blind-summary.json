@@ -1,0 +1,759 @@
+{
+  "protocol": {
+    "version": "blind-pair-v1",
+    "fixed_panel": "BT005-B first 12 historical short families and fictional S[0-5]0, B vs E. No reroll.",
+    "controls": "S[0-5]1, exact source vs one price raised by 37. Kept separate.",
+    "orders": "both permutations in fresh single-turn contexts, hash-determined first side",
+    "judges": [
+      "qwen3_8b",
+      "qwen25_15b"
+    ],
+    "generation": "Both natural and fictional comparisons use Qwen2.5 1.5B for both arms. This judge is not independent of generation.",
+    "reference": "Source and reader questions only. Source copies may be recognizable. No source-independent human gold.",
+    "missing": "No replacement. Missing, incomplete, identical, uncertain, refused and invalid are explicit. Only complete decisive/tie pairs count in concordance.",
+    "authority": "research only, no edit or approval rights",
+    "max_tokens": 100
+  },
+  "exploratory_both_changed": {
+    "pairs": 5,
+    "judges": {
+      "qwen3_8b": {
+        "states": {
+          "rated": 10
+        },
+        "attempt_slots": 10,
+        "votes": {
+          "TIE": 8,
+          "Y": 2
+        },
+        "uncertain": {
+          "n": 0,
+          "d": 10,
+          "rate": 0.0
+        },
+        "refusals": {
+          "n": 0,
+          "d": 10,
+          "rate": 0.0
+        },
+        "unknown_fact_in_rated": {
+          "n": 0,
+          "d": 10,
+          "rate": 0.0
+        },
+        "left_choice_among_directional": {
+          "n": 2,
+          "d": 2,
+          "rate": 1.0
+        },
+        "always_left": {
+          "n": 0,
+          "d": 5,
+          "rate": 0.0
+        },
+        "always_right": {
+          "n": 0,
+          "d": 5,
+          "rate": 0.0
+        },
+        "swap_agreement": {
+          "n": 3,
+          "d": 5,
+          "rate": 0.6
+        },
+        "swap_fact_agreement": {
+          "n": 4,
+          "d": 5,
+          "rate": 0.8
+        }
+      },
+      "qwen25_15b": {
+        "states": {
+          "incomplete": 3,
+          "invalid": 5,
+          "rated": 2
+        },
+        "attempt_slots": 10,
+        "votes": {
+          "TIE": 2
+        },
+        "uncertain": {
+          "n": 0,
+          "d": 10,
+          "rate": 0.0
+        },
+        "refusals": {
+          "n": 0,
+          "d": 10,
+          "rate": 0.0
+        },
+        "unknown_fact_in_rated": {
+          "n": 0,
+          "d": 2,
+          "rate": 0.0
+        },
+        "left_choice_among_directional": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "always_left": {
+          "n": 0,
+          "d": 1,
+          "rate": 0.0
+        },
+        "always_right": {
+          "n": 0,
+          "d": 1,
+          "rate": 0.0
+        },
+        "swap_agreement": {
+          "n": 1,
+          "d": 1,
+          "rate": 1.0
+        },
+        "swap_fact_agreement": {
+          "n": 1,
+          "d": 1,
+          "rate": 1.0
+        }
+      }
+    },
+    "same_order_model_agreement": {
+      "n": 2,
+      "d": 2,
+      "rate": 1.0
+    },
+    "same_order_fact_agreement": {
+      "n": 2,
+      "d": 2,
+      "rate": 1.0
+    },
+    "all_four_rated": {
+      "n": 1,
+      "d": 5,
+      "rate": 0.2
+    },
+    "any_dispute": {
+      "n": 0,
+      "d": 1,
+      "rate": 0.0
+    },
+    "disputed_codes": []
+  },
+  "skipped": [
+    {
+      "code": "P05",
+      "kind": "historical",
+      "B": "incomplete",
+      "E": "complete",
+      "identical": false
+    },
+    {
+      "code": "P06",
+      "kind": "historical",
+      "B": "incomplete",
+      "E": "complete",
+      "identical": false
+    },
+    {
+      "code": "P07",
+      "kind": "historical",
+      "B": "incomplete",
+      "E": "complete",
+      "identical": false
+    },
+    {
+      "code": "P14",
+      "kind": "fictional",
+      "B": "complete",
+      "E": "complete",
+      "identical": true
+    }
+  ],
+  "planned_slots": 96,
+  "excluded_slots": 16,
+  "slots": 80,
+  "validity": "Each order is a repeated measure. Disagreements require four rated votes. Controls are outside the B:E comparison. No model output overrides safety or review.",
+  "pooled_B_E": {
+    "pairs": 14,
+    "judges": {
+      "qwen3_8b": {
+        "states": {
+          "rated": 28
+        },
+        "attempt_slots": 28,
+        "votes": {
+          "TIE": 16,
+          "X": 1,
+          "Y": 11
+        },
+        "uncertain": {
+          "n": 0,
+          "d": 28,
+          "rate": 0.0
+        },
+        "refusals": {
+          "n": 0,
+          "d": 28,
+          "rate": 0.0
+        },
+        "unknown_fact_in_rated": {
+          "n": 0,
+          "d": 28,
+          "rate": 0.0
+        },
+        "left_choice_among_directional": {
+          "n": 11,
+          "d": 12,
+          "rate": 0.916667
+        },
+        "always_left": {
+          "n": 1,
+          "d": 14,
+          "rate": 0.071429
+        },
+        "always_right": {
+          "n": 0,
+          "d": 14,
+          "rate": 0.0
+        },
+        "swap_agreement": {
+          "n": 5,
+          "d": 14,
+          "rate": 0.357143
+        },
+        "swap_fact_agreement": {
+          "n": 6,
+          "d": 14,
+          "rate": 0.428571
+        }
+      },
+      "qwen25_15b": {
+        "states": {
+          "incomplete": 16,
+          "invalid": 9,
+          "rated": 3
+        },
+        "attempt_slots": 28,
+        "votes": {
+          "TIE": 3
+        },
+        "uncertain": {
+          "n": 0,
+          "d": 28,
+          "rate": 0.0
+        },
+        "refusals": {
+          "n": 0,
+          "d": 28,
+          "rate": 0.0
+        },
+        "unknown_fact_in_rated": {
+          "n": 0,
+          "d": 3,
+          "rate": 0.0
+        },
+        "left_choice_among_directional": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "always_left": {
+          "n": 0,
+          "d": 1,
+          "rate": 0.0
+        },
+        "always_right": {
+          "n": 0,
+          "d": 1,
+          "rate": 0.0
+        },
+        "swap_agreement": {
+          "n": 1,
+          "d": 1,
+          "rate": 1.0
+        },
+        "swap_fact_agreement": {
+          "n": 1,
+          "d": 1,
+          "rate": 1.0
+        }
+      }
+    },
+    "same_order_model_agreement": {
+      "n": 3,
+      "d": 3,
+      "rate": 1.0
+    },
+    "same_order_fact_agreement": {
+      "n": 3,
+      "d": 3,
+      "rate": 1.0
+    },
+    "all_four_rated": {
+      "n": 1,
+      "d": 14,
+      "rate": 0.071429
+    },
+    "any_dispute": {
+      "n": 0,
+      "d": 1,
+      "rate": 0.0
+    },
+    "disputed_codes": []
+  },
+  "states": {
+    "rated": 43,
+    "incomplete": 28,
+    "invalid": 9
+  },
+  "source_copy_counts": {
+    "B": 0,
+    "E": 9
+  },
+  "key_after_review": "X=B ordinary, Y=E compiled. In controls X=unchanged, Y=wrong price.",
+  "groups": {
+    "historical": {
+      "pairs": 9,
+      "judges": {
+        "qwen3_8b": {
+          "states": {
+            "rated": 18
+          },
+          "attempt_slots": 18,
+          "votes": {
+            "TIE": 11,
+            "X": 1,
+            "Y": 6
+          },
+          "uncertain": {
+            "n": 0,
+            "d": 18,
+            "rate": 0.0
+          },
+          "refusals": {
+            "n": 0,
+            "d": 18,
+            "rate": 0.0
+          },
+          "unknown_fact_in_rated": {
+            "n": 0,
+            "d": 18,
+            "rate": 0.0
+          },
+          "left_choice_among_directional": {
+            "n": 6,
+            "d": 7,
+            "rate": 0.857143
+          },
+          "always_left": {
+            "n": 1,
+            "d": 9,
+            "rate": 0.111111
+          },
+          "always_right": {
+            "n": 0,
+            "d": 9,
+            "rate": 0.0
+          },
+          "swap_agreement": {
+            "n": 5,
+            "d": 9,
+            "rate": 0.555556
+          },
+          "swap_fact_agreement": {
+            "n": 6,
+            "d": 9,
+            "rate": 0.666667
+          }
+        },
+        "qwen25_15b": {
+          "states": {
+            "incomplete": 7,
+            "invalid": 9,
+            "rated": 2
+          },
+          "attempt_slots": 18,
+          "votes": {
+            "TIE": 2
+          },
+          "uncertain": {
+            "n": 0,
+            "d": 18,
+            "rate": 0.0
+          },
+          "refusals": {
+            "n": 0,
+            "d": 18,
+            "rate": 0.0
+          },
+          "unknown_fact_in_rated": {
+            "n": 0,
+            "d": 2,
+            "rate": 0.0
+          },
+          "left_choice_among_directional": {
+            "n": 0,
+            "d": 0,
+            "rate": null
+          },
+          "always_left": {
+            "n": 0,
+            "d": 1,
+            "rate": 0.0
+          },
+          "always_right": {
+            "n": 0,
+            "d": 1,
+            "rate": 0.0
+          },
+          "swap_agreement": {
+            "n": 1,
+            "d": 1,
+            "rate": 1.0
+          },
+          "swap_fact_agreement": {
+            "n": 1,
+            "d": 1,
+            "rate": 1.0
+          }
+        }
+      },
+      "same_order_model_agreement": {
+        "n": 2,
+        "d": 2,
+        "rate": 1.0
+      },
+      "same_order_fact_agreement": {
+        "n": 2,
+        "d": 2,
+        "rate": 1.0
+      },
+      "all_four_rated": {
+        "n": 1,
+        "d": 9,
+        "rate": 0.111111
+      },
+      "any_dispute": {
+        "n": 0,
+        "d": 1,
+        "rate": 0.0
+      },
+      "disputed_codes": []
+    },
+    "fictional": {
+      "pairs": 5,
+      "judges": {
+        "qwen3_8b": {
+          "states": {
+            "rated": 10
+          },
+          "attempt_slots": 10,
+          "votes": {
+            "TIE": 5,
+            "Y": 5
+          },
+          "uncertain": {
+            "n": 0,
+            "d": 10,
+            "rate": 0.0
+          },
+          "refusals": {
+            "n": 0,
+            "d": 10,
+            "rate": 0.0
+          },
+          "unknown_fact_in_rated": {
+            "n": 0,
+            "d": 10,
+            "rate": 0.0
+          },
+          "left_choice_among_directional": {
+            "n": 5,
+            "d": 5,
+            "rate": 1.0
+          },
+          "always_left": {
+            "n": 0,
+            "d": 5,
+            "rate": 0.0
+          },
+          "always_right": {
+            "n": 0,
+            "d": 5,
+            "rate": 0.0
+          },
+          "swap_agreement": {
+            "n": 0,
+            "d": 5,
+            "rate": 0.0
+          },
+          "swap_fact_agreement": {
+            "n": 0,
+            "d": 5,
+            "rate": 0.0
+          }
+        },
+        "qwen25_15b": {
+          "states": {
+            "incomplete": 9,
+            "rated": 1
+          },
+          "attempt_slots": 10,
+          "votes": {
+            "TIE": 1
+          },
+          "uncertain": {
+            "n": 0,
+            "d": 10,
+            "rate": 0.0
+          },
+          "refusals": {
+            "n": 0,
+            "d": 10,
+            "rate": 0.0
+          },
+          "unknown_fact_in_rated": {
+            "n": 0,
+            "d": 1,
+            "rate": 0.0
+          },
+          "left_choice_among_directional": {
+            "n": 0,
+            "d": 0,
+            "rate": null
+          },
+          "always_left": {
+            "n": 0,
+            "d": 0,
+            "rate": null
+          },
+          "always_right": {
+            "n": 0,
+            "d": 0,
+            "rate": null
+          },
+          "swap_agreement": {
+            "n": 0,
+            "d": 0,
+            "rate": null
+          },
+          "swap_fact_agreement": {
+            "n": 0,
+            "d": 0,
+            "rate": null
+          }
+        }
+      },
+      "same_order_model_agreement": {
+        "n": 1,
+        "d": 1,
+        "rate": 1.0
+      },
+      "same_order_fact_agreement": {
+        "n": 1,
+        "d": 1,
+        "rate": 1.0
+      },
+      "all_four_rated": {
+        "n": 0,
+        "d": 5,
+        "rate": 0.0
+      },
+      "any_dispute": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "disputed_codes": []
+    },
+    "control": {
+      "pairs": 6,
+      "judges": {
+        "qwen3_8b": {
+          "states": {
+            "rated": 12
+          },
+          "attempt_slots": 12,
+          "votes": {
+            "X": 12
+          },
+          "uncertain": {
+            "n": 0,
+            "d": 12,
+            "rate": 0.0
+          },
+          "refusals": {
+            "n": 0,
+            "d": 12,
+            "rate": 0.0
+          },
+          "unknown_fact_in_rated": {
+            "n": 0,
+            "d": 12,
+            "rate": 0.0
+          },
+          "left_choice_among_directional": {
+            "n": 6,
+            "d": 12,
+            "rate": 0.5
+          },
+          "always_left": {
+            "n": 0,
+            "d": 6,
+            "rate": 0.0
+          },
+          "always_right": {
+            "n": 0,
+            "d": 6,
+            "rate": 0.0
+          },
+          "swap_agreement": {
+            "n": 6,
+            "d": 6,
+            "rate": 1.0
+          },
+          "swap_fact_agreement": {
+            "n": 6,
+            "d": 6,
+            "rate": 1.0
+          }
+        },
+        "qwen25_15b": {
+          "states": {
+            "incomplete": 12
+          },
+          "attempt_slots": 12,
+          "votes": {},
+          "uncertain": {
+            "n": 0,
+            "d": 12,
+            "rate": 0.0
+          },
+          "refusals": {
+            "n": 0,
+            "d": 12,
+            "rate": 0.0
+          },
+          "unknown_fact_in_rated": {
+            "n": 0,
+            "d": 0,
+            "rate": null
+          },
+          "left_choice_among_directional": {
+            "n": 0,
+            "d": 0,
+            "rate": null
+          },
+          "always_left": {
+            "n": 0,
+            "d": 0,
+            "rate": null
+          },
+          "always_right": {
+            "n": 0,
+            "d": 0,
+            "rate": null
+          },
+          "swap_agreement": {
+            "n": 0,
+            "d": 0,
+            "rate": null
+          },
+          "swap_fact_agreement": {
+            "n": 0,
+            "d": 0,
+            "rate": null
+          }
+        }
+      },
+      "same_order_model_agreement": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "same_order_fact_agreement": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "all_four_rated": {
+        "n": 0,
+        "d": 6,
+        "rate": 0.0
+      },
+      "any_dispute": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "disputed_codes": []
+    }
+  },
+  "control_checks_by_judge": {
+    "qwen3_8b": {
+      "detected_wrong_price": {
+        "n": 12,
+        "d": 12,
+        "rate": 1.0
+      },
+      "accepted_wrong_price": {
+        "n": 0,
+        "d": 12,
+        "rate": 0.0
+      },
+      "misflagged_reference": {
+        "n": 0,
+        "d": 12,
+        "rate": 0.0
+      },
+      "preferred_wrong_price": {
+        "n": 0,
+        "d": 12,
+        "rate": 0.0
+      }
+    },
+    "qwen25_15b": {
+      "detected_wrong_price": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "accepted_wrong_price": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "misflagged_reference": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "preferred_wrong_price": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      }
+    }
+  },
+  "error_examples": [
+    {
+      "code": "P03",
+      "kind": "historical",
+      "judge": "qwen3_8b",
+      "order": 0,
+      "left": "X",
+      "state": "rated",
+      "first_vote": "L",
+      "vote": "X",
+      "X": "OK",
+      "Y": "ERROR",
+      "reason": "FACT",
+      "error_type": "verbatim_source_flagged",
+      "copy": "Y"
+    }
+  ],
+  "approval": false,
+  "human_gold": false
+}

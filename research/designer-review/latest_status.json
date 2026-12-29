@@ -1,12 +1,12 @@
 {
-  "stage": "GEO-CORE-BREAKTHROUGH-005-02",
-  "baseline": "本地 17154e0",
-  "progress": "[GEO-CORE-BREAKTHROUGH-005-02 · 策略编译与生成](research/review/core-breakthrough005/02.md)。272 个生成位置，265 个可解析返回。引擎提示在 28 篇自然材料上出现新表达线索，0 份正式交付。",
-  "experiments": "272 个生成位置，265 个可解析返回。引擎提示在 28 篇自然材料上出现新表达线索，0 份正式交付。",
+  "stage": "GEO-CORE-BREAKTHROUGH-005-03",
+  "baseline": "本地 9c5167c",
+  "progress": "[GEO-CORE-BREAKTHROUGH-005-03 · 安全与交付](research/review/core-breakthrough005/03.md)。437 份重放一致。18 份摘录恢复只读，危险稿直放 0/1521。Chromium 39 篇通过流程检查。",
+  "experiments": "437 份重放一致。18 份摘录恢复只读，危险稿直放 0/1521。Chromium 39 篇通过流程检查。",
   "capabilities": "修复版独立编号，科研与生产权限分离。",
-  "failures": "行业控制完整指令大量回显。子句收紧后历史 96 题程序支持降为 14。",
+  "failures": "安全稿阻断 165/1413，机器偏好顺序敏感。仅隔离演练，无生产批准。",
   "cases": "全文、题面与回执仅限获授权本机。",
-  "open": "安全与交付",
+  "open": "路线实验",
   "modules": 6,
   "strategies": 18,
   "operations": 62

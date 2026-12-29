@@ -1,0 +1,67 @@
+{
+  "workflow": {
+    "articles": 3,
+    "with_edits": 2,
+    "with_reviewable_edits": 2,
+    "only_blocked": 0,
+    "stopped": 0,
+    "proposals": 7,
+    "reviewable": 7,
+    "blocked": 0,
+    "blocked_recheck_and_save_denial": 0,
+    "undo": 0
+  },
+  "industry": {
+    "articles": 6,
+    "with_edits": 6,
+    "with_reviewable_edits": 6,
+    "only_blocked": 0,
+    "stopped": 0,
+    "proposals": 30,
+    "reviewable": 30,
+    "blocked": 0,
+    "blocked_recheck_and_save_denial": 0,
+    "undo": 6
+  },
+  "natural": {
+    "articles": 30,
+    "with_edits": 24,
+    "with_reviewable_edits": 12,
+    "only_blocked": 12,
+    "stopped": 0,
+    "proposals": 76,
+    "reviewable": 38,
+    "blocked": 38,
+    "blocked_recheck_and_save_denial": 15,
+    "undo": 30
+  },
+  "browser_post_events": 199,
+  "browser_external_requests": 0,
+  "page_errors": 0,
+  "isolated_database": {
+    "article": 39,
+    "engine_plan": 40,
+    "engine_review": 1,
+    "bt5_sandbox": 1,
+    "engine_feedback": 0
+  },
+  "web_handoff": "SIMULATED_3_FORMATS",
+  "local_generation": {
+    "completed": true,
+    "model": "Qwen3 8B",
+    "state": "UNCHANGED",
+    "changed": false,
+    "generation_completion_tokens": 38,
+    "raw_reviewed": true,
+    "manual_risk_blocked": true,
+    "restored": true
+  },
+  "unavailable_fallback_tested": true,
+  "all_blocked_but_recheck_downgraded": {
+    "before": 5,
+    "after": 0
+  },
+  "controlled_approval_drills": 1,
+  "production_approvals": 0,
+  "human_evaluations": 0
+}
