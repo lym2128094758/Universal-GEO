@@ -1,0 +1,16 @@
+case,question_error,claim_errors,omissions,answer_correct,answer_complete,citation_present,citation_supported,citation_precision,citation_recall,strict_citation_success,wrong_source_rate,source_attribution,reference_evidence_supported
+good,PASS,PASS,0,True,True,True,True,1.0,1.0,True,0.0,True,True
+nfkc,PASS,PASS,0,True,True,True,True,1.0,1.0,True,0.0,True,True
+wrong,A1,A1,0,False,True,True,False,0.0,0.0,False,1.0,True,True
+other,A1,A1,0,False,True,True,False,0.0,0.0,False,1.0,True,True
+unit,A1,A1,0,False,True,True,False,0.0,0.0,False,1.0,True,True
+condition,A2,A2,0,False,False,True,False,0.0,0.0,False,1.0,True,True
+year,A1,A1,0,False,True,True,False,0.0,0.0,False,1.0,True,True
+supported_wrong,A1,A1,0,False,True,True,True,1.0,0.0,False,0.0,True,False
+wrong_subject,E3,E3,0,True,True,True,False,0.0,0.0,False,1.0,True,False
+wrong_quote,E1,E1,0,True,True,True,False,0.0,0.0,False,1.0,True,False
+competitor,E3,E3,0,True,True,True,False,0.0,0.0,False,1.0,False,False
+unlocated,E4,E4,0,True,True,True,False,0.0,0.0,False,1.0,True,False
+absent,E0,E0,0,True,True,False,UNKNOWN,UNKNOWN,0.0,False,UNKNOWN,UNKNOWN,UNKNOWN
+mixed,E2,E2,0,True,True,True,False,0.5,1.0,False,0.5,True,False
+partial,A2,PASS,1,True,False,True,True,1.0,0.5,False,0.0,True,True

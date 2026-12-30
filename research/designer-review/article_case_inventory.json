@@ -1,6 +1,6 @@
 {
-  "stage": "GEO-REVIEW-001-01",
-  "current": "全文、题面与回执仅限获授权本机。",
+  "stage": "GEO-STRATEGY-001 / GEO-CITATION-001 · 第一轮",
+  "current": "控制案例使用虚构文本。原文、题面、候选补丁与模型回包留在授权本机。",
   "separate_historical_cases": [
     {
       "case": "K01",

@@ -111,6 +111,44 @@ def explain(row):
     return "\n".join(items)
 
 
+def shadow_report(source, questions):
+    """Snapshot for comparison only. Never touches the editable draft."""
+    import re
+
+    from geo.application.unified_competition import Context, explain_decision, replay
+
+    qs = tuple(q.strip() for q in questions.splitlines() if q.strip())
+    result = explain_decision(Context(source, qs))
+    lines = [
+        "只读影子对照　" + result["method"] + "　" + result["reason"],
+        "原稿证据　" + source,
+        "答案正确、完整、引用支持和来源归因均待核（UNKNOWN）。",
+    ]
+    for x in result["candidates"]:
+        lines.append(
+            f"\n{NAMES.get(x.method, x.method)}　{x.strategy_id}　{x.selection_status}　{x.verification_status}　分数 {x.score if x.score is not None else 'UNKNOWN'}　{x.fallback_reason or ''}"
+        )
+        if x.target_blocks:
+            t = replay(source, x)
+            for a in x.target_blocks:
+                lines.append(
+                    f"原稿字节 [{a.byte_start}, {a.byte_end})　{a.before} → {a.after}"
+                )
+            lines.append("候选全文　" + t)
+            for sentence in re.findall(r"[^。！？\n]+[。！？]?", t):
+                sentence = sentence.strip()
+                if not sentence or sentence.endswith("？"):
+                    continue
+                offset = source.encode().find(sentence.encode())
+                lines.append(
+                    "待核声明　"
+                    + sentence
+                    + "　候选引文 / 原稿字节　"
+                    + (str(offset) if offset >= 0 else "UNKNOWN")
+                )
+    return "\n".join(lines)
+
+
 class Desk:
     def __init__(self, root):
         import tkinter as tk
@@ -176,6 +214,18 @@ class Desk:
         label(
             head, "独立纯文本 · 不联网，不保存，不签审。项目文章请使用原工作台。", 10
         ).pack(side="left", padx=8)
+
+        def inspect_shadow():
+            panel = tk.Toplevel(root)
+            panel.title("影子对照与证据 · 只读")
+            body = ScrolledText(
+                panel, wrap="char", width=90, height=30, padx=12, pady=10
+            )
+            body.pack(fill="both", expand=True)
+            body.insert("1.0", shadow_report(self.get(self.s), self.get(self.q)))
+            body.configure(state="disabled")
+
+        button(head, "只读影子对照", inspect_shadow)
         top = section(1)
         label(top, "目标问题　每行一个，共 2 至 6 个").pack(side="left", padx=4)
         self.confirm = lambda: askyesno(

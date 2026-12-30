@@ -302,7 +302,7 @@ def generate(root, write=False):
     )
     names = ROOTS | {
         p.relative_to(root).as_posix()
-        for area in ("research/review", PACK)
+        for area in ("research/review", PACK, "research/results/geo001-round1")
         for p in (root / area).rglob("*")
         if p.is_file()
     }

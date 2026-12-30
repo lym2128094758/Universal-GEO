@@ -1,0 +1,11 @@
+case,strategies,proposals,reviewable,eligible,scores,winner
+0,5,9,3,STR_CORE_0001|STR_CORE_0002|STR_CORE_0005,structured_summary=548|conclusion_lead=276|MOVE=270|conclusion_lead=270|structured_summary=256|conclusion_lead=78|definition=-3,structured_summary
+1,4,8,3,STR_CORE_0001|STR_CORE_0002|STR_CORE_0005,structured_summary=948|conclusion_lead=476|MOVE=470|conclusion_lead=470|structured_summary=456|conclusion_lead=278|definition=-3,structured_summary
+2,5,9,3,STR_CORE_0001|STR_CORE_0002|STR_CORE_0005,structured_summary=748|MOVE=470|conclusion_lead=470|conclusion_lead=276|structured_summary=256|conclusion_lead=78|definition=-3,structured_summary
+3,4,8,3,STR_CORE_0001|STR_CORE_0002|STR_CORE_0005,structured_summary=748|conclusion_lead=476|MOVE=476|structured_summary=456|conclusion_lead=278|conclusion_lead=270|definition=-3,structured_summary
+4,5,9,3,STR_CORE_0001|STR_CORE_0002|STR_CORE_0005,structured_summary=748|conclusion_lead=470|MOVE=470|conclusion_lead=276|structured_summary=256|conclusion_lead=78|definition=-3,structured_summary
+5,4,8,3,STR_CORE_0001|STR_CORE_0002|STR_CORE_0005,structured_summary=948|conclusion_lead=476|conclusion_lead=470|MOVE=470|structured_summary=456|conclusion_lead=278|definition=-3,structured_summary
+6,5,9,3,STR_CORE_0001|STR_CORE_0002|STR_CORE_0005,structured_summary=548|conclusion_lead=276|MOVE=270|conclusion_lead=270|structured_summary=256|conclusion_lead=78|definition=-3,structured_summary
+7,4,8,3,STR_CORE_0001|STR_CORE_0002|STR_CORE_0005,structured_summary=948|conclusion_lead=476|conclusion_lead=470|MOVE=470|structured_summary=456|conclusion_lead=278|definition=-3,structured_summary
+8,5,9,3,STR_CORE_0001|STR_CORE_0002|STR_CORE_0005,structured_summary=748|MOVE=470|conclusion_lead=470|conclusion_lead=276|structured_summary=256|conclusion_lead=78|definition=-3,structured_summary
+9,4,8,3,STR_CORE_0001|STR_CORE_0002|STR_CORE_0005,structured_summary=748|conclusion_lead=476|MOVE=476|structured_summary=456|conclusion_lead=278|conclusion_lead=270|definition=-3,structured_summary

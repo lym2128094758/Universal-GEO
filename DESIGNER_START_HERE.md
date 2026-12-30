@@ -1,7 +1,7 @@
 # Universal GEO · 总设计师审查
 
 <!-- review:start -->
-**GEO-REVIEW-001-01 · 本地 d6b0e0f**　[GEO-REVIEW-001-01 · 工作台、独立对照与实库验收](research/review/evidence-edit001/01.md)。工作台与本机试稿已接通。160 篇推荐预览严格引用 27 篇，原稿 31 篇，普通 GEO 预览 32 篇。2375 项回归通过。
+**GEO-STRATEGY-001 / GEO-CITATION-001 · 第一轮 · 公开 main 2263899**　[第一轮验收与复算](research/review/geo001/01.md)。18 条父策略、62 项操作逐项盘点，42 项受控实改。160 族影子仅 R125 入选，159 族回退。历史 2,880 格复算一致。 原有 2,375 项与新增 56 项均通过。
 <!-- review:end -->
 
 ## GEO-CORE-BREAKTHROUGH-003 · V4-BT003.5

@@ -1,7 +1,7 @@
 # 策略与原子操作状态
 
 <!-- review:start -->
-**GEO-REVIEW-001-01 · 本地 d6b0e0f**　证据来源与审批权限分离，实改和回退稿分别计数。
+**GEO-STRATEGY-001 / GEO-CITATION-001 · 第一轮 · 公开 main 2263899**　统一影子竞争和三方引用核验已接入只读试稿。10 个控制案例各有三个父策略参选。42 项受控改稿与实际入选分开计数。
 <!-- review:end -->
 
 ## GEO-CORE-BREAKTHROUGH-003 · V4-BT003.5

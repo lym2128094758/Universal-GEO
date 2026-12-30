@@ -353,3 +353,5 @@ GEO-CORE-BREAKTHROUGH-005-04,review/core-breakthrough005/04.md,scripts/bt5_env.p
 GEO-CORE-BREAKTHROUGH-005-05,review/core-breakthrough005/05.md,scripts/bt5_lead.py,完成四轮工程、独立复算和导语修复补测。可本机监督使用，未证实稳定引用增益。,本机隔离,python -m pytest -q tests/unit/test_bt5_lead.py
 GEO-REVIEW-001-00,review/evidence-edit001/00.md,scripts/review001_panel.py,复算旧 91 篇实改和 87 对完整回答，固定 160 个新题名和六路比较。,本机隔离,python -m pytest -q tests/unit/test_geo_review.py
 GEO-REVIEW-001-01,review/evidence-edit001/01.md,scripts/review001_ballot.py,工作台与本机试稿已接通。160 篇推荐预览严格引用 27 篇，原稿 31 篇，普通 GEO 预览 32 篇。2375 项回归通过。,本机隔离,python -m pytest -q tests/unit/test_review001_ballot.py
+GEO-STRATEGY-001-R1,review/geo001/01.md,scripts/run_geo001_round1.py,42 项受控实改。10 例三父策略同池，历史 159 族回退。,本机隔离,python -m pytest -q tests/unit/test_geo001_unified_competition.py
+GEO-CITATION-001-R1,review/geo001/01.md,scripts/geo001_recount.py,复算 2880 格，历史严格引用 31/27/32。语义金标待审。,本机隔离,python -m pytest -q tests/unit/test_geo001_citation_attribution.py

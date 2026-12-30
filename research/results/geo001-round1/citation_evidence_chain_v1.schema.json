@@ -1,0 +1,275 @@
+{
+  "$defs": {
+    "Atom": {
+      "additionalProperties": false,
+      "properties": {
+        "subject": {
+          "minLength": 1,
+          "title": "Subject",
+          "type": "string"
+        },
+        "predicate": {
+          "minLength": 1,
+          "title": "Predicate",
+          "type": "string"
+        },
+        "value": {
+          "minLength": 1,
+          "title": "Value",
+          "type": "string"
+        },
+        "unit": {
+          "title": "Unit",
+          "type": "string"
+        },
+        "condition": {
+          "title": "Condition",
+          "type": "string"
+        },
+        "time": {
+          "title": "Time",
+          "type": "string"
+        }
+      },
+      "required": [
+        "subject",
+        "predicate",
+        "value",
+        "unit",
+        "condition",
+        "time"
+      ],
+      "title": "Atom",
+      "type": "object"
+    },
+    "CitationSpan": {
+      "additionalProperties": false,
+      "properties": {
+        "citation_id": {
+          "title": "Citation Id",
+          "type": "string"
+        },
+        "claim_id": {
+          "title": "Claim Id",
+          "type": "string"
+        },
+        "evidence_id": {
+          "title": "Evidence Id",
+          "type": "string"
+        },
+        "source_id": {
+          "title": "Source Id",
+          "type": "string"
+        },
+        "quote": {
+          "title": "Quote",
+          "type": "string"
+        },
+        "output_start": {
+          "minimum": 0,
+          "title": "Output Start",
+          "type": "integer"
+        },
+        "output_end": {
+          "exclusiveMinimum": 0,
+          "title": "Output End",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "citation_id",
+        "claim_id",
+        "evidence_id",
+        "source_id",
+        "quote",
+        "output_start",
+        "output_end"
+      ],
+      "title": "CitationSpan",
+      "type": "object"
+    },
+    "ClaimRecord": {
+      "additionalProperties": false,
+      "properties": {
+        "claim_id": {
+          "title": "Claim Id",
+          "type": "string"
+        },
+        "reference_id": {
+          "title": "Reference Id",
+          "type": "string"
+        },
+        "atom": {
+          "$ref": "#/$defs/Atom"
+        }
+      },
+      "required": [
+        "claim_id",
+        "reference_id",
+        "atom"
+      ],
+      "title": "ClaimRecord",
+      "type": "object"
+    },
+    "EvidenceSpan": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence_id": {
+          "title": "Evidence Id",
+          "type": "string"
+        },
+        "source_id": {
+          "title": "Source Id",
+          "type": "string"
+        },
+        "article_version_id": {
+          "title": "Article Version Id",
+          "type": "string"
+        },
+        "byte_start": {
+          "minimum": 0,
+          "title": "Byte Start",
+          "type": "integer"
+        },
+        "byte_end": {
+          "exclusiveMinimum": 0,
+          "title": "Byte End",
+          "type": "integer"
+        },
+        "text_sha256": {
+          "title": "Text Sha256",
+          "type": "string"
+        },
+        "atom": {
+          "$ref": "#/$defs/Atom"
+        }
+      },
+      "required": [
+        "evidence_id",
+        "source_id",
+        "article_version_id",
+        "byte_start",
+        "byte_end",
+        "text_sha256",
+        "atom"
+      ],
+      "title": "EvidenceSpan",
+      "type": "object"
+    },
+    "QuestionRecord": {
+      "additionalProperties": false,
+      "properties": {
+        "family_id": {
+          "title": "Family Id",
+          "type": "string"
+        },
+        "question_id": {
+          "title": "Question Id",
+          "type": "string"
+        },
+        "question": {
+          "title": "Question",
+          "type": "string"
+        },
+        "article_version_id": {
+          "title": "Article Version Id",
+          "type": "string"
+        },
+        "allowed_source_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Allowed Source Ids",
+          "type": "array"
+        },
+        "required": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Required",
+          "type": "array"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/EvidenceSpan"
+          },
+          "title": "Evidence",
+          "type": "array"
+        },
+        "model_snapshot": {
+          "title": "Model Snapshot",
+          "type": "string"
+        },
+        "rule": {
+          "const": "geo001-attribution-1",
+          "title": "Rule",
+          "type": "string"
+        },
+        "evaluated_at": {
+          "title": "Evaluated At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "family_id",
+        "question_id",
+        "question",
+        "article_version_id",
+        "allowed_source_ids",
+        "required",
+        "evidence",
+        "model_snapshot",
+        "rule",
+        "evaluated_at"
+      ],
+      "title": "QuestionRecord",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "question": {
+      "$ref": "#/$defs/QuestionRecord"
+    },
+    "output": {
+      "title": "Output",
+      "type": "string"
+    },
+    "claims": {
+      "items": {
+        "$ref": "#/$defs/ClaimRecord"
+      },
+      "title": "Claims",
+      "type": "array"
+    },
+    "citations": {
+      "items": {
+        "$ref": "#/$defs/CitationSpan"
+      },
+      "title": "Citations",
+      "type": "array"
+    },
+    "state": {
+      "enum": [
+        "COMPLETE",
+        "REFUSAL",
+        "TRUNCATED",
+        "FAILED",
+        "NOT_OBSERVED",
+        "PARSE_ERROR",
+        "UNRESOLVED"
+      ],
+      "title": "State",
+      "type": "string"
+    }
+  },
+  "required": [
+    "question",
+    "output",
+    "claims",
+    "citations",
+    "state"
+  ],
+  "title": "Chain",
+  "type": "object"
+}

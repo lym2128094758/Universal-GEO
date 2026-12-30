@@ -1,7 +1,7 @@
 # 当前主要阻塞
 
 <!-- review:start -->
-**GEO-REVIEW-001-01 · 本地 d6b0e0f**　按验收缺口排期。
+**GEO-STRATEGY-001 / GEO-CITATION-001 · 第一轮 · 公开 main 2263899**　缺独立真人盲评、新题名留出和可校准的影子回答。维持原有安全门禁、审批与 BT12 密封。
 <!-- review:end -->
 
 ## GEO-CORE-BREAKTHROUGH-003 · V4-BT003.5

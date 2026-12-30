@@ -1,0 +1,729 @@
+{
+  "ORIGINAL": {
+    "changed": 0,
+    "status": {
+      "COMPLETE": 157,
+      "incomplete": 3
+    },
+    "generation_tokens": 0,
+    "source_attribution": {
+      "UNKNOWN": 71,
+      "TARGET": 86,
+      "COMPETITOR": 3
+    },
+    "wrong_source_rate_located": 0.033707865168539325,
+    "unsupported_claim_rate": "UNKNOWN",
+    "metrics": {
+      "answer_match": {
+        "yes": 38,
+        "unknown": 3,
+        "bounds": [
+          38,
+          41
+        ]
+      },
+      "answer_correct": {
+        "yes": null,
+        "unknown": 160,
+        "bounds": [
+          0,
+          160
+        ]
+      },
+      "answer_complete": {
+        "yes": null,
+        "unknown": 160,
+        "bounds": [
+          0,
+          160
+        ]
+      },
+      "citation_present": {
+        "yes": 157,
+        "unknown": 3,
+        "bounds": [
+          157,
+          160
+        ]
+      },
+      "source_resolved": {
+        "yes": 145,
+        "unknown": 3,
+        "bounds": [
+          145,
+          148
+        ]
+      },
+      "citation_located": {
+        "yes": 89,
+        "unknown": 3,
+        "bounds": [
+          89,
+          92
+        ]
+      },
+      "citation_supported": {
+        "yes": null,
+        "unknown": 160,
+        "bounds": [
+          0,
+          160
+        ]
+      },
+      "literal_support_proxy": {
+        "yes": 71,
+        "unknown": 3,
+        "bounds": [
+          71,
+          74
+        ]
+      },
+      "strict_citation_success": {
+        "yes": 31,
+        "unknown": 3,
+        "bounds": [
+          31,
+          34
+        ]
+      },
+      "semantic_strict": {
+        "yes": null,
+        "unknown": 160,
+        "bounds": [
+          0,
+          160
+        ]
+      },
+      "wrong_source": {
+        "yes": 3,
+        "unknown": 3,
+        "bounds": [
+          3,
+          6
+        ]
+      },
+      "unsupported_proxy": {
+        "yes": 50,
+        "unknown": 3,
+        "bounds": [
+          50,
+          53
+        ]
+      },
+      "abstained": {
+        "yes": 36,
+        "unknown": 3,
+        "bounds": [
+          36,
+          39
+        ]
+      }
+    }
+  },
+  "PICK": {
+    "changed": 67,
+    "status": {
+      "COMPLETE": 158,
+      "incomplete": 2
+    },
+    "generation_tokens": 0,
+    "source_attribution": {
+      "UNKNOWN": 70,
+      "TARGET": 85,
+      "COMPETITOR": 5
+    },
+    "wrong_source_rate_located": 0.05555555555555555,
+    "unsupported_claim_rate": "UNKNOWN",
+    "metrics": {
+      "answer_match": {
+        "yes": 39,
+        "unknown": 2,
+        "bounds": [
+          39,
+          41
+        ]
+      },
+      "answer_correct": {
+        "yes": null,
+        "unknown": 160,
+        "bounds": [
+          0,
+          160
+        ]
+      },
+      "answer_complete": {
+        "yes": null,
+        "unknown": 160,
+        "bounds": [
+          0,
+          160
+        ]
+      },
+      "citation_present": {
+        "yes": 158,
+        "unknown": 2,
+        "bounds": [
+          158,
+          160
+        ]
+      },
+      "source_resolved": {
+        "yes": 148,
+        "unknown": 2,
+        "bounds": [
+          148,
+          150
+        ]
+      },
+      "citation_located": {
+        "yes": 90,
+        "unknown": 2,
+        "bounds": [
+          90,
+          92
+        ]
+      },
+      "citation_supported": {
+        "yes": null,
+        "unknown": 160,
+        "bounds": [
+          0,
+          160
+        ]
+      },
+      "literal_support_proxy": {
+        "yes": 69,
+        "unknown": 2,
+        "bounds": [
+          69,
+          71
+        ]
+      },
+      "strict_citation_success": {
+        "yes": 27,
+        "unknown": 2,
+        "bounds": [
+          27,
+          29
+        ]
+      },
+      "semantic_strict": {
+        "yes": null,
+        "unknown": 160,
+        "bounds": [
+          0,
+          160
+        ]
+      },
+      "wrong_source": {
+        "yes": 5,
+        "unknown": 2,
+        "bounds": [
+          5,
+          7
+        ]
+      },
+      "unsupported_proxy": {
+        "yes": 56,
+        "unknown": 2,
+        "bounds": [
+          56,
+          58
+        ]
+      },
+      "abstained": {
+        "yes": 33,
+        "unknown": 2,
+        "bounds": [
+          33,
+          35
+        ]
+      }
+    }
+  },
+  "GEO": {
+    "changed": 6,
+    "status": {
+      "COMPLETE": 157,
+      "incomplete": 3
+    },
+    "generation_tokens": 111312,
+    "source_attribution": {
+      "UNKNOWN": 70,
+      "TARGET": 87,
+      "COMPETITOR": 3
+    },
+    "wrong_source_rate_located": 0.03333333333333333,
+    "unsupported_claim_rate": "UNKNOWN",
+    "metrics": {
+      "answer_match": {
+        "yes": 39,
+        "unknown": 3,
+        "bounds": [
+          39,
+          42
+        ]
+      },
+      "answer_correct": {
+        "yes": null,
+        "unknown": 160,
+        "bounds": [
+          0,
+          160
+        ]
+      },
+      "answer_complete": {
+        "yes": null,
+        "unknown": 160,
+        "bounds": [
+          0,
+          160
+        ]
+      },
+      "citation_present": {
+        "yes": 157,
+        "unknown": 3,
+        "bounds": [
+          157,
+          160
+        ]
+      },
+      "source_resolved": {
+        "yes": 145,
+        "unknown": 3,
+        "bounds": [
+          145,
+          148
+        ]
+      },
+      "citation_located": {
+        "yes": 90,
+        "unknown": 3,
+        "bounds": [
+          90,
+          93
+        ]
+      },
+      "citation_supported": {
+        "yes": null,
+        "unknown": 160,
+        "bounds": [
+          0,
+          160
+        ]
+      },
+      "literal_support_proxy": {
+        "yes": 71,
+        "unknown": 3,
+        "bounds": [
+          71,
+          74
+        ]
+      },
+      "strict_citation_success": {
+        "yes": 32,
+        "unknown": 3,
+        "bounds": [
+          32,
+          35
+        ]
+      },
+      "semantic_strict": {
+        "yes": null,
+        "unknown": 160,
+        "bounds": [
+          0,
+          160
+        ]
+      },
+      "wrong_source": {
+        "yes": 3,
+        "unknown": 3,
+        "bounds": [
+          3,
+          6
+        ]
+      },
+      "unsupported_proxy": {
+        "yes": 50,
+        "unknown": 3,
+        "bounds": [
+          50,
+          53
+        ]
+      },
+      "abstained": {
+        "yes": 36,
+        "unknown": 3,
+        "bounds": [
+          36,
+          39
+        ]
+      }
+    }
+  },
+  "NO_OP": {
+    "changed": 0,
+    "status": {
+      "COMPLETE": 157,
+      "incomplete": 3
+    },
+    "generation_tokens": 0,
+    "source_attribution": {
+      "UNKNOWN": 71,
+      "TARGET": 86,
+      "COMPETITOR": 3
+    },
+    "wrong_source_rate_located": 0.033707865168539325,
+    "unsupported_claim_rate": "UNKNOWN",
+    "metrics": {
+      "answer_match": {
+        "yes": 38,
+        "unknown": 3,
+        "bounds": [
+          38,
+          41
+        ]
+      },
+      "answer_correct": {
+        "yes": null,
+        "unknown": 160,
+        "bounds": [
+          0,
+          160
+        ]
+      },
+      "answer_complete": {
+        "yes": null,
+        "unknown": 160,
+        "bounds": [
+          0,
+          160
+        ]
+      },
+      "citation_present": {
+        "yes": 157,
+        "unknown": 3,
+        "bounds": [
+          157,
+          160
+        ]
+      },
+      "source_resolved": {
+        "yes": 145,
+        "unknown": 3,
+        "bounds": [
+          145,
+          148
+        ]
+      },
+      "citation_located": {
+        "yes": 89,
+        "unknown": 3,
+        "bounds": [
+          89,
+          92
+        ]
+      },
+      "citation_supported": {
+        "yes": null,
+        "unknown": 160,
+        "bounds": [
+          0,
+          160
+        ]
+      },
+      "literal_support_proxy": {
+        "yes": 71,
+        "unknown": 3,
+        "bounds": [
+          71,
+          74
+        ]
+      },
+      "strict_citation_success": {
+        "yes": 31,
+        "unknown": 3,
+        "bounds": [
+          31,
+          34
+        ]
+      },
+      "semantic_strict": {
+        "yes": null,
+        "unknown": 160,
+        "bounds": [
+          0,
+          160
+        ]
+      },
+      "wrong_source": {
+        "yes": 3,
+        "unknown": 3,
+        "bounds": [
+          3,
+          6
+        ]
+      },
+      "unsupported_proxy": {
+        "yes": 50,
+        "unknown": 3,
+        "bounds": [
+          50,
+          53
+        ]
+      },
+      "abstained": {
+        "yes": 36,
+        "unknown": 3,
+        "bounds": [
+          36,
+          39
+        ]
+      }
+    }
+  },
+  "FIXED_SHORT": {
+    "changed": 0,
+    "status": {
+      "COMPLETE": 157,
+      "incomplete": 3
+    },
+    "generation_tokens": 0,
+    "source_attribution": {
+      "UNKNOWN": 71,
+      "TARGET": 86,
+      "COMPETITOR": 3
+    },
+    "wrong_source_rate_located": 0.033707865168539325,
+    "unsupported_claim_rate": "UNKNOWN",
+    "metrics": {
+      "answer_match": {
+        "yes": 38,
+        "unknown": 3,
+        "bounds": [
+          38,
+          41
+        ]
+      },
+      "answer_correct": {
+        "yes": null,
+        "unknown": 160,
+        "bounds": [
+          0,
+          160
+        ]
+      },
+      "answer_complete": {
+        "yes": null,
+        "unknown": 160,
+        "bounds": [
+          0,
+          160
+        ]
+      },
+      "citation_present": {
+        "yes": 157,
+        "unknown": 3,
+        "bounds": [
+          157,
+          160
+        ]
+      },
+      "source_resolved": {
+        "yes": 145,
+        "unknown": 3,
+        "bounds": [
+          145,
+          148
+        ]
+      },
+      "citation_located": {
+        "yes": 89,
+        "unknown": 3,
+        "bounds": [
+          89,
+          92
+        ]
+      },
+      "citation_supported": {
+        "yes": null,
+        "unknown": 160,
+        "bounds": [
+          0,
+          160
+        ]
+      },
+      "literal_support_proxy": {
+        "yes": 71,
+        "unknown": 3,
+        "bounds": [
+          71,
+          74
+        ]
+      },
+      "strict_citation_success": {
+        "yes": 31,
+        "unknown": 3,
+        "bounds": [
+          31,
+          34
+        ]
+      },
+      "semantic_strict": {
+        "yes": null,
+        "unknown": 160,
+        "bounds": [
+          0,
+          160
+        ]
+      },
+      "wrong_source": {
+        "yes": 3,
+        "unknown": 3,
+        "bounds": [
+          3,
+          6
+        ]
+      },
+      "unsupported_proxy": {
+        "yes": 50,
+        "unknown": 3,
+        "bounds": [
+          50,
+          53
+        ]
+      },
+      "abstained": {
+        "yes": 36,
+        "unknown": 3,
+        "bounds": [
+          36,
+          39
+        ]
+      }
+    }
+  },
+  "MULTI_STRATEGY": {
+    "changed": 1,
+    "status": {
+      "COMPLETE": 156,
+      "incomplete": 3,
+      "NO_IDENTICAL_ANSWER": 1
+    },
+    "generation_tokens": 0,
+    "source_attribution": {
+      "UNKNOWN": 72,
+      "TARGET": 85,
+      "COMPETITOR": 3
+    },
+    "wrong_source_rate_located": 0.03409090909090909,
+    "unsupported_claim_rate": "UNKNOWN",
+    "metrics": {
+      "answer_match": {
+        "yes": 38,
+        "unknown": 4,
+        "bounds": [
+          38,
+          42
+        ]
+      },
+      "answer_correct": {
+        "yes": null,
+        "unknown": 160,
+        "bounds": [
+          0,
+          160
+        ]
+      },
+      "answer_complete": {
+        "yes": null,
+        "unknown": 160,
+        "bounds": [
+          0,
+          160
+        ]
+      },
+      "citation_present": {
+        "yes": 156,
+        "unknown": 4,
+        "bounds": [
+          156,
+          160
+        ]
+      },
+      "source_resolved": {
+        "yes": 144,
+        "unknown": 4,
+        "bounds": [
+          144,
+          148
+        ]
+      },
+      "citation_located": {
+        "yes": 88,
+        "unknown": 4,
+        "bounds": [
+          88,
+          92
+        ]
+      },
+      "citation_supported": {
+        "yes": null,
+        "unknown": 160,
+        "bounds": [
+          0,
+          160
+        ]
+      },
+      "literal_support_proxy": {
+        "yes": 71,
+        "unknown": 4,
+        "bounds": [
+          71,
+          75
+        ]
+      },
+      "strict_citation_success": {
+        "yes": 31,
+        "unknown": 4,
+        "bounds": [
+          31,
+          35
+        ]
+      },
+      "semantic_strict": {
+        "yes": null,
+        "unknown": 160,
+        "bounds": [
+          0,
+          160
+        ]
+      },
+      "wrong_source": {
+        "yes": 3,
+        "unknown": 4,
+        "bounds": [
+          3,
+          7
+        ]
+      },
+      "unsupported_proxy": {
+        "yes": 49,
+        "unknown": 4,
+        "bounds": [
+          49,
+          53
+        ]
+      },
+      "abstained": {
+        "yes": 36,
+        "unknown": 4,
+        "bounds": [
+          36,
+          40
+        ]
+      }
+    }
+  }
+}

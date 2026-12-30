@@ -1,0 +1,101 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "anonymous_id": {
+      "title": "Anonymous Id",
+      "type": "string"
+    },
+    "version": {
+      "title": "Version",
+      "type": "string"
+    },
+    "seat": {
+      "enum": [
+        "A",
+        "B",
+        "C"
+      ],
+      "title": "Seat",
+      "type": "string"
+    },
+    "reviewer": {
+      "minLength": 1,
+      "title": "Reviewer",
+      "type": "string"
+    },
+    "claim_id": {
+      "title": "Claim Id",
+      "type": "string"
+    },
+    "source_id": {
+      "title": "Source Id",
+      "type": "string"
+    },
+    "answer_correct": {
+      "title": "Answer Correct",
+      "type": "boolean"
+    },
+    "complete": {
+      "title": "Complete",
+      "type": "boolean"
+    },
+    "citation_present": {
+      "title": "Citation Present",
+      "type": "boolean"
+    },
+    "citation_supported": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Citation Supported"
+    },
+    "source_attribution": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Source Attribution"
+    },
+    "adoption": {
+      "enum": [
+        "DIRECT",
+        "PARTIAL",
+        "REFUSAL",
+        "UNRELATED"
+      ],
+      "title": "Adoption",
+      "type": "string"
+    },
+    "reason": {
+      "minLength": 1,
+      "title": "Reason",
+      "type": "string"
+    }
+  },
+  "required": [
+    "anonymous_id",
+    "version",
+    "seat",
+    "reviewer",
+    "claim_id",
+    "source_id",
+    "answer_correct",
+    "complete",
+    "citation_present",
+    "citation_supported",
+    "source_attribution",
+    "adoption",
+    "reason"
+  ],
+  "title": "Vote",
+  "type": "object"
+}

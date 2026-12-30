@@ -1,0 +1,235 @@
+{
+  "$defs": {
+    "Budget": {
+      "additionalProperties": false,
+      "properties": {
+        "characters": {
+          "minimum": 0,
+          "title": "Characters",
+          "type": "integer"
+        },
+        "paragraphs": {
+          "minimum": 0,
+          "title": "Paragraphs",
+          "type": "integer"
+        },
+        "model_tokens": {
+          "minimum": 0,
+          "title": "Model Tokens",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "characters",
+        "paragraphs",
+        "model_tokens"
+      ],
+      "title": "Budget",
+      "type": "object"
+    },
+    "Span": {
+      "additionalProperties": false,
+      "properties": {
+        "block": {
+          "title": "Block",
+          "type": "integer"
+        },
+        "byte_start": {
+          "minimum": 0,
+          "title": "Byte Start",
+          "type": "integer"
+        },
+        "byte_end": {
+          "minimum": 0,
+          "title": "Byte End",
+          "type": "integer"
+        },
+        "before": {
+          "title": "Before",
+          "type": "string"
+        },
+        "after": {
+          "title": "After",
+          "type": "string"
+        }
+      },
+      "required": [
+        "block",
+        "byte_start",
+        "byte_end",
+        "before",
+        "after"
+      ],
+      "title": "Span",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "article_version_id": {
+      "title": "Article Version Id",
+      "type": "string"
+    },
+    "query_cluster_id": {
+      "title": "Query Cluster Id",
+      "type": "string"
+    },
+    "strategy_id": {
+      "title": "Strategy Id",
+      "type": "string"
+    },
+    "operation_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Operation Ids",
+      "type": "array"
+    },
+    "candidate_id": {
+      "title": "Candidate Id",
+      "type": "string"
+    },
+    "method": {
+      "title": "Method",
+      "type": "string"
+    },
+    "target_blocks": {
+      "items": {
+        "$ref": "#/$defs/Span"
+      },
+      "title": "Target Blocks",
+      "type": "array"
+    },
+    "authorized_fact_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Authorized Fact Ids",
+      "type": "array"
+    },
+    "preconditions": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Preconditions",
+      "type": "array"
+    },
+    "conflicts": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Conflicts",
+      "type": "array"
+    },
+    "edit_budget": {
+      "$ref": "#/$defs/Budget"
+    },
+    "expected_effect": {
+      "title": "Expected Effect",
+      "type": "string"
+    },
+    "generation_status": {
+      "enum": [
+        "SUCCESS",
+        "NOT_GENERATED",
+        "TIMEOUT",
+        "FAILED"
+      ],
+      "title": "Generation Status",
+      "type": "string"
+    },
+    "verification_status": {
+      "enum": [
+        "PENDING_REVIEW",
+        "HARD_BLOCKED",
+        "NOT_VERIFIED",
+        "IDENTITY"
+      ],
+      "title": "Verification Status",
+      "type": "string"
+    },
+    "selection_status": {
+      "enum": [
+        "SELECTED",
+        "REJECTED",
+        "NO_OP",
+        "INCOMPARABLE"
+      ],
+      "title": "Selection Status",
+      "type": "string"
+    },
+    "fallback_reason": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Fallback Reason"
+    },
+    "trace": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Trace",
+      "type": "array"
+    },
+    "score": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Score"
+    },
+    "cost": {
+      "title": "Cost",
+      "type": "integer"
+    },
+    "output_digest": {
+      "title": "Output Digest",
+      "type": "string"
+    },
+    "historical_tokens": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Historical Tokens"
+    }
+  },
+  "required": [
+    "article_version_id",
+    "query_cluster_id",
+    "strategy_id",
+    "operation_ids",
+    "candidate_id",
+    "method",
+    "target_blocks",
+    "authorized_fact_ids",
+    "preconditions",
+    "conflicts",
+    "edit_budget",
+    "expected_effect",
+    "generation_status",
+    "verification_status",
+    "selection_status",
+    "fallback_reason",
+    "trace",
+    "score",
+    "cost",
+    "output_digest",
+    "historical_tokens"
+  ],
+  "title": "Candidate",
+  "type": "object"
+}

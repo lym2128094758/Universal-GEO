@@ -1,0 +1,4 @@
+bin,candidates,observed,strict_rate
+negative,10,0,UNKNOWN
+zero,0,0,UNKNOWN
+positive,2,0,UNKNOWN

@@ -1,0 +1,39 @@
+{
+  "intermediate": {
+    "passed": 2374,
+    "failures": 1,
+    "failed_case": "test_independent_evidence",
+    "reason": "STALE_REVIEW_MANIFEST",
+    "seconds": 636.935
+  },
+  "baseline": {
+    "passed": 2375,
+    "seconds": 669.969,
+    "skipped": 0,
+    "failures": 0,
+    "errors": 0,
+    "overlap_previous": 2375
+  },
+  "retest": {
+    "passed": 2375,
+    "seconds": 620.931,
+    "skipped": 0,
+    "failures": 0,
+    "errors": 0,
+    "overlap_previous": 2375
+  },
+  "special": {
+    "passed": 64,
+    "seconds": 32.693,
+    "skipped": 0,
+    "failures": 0,
+    "errors": 0,
+    "overlap_previous": 8
+  },
+  "distinct": 2431,
+  "layers": {
+    "other": 237,
+    "integration": 853,
+    "unit": 6099
+  }
+}
