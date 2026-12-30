@@ -1,7 +1,7 @@
 # 实验状态
 
 <!-- review:start -->
-**GEO-CORE-RESEARCH-006 · 双专项第二轮 · 公开 main 80ebeae**　[配对复测](research/review/core-research006/paired.md)覆盖 21 槽，复用 12 槽，本机新增 9 次。严格引用 1 胜 1 负 7 平。折外逻辑回归模拟选 5 稿，4 平 1 负。
+**GEO-CORE-RESEARCH-007 · 同族多策略观测与独立盲评 · 公开 main b94b485**　[历史复核](research/review/core-research007/history.md)核对 640 个选稿键。九族全候选严格引用 1 胜 1 负 7 平。仅 R019 有两父且三请求不同。[新采集](research/review/core-research007/collection.md)无可测配对。
 <!-- review:end -->
 
 **GEO-MVP-001 · ACCEPTANCE**　内部辅助试用。交接源码 4411618，工程 0.1.0，迁移 0026_studio。独立全量 1503、原 Chromium 14、补测 16 均通过，历史 1491 标识全部保留。新工作台 10 例分段完成。六引擎重算 2552 行一致，主比较未证实收益。正式语义采用 0，新增付费 0。详见 research/MVP_ACCEPTANCE.md。

@@ -1,0 +1,21 @@
+{
+  "contrast_checks": 270,
+  "fixture_seal_verified": true,
+  "version": "geo007-intervention-toy-v2",
+  "scope": "FICTIONAL_STRUCTURE_ONLY",
+  "cells": 270,
+  "by_arm": {
+    "KEEP": 54,
+    "REMOVE": 54,
+    "PLACEBO": 54,
+    "COMPETITOR": 54,
+    "BOTH": 54
+  },
+  "toy_physical_inputs": 126,
+  "source_bindings": 234,
+  "models_called": 0,
+  "human_reviews": 0,
+  "real_interventions": "NOT_RUN",
+  "source_effect": "UNKNOWN",
+  "approval": "NOT_GRANTED"
+}

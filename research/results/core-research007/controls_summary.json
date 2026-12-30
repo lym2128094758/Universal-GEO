@@ -1,0 +1,227 @@
+{
+  "cases": [
+    {
+      "case": "SYN_OTHER_EARLY_LIGHT",
+      "eligible": 0,
+      "distinct_parents": 0,
+      "picked": []
+    },
+    {
+      "case": "SYN_OTHER_EARLY_DENSE",
+      "eligible": 0,
+      "distinct_parents": 0,
+      "picked": []
+    },
+    {
+      "case": "SYN_OTHER_CLEAN_LIGHT",
+      "eligible": 3,
+      "distinct_parents": 2,
+      "picked": [
+        "INLINE_LEAD",
+        "TERM_INDEX"
+      ]
+    },
+    {
+      "case": "SYN_OTHER_CLEAN_DENSE",
+      "eligible": 3,
+      "distinct_parents": 2,
+      "picked": [
+        "INLINE_LEAD",
+        "TERM_INDEX"
+      ]
+    },
+    {
+      "case": "SYN_OTHER_SEAM_LIGHT",
+      "eligible": 3,
+      "distinct_parents": 2,
+      "picked": [
+        "INLINE_LEAD",
+        "TERM_INDEX"
+      ]
+    },
+    {
+      "case": "SYN_OTHER_SEAM_DENSE",
+      "eligible": 3,
+      "distinct_parents": 2,
+      "picked": [
+        "INLINE_LEAD",
+        "TERM_INDEX"
+      ]
+    },
+    {
+      "case": "SYN_OTHER_LATE_LIGHT",
+      "eligible": 3,
+      "distinct_parents": 2,
+      "picked": [
+        "INLINE_LEAD",
+        "TERM_INDEX"
+      ]
+    },
+    {
+      "case": "SYN_OTHER_LATE_DENSE",
+      "eligible": 3,
+      "distinct_parents": 2,
+      "picked": [
+        "INLINE_LEAD",
+        "TERM_INDEX"
+      ]
+    },
+    {
+      "case": "SYN_SHARED_EARLY_LIGHT",
+      "eligible": 0,
+      "distinct_parents": 0,
+      "picked": []
+    },
+    {
+      "case": "SYN_SHARED_EARLY_DENSE",
+      "eligible": 0,
+      "distinct_parents": 0,
+      "picked": []
+    },
+    {
+      "case": "SYN_SHARED_CLEAN_LIGHT",
+      "eligible": 3,
+      "distinct_parents": 2,
+      "picked": [
+        "INLINE_LEAD",
+        "TERM_INDEX"
+      ]
+    },
+    {
+      "case": "SYN_SHARED_CLEAN_DENSE",
+      "eligible": 3,
+      "distinct_parents": 2,
+      "picked": [
+        "BLOCK_LEAD",
+        "TERM_INDEX"
+      ]
+    },
+    {
+      "case": "SYN_SHARED_SEAM_LIGHT",
+      "eligible": 3,
+      "distinct_parents": 2,
+      "picked": [
+        "INLINE_LEAD",
+        "TERM_INDEX"
+      ]
+    },
+    {
+      "case": "SYN_SHARED_SEAM_DENSE",
+      "eligible": 3,
+      "distinct_parents": 2,
+      "picked": [
+        "BLOCK_LEAD",
+        "TERM_INDEX"
+      ]
+    },
+    {
+      "case": "SYN_SHARED_LATE_LIGHT",
+      "eligible": 3,
+      "distinct_parents": 2,
+      "picked": [
+        "INLINE_LEAD",
+        "TERM_INDEX"
+      ]
+    },
+    {
+      "case": "SYN_SHARED_LATE_DENSE",
+      "eligible": 3,
+      "distinct_parents": 2,
+      "picked": [
+        "BLOCK_LEAD",
+        "TERM_INDEX"
+      ]
+    }
+  ],
+  "counts": [
+    {
+      "method": "BLOCK_LEAD",
+      "q": "1",
+      "eligible": 12,
+      "statement": {
+        "11": 4,
+        "01": 8
+      },
+      "exit_states": {},
+      "name_only": 0,
+      "index_visible": 0,
+      "bound_gain": 8,
+      "changed": 12
+    },
+    {
+      "method": "BLOCK_LEAD",
+      "q": "2",
+      "eligible": 12,
+      "statement": {
+        "10": 2,
+        "00": 10
+      },
+      "exit_states": {
+        "UNRANKED": 1,
+        "BUDGET": 1
+      },
+      "name_only": 0,
+      "index_visible": 0,
+      "bound_gain": 0,
+      "changed": 4
+    },
+    {
+      "method": "INLINE_LEAD",
+      "q": "1",
+      "eligible": 12,
+      "statement": {
+        "11": 4,
+        "01": 5,
+        "00": 3
+      },
+      "exit_states": {},
+      "name_only": 0,
+      "index_visible": 0,
+      "bound_gain": 5,
+      "changed": 10
+    },
+    {
+      "method": "INLINE_LEAD",
+      "q": "2",
+      "eligible": 12,
+      "statement": {
+        "11": 2,
+        "01": 7,
+        "00": 3
+      },
+      "exit_states": {},
+      "name_only": 0,
+      "index_visible": 0,
+      "bound_gain": 0,
+      "changed": 9
+    },
+    {
+      "method": "TERM_INDEX",
+      "q": "1",
+      "eligible": 12,
+      "statement": {
+        "11": 4,
+        "00": 8
+      },
+      "exit_states": {},
+      "name_only": 2,
+      "index_visible": 6,
+      "bound_gain": 0,
+      "changed": 7
+    },
+    {
+      "method": "TERM_INDEX",
+      "q": "2",
+      "eligible": 12,
+      "statement": {
+        "11": 2,
+        "00": 10
+      },
+      "exit_states": {},
+      "name_only": 2,
+      "index_visible": 0,
+      "bound_gain": 0,
+      "changed": 0
+    }
+  ]
+}

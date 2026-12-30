@@ -1,0 +1,77 @@
+{
+  "previous": 2575,
+  "current_baseline": 2575,
+  "missing": 0,
+  "unexpected": 0,
+  "runs": {
+    "regression": {
+      "passed": 2574,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 705.227
+    },
+    "review": {
+      "passed": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 5.466
+    },
+    "new": {
+      "passed": 447,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 27.859
+    }
+  },
+  "distinct": 3022,
+  "layers": {
+    "other": 79,
+    "integration": 285,
+    "unit": 2658
+  },
+  "python": "3.12.14",
+  "packages": {
+    "pytest": "9.2.0",
+    "numpy": "2.5.5",
+    "scipy": "1.16.3",
+    "tokenizers": "0.23.3",
+    "scikit-learn": "1.7.2",
+    "ruff": "0.17.8"
+  },
+  "assessment": {
+    "private_selection_match": true,
+    "roster_slots": 0,
+    "reserved": 0,
+    "answer_records": 0,
+    "parser": "geo006_paired+geo001_recount-v1",
+    "stage": "NO_ELIGIBLE_PAIR"
+  },
+  "sampled": {
+    "samples": 2522,
+    "seconds": 12760.637,
+    "max_interval_seconds": 5.13,
+    "project_bytes": {
+      "start": 19428843520,
+      "end": 19385692160,
+      "min": 19385692160,
+      "max": 19428843520,
+      "max_drop_from_start": 43151360
+    },
+    "workspace_bytes": {
+      "start": 25862553600,
+      "end": 25766768640,
+      "min": 25766768640,
+      "max": 25862553600,
+      "max_drop_from_start": 95784960
+    },
+    "gpu_used_mib": {
+      "start": 1490,
+      "end": 1466,
+      "min": 1334,
+      "max": 1908
+    }
+  }
+}

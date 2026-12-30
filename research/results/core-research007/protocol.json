@@ -1,0 +1,67 @@
+{
+  "version": "core007-collection-v1",
+  "base": "b94b485",
+  "charter": "cccfc05",
+  "cohort": "REVIEW001-visible-160",
+  "purpose": "SET_COVERAGE_AND_PAIRED_DIAGNOSIS_ONLY",
+  "questions": [
+    1,
+    2
+  ],
+  "include_prior": "REPLAY_ALL_THEN_REQUALIFY",
+  "parents": [
+    "STR_CORE_0001",
+    "STR_CORE_0009",
+    "STR_CORE_0002"
+  ],
+  "mechanisms": [
+    "SOURCE_SENTENCE_LEAD",
+    "LITERAL_ENTITY_INDEX",
+    "LONG_SUMMARY_REPLAY"
+  ],
+  "max_chars": 120,
+  "max_paragraphs": 6,
+  "new_draft_tokens": 0,
+  "select": [
+    "visible_bundle_gain_desc",
+    "visible_changed_prompts_desc",
+    "visible_anchor_coverage_desc",
+    "charged_chars_asc",
+    "parent_asc",
+    "stable_ordinal_asc"
+  ],
+  "n_per_parent": 1,
+  "min_different_parents": 2,
+  "distinct_nonoriginal_bodies": 2,
+  "at_most_families": 20,
+  "random_seed": 7120719,
+  "draw": "sort lexicographic IDs, random.Random(seed).sample only above cap, then sort",
+  "controls": "ORIGINAL plus exactly 2 different parents in each sampled family",
+  "engine": "GE-02",
+  "rivals": 2,
+  "context_tokens": 256,
+  "answer_tokens": 320,
+  "model": "qwen25_15b",
+  "quantization": "Q4_K_M",
+  "window": 4096,
+  "gateway": "bt5.1",
+  "decode_seed": 5271,
+  "temperature": 0,
+  "answer_revision": "answer-1",
+  "parser": "geo006_paired+geo001_recount-v1",
+  "allow_retries": false,
+  "attempt_cap": 60,
+  "training": false,
+  "primary": "legacy_strict",
+  "unit": "family",
+  "metrics": [
+    "input_change",
+    "answer_match",
+    "strict",
+    "citation_located",
+    "source_target"
+  ],
+  "missing": "UNKNOWN",
+  "adjudication": "UNKNOWN",
+  "offline": true
+}

@@ -1,0 +1,4 @@
+family,ordinal,draft_chars,removed_start,removed_end,insert_start,insert_end,moved_chars,charged,chunks,top,top_class,ranked_texts,packed,source_map,prompt,decoding,request,observation
+R125,7,630,0,0,0,0,0,0,2,T0,X0,L0,P0,S1=T0,M0,D0,Q131,O131
+R125,1,632,609,630,0,23,21,44,3,T2,X0,L1,P0,S1=T2,M0,D0,Q131,O131
+R125,2,632,554,566,0,14,12,26,3,T2,X0,L2,P0,S1=T2,M0,D0,Q131,O131

@@ -1,0 +1,64 @@
+{
+  "1": {
+    "edits": 12,
+    "families": 9,
+    "moved_visibility": {
+      "FULL_OUT": 9,
+      "OUT_OUT": 3
+    },
+    "top_same": 3,
+    "ranked_same": 0,
+    "packed_same": 3,
+    "source_rebound": 12,
+    "same_prompt_different_map": 3,
+    "different_prompt_moved_out": 9,
+    "bound_anchor": {
+      "1_1": 8,
+      "UNKNOWN_UNKNOWN": 3,
+      "0_0": 1
+    }
+  },
+  "2": {
+    "edits": 12,
+    "families": 9,
+    "moved_visibility": {
+      "FULL_OUT": 7,
+      "FULL_FULL": 2,
+      "OUT_OUT": 3
+    },
+    "top_same": 3,
+    "ranked_same": 0,
+    "packed_same": 3,
+    "source_rebound": 12,
+    "same_prompt_different_map": 3,
+    "different_prompt_moved_out": 7,
+    "bound_anchor": {
+      "1_1": 10,
+      "UNKNOWN_UNKNOWN": 2
+    }
+  },
+  "3": {
+    "edits": 12,
+    "families": 9,
+    "moved_visibility": {
+      "FULL_FULL": 1,
+      "FULL_OUT": 8,
+      "OUT_OUT": 3
+    },
+    "top_same": 3,
+    "ranked_same": 0,
+    "packed_same": 3,
+    "source_rebound": 12,
+    "same_prompt_different_map": 3,
+    "different_prompt_moved_out": 8,
+    "different_prompt_same_quote": 5,
+    "different_prompt_same_raw": 2,
+    "answer_path": {
+      "NEW_ANSWER_STRICT_WIN": 1,
+      "NEW_REQUEST_SAME_ANSWER": 4,
+      "NEW_ANSWER_STRICT_TIE": 3,
+      "SAME_REQUEST": 3,
+      "NEW_ANSWER_STRICT_LOSS": 1
+    }
+  }
+}

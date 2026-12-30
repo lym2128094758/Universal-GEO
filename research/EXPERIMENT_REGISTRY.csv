@@ -363,3 +363,17 @@ GEO-CORE-RESEARCH-006-05,review/core-research006/scoring.md,scripts/geo006_retri
 GEO-CORE-RESEARCH-006-07,review/core-research006/learning.md,scripts/geo006_predict.py,420个不同改稿。逻辑回归选5稿4平1负。,本机隔离,python -m pytest -q tests/unit/test_geo006_research.py
 GEO-CORE-RESEARCH-006-08,review/core-research006/combination.md,scripts/geo006_combination.py,八个控制。无双步超过最佳单步。,本机隔离,python -m pytest -q tests/unit/test_geo006_combination.py
 GEO-CORE-RESEARCH-006-13,review/core-research006/adversary.md,scripts/geo006_outcomes.py,五组对抗问题已复验。未证明收益。,本机隔离,python -m pytest -q tests/unit/test_geo006_adversary.py
+GEO-CORE-RESEARCH-007-A1,review/core-research007/history.md,scripts/geo007_history_check.py,640 个选稿键。资格撤出 15 项，胜者未改。,本机隔离,python -m pytest -q tests/unit/test_geo007_history.py
+GEO-CORE-RESEARCH-007-A2,review/core-research007/transfer.md,scripts/geo007_transfer_check.py,36 组逐问对照，旧第三问有 8 段退出预算。,本机隔离,python -m pytest -q tests/unit/test_geo007_transfer.py
+GEO-CORE-RESEARCH-007-A3,review/core-research007/parents.md,scripts/geo007_parent_check.py,按父策略逐族等权。仅 R019 的两父可比。,本机隔离,python -m pytest -q tests/unit/test_geo007_parent_check.py
+GEO-CORE-RESEARCH-007-A4,review/core-research007/exposure.md,scripts/geo007_exposure.py,历史 36 次比较中 33 次前移段未进入资料。虚构入选对照独立复核。,本机隔离,python -m pytest -q tests/unit/test_geo007_exposure.py
+GEO-CORE-RESEARCH-007-B,review/core-research007/blind.md,scripts/geo007_blind.py,33 槽映射到 30 份材料，真人 0 票。,本机隔离,python -m pytest -q tests/unit/test_geo007_blind.py
+GEO-CORE-RESEARCH-007-C1,review/core-research007/collection.md,scripts/geo007_select.py,重放 915 旧槽。两研究适配器生成 45 槽。,本机隔离,python -m pytest -q tests/unit/test_geo007_select.py
+GEO-CORE-RESEARCH-007-C2,review/core-research007/challenge.md,scripts/geo007_select.py,受控跨句主体、纠错、权限和成本反例。,本机隔离,python -m pytest -q tests/unit/test_geo007_challenge.py
+GEO-CORE-RESEARCH-007-C3,review/core-research007/loss.md,scripts/geo007_loss.py,45 份新提案中 44 份有多重阻力。,本机隔离,python -m pytest -q tests/unit/test_geo007_loss.py
+GEO-CORE-RESEARCH-007-C4,review/core-research007/selection-check.md,scripts/geo007_selection_check.py,独立重算 960 槽及 160 族。空样本一致。,本机隔离,python -m pytest -q tests/unit/test_geo007_selection_check.py
+GEO-CORE-RESEARCH-007-C5,review/core-research007/controls.md,scripts/geo007_controls.py,16 个虚构控制，区分未入榜与预算耗尽。,本机隔离,python -m pytest -q tests/unit/test_geo007_controls.py
+GEO-CORE-RESEARCH-007-D1,review/core-research007/collection.md,scripts/geo007_paired.py,0 个合格真实配对。0 次新回答，收益未知。,本机隔离,python -m pytest -q tests/unit/test_geo007_paired.py
+GEO-CORE-RESEARCH-007-D2,review/core-research007/causal.md,scripts/geo007_causal.py,仅虚构 270 格，未进行真实因果干预。,本机隔离,python -m pytest -q tests/unit/test_geo007_causal.py
+GEO-CORE-RESEARCH-007-D3,review/core-research007/verification.md,scripts/geo007_acceptance.py,原 2575 个标识双向一致，新增 447 项。,本机隔离,python -m pytest -q tests/unit/test_geo007_acceptance.py
+GEO-CORE-RESEARCH-007-D4,review/core-research007/verification.md,scripts/geo007_verify.py,隔离标准库复算，无原文或模型依赖。,本机隔离,python -m pytest -q tests/unit/test_geo007_verify.py

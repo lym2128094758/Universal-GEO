@@ -1,5 +1,9 @@
 # 当前决策
 
+## GEO-CORE-RESEARCH-007 · 维持现有门禁和预算
+
+[160 族采集](research/review/core-research007/collection.md)未形成合格配对，未使用 60 次本机回答额度。不能从零分母推断无效或有效。原文回退不计改稿收益。[真人双盲](research/review/core-research007/blind.md)只限既有权限，尚未发卷。继续密封 BT12，暂停扩展收益模型与组合搜索。
+
 ## GEO-CORE-RESEARCH-006 · 保留原稿基线
 
 [第二轮复核](research/review/geo001/02.md)撤出 15 份主体边界缺证的分段。九族严格引用一胜一负七平。[预测](research/review/core-research006/learning.md)不能支持调权。现有权重、事实门禁与人工签审继续生效。待裁定匿名双人评阅与同族合格稿采集范围，BT12 密封。

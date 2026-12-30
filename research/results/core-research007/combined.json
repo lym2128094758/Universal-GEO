@@ -1,0 +1,14 @@
+{
+  "combined_passed": 3007,
+  "combined_seconds": 702.448,
+  "combined_skipped": 0,
+  "combined_errors": 0,
+  "combined_failures": 0,
+  "baseline": 2575,
+  "first_special": 432,
+  "combined_missing": 0,
+  "combined_unexpected": 0,
+  "supplemental": 15,
+  "final_special": 447,
+  "unique": 3022
+}

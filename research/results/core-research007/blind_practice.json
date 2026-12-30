@@ -1,0 +1,554 @@
+{
+  "mode": "FICTION_ONLY",
+  "version": "geo007-claims-v1",
+  "identity_verified": false,
+  "human_status": "UNKNOWN",
+  "causal_adoption": "UNKNOWN",
+  "primary_ballots": 2,
+  "arbitration_ballots": 1,
+  "pending_fields": 0,
+  "groups": {
+    "fiction_alpha": {
+      "slots": 3,
+      "materials": 3,
+      "claims": 3,
+      "fields": {
+        "answers_question": {
+          "paired_claims": 3,
+          "raw_equal": 3,
+          "raw_agreement": 1.0,
+          "disputes": 0,
+          "matrix_ab": {
+            "YES": {
+              "YES": 3,
+              "NO": 0,
+              "UNKNOWN": 0
+            },
+            "NO": {
+              "YES": 0,
+              "NO": 0,
+              "UNKNOWN": 0
+            },
+            "UNKNOWN": {
+              "YES": 0,
+              "NO": 0,
+              "UNKNOWN": 0
+            }
+          },
+          "binary_n": 3,
+          "binary_equal": 3,
+          "binary_agreement": 1.0,
+          "kappa": "UNKNOWN",
+          "final_n": 3,
+          "final": {
+            "YES": 3,
+            "NO": 0,
+            "UNKNOWN": 0
+          }
+        },
+        "answer_correct": {
+          "paired_claims": 3,
+          "raw_equal": 2,
+          "raw_agreement": 0.6666666666666666,
+          "disputes": 1,
+          "matrix_ab": {
+            "YES": {
+              "YES": 2,
+              "NO": 0,
+              "UNKNOWN": 0
+            },
+            "NO": {
+              "YES": 0,
+              "NO": 0,
+              "UNKNOWN": 1
+            },
+            "UNKNOWN": {
+              "YES": 0,
+              "NO": 0,
+              "UNKNOWN": 0
+            }
+          },
+          "binary_n": 2,
+          "binary_equal": 2,
+          "binary_agreement": 1.0,
+          "kappa": "UNKNOWN",
+          "final_n": 3,
+          "final": {
+            "YES": 2,
+            "NO": 1,
+            "UNKNOWN": 0
+          }
+        },
+        "answer_complete": {
+          "paired_claims": 3,
+          "raw_equal": 3,
+          "raw_agreement": 1.0,
+          "disputes": 0,
+          "matrix_ab": {
+            "YES": {
+              "YES": 2,
+              "NO": 0,
+              "UNKNOWN": 0
+            },
+            "NO": {
+              "YES": 0,
+              "NO": 1,
+              "UNKNOWN": 0
+            },
+            "UNKNOWN": {
+              "YES": 0,
+              "NO": 0,
+              "UNKNOWN": 0
+            }
+          },
+          "binary_n": 3,
+          "binary_equal": 3,
+          "binary_agreement": 1.0,
+          "kappa": "1",
+          "final_n": 3,
+          "final": {
+            "YES": 2,
+            "NO": 1,
+            "UNKNOWN": 0
+          }
+        },
+        "source_correct": {
+          "paired_claims": 3,
+          "raw_equal": 3,
+          "raw_agreement": 1.0,
+          "disputes": 0,
+          "matrix_ab": {
+            "YES": {
+              "YES": 3,
+              "NO": 0,
+              "UNKNOWN": 0
+            },
+            "NO": {
+              "YES": 0,
+              "NO": 0,
+              "UNKNOWN": 0
+            },
+            "UNKNOWN": {
+              "YES": 0,
+              "NO": 0,
+              "UNKNOWN": 0
+            }
+          },
+          "binary_n": 3,
+          "binary_equal": 3,
+          "binary_agreement": 1.0,
+          "kappa": "UNKNOWN",
+          "final_n": 3,
+          "final": {
+            "YES": 3,
+            "NO": 0,
+            "UNKNOWN": 0
+          }
+        },
+        "quote_located": {
+          "paired_claims": 3,
+          "raw_equal": 3,
+          "raw_agreement": 1.0,
+          "disputes": 0,
+          "matrix_ab": {
+            "YES": {
+              "YES": 3,
+              "NO": 0,
+              "UNKNOWN": 0
+            },
+            "NO": {
+              "YES": 0,
+              "NO": 0,
+              "UNKNOWN": 0
+            },
+            "UNKNOWN": {
+              "YES": 0,
+              "NO": 0,
+              "UNKNOWN": 0
+            }
+          },
+          "binary_n": 3,
+          "binary_equal": 3,
+          "binary_agreement": 1.0,
+          "kappa": "UNKNOWN",
+          "final_n": 3,
+          "final": {
+            "YES": 3,
+            "NO": 0,
+            "UNKNOWN": 0
+          }
+        },
+        "supports_claim": {
+          "paired_claims": 3,
+          "raw_equal": 3,
+          "raw_agreement": 1.0,
+          "disputes": 0,
+          "matrix_ab": {
+            "YES": {
+              "YES": 3,
+              "NO": 0,
+              "UNKNOWN": 0
+            },
+            "NO": {
+              "YES": 0,
+              "NO": 0,
+              "UNKNOWN": 0
+            },
+            "UNKNOWN": {
+              "YES": 0,
+              "NO": 0,
+              "UNKNOWN": 0
+            }
+          },
+          "binary_n": 3,
+          "binary_equal": 3,
+          "binary_agreement": 1.0,
+          "kappa": "UNKNOWN",
+          "final_n": 3,
+          "final": {
+            "YES": 3,
+            "NO": 0,
+            "UNKNOWN": 0
+          }
+        },
+        "condition_omitted": {
+          "paired_claims": 3,
+          "raw_equal": 2,
+          "raw_agreement": 0.6666666666666666,
+          "disputes": 1,
+          "matrix_ab": {
+            "YES": {
+              "YES": 0,
+              "NO": 0,
+              "UNKNOWN": 1
+            },
+            "NO": {
+              "YES": 0,
+              "NO": 2,
+              "UNKNOWN": 0
+            },
+            "UNKNOWN": {
+              "YES": 0,
+              "NO": 0,
+              "UNKNOWN": 0
+            }
+          },
+          "binary_n": 2,
+          "binary_equal": 2,
+          "binary_agreement": 1.0,
+          "kappa": "UNKNOWN",
+          "final_n": 3,
+          "final": {
+            "YES": 1,
+            "NO": 2,
+            "UNKNOWN": 0
+          }
+        },
+        "reference_conflict": {
+          "paired_claims": 3,
+          "raw_equal": 3,
+          "raw_agreement": 1.0,
+          "disputes": 0,
+          "matrix_ab": {
+            "YES": {
+              "YES": 1,
+              "NO": 0,
+              "UNKNOWN": 0
+            },
+            "NO": {
+              "YES": 0,
+              "NO": 2,
+              "UNKNOWN": 0
+            },
+            "UNKNOWN": {
+              "YES": 0,
+              "NO": 0,
+              "UNKNOWN": 0
+            }
+          },
+          "binary_n": 3,
+          "binary_equal": 3,
+          "binary_agreement": 1.0,
+          "kappa": "1",
+          "final_n": 3,
+          "final": {
+            "YES": 1,
+            "NO": 2,
+            "UNKNOWN": 0
+          }
+        }
+      }
+    },
+    "fiction_beta": {
+      "slots": 3,
+      "materials": 2,
+      "claims": 3,
+      "fields": {
+        "answers_question": {
+          "paired_claims": 3,
+          "raw_equal": 3,
+          "raw_agreement": 1.0,
+          "disputes": 0,
+          "matrix_ab": {
+            "YES": {
+              "YES": 2,
+              "NO": 0,
+              "UNKNOWN": 0
+            },
+            "NO": {
+              "YES": 0,
+              "NO": 1,
+              "UNKNOWN": 0
+            },
+            "UNKNOWN": {
+              "YES": 0,
+              "NO": 0,
+              "UNKNOWN": 0
+            }
+          },
+          "binary_n": 3,
+          "binary_equal": 3,
+          "binary_agreement": 1.0,
+          "kappa": "1",
+          "final_n": 3,
+          "final": {
+            "YES": 2,
+            "NO": 1,
+            "UNKNOWN": 0
+          }
+        },
+        "answer_correct": {
+          "paired_claims": 3,
+          "raw_equal": 2,
+          "raw_agreement": 0.6666666666666666,
+          "disputes": 1,
+          "matrix_ab": {
+            "YES": {
+              "YES": 1,
+              "NO": 0,
+              "UNKNOWN": 0
+            },
+            "NO": {
+              "YES": 1,
+              "NO": 0,
+              "UNKNOWN": 0
+            },
+            "UNKNOWN": {
+              "YES": 0,
+              "NO": 0,
+              "UNKNOWN": 1
+            }
+          },
+          "binary_n": 2,
+          "binary_equal": 1,
+          "binary_agreement": 0.5,
+          "kappa": "0",
+          "final_n": 2,
+          "final": {
+            "YES": 1,
+            "NO": 1,
+            "UNKNOWN": 1
+          }
+        },
+        "answer_complete": {
+          "paired_claims": 3,
+          "raw_equal": 3,
+          "raw_agreement": 1.0,
+          "disputes": 0,
+          "matrix_ab": {
+            "YES": {
+              "YES": 2,
+              "NO": 0,
+              "UNKNOWN": 0
+            },
+            "NO": {
+              "YES": 0,
+              "NO": 0,
+              "UNKNOWN": 0
+            },
+            "UNKNOWN": {
+              "YES": 0,
+              "NO": 0,
+              "UNKNOWN": 1
+            }
+          },
+          "binary_n": 2,
+          "binary_equal": 2,
+          "binary_agreement": 1.0,
+          "kappa": "UNKNOWN",
+          "final_n": 2,
+          "final": {
+            "YES": 2,
+            "NO": 0,
+            "UNKNOWN": 1
+          }
+        },
+        "source_correct": {
+          "paired_claims": 3,
+          "raw_equal": 3,
+          "raw_agreement": 1.0,
+          "disputes": 0,
+          "matrix_ab": {
+            "YES": {
+              "YES": 2,
+              "NO": 0,
+              "UNKNOWN": 0
+            },
+            "NO": {
+              "YES": 0,
+              "NO": 0,
+              "UNKNOWN": 0
+            },
+            "UNKNOWN": {
+              "YES": 0,
+              "NO": 0,
+              "UNKNOWN": 1
+            }
+          },
+          "binary_n": 2,
+          "binary_equal": 2,
+          "binary_agreement": 1.0,
+          "kappa": "UNKNOWN",
+          "final_n": 2,
+          "final": {
+            "YES": 2,
+            "NO": 0,
+            "UNKNOWN": 1
+          }
+        },
+        "quote_located": {
+          "paired_claims": 3,
+          "raw_equal": 3,
+          "raw_agreement": 1.0,
+          "disputes": 0,
+          "matrix_ab": {
+            "YES": {
+              "YES": 2,
+              "NO": 0,
+              "UNKNOWN": 0
+            },
+            "NO": {
+              "YES": 0,
+              "NO": 0,
+              "UNKNOWN": 0
+            },
+            "UNKNOWN": {
+              "YES": 0,
+              "NO": 0,
+              "UNKNOWN": 1
+            }
+          },
+          "binary_n": 2,
+          "binary_equal": 2,
+          "binary_agreement": 1.0,
+          "kappa": "UNKNOWN",
+          "final_n": 2,
+          "final": {
+            "YES": 2,
+            "NO": 0,
+            "UNKNOWN": 1
+          }
+        },
+        "supports_claim": {
+          "paired_claims": 3,
+          "raw_equal": 2,
+          "raw_agreement": 0.6666666666666666,
+          "disputes": 1,
+          "matrix_ab": {
+            "YES": {
+              "YES": 1,
+              "NO": 0,
+              "UNKNOWN": 0
+            },
+            "NO": {
+              "YES": 1,
+              "NO": 0,
+              "UNKNOWN": 0
+            },
+            "UNKNOWN": {
+              "YES": 0,
+              "NO": 0,
+              "UNKNOWN": 1
+            }
+          },
+          "binary_n": 2,
+          "binary_equal": 1,
+          "binary_agreement": 0.5,
+          "kappa": "0",
+          "final_n": 2,
+          "final": {
+            "YES": 1,
+            "NO": 1,
+            "UNKNOWN": 1
+          }
+        },
+        "condition_omitted": {
+          "paired_claims": 3,
+          "raw_equal": 3,
+          "raw_agreement": 1.0,
+          "disputes": 0,
+          "matrix_ab": {
+            "YES": {
+              "YES": 0,
+              "NO": 0,
+              "UNKNOWN": 0
+            },
+            "NO": {
+              "YES": 0,
+              "NO": 2,
+              "UNKNOWN": 0
+            },
+            "UNKNOWN": {
+              "YES": 0,
+              "NO": 0,
+              "UNKNOWN": 1
+            }
+          },
+          "binary_n": 2,
+          "binary_equal": 2,
+          "binary_agreement": 1.0,
+          "kappa": "UNKNOWN",
+          "final_n": 2,
+          "final": {
+            "YES": 0,
+            "NO": 2,
+            "UNKNOWN": 1
+          }
+        },
+        "reference_conflict": {
+          "paired_claims": 3,
+          "raw_equal": 3,
+          "raw_agreement": 1.0,
+          "disputes": 0,
+          "matrix_ab": {
+            "YES": {
+              "YES": 0,
+              "NO": 0,
+              "UNKNOWN": 0
+            },
+            "NO": {
+              "YES": 0,
+              "NO": 2,
+              "UNKNOWN": 0
+            },
+            "UNKNOWN": {
+              "YES": 0,
+              "NO": 0,
+              "UNKNOWN": 1
+            }
+          },
+          "binary_n": 2,
+          "binary_equal": 2,
+          "binary_agreement": 1.0,
+          "kappa": "UNKNOWN",
+          "final_n": 2,
+          "final": {
+            "YES": 0,
+            "NO": 2,
+            "UNKNOWN": 1
+          }
+        }
+      }
+    }
+  }
+}

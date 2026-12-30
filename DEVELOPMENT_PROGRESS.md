@@ -1,8 +1,10 @@
 # 研发进度
 
 <!-- review:start -->
-**GEO-CORE-RESEARCH-006 · 双专项第二轮 · 公开 main 80ebeae**　[总设计师验收](research/review/core-research006/README.md) · [第二轮复算](research/review/geo001/02.md)。915 个候选槽重建一致，复核后 12 稿合格。160 族四组严格命中均 31，3 族缺测。2,431 项原回归与 144 项新增测试通过。
+**GEO-CORE-RESEARCH-007 · 同族多策略观测与独立盲评 · 公开 main b94b485**　[总设计师审查](research/review/core-research007/README.md) · [逐族结果](research/results/core-research007/paired_families.csv)。160 族重放 915 旧槽，新增 45 份预览。2 族生成两种父策略，0 族通过配对门禁，新增回答 0/60 次。真人双评 0/30 份。原 2,575 项和新增 447 项测试全部通过。
 <!-- review:end -->
+
+**GEO-CORE-RESEARCH-006 · 双专项第二轮 · 公开 main 80ebeae**　[总设计师验收](research/review/core-research006/README.md) · [第二轮复算](research/review/geo001/02.md)。915 个候选槽重建一致，复核后 12 稿合格。160 族四组严格命中均 31，3 族缺测。2,431 项原回归与 144 项新增测试通过。
 
 **GEO-MVP-001 · ACCEPTANCE**　内部辅助试用。交接源码 4411618，工程 0.1.0，迁移 0026_studio。独立全量 1503、原 Chromium 14、补测 16 均通过，历史 1491 标识全部保留。新工作台 10 例分段完成。六引擎重算 2552 行一致，主比较未证实收益。正式语义采用 0，新增付费 0。详见 research/MVP_ACCEPTANCE.md。
 

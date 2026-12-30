@@ -1,7 +1,7 @@
 # 策略与原子操作状态
 
 <!-- review:start -->
-**GEO-CORE-RESEARCH-006 · 双专项第二轮 · 公开 main 80ebeae**　[研究链](research/review/core-research006/README.md)已验证前置凭据、结构与检索评分、双步组合、折外预测及反馈投影。历史只有 R019 两父同时可评，独立分段未增加合格稿。
+**GEO-CORE-RESEARCH-007 · 同族多策略观测与独立盲评 · 公开 main b94b485**　[离线研究](research/review/core-research007/README.md)已实现短编辑适配器、授权与可逆证明、输入等价追踪、双盲和仲裁工具。16 组虚构对照中 12 组形成双父。真实支持和来源因果未知。
 <!-- review:end -->
 
 ## GEO-CORE-BREAKTHROUGH-003 · V4-BT003.5

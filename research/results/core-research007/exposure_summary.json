@@ -1,0 +1,63 @@
+{
+  "history": {
+    "1": {
+      "n": 12,
+      "paths": {
+        "FIRST_TARGET": 10,
+        "COMPETITOR_FINISH": 2
+      },
+      "previously_out": 3,
+      "lost": 9
+    },
+    "2": {
+      "n": 12,
+      "paths": {
+        "FIRST_TARGET": 9,
+        "VISIBLE": 2,
+        "COMPETITOR_FINISH": 1
+      },
+      "previously_out": 3,
+      "lost": 7
+    },
+    "3": {
+      "n": 12,
+      "paths": {
+        "VISIBLE": 1,
+        "FIRST_TARGET": 9,
+        "COMPETITOR_FINISH": 2
+      },
+      "previously_out": 3,
+      "lost": 8
+    }
+  },
+  "fiction": {
+    "1": {
+      "n": 12,
+      "patterns": {
+        "LEAD_ONLY": 5,
+        "DISTINCT": 7
+      },
+      "parent_inputs_differ": 12,
+      "index_rebind_only": 3,
+      "no_target_anywhere": 0,
+      "anchors": {
+        "0|1|0": 8,
+        "1|1|1": 4
+      }
+    },
+    "2": {
+      "n": 12,
+      "patterns": {
+        "LEAD_ONLY": 9,
+        "IDENTICAL": 3
+      },
+      "parent_inputs_differ": 9,
+      "index_rebind_only": 9,
+      "no_target_anywhere": 3,
+      "anchors": {
+        "1|1|1": 9,
+        "0|0|0": 3
+      }
+    }
+  }
+}

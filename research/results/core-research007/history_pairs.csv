@@ -1,0 +1,10 @@
+family,edits,requests,same_input,different_input_same_answer,parents,selected_edits,answer_match,citation_located,strict,source_target
+R016,1,2,0,0,1,0,1,1,1,UNKNOWN
+R019,2,3,0,2,2,0,0,0,0,0
+R037,1,2,0,1,1,0,0,0,0,0
+R071,1,2,0,1,1,0,0,0,0,0
+R083,2,2,1,0,1,0,0,-1/2,0,0
+R118,1,2,0,0,1,0,-1,0,-1,0
+R125,2,1,2,0,1,1,0,0,0,0
+R134,1,2,0,0,1,0,0,0,0,0
+R147,1,2,0,0,1,0,0,1,0,UNKNOWN

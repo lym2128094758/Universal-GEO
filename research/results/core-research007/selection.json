@@ -1,0 +1,92 @@
+{
+  "version": "core007-collection-v1",
+  "families": 160,
+  "scope": {
+    "OPEN": 147,
+    "PLAN_STOP": 9,
+    "INPUT": 4
+  },
+  "original_slots": 160,
+  "prior_slots": 915,
+  "old_qualified": {
+    "rows": 12,
+    "families": 9,
+    "unique_bodies": 12,
+    "parent": {
+      "STR_CORE_0001": 11,
+      "STR_CORE_0002": 1
+    },
+    "reasons_overlap": {
+      "NO_NEW_SCOPE_PROOF": 10,
+      "LONG_SUMMARY_MIN_LENGTH": 1,
+      "REPEATED_ENTITY": 1,
+      "NO_INDEPENDENT_CLAIM": 1,
+      "STANDARD_MOVE_VETO": 1,
+      "WHOLE_VETO": 1
+    }
+  },
+  "short_edits": {
+    "rows": 45,
+    "families": 18,
+    "unique_bodies": 44,
+    "parent": {
+      "STR_CORE_0001": 40,
+      "STR_CORE_0009": 5
+    },
+    "reasons_overlap": {
+      "DISPUTE_OR_AMBIGUITY": 20,
+      "REPEATED_ENTITY": 43,
+      "OPEN_SCOPE": 11,
+      "EDIT_BUDGET": 33,
+      "NO_INDEPENDENT_CLAIM": 40,
+      "DEPENDENT_SCOPE": 28,
+      "MOVEMENT_PROOF": 18,
+      "STANDARD_MOVE_VETO": 34,
+      "WHOLE_VETO": 39,
+      "QUOTED_OR_NESTED": 2,
+      "PRIOR_HARD_VETO": 20,
+      "ALREADY_EARLY": 7,
+      "NAME_BOUNDARY": 1,
+      "INDEX_SCOPE": 3
+    }
+  },
+  "qualified": {
+    "rows": 0,
+    "families": 0,
+    "unique_bodies": 0,
+    "parent": {},
+    "reasons_overlap": {}
+  },
+  "new_qualified": {
+    "rows": 0,
+    "families": 0,
+    "unique_bodies": 0,
+    "parent": {},
+    "reasons_overlap": {}
+  },
+  "lead_stage": {
+    "NO_ALIGNED_STATEMENT": 131,
+    "PLAN_STOP": 9,
+    "PROOF_OR_GATE": 16,
+    "INPUT": 4
+  },
+  "index_stage": {
+    "NO_LITERAL_NAME_GAP": 143,
+    "PLAN_STOP": 9,
+    "INPUT": 4,
+    "PROOF_OR_GATE": 4
+  },
+  "changed_visible_families": 0,
+  "gained_visible_families": 0,
+  "new_cross_parent_generated": 2,
+  "registered_executions": 0,
+  "generated_multiple_parents": 69,
+  "qualified_families": 0,
+  "qualified_multiple_bodies": 0,
+  "opportunities": 0,
+  "sample": [],
+  "slots": 0,
+  "true_holdout": false,
+  "approval": false,
+  "delivery": "NOT_RUN"
+}

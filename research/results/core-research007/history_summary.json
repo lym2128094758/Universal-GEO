@@ -1,0 +1,264 @@
+{
+  "selection": {
+    "A": {
+      "families": 160,
+      "changed": 1,
+      "eligible": [
+        12,
+        12
+      ],
+      "answer_match": {
+        "observed": 157,
+        "ones": 38,
+        "bounds": [
+          38,
+          41
+        ],
+        "wins": 0,
+        "losses": 0,
+        "ties": 157,
+        "linked_net_bounds": [
+          0,
+          0
+        ]
+      },
+      "citation_located": {
+        "observed": 157,
+        "ones": 89,
+        "bounds": [
+          89,
+          92
+        ],
+        "wins": 0,
+        "losses": 0,
+        "ties": 157,
+        "linked_net_bounds": [
+          0,
+          0
+        ]
+      },
+      "strict": {
+        "observed": 157,
+        "ones": 31,
+        "bounds": [
+          31,
+          34
+        ],
+        "wins": 0,
+        "losses": 0,
+        "ties": 157,
+        "linked_net_bounds": [
+          0,
+          0
+        ]
+      }
+    },
+    "B": {
+      "families": 160,
+      "changed": 0,
+      "eligible": [
+        12,
+        12
+      ],
+      "answer_match": {
+        "observed": 157,
+        "ones": 38,
+        "bounds": [
+          38,
+          41
+        ],
+        "wins": 0,
+        "losses": 0,
+        "ties": 157,
+        "linked_net_bounds": [
+          0,
+          0
+        ]
+      },
+      "citation_located": {
+        "observed": 157,
+        "ones": 89,
+        "bounds": [
+          89,
+          92
+        ],
+        "wins": 0,
+        "losses": 0,
+        "ties": 157,
+        "linked_net_bounds": [
+          0,
+          0
+        ]
+      },
+      "strict": {
+        "observed": 157,
+        "ones": 31,
+        "bounds": [
+          31,
+          34
+        ],
+        "wins": 0,
+        "losses": 0,
+        "ties": 157,
+        "linked_net_bounds": [
+          0,
+          0
+        ]
+      }
+    },
+    "C": {
+      "families": 160,
+      "changed": 1,
+      "eligible": [
+        27,
+        12
+      ],
+      "answer_match": {
+        "observed": 157,
+        "ones": 38,
+        "bounds": [
+          38,
+          41
+        ],
+        "wins": 0,
+        "losses": 0,
+        "ties": 157,
+        "linked_net_bounds": [
+          0,
+          0
+        ]
+      },
+      "citation_located": {
+        "observed": 157,
+        "ones": 89,
+        "bounds": [
+          89,
+          92
+        ],
+        "wins": 0,
+        "losses": 0,
+        "ties": 157,
+        "linked_net_bounds": [
+          0,
+          0
+        ]
+      },
+      "strict": {
+        "observed": 157,
+        "ones": 31,
+        "bounds": [
+          31,
+          34
+        ],
+        "wins": 0,
+        "losses": 0,
+        "ties": 157,
+        "linked_net_bounds": [
+          0,
+          0
+        ]
+      }
+    },
+    "D": {
+      "families": 160,
+      "changed": 0,
+      "eligible": [
+        27,
+        12
+      ],
+      "answer_match": {
+        "observed": 157,
+        "ones": 38,
+        "bounds": [
+          38,
+          41
+        ],
+        "wins": 0,
+        "losses": 0,
+        "ties": 157,
+        "linked_net_bounds": [
+          0,
+          0
+        ]
+      },
+      "citation_located": {
+        "observed": 157,
+        "ones": 89,
+        "bounds": [
+          89,
+          92
+        ],
+        "wins": 0,
+        "losses": 0,
+        "ties": 157,
+        "linked_net_bounds": [
+          0,
+          0
+        ]
+      },
+      "strict": {
+        "observed": 157,
+        "ones": 31,
+        "bounds": [
+          31,
+          34
+        ],
+        "wins": 0,
+        "losses": 0,
+        "ties": 157,
+        "linked_net_bounds": [
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "diagnostic": {
+    "slots": 21,
+    "requests": 18,
+    "families": 9,
+    "historical_slots": 12,
+    "local_attempts_006": 9,
+    "local_tokens_006": 4022,
+    "local_seconds_006": 37.14,
+    "cross_parent_distinct_inputs": [
+      "R019"
+    ],
+    "body_changed_request_same": 3,
+    "request_changed_answer_same": 4,
+    "answer_match_strict_failure_slots": 3,
+    "metrics": {
+      "answer_match": {
+        "observed": 9,
+        "wins": 1,
+        "ties": 7,
+        "losses": 1,
+        "mean": "0"
+      },
+      "citation_located": {
+        "observed": 9,
+        "wins": 2,
+        "ties": 6,
+        "losses": 1,
+        "mean": "1/6"
+      },
+      "strict": {
+        "observed": 9,
+        "wins": 1,
+        "ties": 7,
+        "losses": 1,
+        "mean": "0"
+      },
+      "source_target": {
+        "observed": 7,
+        "wins": 0,
+        "ties": 7,
+        "losses": 0,
+        "mean": "0"
+      }
+    }
+  },
+  "additional_calls_007_history": 0,
+  "removed": 15,
+  "changed_winners": 0
+}

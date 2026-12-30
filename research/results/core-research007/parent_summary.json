@@ -1,0 +1,322 @@
+{
+  "scope": "006_ALL_ELIGIBLE_HISTORICAL_DIAGNOSTIC",
+  "unit": "equal families after mean of all same-parent slots",
+  "costs_by_parent": {
+    "ORIGINAL": {
+      "families": 9,
+      "slots": 9,
+      "distinct_requests": 9,
+      "historical_slots": 9,
+      "local_attempts_006": 0,
+      "tokens_006": 0,
+      "seconds_006": "0"
+    },
+    "STR_CORE_0001": {
+      "families": 9,
+      "slots": 11,
+      "distinct_requests": 10,
+      "historical_slots": 3,
+      "local_attempts_006": 8,
+      "tokens_006": 3613,
+      "seconds_006": "36.827"
+    },
+    "STR_CORE_0002": {
+      "families": 1,
+      "slots": 1,
+      "distinct_requests": 1,
+      "historical_slots": 0,
+      "local_attempts_006": 1,
+      "tokens_006": 409,
+      "seconds_006": "0.313"
+    }
+  },
+  "costs_all": {
+    "families": 9,
+    "slots": 21,
+    "distinct_requests": 18,
+    "historical_slots": 12,
+    "local_attempts_006": 9,
+    "tokens_006": 4022,
+    "seconds_006": "37.140"
+  },
+  "selected_previews": {
+    "families": 1,
+    "slots": 1,
+    "distinct_requests": 1,
+    "historical_slots": 1,
+    "local_attempts_006": 0,
+    "tokens_006": 0,
+    "seconds_006": "0"
+  },
+  "unselected_previews": {
+    "families": 9,
+    "slots": 11,
+    "distinct_requests": 11,
+    "historical_slots": 2,
+    "local_attempts_006": 9,
+    "tokens_006": 4022,
+    "seconds_006": "37.140"
+  },
+  "contrasts": {
+    "STR_CORE_0001_minus_ORIGINAL": {
+      "answer_match": {
+        "families": 9,
+        "observed": 9,
+        "missing": 0,
+        "wins": 1,
+        "losses": 1,
+        "ties": 7,
+        "mean_delta": "0",
+        "mean_bounds": [
+          "0",
+          "0"
+        ],
+        "left_mean_bounds": [
+          "1/3",
+          "1/3"
+        ],
+        "right_mean_bounds": [
+          "1/3",
+          "1/3"
+        ]
+      },
+      "citation_located": {
+        "families": 9,
+        "observed": 9,
+        "missing": 0,
+        "wins": 2,
+        "losses": 1,
+        "ties": 6,
+        "mean_delta": "1/6",
+        "mean_bounds": [
+          "1/6",
+          "1/6"
+        ],
+        "left_mean_bounds": [
+          "13/18",
+          "13/18"
+        ],
+        "right_mean_bounds": [
+          "5/9",
+          "5/9"
+        ]
+      },
+      "source_target": {
+        "families": 9,
+        "observed": 7,
+        "missing": 2,
+        "wins": 0,
+        "losses": 0,
+        "ties": 7,
+        "mean_delta": "0",
+        "mean_bounds": [
+          "0",
+          "2/9"
+        ],
+        "left_mean_bounds": [
+          "1",
+          "1"
+        ],
+        "right_mean_bounds": [
+          "7/9",
+          "1"
+        ]
+      },
+      "strict": {
+        "families": 9,
+        "observed": 9,
+        "missing": 0,
+        "wins": 1,
+        "losses": 1,
+        "ties": 7,
+        "mean_delta": "0",
+        "mean_bounds": [
+          "0",
+          "0"
+        ],
+        "left_mean_bounds": [
+          "2/9",
+          "2/9"
+        ],
+        "right_mean_bounds": [
+          "2/9",
+          "2/9"
+        ]
+      }
+    },
+    "STR_CORE_0002_minus_ORIGINAL": {
+      "answer_match": {
+        "families": 1,
+        "observed": 1,
+        "missing": 0,
+        "wins": 0,
+        "losses": 0,
+        "ties": 1,
+        "mean_delta": "0",
+        "mean_bounds": [
+          "0",
+          "0"
+        ],
+        "left_mean_bounds": [
+          "1",
+          "1"
+        ],
+        "right_mean_bounds": [
+          "1",
+          "1"
+        ]
+      },
+      "citation_located": {
+        "families": 1,
+        "observed": 1,
+        "missing": 0,
+        "wins": 0,
+        "losses": 0,
+        "ties": 1,
+        "mean_delta": "0",
+        "mean_bounds": [
+          "0",
+          "0"
+        ],
+        "left_mean_bounds": [
+          "0",
+          "0"
+        ],
+        "right_mean_bounds": [
+          "0",
+          "0"
+        ]
+      },
+      "source_target": {
+        "families": 1,
+        "observed": 1,
+        "missing": 0,
+        "wins": 0,
+        "losses": 0,
+        "ties": 1,
+        "mean_delta": "0",
+        "mean_bounds": [
+          "0",
+          "0"
+        ],
+        "left_mean_bounds": [
+          "1",
+          "1"
+        ],
+        "right_mean_bounds": [
+          "1",
+          "1"
+        ]
+      },
+      "strict": {
+        "families": 1,
+        "observed": 1,
+        "missing": 0,
+        "wins": 0,
+        "losses": 0,
+        "ties": 1,
+        "mean_delta": "0",
+        "mean_bounds": [
+          "0",
+          "0"
+        ],
+        "left_mean_bounds": [
+          "0",
+          "0"
+        ],
+        "right_mean_bounds": [
+          "0",
+          "0"
+        ]
+      }
+    },
+    "STR_CORE_0001_minus_STR_CORE_0002": {
+      "answer_match": {
+        "families": 1,
+        "observed": 1,
+        "missing": 0,
+        "wins": 0,
+        "losses": 0,
+        "ties": 1,
+        "mean_delta": "0",
+        "mean_bounds": [
+          "0",
+          "0"
+        ],
+        "left_mean_bounds": [
+          "1",
+          "1"
+        ],
+        "right_mean_bounds": [
+          "1",
+          "1"
+        ]
+      },
+      "citation_located": {
+        "families": 1,
+        "observed": 1,
+        "missing": 0,
+        "wins": 0,
+        "losses": 0,
+        "ties": 1,
+        "mean_delta": "0",
+        "mean_bounds": [
+          "0",
+          "0"
+        ],
+        "left_mean_bounds": [
+          "0",
+          "0"
+        ],
+        "right_mean_bounds": [
+          "0",
+          "0"
+        ]
+      },
+      "source_target": {
+        "families": 1,
+        "observed": 1,
+        "missing": 0,
+        "wins": 0,
+        "losses": 0,
+        "ties": 1,
+        "mean_delta": "0",
+        "mean_bounds": [
+          "0",
+          "0"
+        ],
+        "left_mean_bounds": [
+          "1",
+          "1"
+        ],
+        "right_mean_bounds": [
+          "1",
+          "1"
+        ]
+      },
+      "strict": {
+        "families": 1,
+        "observed": 1,
+        "missing": 0,
+        "wins": 0,
+        "losses": 0,
+        "ties": 1,
+        "mean_delta": "0",
+        "mean_bounds": [
+          "0",
+          "0"
+        ],
+        "left_mean_bounds": [
+          "0",
+          "0"
+        ],
+        "right_mean_bounds": [
+          "0",
+          "0"
+        ]
+      }
+    }
+  },
+  "new_007_attempts": 0,
+  "causal_claim": "UNKNOWN"
+}

@@ -1,0 +1,447 @@
+{
+  "both_missing": {
+    "INPUT_CHAR|INPUT_CHAR": 4,
+    "NO_PATTERN|NO_NAME_SOURCE": 35,
+    "NO_PATTERN|NO_QUERY_ALIGNMENT": 23,
+    "NO_QUERY_ALIGNMENT|IN_FIRST_SENTENCE": 1,
+    "NO_QUERY_ALIGNMENT|NO_QUERY_ALIGNMENT": 43,
+    "NO_SAFE_HEAD|NO_NAME_SOURCE": 20,
+    "NO_SAFE_HEAD|NO_QUERY_ALIGNMENT": 7,
+    "NO_UNIQUE_PLAN_SLOT|NO_UNIQUE_PLAN_SLOT": 9
+  },
+  "cross_distinct_bodies": 4,
+  "cross_families": 2,
+  "cross_pairs": 6,
+  "families": 160,
+  "index": {
+    "GENERATED": 4,
+    "INPUT_CHAR": 4,
+    "IN_FIRST_SENTENCE": 15,
+    "NO_NAME_SOURCE": 55,
+    "NO_QUERY_ALIGNMENT": 73,
+    "NO_UNIQUE_PLAN_SLOT": 9
+  },
+  "lead": {
+    "GENERATED": 16,
+    "INPUT_CHAR": 4,
+    "NO_PATTERN": 59,
+    "NO_QUERY_ALIGNMENT": 44,
+    "NO_SAFE_HEAD": 28,
+    "NO_UNIQUE_PLAN_SLOT": 9
+  },
+  "new": {
+    "binding": {
+      "BOUND": 45
+    },
+    "binding_diagnostics_only": 0,
+    "bodies": 44,
+    "body_min_gates": {
+      "1": 1,
+      "2": 1,
+      "4": 7,
+      "5": 5,
+      "6": 4,
+      "7": 5,
+      "8": 9,
+      "9": 12
+    },
+    "budget_combinations": {
+      "ABSOLUTE|RATIO": 10,
+      "NONE": 12,
+      "RATIO": 23
+    },
+    "families": 18,
+    "gates_per_offer": {
+      "1": 1,
+      "2": 1,
+      "4": 8,
+      "5": 5,
+      "6": 4,
+      "7": 5,
+      "8": 9,
+      "9": 12
+    },
+    "offers": 45,
+    "overlap": {
+      "budget_flags": {
+        "ABSOLUTE": 10,
+        "RATIO": 33
+      },
+      "claim_flags": {
+        "PREFIX": 40,
+        "QUESTION_BINDING": 38,
+        "RELATION": 38,
+        "SENTENCE": 38,
+        "SUFFIX": 40
+      },
+      "dependency": {
+        "HEAD": 21,
+        "MISSING_SUBJECT": 31,
+        "NO_EDIT_SUBJECT": 7
+      },
+      "gates": {
+        "ALREADY_EARLY": 7,
+        "DEPENDENT_SCOPE": 28,
+        "DISPUTE_OR_AMBIGUITY": 20,
+        "EDIT_BUDGET": 33,
+        "INDEX_SCOPE": 3,
+        "MOVEMENT_PROOF": 18,
+        "NAME_BOUNDARY": 1,
+        "NO_INDEPENDENT_CLAIM": 40,
+        "OPEN_SCOPE": 11,
+        "PRIOR_HARD_VETO": 20,
+        "QUOTED_OR_NESTED": 2,
+        "REPEATED_ENTITY": 43,
+        "STANDARD_MOVE_VETO": 34,
+        "WHOLE_VETO": 39
+      },
+      "move": {
+        "HARD_BLOCK": 18,
+        "NO_PROOF": 16
+      },
+      "move_notes": {
+        "ARTICLE_REVIEW:COREFERENCE": 26,
+        "ARTICLE_REVIEW:ORDER_UNCERTAIN": 14,
+        "CROSS_SCOPE": 16,
+        "DEPENDENCY": 34,
+        "RETRACTED_OR_DISPUTED": 10,
+        "SCOPE_OR_ATTRIBUTION": 14
+      },
+      "prior_reasons": {
+        "EDIT_BUDGET": 20,
+        "OPERATION_VETO": 10,
+        "WHOLE_DOCUMENT_VETO": 18
+      },
+      "standard": {
+        "BLOCK": 20,
+        "DEPENDENT": 26,
+        "FACT_CONFLICT": 12,
+        "HARD_SCOPE": 6,
+        "NOT_REVIEWABLE": 20
+      },
+      "whole": {
+        "BLOCK": 21,
+        "DEPENDENT": 31,
+        "FACT_CONFLICT": 12,
+        "HARD_SCOPE": 6,
+        "NOT_REVIEWABLE": 21
+      },
+      "whole_notes": {
+        "ARTICLE_REVIEW:COREFERENCE": 8,
+        "ARTICLE_REVIEW:ORDER_UNCERTAIN": 2,
+        "ATTRIBUTE_MISMATCH": 2,
+        "CROSS_SCOPE": 10,
+        "DEPENDENCY": 10,
+        "OPERATION_VETO": 10,
+        "RETRACTED_OR_DISPUTED": 2,
+        "RETRACTED_OR_SUPERSEDED": 2,
+        "SCOPE_OR_ATTRIBUTION": 24,
+        "SUBJECT_MISMATCH": 10,
+        "UNPARSED_RELATION": 7,
+        "UNPROVEN_QUESTION": 7,
+        "VALUE_DRIFT": 1
+      }
+    },
+    "prior_combinations": {
+      "EDIT_BUDGET": 2,
+      "EDIT_BUDGET|OPERATION_VETO|WHOLE_DOCUMENT_VETO": 10,
+      "EDIT_BUDGET|WHOLE_DOCUMENT_VETO": 8,
+      "NONE": 25
+    },
+    "prior_unique_rows": 10,
+    "single": {
+      "WHOLE_VETO": 1
+    },
+    "whole_alone": {
+      "DEPENDENT": 1
+    },
+    "whole_combinations": {
+      "BLOCK|DEPENDENT|FACT_CONFLICT|HARD_SCOPE|NOT_REVIEWABLE": 2,
+      "BLOCK|DEPENDENT|FACT_CONFLICT|NOT_REVIEWABLE": 6,
+      "BLOCK|DEPENDENT|NOT_REVIEWABLE": 5,
+      "BLOCK|FACT_CONFLICT|NOT_REVIEWABLE": 4,
+      "BLOCK|NOT_REVIEWABLE": 4,
+      "DEPENDENT": 14,
+      "DEPENDENT|HARD_SCOPE": 4,
+      "NONE": 6
+    }
+  },
+  "new_index": {
+    "binding": {
+      "BOUND": 5
+    },
+    "binding_diagnostics_only": 0,
+    "bodies": 4,
+    "body_min_gates": {
+      "1": 1,
+      "2": 1,
+      "4": 1,
+      "5": 1
+    },
+    "budget_combinations": {
+      "NONE": 3,
+      "RATIO": 2
+    },
+    "families": 4,
+    "gates_per_offer": {
+      "1": 1,
+      "2": 1,
+      "4": 2,
+      "5": 1
+    },
+    "offers": 5,
+    "overlap": {
+      "budget_flags": {
+        "RATIO": 2
+      },
+      "claim_flags": {},
+      "dependency": {
+        "HEAD": 5,
+        "MISSING_SUBJECT": 5,
+        "NO_EDIT_SUBJECT": 5
+      },
+      "gates": {
+        "ALREADY_EARLY": 1,
+        "EDIT_BUDGET": 2,
+        "INDEX_SCOPE": 3,
+        "NAME_BOUNDARY": 1,
+        "OPEN_SCOPE": 1,
+        "REPEATED_ENTITY": 3,
+        "WHOLE_VETO": 5
+      },
+      "move": {},
+      "move_notes": {},
+      "prior_reasons": {},
+      "standard": {},
+      "whole": {
+        "BLOCK": 1,
+        "DEPENDENT": 5,
+        "NOT_REVIEWABLE": 1
+      },
+      "whole_notes": {
+        "SCOPE_OR_ATTRIBUTION": 4,
+        "UNPARSED_RELATION": 1,
+        "UNPROVEN_QUESTION": 1,
+        "VALUE_DRIFT": 1
+      }
+    },
+    "prior_combinations": {
+      "NONE": 5
+    },
+    "prior_unique_rows": 0,
+    "single": {
+      "WHOLE_VETO": 1
+    },
+    "whole_alone": {
+      "DEPENDENT": 1
+    },
+    "whole_combinations": {
+      "BLOCK|DEPENDENT|NOT_REVIEWABLE": 1,
+      "DEPENDENT": 4
+    }
+  },
+  "new_lead": {
+    "binding": {
+      "BOUND": 40
+    },
+    "binding_diagnostics_only": 0,
+    "bodies": 40,
+    "body_min_gates": {
+      "4": 6,
+      "5": 4,
+      "6": 4,
+      "7": 5,
+      "8": 9,
+      "9": 12
+    },
+    "budget_combinations": {
+      "ABSOLUTE|RATIO": 10,
+      "NONE": 9,
+      "RATIO": 21
+    },
+    "families": 16,
+    "gates_per_offer": {
+      "4": 6,
+      "5": 4,
+      "6": 4,
+      "7": 5,
+      "8": 9,
+      "9": 12
+    },
+    "offers": 40,
+    "overlap": {
+      "budget_flags": {
+        "ABSOLUTE": 10,
+        "RATIO": 31
+      },
+      "claim_flags": {
+        "PREFIX": 40,
+        "QUESTION_BINDING": 38,
+        "RELATION": 38,
+        "SENTENCE": 38,
+        "SUFFIX": 40
+      },
+      "dependency": {
+        "HEAD": 16,
+        "MISSING_SUBJECT": 26,
+        "NO_EDIT_SUBJECT": 2
+      },
+      "gates": {
+        "ALREADY_EARLY": 6,
+        "DEPENDENT_SCOPE": 28,
+        "DISPUTE_OR_AMBIGUITY": 20,
+        "EDIT_BUDGET": 31,
+        "MOVEMENT_PROOF": 18,
+        "NO_INDEPENDENT_CLAIM": 40,
+        "OPEN_SCOPE": 10,
+        "PRIOR_HARD_VETO": 20,
+        "QUOTED_OR_NESTED": 2,
+        "REPEATED_ENTITY": 40,
+        "STANDARD_MOVE_VETO": 34,
+        "WHOLE_VETO": 34
+      },
+      "move": {
+        "HARD_BLOCK": 18,
+        "NO_PROOF": 16
+      },
+      "move_notes": {
+        "ARTICLE_REVIEW:COREFERENCE": 26,
+        "ARTICLE_REVIEW:ORDER_UNCERTAIN": 14,
+        "CROSS_SCOPE": 16,
+        "DEPENDENCY": 34,
+        "RETRACTED_OR_DISPUTED": 10,
+        "SCOPE_OR_ATTRIBUTION": 14
+      },
+      "prior_reasons": {
+        "EDIT_BUDGET": 20,
+        "OPERATION_VETO": 10,
+        "WHOLE_DOCUMENT_VETO": 18
+      },
+      "standard": {
+        "BLOCK": 20,
+        "DEPENDENT": 26,
+        "FACT_CONFLICT": 12,
+        "HARD_SCOPE": 6,
+        "NOT_REVIEWABLE": 20
+      },
+      "whole": {
+        "BLOCK": 20,
+        "DEPENDENT": 26,
+        "FACT_CONFLICT": 12,
+        "HARD_SCOPE": 6,
+        "NOT_REVIEWABLE": 20
+      },
+      "whole_notes": {
+        "ARTICLE_REVIEW:COREFERENCE": 8,
+        "ARTICLE_REVIEW:ORDER_UNCERTAIN": 2,
+        "ATTRIBUTE_MISMATCH": 2,
+        "CROSS_SCOPE": 10,
+        "DEPENDENCY": 10,
+        "OPERATION_VETO": 10,
+        "RETRACTED_OR_DISPUTED": 2,
+        "RETRACTED_OR_SUPERSEDED": 2,
+        "SCOPE_OR_ATTRIBUTION": 20,
+        "SUBJECT_MISMATCH": 10,
+        "UNPARSED_RELATION": 6,
+        "UNPROVEN_QUESTION": 6
+      }
+    },
+    "prior_combinations": {
+      "EDIT_BUDGET": 2,
+      "EDIT_BUDGET|OPERATION_VETO|WHOLE_DOCUMENT_VETO": 10,
+      "EDIT_BUDGET|WHOLE_DOCUMENT_VETO": 8,
+      "NONE": 20
+    },
+    "prior_unique_rows": 10,
+    "single": {},
+    "whole_alone": {},
+    "whole_combinations": {
+      "BLOCK|DEPENDENT|FACT_CONFLICT|HARD_SCOPE|NOT_REVIEWABLE": 2,
+      "BLOCK|DEPENDENT|FACT_CONFLICT|NOT_REVIEWABLE": 6,
+      "BLOCK|DEPENDENT|NOT_REVIEWABLE": 4,
+      "BLOCK|FACT_CONFLICT|NOT_REVIEWABLE": 4,
+      "BLOCK|NOT_REVIEWABLE": 4,
+      "DEPENDENT": 10,
+      "DEPENDENT|HARD_SCOPE": 4,
+      "NONE": 6
+    }
+  },
+  "no_generation": 142,
+  "old": {
+    "binding": {
+      "BELOW_LONG_MINIMUM": 1,
+      "BOUND": 1,
+      "NO_PATTERN": 4,
+      "NO_QUERY_ALIGNMENT": 6
+    },
+    "binding_diagnostics_only": 11,
+    "bodies": 12,
+    "body_min_gates": {
+      "1": 11,
+      "4": 1
+    },
+    "budget_combinations": {
+      "NONE": 12
+    },
+    "families": 9,
+    "gates_per_offer": {
+      "1": 11,
+      "4": 1
+    },
+    "offers": 12,
+    "overlap": {
+      "budget_flags": {},
+      "claim_flags": {
+        "PREFIX": 11,
+        "QUESTION_BINDING": 11,
+        "RELATION": 11,
+        "SENTENCE": 11,
+        "SUFFIX": 9
+      },
+      "dependency": {
+        "HEAD": 11,
+        "MISSING_SUBJECT": 11,
+        "NO_EDIT_SUBJECT": 2
+      },
+      "gates": {
+        "LONG_SUMMARY_MIN_LENGTH": 1,
+        "NO_INDEPENDENT_CLAIM": 1,
+        "NO_NEW_SCOPE_PROOF": 10,
+        "REPEATED_ENTITY": 1,
+        "STANDARD_MOVE_VETO": 1,
+        "WHOLE_VETO": 1
+      },
+      "move": {},
+      "move_notes": {
+        "ARTICLE_REVIEW:COREFERENCE": 10,
+        "ARTICLE_REVIEW:ORDER_UNCERTAIN": 1,
+        "DEPENDENCY": 10,
+        "SCOPE_OR_ATTRIBUTION": 3
+      },
+      "prior_reasons": {},
+      "standard": {
+        "DEPENDENT": 11
+      },
+      "whole": {
+        "DEPENDENT": 12
+      },
+      "whole_notes": {
+        "SCOPE_OR_ATTRIBUTION": 10,
+        "UNPARSED_RELATION": 2,
+        "UNPROVEN_QUESTION": 2
+      }
+    },
+    "prior_combinations": {
+      "NONE": 12
+    },
+    "prior_unique_rows": 0,
+    "single": {
+      "LONG_SUMMARY_MIN_LENGTH": 1,
+      "NO_NEW_SCOPE_PROOF": 10
+    },
+    "whole_alone": {},
+    "whole_combinations": {
+      "DEPENDENT": 12
+    }
+  }
+}

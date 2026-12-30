@@ -1,5 +1,9 @@
 # 研究资料导航
 
+## GEO-CORE-RESEARCH-007 · 同族多策略与盲评
+
+[总审](research/review/core-research007/README.md) · [历史联接](research/review/core-research007/history.md) · [修改如何传递到请求](research/review/core-research007/transfer.md) · [盲评](research/review/core-research007/blind.md) · [资格损失](research/review/core-research007/loss.md) · [干预预注册](research/review/core-research007/causal.md) · [006 历史入口](research/review/core-research006/README.md)
+
 ## BT005 · 大模型辅助理解与引擎贡献
 
 [联合验收](research/review/core-breakthrough005/05.md) · [总设计师 45 问](research/review/core-breakthrough005/answers.md) · [虚构案例全文](research/review/core-breakthrough005/example-school.md) · [证据对照](research/review/core-breakthrough005/01.md) · [工作台](research/review/core-breakthrough005/03.md) · [主比较](research/review/core-breakthrough005/04.md)

@@ -1,5 +1,9 @@
 # 后续研发
 
+## GEO-CORE-RESEARCH-007 后续
+
+优先核验[双盲材料](research/review/core-research007/blind.md)的声明边界与真人独立性。对[多重资格损失](research/review/core-research007/loss.md)需要补可独立核验的主体、名称和完整作用域证据。先另行冻结授权与观测规则，再考虑下一批采集。不得以旧稿换样、降低门槛或借用余额。[因果干预](research/review/core-research007/causal.md)仍待单独裁决。
+
 ## GEO-CORE-RESEARCH-006 后续
 
 [验收与限制](research/review/core-research006/README.md)。拟先独立盲评 30 份匿名材料，补有来源授权的同族多策略观测，按[干预协议](research/review/core-research006/methods.md)另行预注册。R125 已核实完整请求等价。暂不启动新留出或调整生产权重。

@@ -1,5 +1,9 @@
 # 冻结架构和工程分工
 
+## GEO-CORE-RESEARCH-007 · 授权面板与观测隔离
+
+[选稿器](scripts/geo007_select.py)重放旧稿，只把原文和两道可见问题传给[研究适配器](src/geo/experiments/geo007_short.py)。锁定门禁、排序和名单后，[评测入口](scripts/geo007_paired.py)独立复查版本、正文、来源映射和预算。空名单在读取第三问前返回。历史联合表、盲评与来源干预草案分开，不接入生产决策。[审查入口](research/review/core-research007/README.md)。
+
 ## GEO-CORE-RESEARCH-006 · 隔离研究链
 
 [可见问题与候选](scripts/geo006_decide.py)先固定选择，再由[独立终点层](scripts/geo006_outcomes.py)关联回答。研究资格由[复核守卫](src/geo/experiments/geo006_guard.py)单向收紧。组合、折外预测与[反馈外键](src/geo/experiments/geo006_feedback.py)都在离线侧运行，不连接生产选择器。[接口与复验](research/review/core-research006/README.md)。
