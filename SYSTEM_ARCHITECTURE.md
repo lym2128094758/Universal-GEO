@@ -1,5 +1,9 @@
 # 冻结架构和工程分工
 
+## GEO-CORE-RESEARCH-006 · 隔离研究链
+
+[可见问题与候选](scripts/geo006_decide.py)先固定选择，再由[独立终点层](scripts/geo006_outcomes.py)关联回答。研究资格由[复核守卫](src/geo/experiments/geo006_guard.py)单向收紧。组合、折外预测与[反馈外键](src/geo/experiments/geo006_feedback.py)都在离线侧运行，不连接生产选择器。[接口与复验](research/review/core-research006/README.md)。
+
 ## GEO-CORE-BREAKTHROUGH-003 · V4-BT003.5
 
 工作台通过 bt2_api 调用 bt3_engine，先建立带原始区间的关系与目标题证据，再由组件登记表约束文本变换。语境否决覆盖继承稿和新稿。逐项回放、整稿、去重、研究排序、草稿及签核分开。scope_release 仅提示证据风险，不授予操作权。[实现](research/review/core-breakthrough003/07.md)。

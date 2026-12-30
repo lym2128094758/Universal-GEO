@@ -1,7 +1,7 @@
 # 当前主要阻塞
 
 <!-- review:start -->
-**GEO-STRATEGY-001 / GEO-CITATION-001 · 第一轮 · 公开 main 2263899**　缺独立真人盲评、新题名留出和可校准的影子回答。维持原有安全门禁、审批与 BT12 密封。
+**GEO-CORE-RESEARCH-006 · 双专项第二轮 · 公开 main 80ebeae**　需裁定 30 份材料的双人盲评、第三人仲裁和同族多稿采集权限。来源因果、跨平台、独立留出仍缺证。BT12 密封，未改变生产门禁与权重。
 <!-- review:end -->
 
 ## GEO-CORE-BREAKTHROUGH-003 · V4-BT003.5

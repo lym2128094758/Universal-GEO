@@ -1,7 +1,7 @@
 # 研发进度
 
 <!-- review:start -->
-**GEO-STRATEGY-001 / GEO-CITATION-001 · 第一轮 · 公开 main 2263899**　[第一轮验收与复算](research/review/geo001/01.md)。18 条父策略、62 项操作逐项盘点，42 项受控实改。160 族影子仅 R125 入选，159 族回退。历史 2,880 格复算一致。 原有 2,375 项与新增 56 项均通过。
+**GEO-CORE-RESEARCH-006 · 双专项第二轮 · 公开 main 80ebeae**　[总设计师验收](research/review/core-research006/README.md) · [第二轮复算](research/review/geo001/02.md)。915 个候选槽重建一致，复核后 12 稿合格。160 族四组严格命中均 31，3 族缺测。2,431 项原回归与 144 项新增测试通过。
 <!-- review:end -->
 
 **GEO-MVP-001 · ACCEPTANCE**　内部辅助试用。交接源码 4411618，工程 0.1.0，迁移 0026_studio。独立全量 1503、原 Chromium 14、补测 16 均通过，历史 1491 标识全部保留。新工作台 10 例分段完成。六引擎重算 2552 行一致，主比较未证实收益。正式语义采用 0，新增付费 0。详见 research/MVP_ACCEPTANCE.md。

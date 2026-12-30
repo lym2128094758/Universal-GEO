@@ -1,0 +1,13 @@
+family,ordinal,method,answer_match,citation_located,source_target,strict
+R016,2,conclusion_lead,1,1,UNKNOWN,1
+R019,2,conclusion_lead,0,0,0,0
+R019,9,structured_summary,0,0,0,0
+R037,6,conclusion_lead,0,0,0,0
+R071,2,conclusion_lead,0,0,0,0
+R083,0,conclusion_lead,0,-1,0,0
+R083,5,conclusion_lead,0,0,0,0
+R118,1,conclusion_lead,-1,0,0,-1
+R125,1,conclusion_lead,0,0,0,0
+R125,2,conclusion_lead,0,0,0,0
+R134,6,conclusion_lead,0,0,0,0
+R147,4,conclusion_lead,0,1,UNKNOWN,0

@@ -1,0 +1,54 @@
+{
+  "regression": {
+    "passed": 2430,
+    "seconds": 692.108,
+    "skipped": 0,
+    "failures": 0,
+    "errors": 0
+  },
+  "review": {
+    "passed": 1,
+    "seconds": 3.763,
+    "skipped": 0,
+    "failures": 0,
+    "errors": 0
+  },
+  "new": {
+    "passed": 144,
+    "seconds": 18.762,
+    "skipped": 0,
+    "failures": 0,
+    "errors": 0
+  },
+  "previous": 2431,
+  "missing": 0,
+  "distinct": 2575,
+  "layers": {
+    "other": 79,
+    "integration": 285,
+    "unit": 2211
+  },
+  "sampled": {
+    "samples": 371,
+    "seconds": 1873.0,
+    "max_interval_seconds": 5.096,
+    "project_bytes": {
+      "start": 19451080704,
+      "end": 19434409984,
+      "min": 19434409984,
+      "max": 19451080704
+    },
+    "workspace_bytes": {
+      "start": 25782636544,
+      "end": 25871622144,
+      "min": 25691852800,
+      "max": 25871663104
+    },
+    "gpu_used_mib": {
+      "start": 1024,
+      "end": 1245,
+      "min": 1021,
+      "max": 2411
+    }
+  }
+}

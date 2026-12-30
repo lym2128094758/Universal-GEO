@@ -355,3 +355,11 @@ GEO-REVIEW-001-00,review/evidence-edit001/00.md,scripts/review001_panel.py,复�
 GEO-REVIEW-001-01,review/evidence-edit001/01.md,scripts/review001_ballot.py,工作台与本机试稿已接通。160 篇推荐预览严格引用 27 篇，原稿 31 篇，普通 GEO 预览 32 篇。2375 项回归通过。,本机隔离,python -m pytest -q tests/unit/test_review001_ballot.py
 GEO-STRATEGY-001-R1,review/geo001/01.md,scripts/run_geo001_round1.py,42 项受控实改。10 例三父策略同池，历史 159 族回退。,本机隔离,python -m pytest -q tests/unit/test_geo001_unified_competition.py
 GEO-CITATION-001-R1,review/geo001/01.md,scripts/geo001_recount.py,复算 2880 格，历史严格引用 31/27/32。语义金标待审。,本机隔离,python -m pytest -q tests/unit/test_geo001_citation_attribution.py
+GEO-STRATEGY-001-R2,review/geo001/02.md,scripts/geo006_recheck.py,复核撤出15份分段。12项合格。四组胜者不变。,本机隔离,python -m pytest -q tests/unit/test_geo006_guard.py
+GEO-CITATION-001-R2,review/core-research006/paired.md,scripts/geo006_paired.py,九族严格引用一胜一负七平。真实支持未知。,本机隔离,python -m pytest -q tests/unit/test_geo006_paired.py
+GEO-CORE-RESEARCH-006-02,review/core-research006/eligibility.md,scripts/geo006_inventory.py,18条父策略与62项操作。逐项归因275个提案。,本机隔离,python -m pytest -q tests/unit/test_geo006_eligibility.py
+GEO-CORE-RESEARCH-006-04,review/core-research006/scoring.md,scripts/geo006_decide.py,结构可见性与旧重合分数可分离。,本机隔离,python -m pytest -q tests/unit/test_geo006_scoring.py
+GEO-CORE-RESEARCH-006-05,review/core-research006/scoring.md,scripts/geo006_retrieval.py,三种检索的19对可测证据均无可见性净增。,本机隔离,python -m pytest -q tests/unit/test_geo006_retrieval.py
+GEO-CORE-RESEARCH-006-07,review/core-research006/learning.md,scripts/geo006_predict.py,420个不同改稿。逻辑回归选5稿4平1负。,本机隔离,python -m pytest -q tests/unit/test_geo006_research.py
+GEO-CORE-RESEARCH-006-08,review/core-research006/combination.md,scripts/geo006_combination.py,八个控制。无双步超过最佳单步。,本机隔离,python -m pytest -q tests/unit/test_geo006_combination.py
+GEO-CORE-RESEARCH-006-13,review/core-research006/adversary.md,scripts/geo006_outcomes.py,五组对抗问题已复验。未证明收益。,本机隔离,python -m pytest -q tests/unit/test_geo006_adversary.py

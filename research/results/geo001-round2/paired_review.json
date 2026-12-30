@@ -1,0 +1,12 @@
+{
+  "review_slots": 33,
+  "paired_slots": 21,
+  "historical_failures": 12,
+  "distinct_requests": 30,
+  "masked_items": 30,
+  "human_ratings": "UNKNOWN",
+  "gpu_free_before_mib": 6740,
+  "gpu_free_loaded_mib": 5540,
+  "device_requested": "CUDA",
+  "load_ms": 15844.0
+}

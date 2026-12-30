@@ -1,0 +1,98 @@
+{
+  "cost_mae": {
+    "common": 419,
+    "unseen_action": 1,
+    "action_median": 40.88186,
+    "ridge": 44.43317
+  },
+  "actions": {
+    "MID": 148,
+    "GEO": 141,
+    "FOCUS": 119,
+    "conclusion_lead": 11,
+    "structured_summary": 1
+  },
+  "policies": {
+    "S0": {
+      "IDENTITY": 159,
+      "0": 1
+    },
+    "conservative": {
+      "IDENTITY": 160
+    },
+    "fixed_focus": {
+      "IDENTITY": 160
+    },
+    "logit": {
+      "IDENTITY": 155,
+      "0": 4,
+      "-1": 1
+    },
+    "mean": {
+      "IDENTITY": 158,
+      "0": 1,
+      "-1": 1
+    },
+    "original": {
+      "IDENTITY": 160
+    },
+    "short_fallback": {
+      "IDENTITY": 160
+    },
+    "visible": {
+      "IDENTITY": 160
+    }
+  },
+  "preaudit": {
+    "S0": {
+      "IDENTITY": 159,
+      "0": 1
+    },
+    "conservative": {
+      "IDENTITY": 160
+    },
+    "fixed_focus": {
+      "IDENTITY": 145,
+      "0": 13,
+      "UNKNOWN": 1,
+      "-1": 1
+    },
+    "logit": {
+      "IDENTITY": 154,
+      "0": 5,
+      "-1": 1
+    },
+    "mean": {
+      "IDENTITY": 158,
+      "0": 1,
+      "-1": 1
+    },
+    "original": {
+      "IDENTITY": 160
+    },
+    "short_fallback": {
+      "IDENTITY": 160
+    },
+    "visible": {
+      "IDENTITY": 160
+    }
+  },
+  "features": [
+    "length",
+    "paragraphs",
+    "q_chars",
+    "edit",
+    "length_change",
+    "paragraph_change",
+    "S0",
+    "S5",
+    "action"
+  ],
+  "fold_sizes": {
+    "3": 40,
+    "2": 35,
+    "4": 34,
+    "1": 25,
+    "0": 26
+  }
+}

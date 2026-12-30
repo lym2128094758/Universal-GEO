@@ -1,0 +1,17 @@
+{
+  "cross_before": 501,
+  "cross_after": 0,
+  "rival_slots": 640,
+  "changed_fields": {
+    "S1": 0,
+    "S2": 8,
+    "S3": 2,
+    "S4": 2,
+    "score": 3
+  },
+  "duplicate_raw": {
+    "MID": 2
+  },
+  "unique_texts": 580,
+  "families": 160
+}

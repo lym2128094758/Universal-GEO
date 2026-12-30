@@ -1,0 +1,541 @@
+{
+  "A": {
+    "answer_match": {
+      "ones": 38,
+      "observed": 157,
+      "bounds": [
+        38,
+        41
+      ],
+      "vs_original": {
+        "complete": 157,
+        "wins": 0,
+        "losses": 0,
+        "ties": 157,
+        "exact_p": null,
+        "win_ci95": null,
+        "net_bounds": [
+          -3,
+          3
+        ],
+        "linked_net_bounds": [
+          0,
+          0
+        ]
+      },
+      "vs_pick": {
+        "complete": 157,
+        "wins": 3,
+        "losses": 4,
+        "ties": 150,
+        "exact_p": 1.0,
+        "win_ci95": [
+          0.09898828,
+          0.81594843
+        ],
+        "net_bounds": [
+          -3,
+          2
+        ],
+        "linked_net_bounds": [
+          -1,
+          0
+        ]
+      }
+    },
+    "citation_located": {
+      "ones": 89,
+      "observed": 157,
+      "bounds": [
+        89,
+        92
+      ],
+      "vs_original": {
+        "complete": 157,
+        "wins": 0,
+        "losses": 0,
+        "ties": 157,
+        "exact_p": null,
+        "win_ci95": null,
+        "net_bounds": [
+          -3,
+          3
+        ],
+        "linked_net_bounds": [
+          0,
+          0
+        ]
+      },
+      "vs_pick": {
+        "complete": 157,
+        "wins": 7,
+        "losses": 8,
+        "ties": 142,
+        "exact_p": 1.0,
+        "win_ci95": [
+          0.21266673,
+          0.73413865
+        ],
+        "net_bounds": [
+          -3,
+          2
+        ],
+        "linked_net_bounds": [
+          -1,
+          0
+        ]
+      }
+    },
+    "strict": {
+      "ones": 31,
+      "observed": 157,
+      "bounds": [
+        31,
+        34
+      ],
+      "vs_original": {
+        "complete": 157,
+        "wins": 0,
+        "losses": 0,
+        "ties": 157,
+        "exact_p": null,
+        "win_ci95": null,
+        "net_bounds": [
+          -3,
+          3
+        ],
+        "linked_net_bounds": [
+          0,
+          0
+        ]
+      },
+      "vs_pick": {
+        "complete": 157,
+        "wins": 5,
+        "losses": 1,
+        "ties": 151,
+        "exact_p": 0.21875,
+        "win_ci95": [
+          0.35876542,
+          0.99578926
+        ],
+        "net_bounds": [
+          2,
+          7
+        ],
+        "linked_net_bounds": [
+          4,
+          5
+        ]
+      }
+    }
+  },
+  "B": {
+    "answer_match": {
+      "ones": 38,
+      "observed": 157,
+      "bounds": [
+        38,
+        41
+      ],
+      "vs_original": {
+        "complete": 157,
+        "wins": 0,
+        "losses": 0,
+        "ties": 157,
+        "exact_p": null,
+        "win_ci95": null,
+        "net_bounds": [
+          -3,
+          3
+        ],
+        "linked_net_bounds": [
+          0,
+          0
+        ]
+      },
+      "vs_pick": {
+        "complete": 157,
+        "wins": 3,
+        "losses": 4,
+        "ties": 150,
+        "exact_p": 1.0,
+        "win_ci95": [
+          0.09898828,
+          0.81594843
+        ],
+        "net_bounds": [
+          -3,
+          2
+        ],
+        "linked_net_bounds": [
+          -1,
+          0
+        ]
+      }
+    },
+    "citation_located": {
+      "ones": 89,
+      "observed": 157,
+      "bounds": [
+        89,
+        92
+      ],
+      "vs_original": {
+        "complete": 157,
+        "wins": 0,
+        "losses": 0,
+        "ties": 157,
+        "exact_p": null,
+        "win_ci95": null,
+        "net_bounds": [
+          -3,
+          3
+        ],
+        "linked_net_bounds": [
+          0,
+          0
+        ]
+      },
+      "vs_pick": {
+        "complete": 157,
+        "wins": 7,
+        "losses": 8,
+        "ties": 142,
+        "exact_p": 1.0,
+        "win_ci95": [
+          0.21266673,
+          0.73413865
+        ],
+        "net_bounds": [
+          -3,
+          2
+        ],
+        "linked_net_bounds": [
+          -1,
+          0
+        ]
+      }
+    },
+    "strict": {
+      "ones": 31,
+      "observed": 157,
+      "bounds": [
+        31,
+        34
+      ],
+      "vs_original": {
+        "complete": 157,
+        "wins": 0,
+        "losses": 0,
+        "ties": 157,
+        "exact_p": null,
+        "win_ci95": null,
+        "net_bounds": [
+          -3,
+          3
+        ],
+        "linked_net_bounds": [
+          0,
+          0
+        ]
+      },
+      "vs_pick": {
+        "complete": 157,
+        "wins": 5,
+        "losses": 1,
+        "ties": 151,
+        "exact_p": 0.21875,
+        "win_ci95": [
+          0.35876542,
+          0.99578926
+        ],
+        "net_bounds": [
+          2,
+          7
+        ],
+        "linked_net_bounds": [
+          4,
+          5
+        ]
+      }
+    }
+  },
+  "C": {
+    "answer_match": {
+      "ones": 38,
+      "observed": 157,
+      "bounds": [
+        38,
+        41
+      ],
+      "vs_original": {
+        "complete": 157,
+        "wins": 0,
+        "losses": 0,
+        "ties": 157,
+        "exact_p": null,
+        "win_ci95": null,
+        "net_bounds": [
+          -3,
+          3
+        ],
+        "linked_net_bounds": [
+          0,
+          0
+        ]
+      },
+      "vs_pick": {
+        "complete": 157,
+        "wins": 3,
+        "losses": 4,
+        "ties": 150,
+        "exact_p": 1.0,
+        "win_ci95": [
+          0.09898828,
+          0.81594843
+        ],
+        "net_bounds": [
+          -3,
+          2
+        ],
+        "linked_net_bounds": [
+          -1,
+          0
+        ]
+      }
+    },
+    "citation_located": {
+      "ones": 89,
+      "observed": 157,
+      "bounds": [
+        89,
+        92
+      ],
+      "vs_original": {
+        "complete": 157,
+        "wins": 0,
+        "losses": 0,
+        "ties": 157,
+        "exact_p": null,
+        "win_ci95": null,
+        "net_bounds": [
+          -3,
+          3
+        ],
+        "linked_net_bounds": [
+          0,
+          0
+        ]
+      },
+      "vs_pick": {
+        "complete": 157,
+        "wins": 7,
+        "losses": 8,
+        "ties": 142,
+        "exact_p": 1.0,
+        "win_ci95": [
+          0.21266673,
+          0.73413865
+        ],
+        "net_bounds": [
+          -3,
+          2
+        ],
+        "linked_net_bounds": [
+          -1,
+          0
+        ]
+      }
+    },
+    "strict": {
+      "ones": 31,
+      "observed": 157,
+      "bounds": [
+        31,
+        34
+      ],
+      "vs_original": {
+        "complete": 157,
+        "wins": 0,
+        "losses": 0,
+        "ties": 157,
+        "exact_p": null,
+        "win_ci95": null,
+        "net_bounds": [
+          -3,
+          3
+        ],
+        "linked_net_bounds": [
+          0,
+          0
+        ]
+      },
+      "vs_pick": {
+        "complete": 157,
+        "wins": 5,
+        "losses": 1,
+        "ties": 151,
+        "exact_p": 0.21875,
+        "win_ci95": [
+          0.35876542,
+          0.99578926
+        ],
+        "net_bounds": [
+          2,
+          7
+        ],
+        "linked_net_bounds": [
+          4,
+          5
+        ]
+      }
+    }
+  },
+  "D": {
+    "answer_match": {
+      "ones": 38,
+      "observed": 157,
+      "bounds": [
+        38,
+        41
+      ],
+      "vs_original": {
+        "complete": 157,
+        "wins": 0,
+        "losses": 0,
+        "ties": 157,
+        "exact_p": null,
+        "win_ci95": null,
+        "net_bounds": [
+          -3,
+          3
+        ],
+        "linked_net_bounds": [
+          0,
+          0
+        ]
+      },
+      "vs_pick": {
+        "complete": 157,
+        "wins": 3,
+        "losses": 4,
+        "ties": 150,
+        "exact_p": 1.0,
+        "win_ci95": [
+          0.09898828,
+          0.81594843
+        ],
+        "net_bounds": [
+          -3,
+          2
+        ],
+        "linked_net_bounds": [
+          -1,
+          0
+        ]
+      }
+    },
+    "citation_located": {
+      "ones": 89,
+      "observed": 157,
+      "bounds": [
+        89,
+        92
+      ],
+      "vs_original": {
+        "complete": 157,
+        "wins": 0,
+        "losses": 0,
+        "ties": 157,
+        "exact_p": null,
+        "win_ci95": null,
+        "net_bounds": [
+          -3,
+          3
+        ],
+        "linked_net_bounds": [
+          0,
+          0
+        ]
+      },
+      "vs_pick": {
+        "complete": 157,
+        "wins": 7,
+        "losses": 8,
+        "ties": 142,
+        "exact_p": 1.0,
+        "win_ci95": [
+          0.21266673,
+          0.73413865
+        ],
+        "net_bounds": [
+          -3,
+          2
+        ],
+        "linked_net_bounds": [
+          -1,
+          0
+        ]
+      }
+    },
+    "strict": {
+      "ones": 31,
+      "observed": 157,
+      "bounds": [
+        31,
+        34
+      ],
+      "vs_original": {
+        "complete": 157,
+        "wins": 0,
+        "losses": 0,
+        "ties": 157,
+        "exact_p": null,
+        "win_ci95": null,
+        "net_bounds": [
+          -3,
+          3
+        ],
+        "linked_net_bounds": [
+          0,
+          0
+        ]
+      },
+      "vs_pick": {
+        "complete": 157,
+        "wins": 5,
+        "losses": 1,
+        "ties": 151,
+        "exact_p": 0.21875,
+        "win_ci95": [
+          0.35876542,
+          0.99578926
+        ],
+        "net_bounds": [
+          2,
+          7
+        ],
+        "linked_net_bounds": [
+          4,
+          5
+        ]
+      }
+    }
+  },
+  "qualification_by_score": {
+    "RANK_LOSS": 1,
+    "NO_GAIN": 20,
+    "UNKNOWN_BINDING": 4,
+    "QUESTION_HARM": 2
+  },
+  "raw_only": {
+    "UNKNOWN_BINDING": 94,
+    "NO_GAIN": 128,
+    "RANK_LOSS": 7,
+    "SENTENCE_DRIFT": 2,
+    "DETACHED_SCOPE": 8,
+    "QUESTION_HARM": 5,
+    "BROKEN_EVIDENCE": 4
+  }
+}

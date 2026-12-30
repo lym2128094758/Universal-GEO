@@ -1,0 +1,7 @@
+task,observed,missing,events,event_families,families,status
+answer_up,408,12,13,12,157,EXPLORATORY
+strict_up,408,12,12,10,157,EXPLORATORY
+strict_down,408,12,33,23,157,EXPLORATORY
+gate_blocked,408,12,248,145,160,EXPLORATORY
+visible_harm,266,154,85,80,101,EXPLORATORY
+retrieval_up,266,154,1,1,101,INSUFFICIENT_FAMILIES

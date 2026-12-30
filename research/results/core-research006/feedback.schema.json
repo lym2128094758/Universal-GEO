@@ -1,0 +1,274 @@
+{
+  "$defs": {
+    "Offer": {
+      "additionalProperties": false,
+      "properties": {
+        "ordinal": {
+          "minimum": 0,
+          "title": "Ordinal",
+          "type": "integer"
+        },
+        "operation": {
+          "minLength": 1,
+          "title": "Operation",
+          "type": "string"
+        },
+        "version": {
+          "minLength": 1,
+          "title": "Version",
+          "type": "string"
+        },
+        "body_ref": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Body Ref"
+        },
+        "eligible": {
+          "title": "Eligible",
+          "type": "boolean"
+        },
+        "verification": {
+          "minLength": 1,
+          "title": "Verification",
+          "type": "string"
+        },
+        "generated": {
+          "title": "Generated",
+          "type": "boolean"
+        },
+        "cost": {
+          "minimum": 0,
+          "title": "Cost",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "ordinal",
+        "operation",
+        "version",
+        "body_ref",
+        "eligible",
+        "verification",
+        "generated",
+        "cost"
+      ],
+      "title": "Offer",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "family": {
+      "minLength": 1,
+      "title": "Family",
+      "type": "string"
+    },
+    "article_version": {
+      "minLength": 1,
+      "title": "Article Version",
+      "type": "string"
+    },
+    "query_cluster": {
+      "minLength": 1,
+      "title": "Query Cluster",
+      "type": "string"
+    },
+    "question_ref": {
+      "minLength": 1,
+      "title": "Question Ref",
+      "type": "string"
+    },
+    "arm": {
+      "enum": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "title": "Arm",
+      "type": "string"
+    },
+    "environment": {
+      "minLength": 1,
+      "title": "Environment",
+      "type": "string"
+    },
+    "pool_ref": {
+      "minLength": 1,
+      "title": "Pool Ref",
+      "type": "string"
+    },
+    "offers": {
+      "items": {
+        "$ref": "#/$defs/Offer"
+      },
+      "title": "Offers",
+      "type": "array"
+    },
+    "chosen": {
+      "minimum": 0,
+      "title": "Chosen",
+      "type": "integer"
+    },
+    "decision_reason": {
+      "minLength": 1,
+      "title": "Decision Reason",
+      "type": "string"
+    },
+    "execution": {
+      "enum": [
+        "IDENTITY",
+        "REPLAYED",
+        "NOT_RUN"
+      ],
+      "title": "Execution",
+      "type": "string"
+    },
+    "answer_ref": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Answer Ref"
+    },
+    "answer_match": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Answer Match"
+    },
+    "strict": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Strict"
+    },
+    "baseline_strict": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Baseline Strict"
+    },
+    "adjudication_ref": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Adjudication Ref"
+    },
+    "tokens": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Tokens"
+    },
+    "available": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Available"
+    },
+    "decided": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Decided"
+    },
+    "settled": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Settled"
+    },
+    "valid_until": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Valid Until"
+    }
+  },
+  "required": [
+    "family",
+    "article_version",
+    "query_cluster",
+    "question_ref",
+    "arm",
+    "environment",
+    "pool_ref",
+    "offers",
+    "chosen",
+    "decision_reason",
+    "execution",
+    "answer_ref",
+    "answer_match",
+    "strict",
+    "baseline_strict",
+    "adjudication_ref",
+    "tokens",
+    "available",
+    "decided",
+    "settled",
+    "valid_until"
+  ],
+  "title": "Observation",
+  "type": "object"
+}

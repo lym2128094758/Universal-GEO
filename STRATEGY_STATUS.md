@@ -1,7 +1,7 @@
 # 策略与原子操作状态
 
 <!-- review:start -->
-**GEO-STRATEGY-001 / GEO-CITATION-001 · 第一轮 · 公开 main 2263899**　统一影子竞争和三方引用核验已接入只读试稿。10 个控制案例各有三个父策略参选。42 项受控改稿与实际入选分开计数。
+**GEO-CORE-RESEARCH-006 · 双专项第二轮 · 公开 main 80ebeae**　[研究链](research/review/core-research006/README.md)已验证前置凭据、结构与检索评分、双步组合、折外预测及反馈投影。历史只有 R019 两父同时可评，独立分段未增加合格稿。
 <!-- review:end -->
 
 ## GEO-CORE-BREAKTHROUGH-003 · V4-BT003.5

@@ -1,0 +1,116 @@
+{
+  "A": {
+    "totals": {
+      "eligible": 12,
+      "scored": 12,
+      "positive": 2,
+      "changed": 1,
+      "bodies": 12
+    },
+    "families_ge1": {
+      "eligible": 9,
+      "scored": 9,
+      "positive": 1
+    },
+    "families_ge2": {
+      "parents": 1,
+      "mechanisms": 1,
+      "bodies": 3
+    },
+    "methods": {
+      "ORIGINAL": 159,
+      "conclusion_lead": 1
+    },
+    "retained": 159,
+    "reasons": {
+      "NO_ELIGIBLE": 151,
+      "NO_GAIN": 8,
+      "POSITIVE": 1
+    }
+  },
+  "B": {
+    "totals": {
+      "eligible": 12,
+      "scored": 8,
+      "positive": 0,
+      "changed": 0,
+      "bodies": 8
+    },
+    "families_ge1": {
+      "eligible": 9,
+      "scored": 5,
+      "positive": 0
+    },
+    "families_ge2": {
+      "parents": 1,
+      "mechanisms": 1,
+      "bodies": 3
+    },
+    "methods": {
+      "ORIGINAL": 160
+    },
+    "retained": 160,
+    "reasons": {
+      "NO_ELIGIBLE": 151,
+      "NO_GAIN": 5,
+      "UNKNOWN": 4
+    }
+  },
+  "C": {
+    "totals": {
+      "eligible": 27,
+      "scored": 27,
+      "positive": 2,
+      "changed": 1,
+      "bodies": 27
+    },
+    "families_ge1": {
+      "eligible": 23,
+      "scored": 23,
+      "positive": 1
+    },
+    "families_ge2": {
+      "parents": 1,
+      "mechanisms": 2,
+      "bodies": 3
+    },
+    "methods": {
+      "ORIGINAL": 159,
+      "conclusion_lead": 1
+    },
+    "retained": 159,
+    "reasons": {
+      "NO_ELIGIBLE": 137,
+      "NO_GAIN": 22,
+      "POSITIVE": 1
+    }
+  },
+  "D": {
+    "totals": {
+      "eligible": 27,
+      "scored": 23,
+      "positive": 0,
+      "changed": 0,
+      "bodies": 23
+    },
+    "families_ge1": {
+      "eligible": 23,
+      "scored": 19,
+      "positive": 0
+    },
+    "families_ge2": {
+      "parents": 1,
+      "mechanisms": 2,
+      "bodies": 3
+    },
+    "methods": {
+      "ORIGINAL": 160
+    },
+    "retained": 160,
+    "reasons": {
+      "NO_ELIGIBLE": 137,
+      "NO_GAIN": 19,
+      "UNKNOWN": 4
+    }
+  }
+}

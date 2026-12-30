@@ -1,0 +1,53 @@
+{
+  "families": 160,
+  "ledger": 2880,
+  "preview": {
+    "ORIGINAL": {
+      "observed": 157,
+      "changed": 0,
+      "correct": 38,
+      "strict": 31
+    },
+    "PICK": {
+      "observed": 158,
+      "changed": 67,
+      "correct": 39,
+      "strict": 27
+    },
+    "GEO": {
+      "observed": 157,
+      "changed": 6,
+      "correct": 39,
+      "strict": 32
+    }
+  },
+  "proposal": {
+    "all": {
+      "rows": 275,
+      "families": 129,
+      "parents_ge2": 63,
+      "bodies_ge2": 64,
+      "both": 63,
+      "bodies": 275
+    },
+    "eligible": {
+      "rows": 12,
+      "families": 9,
+      "parents_ge2": 1,
+      "bodies_ge2": 3,
+      "both": 1,
+      "bodies": 12
+    }
+  },
+  "control_slots": 640,
+  "strategies": 18,
+  "operations": 62,
+  "drift": [
+    "src/geo/studio/bt5_workbench.py"
+  ],
+  "recompiled_legacy": {
+    "NONE": 960
+  },
+  "cross_family_duplicates": 0,
+  "round1_receipts_replayed": 915
+}

@@ -1,5 +1,5 @@
 {
-  "latest": "历史原稿、推荐、普通 GEO 的答案匹配为 38、39、39，严格引用为 31、27、32。新影子稿无对应回答，未证实收益。",
+  "latest": "[配对复测](research/review/core-research006/paired.md)覆盖 21 槽，复用 12 槽，本机新增 9 次。严格引用 1 胜 1 负 7 平。折外逻辑回归模拟选 5 稿，4 平 1 负。",
   "registry": "research/EXPERIMENT_REGISTRY.csv",
   "checkpoints": 242,
   "experiments": [
@@ -116,7 +116,15 @@
     "GEO-REVIEW-001-00",
     "GEO-REVIEW-001-01",
     "GEO-STRATEGY-001-R1",
-    "GEO-CITATION-001-R1"
+    "GEO-CITATION-001-R1",
+    "GEO-STRATEGY-001-R2",
+    "GEO-CITATION-001-R2",
+    "GEO-CORE-RESEARCH-006-02",
+    "GEO-CORE-RESEARCH-006-04",
+    "GEO-CORE-RESEARCH-006-05",
+    "GEO-CORE-RESEARCH-006-07",
+    "GEO-CORE-RESEARCH-006-08",
+    "GEO-CORE-RESEARCH-006-13"
   ],
   "scores": "research/review/mvp001/08_experiment_results.csv",
   "method": "research/review/mvp001/16_reproduction_guide.md"

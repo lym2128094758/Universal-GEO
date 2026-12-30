@@ -1,6 +1,10 @@
 # 后续研发
 
-## GEO-STRATEGY-001 / GEO-CITATION-001
+## GEO-CORE-RESEARCH-006 后续
+
+[验收与限制](research/review/core-research006/README.md)。拟先独立盲评 30 份匿名材料，补有来源授权的同族多策略观测，按[干预协议](research/review/core-research006/methods.md)另行预注册。R125 已核实完整请求等价。暂不启动新留出或调整生产权重。
+
+## GEO-STRATEGY-001 / GEO-CITATION-001 · 第一轮记录
 
 [第一轮验收](research/review/geo001/01.md)已完成离线工程验证。下一步独立复核 12 例失配和旧误拒，先锁定新题名与评阅协议。R125 尚无回答，BT12 保持密封。
 

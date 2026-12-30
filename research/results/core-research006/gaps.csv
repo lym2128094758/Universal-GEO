@@ -1,0 +1,6 @@
+action,rows,families,up,down,flat,missing,to_20_up,to_20_down
+FOCUS,119,119,2,6,106,5,18,14
+MID,148,148,6,10,129,3,14,10
+GEO,141,141,3,16,118,4,17,4
+structured_summary,1,1,0,0,1,0,20,20
+conclusion_lead,11,9,1,1,7,0,19,19
