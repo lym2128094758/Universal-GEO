@@ -1,7 +1,7 @@
 # 一篇文章怎样从候选回到原文
 
 <!-- review:start -->
-**010B · 扩展检索与证据装箱试验 · 公开 main 1ba3bbc**　[逐题评分](research/results/core-research010b/scores.csv)保持来源、答案、定位和归属分离。
+**011 · 预注册训练修正与正文检索回放 · 公开 main d3ada37，010B-R1 账本沿用 11063b44**　[逐题回放](research/results/core-research011/matrix.csv) · R090 不同改稿产生相同输入。R025 末尾索引未入窗，另一稿第二题丢失完整绑定句。
 <!-- review:end -->
 
 [W05 维修预约](research/review/article-cases/W05.md)最能说明当前风险。改稿删掉了师傅出发后入口关闭的条件，又加入联系客服确认时间的办法。原文末句的短信依据仍在。候选进入待审，测试选择保留原稿。[W01](research/review/article-cases/W01.md) 只保存分段，随后恢复。

@@ -1,7 +1,7 @@
 # 实验状态
 
 <!-- review:start -->
-**010B · 扩展检索与证据装箱试验 · 公开 main 1ba3bbc**　[族级效果](research/results/core-research010b/family_effects.json)含113个完整族，95% bootstrap区间均跨0。句级和邻句装箱未超过段落基线。
+**011 · 预注册训练修正与正文检索回放 · 公开 main d3ada37，010B-R1 账本沿用 11063b44**　[修正五折结果](research/results/core-research011/training.json) · 学习选择相对段落基线 +0.885 个百分点，4 胜 3 负 106 平。两种收益 MAE 均高于恒零。
 <!-- review:end -->
 
 **GEO-MVP-001 · ACCEPTANCE**　内部辅助试用。交接源码 4411618，工程 0.1.0，迁移 0026_studio。独立全量 1503、原 Chromium 14、补测 16 均通过，历史 1491 标识全部保留。新工作台 10 例分段完成。六引擎重算 2552 行一致，主比较未证实收益。正式语义采用 0，新增付费 0。详见 research/MVP_ACCEPTANCE.md。

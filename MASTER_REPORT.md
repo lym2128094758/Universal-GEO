@@ -1,7 +1,7 @@
 # Universal GEO 总设计师报告
 
 <!-- review:start -->
-**010B · 扩展检索与证据装箱试验 · 公开 main 1ba3bbc**　[审查报告](research/review/core-research010b/README.md) · 前120族两问三臂720槽，708份完整回包。S、N相对B的族级严格引用差为-2.21pp和-2.65pp。
+**011 · 预注册训练修正与正文检索回放 · 公开 main d3ada37，010B-R1 账本沿用 11063b44**　[011 审查报告](research/review/core-research011/README.md) · 已重训 113 族。五版共 4,000 个候选槽，保守保留 11 稿、2 族。三项目标均未达，新增回答推理 0。
 <!-- review:end -->
 
 **GEO-CORE-RESEARCH-006 · 双专项第二轮 · 公开 main 80ebeae**　[总设计师验收](research/review/core-research006/README.md) · [第二轮复算](research/review/geo001/02.md)。915 个候选槽重建一致，复核后 12 稿合格。160 族四组严格命中均 31，3 族缺测。2,431 项原回归与 144 项新增测试通过。

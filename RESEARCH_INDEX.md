@@ -1,5 +1,9 @@
 # 研究资料导航
 
+## [011 · 训练修正与正文回放](research/review/core-research011/README.md)
+
+五折训练修正、五类改稿、160 族双问回放和独立复算。正文引用收益没有实测。
+
 ## [010A · 来源标记与段落边界](research/review/core-research010a/README.md)
 
 010A来源标记对照后，010B扩展前120族三臂检索。S、N相对B分别-2.21pp、-2.65pp。

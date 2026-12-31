@@ -1,5 +1,9 @@
 # 独立复核
 
+## [011 · 训练修正与正文回放](research/review/core-research011/README.md)
+
+运行 `python -I -S -B scripts/geo011_verify.py` 复核匿名账本和指标，运行 `python -m scripts.geo011_train` 重训五折。依赖版本和原件边界见审查报告。
+
 ## [010A · 来源标记与段落边界](research/review/core-research010a/README.md)
 
 运行 `python -I -S -B scripts/geo010_verify.py`，仅使用标准库和匿名账本。
