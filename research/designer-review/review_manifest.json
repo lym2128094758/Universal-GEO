@@ -630,6 +630,11 @@
     "sha256": "0a88b27853b43b63160f400f2d71dd84ac5179307fd9cd0cd85bf657e48039cc"
   },
   {
+    "path": "research/results/core-research010b/oof_corrected.csv",
+    "bytes": 60858,
+    "sha256": "dca990e13989bbb0b4c35c2a5c96adf725da80e1f90ed5b1ae62c746ed3458df"
+  },
+  {
     "path": "research/results/core-research010b/scores.csv",
     "bytes": 102603,
     "sha256": "14af73ba2770f3a3b007ab7a8ed5a644665537f48f1d63b7e128a435789e3a1e"
@@ -638,6 +643,11 @@
     "path": "research/results/core-research010b/training.json",
     "bytes": 900,
     "sha256": "158cd93d48869a1dc7407e84aaaa2796a40d74c25fa218836e90f27da2295933"
+  },
+  {
+    "path": "research/results/core-research010b/training_corrected.json",
+    "bytes": 784,
+    "sha256": "654c347c9612d3bd7aa667f96e7e05680210a377372798122e37d870ac45b3a1"
   },
   {
     "path": "research/results/geo001-round1/README.md",

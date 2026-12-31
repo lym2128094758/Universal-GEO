@@ -1,0 +1,45 @@
+{
+  "families": 113,
+  "policies": {
+    "B": {
+      "pp": 0.0,
+      "positive": 0,
+      "negative": 0,
+      "zero": 113
+    },
+    "S": {
+      "pp": -2.2123893805309733,
+      "positive": 13,
+      "negative": 18,
+      "zero": 82
+    },
+    "N": {
+      "pp": -2.6548672566371683,
+      "positive": 12,
+      "negative": 17,
+      "zero": 84
+    },
+    "uniform": {
+      "pp": -1.6224188790560479,
+      "positive": 14,
+      "negative": 23,
+      "zero": 76
+    },
+    "train_best": {
+      "pp": 0.0,
+      "positive": 0,
+      "negative": 0,
+      "zero": 113
+    },
+    "learned": {
+      "pp": -2.6548672566371683,
+      "positive": 3,
+      "negative": 8,
+      "zero": 102
+    }
+  },
+  "mae": {
+    "learned": 0.08141877320575222,
+    "zero": 0.05309734513274336
+  }
+}
