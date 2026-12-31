@@ -1,7 +1,7 @@
 # 实验状态
 
 <!-- review:start -->
-**GEO-CORE-RESEARCH-009 R1 · 固定来源与自然检索 · 公开 main fd5d48a**　[配对统计](research/results/core-research009/effects.json)显示 12 份改稿均改变输入，3 份改变答案。[折外结果](research/results/core-research009/oof.csv)中主评分均回退训练均值。编号探索仅一折拟合，收益误差高于恒零。
+**010A · 来源标记与段落边界自主试验 · 公开 main 38e0c60**　[同槽对照](research/review/core-research010a/README.md)只更换提示中的资料键。答案匹配仍为 6/20，固定来源小标题一族升 50 个百分点，自然检索强调两族平均降 25 个百分点。
 <!-- review:end -->
 
 **GEO-MVP-001 · ACCEPTANCE**　内部辅助试用。交接源码 4411618，工程 0.1.0，迁移 0026_studio。独立全量 1503、原 Chromium 14、补测 16 均通过，历史 1491 标识全部保留。新工作台 10 例分段完成。六引擎重算 2552 行一致，主比较未证实收益。正式语义采用 0，新增付费 0。详见 research/MVP_ACCEPTANCE.md。

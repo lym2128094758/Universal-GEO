@@ -1,5 +1,9 @@
 # 后续研发
 
+## [010A · 来源标记与段落边界](research/review/core-research010a/README.md)
+
+R136 已确认后块占满预算、前块落选。下一步在既有许可面板评估能否提前识别边界损失，再验证保留完整句子的排版操作。当前双父一族，缺少跨族反馈。
+
 ## [GEO-CORE-RESEARCH-009 R1](research/review/core-research009/README.md)
 
 保留本轮结果。未来如另获实验授权，可在新预注册中先验证来源格式遵从和逐字引用边界，再评估跨族选稿。不得追溯改分或恢复旧拒稿。

@@ -1,7 +1,7 @@
 # Universal GEO 总设计师报告
 
 <!-- review:start -->
-**GEO-CORE-RESEARCH-009 R1 · 固定来源与自然检索 · 公开 main fd5d48a**　[本轮审查](research/review/core-research009/README.md) · [逐题配对](research/results/core-research009/pairs.csv)。160 族筛查，2 族 3 份合格改稿，1 族双父。20 次本地回答，A、B 各 6 个题级对照，主严格引用差均为 0 个百分点。
+**010A · 来源标记与段落边界自主试验 · 公开 main 38e0c60**　[审查报告](research/review/core-research010a/README.md) · [逐请求对照](research/results/core-research010a/contrast.csv)。复用 20 个旧请求，新增 20 次本地回答。有效标记从 0 到 16，严格引用从 0 到 3，全部成功来自同一问题。
 <!-- review:end -->
 
 **GEO-CORE-RESEARCH-006 · 双专项第二轮 · 公开 main 80ebeae**　[总设计师验收](research/review/core-research006/README.md) · [第二轮复算](research/review/geo001/02.md)。915 个候选槽重建一致，复核后 12 稿合格。160 族四组严格命中均 31，3 族缺测。2,431 项原回归与 144 项新增测试通过。

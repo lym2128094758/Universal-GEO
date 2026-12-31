@@ -1,0 +1,9 @@
+family,q,op,side,rank,block_tokens,packed_tokens,visible,used,packed_count,final_count,last_truncated
+R136,1,O,left,1,256,256,1,256,1,1,0
+R136,1,O,right,1,256,256,1,256,1,1,0
+R136,1,S,left,2,62,0,0,256,1,1,0
+R136,1,S,right,1,256,256,1,256,1,1,0
+R136,2,O,left,1,256,256,1,256,1,1,0
+R136,2,O,right,1,256,256,1,256,1,1,0
+R136,2,S,left,2,62,0,0,256,1,1,0
+R136,2,S,right,1,256,256,1,256,1,1,0

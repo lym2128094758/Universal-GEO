@@ -1,0 +1,5 @@
+family,q,arm,changed,boundary,target,blocks_before,blocks_after,left,right,old_left,old_right
+R136,1,A,1,1,1,1,1,1,1,1,1
+R136,1,B,1,0,1,1,1,0,1,1,1
+R136,2,A,1,1,1,1,1,1,1,1,1
+R136,2,B,1,0,1,1,1,0,1,1,1

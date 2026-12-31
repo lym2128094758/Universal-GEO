@@ -1,6 +1,6 @@
 {
-  "stage": "GEO-CORE-RESEARCH-009 R1 · 固定来源与自然检索",
-  "current": "[来源核验](research/results/core-research009/marker_audit.csv)显示 R090 首问在自然检索下标对来源，强调符使引文无法逐字定位。未放宽引用或事实门禁。",
+  "stage": "010A · 来源标记与段落边界自主试验",
+  "current": "[边界跟踪](research/results/core-research010a/balanced_exposure.csv)显示 R136 两问分段后自然检索均失去前句句尾。未新增分段回答，实际收益未知。",
   "separate_historical_cases": [
     {
       "case": "K01",

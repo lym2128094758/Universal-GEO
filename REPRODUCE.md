@@ -1,5 +1,9 @@
 # 独立复核
 
+## [010A · 来源标记与段落边界](research/review/core-research010a/README.md)
+
+运行 `python -I -S -B scripts/geo010_verify.py`，仅使用标准库和匿名账本。
+
 ## [GEO-CORE-RESEARCH-009 R1](research/review/core-research009/README.md)
 
 运行 `python -m scripts.geo009_reproduce` 核对冻结配置、配对及训练。独立标准库命令为 `python -I -S -B scripts/geo009_verify.py`。

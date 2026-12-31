@@ -310,6 +310,7 @@ def generate(root, write=False):
             "research/results/core-research006",
             "research/results/core-research007",
             "research/results/core-research009",
+            "research/results/core-research010a",
         )
         for p in (root / area).rglob("*")
         if p.is_file()

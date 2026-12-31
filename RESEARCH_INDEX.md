@@ -1,5 +1,9 @@
 # 研究资料导航
 
+## [010A · 来源标记与段落边界](research/review/core-research010a/README.md)
+
+来源标记单变量对照和两版整句分段筛查。有效标记 16/20，严格引用 3/20。
+
 ## [GEO-CORE-RESEARCH-009 R1](research/review/core-research009/README.md)
 
 2 族 3 份新稿，1 族双父。固定来源和自然检索各 6 个题级对照，主评分缺乏正例。

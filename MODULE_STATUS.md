@@ -1,7 +1,7 @@
 # 六模块功能矩阵
 
 <!-- review:start -->
-**GEO-CORE-RESEARCH-009 R1 · 固定来源与自然检索 · 公开 main fd5d48a**　[离线研究](research/review/core-research009/README.md)核实标题和实体强调两条生成路径，分别实测固定竞争来源和自然检索，支持匿名复算与按族留一。
+**010A · 来源标记与段落边界自主试验 · 公开 main 38e0c60**　[分段筛查](research/results/core-research010a/balanced.csv)逐族保留原门禁、原文依赖对照及可逆核查。补充分析新增两族合格稿，双父仍为一族。
 <!-- review:end -->
 
 ## GEO-CORE-BREAKTHROUGH-003 · V4-BT003.5
