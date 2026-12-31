@@ -1,5 +1,9 @@
 # 独立复核
 
+## [GEO-CORE-RESEARCH-009 R1](research/review/core-research009/README.md)
+
+运行 `python -m scripts.geo009_reproduce` 核对冻结配置、配对及训练。独立标准库命令为 `python -I -S -B scripts/geo009_verify.py`。
+
 ## GEO-CORE-RESEARCH-007 · 公开数据复算
 
 在工程根目录执行 `python -I -S -B scripts/geo007_verify.py`。此入口只使用标准库和仓库内的核验代码，重算匿名证据关系、空配对、虚构练习和测试汇总。原件身份只能在授权本机复查。参阅[版本、命令与资源记录](research/review/core-research007/verification.md)。

@@ -1,0 +1,230 @@
+{
+  "A_strict": {
+    "policies": {
+      "original": {
+        "pp": 0.0,
+        "any_harm": 0.0,
+        "up": 0,
+        "down": 0,
+        "flat": 2
+      },
+      "fixed_E": {
+        "pp": 0.0,
+        "any_harm": 0.0,
+        "up": 0,
+        "down": 0,
+        "flat": 2
+      },
+      "uniform": {
+        "pp": 0.0,
+        "any_harm": 0.0,
+        "up": 0,
+        "down": 0,
+        "flat": 2
+      },
+      "train_best": {
+        "pp": 0.0,
+        "any_harm": 0.0,
+        "up": 0,
+        "down": 0,
+        "flat": 2
+      },
+      "rule": {
+        "pp": 0.0,
+        "any_harm": 0.0,
+        "up": 0,
+        "down": 0,
+        "flat": 2
+      },
+      "learned": {
+        "pp": 0.0,
+        "any_harm": 0.0,
+        "up": 0,
+        "down": 0,
+        "flat": 2
+      }
+    },
+    "mae_family_question": {
+      "model": [
+        0.0,
+        0.0
+      ],
+      "zero": [
+        0.0,
+        0.0
+      ]
+    },
+    "mean_prediction": 0.0
+  },
+  "A_id_strict": {
+    "policies": {
+      "original": {
+        "pp": 0.0,
+        "any_harm": 0.0,
+        "up": 0,
+        "down": 0,
+        "flat": 2
+      },
+      "fixed_E": {
+        "pp": 0.0,
+        "any_harm": 0.0,
+        "up": 0,
+        "down": 0,
+        "flat": 2
+      },
+      "uniform": {
+        "pp": 0.0,
+        "any_harm": 0.0,
+        "up": 0,
+        "down": 0,
+        "flat": 2
+      },
+      "train_best": {
+        "pp": 0.0,
+        "any_harm": 0.0,
+        "up": 0,
+        "down": 0,
+        "flat": 2
+      },
+      "rule": {
+        "pp": 0.0,
+        "any_harm": 0.0,
+        "up": 0,
+        "down": 0,
+        "flat": 2
+      },
+      "learned": {
+        "pp": 0.0,
+        "any_harm": 0.0,
+        "up": 0,
+        "down": 0,
+        "flat": 2
+      }
+    },
+    "mae_family_question": {
+      "model": [
+        0.0,
+        0.0
+      ],
+      "zero": [
+        0.0,
+        0.0
+      ]
+    },
+    "mean_prediction": 0.0
+  },
+  "B_strict": {
+    "policies": {
+      "original": {
+        "pp": 0.0,
+        "any_harm": 0.0,
+        "up": 0,
+        "down": 0,
+        "flat": 2
+      },
+      "fixed_E": {
+        "pp": 0.0,
+        "any_harm": 0.0,
+        "up": 0,
+        "down": 0,
+        "flat": 2
+      },
+      "uniform": {
+        "pp": 0.0,
+        "any_harm": 0.0,
+        "up": 0,
+        "down": 0,
+        "flat": 2
+      },
+      "train_best": {
+        "pp": 0.0,
+        "any_harm": 0.0,
+        "up": 0,
+        "down": 0,
+        "flat": 2
+      },
+      "rule": {
+        "pp": 0.0,
+        "any_harm": 0.0,
+        "up": 0,
+        "down": 0,
+        "flat": 2
+      },
+      "learned": {
+        "pp": 0.0,
+        "any_harm": 0.0,
+        "up": 0,
+        "down": 0,
+        "flat": 2
+      }
+    },
+    "mae_family_question": {
+      "model": [
+        0.0,
+        0.0
+      ],
+      "zero": [
+        0.0,
+        0.0
+      ]
+    },
+    "mean_prediction": 0.0
+  },
+  "B_id_strict": {
+    "policies": {
+      "original": {
+        "pp": 0.0,
+        "any_harm": 0.0,
+        "up": 0,
+        "down": 0,
+        "flat": 2
+      },
+      "fixed_E": {
+        "pp": -25.0,
+        "any_harm": 0.5,
+        "up": 0,
+        "down": 1,
+        "flat": 1
+      },
+      "uniform": {
+        "pp": -12.5,
+        "any_harm": 0.25,
+        "up": 0,
+        "down": 1,
+        "flat": 1
+      },
+      "train_best": {
+        "pp": 0.0,
+        "any_harm": 0.0,
+        "up": 0,
+        "down": 0,
+        "flat": 2
+      },
+      "rule": {
+        "pp": 0.0,
+        "any_harm": 0.0,
+        "up": 0,
+        "down": 0,
+        "flat": 2
+      },
+      "learned": {
+        "pp": 0.0,
+        "any_harm": 0.0,
+        "up": 0,
+        "down": 0,
+        "flat": 2
+      }
+    },
+    "mae_family_question": {
+      "model": [
+        0.3401356099,
+        0.3401356099
+      ],
+      "zero": [
+        0.25,
+        0.25
+      ]
+    },
+    "mean_prediction": -0.0901356099
+  }
+}

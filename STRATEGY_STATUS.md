@@ -1,7 +1,7 @@
 # 策略与原子操作状态
 
 <!-- review:start -->
-**GEO-CORE-RESEARCH-007 · 同族多策略观测与独立盲评 · 公开 main b94b485**　[离线研究](research/review/core-research007/README.md)已实现短编辑适配器、授权与可逆证明、输入等价追踪、双盲和仲裁工具。16 组虚构对照中 12 组形成双父。真实支持和来源因果未知。
+**GEO-CORE-RESEARCH-009 R1 · 固定来源与自然检索 · 公开 main fd5d48a**　[离线研究](research/review/core-research009/README.md)核实标题和实体强调两条生成路径，分别实测固定竞争来源和自然检索，支持匿名复算与按族留一。
 <!-- review:end -->
 
 ## GEO-CORE-BREAKTHROUGH-003 · V4-BT003.5

@@ -1,0 +1,1447 @@
+{
+  "version": "geo009-r1-markers1",
+  "seed": 9091207,
+  "order": [
+    {
+      "family": "R042",
+      "order": 1,
+      "position": 5,
+      "phase": "pilot"
+    },
+    {
+      "family": "R101",
+      "order": 2,
+      "position": 4,
+      "phase": "pilot"
+    },
+    {
+      "family": "R015",
+      "order": 3,
+      "position": 3,
+      "phase": "pilot"
+    },
+    {
+      "family": "R143",
+      "order": 4,
+      "position": 2,
+      "phase": "pilot"
+    },
+    {
+      "family": "R082",
+      "order": 5,
+      "position": 1,
+      "phase": "pilot"
+    },
+    {
+      "family": "R132",
+      "order": 6,
+      "position": 3,
+      "phase": "pilot"
+    },
+    {
+      "family": "R008",
+      "order": 7,
+      "position": 2,
+      "phase": "pilot"
+    },
+    {
+      "family": "R094",
+      "order": 8,
+      "position": 1,
+      "phase": "pilot"
+    },
+    {
+      "family": "R095",
+      "order": 9,
+      "position": 5,
+      "phase": "pilot"
+    },
+    {
+      "family": "R059",
+      "order": 10,
+      "position": 4,
+      "phase": "pilot"
+    },
+    {
+      "family": "R052",
+      "order": 11,
+      "position": 5,
+      "phase": "pilot"
+    },
+    {
+      "family": "R056",
+      "order": 12,
+      "position": 4,
+      "phase": "pilot"
+    },
+    {
+      "family": "R152",
+      "order": 13,
+      "position": 2,
+      "phase": "main"
+    },
+    {
+      "family": "R122",
+      "order": 14,
+      "position": 3,
+      "phase": "main"
+    },
+    {
+      "family": "R151",
+      "order": 15,
+      "position": 1,
+      "phase": "main"
+    },
+    {
+      "family": "R037",
+      "order": 16,
+      "position": 4,
+      "phase": "main"
+    },
+    {
+      "family": "R041",
+      "order": 17,
+      "position": 5,
+      "phase": "main"
+    },
+    {
+      "family": "R022",
+      "order": 18,
+      "position": 3,
+      "phase": "main"
+    },
+    {
+      "family": "R009",
+      "order": 19,
+      "position": 2,
+      "phase": "main"
+    },
+    {
+      "family": "R134",
+      "order": 20,
+      "position": 1,
+      "phase": "main"
+    },
+    {
+      "family": "R069",
+      "order": 21,
+      "position": 3,
+      "phase": "main"
+    },
+    {
+      "family": "R113",
+      "order": 22,
+      "position": 4,
+      "phase": "main"
+    },
+    {
+      "family": "R103",
+      "order": 23,
+      "position": 2,
+      "phase": "main"
+    },
+    {
+      "family": "R014",
+      "order": 24,
+      "position": 5,
+      "phase": "main"
+    },
+    {
+      "family": "R045",
+      "order": 25,
+      "position": 1,
+      "phase": "main"
+    },
+    {
+      "family": "R123",
+      "order": 26,
+      "position": 2,
+      "phase": "main"
+    },
+    {
+      "family": "R086",
+      "order": 27,
+      "position": 3,
+      "phase": "main"
+    },
+    {
+      "family": "R030",
+      "order": 28,
+      "position": 1,
+      "phase": "main"
+    },
+    {
+      "family": "R146",
+      "order": 29,
+      "position": 5,
+      "phase": "main"
+    },
+    {
+      "family": "R088",
+      "order": 30,
+      "position": 4,
+      "phase": "main"
+    },
+    {
+      "family": "R136",
+      "order": 31,
+      "position": 3,
+      "phase": "main"
+    },
+    {
+      "family": "R050",
+      "order": 32,
+      "position": 4,
+      "phase": "main"
+    },
+    {
+      "family": "R057",
+      "order": 33,
+      "position": 2,
+      "phase": "main"
+    },
+    {
+      "family": "R108",
+      "order": 34,
+      "position": 1,
+      "phase": "main"
+    },
+    {
+      "family": "R144",
+      "order": 35,
+      "position": 5,
+      "phase": "main"
+    },
+    {
+      "family": "R145",
+      "order": 36,
+      "position": 5,
+      "phase": "main"
+    },
+    {
+      "family": "R007",
+      "order": 37,
+      "position": 1,
+      "phase": "main"
+    },
+    {
+      "family": "R135",
+      "order": 38,
+      "position": 3,
+      "phase": "main"
+    },
+    {
+      "family": "R080",
+      "order": 39,
+      "position": 2,
+      "phase": "main"
+    },
+    {
+      "family": "R106",
+      "order": 40,
+      "position": 4,
+      "phase": "main"
+    },
+    {
+      "family": "R154",
+      "order": 41,
+      "position": 5,
+      "phase": "main"
+    },
+    {
+      "family": "R062",
+      "order": 42,
+      "position": 1,
+      "phase": "main"
+    },
+    {
+      "family": "R061",
+      "order": 43,
+      "position": 4,
+      "phase": "main"
+    },
+    {
+      "family": "R018",
+      "order": 44,
+      "position": 3,
+      "phase": "main"
+    },
+    {
+      "family": "R148",
+      "order": 45,
+      "position": 2,
+      "phase": "main"
+    },
+    {
+      "family": "R083",
+      "order": 46,
+      "position": 2,
+      "phase": "main"
+    },
+    {
+      "family": "R017",
+      "order": 47,
+      "position": 1,
+      "phase": "main"
+    },
+    {
+      "family": "R115",
+      "order": 48,
+      "position": 4,
+      "phase": "main"
+    },
+    {
+      "family": "R033",
+      "order": 49,
+      "position": 5,
+      "phase": "main"
+    },
+    {
+      "family": "R074",
+      "order": 50,
+      "position": 3,
+      "phase": "main"
+    },
+    {
+      "family": "R038",
+      "order": 51,
+      "position": 3,
+      "phase": "main"
+    },
+    {
+      "family": "R090",
+      "order": 52,
+      "position": 5,
+      "phase": "main"
+    },
+    {
+      "family": "R035",
+      "order": 53,
+      "position": 1,
+      "phase": "main"
+    },
+    {
+      "family": "R049",
+      "order": 54,
+      "position": 2,
+      "phase": "main"
+    },
+    {
+      "family": "R002",
+      "order": 55,
+      "position": 4,
+      "phase": "main"
+    },
+    {
+      "family": "R066",
+      "order": 56,
+      "position": 4,
+      "phase": "main"
+    },
+    {
+      "family": "R047",
+      "order": 57,
+      "position": 5,
+      "phase": "main"
+    },
+    {
+      "family": "R091",
+      "order": 58,
+      "position": 2,
+      "phase": "main"
+    },
+    {
+      "family": "R011",
+      "order": 59,
+      "position": 3,
+      "phase": "main"
+    },
+    {
+      "family": "R067",
+      "order": 60,
+      "position": 1,
+      "phase": "main"
+    },
+    {
+      "family": "R053",
+      "order": 61,
+      "position": 5,
+      "phase": "main"
+    },
+    {
+      "family": "R065",
+      "order": 62,
+      "position": 1,
+      "phase": "main"
+    },
+    {
+      "family": "R081",
+      "order": 63,
+      "position": 2,
+      "phase": "main"
+    },
+    {
+      "family": "R156",
+      "order": 64,
+      "position": 3,
+      "phase": "main"
+    },
+    {
+      "family": "R026",
+      "order": 65,
+      "position": 4,
+      "phase": "main"
+    },
+    {
+      "family": "R092",
+      "order": 66,
+      "position": 2,
+      "phase": "main"
+    },
+    {
+      "family": "R114",
+      "order": 67,
+      "position": 3,
+      "phase": "main"
+    },
+    {
+      "family": "R158",
+      "order": 68,
+      "position": 5,
+      "phase": "main"
+    },
+    {
+      "family": "R013",
+      "order": 69,
+      "position": 1,
+      "phase": "main"
+    },
+    {
+      "family": "R139",
+      "order": 70,
+      "position": 4,
+      "phase": "main"
+    },
+    {
+      "family": "R079",
+      "order": 71,
+      "position": 1,
+      "phase": "main"
+    },
+    {
+      "family": "R003",
+      "order": 72,
+      "position": 2,
+      "phase": "main"
+    },
+    {
+      "family": "R032",
+      "order": 73,
+      "position": 4,
+      "phase": "main"
+    },
+    {
+      "family": "R019",
+      "order": 74,
+      "position": 5,
+      "phase": "main"
+    },
+    {
+      "family": "R097",
+      "order": 75,
+      "position": 3,
+      "phase": "main"
+    },
+    {
+      "family": "R104",
+      "order": 76,
+      "position": 4,
+      "phase": "main"
+    },
+    {
+      "family": "R040",
+      "order": 77,
+      "position": 3,
+      "phase": "main"
+    },
+    {
+      "family": "R085",
+      "order": 78,
+      "position": 1,
+      "phase": "main"
+    },
+    {
+      "family": "R048",
+      "order": 79,
+      "position": 5,
+      "phase": "main"
+    },
+    {
+      "family": "R093",
+      "order": 80,
+      "position": 2,
+      "phase": "main"
+    },
+    {
+      "family": "R147",
+      "order": 81,
+      "position": 2,
+      "phase": "main"
+    },
+    {
+      "family": "R064",
+      "order": 82,
+      "position": 4,
+      "phase": "main"
+    },
+    {
+      "family": "R142",
+      "order": 83,
+      "position": 1,
+      "phase": "main"
+    },
+    {
+      "family": "R039",
+      "order": 84,
+      "position": 5,
+      "phase": "main"
+    },
+    {
+      "family": "R075",
+      "order": 85,
+      "position": 3,
+      "phase": "main"
+    },
+    {
+      "family": "R126",
+      "order": 86,
+      "position": 5,
+      "phase": "main"
+    },
+    {
+      "family": "R063",
+      "order": 87,
+      "position": 3,
+      "phase": "main"
+    },
+    {
+      "family": "R157",
+      "order": 88,
+      "position": 4,
+      "phase": "main"
+    },
+    {
+      "family": "R117",
+      "order": 89,
+      "position": 1,
+      "phase": "main"
+    },
+    {
+      "family": "R027",
+      "order": 90,
+      "position": 2,
+      "phase": "main"
+    },
+    {
+      "family": "R128",
+      "order": 91,
+      "position": 5,
+      "phase": "main"
+    },
+    {
+      "family": "R131",
+      "order": 92,
+      "position": 1,
+      "phase": "main"
+    },
+    {
+      "family": "R137",
+      "order": 93,
+      "position": 4,
+      "phase": "main"
+    },
+    {
+      "family": "R044",
+      "order": 94,
+      "position": 3,
+      "phase": "main"
+    },
+    {
+      "family": "R054",
+      "order": 95,
+      "position": 2,
+      "phase": "main"
+    },
+    {
+      "family": "R150",
+      "order": 96,
+      "position": 2,
+      "phase": "main"
+    },
+    {
+      "family": "R016",
+      "order": 97,
+      "position": 3,
+      "phase": "main"
+    },
+    {
+      "family": "R130",
+      "order": 98,
+      "position": 5,
+      "phase": "main"
+    },
+    {
+      "family": "R072",
+      "order": 99,
+      "position": 4,
+      "phase": "main"
+    },
+    {
+      "family": "R105",
+      "order": 100,
+      "position": 1,
+      "phase": "main"
+    },
+    {
+      "family": "R089",
+      "order": 101,
+      "position": 5,
+      "phase": "main"
+    },
+    {
+      "family": "R029",
+      "order": 102,
+      "position": 1,
+      "phase": "main"
+    },
+    {
+      "family": "R031",
+      "order": 103,
+      "position": 3,
+      "phase": "main"
+    },
+    {
+      "family": "R034",
+      "order": 104,
+      "position": 2,
+      "phase": "main"
+    },
+    {
+      "family": "R077",
+      "order": 105,
+      "position": 4,
+      "phase": "main"
+    },
+    {
+      "family": "R073",
+      "order": 106,
+      "position": 2,
+      "phase": "main"
+    },
+    {
+      "family": "R078",
+      "order": 107,
+      "position": 4,
+      "phase": "main"
+    },
+    {
+      "family": "R046",
+      "order": 108,
+      "position": 1,
+      "phase": "main"
+    },
+    {
+      "family": "R125",
+      "order": 109,
+      "position": 5,
+      "phase": "main"
+    },
+    {
+      "family": "R087",
+      "order": 110,
+      "position": 3,
+      "phase": "main"
+    },
+    {
+      "family": "R124",
+      "order": 111,
+      "position": 3,
+      "phase": "main"
+    },
+    {
+      "family": "R096",
+      "order": 112,
+      "position": 4,
+      "phase": "main"
+    },
+    {
+      "family": "R102",
+      "order": 113,
+      "position": 5,
+      "phase": "main"
+    },
+    {
+      "family": "R006",
+      "order": 114,
+      "position": 2,
+      "phase": "main"
+    },
+    {
+      "family": "R028",
+      "order": 115,
+      "position": 1,
+      "phase": "main"
+    },
+    {
+      "family": "R112",
+      "order": 116,
+      "position": 1,
+      "phase": "main"
+    },
+    {
+      "family": "R070",
+      "order": 117,
+      "position": 3,
+      "phase": "main"
+    },
+    {
+      "family": "R149",
+      "order": 118,
+      "position": 4,
+      "phase": "main"
+    },
+    {
+      "family": "R099",
+      "order": 119,
+      "position": 5,
+      "phase": "main"
+    },
+    {
+      "family": "R020",
+      "order": 120,
+      "position": 2,
+      "phase": "main"
+    },
+    {
+      "family": "R107",
+      "order": 121,
+      "position": 1,
+      "phase": "screen"
+    },
+    {
+      "family": "R116",
+      "order": 122,
+      "position": 2,
+      "phase": "screen"
+    },
+    {
+      "family": "R076",
+      "order": 123,
+      "position": 5,
+      "phase": "screen"
+    },
+    {
+      "family": "R138",
+      "order": 124,
+      "position": 3,
+      "phase": "screen"
+    },
+    {
+      "family": "R110",
+      "order": 125,
+      "position": 4,
+      "phase": "screen"
+    },
+    {
+      "family": "R141",
+      "order": 126,
+      "position": 3,
+      "phase": "screen"
+    },
+    {
+      "family": "R120",
+      "order": 127,
+      "position": 1,
+      "phase": "screen"
+    },
+    {
+      "family": "R051",
+      "order": 128,
+      "position": 4,
+      "phase": "screen"
+    },
+    {
+      "family": "R140",
+      "order": 129,
+      "position": 5,
+      "phase": "screen"
+    },
+    {
+      "family": "R155",
+      "order": 130,
+      "position": 2,
+      "phase": "screen"
+    },
+    {
+      "family": "R098",
+      "order": 131,
+      "position": 2,
+      "phase": "screen"
+    },
+    {
+      "family": "R118",
+      "order": 132,
+      "position": 4,
+      "phase": "screen"
+    },
+    {
+      "family": "R025",
+      "order": 133,
+      "position": 5,
+      "phase": "screen"
+    },
+    {
+      "family": "R153",
+      "order": 134,
+      "position": 3,
+      "phase": "screen"
+    },
+    {
+      "family": "R036",
+      "order": 135,
+      "position": 1,
+      "phase": "screen"
+    },
+    {
+      "family": "R084",
+      "order": 136,
+      "position": 1,
+      "phase": "screen"
+    },
+    {
+      "family": "R129",
+      "order": 137,
+      "position": 5,
+      "phase": "screen"
+    },
+    {
+      "family": "R023",
+      "order": 138,
+      "position": 3,
+      "phase": "screen"
+    },
+    {
+      "family": "R005",
+      "order": 139,
+      "position": 4,
+      "phase": "screen"
+    },
+    {
+      "family": "R060",
+      "order": 140,
+      "position": 2,
+      "phase": "screen"
+    },
+    {
+      "family": "R058",
+      "order": 141,
+      "position": 5,
+      "phase": "screen"
+    },
+    {
+      "family": "R012",
+      "order": 142,
+      "position": 1,
+      "phase": "screen"
+    },
+    {
+      "family": "R071",
+      "order": 143,
+      "position": 3,
+      "phase": "screen"
+    },
+    {
+      "family": "R010",
+      "order": 144,
+      "position": 4,
+      "phase": "screen"
+    },
+    {
+      "family": "R055",
+      "order": 145,
+      "position": 2,
+      "phase": "screen"
+    },
+    {
+      "family": "R109",
+      "order": 146,
+      "position": 3,
+      "phase": "screen"
+    },
+    {
+      "family": "R127",
+      "order": 147,
+      "position": 2,
+      "phase": "screen"
+    },
+    {
+      "family": "R159",
+      "order": 148,
+      "position": 1,
+      "phase": "screen"
+    },
+    {
+      "family": "R100",
+      "order": 149,
+      "position": 4,
+      "phase": "screen"
+    },
+    {
+      "family": "R001",
+      "order": 150,
+      "position": 5,
+      "phase": "screen"
+    },
+    {
+      "family": "R004",
+      "order": 151,
+      "position": 1,
+      "phase": "screen"
+    },
+    {
+      "family": "R119",
+      "order": 152,
+      "position": 3,
+      "phase": "screen"
+    },
+    {
+      "family": "R121",
+      "order": 153,
+      "position": 4,
+      "phase": "screen"
+    },
+    {
+      "family": "R160",
+      "order": 154,
+      "position": 2,
+      "phase": "screen"
+    },
+    {
+      "family": "R043",
+      "order": 155,
+      "position": 5,
+      "phase": "screen"
+    },
+    {
+      "family": "R133",
+      "order": 156,
+      "position": 3,
+      "phase": "screen"
+    },
+    {
+      "family": "R111",
+      "order": 157,
+      "position": 2,
+      "phase": "screen"
+    },
+    {
+      "family": "R024",
+      "order": 158,
+      "position": 5,
+      "phase": "screen"
+    },
+    {
+      "family": "R021",
+      "order": 159,
+      "position": 1,
+      "phase": "screen"
+    },
+    {
+      "family": "R068",
+      "order": 160,
+      "position": 4,
+      "phase": "screen"
+    }
+  ],
+  "cap": 1920,
+  "model": "Qwen2.5 1.5B Q4_K_M",
+  "model_pin": [
+    106,
+    26,
+    46,
+    182,
+    209,
+    86,
+    34,
+    191,
+    60,
+    150,
+    133,
+    114,
+    6,
+    53,
+    27,
+    169,
+    126,
+    26,
+    241,
+    108,
+    48,
+    215,
+    167,
+    78,
+    227,
+    137,
+    112,
+    228,
+    52,
+    233,
+    64,
+    126
+  ],
+  "code": {
+    "research/review/core-research009/protocol.md": [
+      43,
+      147,
+      64,
+      111,
+      236,
+      54,
+      157,
+      26,
+      246,
+      91,
+      160,
+      156,
+      84,
+      223,
+      149,
+      14,
+      77,
+      210,
+      169,
+      137,
+      179,
+      44,
+      167,
+      112,
+      89,
+      62,
+      108,
+      235,
+      85,
+      18,
+      224,
+      56
+    ],
+    "scripts/geo009_generate.py": [
+      107,
+      185,
+      34,
+      232,
+      131,
+      81,
+      48,
+      139,
+      181,
+      0,
+      115,
+      12,
+      200,
+      166,
+      218,
+      168,
+      113,
+      149,
+      51,
+      5,
+      61,
+      166,
+      223,
+      64,
+      1,
+      65,
+      148,
+      199,
+      101,
+      130,
+      99,
+      19
+    ],
+    "scripts/geo009_run.py": [
+      158,
+      196,
+      224,
+      138,
+      216,
+      155,
+      25,
+      39,
+      51,
+      50,
+      96,
+      208,
+      31,
+      140,
+      184,
+      6,
+      2,
+      82,
+      99,
+      234,
+      76,
+      124,
+      62,
+      165,
+      100,
+      84,
+      107,
+      120,
+      143,
+      67,
+      38,
+      116
+    ],
+    "scripts/geo001_recount.py": [
+      64,
+      91,
+      194,
+      201,
+      182,
+      119,
+      24,
+      246,
+      87,
+      60,
+      83,
+      155,
+      92,
+      254,
+      203,
+      203,
+      9,
+      41,
+      60,
+      216,
+      98,
+      136,
+      81,
+      19,
+      188,
+      142,
+      9,
+      9,
+      80,
+      108,
+      158,
+      200
+    ],
+    "scripts/geo006_audit.py": [
+      235,
+      112,
+      182,
+      111,
+      77,
+      86,
+      33,
+      198,
+      212,
+      45,
+      46,
+      78,
+      238,
+      242,
+      112,
+      177,
+      184,
+      42,
+      238,
+      159,
+      29,
+      158,
+      108,
+      215,
+      153,
+      241,
+      169,
+      231,
+      52,
+      180,
+      254,
+      93
+    ],
+    "scripts/geo006_paired.py": [
+      71,
+      118,
+      215,
+      9,
+      56,
+      236,
+      65,
+      143,
+      33,
+      119,
+      182,
+      144,
+      220,
+      101,
+      208,
+      100,
+      17,
+      244,
+      44,
+      5,
+      41,
+      82,
+      164,
+      230,
+      78,
+      63,
+      169,
+      187,
+      188,
+      167,
+      163,
+      25
+    ],
+    "scripts/autonomous_models192.py": [
+      175,
+      106,
+      8,
+      155,
+      173,
+      22,
+      176,
+      227,
+      55,
+      228,
+      72,
+      122,
+      197,
+      36,
+      244,
+      211,
+      6,
+      89,
+      202,
+      222,
+      208,
+      75,
+      170,
+      91,
+      95,
+      151,
+      215,
+      78,
+      180,
+      162,
+      233,
+      63
+    ],
+    "scripts/bt4_slices.py": [
+      251,
+      63,
+      208,
+      171,
+      15,
+      127,
+      53,
+      239,
+      45,
+      45,
+      3,
+      233,
+      57,
+      85,
+      91,
+      22,
+      217,
+      1,
+      53,
+      181,
+      173,
+      240,
+      176,
+      119,
+      6,
+      87,
+      39,
+      156,
+      142,
+      218,
+      189,
+      143
+    ],
+    "scripts/bt5_env.py": [
+      88,
+      128,
+      197,
+      18,
+      128,
+      127,
+      87,
+      239,
+      101,
+      237,
+      105,
+      11,
+      86,
+      115,
+      181,
+      1,
+      52,
+      41,
+      228,
+      167,
+      210,
+      136,
+      111,
+      179,
+      200,
+      53,
+      119,
+      176,
+      184,
+      71,
+      200,
+      22
+    ],
+    "research/review/evidence-edit001/protocol.json": [
+      69,
+      246,
+      63,
+      101,
+      190,
+      246,
+      64,
+      126,
+      77,
+      174,
+      241,
+      164,
+      155,
+      142,
+      103,
+      254,
+      87,
+      42,
+      229,
+      64,
+      86,
+      42,
+      79,
+      204,
+      225,
+      61,
+      107,
+      71,
+      199,
+      171,
+      195,
+      199
+    ],
+    "research/results/geo001-round1/pool.csv": [
+      183,
+      125,
+      63,
+      148,
+      131,
+      207,
+      179,
+      170,
+      194,
+      59,
+      152,
+      219,
+      158,
+      9,
+      209,
+      198,
+      80,
+      180,
+      129,
+      69,
+      31,
+      160,
+      152,
+      246,
+      139,
+      231,
+      154,
+      47,
+      224,
+      192,
+      69,
+      131
+    ],
+    "research/results/core-research007/selection_pin.json": [
+      196,
+      112,
+      98,
+      183,
+      249,
+      216,
+      128,
+      212,
+      66,
+      27,
+      91,
+      100,
+      225,
+      3,
+      179,
+      58,
+      150,
+      125,
+      48,
+      111,
+      140,
+      203,
+      14,
+      212,
+      2,
+      79,
+      224,
+      82,
+      76,
+      138,
+      192,
+      126
+    ]
+  },
+  "engine_files": 383,
+  "engine_pin": [
+    217,
+    224,
+    199,
+    235,
+    124,
+    122,
+    20,
+    202,
+    12,
+    115,
+    147,
+    159,
+    43,
+    128,
+    241,
+    139,
+    141,
+    85,
+    115,
+    179,
+    230,
+    27,
+    224,
+    25,
+    115,
+    237,
+    198,
+    19,
+    246,
+    196,
+    54,
+    97
+  ]
+}

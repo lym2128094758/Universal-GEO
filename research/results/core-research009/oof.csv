@@ -1,0 +1,17 @@
+arm,label,family,q,train,fit,positive,negative,p_O,p_E,gain,actual,choice,realized,best,rule
+A,strict,R090,1,R035,MEAN_ONLY,0,4,0.0,0.0,0.0,0,O,0,O,O
+A,strict,R090,2,R035,MEAN_ONLY,0,4,0.0,0.0,0.0,0,O,0,O,O
+A,strict,R035,1,R090,MEAN_ONLY,0,4,0.0,0.0,0.0,0,O,0,O,O
+A,strict,R035,2,R090,MEAN_ONLY,0,4,0.0,0.0,0.0,0,O,0,O,O
+A,id_strict,R090,1,R035,MEAN_ONLY,0,4,0.0,0.0,0.0,0,O,0,O,O
+A,id_strict,R090,2,R035,MEAN_ONLY,0,4,0.0,0.0,0.0,0,O,0,O,O
+A,id_strict,R035,1,R090,MEAN_ONLY,0,4,0.0,0.0,0.0,0,O,0,O,O
+A,id_strict,R035,2,R090,MEAN_ONLY,0,4,0.0,0.0,0.0,0,O,0,O,O
+B,strict,R090,1,R035,MEAN_ONLY,0,4,0.0,0.0,0.0,0,O,0,O,O
+B,strict,R090,2,R035,MEAN_ONLY,0,4,0.0,0.0,0.0,0,O,0,O,O
+B,strict,R035,1,R090,MEAN_ONLY,0,4,0.0,0.0,0.0,0,O,0,O,O
+B,strict,R035,2,R090,MEAN_ONLY,0,4,0.0,0.0,0.0,0,O,0,O,O
+B,id_strict,R090,1,R035,MEAN_ONLY,0,4,0.0,0.0,0.0,-1,O,0,O,O
+B,id_strict,R090,2,R035,MEAN_ONLY,0,4,0.0,0.0,0.0,0,O,0,O,O
+B,id_strict,R035,1,R090,L2,1,3,0.2146625118,0.0202560243,-0.1944064875,0,O,0,O,O
+B,id_strict,R035,2,R090,L2,1,3,0.1807209031,0.014584951,-0.1661359521,0,O,0,O,O

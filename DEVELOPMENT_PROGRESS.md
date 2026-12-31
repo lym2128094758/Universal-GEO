@@ -1,7 +1,7 @@
 # 研发进度
 
 <!-- review:start -->
-**GEO-CORE-RESEARCH-007 · 同族多策略观测与独立盲评 · 公开 main b94b485**　[总设计师审查](research/review/core-research007/README.md) · [逐族结果](research/results/core-research007/paired_families.csv)。160 族重放 915 旧槽，新增 45 份预览。2 族生成两种父策略，0 族通过配对门禁，新增回答 0/60 次。真人双评 0/30 份。原 2,575 项和新增 447 项测试全部通过。
+**GEO-CORE-RESEARCH-009 R1 · 固定来源与自然检索 · 公开 main fd5d48a**　[本轮审查](research/review/core-research009/README.md) · [逐题配对](research/results/core-research009/pairs.csv)。160 族筛查，2 族 3 份合格改稿，1 族双父。20 次本地回答，A、B 各 6 个题级对照，主严格引用差均为 0 个百分点。
 <!-- review:end -->
 
 **GEO-CORE-RESEARCH-006 · 双专项第二轮 · 公开 main 80ebeae**　[总设计师验收](research/review/core-research006/README.md) · [第二轮复算](research/review/geo001/02.md)。915 个候选槽重建一致，复核后 12 稿合格。160 族四组严格命中均 31，3 族缺测。2,431 项原回归与 144 项新增测试通过。

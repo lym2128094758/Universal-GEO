@@ -1,5 +1,9 @@
 # 后续研发
 
+## [GEO-CORE-RESEARCH-009 R1](research/review/core-research009/README.md)
+
+保留本轮结果。未来如另获实验授权，可在新预注册中先验证来源格式遵从和逐字引用边界，再评估跨族选稿。不得追溯改分或恢复旧拒稿。
+
 ## GEO-CORE-RESEARCH-007 后续
 
 优先核验[双盲材料](research/review/core-research007/blind.md)的声明边界与真人独立性。对[多重资格损失](research/review/core-research007/loss.md)需要补可独立核验的主体、名称和完整作用域证据。先另行冻结授权与观测规则，再考虑下一批采集。不得以旧稿换样、降低门槛或借用余额。[因果干预](research/review/core-research007/causal.md)仍待单独裁决。

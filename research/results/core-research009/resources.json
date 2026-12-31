@@ -1,0 +1,40 @@
+{
+  "checks": {
+    "legacy_REVIEW_REQUIRED": 10,
+    "found": 142,
+    "same": 142,
+    "eligible": 0,
+    "wp13": 129,
+    "gate_pass": 123,
+    "recommend": 0,
+    "auto_pass": 0,
+    "heading_inverse": 125,
+    "heading_unbound": 41,
+    "legacy_PASS": 129,
+    "legacy_BLOCKED": 3
+  },
+  "samples": 122,
+  "minimum_free_bytes": [
+    19338764288,
+    25794768896
+  ],
+  "gpu_peak_mib": 2838,
+  "gpu_min_free_mib": 5111,
+  "batches": {
+    "pilot": {
+      "seen": 0,
+      "complete": 0,
+      "seconds": 0.0
+    },
+    "resource": {
+      "seen": 12,
+      "complete": 12,
+      "seconds": 42.031
+    },
+    "continuation": {
+      "seen": 20,
+      "complete": 20,
+      "seconds": 35.437
+    }
+  }
+}

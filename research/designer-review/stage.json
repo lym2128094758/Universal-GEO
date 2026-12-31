@@ -1,10 +1,10 @@
 {
-  "stage": "GEO-CORE-RESEARCH-007 · 同族多策略观测与独立盲评",
-  "baseline": "公开 main b94b485",
-  "progress": "[总设计师审查](research/review/core-research007/README.md) · [逐族结果](research/results/core-research007/paired_families.csv)。160 族重放 915 旧槽，新增 45 份预览。2 族生成两种父策略，0 族通过配对门禁，新增回答 0/60 次。真人双评 0/30 份。原 2,575 项和新增 447 项测试全部通过。",
-  "experiments": "[历史复核](research/review/core-research007/history.md)核对 640 个选稿键。九族全候选严格引用 1 胜 1 负 7 平。仅 R019 有两父且三请求不同。[新采集](research/review/core-research007/collection.md)无可测配对。",
-  "capabilities": "[离线研究](research/review/core-research007/README.md)已实现短编辑适配器、授权与可逆证明、输入等价追踪、双盲和仲裁工具。16 组虚构对照中 12 组形成双父。真实支持和来源因果未知。",
-  "failures": "45 份新提案均在检索前止步，44 份有多重阻力。历史第三问 12 份改稿中，8 份前移后原段退出上下文，3 份完整请求未变。R016、R118 的胜负都来自未入选稿。",
-  "cases": "[虚构检索对照](research/review/core-research007/controls.md)复现未入榜和预算耗尽。[逐块复核](research/review/core-research007/exposure.md)显示历史前移段有 28 次被另一目标块占满预算，5 次被竞争文用完余额。真实稿件、题面和回包仅在授权本机核对。",
-  "open": "30 份材料尚无独立真人双评。新增真实配对、语义支持及因果采用未证实。后续干预须有独立证据标注及单独裁决。BT12 密封，不扩大预测和组合，不改生产门禁或权重。"
+  "stage": "GEO-CORE-RESEARCH-009 R1 · 固定来源与自然检索",
+  "baseline": "公开 main fd5d48a",
+  "progress": "[本轮审查](research/review/core-research009/README.md) · [逐题配对](research/results/core-research009/pairs.csv)。160 族筛查，2 族 3 份合格改稿，1 族双父。20 次本地回答，A、B 各 6 个题级对照，主严格引用差均为 0 个百分点。",
+  "experiments": "[配对统计](research/results/core-research009/effects.json)显示 12 份改稿均改变输入，3 份改变答案。[折外结果](research/results/core-research009/oof.csv)中主评分均回退训练均值。编号探索仅一折拟合，收益误差高于恒零。",
+  "capabilities": "[离线研究](research/review/core-research009/README.md)核实标题和实体强调两条生成路径，分别实测固定竞争来源和自然检索，支持匿名复算与按族留一。",
+  "failures": "逐槽复核显示，固定短答 142 稿均未获资格。20 份回答均未用标准标记，零主效应不能证明等效。按编号探索，B 组实体强调一负一平。",
+  "cases": "[来源核验](research/results/core-research009/marker_audit.csv)显示 R090 首问在自然检索下标对来源，强调符使引文无法逐字定位。未放宽引用或事实门禁。",
+  "open": "合格族不足五折，双父只有一族。正确性、语义支持和因果采用未知。保留原门禁和生产权重，BT12 密封。"
 }

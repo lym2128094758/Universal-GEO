@@ -377,3 +377,4 @@ GEO-CORE-RESEARCH-007-D1,review/core-research007/collection.md,scripts/geo007_pa
 GEO-CORE-RESEARCH-007-D2,review/core-research007/causal.md,scripts/geo007_causal.py,仅虚构 270 格，未进行真实因果干预。,本机隔离,python -m pytest -q tests/unit/test_geo007_causal.py
 GEO-CORE-RESEARCH-007-D3,review/core-research007/verification.md,scripts/geo007_acceptance.py,原 2575 个标识双向一致，新增 447 项。,本机隔离,python -m pytest -q tests/unit/test_geo007_acceptance.py
 GEO-CORE-RESEARCH-007-D4,review/core-research007/verification.md,scripts/geo007_verify.py,隔离标准库复算，无原文或模型依赖。,本机隔离,python -m pytest -q tests/unit/test_geo007_verify.py
+GEO-CORE-RESEARCH-009-R1,review/core-research009/README.md,scripts/geo009_reproduce.py,两组实测配对与分族留一训练,本机离线,python -m pytest -q tests/unit/test_geo009_r1.py

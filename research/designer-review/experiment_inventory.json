@@ -1,5 +1,5 @@
 {
-  "latest": "[历史复核](research/review/core-research007/history.md)核对 640 个选稿键。九族全候选严格引用 1 胜 1 负 7 平。仅 R019 有两父且三请求不同。[新采集](research/review/core-research007/collection.md)无可测配对。",
+  "latest": "[配对统计](research/results/core-research009/effects.json)显示 12 份改稿均改变输入，3 份改变答案。[折外结果](research/results/core-research009/oof.csv)中主评分均回退训练均值。编号探索仅一折拟合，收益误差高于恒零。",
   "registry": "research/EXPERIMENT_REGISTRY.csv",
   "checkpoints": 242,
   "experiments": [
@@ -138,7 +138,8 @@
     "GEO-CORE-RESEARCH-007-D1",
     "GEO-CORE-RESEARCH-007-D2",
     "GEO-CORE-RESEARCH-007-D3",
-    "GEO-CORE-RESEARCH-007-D4"
+    "GEO-CORE-RESEARCH-007-D4",
+    "GEO-CORE-RESEARCH-009-R1"
   ],
   "scores": "research/review/mvp001/08_experiment_results.csv",
   "method": "research/review/mvp001/16_reproduction_guide.md"
