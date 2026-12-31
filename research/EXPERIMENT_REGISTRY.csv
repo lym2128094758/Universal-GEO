@@ -379,3 +379,6 @@ GEO-CORE-RESEARCH-007-D3,review/core-research007/verification.md,scripts/geo007_
 GEO-CORE-RESEARCH-007-D4,review/core-research007/verification.md,scripts/geo007_verify.py,隔离标准库复算，无原文或模型依赖。,本机隔离,python -m pytest -q tests/unit/test_geo007_verify.py
 GEO-CORE-RESEARCH-009-R1,review/core-research009/README.md,scripts/geo009_reproduce.py,两组实测配对与分族留一训练,本机离线,python -m pytest -q tests/unit/test_geo009_r1.py
 GEO-010A,review/core-research010a/README.md,scripts/geo010_verify.py,来源标记单变量对照与整句分段,本机离线,python -m pytest -q tests/unit/test_geo010a.py
+GEO-010B,review/core-research010b/README.md,scripts/geo010b_verify.py,三臂检索与族级严格引用对照,本机离线,python -m pytest -q tests/unit/test_geo010b.py
+GEO-010B,review/core-research010b/README.md,scripts/geo010b_verify.py,三臂检索与族级严格引用对照,本机离线,python -m pytest -q tests/unit/test_geo010b.py
+GEO-010B,review/core-research010b/README.md,scripts/geo010b_verify.py,三臂检索与族级严格引用对照,本机离线,python -m pytest -q tests/unit/test_geo010b.py

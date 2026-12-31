@@ -2,7 +2,7 @@
 
 ## [010A · 来源标记与段落边界](research/review/core-research010a/README.md)
 
-来源标记单变量对照和两版整句分段筛查。有效标记 16/20，严格引用 3/20。
+010A来源标记对照后，010B扩展前120族三臂检索。S、N相对B分别-2.21pp、-2.65pp。
 
 ## [GEO-CORE-RESEARCH-009 R1](research/review/core-research009/README.md)
 

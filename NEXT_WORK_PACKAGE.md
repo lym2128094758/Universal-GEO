@@ -2,7 +2,7 @@
 
 ## [010A · 来源标记与段落边界](research/review/core-research010a/README.md)
 
-R136 已确认后块占满预算、前块落选。下一步在既有许可面板评估能否提前识别边界损失，再验证保留完整句子的排版操作。当前双父一族，缺少跨族反馈。
+010B已复现固定预算下前句落选。下一步开发预算耗尽预警，并扩大跨族安全改稿候选。
 
 ## [GEO-CORE-RESEARCH-009 R1](research/review/core-research009/README.md)
 

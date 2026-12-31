@@ -1,7 +1,7 @@
 # 策略与原子操作状态
 
 <!-- review:start -->
-**010A · 来源标记与段落边界自主试验 · 公开 main 38e0c60**　[分段筛查](research/results/core-research010a/balanced.csv)逐族保留原门禁、原文依赖对照及可逆核查。补充分析新增两族合格稿，双父仍为一族。
+**010B · 扩展检索与证据装箱试验 · 公开 main 1ba3bbc**　已实现同预算多臂检索、句级扩展、完整资料标记和匿名族级复算。
 <!-- review:end -->
 
 ## GEO-CORE-BREAKTHROUGH-003 · V4-BT003.5

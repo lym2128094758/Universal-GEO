@@ -1,10 +1,1 @@
-{
-  "stage": "010A · 来源标记与段落边界自主试验",
-  "baseline": "公开 main 38e0c60",
-  "progress": "[审查报告](research/review/core-research010a/README.md) · [逐请求对照](research/results/core-research010a/contrast.csv)。复用 20 个旧请求，新增 20 次本地回答。有效标记从 0 到 16，严格引用从 0 到 3，全部成功来自同一问题。",
-  "experiments": "[同槽对照](research/review/core-research010a/README.md)只更换提示中的资料键。答案匹配仍为 6/20，固定来源小标题一族升 50 个百分点，自然检索强调两族平均降 25 个百分点。",
-  "capabilities": "[分段筛查](research/results/core-research010a/balanced.csv)逐族保留原门禁、原文依赖对照及可逆核查。补充分析新增两族合格稿，双父仍为一族。",
-  "failures": "010A 的 3 次严格引用都来自同一问题。分段初筛无合格稿，边界复核 109 份可逆稿中 88 份有历史同文否决，92 份有依赖，均未解除。",
-  "cases": "[边界跟踪](research/results/core-research010a/balanced_exposure.csv)显示 R136 两问分段后自然检索均失去前句句尾。未新增分段回答，实际收益未知。",
-  "open": "后续先验证分段后装箱损失的预警条件。有效独立族不足，暂不扩展训练或生产权重。BT12 密封。"
-}
+{"stage":"010B · 扩展检索与证据装箱试验","baseline":"公开 main 1ba3bbc","progress":"[审查报告](research/review/core-research010b/README.md) · 前120族两问三臂720槽，708份完整回包。S、N相对B的族级严格引用差为-2.21pp和-2.65pp。","experiments":"[族级效果](research/results/core-research010b/family_effects.json)含113个完整族，95% bootstrap区间均跨0。句级和邻句装箱未超过段落基线。","capabilities":"已实现同预算多臂检索、句级扩展、完整资料标记和匿名族级复算。","failures":"S、N均有负向族，不能用召回或目标入窗代理替代严格引用。R136式前句落选问题在固定预算下仍成立。","cases":"[逐题评分](research/results/core-research010b/scores.csv)保持来源、答案、定位和归属分离。","open":"后续优先实现预算耗尽预警和跨族安全改稿候选。暂不扩展训练或生产权重."}
