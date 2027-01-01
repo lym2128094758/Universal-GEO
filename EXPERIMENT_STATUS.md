@@ -1,7 +1,7 @@
 # 实验状态
 
 <!-- review:start -->
-**011 · 预注册训练修正与正文检索回放 · 公开 main d3ada37，010B-R1 账本沿用 11063b44**　[修正五折结果](research/results/core-research011/training.json) · 学习选择相对段落基线 +0.885 个百分点，4 胜 3 负 106 平。两种收益 MAE 均高于恒零。
+**012 · 跨句依赖和证据集合实验 · 公开 main bc9285f1，沿用 011 的面板与现行否决**　[逐族配对](research/results/core-research012/families.csv) · 5 个新版本共生成 1,045 槽，21 槽通过现行门禁，去重 20 稿。影子通过但现行拒绝的 906 槽均未放行。
 <!-- review:end -->
 
 **GEO-MVP-001 · ACCEPTANCE**　内部辅助试用。交接源码 4411618，工程 0.1.0，迁移 0026_studio。独立全量 1503、原 Chromium 14、补测 16 均通过，历史 1491 标识全部保留。新工作台 10 例分段完成。六引擎重算 2552 行一致，主比较未证实收益。正式语义采用 0，新增付费 0。详见 research/MVP_ACCEPTANCE.md。

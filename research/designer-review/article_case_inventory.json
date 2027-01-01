@@ -1,6 +1,6 @@
 {
-  "stage": "011 · 预注册训练修正与正文检索回放",
-  "current": "[逐题回放](research/results/core-research011/matrix.csv) · R090 不同改稿产生相同输入。R025 末尾索引未入窗，另一稿第二题丢失完整绑定句。",
+  "stage": "012 · 跨句依赖和证据集合实验",
+  "current": "[逐题回放](research/results/core-research012/replay.csv) · R035、R144 同一原句的原位要点和整句定义突出产生不同输入。R090 局部摘录两问均丢失完整锚点。",
   "separate_historical_cases": [
     {
       "case": "K01",

@@ -1,5 +1,5 @@
 {
-  "latest": "[修正五折结果](research/results/core-research011/training.json) · 学习选择相对段落基线 +0.885 个百分点，4 胜 3 负 106 平。两种收益 MAE 均高于恒零。",
+  "latest": "[逐族配对](research/results/core-research012/families.csv) · 5 个新版本共生成 1,045 槽，21 槽通过现行门禁，去重 20 稿。影子通过但现行拒绝的 906 槽均未放行。",
   "registry": "research/EXPERIMENT_REGISTRY.csv",
   "checkpoints": 242,
   "experiments": [
@@ -142,7 +142,8 @@
     "GEO-CORE-RESEARCH-009-R1",
     "GEO-010A",
     "GEO-010B",
-    "GEO-011"
+    "GEO-011",
+    "GEO-012"
   ],
   "scores": "research/review/mvp001/08_experiment_results.csv",
   "method": "research/review/mvp001/16_reproduction_guide.md"

@@ -1,5 +1,9 @@
 # 独立复核
 
+## [012 · 跨句依赖与证据集合](research/review/core-research012/README.md)
+
+运行 `python -I -S -B scripts/geo012_verify.py` 复核 011 原始分母、匿名依赖边、逐族配对、入窗和对抗统计。原文级核验的本机条件见审查报告。
+
 ## [011 · 训练修正与正文回放](research/review/core-research011/README.md)
 
 运行 `python -I -S -B scripts/geo011_verify.py` 复核匿名账本和指标，运行 `python -m scripts.geo011_train` 重训五折。依赖版本和原件边界见审查报告。
