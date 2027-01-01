@@ -1,5 +1,9 @@
 # 独立复核
 
+## [013 · 正文改稿与严格引用](research/review/core-research013/README.md)
+
+在公开检出根目录运行 `python -I -S -B scripts/geo013_audit.py` 复核两批脱敏逐题评分、冲突、配对和调用去重。无需模型或受限原文。
+
 ## [012 · 跨句依赖与证据集合](research/review/core-research012/README.md)
 
 运行 `python -I -S -B scripts/geo012_verify.py` 复核 011 原始分母、匿名依赖边、逐族配对、入窗和对抗统计。原文级核验的本机条件见审查报告。

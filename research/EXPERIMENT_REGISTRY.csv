@@ -382,3 +382,4 @@ GEO-010A,review/core-research010a/README.md,scripts/geo010_verify.py,来源标�
 GEO-010B,review/core-research010b/README.md,scripts/geo010b_verify.py,三臂检索与族级严格引用对照,本机离线,python -m pytest -q tests/unit/test_geo010b.py
 GEO-011,review/core-research011/README.md,scripts/geo011_verify.py,冻结顺序训练修正和五版正文回放,本机离线,python -m pytest -q tests/unit/test_geo011.py
 GEO-012,review/core-research012/README.md,scripts/geo012_verify.py,跨句依赖与证据集合消融和逐族回放,本机离线,python -m pytest -q tests/unit/test_geo012.py
+GEO-013,review/core-research013/README.md,scripts/geo013_audit.py,两批真实正文严格引用对照和拒稿冲突复算,本机离线,python -m pytest -q tests/unit/test_geo013.py

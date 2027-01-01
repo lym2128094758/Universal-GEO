@@ -1,7 +1,7 @@
 # Universal GEO 总设计师报告
 
 <!-- review:start -->
-**012 · 跨句依赖和证据集合实验 · 公开 main bc9285f1，沿用 011 的面板与现行否决**　[012 审查报告](research/review/core-research012/README.md) · 已逐条复核 323 份仅依赖拒稿。160 族中新增 R035、R144，失去 R025，净增 1 族。新方法合并后 3 族有多父竞争且两问直接入窗。三项目标未达，新增回答推理 0。
+**013 · 正文改稿和严格引用实测 · 公开 main 9b4719b4，012 阶段性验收通过**　[013 审查报告](research/review/core-research013/README.md) · 3 族 20 份合格正文完成首轮配对，另测 R090 七份新稿。首轮固定五来源严格引用提高 5.13 个百分点，自然检索下降 1.19 个百分点。全部非零变化集中在 R090 首问。
 <!-- review:end -->
 
 **GEO-CORE-RESEARCH-006 · 双专项第二轮 · 公开 main 80ebeae**　[总设计师验收](research/review/core-research006/README.md) · [第二轮复算](research/review/geo001/02.md)。915 个候选槽重建一致，复核后 12 稿合格。160 族四组严格命中均 31，3 族缺测。2,431 项原回归与 144 项新增测试通过。

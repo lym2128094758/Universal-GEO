@@ -1,0 +1,160 @@
+{
+  "A": {
+    "families": {
+      "R090": {
+        "bodies": 7,
+        "complete_bodies": 6,
+        "complete_pairs": 13,
+        "gain": 0.08333333333333333,
+        "lower": 0.07142857142857142,
+        "upper": 0.14285714285714285,
+        "structure": 0.08333333333333333,
+        "questions": {
+          "=": 12,
+          "+": 1,
+          "?": 1
+        },
+        "body_sign": {
+          "=": 5,
+          "+": 1
+        },
+        "joint": {
+          "==": 5,
+          "+=": 1,
+          "=?": 1
+        },
+        "either_harmed": 0,
+        "both_harmed": 0,
+        "original": 0.0,
+        "edited": 0.08333333333333333,
+        "match": 0.0,
+        "valid": -0.25,
+        "share": 0.16666666666666666,
+        "chars": 0.3333333333333333,
+        "target_cited": 0.16666666666666666,
+        "target_located": 0.16666666666666666,
+        "direct": 1.0,
+        "anchor_after": 1.0,
+        "comp_changed": 0.0,
+        "changed": 1.0
+      }
+    },
+    "equal_family": {
+      "original": 0.0,
+      "edited": 0.08333333333333333,
+      "gain": 0.08333333333333333,
+      "lower": 0.07142857142857142,
+      "upper": 0.14285714285714285,
+      "structure": 0.08333333333333333,
+      "direct": 1.0,
+      "anchor_after": 1.0,
+      "comp_changed": 0.0,
+      "changed": 1.0,
+      "match": 0.0,
+      "valid": -0.25,
+      "share": 0.16666666666666666,
+      "chars": 0.3333333333333333,
+      "target_cited": 0.16666666666666666,
+      "target_located": 0.16666666666666666
+    },
+    "without_R090": "UNKNOWN",
+    "pairs": 14,
+    "complete": 13,
+    "visible": 14,
+    "intact": 14,
+    "direct_by_gain": {
+      "1=": 12,
+      "1+": 1,
+      "1?": 1
+    },
+    "scope_change_by_gain": {
+      "0:=": 12,
+      "0:+": 1,
+      "0:?": 1
+    }
+  },
+  "B": {
+    "families": {
+      "R090": {
+        "bodies": 7,
+        "complete_bodies": 7,
+        "complete_pairs": 14,
+        "gain": -0.14285714285714285,
+        "lower": -0.14285714285714285,
+        "upper": -0.14285714285714285,
+        "structure": -0.14285714285714285,
+        "questions": {
+          "-": 2,
+          "=": 12
+        },
+        "body_sign": {
+          "-": 2,
+          "=": 5
+        },
+        "joint": {
+          "-=": 2,
+          "==": 5
+        },
+        "either_harmed": 2,
+        "both_harmed": 0,
+        "original": 0.5,
+        "edited": 0.35714285714285715,
+        "match": 0.0,
+        "valid": 0.0,
+        "share": 0.0,
+        "chars": -6.428571428571429,
+        "target_cited": 0.0,
+        "target_located": -0.14285714285714285,
+        "direct": 0.7142857142857143,
+        "anchor_after": 0.8571428571428571,
+        "comp_changed": 1.0,
+        "changed": 1.0
+      }
+    },
+    "equal_family": {
+      "original": 0.5,
+      "edited": 0.35714285714285715,
+      "gain": -0.14285714285714285,
+      "lower": -0.14285714285714285,
+      "upper": -0.14285714285714285,
+      "structure": -0.14285714285714285,
+      "direct": 0.7142857142857143,
+      "anchor_after": 0.8571428571428571,
+      "comp_changed": 1.0,
+      "changed": 1.0,
+      "match": 0.0,
+      "valid": 0.0,
+      "share": 0.0,
+      "chars": -6.428571428571429,
+      "target_cited": 0.0,
+      "target_located": -0.14285714285714285
+    },
+    "without_R090": "UNKNOWN",
+    "pairs": 14,
+    "complete": 14,
+    "visible": 10,
+    "intact": 12,
+    "direct_by_gain": {
+      "1-": 2,
+      "0=": 4,
+      "1=": 8
+    },
+    "scope_change_by_gain": {
+      "0:-": 2,
+      "-1:=": 2,
+      "0:=": 10
+    }
+  },
+  "slots": 32,
+  "complete": 31,
+  "calls": 26,
+  "origins": {
+    "010A": 4,
+    "013": 28
+  },
+  "different_span_direct_family_questions": {
+    "A": 2,
+    "B": 2
+  },
+  "expression_pairs": 44
+}

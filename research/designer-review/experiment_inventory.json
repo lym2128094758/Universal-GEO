@@ -1,5 +1,5 @@
 {
-  "latest": "[逐族配对](research/results/core-research012/families.csv) · 5 个新版本共生成 1,045 槽，21 槽通过现行门禁，去重 20 稿。影子通过但现行拒绝的 906 槽均未放行。",
+  "latest": "[两批复算](research/results/core-research013/audit.json) · 124 槽、118 个不同请求、108 次新增本地调用，106 次完成。第二批仅 R090，固定来源提高 8.33 个百分点，自然检索下降 14.29 个百分点。",
   "registry": "research/EXPERIMENT_REGISTRY.csv",
   "checkpoints": 242,
   "experiments": [
@@ -143,7 +143,8 @@
     "GEO-010A",
     "GEO-010B",
     "GEO-011",
-    "GEO-012"
+    "GEO-012",
+    "GEO-013"
   ],
   "scores": "research/review/mvp001/08_experiment_results.csv",
   "method": "research/review/mvp001/16_reproduction_guide.md"

@@ -1,6 +1,6 @@
 {
-  "stage": "012 · 跨句依赖和证据集合实验",
-  "current": "[逐题回放](research/results/core-research012/replay.csv) · R035、R144 同一原句的原位要点和整句定义突出产生不同输入。R090 局部摘录两问均丢失完整锚点。",
+  "stage": "013 · 正文改稿和严格引用实测",
+  "current": "[逐题矩阵](research/results/core-research013/first-matrix.csv) · C708 答案仍匹配，严格引用却下降。第二批 N246 保留原段，使第二范围完整入窗，引用没有提升。",
   "separate_historical_cases": [
     {
       "case": "K01",
